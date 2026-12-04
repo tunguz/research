@@ -33,7 +33,7 @@ Gemini Neon produced the proposed solution. Claude Fable performed the first ind
 ### Contributors
 
 <!-- Proposed credit line for the issue. Confirm before submission. -->
-Bojan Tunguz | Independent researcher | — | tunguz | solver
+Bojan Tunguz | Researcher at TabulAI | — | tunguz | solver
 
 ### Notes
 
