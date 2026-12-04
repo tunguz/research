@@ -14,7 +14,16 @@ partial result
 
 ### Checker verdict
 
-The official PC-322 checker evaluates explicit ray constructions. This exclusion has no construction-checker verdict. Please reproduce the certificate proof and route it for expert review.
+On its first run, the official construction checker returned `L0` (`valid: false`) at commit `14e7b39c4526`. It stopped when it looked for `submission/rays.json`. This version supplies an exclusion proof and its coloring certificates. The checker stopped before evaluating them. [Official verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/203#issuecomment-7419862971)
+
+We request a maintainer audit of the three-outsider exclusion. We downloaded the exact public commit used by intake and replayed it offline with CPython 3.13.11. From the linked materials directory, run:
+
+```sh
+python3 -IB submission/verify_all.py
+python3 -IB submission/audit/indep_check.py
+```
+
+The first command finished with zero unresolved cases. The second independently validated 128,292 colorings on 276 hosts and excluded all 12,596 all-weak anchor triples.
 
 ### Materials
 
