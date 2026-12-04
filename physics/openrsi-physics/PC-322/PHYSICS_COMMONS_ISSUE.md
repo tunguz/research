@@ -18,12 +18,12 @@ The official PC-322 checker evaluates explicit ray constructions. This exclusion
 
 ### Materials
 
-[Proof, certificates, code, work log and full verifier outputs](https://github.com/tunguz/research/tree/main/physics/openrsi-physics/PC-322/physics-commons-submission)
+[Proof, certificates, code, work log and full verifier outputs](https://github.com/tunguz/research/tree/14e7b39c45260e04b17de6d13db186584150b1bd/physics/openrsi-physics/PC-322/physics-commons-submission)
 
 ### Sources used
 
 - Yohtaro Soga’s predecessor theorem and certificate. [Pinned materials](https://github.com/gawakkyu0603-bit/physics/tree/652bed2543b5dbb5fe497d2faaa3afa05ea758ab/OpenRSI-Physics/physics-commons-pc322) · [Commons #126](https://github.com/OpenRSI-Foundation/physics-commons/issues/126)
-- The supplied three-anchored-outsider pilot, including its two host certificates. [Pilot notes](https://github.com/tunguz/research/blob/main/physics/openrsi-physics/PC-322/physics-commons-submission/submission/pc322-three-outsider-agent-kit/kochen-specker-three-outsiders/README.txt)
+- The supplied three-anchored-outsider pilot, including its two host certificates. [Pilot notes](https://github.com/tunguz/research/blob/14e7b39c45260e04b17de6d13db186584150b1bd/physics/openrsi-physics/PC-322/physics-commons-submission/submission/pc322-three-outsider-agent-kit/kochen-specker-three-outsiders/README.txt)
 - Published context for the unrestricted bounds. [Li and Ganesh, lower bound of 25](https://arxiv.org/abs/2611.35799) · [Arends, §7.3, Conway–Kochen construction with 31 rays](https://www.cs.ox.ac.uk/people/joel.ouaknine/download/arends09.pdf)
 
 ### Tools used
