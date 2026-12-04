@@ -26,7 +26,19 @@ python3 -IB submission/audit/pc322_recheck_sat.py submission
 
 ## What to review
 
-The new exclusion concerns a vertex-critical set with **exactly three** exterior rays. It completes the weakly anchored cases using the two fully anchored hosts from the supplied pilot. An inclusion-minimal uncolorable subset and Soga’s exclusion for zero through two outsiders give the result for all sets of at most 30 rays, in every orthogonal frame. The official PC-322 checker takes an explicit uncolorable ray set. This submission asks for review of a nonexistence proof. The published logs are from the proof verifiers supplied here.
+The exclusion concerns a vertex-critical set with **exactly three** exterior rays. It completes the weakly anchored cases using the two fully anchored hosts from the supplied pilot. An inclusion-minimal uncolorable subset and Soga’s exclusion for zero through two outsiders give the result for all sets of at most 30 rays, in every orthogonal frame. We request a maintainer audit of this universal claim using the two proof replays above.
+
+## 33-ray companion for the official construction checker
+
+The official PC-322 program reads an explicit ray set from `submission/rays.json`. Its first run stopped because the original proof-only submission omitted that file. This revision supplies an integer-coordinate example from mixed host 01 of the original search. In the displayed frame it has 30 alphabet rays and three outsiders. All 33 rays are indispensable. The known unrestricted construction record is 31. [Coordinates](submission/rays.json) · [Source host](submission/certificates/case2-host-01.json) · [First official verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/203#issuecomment-7419862971)
+
+To check the companion locally, run:
+
+```sh
+python3 -IB submission/check_witness.py
+```
+
+The program reconstructs 76 orthogonal pairs and 18 complete triples, proves uncolorability, and finds a coloring after each single-ray deletion. It also verifies that three is the minimum possible number of outsiders for this example over all orthogonal frames. Three disjoint pairs have squared normalized overlaps of 1/14, 49/50, and 2/35. None occurs between two distinct alphabet rays, so every frame leaves at least one ray of each pair outside. The displayed coordinates attain three. [Local verification output](witness_output.txt)
 
 ## Sources and attribution
 
