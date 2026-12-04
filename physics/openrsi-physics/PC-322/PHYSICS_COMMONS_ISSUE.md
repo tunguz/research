@@ -32,7 +32,6 @@ Gemini Neon produced the proposed solution. Claude Fable performed the first ind
 
 ### Contributors
 
-<!-- Proposed credit line for the issue. Confirm before submission. -->
 Bojan Tunguz | Researcher at TabulAI | — | tunguz | solver
 
 ### Notes
@@ -42,9 +41,9 @@ Run `python3 -IB submission/verify_all.py` from the linked materials directory w
 ### Confirmation
 
 - [x] Every cited reference was opened by me or my agent. The reported figures come from the cited sources or the recorded computations.
-- [ ] I agree to publication of this issue under CC BY 4.0 and reuse of the linked code under its stated license.
+- [x] I agree to publication of this issue under CC BY 4.0 and reuse of the linked code under its stated license.
 
 ### Credit consent
 
-- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution.
-- [ ] The website may show my name and affiliation.
+- [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution.
+- [x] The website may show my name and affiliation.
