@@ -1,0 +1,81 @@
+PC-322 | Can a 30-ray Kochen–Specker set have exactly three rays outside the Conway–Kochen alphabet?
+
+Research assignment
+
+Work as a dedicated computational mathematical physicist. Decide whether there exists a vertex-critical real Kochen–Specker set S of at most 30 distinct rays with exactly three rays outside the 49-ray alphabet P defined below. Produce either an exact witness or a replayable proof exhausting the remaining cases. Start with the attached certificates. A complete exclusion would imply that every real KS set of at most 30 rays has at least four outsiders relative to every orthogonal image of P. A witness would improve the known unrestricted upper bound of 31. The unrestricted minimum is a separate problem.
+
+Definitions and known results
+
+A ray is a one-dimensional subspace of real three-space. Any nonzero real rescaling represents the same ray. A KS coloring assigns each selected ray 0 or 1. Every orthogonal pair has at most one 1, including pairs that belong to no selected triple. Every complete mutually orthogonal triple has exactly one 1. A KS set is uncolorable. It is vertex-critical if deleting any one of its rays restores colorability.
+
+P consists of the projective directions of nonzero integer triples with coordinates in {−2,−1,0,1,2}. Divide by the coordinate gcd and choose the sign so that the first nonzero coordinate is positive. This gives 49 rays. Work in one fixed frame. All orthogonal changes of frame preserve the theorem. For an exterior ray x, write A(x) = {p in P : x·p = 0}. Call x anchored when |A(x)| ≥ 2 and weak when |A(x)| ≤ 1. Compute A(x) against the entire alphabet, even when only some alphabet rays are selected for S.
+
+The global real bounds at handoff are 25–31. Yohtaro Soga's predecessor proof establishes that a set of at most 30 rays with at most two outsiders is colorable, including noncritical sets. His sharp 34-ray result concerns critical sets with exactly two outsiders. The Commons checker verified his 34-ray construction. His separate coverage certificates prove the restricted exclusions. Sources and replay files are listed below.
+
+Start by reproducing the supplied results
+
+Unpack pc322-three-outsider-agent-kit.zip. From the directory containing this prompt, run these with Python 3.10 or later and the standard library. The predecessor checker uses Python assertions, so run it with assertions enabled.
+
+    python3 -EB soga-pc322/check_result.py
+    python3 -EB kochen-specker-three-outsiders/verify.py
+
+The first command checks the 51-ray predecessor host, including 129 colorings for the ≤30 exclusion and 153 for the critical ≤33 exclusion with its two outsiders forced. The second checks the unpublished three-anchored pilot. Its enumeration yields 49 alphabet rays, 300 possible anchored outsiders, 1,332 exterior triples containing a two-edge path, 48 eligible triples, and two symmetry classes. Add P to each representative to obtain a 52-ray host.
+
+    host-1.json    (1,−4,−2), (2,−1,3), (5,−2,−4)    455 colorings, 206 search states
+    host-2.json    (1,−4,−2), (2,−1,3), (5, 4,−2)    451 colorings, 207 search states
+
+Together the two host certificates exclude every vertex-critical set of size ≤30 whose three outsiders are all anchored. The JSON files, verifier, optional generator and proof notes are in kochen-specker-three-outsiders/. Use them as a regression test for your new implementation. Keep the original certificates available for the final combined replay.
+
+Why the remaining geometry is finite
+
+Every ray in a critical set lies on an orthogonal triple. Otherwise assigning it 0 extends a coloring of its deletion. Its degree is at least three. If its only neighbors are a perpendicular pair, their colors determine a consistent color for the deleted ray. Consequently a weak outsider u has exactly one alphabet neighbor p, which must belong to S, and is perpendicular to both other outsiders v,w. All anchored outsiders belong to the 300-ray pool C of pairwise cross products of distinct alphabet rays, with P removed. Split the remaining configurations as follows.
+
+1. Exterior path, v not perpendicular to w. Each endpoint has only one exterior neighbor, so both endpoints belong to C. Enumerate unordered nonperpendicular pairs v,w in C and set u proportional to v×w. Check exterior membership, |A(u)|=1, degree at least three, and participation in a complete triple for every outsider in the full host. Two preliminary exact enumerations left zero paths. Supply an auditable enumeration that counts the cases and verifies why each rejection is sound.
+
+2. Exterior orthogonal triple with mixed anchoring. Choose an anchored v in C and a weak u with unique anchor p in P. Form u proportional to v×p and w proportional to v×u. Recompute all incidences, reject degeneracies, check the assumed anchor counts, and deduplicate unordered triples. Projective signed coordinate permutations give 24 symmetries of P. As reproduction targets, the geometry filter left 228 unordered triples in the fixed frame and 10 symmetry classes. Three classes have one weak outsider and seven have two. Establish completeness, then settle the ≤27-alphabet-ray coloring problem for every surviving class. These counts alone settle no coloring problem.
+
+3. Exterior orthogonal triple, all three weak. Let p,q,r be the respective unique alphabet neighbors of u,v,w. They must be present in a critical set and be distinct. A shared anchor for two exterior rays would equal the third exterior ray. No two anchors are perpendicular either. For example, if p⊥q then u and q are distinct rays in p-perp, so their common perpendicular v would equal p.
+
+   Start with the coloring shortcut. For fixed p,q,r, a coloring of the selected alphabet rays extends to the outsiders exactly when at least one of the three anchors has color 0. If an anchor is 0, color its exterior partner 1 and the other two outsiders 0. If considering subsets that omit an anchor, that missing anchor imposes no obstruction. Prove this equivalence from all induced pairs and triples. There are 12,596 unordered pairwise nonorthogonal anchor triples in P, in 596 signed-permutation classes, before geometric realizability is tested. An exclusion for this larger family suffices. Any surviving Boolean candidate needs an exact real realization.
+
+   For an exact geometry route, choose ordered roles p,q,r and a projective u in p-perp. Set v proportional to u×q and w proportional to ||u||²q−(q·u)u. Enforcing w⊥r gives the homogeneous binary quadratic
+
+       (q·r)||u||² − (q·u)(r·u) = 0,    p·u = 0.
+
+   Use a rational basis of p-perp. This quadratic is nonzero for distinct anchors. The projections q′,r′ onto that plane are nonzero, and the symmetric part of q′r′ᵀ has eigenvalue gap ||q′|| ||r′||. It cannot be a scalar multiple of the identity. Enumerate both real projective roots when distinct, a double root once, and the direction at infinity of an affine chart. Use exact rational or quadratic-algebraic arithmetic. Check every reconstructed direction against all 49 alphabet rays, projective coincidences, and every induced orthogonal pair and triple. If quotients are taken, record the relabeling or prove its action preserves the entire instance.
+
+   Two tests for your implementation, in coordinates u=(0,s,h). With p=(1,0,0), q=(1,−1,0), r=(1,2,1), the equation is s²+sh−h²=0. For either root t=(1±√5)/2 take u=(0,1,t), v=(t,t,−1), w=(−t−2,t+1,−t). The rays form a genuine all-weak triple with respective unique alphabet neighbors p,q,r. With p=(1,0,0), q=(1,1,1), r=(1,−1,1), the equation is 2s²=0. The double root [s:h]=[0:1] must be found and then discarded because u belongs to P.
+
+How to certify an answer
+
+A candidate S has the three exterior rays and at most 27 alphabet rays. The full host already contains a known 31-ray obstruction inside P, so encode the selection budget explicitly. You may force each weak outsider's unique anchor to be selected when invoking criticality. Account for those forced alphabet rays within the 27.
+
+For an exclusion, one working method is to build a collection of explicit colorings on hosts with sets D of alphabet rays omitted. Every uncolorable selected set must hit every D, because a coloring restricts to each subset. Prove exactly that no eligible set of at most 27 alphabet rays can hit all the cuts. To find cuts, take a candidate hitting set, try to color it together with the outsiders, enlarge a colorable subset while preserving colorability, and record the complement and coloring. Reuse cuts across symmetry classes only after checking the transported coloring. For the all-weak shortcut, the same method can operate directly on alphabet rays with the extra anchor condition. Test each surviving hitting set for uncolorability before treating it as a witness. A different proof method is welcome if its coverage is independently replayable.
+
+For a witness, supply exact coordinates, an uncolorability proof for the clauses reconstructed from those coordinates, and an explicit valid coloring for each single-ray deletion. Check distinctness, the total size, the count of exactly three exterior rays and their anchor sets. If minimization drops an outsider, reconcile that result against Soga's ≤2-outsider theorem. When using the optional official witness checker, report its verdict and any limitations of its coordinate format alongside the exact mathematical checks.
+
+What to deliver
+
+Provide a short theorem and proof, reproducible search code, the certificate data, and one command for a fresh offline verification. Make the verifier reconstruct the alphabet, incidence rules, and case coverage independently of the search choices. Provide a small ledger with the raw case counts, symmetry representatives or a proved reduction, certificates checked, and any unresolved instances. Verify the two algebraic tests if using the root solver. Preserve exact arithmetic in the final evidence and record versions and runtimes. If time expires, give the strongest certified statement reached and a resumable list of the remaining cases.
+
+For a full exclusion, spell out the corollary for every frame. Given a hypothetical ≤30-ray KS set with at most three outsiders, choose an inclusion-minimal uncolorable subset in that frame. Soga excludes zero through two outsiders, and your completed proof would exclude exactly three. A restricted exclusion gives this structural information while leaving the global 25–31 gap open.
+
+Sources and provenance
+
+• Physics Commons PC-322, the unrestricted question
+  https://openrsi.foundation/openrsi-physics/#commons/p/PC-322
+• Li and Ganesh, lower bound of 25 in real three-space
+  https://arxiv.org/abs/2611.35799
+• Arends, §7.3, coordinates for the Conway–Kochen 31-ray construction. Arends uses the complementary 0/1 convention.
+  https://www.cs.ox.ac.uk/people/joel.ouaknine/download/arends09.pdf
+• Yohtaro Soga's Commons submission, official witness replay, and acceptance
+  https://github.com/OpenRSI-Foundation/physics-commons/issues/126
+  https://github.com/OpenRSI-Foundation/physics-commons/issues/126#issuecomment-7377859989
+  https://github.com/OpenRSI-Foundation/physics-commons/issues/126#issuecomment-7403800436
+• Predecessor proof, code, and ≤30 seed at the revision included in soga-pc322/. The upstream README identifies the text and data as CC BY 4.0 and the Python code as Apache 2.0. The predecessor files are supplied unchanged.
+  https://github.com/gawakkyu0603-bit/physics/blob/652bed2543b5dbb5fe497d2faaa3afa05ea758ab/OpenRSI-Physics/physics-commons-pc322/proof.md
+  https://github.com/gawakkyu0603-bit/physics/tree/652bed2543b5dbb5fe497d2faaa3afa05ea758ab/OpenRSI-Physics/physics-commons-pc322
+  https://raw.githubusercontent.com/gawakkyu0603-bit/physics/652bed2543b5dbb5fe497d2faaa3afa05ea758ab/OpenRSI-Physics/physics-commons-pc322/pair-30.json
+• The original three-anchored pilot is bundled locally in kochen-specker-three-outsiders/README.txt, verify.py, host-1.json and host-2.json. Its verifier runs offline. It has not undergone external review.
+• Official construction checker, pinned task package (access may require a Hugging Face account)
+  https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/d7cc5a3a65a28bb5ae9d34a018a42f370c3436a9/tasks/PC-000322

@@ -1,0 +1,32 @@
+============================================================================
+PC-322 THREE-OUTSIDER COMPLETE OFFLINE VERIFICATION
+Python 3.13.11 (arm64, Darwin)
+============================================================================
+[OK] Alphabet & Symmetries: |P|=49, |G|=24 (verified orthogonal & P-preserving), |C|=300 (cross-product & height-8 scan agree; 0 isolated critical rays).
+[OK] Predecessor (<=2 outsiders, |S|<=30): 0 one-outsider, 24 two-outsider pairs (1 orbit); pair-30.json 129 cuts, 16236 hitting states [0.06s].
+[OK] Case 0 (3 anchored): 1332 wedges -> 48 eligible -> 2 orbits [0.04s]:
+       host-1.json          orbit=24 edges=148 triads=28 cuts=455 states=206 ext=[(1, -4, -2), (2, -1, 3), (5, -2, -4)]
+       host-2.json          orbit=24 edges=148 triads=28 cuts=451 states=207 ext=[(1, -4, -2), (2, -1, 3), (5, 4, -2)]
+[OK] Case 1 (exterior path, 1 weak): 44850 pairs in C (468 perp, 44382 non-perp) -> 0 survivors [0.16s]:
+       rejected (no_complete_triple_in_host): 8676
+       rejected (u_in_P): 5310
+       rejected (|A(u)|=0 (deg(u)=2)): 29064
+       rejected (|A(u)|>=2 (anchored, in Case 0)): 1332
+[OK] Case 2 (mixed-anchoring triad): 14700 (v,p) pairs -> 456 hits -> 228 triples -> 10 orbits (weak split {1: 3, 2: 7}) [0.26s]:
+       case2-host-01.json   orbit=24 weak=1 |A|=(1, 3, 2) edges=147 triads=27 cuts=457 states=209 ext=[(0, 1, -3), (2, -3, -1), (5, 3, 1)]
+       case2-host-02.json   orbit=24 weak=1 |A|=(1, 2, 2) edges=146 triads=27 cuts=473 states=210 ext=[(0, 1, -3), (4, -3, -1), (5, 6, 2)]
+       case2-host-03.json   orbit=12 weak=1 |A|=(1, 2, 2) edges=146 triads=27 cuts=473 states=210 ext=[(0, 3, -4), (5, -4, -3), (5, 4, 3)]
+       case2-host-04.json   orbit=24 weak=2 |A|=(1, 2, 1) edges=145 triads=28 cuts=467 states=202 ext=[(1, -12, -5), (1, -2, 5), (7, 1, -1)]
+       case2-host-05.json   orbit=24 weak=2 |A|=(1, 1, 2) edges=145 triads=27 cuts=472 states=206 ext=[(1, -11, -2), (5, -1, 8), (5, 1, -3)]
+       case2-host-06.json   orbit=24 weak=2 |A|=(1, 2, 1) edges=145 triads=27 cuts=465 states=215 ext=[(1, -10, -5), (5, -1, 3), (5, 4, -7)]
+       case2-host-07.json   orbit=24 weak=2 |A|=(1, 2, 1) edges=145 triads=28 cuts=469 states=206 ext=[(1, -7, -2), (1, -1, 4), (5, 1, -1)]
+       case2-host-08.json   orbit=24 weak=2 |A|=(1, 1, 2) edges=145 triads=28 cuts=469 states=206 ext=[(1, -5, -5), (5, -8, 9), (5, 2, -1)]
+       case2-host-09.json   orbit=24 weak=2 |A|=(1, 1, 3) edges=146 triads=27 cuts=468 states=206 ext=[(1, -4, -4), (4, -5, 6), (4, 2, -1)]
+       case2-host-10.json   orbit=24 weak=2 |A|=(3, 1, 1) edges=146 triads=27 cuts=463 states=250 ext=[(1, -4, -2), (2, -2, 5), (8, 3, -2)]
+[OK] Case 3 (all-weak triad, Boolean shortcut): 18424 triples in P -> 12596 pairwise non-orthogonal -> 596 orbits; case3-alphabet-cuts.json (816 colorings, 477 cuts) excludes ALL 596/596 (applicable cuts 322..474, max states=209, total states=40067) [2.40s].
+[OK] Case 3 (exact Q(sqrt(d)) algebraic verification): Test 1 (s^2+sh-h^2=0, Q(sqrt(5))) PASSED, Test 2 (2s^2=0 double root in P) PASSED; exact census: 205/596 realizable anchor orbits, 335 triad G-orbits, 7832 fixed-frame all-weak triads (33 rational + 344 quadratic-irrational on reps) [0.40s].
+============================================================================
+ALL CHECKS PASSED IN 3.32s. UNRESOLVED INSTANCES: 0.
+THEOREM VERIFIED: No vertex-critical real KS set of <=30 rays has exactly 3 outsiders relative to P.
+COROLLARY VERIFIED: Every real KS set of <=30 rays has >=4 outsiders relative to every orthogonal image of P.
+============================================================================
