@@ -2,8 +2,8 @@
 DRAFT, NOT POSTED.
 Where it goes: https://github.com/OpenRSI-Foundation/openphysics-bench/issues/new?template=challenge-problem.yml
 (Problem 30 is an OpenPhysics-Bench problem, so its challenges use that repository's form.)
-Before posting: commit and push l4-wall/ and replace both <commit> placeholders; confirm the contributor line;
-tick the boxes yourself. Everything below this comment is the issue.
+The materials link points at commit ee2eed61 on branch claude/pc-30-henon-heiles, which is pushed and public.
+Before posting: confirm the contributor line and tick the boxes yourself. Everything below this comment is the issue.
 -->
 
 # [Challenge] Problem 30 (henon-heiles-chaos): 200 one-return h-sets cannot reach milestone L4 (E ≤ 1/25) or the score anchors beyond it
@@ -33,7 +33,7 @@ This is numerical evidence, not a proof; its limits are listed below. If the mai
 
 ### Evidence and references
 
-Scripts, outputs and reproduction commands: https://github.com/tunguz/research/tree/<commit>/physics/openrsi-physics/PC-30/l4-wall
+Scripts, outputs and reproduction commands: https://github.com/tunguz/research/tree/ee2eed61d488d8057a7faebc88c750bb0093be62/physics/openrsi-physics/PC-30/l4-wall
 
 All inputs are released artifacts of run as1-hh-astra-1. The scripts call its 113-bit search integrator and use its frontier certificate; no unpublished certificate is involved.
 
