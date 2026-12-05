@@ -1,0 +1,21 @@
+completed 100 / 1200 wall 1
+completed 200 / 1200 wall 1
+completed 300 / 1200 wall 5
+completed 400 / 1200 wall 7
+completed 500 / 1200 wall 10
+completed 600 / 1200 wall 13
+completed 700 / 1200 wall 16
+failed (185, 'T', 187, 'edge T of N185 near t=0.349284: image enclosure not resolved at maximal bisection depth (a in [-1.002,-1], b in [1,1])')
+completed 800 / 1200 wall 19
+completed 900 / 1200 wall 23
+failed (190, 'B', 191, 'edge B of N190 near t=0.999674: image enclosure not resolved at maximal bisection depth (a in [0.9994,1], b in [-1,-1])')
+completed 1000 / 1200 wall 27
+completed 1100 / 1200 wall 30
+completed 1200 / 1200 wall 34
+native task screen 1200 failures 2 wall 34
+Traceback (most recent call last):
+  File "/private/var/folders/wq/4k4hnrn52rg8cbfp79czvg400000gn/T/hh-native-4_ntzl1v/search/validate_screen.py", line 31, in <module>
+    audit(a.cert,a.tasks)
+  File "/private/var/folders/wq/4k4hnrn52rg8cbfp79czvg400000gn/T/hh-native-4_ntzl1v/search/validate_screen.py", line 22, in audit
+    if not entry[0]:raise ValueError((i,j,tag,entry[2]))
+ValueError: (185, 187, 'T', 'edge T of N185 near t=0.349284: image enclosure not resolved at maximal bisection depth (a in [-1.002,-1], b in [1,1])')

@@ -1,0 +1,23 @@
+completed 100 / 1200 wall 1
+completed 200 / 1200 wall 1
+completed 300 / 1200 wall 3
+completed 400 / 1200 wall 5
+completed 500 / 1200 wall 6
+failed (186, 'R', 187, 'edge R of N186 near t=-0.666667: image point lies in the forbidden region of N187 (a~-1, b~-0.7753)')
+failed (185, 'R', 186, 'edge R of N185 near t=-0.666667: image point lies in the forbidden region of N186 (a~-1, b~-0.8777)')
+failed (181, 'R', 182, 'edge R of N181 near t=0.166667: image point lies in the forbidden region of N182 (a~-1, b~0.1667)')
+completed 600 / 1200 wall 8
+completed 700 / 1200 wall 10
+completed 800 / 1200 wall 12
+completed 900 / 1200 wall 14
+completed 1000 / 1200 wall 15
+failed (190, 'B', 191, 'edge B of N190 near t=0.0152995: image enclosure not resolved at maximal bisection depth (a in [0.01497,0.01562], b in [-1,-1])')
+completed 1100 / 1200 wall 17
+completed 1200 / 1200 wall 19
+native task screen 1200 failures 4 wall 19
+Traceback (most recent call last):
+  File "/private/var/folders/wq/4k4hnrn52rg8cbfp79czvg400000gn/T/hh-native-7e2wgtau/search/validate_screen.py", line 31, in <module>
+    audit(a.cert,a.tasks)
+  File "/private/var/folders/wq/4k4hnrn52rg8cbfp79czvg400000gn/T/hh-native-7e2wgtau/search/validate_screen.py", line 22, in audit
+    if not entry[0]:raise ValueError((i,j,tag,entry[2]))
+ValueError: (181, 182, 'R', 'edge R of N181 near t=0.166667: image point lies in the forbidden region of N182 (a~-1, b~0.1667)')

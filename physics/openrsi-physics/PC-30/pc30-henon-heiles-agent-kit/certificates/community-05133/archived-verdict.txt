@@ -1,0 +1,13 @@
+Official henon-heiles-chaos checker (tests/check.py, unchanged, SHA-256 b298d6cf4bb78883f90d2257798184f40b63784525f1d75853698fc309eafc16; standard library only), run 2026-12-03 14:51:44 MST on Windows 11, Python 3.11.9, one worker, low priority
+
+Command (run in a fresh copy of the task's tests/ folder):
+RSI_CHECK_WORKERS=1 HH_CHECK_ALL=1 python -I check.py <submission dir>
+Input: certificate.json, SHA-256 14d0f7546f9ef3eb408a9ceccf6d0b71b08b859cc8d2bae971583ed9f2cfd971
+
+{"valid": true, "level": "A", "milestone": "L3", "score": 49.9237, "message": "all 201 covering relations verified at E = 5133/100000 (= 0.05133000); covering graph has an irreducible component of 200 h-sets with spectral radius >= 1.019079, so the Poincare map has topological entropy >= 0.018899; 8486 segment integrations, 581s; records: built-in copy (no organiser records file)", "certified_E": "5133/100000", "records_version": "d97901d18c0e", "segment_integrations": 8486, "work_units": 794500000000.0, "seconds": 581.5, "entropy_lower_bound": 0.018899}
+
+VERDICT: {"valid": true, "level": "A", "milestone": "L3", "score": 49.9237, "message": "all 201 covering relations verified at E = 5133/100000 (= 0.05133000); covering graph has an irreducible component of 200 h-sets with spectral radius >= 1.019079, so the Poincare map has topological entropy >= 0.018899; 8486 segment integrations, 581s; records: built-in copy (no organiser records file)", "certified_E": "5133/100000", "records_version": "d97901d18c0e", "segment_integrations": 8486, "work_units": 794500000000.0, "seconds": 581.5, "entropy_lower_bound": 0.018899}
+
+exit code 0, wall time 582 s
+
+An earlier official check of the same file (same SHA-256) at 14:43 MST gave the same verdict in 595.3 s.

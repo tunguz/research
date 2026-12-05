@@ -1,0 +1,22 @@
+completed 100 / 1200 wall 1
+completed 200 / 1200 wall 1
+completed 300 / 1200 wall 4
+failed (192, 'L', 193, 'edge L of N192 near t=-0.5: image point lies in the forbidden region of N193 (a~1, b~-0.5006)')
+failed (193, 'L', 194, 'edge L of N193 near t=-0.5: image point lies in the forbidden region of N194 (a~1, b~-0.5)')
+completed 400 / 1200 wall 6
+completed 500 / 1200 wall 9
+failed (180, 'R', 181, 'edge R of N180 near t=0.5: image point lies in the forbidden region of N181 (a~-1, b~0.5)')
+completed 600 / 1200 wall 12
+completed 700 / 1200 wall 14
+completed 800 / 1200 wall 17
+completed 900 / 1200 wall 20
+completed 1000 / 1200 wall 23
+completed 1100 / 1200 wall 26
+completed 1200 / 1200 wall 29
+native task screen 1200 failures 3 wall 29
+Traceback (most recent call last):
+  File "/private/var/folders/wq/4k4hnrn52rg8cbfp79czvg400000gn/T/hh-native-p8uri0be/search/validate_screen.py", line 31, in <module>
+    audit(a.cert,a.tasks)
+  File "/private/var/folders/wq/4k4hnrn52rg8cbfp79czvg400000gn/T/hh-native-p8uri0be/search/validate_screen.py", line 22, in audit
+    if not entry[0]:raise ValueError((i,j,tag,entry[2]))
+ValueError: (180, 181, 'R', 'edge R of N180 near t=0.5: image point lies in the forbidden region of N181 (a~-1, b~0.5)')

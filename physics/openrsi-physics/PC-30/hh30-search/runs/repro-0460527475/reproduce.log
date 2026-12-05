@@ -1,0 +1,35 @@
+Optimized phases for E=0.0460527475: [ 0.09674529 -0.30184873  0.30140939 -0.09833323], predicted min ratio=1.000199
+arc 0 phase 0.09674529248074544 gap [-2.63274592e-14  2.74627574e-14] projection 2.263469537666833e-32
+arc 0 phase -0.3018487316421875 gap [ 4.25884159e-14 -4.44249225e-14] projection 2.54193803797723e-32
+arc 1 phase 0.301409387915167 gap [ 4.98646780e-14 -2.91112546e-14] projection 1.7276409391097537e-31
+arc 1 phase -0.09833322836104852 gap [-3.11330045e-14  1.81756076e-14] projection -1.306019332058731e-32
+Action capacity: [[0.00321676 0.00278293]
+ [0.00733035 0.01456869]]
+Arc 0 SLSQP 0 (120): rel=[0.99875215 0.99875215] min_g=1.560e-07
+Arc 0 SLSQP 1 (120): rel=[0.99875215 0.99875215] min_g=2.000e-07
+Arc 0 SLSQP 2 (120): rel=[0.99875211 0.99875211] min_g=1.833e-07
+Arc 0 SLSQP 3 (120): rel=[0.99875208 0.99875208] min_g=1.983e-07
+Arc 0 SLSQP 4 (120): rel=[0.99875208 0.99875208] min_g=2.000e-07
+Arc 0 final modeled cost=[0.0032127  0.00277942], avail=[0.00321676 0.00278293], ratio=[1.00126488 1.00126469]
+Arc 1 SLSQP 0 (120): rel=[0.99869891 0.99869891] min_g=1.556e-07
+Arc 1 SLSQP 1 (65): rel=[0.99869634 0.99869634] min_g=1.998e-07
+Arc 1 SLSQP 2 (79): rel=[0.9986958 0.9986958] min_g=2.000e-07
+Arc 1 SLSQP 3 (120): rel=[0.99869575 0.99869575] min_g=2.000e-07
+Arc 1 SLSQP 4 (120): rel=[0.99869575 0.99869575] min_g=1.944e-07
+Arc 1 final modeled cost=[0.00732066 0.01454943], avail=[0.00733035 0.01456869], ratio=[1.00132339 1.00132394]
+measured cost [[0.00321582 0.00278211]
+ [0.00732847 0.01456493]] available [[0.00321676 0.00278293]
+ [0.00733035 0.01456869]] budget [[0.00321585 0.00278214]
+ [0.00732854 0.01456508]] ratio [[1.00029412 1.00029542]
+ [1.00025707 1.00025836]]
+arc 0 corner 1: avail=0.00321676 cost=0.00321585 factor=1.00000000
+arc 0 corner -1: avail=0.00278293 cost=0.00278214 factor=1.00000000
+arc 1 corner 1: avail=0.00733035 cost=0.00732854 factor=1.00000000
+arc 1 corner -1: avail=0.01456869 cost=0.01456508 factor=1.00000000
+fitted EXACT saddle 0 exact_min 2.4503705383865184e-10 grid 240 cuts 13 16
+fitted EXACT saddle 1 exact_min 1.3765227526248508e-09 grid 16 cuts 11 15
+corner checks 0 failures [] sum subdivisions 31053
+Wrote corner-screened candidate to runs/repro-0460527475/candidate/certificate.json
+SHA-256 00d016e2f61306ae7e705a5115a2d883e1c220db3a8244190cae824df05ceb78
+MATCH: byte-identical to the stock-verified submission/certificate.json
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 =1     12  150.96s user 1.41s system 101% cpu 2:30.08 total

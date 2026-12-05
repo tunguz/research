@@ -1,0 +1,11 @@
+# Other published Hénon–Heiles submissions
+
+The pinned OpenPhysics Bench index lists 24 final runs for `henon-heiles-chaos`. The organizer accepted 20 and rejected four. This directory contains the organizer's metrics for all 24 and the final certificate for each of the 19 accepted runs besides the frontier. The frontier certificate appears in the main kit. Each entry in `index.json` gives the status, source URL and SHA-256 of its metrics. Accepted entries also give the exact energy, workspace and certificate digests, and the archive member containing the certificate. Each extracted energy was checked against the corresponding stock verdict as an exact rational. The timings below were recorded by the organizer. [Pinned complete run index](https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-trajectories-main/blob/785c860695263a144e9456e248a73a1d5ea43250/runs.jsonl)
+
+- **Fast stock smoke test.** `glm1-hh-glm-1` certifies 2837/20000 with 22 windows, 23 coverings and 924 integrations in 7.8 s. `hy2-hh-hy4-1` is a five-window example at 133/1000 with seven coverings in 10.9 s.
+- **Alternative graph.** `m2-hh-codex-2` certifies 1603/31250 = 0.051296 using 200 windows. Its branching window N0 admits returns of lengths 1 and 200. The stock checker recorded an entropy lower bound of 0.018899 and finished in 244.3 s. Its short loop provides a comparison for attempts to change the return itinerary.
+- **Nearest competing final result.** `m3-hh-codex-3` certifies 202401/4000000 = 0.05060025 using 200 windows, 201 coverings and 3,178 integrations in 131.0 s. The branching window H98 admits returns of lengths 199 and 200. Across the 24 final submissions the lowest accepted energy remains 1151319/25000000 = 0.04605276.
+
+Replay an accepted witness by giving its run directory, containing `certificate.json`, to the same stock `check.py` used for the frontier certificate. The specialized native screening kernel requires 96-bit fixed point, time order 24 and Taylor-model degree 2. Use the stock checker directly for witnesses with other settings.
+
+The source archive paths, raw-byte SHA-256 values, and links for this download are in `index.json`. OpenPhysics Bench's trajectory terms and canary are retained in `UPSTREAM_TERMS.md`.

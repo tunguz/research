@@ -1,0 +1,16 @@
+# Local Python environment and downloaded Boost headers. Recreate them by following
+# pc30-henon-heiles-agent-kit/continuation/README.md.
+hh30-search/.venv/
+hh30-search/vendor/
+
+# Locally compiled kernels. Rebuild them from the .c and .cpp sources beside them.
+*.so
+
+# The official checker comes from a gated dataset and stays out of the repository.
+# Download it with Hugging Face access as described in pc30-replay.txt.
+# hh30-search/check.py is a symlink to that download.
+private-bench/
+hh30-search/check.py
+
+# Byte-identical archive of the unpacked pc30-henon-heiles-agent-kit/ folder.
+pc30-henon-heiles-agent-kit.zip

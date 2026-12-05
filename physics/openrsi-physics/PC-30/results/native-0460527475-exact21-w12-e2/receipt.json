@@ -1,0 +1,32 @@
+{
+  "mode": "full",
+  "certificate_sha256": "34db11a44429d61f70d6611a5c8397c10ba87a091c4ab0a4588d2b87801c6814",
+  "checker_sha256": "b298d6cf4bb78883f90d2257798184f40b63784525f1d75853698fc309eafc16",
+  "certificate": "/Users/tunguz/Research/physics/openrsi-physics/PC-30/hh30-search/runs/0.0460527475-exact21-w12-e2/candidate/certificate.json",
+  "checker": "/Users/tunguz/Research/physics/openrsi-physics/PC-30/private-bench/tasks/henon-heiles-chaos/tests/check.py",
+  "workers": 16,
+  "compile_command": [
+    "clang",
+    "-Xclang",
+    "-fexperimental-max-bitint-width=256",
+    "-std=c2x",
+    "-O3",
+    "-fPIC",
+    "-shared",
+    "fixed96.c",
+    "-o",
+    "fixed96.so"
+  ],
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "validate_screen.py",
+    "/var/folders/wq/4k4hnrn52rg8cbfp79czvg400000gn/T/hh-native-e19ftolt/certificate",
+    "/Users/tunguz/Research/physics/openrsi-physics/PC-30/results/native-0460527475-exact21-w12-e2/tasks.json",
+    "--run",
+    "--workers",
+    "16"
+  ],
+  "seconds": 38.95,
+  "exit_code": 1,
+  "success": false
+}
