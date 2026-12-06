@@ -1,0 +1,33 @@
+PC-1816 · Search for Bob measurements, and test candidate games
+
+These tools fix the maximally entangled qutrit pair and Cabello's five Alice measurements in ../projective/control-game.json. Bob's labels use the complex number field Q(i√3). The anti-conjugation in maximally entangled steering is handled by the pinned projective audit. The full strategy test uses all 243 deterministic Alice assignments and exact rational matrix arithmetic. Run the commands below from the kit root; each output path must be new.
+
+Fast exact tests (Python 3.9+, standard library)
+
+    python3 primal/povm_search.py merge-test
+    python3 primal/povm_search.py four-census
+    python3 primal/povm_search.py assemble --keep 0 1 2 3 4 5 6 7 8 --count 9
+
+The merge test rules out all 36 ways to keep seven original Bob settings and replace the other two by a single arbitrary POVM. After leaving out two settings, 18 pairs leave 16 live Alice words, nine pairs leave 20, and nine pairs leave 29. A replacement must kill every remaining word. Each ray of each refined outcome therefore lies in a plane perpendicular to at least one selected Alice ray of every live word. An outcome orthogonal to two distinct Alice rays belongs to the finite set D of 69 pair-perpendicular directions. If an outcome is orthogonal to a single Alice ray, that ray must occur in every live word. None of these 36 residual collections has a common Alice ray. Among D, 27 pairs have no allowed direction, and the other nine pairs each admit a single direction. Completeness (the sum of effects equals I) then fails for all 36 cases. This elementary test uses every possible complex orientation and allows general Bob POVMs.
+
+The four-ray census separately tests every positive four-outcome frame whose four rank-one directions are distinct members of D. It finds 291 positive complete frames. Of these, 96 eliminate zero Alice words, 72 eliminate nine, 120 eliminate eighteen and three eliminate 48. None eliminates any of the 72 private words. The included four-ray-example.json is one nonprojective frame eliminating 48 words. The following eight-setting trial leaves 16 surviving deterministic Alice assignments and exits with status 1:
+
+    python3 primal/povm_search.py assemble --keep 1 2 3 4 5 6 7 --add primal/four-ray-example.json
+
+Census method. For a four-ray frame with weights w_i>0, form a 3×4 matrix F from sqrt(w_i)v_i. Completeness is FF*=I; G=F*F is a rank-three orthogonal projector and I-G has rank one. Consequently the three products |<v1,v2>|² |<v3,v4>|², |<v1,v3>|² |<v2,v4>|², and |<v1,v4>|² |<v2,v3>|² agree. If one is zero, a zero row of the rank-one complementary projector forces one vector to be orthogonal to all three others. These necessary filters leave 14,139 of 864,501 four-element subsets. For each, set U_i=v_i v_i*. Solve the linear normal equations Tr(U_i U_j) w_j = Tr(U_i) (sum on j). Keep exact positive solutions with squared Hilbert–Schmidt residual Tr[(I-Σw_iU_i)²] = 3−Σ w_i Tr(U_i) = 0. Four distinct spanning rays have linearly independent projectors: taking three independent rays as coordinate columns, the fourth must introduce a nonzero off-diagonal entry, else it duplicates one of the three rays. Thus no realizable four-ray support is skipped by the nonsingular solver. Each word exclusion is then checked by exact orthogonality. This enumeration concerns four rays from D only.
+
+Constructive LP search (also requires NumPy and SciPy)
+
+    python3 primal/povm_search.py fit --original 0 --output setting0.json
+    python3 primal/povm_search.py assemble --keep 1 2 3 4 5 6 7 8 --count 9 --add setting0.json --output game.json
+    python3 primal/povm_search.py fit --words 00000 00001 --plane-search --output two-words.json
+
+The first two commands rebuild a nine-setting positive control. The third normally finds an explicit measurement that simultaneously eliminates two specified deterministic assignments. Each digit gives Alice's output (0,1,2) in the input's order, with settings in control-game order. Use --omit i j to ask for the single setting needed after dropping originals i and j. --seed chooses an objective for the numerical LP. --rays reads optional exact orientations as a JSON list of triples of integer pairs (x,y), representing x+i√3 y. --plane-search augments the candidate dictionary in each eligible continuously varying plane, using additional exact rational directions. Failure of this finite or floating search is inconclusive. Successful fits pass exact rational reconstruction, an identity test for the effect sum and a direct recomputation of the eliminated words.
+
+assemble reads new measurements from --add, retains original settings named by --keep, then demands the requested total count (default eight). It verifies that each effect has positive weight, each setting sums to I, and every classical assignment is excluded. On a failed game it prints a surviving Alice assignment, exits 1 and leaves the proposed output path untouched. On a perfect support game it emits game.json in the same schema as the published control when --output is specified. The external acceptance test is the official PC-1816 checker. The fixed-state construction search supports compatible real and imaginary Q(i√3) coefficients; the kit's dual proof uses full complex subspaces.
+
+For a different Alice construction the published replay's read_game hash and its geometry are intentionally specific to Cabello. Supply and validate new geometry separately; changing that pin alone does not establish the new input's physical validity.
+
+Open project and paper
+https://openrsi.foundation/openrsi-physics/#commons/p/PC-1816
+https://arxiv.org/abs/2508.07335

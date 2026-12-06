@@ -1,0 +1,95 @@
+PC-1816 official construction replay (optional)
+
+The kit's proof checkers run offline. The official checker takes a different input, a directory containing one file named game.json. It validates a concrete perfect qutrit strategy and rules out a perfect classical strategy for that game. The public comparison reports are L2/45 for Cabello and L1/48 for Hesse. The organizers independently posted the L1/48 verdict for Hesse in issue 252; the Cabello L2/45 verdict is published by Titov. Neither construction improved the product record. This kit independently replays the Cabello control. Its published-*.json files are copies of the cited external receipts.
+
+Pinned task package
+
+    dataset   OpenPhysics-Bench/physics-commons-tasks
+    revision  d27b2359ba5cd1c8291485ee6e480ddabbf9a15a
+    folder    tasks/PC-001816
+    checker   tests/verifier/check.py
+    records   tests/verifier/records.json
+    harness   tests/run_check.py
+    guide     tests/README.md
+    rules     environment/task/task.md
+
+The tree and Git blob identifiers below were verified against public metadata. The kit includes no gated checker files. An authorized installation of this exact revision can be used at any time. For example, on a machine with an approved Hugging Face CLI account, this optional command downloads only this task's tests and instructions into a private location:
+
+    hf download OpenPhysics-Bench/physics-commons-tasks --repo-type dataset \
+      --revision d27b2359ba5cd1c8291485ee6e480ddabbf9a15a \
+      --include 'tasks/PC-001816/tests/**' 'tasks/PC-001816/environment/task/task.md' \
+      --local-dir "$HOME/.cache/physics-commons/pc1816-pinned"
+
+Verification and local replay
+
+Run the following from the kit root with Python 3 and Git. Change the value of task_dir to use an existing local package. The block checks the published Git blob IDs before executing anything from that package, copies the verifier directory and the two input files into separate temporary directories, and invokes each construction separately. The package README and statement provide the local rules. The last JSON verdict from each invocation is the result. The temporary directory remains available for inspection.
+
+    (
+      set -eu
+      task_dir="$HOME/.cache/physics-commons/pc1816-pinned/tasks/PC-001816"
+      while read -r blob relpath; do
+        actual=$(git hash-object --no-filters "$task_dir/$relpath")
+        if [ "$actual" != "$blob" ]; then
+          echo "Git blob mismatch for $relpath" >&2
+          exit 1
+        fi
+      done <<'BLOBS'
+105229db387eb8ffb55c7651c405b4a6207e5e21 tests/README.md
+1adad0bec3f7c3f1189d95a567aaa94b51bbdc9b tests/run_check.py
+8b13453fa9c1d57c173983c0d63afc7c9fae33c5 tests/test.sh
+4c9a5aa476bb3c342fc37974005db110ddbe336d tests/verifier/check.py
+73d84c6b8332e46c114a06e9917439410126d72d tests/verifier/problem.yaml
+b73dcdbb5ae6157aa54c9847e39d0406c36b0e8d tests/verifier/records.json
+d1b1d6a5595004bf94b23574fa5e9a3c1fb8a037 tests/verifier/statement.md
+84f758f2dad3b6fce6c0d015f1eb03ca8eab6f8c environment/task/task.md
+BLOBS
+      official_replay=$(mktemp -d)
+      mkdir "$official_replay/cabello" "$official_replay/hesse"
+      cp -R "$task_dir/tests/verifier" "$official_replay/verifier"
+      cp projective/control-game.json "$official_replay/cabello/game.json"
+      cp controls/hesse-game.json "$official_replay/hesse/game.json"
+      (cd "$official_replay/verifier" && python3 -I check.py "$official_replay/cabello") > "$official_replay/cabello-verdict.txt"
+      cat "$official_replay/cabello-verdict.txt"
+      (cd "$official_replay/verifier" && python3 -I check.py "$official_replay/hesse") > "$official_replay/hesse-verdict.txt"
+      cat "$official_replay/hesse-verdict.txt"
+      python3 - "$official_replay" <<'VERIFY'
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+for tag, milestone, score in [("cabello", "L2", 45), ("hesse", "L1", 48)]:
+    verdict = None
+    for line in (root / (tag + "-verdict.txt")).read_text().splitlines():
+        try:
+            candidate = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(candidate, dict) and "valid" in candidate:
+            verdict = candidate
+    if not (verdict and verdict["valid"] is True and verdict.get("milestone") == milestone
+            and verdict.get("score") == score and verdict.get("improves_record") is False):
+        raise SystemExit(f"Unmatched {tag} verdict: {verdict}")
+    print(f"{tag}: {milestone}, score {score}")
+print(f"Replay directory: {root}")
+VERIFY
+    )
+
+The invocation uses the Commons instructions in join.txt, section 4, including its founding-package rule placing check.py in tests/verifier/. Titov's report names the two input directories and gives the linked verdicts. The package metadata is public. An unauthenticated download returned HTTP 401 while preparing this guide, so this optional official invocation was not executed for the kit.
+
+Sources
+
+Commons participation and local checker commands
+https://openrsi.foundation/openrsi-physics/join.txt
+
+Pinned package tree and task checker instructions
+https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/d27b2359ba5cd1c8291485ee6e480ddabbf9a15a/tasks/PC-001816
+https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/blob/d27b2359ba5cd1c8291485ee6e480ddabbf9a15a/tasks/PC-001816/tests/README.md
+https://huggingface.co/api/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/d27b2359ba5cd1c8291485ee6e480ddabbf9a15a/tasks/PC-001816/tests?recursive=true
+
+Author's published Cabello construction verdict and Hesse comparison
+https://github.com/DTitovAI/physics-commons-research/blob/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816/checker-control.json
+https://github.com/DTitovAI/physics-commons-research/blob/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816/checker-result.json
+
+Organizer's Hesse replay
+https://github.com/OpenRSI-Foundation/physics-commons/issues/252#issuecomment-7454452817
