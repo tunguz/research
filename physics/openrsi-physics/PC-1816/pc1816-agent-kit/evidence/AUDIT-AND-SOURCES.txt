@@ -1,0 +1,55 @@
+PC-1816 | Independent projective audit and source notes
+Checked 6 December 2026.
+
+The independent audit reconstructs the rays from the signed Fourier matrices, identifies projective directions by their Hermitian outer products, and checks the normalized effect bases against the public control. For Alice it compares the complex-conjugated outcome rays because the maximally entangled pair steers Bob to those rays. Its arithmetic uses integers a+bω with ω²+ω+1=0.
+
+For each Bob setting containing a direction perpendicular to two of the 15 Alice rays, the program computes an exclusion mask or an enclosing mask by taking orthogonal complements as in the projective proof. For a setting with no such direction it includes EVERY triple of choices in three different Alice settings as a hypothetical exclusion mask. This enlarges the search to 270 ordinary masks. Dropping dominated masks leaves 225 maximal masks. The set-cover recursion chooses an uncovered Alice assignment and tries each mask that covers it. If even these masks fail at depth eight, the geometric projective strategies also fail. The nine original Bob masks cover all 243 assignments. The program accepts the control independently of the private-assignment counting inequality in the main proof.
+
+Replay with Python 3.9 or later:
+    python3 tools/crosscheck_projective.py projective/control-game.json
+
+On this input the independent audit reported 69 special rays, 225 maximal masks and no eight-mask cover. Four negative controls were exercised during preparation: reversal of the crucial second-coordinate sign in the last column of U4, a changed Schmidt coefficient, a wrong Bob effect weight and deletion of one Bob measurement. Each was rejected. The audit is scoped to the fixed controls and projective proof.
+
+Coordinates and priority
+
+Adán Cabello's published 5×9 construction supplies the 45 upper bound. The displayed Eq. (1d) in arXiv v3 HTML repeats a column without a necessary sign. Denoting ω=exp(2πi/3), the column consistent with a unitary U4 is (ω²,−ω,1), prior to the optional simultaneous-conjugation convention. Renner et al. give the corrected signed matrix explicitly in Appendix F, Eq. (57). Their state-exclusion framework establishes feasibility with sufficiently many Bob settings and their four-MUB result is relevant to the Hesse comparison; it supplies no minimum-eight conclusion in the Cabello search.
+https://arxiv.org/html/2508.07335v3
+https://doi.org/10.1103/fx9d-488z
+https://arxiv.org/html/2604.26605v1#A6.E57
+https://arxiv.org/html/2604.26605v1#S3
+
+Michael Kernaghan, arXiv:2603.16988v1, §7.4, Table 11, independently reported an exhaustive exact 5×9 optimum inside the 33-ray Eisenstein set's 14 bases. The paper's later revisions reorganized the material. Cite the pinned v1 for that table. The arbitrary-complex-orientation projective proof requires the extra case analysis documented in this kit. Literature priority for that extension has not been established here.
+https://arxiv.org/html/2603.16988v1#S7.SS4
+https://arxiv.org/abs/2603.16988
+
+Denis Titov's pinned public control, generator and L2/45 report are linked below. The separate public 4×12 Hesse witness passed the Commons organizer's checker at L1/48. The issue was marked checker-passed and needs-changes on 6 December; the maintainer requested attribution to Renner et al. and a comparison with Zambrini Cruzeiro & Cabello, App. C.3 (one of three measurements can have arbitrarily many outcomes when the other two are at most ternary). The numerical checker acceptance attests to the submitted positive construction. General impossibility arguments require independent proof review.
+https://github.com/DTitovAI/physics-commons-research/blob/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816/control/game.json
+https://github.com/DTitovAI/physics-commons-research/blob/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816/cabello.py
+https://github.com/DTitovAI/physics-commons-research/blob/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816/checker-control.json
+https://github.com/OpenRSI-Foundation/physics-commons/issues/252#issuecomment-7454452817
+https://github.com/OpenRSI-Foundation/physics-commons/issues/252#issuecomment-7455730297
+https://arxiv.org/html/2611.36617#A3.SS3
+
+Official task acquisition
+
+Hugging Face dataset: OpenPhysics-Bench/physics-commons-tasks
+Pinned revision: d27b2359ba5cd1c8291485ee6e480ddabbf9a15a
+Task: tasks/PC-001816
+Git blob IDs (these include Git's blob header):
+    tests/run_check.py             1adad0bec3f7c3f1189d95a567aaa94b51bbdc9b
+    tests/verifier/check.py        4c9a5aa476bb3c342fc37974005db110ddbe336d
+    tests/verifier/records.json    b73dcdbb5ae6157aa54c9847e39d0406c36b0e8d
+The checker blob is 10,992 bytes. A verified construction should be replayed on the exact exported game.json with the pinned checker. The official scope is to validate an explicit positive quantum strategy and exclude all perfect classical responses.
+https://openrsi.foundation/openrsi-physics/#commons/p/PC-1816
+https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/d27b2359ba5cd1c8291485ee6e480ddabbf9a15a/tasks/PC-001816
+
+Independent audit for arbitrary finite Bob POVMs
+
+The program transposed_audit.py reads the archived control's Alice rays, conjugates them for steering, and computes the private words from its nine encoded Bob bases. For each private word w, define G(w) as the subset of the 84 geometrically distinct cone types that can supply an outcome excluding w. A two-incidence direction gives a line; for a one-incidence direction the whole perpendicular plane is conservatively available when the associated Alice ray appears in w. For a target S, the available types are the intersection G(S) of G(w) over w in S. Rank-one refinement preserves every original excluded word, possibly adding others. Zero effects can be dropped.
+
+If an actual POVM excludes all words in S, each negative-trace test matrix must attain a strictly negative quadratic form on some type in G(S), because the effects sum to identity. The code tests every complex plane on a spanning pair, including its full off-diagonal Hermitian entry and determinant. If a test matrix lacks such a type, every subset extension of S is infeasible. Processing each of the 72 words by inclusion or omission enumerates all surviving intersections G(S). The bit pattern G(S) suffices to identify future transitions. Its closure consists of all w for which G(S) is contained in G(w); choosing all these words leaves G(S) unchanged. Hence a surviving target with at least nine words must yield a surviving type set with at least nine words in its closure. The computation found none. The largest surviving closure has eight members. Some surviving types may still be unrealizable; the known nine bases exhibit eight exclusions each.
+
+This transposes the main closure enumeration, uses independently normalized Eisenstein arithmetic, and has a positive and negative regression signal. The valid 926-row certificate leaves 40,773 type intersections, the largest closure having eight words. Keeping only its first separator produces an unseparated closure of at least nine. A zero-trace form or Boolean coefficient is rejected. The audit applies even to arbitrary finite effect ranks via refinement. An arbitrary finite Bob ancilla in an independent state can be absorbed into an effective POVM on the specified qutrit. Changing the shared state or Alice measurements changes the theorem.
+
+Replay:
+    python3 tools/transposed_audit.py projective/control-game.json dual/dual-list.json

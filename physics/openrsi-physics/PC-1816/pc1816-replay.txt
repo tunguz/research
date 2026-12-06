@@ -1,0 +1,81 @@
+PC-1816 | Replay the fixed-state nine-setting theorem
+
+Start here
+
+Unzip pc1816-agent-kit.zip and enter the pc1816-agent-kit directory, or use the extracted copy next to the ZIP. From that directory run
+
+    python3 replay.py
+
+To save the actual machine-readable outcomes, choose a new file outside the kit:
+
+    python3 replay.py --receipt ../my-pc1816-replay.json
+
+Requires Python 3.9+ with the standard library. Run with assertions enabled. No downloads are needed. replay.py checks each file listed in SHA256SUMS before executing the mathematical checks. The full target-enumeration step can use roughly 150 MiB of RAM. The bundle contains the exact witness, the separators and alternative verification code. There is no need to regenerate a certificate to verify it.
+
+Expected terminal result
+
+    Fixed-state result: minimum 9 Bob settings, including arbitrary finite POVMs.
+
+Breakdown
+
+    python3 projective/verify.py
+      Exact control reconstruction, 243 classical Alice words, nine original Bob bases.
+      Every original excludes 50 words and uniquely excludes eight; the union covers 243.
+      Finds 69 special rays, 14 complete bases in that ray set and projective minimum 9.
+      Argument for continuously variable projective orientations: projective/README.md.
+
+    python3 tools/crosscheck_projective.py projective/control-game.json
+      Reconstructs the signed Fourier bases independently of the JSON transcription.
+      Checks equality up to phases/permutations, then tests a cover relaxation with 225
+      maximal masks. The eight-mask question returns false.
+
+    python3 dual/check_dual.py dual/example-separator.json
+      Worked nine-word target. H=diag(−3,1,1) has trace −1 and is nonnegative on its
+      eight eligible isolated ray types and single eligible whole-plane type.
+
+    python3 dual/check_private_bound.py
+      Returns 72 private words, 69 ray types and 15 plane types. Checks 1,026,802
+      relevant mask intersections with 926 supplied Hermitian matrices. The first
+      matching-matrix rule uses 904 of them. Per-POVM maximum 8; minimum settings 9.
+      The expected JSON (including the 72 pinned word indices) is dual/exact-replay.json.
+
+    python3 tools/crosscheck_general.py
+      Rebuilds the rays directly from the signed Fourier formula, expresses the
+      negative-trace matrices as necessary clauses on Bob's outcome directions, and
+      tests the continuum via the trace and determinant of a plane compression.
+      Reduces to 916 clauses and exhausts 220,577 search states. Returns minimum 9.
+
+    python3 tools/transposed_audit.py projective/control-game.json dual/dual-list.json
+      Starts from the private words and intersects their allowed cone types, pruning
+      sets already separated. Finds 40,773 unseparated intersections with largest
+      closure size 8. These retained intersections are a feasible-support relaxation.
+      Includes a different enumeration from the million-target checker.
+
+    python3 tools/check_effects.py --control --max-settings 9
+      Direct 3×3 rational Hermitian effect-matrix check. All nine settings are valid
+      and zero out of 243 Alice words survive. Removing the last setting leaves eight
+      and yields explicit perfect classical answers. replay.py tests both outcomes,
+      then rejects a deliberately truncated one-matrix impossibility certificate.
+
+Research tools
+
+    python3 primal/povm_search.py merge-test
+    python3 primal/povm_search.py four-census
+
+The merge test rules out all 36 ways to keep seven original bases and replace the other two by an arbitrary single POVM. The census tests every four-element subset of the 69 special lines. There are 291 complete positive four-ray frames, each missing all 72 private words in its exclusion mask. The proof for all complex POVMs is dual/PROOF.txt.
+
+    python3 tools/check_effects.py --write-control /tmp/pc1816-matrix-example.json
+    python3 tools/check_effects.py --effects /tmp/pc1816-matrix-example.json --max-settings 9
+
+To test a new candidate with eight settings change the input path and use --max-settings 8. The local format is {"bob": [[effect, ...], ...]}. Each effect is a Hermitian 3×3 array. Write real entries as integers or rational strings such as "1/3". Write a complex entry as [r,s] for r + i√3 s. The checker verifies all principal minors, removes the possibility of zero outcomes by requiring nonzero effects, checks measurement completeness and exhausts the 243 words. Discard null outcomes before encoding. A failing candidate with valid measurements prints a surviving classical strategy and exits with status 1. Use primal/PRIMAL.txt for the separate exact ray-and-weight representation and the official-format rank-one game exporter.
+
+Optional rediscovery with numerical software
+
+    python3 dual/generate_duals.py /tmp/pc1816-new-duals.json
+    python3 dual/check_private_bound.py --duals /tmp/pc1816-new-duals.json
+
+The first command needs NumPy and SciPy. Python 3.13.11 with NumPy 2.3.5 and SciPy 1.17.1 reproduced the supplied file byte-for-byte in preparation. The search can return other valid matrices on other numerical stacks. Every consequential sign, coverage and positivity decision in the replay is exact.
+
+Scope and sources
+
+RESEARCH-PROMPT.txt is ready to hand to another agent. dual/PROOF.txt is the standalone lower-bound argument. evidence/AUDIT-AND-SOURCES.txt identifies Cabello’s original construction, Renner et al.’s coordinate convention, Kernaghan’s finite-library result and the origins of the public game files. evidence/OFFICIAL-REPLAY.txt gives commands and pinned blob identifiers for replaying the optional official construction checker in an authorized installation. evidence/published-control.json and evidence/published-hesse.json are published receipts for the Cabello 5×9 and Titov Hesse 4×12 games, respectively. The stock checker tests explicit constructions. The new impossibility certificate has its own offline replay. The included checks do not establish a lower bound for other Alice settings or for arbitrary shared states.
