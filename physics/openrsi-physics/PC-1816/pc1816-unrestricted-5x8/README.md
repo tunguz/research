@@ -113,6 +113,13 @@ Outcomes:
 
 A complete answer needs a classification of realizable configurations. One route is the Kochen–Specker programme (SAT over orthogonality structures plus Gröbner or numerical-algebraic embeddability). For the maximally entangled projective case §2.2–2.3 cut that space down considerably, but the relaxation in §2.4 shows the embeddability step is unavoidable. General states and POVMs add a positive-definite metric on one side and frames on both. Positive evidence would be a configuration outside all the families above. These computations suggest it would have to be quite different from Cabello's, since every structured relative tested is far from 8.
 
+**Follow-up: configurations designed for non-maximal states** ([`nonmax/`](nonmax/README.md)). The searches above select Alice configurations at G = I. `nonmax/` instead searches configurations built *for* a general state. In the steering picture, Alice's steered vectors of one setting are K-orthonormal (K = G⁻¹), and the new resource is orthogonality between steered vectors of *different* settings. It finds no game.
+- Combinatorics alone allows 3-setting covers.
+- Every candidate tested is unrealizable with a Schmidt-rank-3 state. The obstructions are positivity of powers of K, several proved exactly.
+- The realizable configurations grown there leave Alice words that no Bob POVM can exclude at their state.
+- Within its model (Bob measures in bases of steered states, exclusions through cross-setting orthogonality), a 4×11 game is ruled out (UNSAT, conditional on numerically established obstructions). The 5×8 run did not converge.
+- Exact side result: a pure state whose largest Schmidt probability exceeds 4 times each of the others supports no pseudo-telepathy game at all.
+
 ## Replay
 
 Standard-library audit: `python3 audit/independent_audit.py`. The searches need NumPy, SciPy, CVXPY (Clarabel) and python-sat. From `search/`:
