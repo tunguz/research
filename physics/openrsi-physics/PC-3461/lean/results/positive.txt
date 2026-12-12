@@ -1,0 +1,72 @@
+Rechecking challenge definitions, statement and base module
+PASS  fresh build and kernel replay of Comparison
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Comparison.lean SHA256 8888f0363b2c052aef6852a8b7af39068193beef3d678d54d25ef4137f981c6e
+PositiveTwist.lean SHA256 6ba68534c721195eab6c5aafa382719179f668eccad214893629d14c3e8f4fb6
+PositiveReduction.lean SHA256 4fc9c23bbdfaa949251b7fe3faffe4512c9950a2305b0b9f0911a67b65d76381
+'PC3461.PositiveReduction.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveReduction.entryP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveReduction.entryY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveReduction.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveReduction.positive_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveReduction.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveProfiles.lean SHA256 cbd41ac1cbdd0db1a7cc311149f37c25a21b831f1c4386723367602b0066f389
+'PC3461.PositiveProfiles.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveProfiles.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveProfiles.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveProfiles.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveTwist.twist_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveTwist.omega_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveTwist.twist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveKerr.lean SHA256 55d2c817bb6404f22c8a7fc9dc16fc4985d3bebb5ba2f0ea02028de5cea0da01
+'PC3461.PositiveKerr.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveKerr.radial_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveSingle.lean SHA256 156e62a314067130323ab289793f427364cf01a838112cefe8a201c85c5ddb1e
+PositiveSpin.lean SHA256 8b22bc4d95a5c887047d2b9f48679a6bda2e49c9995fb1ed72ce04b285494c4e
+'PC3461.PositiveSpin.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveFlow.lean SHA256 146e3aefec149f1c451c80aa598a24b8c2e19c99e13044725f9cf842a7a2220b
+'PC3461.PositiveFlow.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveSingle.g22_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.PositiveSingle.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveUnique.lean SHA256 5f11f71a980ed195dba260ce79c4c60b5c04a630fb45a53f33526ba7c7ecf011
+'PC3461.PositiveUnique.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveNecessity.lean SHA256 312737ce7a14d0f7bc45451b8d14f95ae188c644988ec4086a63f16a5a27f394
+'PC3461.Positive.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Positive.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveReconstruction.lean SHA256 4ebe2779bd238fc0fa5a7cda92bdcc6e43acfa086cbc25ee5ce81ba7cbbf93bf
+'PC3461.Positive.unique_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Positive.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Positive.strict_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PositiveClassification.lean SHA256 0a88d83840c6b41357d32cbecd65aacf812c26a3a184ffdfeeb19adde5885b20
+PC3461.PositiveReduction.positive_affine {a b Λ : ℝ} {d : OrbitData} (hl : 0 < Λ) (h : RegularSphericalData a b d)
+  (v : VacuumEquations Λ a b d) : ∃ m s, EqOn d.gamma (fun t => m + s * t) (Icc a b)
+PC3461.Positive.necessary {Λ : ℝ} {d : OrbitData} (hl : 0 < Λ) (r : RegularSphericalData (-1) 1 d)
+  (v : VacuumEquations Λ (-1) 1 d) :
+  ∃ m a c, Profile Λ m a c d ∧ Domain Λ (|a| / m) (c / m) ∧ ∃ R M A B, PositiveKerr.Match Λ (|a| / m) (c / m) R M A B
+PC3461.Positive.sufficient {Λ s t : ℝ} (hl : 0 < Λ) (h : Domain Λ s t) :
+  ∃ d, RegularSphericalData (-1) 1 d ∧ VacuumEquations Λ (-1) 1 d ∧ Profile Λ 1 s t d
+PC3461.Positive.unique_gram {Λ m a c : ℝ} {d e : OrbitData} (rd : RegularSphericalData (-1) 1 d)
+  (re : RegularSphericalData (-1) 1 e) (p : Profile Λ m a c d) (q : Profile Λ m a c e) :
+  ∃ σ τ,
+    σ ^ 2 = 1 ∧
+      ∀ x ∈ Icc (-1) 1,
+        e.gamma x = d.gamma x ∧
+          e.g11 x = d.g11 x ∧
+            e.g12 x = σ * d.g12 x + τ * d.g11 x ∧ e.g22 x = d.g22 x + 2 * σ * τ * d.g12 x + τ ^ 2 * d.g11 x
+PC3461.Positive.classification {Λ s t : ℝ} (hl : 0 < Λ) (hs : 0 ≤ s) :
+  (∃ d,
+      RegularSphericalData (-1) 1 d ∧
+        VacuumEquations Λ (-1) 1 d ∧
+          EqOn d.gamma (fun x => 1 + s * x) (Icc (-1) 1) ∧
+            ∀ x ∈ Icc (-1) 1, d.gamma x * d.determinant x = (1 - x ^ 2) * (t + 3 * Λ + Λ * s * x)) ↔
+    s < 1 ∧ Λ * s ≤ t + Λ ∧ 0 < t + Λ
+'PC3461.Positive.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Positive.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  27 positive-Lambda axiom reports
+PASS  kernel replay of PositiveClassification
+Exporting PC3461.PositiveReduction.energy PC3461.PositiveReduction.entryP PC3461.PositiveReduction.entryY PC3461.PositiveReduction.flux PC3461.PositiveReduction.positive_affine PC3461.PositiveReduction.base PC3461.PositiveProfiles.profile PC3461.PositiveProfiles.normalized PC3461.PositiveProfiles.admissible PC3461.PositiveProfiles.axis PC3461.PositiveTwist.twist_conserved PC3461.PositiveTwist.omega_deriv PC3461.PositiveTwist.twist_sq PC3461.PositiveKerr.parameters PC3461.PositiveKerr.radial_factorization PC3461.PositiveSpin.value PC3461.PositiveFlow.flow PC3461.PositiveSingle.g22_eq PC3461.PositiveSingle.regular PC3461.PositiveUnique.gram PC3461.Positive.necessary PC3461.Positive.identify PC3461.Positive.unique_gram PC3461.Positive.transfer PC3461.Positive.strict_axes PC3461.Positive.sufficient PC3461.Positive.classification
+Exported bytes 283009654
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

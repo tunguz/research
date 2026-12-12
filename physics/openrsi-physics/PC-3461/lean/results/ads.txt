@@ -1,0 +1,165 @@
+Rechecking challenge definitions, statement and base module
+PASS  fresh build and kernel replay of Comparison
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Comparison.lean SHA256 8888f0363b2c052aef6852a8b7af39068193beef3d678d54d25ef4137f981c6e
+AdSAverage.lean SHA256 6e20b38ec88e617909e1257cd5d809f0125a389e4352743c669cbc36b7cbd2f7
+'PC3461.AdSAverage.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSAverage.avg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSAverage.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSAverage.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSAverage.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSAverage.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSAverage.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSAverage.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSInverse.lean SHA256 1632b29387ac040b0d735f5cc018545c7613bccb2200c3c6cdf37363c14917fa
+AdSImplicit.lean SHA256 aa13009def536f3bdc00f4b103ed7466549bd32849611525a913482e16b0aeef
+'PC3461.AdSImplicit.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSInverse.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSPicard.lean SHA256 770db60f816566ebcd34c32aad923f7e95709cfc616136a459b521070ae155a8
+AdSPaths.lean SHA256 da97de1262cf16a1002c8c54ae6603d23a2a9eb51960cffc489dff20c61a720e
+AdSOrbit.lean SHA256 66af17f021428cca7c66c4b1e5a8bb54ac4101798bdabfd8354b751a24873cca
+'PC3461.AdSOrbit.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.sample_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.avg_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.norm_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.avg_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.avg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPicard.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+NonKerr.lean SHA256 b7063b962999a22fa17fdc024fddc212d096f4d24b98115a97f9ee1423928d73
+PC3461.NonKerr.obstructed_solution :
+  ∃ G Q,
+    Realized G Q ∧
+      (∀ x ∈ Ioo (-1) 1, 0 < iteratedDeriv 3 G x) ∧
+        ∀ (a b : ℝ), a < b → Ioo a b ⊆ Ioo (-1) 1 → ∃ x ∈ Ioo a b, diagnostic (fun t => Q t / G t) G x ≠ 0
+'PC3461.NonKerr.diagnostic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.affine_diagnostic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.null_rotation_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.obstructed_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSFlux.lean SHA256 ceb98431276e2a2ccd8376b5a3508635adf1af43f85601af9904c03693d74148
+AdSChart.lean SHA256 ac1e52f1004fff76a0c3428be8221c00d391fc591b296cf54999771310225b2a
+'PC3461.AdSChart.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSDisk.lean SHA256 04232f8d545e5e8f2c6f049f8fad2a0745ae9c8bf7077aada6eaf56f982987d7
+'PC3461.AdSDisk.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSPaths.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSResponse.lean SHA256 87734ed106660d8dbbac9c500bff9c73e179fbbdf96f18910b74c72a659e1533
+'PC3461.AdSResponse.inv_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSResponse.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSResponse.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSUniqueField.lean SHA256 4fa26e194c07318d57c14dbf96ad5b2cb04531f03e118463f536c2462955a400
+'PC3461.AdSUniqueField.Flow.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSUniqueField.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensBoost.lean SHA256 3e416e622107ab8ca05a47d8a3559bf374117a2d023849fbe63d0be8a4565091
+'PC3461.LensBoost.null_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensBoost.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensBoost.vertical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSGeometryFrame.lean SHA256 b89178a944f63ef8168db93b57f807d2f1ef12b757b598b52f7d951c447b9fe1
+'PC3461.AdSGeometry.of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.LeafIso.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.LeafIso.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSUnique.lean SHA256 f47d866e1443df9c49de10ec823771783452ff8cfa52e756dd24522e41c63483
+'PC3461.AdSOrbit.RightGerm.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSOrbit.Germ.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSOrbit.Germ.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSVolterra.lean SHA256 75c935c941a2cd9d5820acd084c95048b2b34ef1e2fbd1b945273da21c854291
+'PC3461.AdSVolterra.local_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSVolterra.Local.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSVolterra.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSEndpoint.lean SHA256 9fdb67b628a019c6d1a2a93b0cc6c8784d706a9eb5456fc9960e0dbd06ddf687
+'PC3461.AdSEndpoint.regular_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSEndpoint.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSEndpoint.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSGeometryBracket.lean SHA256 f6b25208c69679f1f8bb74aca4bc936b553f95a87e5e019bc39da4afd87a55e7
+'PC3461.AdSGeometry.LeafIso.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.LeafIso.jac_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSGeometryPair.lean SHA256 ca39674d8232120e0b1b09453d980701458faa9d2024e5e205d484aa356249ec
+AdSFamily.lean SHA256 43ed87f556be28764777cd5d9ced20005e6187da44579e7e13be71b8be5eb5fa
+'PC3461.AdSResponse.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSResponse.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSResponse.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.LeafIso.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.LeafIso.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.LeafIso.warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.LeafIso.angular_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSSection.lean SHA256 a3831ca09df86344de4fa1a1bba5b56b51567531fa7b53883b8b11b3432a87cc
+AdSGeometryLeaves.lean SHA256 3f3b51ca6c47a4681795062e879dd77bcb1fad38134bdee5e320c1bd69368c5f
+'PC3461.AdSGeometry.LeafIso.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.Profile.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSGeometry.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSSection.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSSection.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSUniform.lean SHA256 15548497c42d7312efe028a375f4f6f154626badaa266dc09ef0388dd58b551a
+'PC3461.AdSResponse.uniform_eqns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSResponse.eventual_eqns' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSVelocity.lean SHA256 3c682c590964d6eda8d791e83621f87a61f712c3782eef24aeec5c18c7afc2dc
+AdSTwist.lean SHA256 8c9ab0f91003184296bf517bc89adb3a49c92f0e9b6ca998a36e36fcc03554f1
+'PC3461.AdSTwist.null_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSTwist.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSTwist.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSSection.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSSection.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSNormal.lean SHA256 92de81b1611fe049f8d936976056edb99f6d9f82f31004789b8a834a47cd1cc4
+AdSBoost.lean SHA256 af6be92738cc2f7bbd4bc42df9014e40b47c7c439b72db6be3550d70c5720604
+'PC3461.AdSBoost.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSBoost.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSBoost.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSBoost.localIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSNormal.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSNormal.sym_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSNormal.sym_dd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSNormal.connection_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSNormal.connection_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSNormal.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSThird.lean SHA256 e8f79dee8cc54f5bc25cfbfe165ef19ac822862110b9e306c9a7adcd20329e0f
+'PC3461.AdSThird.sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSWeight.lean SHA256 c67b512d4fd11405d2a0b1029174fde9d14db43cf7587d6cfe7fc1ea1f595568
+'PC3461.AdSWeight.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSChange.lean SHA256 15ac15bdad77e4f3757a7acbd176a87881c1bc18600799ae80b3fde6cc4120d1
+'PC3461.AdSChange.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSJet.lean SHA256 ec70e76b02b4708de82335039c6e31ebac16a5d93aa2973872f82f7ba5c92a99
+'PC3461.AdSJet.Smooth.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSJet.Smooth.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSJet.Smooth.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSJet.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSRiemann.lean SHA256 75f4644fde9647067548e754fd63b713150480ae2327f5d7f6b1a941d40c83d0
+'PC3461.AdSRiemann.exists_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSPull.lean SHA256 f12a2962a8f5744dbb85ce156ee360a16853a802ec2241c3002a6eac41e70e0b
+'PC3461.AdSJet.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSJet.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSLocal.lean SHA256 ec3f3f1d126f907035e37f72fc5643e3f4341a89984ac877b414a7b3760c309d
+'PC3461.AdSLocal.Patch.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSLocal.Patch.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSLocal.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdSResolution.lean SHA256 919e5afd2ebe5207e49967867bdbcd13252b6bd5b05073ac6ac73d177613be5b
+PC3461.AdSLocal.pair {a b : AdSGeometry.Chart} {s : Set AdSGeometry.E} {f : AdSGeometry.E → AdSGeometry.E}
+  {G A P ω : ℝ → ℝ} {k : ℝ} (iso : AdSGeometry.Isometry a b s f) (conn : IsPreconnected s)
+  (d3 : ∀ x ∈ s, ContDiffAt ℝ 3 f x) (ca : a.c = 1) (cb : b.c = 1) (pa : ∀ x ∈ s, AdSLocal.Patch a x)
+  (pb : ∀ x ∈ s, AdSLocal.Patch b (f x)) (src : AdSTwist.Biaxial a G A P ω) (tgt : AdSGeometry.Profile b) (hk : k ≠ 0)
+  (dp : ∀ x ∈ s, DifferentiableAt ℝ P (AdSGeometry.X x))
+  (tw : ∀ x ∈ s, HasDerivAt ω (k / (G (AdSGeometry.X x) * P (AdSGeometry.X x) ^ 2)) (AdSGeometry.X x)) :
+  ∃ σ,
+    σ ^ 2 = 1 ∧
+      have F := ⇑(AdSGeometry.angles σ) ∘ f;
+      (∀ t ⊆ s,
+          IsPreconnected t → (∀ x ∈ t, ∀ y ∈ t, y - x ∈ AdSGeometry.V) → ∀ x ∈ t, ∀ y ∈ t, F y - F x ∈ AdSGeometry.V) ∧
+        ∀ x ∈ s,
+          ∀ u ∈ AdSGeometry.V,
+            (AdSGeometry.D F x) u ∈ AdSGeometry.V ∧
+              (∀ w ∈ AdSGeometry.V, ((a.g x) u) w = ((b.g (F x)) ((AdSGeometry.D F x) u)) ((AdSGeometry.D F x) w)) ∧
+                AdSGeometry.oneForm a x u = AdSGeometry.oneForm b (F x) ((AdSGeometry.D F x) u)
+'PC3461.AdSResolution.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.AdSResolution.shooting' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  97 AdS endpoint and isometry axiom reports
+PASS  kernel replay of AdSResolution
+Exporting PC3461.AdSAverage.radial PC3461.AdSAverage.avg_zero PC3461.AdSAverage.bound PC3461.AdSAverage.delta PC3461.AdSAverage.cont PC3461.AdSAverage.real PC3461.AdSAverage.primitive PC3461.AdSAverage.diff PC3461.AdSBoost.smooth PC3461.AdSBoost.fixed PC3461.AdSBoost.differential PC3461.AdSBoost.localIso PC3461.AdSChange.natural PC3461.AdSChart.chart PC3461.AdSDisk.solve PC3461.AdSEndpoint.regular_sources PC3461.AdSEndpoint.uniform PC3461.AdSEndpoint.existence PC3461.AdSGeometry.LeafIso.bracket PC3461.AdSGeometry.LeafIso.jac_deriv PC3461.AdSGeometry.of_dense PC3461.AdSGeometry.LeafIso.onto PC3461.AdSGeometry.LeafIso.horizontal PC3461.AdSGeometry.LeafIso.leaves PC3461.AdSGeometry.Profile.isometry PC3461.AdSGeometry.pair PC3461.AdSGeometry.LeafIso.area PC3461.AdSGeometry.LeafIso.orientation PC3461.AdSGeometry.LeafIso.warp PC3461.AdSGeometry.LeafIso.angular_part PC3461.AdSGeometry.recover PC3461.AdSImplicit.solve PC3461.AdSInverse.invert PC3461.AdSJet.Smooth.first PC3461.AdSJet.Smooth.second PC3461.AdSJet.Smooth.symm PC3461.AdSJet.first PC3461.AdSJet.second PC3461.AdSJet.natural PC3461.AdSLocal.Patch.curvature PC3461.AdSLocal.Patch.invariant PC3461.AdSLocal.pair PC3461.AdSNormal.nondegenerate PC3461.AdSNormal.sym_d PC3461.AdSNormal.sym_dd PC3461.AdSNormal.connection_n PC3461.AdSNormal.connection_l PC3461.AdSNormal.normal PC3461.AdSOrbit.realize PC3461.AdSOrbit.RightGerm.unique PC3461.AdSOrbit.Germ.right PC3461.AdSOrbit.Germ.unique PC3461.AdSPaths.flux PC3461.AdSPaths.sample_val PC3461.AdSPaths.avg_apply PC3461.AdSPaths.norm_avg PC3461.AdSPaths.avg_const PC3461.AdSPaths.avg_at_zero PC3461.AdSPaths.avg_zero PC3461.AdSPaths.near PC3461.AdSPaths.tracks PC3461.AdSPaths.scales PC3461.AdSPaths.primitive PC3461.AdSPicard.fixed PC3461.AdSResolution.axis PC3461.AdSResolution.shooting PC3461.AdSResponse.limit PC3461.AdSResponse.equation PC3461.AdSResponse.family PC3461.AdSResponse.inv_at PC3461.AdSResponse.analytic PC3461.AdSResponse.response PC3461.AdSResponse.uniform_eqns PC3461.AdSResponse.eventual_eqns PC3461.AdSRiemann.exists_curvature PC3461.AdSSection.origin PC3461.AdSSection.invert PC3461.AdSSection.speed PC3461.AdSSection.actual PC3461.AdSThird.sym PC3461.AdSTwist.null_frame PC3461.AdSTwist.mixed PC3461.AdSTwist.pair PC3461.AdSUniqueField.Flow.limit PC3461.AdSUniqueField.unique PC3461.AdSVolterra.local_bounds PC3461.AdSVolterra.Local.bounds PC3461.AdSVolterra.family PC3461.AdSWeight.preserves PC3461.LensBoost.null_rotation PC3461.LensBoost.kernel PC3461.LensBoost.vertical_iff PC3461.NonKerr.diagnostic_formula PC3461.NonKerr.affine_diagnostic PC3461.NonKerr.local_obstruction PC3461.NonKerr.null_rotation_forces_zero PC3461.NonKerr.obstructed_solution
+Exported bytes 478818263
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

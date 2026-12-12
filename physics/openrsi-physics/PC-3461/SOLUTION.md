@@ -4,7 +4,7 @@
 
 **There are additional regular near-horizon geometries for every \(\Lambda<0\).** The example in [BRANCH.md](BRANCH.md) is the first of infinitely many bifurcations. For \(\Lambda>0\) the warp factor is necessarily affine, and the nonstatic solutions are Kerr–de Sitter throats and their compatible quotients.
 
-**Lean verification.** [The formal proof](lean/README.md) establishes the existence of non-affine data at \(\Lambda=-1\), including the smooth fixed point and both regular axes. [The proof in mathematical notation](EXISTENCE.md) follows the estimates used in Lean. The conclusions on classification and isometries below go beyond the formal result.
+**Lean verification.** [The formal proof](lean/README.md) establishes the existence of non-affine data at \(\Lambda=-1\), including the smooth fixed point and both regular axes. [The proof in mathematical notation](EXISTENCE.md) follows the estimates used in Lean. Lean also verifies [the positive-Λ orbit classification](POSITIVE.md) and [the negative-Λ boundary problem and parameter uniqueness](NEGATIVE.md). The [quotient verification](LENS_SPACES.md) includes the period lattices, angular isometries and curvature calculation. [Further Lean theorems](ADS_VERIFICATION.md) cover analytic shooting at a general singular axis and the reduction of a spacetime isometry on regular AdS charts to a horizon-pair isometry. The [global negative-Λ proof in Lean](GLOBAL_VERIFICATION.md) derives the orbit interval, constructs smooth Einstein metrics on all compatible lens spaces and gives bijections on isometry classes. The [branch topology](BRANCH_TOPOLOGY.md) and positive-Λ global geometric arguments use written proofs.
 
 **Shortest route to the counterexample.** The [five-page proof](output/pdf/PC-3461-counterexample.pdf) and [editable TeX source](output/pdf/PC-3461-counterexample.tex) give an explicit contraction. In units \(\Lambda=-1,\ c=1\), prescribe \(G'''(0)/G(0)=10^{-4}\) and \(G'(0)=0\). The iteration in [COUNTEREXAMPLE.md](COUNTEREXAMPLE.md) converges to an exact solution with
 \[
@@ -14,6 +14,8 @@ This example uses the original note's normalization at the center. The general b
 
 The results below concern the [question in the local catalog](sources/PC-003461.json). They give an explicit classification for the positive sign, a local classification around *every* affine solution for the negative sign, and a global **implicit** description for the negative sign by a scalar matching equation in three real parameters. The global zero sets have not been enumerated. In particular there is no assertion that every non-affine solution continues to an affine one. No asymptotically AdS exterior is constructed.
 
+See [the negative-Λ status report](NEGATIVE_PROGRESS.md) for the geometric Lean verification, exact counts of components attached to Kerr and the remaining enumeration questions.
+
 ## Results at a glance
 
 | Question | Result | Proof |
@@ -22,9 +24,10 @@ The results below concern the [question in the local catalog](sources/PC-003461.
 | Does the example meet the official Lean hypotheses? | Yes. Lean verifies the hypotheses and proves the negation of the universal affine claim. | [Check against the exact definitions](FORMAL_SCOPE.md) |
 | Where do the extra solutions first occur? | Countably many curves on the affine AdS family. At each such point there is one additional local sheet, with a prescribed number of zeros of \(\Gamma'''\). | [Spectrum and nonlinear existence](BIFURCATION.md) |
 | Could they be Kerr in different coordinates? | No, even allowing local five-dimensional isometries that move the horizon. | [Geometry and isometries](GEOMETRY.md) |
-| How are the angular periods fixed? | Two primitive collapsing circles determine the covering lattice. Finite enlargements give the lens spaces, with the identifications described below. | [Axes and quotients](GEOMETRY.md) |
+| How are the angular periods fixed? | Two primitive collapsing circles determine the covering lattice. Finite enlargements give the lens spaces, with the identifications described below. | [Lens-space quotients and isometries](LENS_SPACES.md) |
 | What about large deformations? | A choice of first axis gives three real invariants. An analytic matching condition in these invariants is necessary and sufficient for a regular second axis. | [Global AdS parameter test](MATCHING.md) |
 | How many solutions occur at fixed \(K\)? | Infinitely many for each \(0<K<32/729\). Fixing also the zero count gives a finite graph after adjoining the corresponding affine limits. | [Compactness and global paths](COMPACTNESS.md) |
+| What happens across all orders? | At fixed admissible \(K\) the component containing Kerr is the unique noncompact component. It has one end and countably infinite cycle rank. | [Fixed-\(K\) graph](BRANCH_TOPOLOGY.md#all-orders-together-at-fixed-k) |
 | How far do the branches continue? | At fixed slope constraint, either sign of amplitude reaches every smaller positive \(K\). At fixed zero count the smaller axis value of \(G\) tends to zero as \(K\to0\). | [Continuation and degeneration](CONTINUATION.md) |
 
 ## The equations and conventions
@@ -52,6 +55,8 @@ The equations imply \(K\) is constant. For \(K>0,\ P>0\) take \(\omega'=\sqrt K/
 The horizon is \(r=0\). The coordinates \(\phi^i\) need not generate the period lattice. There is a separate single-rotation case \(K=0\) for positive \(\Lambda\).
 
 ### Positive cosmological constant
+
+[The complete positive-sign argument](POSITIVE.md) gives the direct reduction from the original equations, the [Lean proof](lean/PositiveClassification.lean), the match to the Kerr–de Sitter metric and the [quotient rules](POSITIVE_ISOMETRIES.md).
 
 Multiply the first equation of (1) by \(G''\) and integrate. Smoothness kills the endpoint term, giving
 \[
@@ -97,13 +102,19 @@ This vanishes for \(\Psi\) on a twisting Kerr throat. Vanishing on an open inter
 
 ### Global AdS parameter space
 
+[The verification for negative Λ](NEGATIVE.md) explains the normalization, smooth uniqueness at an axis and the correspondence with the original equations. For any accepted triple the warp is affine exactly when \(K=4gp(1-g)(p-g)\). Lean proves [the criterion and existence of triples violating it](lean/NegativeClassification.lean).
+
 Choose which axis comes first. For each \(0<K<32/729\), take \(0<g<1,\ p>0\) as the values of \(G,P\) at that axis. Retain exactly the triples passing [the scalar test (6)](MATCHING.md). This determines the entire normalized profile uniquely. A reversal of the profile exchanges the two axes. For the sphere this is the only remaining identification. For a lens quotient with weights \((1,q)\) modulo \(\ell\), reversal also sends \(q\) to \(q^{-1}\bmod\ell\).
 
 For a non-affine profile put \(n=\#\{G'''=0\}\) in the interior. At fixed \(K,n\) there are only finitely many connected components before taking the reflection quotient. Write
 \[
  K_n=8m_n^3(1-m_n)^2(1-2m_n).
 \]
-For \(K<K_n\), two oriented affine resonances are joined by paths of non-affine solutions, one on each side of the affine locus. Since \(K_n\uparrow32/729\), every allowed \(K\) admits every sufficiently high zero count. There is even a cycle of solutions with \(n=1\) at fixed \(K\) just above \(K_1\), where that count has no affine resonance. These global assertions use the additional arguments in [COMPACTNESS.md](COMPACTNESS.md). The standalone counterexample is independent of them.
+For \(K<K_n\), two oriented affine resonances are joined by paths of non-affine solutions, one on each side of the affine locus. Since \(K_n\uparrow32/729\), every allowed \(K\) admits every sufficiently high zero count. For every odd \(n\), at fixed \(K\) just above \(K_n\) there is a cycle containing at least two inequivalent even solutions. The order-\(n\) upper threshold \(M_n\) satisfies
+\[
+  \lim_{n\to\infty} n^4(1-M_n/(32/729))=125/3.
+\]
+The [compactness and path argument](COMPACTNESS.md) and [branch topology proof](BRANCH_TOPOLOGY.md) also give finite fibers under any one of four first-axis measurements at fixed \(K,n\). [For variable \(K\)](BRANCH_TOPOLOGY.md#components-when-k-varies), one ordered non-affine component per order and sign has Kerr in its closure. Whether other components exist and the complete transition levels are open. The standalone counterexample is independent of them.
 
 ## What was checked
 
@@ -119,6 +130,10 @@ python3 -B check_modes.py
 python3 -B check_geometry.py
 python3 -B check_flow.py
 ~~~
+
+The [geometric classification](GLOBAL_VERIFICATION.md) can be reproduced with `python3 -B lean/verify_global.py` in the authorized environment.
+
+The [additional negative-sign checks](NEGATIVE.md#5-verification-boundary) can be reproduced with `python3 -B verify_negative_symbolic.py` and, with the pinned challenge installed, `python3 -B lean/verify_negative.py`.
 
 The original runner checks 11 hashes and compares the horizon and spacetime tensor computations with both receipts. The additional scripts check exact identities used in these notes. No finite collection of polynomial tests proves the analytic existence theorem.
 

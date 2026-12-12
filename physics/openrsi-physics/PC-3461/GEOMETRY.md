@@ -2,6 +2,8 @@
 
 This note proves the geometric assertions in [the proposed solution](SOLUTION.md). The base constant \(c\) is signed. The [symbolic checks](check_geometry.py) verify the reduction identities and algebra of the affine comparison.
 
+For negative Λ the [geometric verification in Lean](GLOBAL_VERIFICATION.md) includes the smooth torus action, the interval, both axes and the induced and ambient field equations.
+
 ## Orbit space and reduction
 
 The section is orientable. A deck transformation of \(S^3\) without fixed points is homotopic to the antipodal map by normalizing \((1-t)f(y)-ty\), so it preserves orientation. Use the given effective two-torus action. A stabilizer fixes orbit tangents pointwise by commutativity and acts faithfully on the normal slice, since an isometry fixing a point and its tangent space pointwise is the identity. There are no fixed points of the torus since \(SO(3)\) has rank one. The stabilizer at a two-dimensional orbit is trivial, and that at a one-dimensional orbit acts as the full rotation circle of the normal disk. The orbit space is a closed interval. A circle would give a torus bundle over the circle, contradicting finiteness of the fundamental group.
@@ -150,6 +152,8 @@ These are exactly the desired \(G,Q\) up to common scale. The reconstruction and
 
 ## Isometries of horizon data
 
+[The quotient verification](LENS_SPACES.md) gives the full label table and explains why a different choice of torus introduces no further compatible deck groups. [Lean checks the lattice comparison](lean/LensClassification.lean) using the original regular-axis conditions.
+
 For global isometry classes normalize \(G\) by its mean or, when \(\Lambda<0\), by \(c=1\). The exact part \(-d\log G\) is intrinsic since the angular part is co-closed. Any effective two-torus in the compact isometry group of \((\gamma,h)\) is maximal. A larger torus would act freely on the principal stratum by commutativity and effectiveness, so would have a three-dimensional orbit, making the section a torus. By conjugacy of maximal tori in the identity component, one may compose a pair isometry with a target symmetry to make it torus-equivariant. It sends the normalized volume coordinate to \(\sigma x,\ \sigma=\pm1\). The functions \(G,Q=G|dx|^2\) then agree, as does \(c\).
 
 The vector \(e_1=G(h+d\log G)^\sharp\) is intrinsic. Orthogonality at \(x=0\) and \(\det H=A\) fix \(e_2\) up to sign. When \(K>0\), choosing \(\omega'>0\) forces this sign under the isometry to be \(\sigma\). The ordered rods are therefore preserved for \(\sigma=1\), or swapped and both negated for \(\sigma=-1\). In particular \(p\) is fixed, and the lens label obeys
@@ -167,6 +171,8 @@ Locally one discards the lens labels. For \(K>0\), the twist scalar above determ
 When \(G\) varies, on a regular open set a local isometry must take its level surfaces to one another. On each surface it is an affine map between flat angular patches, independent of \(x\) by orthogonality. The unit volume determinant forces the interval map to be affine too, say \(y=b x+d\). The identities \(G_2(y)=\text{const}\cdot G_1(x)\) and \(A_2(y)=b^2 A_1(x)\) extend throughout the overlap by interior analyticity of the ODEs. The endpoints must coincide under the map since \(A\) is positive inside and zero at the ends. Thus \(y=\pm x\) in normalized coordinates. For constant \(G=m\), \(|h|^2=2(c/m+\Lambda)\) already determines the solution on the cover.
 
 ## Why moving the horizon cannot identify different throats
+
+The argument below uses an axis and analytic continuation. A [second pointwise proof](LENS_SPACES.md#3-why-moving-the-horizon-gives-no-further-identifications) applies wherever \(dh\ne0\), with the [linear algebra of the differential verified in Lean](lean/LensBoost.lean).
 
 Consider the five-metric in (2) of [the solution](SOLUTION.md). Write \(V\) for the tangent distribution of the three-dimensional leaves at fixed \((v,r)\) and \(B=V^\perp\). The base metric \(2\,dv\,dr-cr^2dv^2\) has constant curvature. Local orientation-preserving base isometries lift because they change \(r\,dv\) by a locally exact form, canceled by translation along \(e_1\). A base isotropy therefore lifts to a pure boost on \(B\) fixing the chosen leaf pointwise, by choosing the translation constant there. The second fundamental form of the leaf takes values in the boost-fixed subspace of \(B\), hence vanishes.
 

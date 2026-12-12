@@ -16,6 +16,8 @@ Here the interval is normalized to \([-1,1]\). These solutions, including their 
 
 The proof bounds both endpoint germs, excludes a long middle interval by oscillation, and then uses regular ODE dependence. No restriction on the relative slopes of \(Q\) at the two axes is assumed.
 
+The [follow-up topology proof](BRANCH_TOPOLOGY.md) uses these bounds for a sharp large-order threshold, finite fibers and a description of how the graphs attach to the Kerr family. The [formal endpoint construction](ADS_VERIFICATION.md) verifies the local analytic input to the matching argument.
+
 ## 1. Uniform axis bounds
 
 As in [MATCHING.md](MATCHING.md), put

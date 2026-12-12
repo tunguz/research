@@ -6,7 +6,7 @@ Fix \(n\ge0\), \(|t|<t_n\), and either sign \(\sigma=\pm1\). Use the normalizati
 \[
  G'(0)=t(1-3G(0)),\qquad \epsilon=(G'''/G)(-1)=\sigma a,\quad a\ge0 .
 \]
-The seed is its only point with \(a=0\). Everywhere else \(G'''\) has exactly \(n\) simple interior zeros. Consequently the connected component containing the local branch on this side has \(\inf K=0\). This is continuation as a connected set. Folds, additional branches and the possibility of other components remain open.
+The seed is its only point with \(a=0\). Everywhere else \(G'''\) has exactly \(n\) simple interior zeros. Consequently the connected component containing the local branch on this side has \(\inf K=0\). The [strip argument](BRANCH_TOPOLOGY.md#a-path-to-zero-from-every-admissible-resonance) upgrades this connected-set statement to a continuous path tending to \(K=0\) with the same constraint and sign. Its monotonicity and the possibility of additional components remain open.
 
 ## The degree argument
 
