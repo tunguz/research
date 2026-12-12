@@ -1,0 +1,22 @@
+Rechecking the original challenge, construction and axiom audit
+PASS  fresh build and kernel replay of Comparison
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Comparison.lean SHA256 8888f0363b2c052aef6852a8b7af39068193beef3d678d54d25ef4137f981c6e
+NonKerr.lean SHA256 b7063b962999a22fa17fdc024fddc212d096f4d24b98115a97f9ee1423928d73
+PC3461.NonKerr.obstructed_solution :
+  ∃ G Q,
+    Realized G Q ∧
+      (∀ x ∈ Ioo (-1) 1, 0 < iteratedDeriv 3 G x) ∧
+        ∀ (a b : ℝ), a < b → Ioo a b ⊆ Ioo (-1) 1 → ∃ x ∈ Ioo a b, diagnostic (fun t => Q t / G t) G x ≠ 0
+'PC3461.NonKerr.diagnostic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.affine_diagnostic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.null_rotation_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.obstructed_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  kernel replay of NonKerr and all five axiom checks
+Exporting PC3461.NonKerr.diagnostic_formula PC3461.NonKerr.affine_diagnostic PC3461.NonKerr.local_obstruction PC3461.NonKerr.null_rotation_forces_zero PC3461.NonKerr.obstructed_solution
+Exported bytes 301826449
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

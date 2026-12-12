@@ -25,12 +25,16 @@ def main():
         raise SystemExit("Run python3 -B lean/verify.py to regenerate the current proof")
     print("Source SHA256", sha256(source.read_bytes()).hexdigest(), flush=True)
     os.environ["LEAN_PATH"] += os.pathsep + str(audit)
+    replay(audit, "Comparison", ["PC3461.non_affine_exists", "PC3461.not_affine_target"])
+
+
+def replay(audit, module, targets):
+    """Check the specified declarations from a freshly built Lean module."""
     with TemporaryDirectory(dir=audit) as directory:
         export = Path(directory) / "proof.ndjson"
-        targets = ["PC3461.non_affine_exists", "PC3461.not_affine_target"]
         print("Exporting", *targets, flush=True)
         with export.open("wb") as out:
-            subprocess.run(["leanexport", "Comparison", "--", *targets],
+            subprocess.run(["leanexport", module, "--", *targets],
                            stdout=out, check=True, cwd=audit)
         print("Exported bytes", export.stat().st_size, flush=True)
         config = Path(directory) / "nanoda.json"

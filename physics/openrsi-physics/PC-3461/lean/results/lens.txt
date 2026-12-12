@@ -1,0 +1,157 @@
+Rechecking challenge definitions, statement and base module
+PASS  fresh build and kernel replay of Comparison
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Comparison.lean SHA256 8888f0363b2c052aef6852a8b7af39068193beef3d678d54d25ef4137f981c6e
+NegativeLens.lean SHA256 417b4c5d1cffe0da8c51f320b02ec2db7b8eafe0379b29f219fdf67435bd41be
+LensAxes.lean SHA256 5e29ceac58503b99145b0072e8b849d49be24a9a9833adcb4d309d3746ce23f9
+NonKerr.lean SHA256 b7063b962999a22fa17fdc024fddc212d096f4d24b98115a97f9ee1423928d73
+PC3461.NonKerr.obstructed_solution :
+  ∃ G Q,
+    Realized G Q ∧
+      (∀ x ∈ Ioo (-1) 1, 0 < iteratedDeriv 3 G x) ∧
+        ∀ (a b : ℝ), a < b → Ioo a b ⊆ Ioo (-1) 1 → ∃ x ∈ Ioo a b, diagnostic (fun t => Q t / G t) G x ≠ 0
+'PC3461.NonKerr.diagnostic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.affine_diagnostic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.null_rotation_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NonKerr.obstructed_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NegativeLens.cyclic' depends on axioms: [propext, Quot.sound]
+'PC3461.NegativeLens.projections' depends on axioms: [propext, Quot.sound]
+'PC3461.NegativeLens.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NegativeLens.identity_iff' depends on axioms: [propext, Quot.sound]
+'PC3461.NegativeLens.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.NegativeLens.flip_map' depends on axioms: [propext, Quot.sound]
+'PC3461.NegativeLens.flip_iff' depends on axioms: [propext, Quot.sound]
+'PC3461.LensAxes.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensAxes.Match.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensInterval.lean SHA256 cd7e31f35688b96ce372e6caed1f9563ae8e3f03dde78f8e4fb9925f3aa2fd87
+LensHomogeneous.lean SHA256 e747d3864d54efd9515cc14419d275601b66f6c38ba9188c1f0f9f054ca02710
+'PC3461.LensHomogeneous.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensHomogeneous.conjugate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensInterval.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensInterval.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensInterval.warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensInterval.affine_warp' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensLabels.lean SHA256 ca1d35249455f8a3400ec0fb940a097f516da7a28711714446e7cb9cde60c6d8
+LensRods.lean SHA256 7af8958f1f86a3dcc9885c41b18ac106e757d11f38b61477ec856fe660440899
+'PC3461.LensRods.of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensRods.twisting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensRods.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensTorus.lean SHA256 8bb99bbe7ae1d9a5c620a2397fa40de739795e9d65bc82740afa90e645b1f5c1
+'PC3461.LensTorus.rotate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.rotate_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.rotate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.torsion_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.in_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.deck_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.identity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.flip_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.flip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.reflect_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.reflect_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensTorus.reflect_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLabels.reflect_map' depends on axioms: [propext, Quot.sound]
+'PC3461.LensLabels.both_signs' depends on axioms: [propext, Quot.sound]
+'PC3461.LensLabels.coordinates' depends on axioms: [propext, Quot.sound]
+'PC3461.LensLabels.bijective' depends on axioms: [propext, Quot.sound]
+'PC3461.LensLabels.action_map' depends on axioms: [propext, Quot.sound]
+'PC3461.LensLabels.determined' depends on axioms: [propext, Quot.sound]
+'PC3461.LensLabels.signed_iff' depends on axioms: [propext, Quot.sound]
+'PC3461.LensLabels.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensBoost.lean SHA256 3e416e622107ab8ca05a47d8a3559bf374117a2d023849fbe63d0be8a4565091
+'PC3461.LensBoost.null_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensBoost.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensBoost.vertical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensMaps.lean SHA256 4ff257817d62c556a9da5ec6aa67dbf3ea8f866772fd74984bd0ce8657323708
+'PC3461.LensMaps.of_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensMaps.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensMaps.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensLattice.lean SHA256 59430524dd3e776e279f530c2a639611e4fd791051db16c4fba8ee7e0868838c
+'PC3461.LensLattice.classify_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.periods_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.primitive_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.lattice_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.map_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.identity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.flip_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.flip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.finite_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.finite_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.periods_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensLattice.lattice_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensSingle.lean SHA256 6fc198d061f16065ef1e56277623267a3006abc006057d16014779fd7913daed
+'PC3461.LensSingle.mirror_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.linear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.phase_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.reduce_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.deck_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.deck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.lattice_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.lattice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.swapped_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.conjugate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.conjugate_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.conjugate_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.LensSingle.orbit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LensClassification.lean SHA256 8094df8a3095fd47addefd0286dabd0afb397da4ce160302d0c650201f381ebc
+PC3461.LensLattice.classify_discrete {Γ : AddSubgroup Plane} [DiscreteTopology ↥Γ] (h : periods ≤ Γ) :
+  ∃ n,
+    0 < n ∧ periods.relIndex Γ = n ∧ (Primitive Γ ↔ ∃! q, Γ = periods ⊔ AddSubgroup.zmultiples (1 / ↑n, ↑(↑q).val / ↑n))
+PC3461.LensTorus.classify {ℓ : ℕ} [NeZero ℓ] (H : AddSubgroup LensTorus.Torus) (hc : Nat.card ↥H = ℓ) :
+  LensTorus.Free H ↔ ∃! q, H = LensTorus.deck q
+PC3461.LensBoost.vertical_iff.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {R : LensBoost.Tensor4 E}
+  {B : Module.End ℝ E} {V : Submodule ℝ E} {l n : E} {g : E →ₗ[ℝ] E →ₗ[ℝ] ℝ} {F : Type u_2} [AddCommGroup F]
+  [Module ℝ F] {g' : F →ₗ[ℝ] F →ₗ[ℝ] ℝ} {W : Submodule ℝ F} {l' n' : F} {C : Module.End ℝ F} {R' : LensBoost.Tensor4 F}
+  (f : LensBoost.Frame g V l n B) (f' : LensBoost.Frame g' W l' n' C) (h : LensBoost.Curvature R)
+  (hB : LensBoost.Preserves R B) (hC : LensBoost.Preserves R' C) (ht : ∃ z ∈ V, ∃ u ∈ V, (((R l) n) z) u ≠ 0)
+  (φ : E ≃ₗ[ℝ] F) (met : ∀ (x y : E), (g x) y = (g' (φ x)) (φ y))
+  (curv : ∀ (a b c d : E), (((R a) b) c) d = (((R' (φ a)) (φ b)) (φ c)) (φ d)) (x : E) : φ x ∈ W ↔ x ∈ V
+PC3461.LensInterval.rigidity {A B : ℝ → ℝ} {u v z : ℝ} (hA : LensInterval.Profile A) (hB : LensInterval.Profile B)
+  (hu : u ≠ 0) (hz : z ∈ Set.Ioo (-1) 1) (hy : u * z + v ∈ Set.Ioo (-1) 1)
+  (e : ∀ᶠ (x : ℝ) in nhds z, B (u * x + v) = u ^ 2 * A x) :
+  v = 0 ∧ (u = 1 ∨ u = -1) ∧ ∀ x ∈ Set.Icc (-1) 1, B (u * x + v) = A x
+PC3461.LensHomogeneous.conjugate_iff {ℓ : ℕ} [NeZero ℓ] (q r : (ZMod ℓ)ˣ) :
+  (∃ M j,
+      Matrix.conjTranspose M * M = 1 ∧
+        M * Matrix.conjTranspose M = 1 ∧
+          ∀ (t : ZMod ℓ), M * LensHomogeneous.deck q t = LensHomogeneous.deck r (t * ↑j) * M) ↔
+    r = q ∨ r = q⁻¹
+PC3461.Lens.twisting_iff {d e : OrbitData} {u v p w : V} {F : V ≃ₗ[ℝ] V} {swap : Bool} {ℓ : ℕ} [NeZero ℓ]
+  (m : Match d e swap F) (h : RegularSphericalData (-1) 1 e) (src : Twisting d u v) (dst : Twisting e p w)
+  (q r : (ZMod ℓ)ˣ) :
+  AddSubgroup.map (↑F).toAddMonoidHom (periodGroup q u v) = periodGroup r p w ↔ r = if swap = true then q⁻¹ else q
+PC3461.Lens.single_iff {d e : OrbitData} {u v p w : V} {F : V ≃ₗ[ℝ] V} {ℓ : ℕ} [NeZero ℓ] (m : Match d e false F)
+  (h : RegularSphericalData (-1) 1 e) (src : Single d u v) (dst : Single e p w) (q r : (ZMod ℓ)ˣ) :
+  AddSubgroup.map (↑F).toAddMonoidHom (periodGroup q u v) = periodGroup r p w ↔ F u = p ∧ r = q ∨ F u = -p ∧ r = -q
+PC3461.Lens.single_labels {d : OrbitData} {u v : V} {ℓ : ℕ} [NeZero ℓ] (h : RegularSphericalData (-1) 1 d)
+  (src : Single d u v) (hp : 0 < d.g11 (-1)) (hy : ∀ x ∈ Set.Icc (-1) 1, d.g12 x = 0) (q r : (ZMod ℓ)ˣ) :
+  (∃ F, Match d d false F ∧ AddSubgroup.map (↑F).toAddMonoidHom (periodGroup q u v) = periodGroup r u v) ↔
+    r = q ∨ r = -q
+PC3461.Lens.reversed_labels {d e : OrbitData} {u v p w : V} {ℓ : ℕ} [NeZero ℓ] (h : RegularSphericalData (-1) 1 e)
+  (src : Twisting d u v) (dst : Twisting e p w) (hp : ∀ x ∈ Set.Icc (-1) 1, d.g11 x = e.g11 (-x))
+  (hy : ∀ x ∈ Set.Icc (-1) 1, d.g12 x = -e.g12 (-x)) (hz : ∀ x ∈ Set.Icc (-1) 1, d.g22 x = e.g22 (-x))
+  (q r : (ZMod ℓ)ˣ) :
+  (∃ F, Match d e true F ∧ AddSubgroup.map (↑F).toAddMonoidHom (periodGroup q u v) = periodGroup r p w) ↔ r = q⁻¹
+'PC3461.Lens.single_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Lens.reversed_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Lens.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Lens.twisting_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Lens.single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  89 lens-space and isometry axiom reports
+PASS  kernel replay of LensClassification
+Exporting PC3461.NonKerr.diagnostic_formula PC3461.NonKerr.affine_diagnostic PC3461.NonKerr.local_obstruction PC3461.NonKerr.null_rotation_forces_zero PC3461.NonKerr.obstructed_solution PC3461.NegativeLens.cyclic PC3461.NegativeLens.projections PC3461.NegativeLens.order PC3461.NegativeLens.identity_iff PC3461.NegativeLens.classify PC3461.NegativeLens.flip_map PC3461.NegativeLens.flip_iff PC3461.LensAxes.unique PC3461.LensAxes.Match.transport PC3461.LensBoost.null_rotation PC3461.LensBoost.kernel PC3461.LensBoost.vertical_iff PC3461.Lens.single_labels PC3461.Lens.reversed_labels PC3461.Lens.independent PC3461.Lens.twisting_iff PC3461.Lens.single_iff PC3461.LensHomogeneous.necessary PC3461.LensHomogeneous.conjugate_iff PC3461.LensInterval.rigidity PC3461.LensInterval.interval PC3461.LensInterval.warp PC3461.LensInterval.affine_warp PC3461.LensLabels.reflect_map PC3461.LensLabels.both_signs PC3461.LensLabels.coordinates PC3461.LensLabels.bijective PC3461.LensLabels.action_map PC3461.LensLabels.determined PC3461.LensLabels.signed_iff PC3461.LensLabels.classification PC3461.LensLattice.classify_discrete PC3461.LensLattice.surjective PC3461.LensLattice.periods_iff PC3461.LensLattice.primitive_preimage PC3461.LensLattice.recover PC3461.LensLattice.primitive_iff PC3461.LensLattice.index PC3461.LensLattice.lattice_formula PC3461.LensLattice.map_lattice PC3461.LensLattice.admissible PC3461.LensLattice.identity_iff PC3461.LensLattice.classify PC3461.LensLattice.flip_map PC3461.LensLattice.flip_iff PC3461.LensLattice.finite_phases PC3461.LensLattice.finite_index PC3461.LensLattice.periods_discrete PC3461.LensLattice.lattice_discrete PC3461.LensMaps.of_single PC3461.LensMaps.reversed PC3461.LensMaps.single PC3461.LensRods.of_profile PC3461.LensRods.twisting PC3461.LensRods.single PC3461.LensSingle.mirror_involutive PC3461.LensSingle.linear_apply PC3461.LensSingle.phase_involutive PC3461.LensSingle.reduce_mirror PC3461.LensSingle.deck_map PC3461.LensSingle.deck_iff PC3461.LensSingle.lattice_map PC3461.LensSingle.lattice_iff PC3461.LensSingle.swapped_iff PC3461.LensSingle.conjugate_mem PC3461.LensSingle.conjugate_involutive PC3461.LensSingle.conjugate_rotate PC3461.LensSingle.orbit_iff PC3461.LensTorus.rotate_zero PC3461.LensTorus.rotate_add PC3461.LensTorus.rotate_mem PC3461.LensTorus.free_iff PC3461.LensTorus.torsion_injective PC3461.LensTorus.in_torsion PC3461.LensTorus.order PC3461.LensTorus.deck_free PC3461.LensTorus.identity_iff PC3461.LensTorus.classify PC3461.LensTorus.cyclic PC3461.LensTorus.flip_map PC3461.LensTorus.flip_iff PC3461.LensTorus.reflect_mem PC3461.LensTorus.reflect_involutive PC3461.LensTorus.reflect_rotate
+Exported bytes 319595046
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

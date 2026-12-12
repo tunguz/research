@@ -10,9 +10,88 @@
 | [non_affine_exists](Existence.lean.inc) | There are orbit data satisfying the original regularity and vacuum hypotheses with \(\Gamma'''(0)=\Gamma(0)/10000>0\) and no affine representation on the interval. |
 | [not_affine_target](Existence.lean.inc) | The exact universal affine-rigidity proposition in the registered task is false. |
 | [homogeneous_seed](Seed.lean.inc) | The constant profile \(\Gamma=3/14\) at \(\Lambda=-1\) also admits data with the required properties. |
-| [reduced_affine_of_positive](Positive.lean.inc) | For \(\Lambda>0\), the reduced scalar equation, boundary conditions and regularity imply the affine conclusion. The derivation from arbitrary orbit data is outside this lemma. |
+| [reduced_affine_of_positive](Positive.lean.inc) | For \(\Lambda>0\), the reduced scalar equation, boundary conditions and regularity imply the affine conclusion. The next theorem proves the reduction from the original hypotheses. |
+| [PositiveReduction.positive_affine](PositiveReduction.lean) | On any interval, positive Λ and the original regularity and vacuum hypotheses imply affine Γ. |
+| [Positive.necessary](PositiveNecessity.lean) | Every positive-Λ solution on the normalized interval has the explicit profiles and matching Kerr parameters. |
+| [Positive.classification](PositiveClassification.lean) | The parameter inequalities are equivalent to the existence of regular vacuum orbit data with the prescribed normalized warp and radial profile. |
+| [Positive.unique_gram](PositiveReconstruction.lean) | The same oriented profile determines the entire angular matrix up to a constant shear and sign, including both endpoints. |
 
 Lean checked that `AffineTarget` is definitionally equal to the type of the [original theorem](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/dae5be249ad02623ba54ac2201d97532e498ae38/tasks/PC-003461/environment/task/files/lean). The local proof uses the original definitions and omits the placeholder theorem. It proves `¬ AffineTarget`. No benchmark submission was made. The [full physics question](../FORMAL_SCOPE.md) also asks for classification up to isometry and compatible global identifications.
+
+## Positive cosmological constant
+
+The [positive-sign proof](../POSITIVE.md) covers both directions of the orbit classification. [PositiveReduction](PositiveReduction.lean) derives the scalar differential equation directly from the original matrix data. [PositiveProfiles](PositiveProfiles.lean) gives the allowed parameters, [PositiveTwist](PositiveTwist.lean) and [PositiveSpin](PositiveSpin.lean) determine the conserved angular constant, and [PositiveKerr](PositiveKerr.lean) verifies the Kerr parameter map and root structure. [PositiveFlow](PositiveFlow.lean) and [PositiveSingle](PositiveSingle.lean) handle the converse, including the zero-twist endpoint. [PositiveUnique](PositiveUnique.lean) proves uniqueness up to a real change of basis.
+
+After setup, run `python3 -B lean/verify_positive.py` from PC-3461. The [runner](verify_positive.py) rebuilds the original comparison, compiles the 11 modules in a fresh private directory, checks 27 axiom reports and replays the exported declarations with their dependencies in Lean and Nanoda. See [the transcript](results/positive.txt) and [symbolic checks](results/positive-symbolic.txt). The [isometry and quotient proof](../POSITIVE_ISOMETRIES.md) uses geometric arguments outside the Lean modules.
+
+## Negative cosmological constant
+
+The [classification note](../NEGATIVE.md) gives the precise parameter set. In [NegativeClassification](NegativeClassification.lean), the namespace is `PC3461.Negative`.
+
+| Declaration | Conclusion |
+|---|---|
+| [classification](NegativeClassification.lean) | Existence of the prescribed original orbit data is equivalent to the smooth scalar boundary problem with positive constants. |
+| [parameters and normalized_iff](NegativeClassification.lean) | Every original solution produces an admissible normalized triple, and admissibility is equivalent to existence of a normalized original representative. |
+| [range](NegativeClassification.lean) | Every admissible triple has \(0<g<1,\ p>0,\ 0<K<32/729\). |
+| [unique](NegativeUniqueness.lean) and [unique_gram](NegativeClassification.lean) | Each triple fixes the interval, the profiles and the angular Gram matrix up to a constant shear and sign. |
+| [opposite_iff and Opposite.symm](NegativeClassification.lean) | Choosing the other axis gives a well-defined involution. |
+| [affine_iff and off_locus](NegativeClassification.lean) | The normalized warp is affine exactly when \(K=4gp(1-g)(p-g)\), and there are admissible triples violating this equality. |
+| [non_affine](NegativeClassification.lean) | Regular non-affine data exist for each negative Λ. |
+
+The [section estimates](NegativeSection.lean), [scaled flow](NegativeMatching.lean), [junction theorem](NegativeJunction.lean) and [finite subgroup classification](NegativeLens.lean) are further formal results. The definition of admissibility in Lean uses the smooth boundary problem. The local analytic and geometric constructions are checked separately below. For the global construction from the smooth two-axis data, see [the geometric classification](../GLOBAL_VERIFICATION.md).
+
+After the setup below, run both commands from PC-3461. The second command needs SymPy 1.14.0 and does not need the gated files.
+
+~~~sh
+python3 -B lean/verify_negative.py
+python3 -B verify_negative_symbolic.py
+~~~
+
+The [Lean runner](verify_negative.py) rebuilds the original comparison, then compiles 19 negative-sign modules and three shared modules in a fresh private directory. It checks 70 axiom reports and replays the exported declarations and dependencies with Lean and Nanoda. See the [formal transcript](results/negative.txt) and [independent calculations](results/negative-symbolic.txt).
+
+## Global geometry for negative Λ
+
+[Catalog.classification](CatalogResolution.lean) classifies actual [horizon inputs](CatalogInput.lean) up to horizon-pair, global spacetime and local spacetime isometry. [Original.five_iff](OriginalEquivalence.lean) relates the horizon equation to the five-dimensional Einstein equation. The [geometric proof guide](../GLOBAL_VERIFICATION.md) describes the assumptions, quotient maps, Kerr recognition and [lens counts](CatalogLabels.lean). [Catalog.family](CatalogFamily.lean) realizes the non-affine witness on every lens quotient at each negative Λ.
+
+After the setup below, run `python3 -B lean/verify_global.py` from PC-3461. The [runner](verify_global.py) rebuilds the comparison and the global proof from source. [NegativeBranches](NegativeBranches.lean) imports the global classification, component theorems, fixed-level bifurcation results and quantitative order bounds. The [status report](../NEGATIVE_PROGRESS.md) distinguishes the Lean results from the further mathematical arguments and interval computations.
+
+## Analytic endpoints and AdS isometries
+
+[AdSResolution.axis](AdSResolution.lean) constructs the analytic germ and proves uniqueness among one-sided \(C^1\) profiles with the same data. [AdSResolution.shooting](AdSResolution.lean) provides the common interval, joint analytic dependence, inverse section map and velocity recovery. [AdSLocal.pair](AdSLocal.lean) proves the leaf and horizon-pair conclusion for regular normalized spacetime charts directly from metric isometry. [The verification note](../ADS_VERIFICATION.md) gives the exact scope.
+
+```sh
+python3 -B lean/verify_ads.py
+python3 -B verify_ads_symbolic.py
+```
+
+The [runner](verify_ads.py) compiles 33 new modules and two shared dependencies after rebuilding the challenge comparison. It checks 97 axiom reports, replays the top module and exports the declarations with their dependencies for Lean and Nanoda. See the [formal transcript](results/ads.txt) and [independent checks](results/ads-symbolic.txt). [Branch topology](../BRANCH_TOPOLOGY.md) uses separate mathematical arguments and exact symbolic calculations.
+
+## Lens-space quotients and isometries
+
+The [verification note](../LENS_SPACES.md) treats both signs of Λ. The [main theorems](LensClassification.lean) compare the actual angular period groups for an isometry of the orbit fields. They use the original one-sided regularity equations at the axes.
+
+| Lean modules | Results |
+|---|---|
+| [LensAxes](LensAxes.lean), [LensRods](LensRods.lean), [LensMaps](LensMaps.lean) | Uniqueness up to sign, transport of regular vectors and the signs forced by the first angular generator |
+| [LensTorus](LensTorus.lean), [LensLattice](LensLattice.lean) | Free phase actions on the unit sphere in complex dimension two, discrete lattice enlargements, finite index and primitive periods |
+| [LensLabels](LensLabels.lean), [LensSingle](LensSingle.lean) | Signed permutations, real reflection, and the single-rotation sign change on the sphere |
+| [LensInterval](LensInterval.lean), [LensHomogeneous](LensHomogeneous.lean) | Extension of local profile comparisons and unitary conjugacy of the homogeneous actions |
+| [LensBoost](LensBoost.lean) | Invariance of the leaf tangent space under metric and curvature preserving linear maps in the stated null frames |
+
+After the setup below, run both commands from PC-3461. The second uses SymPy 1.14.0 and does not need the gated files.
+
+~~~sh
+python3 -B lean/verify_lens.py
+python3 -B verify_lens_symbolic.py
+~~~
+
+The [formal runner](verify_lens.py) rebuilds the challenge comparison and compiles 11 lens-space modules plus [NonKerr](NonKerr.lean) and [NegativeLens](NegativeLens.lean). It checks 89 axiom reports, replays the top module, then exports every audited declaration with its dependencies to Lean and Nanoda. See the [transcript](results/lens.txt), [independent calculations](results/lens-symbolic.txt) and [scope of the geometric proof](../LENS_SPACES.md#4-verification-scope).
+
+## Local comparison with Kerr
+
+[NonKerr.lean](NonKerr.lean) imports the assembled proof. Its theorem `PC3461.NonKerr.obstructed_solution` retains a regular solution, the full first-order flow with zero energy, positive twist, positive third derivative throughout the interior and a diagnostic which is nonzero somewhere on every open subinterval. The module also proves that the diagnostic vanishes for affine profiles and checks the pointwise null-rotation calculation. See [the mathematical proof](../NON_KERR.md), [the replay of this module](results/nonkerr.txt) and [the global geometric verification](../GLOBAL_VERIFICATION.md) for the complete construction.
+
+After the setup below, `python3 -B lean/verify_nonkerr.py` rebuilds the original proof, compiles the separate module with warnings treated as errors, checks five axiom reports and replays the additional results and their dependencies in Lean and Nanoda.
 
 ## Existence proof
 
