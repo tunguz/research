@@ -1,0 +1,32 @@
+core 5 edges: A1E0 A2E0 B1E0 B2E0
+verify: (True, 13, True, 'DIST')
+  [HEDGE] E0^* K^0 A1 = 0
+  [HEDGE] E0^* K^0 A2 = 0
+  [CP] A0 ~ K^-1 E0   <=  A0^* K^1 A1 = 0 ; A0^* K^1 A2 = 0 ; E0^* K^0 A1 = 0 ; E0^* K^0 A2 = 0 ; A1^* K^1 A2 = 0
+  [HEDGE] E0^* K^0 B1 = 0
+  [HEDGE] E0^* K^0 B2 = 0
+  [CP] E0 ~ K^1 B0   <=  E0^* K^0 B1 = 0 ; E0^* K^0 B2 = 0 ; B0^* K^1 B1 = 0 ; B0^* K^1 B2 = 0 ; B1^* K^1 B2 = 0
+  [CMP] A0 ~ K^0 B0   <=  A0 ~ K^-1 E0 ; E0 ~ K^1 B0
+CONTRADICTION DIST A0 ~ K^0 B0
+
+core 9 edges: A0E1 A0E2 A1B1 A1B2 A1E0 A2D0 B0C0 B0C1 C2D0 D0E0
+verify: (True, 30, False, 'POS')
+  [HEDGE] A0^* K^0 E1 = 0
+  [HEDGE] A0^* K^0 E2 = 0
+  [CP] A0 ~ K^1 E0   <=  A0^* K^0 E1 = 0 ; A0^* K^0 E2 = 0 ; E0^* K^1 E1 = 0 ; E0^* K^1 E2 = 0 ; E1^* K^1 E2 = 0
+  [HEDGE] E0^* K^0 A1 = 0
+  [TR] A0^* K^-1 A1 = 0   <=  A0 ~ K^1 E0 ; E0^* K^0 A1 = 0
+  [HEDGE] A1^* K^0 B1 = 0
+  [HEDGE] A1^* K^0 B2 = 0
+  [CP] A1 ~ K^1 B0   <=  A1^* K^0 B1 = 0 ; A1^* K^0 B2 = 0 ; B0^* K^1 B1 = 0 ; B0^* K^1 B2 = 0 ; B1^* K^1 B2 = 0
+  [HEDGE] B0^* K^0 C0 = 0
+  [HEDGE] B0^* K^0 C1 = 0
+  [CP] B0 ~ K^1 C2   <=  B0^* K^0 C0 = 0 ; B0^* K^0 C1 = 0 ; C2^* K^1 C0 = 0 ; C2^* K^1 C1 = 0 ; C0^* K^1 C1 = 0
+  [HEDGE] C2^* K^0 D0 = 0
+  [TR] B0^* K^-1 D0 = 0   <=  B0 ~ K^1 C2 ; C2^* K^0 D0 = 0
+  [TR] A1^* K^-2 D0 = 0   <=  A1 ~ K^1 B0 ; B0^* K^-1 D0 = 0
+  [HEDGE] A2^* K^0 D0 = 0
+  [HEDGE] E0^* K^0 D0 = 0
+  [TR] A0^* K^-1 D0 = 0   <=  A0 ~ K^1 E0 ; E0^* K^0 D0 = 0
+  [CP] A1 ~ K^2 A2   <=  A1^* K^-1 A0 = 0 ; A1^* K^-2 D0 = 0 ; A2^* K^1 A0 = 0 ; A2^* K^0 D0 = 0 ; A0^* K^-1 D0 = 0
+CONTRADICTION POS A1^* K^1 A2 = 0 ; A1 ~ K^2 A2

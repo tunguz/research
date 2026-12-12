@@ -1,0 +1,377 @@
+{
+ "claim": "N1",
+ "verdict": "confirmed (exact, independent code)",
+ "label": "exact",
+ "exact_check": {
+  "script": "indep_check.py (standard library, exact ints/Fractions in Q(sqrt3)(i); written from scratch)",
+  "certificates_checked": 4870,
+  "certificates_valid": 4870,
+  "hermitian": 4870,
+  "sum_neg_pd_leading_minors": 4870,
+  "sum_neg_pd_all_minors": 4870,
+  "plane_psd_methodA_2x2_compression_u": 4870,
+  "plane_psd_methodB_PHP_minors_u": 4870,
+  "plane_psd_conj_convention": 3437,
+  "note_convention": "Certificates pass with steered rays = library vectors (u); with conj(u) only the 3437 real2 ones pass (real rays). W-emptiness is invariant under complex conjugation of all rays (H -> conj(H)), so either reading proves W = empty for the physical configuration.",
+  "valid_by_lib_m": {
+   "e57_5": 143,
+   "e57_6": 295,
+   "gauss2_5": 475,
+   "gauss2_6": 123,
+   "real2_5": 2927,
+   "real2_6": 510,
+   "u12_5": 15,
+   "u12_6": 382
+  },
+  "invalid": [],
+  "nwords_hist": {
+   "3": 2181,
+   "4": 1329,
+   "6": 943,
+   "8": 237,
+   "12": 152,
+   "16": 20,
+   "24": 6,
+   "729": 2
+  }
+ },
+ "library_rebuild_vs_round_one_float": {
+  "e57": {
+   "float_rays": 57,
+   "exact_rays": 57,
+   "float_bases": 22,
+   "exact_bases": 22,
+   "max_ray_mismatch": 2.220446049250313e-16,
+   "same_bases": true
+  },
+  "u12": {
+   "float_rays": 183,
+   "exact_rays": 183,
+   "float_bases": 67,
+   "exact_bases": 67,
+   "max_ray_mismatch": 2.220446049250313e-16,
+   "same_bases": true
+  },
+  "gauss2": {
+   "float_rays": 151,
+   "exact_rays": 151,
+   "float_bases": 75,
+   "exact_bases": 75,
+   "max_ray_mismatch": 2.220446049250313e-16,
+   "same_bases": true
+  },
+  "real2": {
+   "float_rays": 49,
+   "exact_rays": 49,
+   "float_bases": 26,
+   "exact_bases": 26,
+   "max_ray_mismatch": 2.220446049250313e-16,
+   "same_bases": true
+  }
+ },
+ "scope": {
+  "source_sizes": {
+   "e57_six": 331,
+   "five_C2": 1928,
+   "near5": 1642,
+   "ext6_u12": 404,
+   "ext6_real2": 513,
+   "ext6_gauss2": 124
+  },
+  "sum_sizes": 4942,
+  "scope_distinct": 4942,
+  "overlaps": {
+   "e57_six|five_C2": 0,
+   "e57_six|near5": 0,
+   "e57_six|ext6_u12": 0,
+   "e57_six|ext6_real2": 0,
+   "e57_six|ext6_gauss2": 0,
+   "five_C2|near5": 0,
+   "five_C2|ext6_u12": 0,
+   "five_C2|ext6_real2": 0,
+   "five_C2|ext6_gauss2": 0,
+   "near5|ext6_u12": 0,
+   "near5|ext6_real2": 0,
+   "near5|ext6_gauss2": 0,
+   "ext6_u12|ext6_real2": 0,
+   "ext6_u12|ext6_gauss2": 0,
+   "ext6_real2|ext6_gauss2": 0
+  },
+  "jobs_len": 4942,
+  "jobs_equal_scope": true,
+  "scope_by_lib_m": {
+   "real2_5": 2928,
+   "u12_6": 404,
+   "e57_5": 150,
+   "gauss2_5": 475,
+   "e57_6": 331,
+   "real2_6": 513,
+   "gauss2_6": 124,
+   "u12_5": 17
+  },
+  "certs": 4870,
+  "certs_distinct": 4870,
+  "certs_in_scope": 4870,
+  "certs_by_lib_m": {
+   "gauss2_5": 475,
+   "e57_6": 295,
+   "real2_5": 2927,
+   "real2_6": 510,
+   "u12_6": 382,
+   "gauss2_6": 123,
+   "e57_5": 143,
+   "u12_5": 15
+  }
+ },
+ "negative_controls": {
+  "orig_pass": 300,
+  "drop_word_reject": 300,
+  "drop_word_tested": 300,
+  "change_word_reject": 300,
+  "change_word_tested": 300,
+  "other_idx_reject": 300,
+  "other_idx_tested": 300,
+  "scale_sum_reject": 300,
+  "scale_sum_tested": 300
+ },
+ "float_crosscheck_round_one_rays": {
+  "n": 4870,
+  "lamS_min_over_certs": 0.9439444872453364,
+  "lamS_rel_min": 0.8963152629557055,
+  "plane_min_rel_u_worst": 1.6420419722878397e-06,
+  "n_plane_u_below_-1e-9": 0,
+  "n_plane_conj_below_-1e-6": 1433,
+  "herm_err_max": 3.410605131648481e-13,
+  "maxden_hist": {
+   "100": 4868,
+   "1000": 2
+  },
+  "big": [
+   {
+    "lib": "e57",
+    "idx": [
+     1,
+     2,
+     10,
+     13,
+     18,
+     21
+    ],
+    "nwords": 729,
+    "maxden": 1000,
+    "maxabs": 1206.36,
+    "lamS_min": 1.0599935550791149,
+    "lamS_rel": 0.9873404865966784
+   },
+   {
+    "lib": "e57",
+    "idx": [
+     1,
+     10,
+     11,
+     12,
+     16,
+     19
+    ],
+    "nwords": 729,
+    "maxden": 1000,
+    "maxabs": 1214.335,
+    "lamS_min": 1.2945948751679388,
+    "lamS_rel": 0.9940032102595444
+   }
+  ],
+  "max_nwords_excluding_big": 24,
+  "min_nwords": 3,
+  "smallest_lamS_rel": [
+   [
+    0.8963152629557055,
+    "u12",
+    [
+     1,
+     2,
+     7,
+     9,
+     11,
+     13
+    ]
+   ],
+   [
+    0.8975590082070866,
+    "e57",
+    [
+     0,
+     1,
+     2,
+     10,
+     13,
+     18
+    ]
+   ],
+   [
+    0.8995403441044735,
+    "gauss2",
+    [
+     0,
+     3,
+     9,
+     15,
+     16
+    ]
+   ],
+   [
+    0.9151112776467113,
+    "e57",
+    [
+     1,
+     4,
+     7,
+     10,
+     13
+    ]
+   ],
+   [
+    0.918600667459029,
+    "u12",
+    [
+     1,
+     3,
+     5,
+     7,
+     9
+    ]
+   ]
+  ]
+ },
+ "sdp_sanity_numerical": [
+  {
+   "status": "infeasible",
+   "time": 1.8647260665893555,
+   "kind": "cert",
+   "lib": "real2",
+   "idx": [
+    1,
+    2,
+    4,
+    18,
+    21
+   ]
+  },
+  {
+   "status": "infeasible",
+   "time": 2.118942975997925,
+   "kind": "cert",
+   "lib": "gauss2",
+   "idx": [
+    3,
+    35,
+    38,
+    45,
+    60
+   ]
+  },
+  {
+   "status": "infeasible",
+   "time": 1.815906047821045,
+   "kind": "cert",
+   "lib": "real2",
+   "idx": [
+    1,
+    2,
+    18,
+    20,
+    25
+   ]
+  },
+  {
+   "status": "infeasible",
+   "time": 2.0197741985321045,
+   "kind": "cert",
+   "lib": "real2",
+   "idx": [
+    2,
+    5,
+    8,
+    23,
+    24
+   ]
+  },
+  {
+   "status": "infeasible",
+   "time": 1.7992420196533203,
+   "kind": "cert",
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "status": "infeasible",
+   "time": 1.8125629425048828,
+   "kind": "cert",
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    10
+   ]
+  },
+  {
+   "status": "optimal",
+   "time": 2.449902057647705,
+   "kind": "uncert",
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ]
+  },
+  {
+   "status": "optimal",
+   "time": 3.1617727279663086,
+   "kind": "uncert",
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "status": "optimal",
+   "time": 2.2961337566375732,
+   "kind": "uncert",
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ]
+  },
+  {
+   "status": "optimal",
+   "time": 2.274486780166626,
+   "kind": "uncert",
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16
+   ]
+  }
+ ]
+}

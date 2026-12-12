@@ -1,0 +1,921 @@
+{
+ "claim": "E1-numerics",
+ "verifier": "E1-numerics-stress",
+ "labels": "numerical unless stated",
+ "rerun_track_scripts": {
+  "pairs.py": "identical pairs_graph.json (53,766 incompatible / 211,590 compatible / 0 undecided, 7,790 pair orbits, 6,517 SDPs); see rerun_pairs.log",
+  "clique.py 600": {
+   "size": 41,
+   "complete": true,
+   "nodes": 75861
+  },
+  "test_core.py": "uniform max 144, 29,892 nodes, complete, 68 SDPs, 0 undecided; see rerun_test_core.log",
+  "orbit_scan.py": "all 28 orbit maxima identical to the track (orbit_scan.json)",
+  "cg_sub.py 0,2,4,5,6 60 300": [
+   {
+    "iter": 0,
+    "lp": 126.0,
+    "sum_mu": 126.0,
+    "ncols": 126,
+    "max": 6.0,
+    "U": 6.0,
+    "complete": true,
+    "nodes": 1394243,
+    "nfound": 61,
+    "sdps": 400,
+    "price_time": 565.9,
+    "time": 566.2,
+    "farley": 21.0
+   },
+   {
+    "iter": 1,
+    "lp": 43.5,
+    "sum_mu": 43.5,
+    "ncols": 297,
+    "max": null,
+    "U": 1.000000001,
+    "complete": true,
+    "nodes": 1395913,
+    "nfound": 0,
+    "sdps": 400,
+    "price_time": 458.7,
+    "time": 1025.2,
+    "farley": 43.4999999565
+   }
+  ]
+ },
+ "independent_pairs": {
+  "incompatible": 53766,
+  "compatible": 211590,
+  "undecided": 0,
+  "distinct_E": 265248,
+  "edge_differences_vs_track": 0,
+  "smallest_infeasible_gaps": [
+   0.0024415657969228954,
+   0.0024415657979499628,
+   0.002441565801180434,
+   0.002441565802227208,
+   0.002441565803422252,
+   0.0024415658040651267,
+   0.0024415658041777033,
+   0.0024415658045987554,
+   0.0024415658047621247,
+   0.0024415658048395628,
+   0.002441565806358792,
+   0.002441565806852952,
+   0.002460419493702626,
+   0.0024604194970941906,
+   0.0024604194974138793,
+   0.002460419498261368,
+   0.002460419498904187,
+   0.0024604194994597983,
+   0.0024604194995275774,
+   0.0024604194995747064
+  ],
+  "largest_feasible_abs_values": [
+   1.616890987765629e-08,
+   1.621479056579389e-08,
+   1.719280717793481e-08,
+   1.752412813657972e-08,
+   1.797125464506619e-08,
+   1.8109825583589867e-08,
+   1.855366682512738e-08,
+   1.8999805728725505e-08,
+   1.9109689497476268e-08,
+   2.0173134607226473e-08,
+   2.092759621152851e-08,
+   2.222272414982682e-08,
+   2.6152867871331864e-08,
+   2.9178785554417885e-08,
+   3.695902347201582e-08,
+   3.701283068924255e-08,
+   3.847195992971666e-08,
+   4.101477646401008e-08,
+   4.3417313133620183e-08,
+   4.425506239247312e-08
+  ],
+  "time_s": 82.63870906829834
+ },
+ "independent_clique": {
+  "order": "degasc",
+  "size": 41,
+  "complete": true,
+  "nodes": 225843605,
+  "track_clique_valid_in_indep_graph": true,
+  "time_s": 80.2007520198822
+ },
+ "clique_routine_sanity": {
+  "tests": 50,
+  "mismatches": 0
+ },
+ "independent_max144_K145": {
+  "K": 145,
+  "n_closed_ge_K": 1578190,
+  "capped": false,
+  "n_minimal": 488907,
+  "minimal_size_hist": [
+   [
+    145,
+    40662
+   ],
+   [
+    146,
+    52947
+   ],
+   [
+    147,
+    52110
+   ],
+   [
+    148,
+    68472
+   ],
+   [
+    149,
+    20574
+   ],
+   [
+    150,
+    98658
+   ],
+   [
+    151,
+    2160
+   ],
+   [
+    152,
+    19386
+   ],
+   [
+    153,
+    42633
+   ],
+   [
+    154,
+    15768
+   ],
+   [
+    155,
+    2889
+   ],
+   [
+    156,
+    37206
+   ],
+   [
+    157,
+    6453
+   ],
+   [
+    158,
+    3402
+   ],
+   [
+    159,
+    2052
+   ],
+   [
+    160,
+    4104
+   ],
+   [
+    161,
+    1242
+   ],
+   [
+    162,
+    7983
+   ],
+   [
+    163,
+    540
+   ],
+   [
+    164,
+    3456
+   ],
+   [
+    165,
+    1080
+   ],
+   [
+    166,
+    972
+   ],
+   [
+    167,
+    54
+   ],
+   [
+    168,
+    3024
+   ],
+   [
+    170,
+    324
+   ],
+   [
+    171,
+    72
+   ],
+   [
+    172,
+    108
+   ],
+   [
+    174,
+    432
+   ],
+   [
+    176,
+    54
+   ],
+   [
+    180,
+    72
+   ],
+   [
+    189,
+    18
+   ]
+  ],
+  "decisions": {
+   "False": 488907
+  },
+  "closest_to_feasible": [
+   [
+    -0.49999999999761413,
+    153,
+    1.7602586055431857e-13
+   ],
+   [
+    -0.49999999999761413,
+    153,
+    1.7601198276651076e-13
+   ],
+   [
+    -0.49999999999761424,
+    153,
+    1.759720841265633e-13
+   ],
+   [
+    -0.49999999999761446,
+    153,
+    1.7601198276651076e-13
+   ],
+   [
+    -0.49999999999761446,
+    153,
+    1.759044299110002e-13
+   ],
+   [
+    -0.4999999999976146,
+    153,
+    1.7594259382747168e-13
+   ],
+   [
+    -0.49999999999763617,
+    156,
+    -9.742207041085749e-15
+   ],
+   [
+    -0.49999999999763617,
+    156,
+    -9.797718192317006e-15
+   ],
+   [
+    -0.4999999999976362,
+    156,
+    -9.80118763926896e-15
+   ],
+   [
+    -0.4999999999976363,
+    156,
+    -9.783840404509192e-15
+   ],
+   [
+    -0.49999999999763634,
+    156,
+    -9.803789724482925e-15
+   ],
+   [
+    -0.49999999999763634,
+    156,
+    -9.839785236609444e-15
+   ],
+   [
+    -0.49999999999763656,
+    156,
+    -9.83935155574045e-15
+   ],
+   [
+    -0.4999999999976366,
+    156,
+    -9.769962616701378e-15
+   ],
+   [
+    -0.4999999999976366,
+    156,
+    -9.811595980124821e-15
+   ],
+   [
+    -0.49999999999763667,
+    156,
+    -9.769962616701378e-15
+   ],
+   [
+    -0.49999999999763667,
+    156,
+    -9.811595980124821e-15
+   ],
+   [
+    -0.49999999999763667,
+    156,
+    -9.841519960085421e-15
+   ],
+   [
+    -0.49999999999766764,
+    153,
+    1.94542298936895e-13
+   ],
+   [
+    -0.49999999999766775,
+    153,
+    1.944833183387118e-13
+   ]
+  ],
+  "time_s": 88.83816862106323
+ },
+ "independent_max144_K144": {
+  "K": 144,
+  "n_closed_ge_K": 1901713,
+  "capped": false,
+  "n_minimal": 696483,
+  "minimal_size_hist": [
+   [
+    144,
+    323523
+   ],
+   [
+    145,
+    40662
+   ],
+   [
+    146,
+    42687
+   ],
+   [
+    147,
+    50274
+   ],
+   [
+    148,
+    61992
+   ],
+   [
+    149,
+    18954
+   ],
+   [
+    150,
+    61830
+   ],
+   [
+    151,
+    1728
+   ],
+   [
+    152,
+    18090
+   ],
+   [
+    153,
+    17469
+   ],
+   [
+    154,
+    8532
+   ],
+   [
+    155,
+    2889
+   ],
+   [
+    156,
+    24030
+   ],
+   [
+    157,
+    6183
+   ],
+   [
+    158,
+    1620
+   ],
+   [
+    159,
+    1836
+   ],
+   [
+    160,
+    3132
+   ],
+   [
+    161,
+    1242
+   ],
+   [
+    162,
+    3663
+   ],
+   [
+    163,
+    432
+   ],
+   [
+    164,
+    2376
+   ],
+   [
+    165,
+    972
+   ],
+   [
+    166,
+    432
+   ],
+   [
+    167,
+    54
+   ],
+   [
+    168,
+    1134
+   ],
+   [
+    170,
+    324
+   ],
+   [
+    171,
+    72
+   ],
+   [
+    172,
+    108
+   ],
+   [
+    174,
+    162
+   ],
+   [
+    176,
+    54
+   ],
+   [
+    180,
+    27
+   ]
+  ],
+  "decisions": {
+   "False": 696480,
+   "True": 3
+  },
+  "closest_to_feasible": [
+   [
+    4.196299582431891e-13,
+    144,
+    1.3987615944399235e-13
+   ],
+   [
+    4.1962774265315327e-13,
+    144,
+    1.3987481703294556e-13
+   ],
+   [
+    4.196269454760359e-13,
+    144,
+    1.398749543887678e-13
+   ],
+   [
+    -0.39999999999873936,
+    144,
+    1.592614928824787e-13
+   ],
+   [
+    -0.39999999999873936,
+    144,
+    1.5898393712632242e-13
+   ],
+   [
+    -0.39999999999873936,
+    144,
+    1.5898393712632242e-13
+   ],
+   [
+    -0.39999999999873936,
+    144,
+    1.588729148238599e-13
+   ],
+   [
+    -0.39999999999874014,
+    144,
+    1.5912271500440056e-13
+   ],
+   [
+    -0.39999999999874025,
+    144,
+    1.5920598173124745e-13
+   ],
+   [
+    -0.39999999999881053,
+    144,
+    1.9628743075372768e-13
+   ],
+   [
+    -0.39999999999881075,
+    144,
+    1.9623191960249642e-13
+   ],
+   [
+    -0.39999999999881086,
+    144,
+    1.9645396420742145e-13
+   ],
+   [
+    -0.399999999998811,
+    144,
+    1.9628743075372768e-13
+   ],
+   [
+    -0.39999999999881103,
+    144,
+    1.9606538614880265e-13
+   ],
+   [
+    -0.39999999999881114,
+    144,
+    1.9623191960249642e-13
+   ],
+   [
+    -0.4180069283042348,
+    144,
+    4.674038933671909e-14
+   ],
+   [
+    -0.418006928304235,
+    144,
+    4.696243394164412e-14
+   ],
+   [
+    -0.4180069283042368,
+    144,
+    4.668487818548783e-14
+   ],
+   [
+    -0.4180069283042368,
+    144,
+    4.6407322429331543e-14
+   ],
+   [
+    -0.4180069283042369,
+    144,
+    4.674038933671909e-14
+   ]
+  ],
+  "time_s": 116.0559298992157,
+  "n_feasible_minimal": 3,
+  "feasible_sizes": [
+   144
+  ]
+ },
+ "tight_frames": [
+  {
+   "rays": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "weights": [
+    0.7500000000000002,
+    0.7499999999999999,
+    0.7499999999999997,
+    0.7499999999999999
+   ],
+   "resid": 4.259176195514843e-16,
+   "size": 144
+  },
+  {
+   "rays": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "weights": [
+    0.75,
+    0.7499999999999998,
+    0.7499999999999997,
+    0.7500000000000001
+   ],
+   "resid": 2.405483220021173e-16,
+   "size": 144
+  },
+  {
+   "rays": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "weights": [
+    0.7499999999999999,
+    0.7499999999999998,
+    0.7499999999999998,
+    0.7499999999999994
+   ],
+   "resid": 2.8680761469483217e-16,
+   "size": 144
+  }
+ ],
+ "cg_columns_W0": {
+  "source": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/e57/unresolved/cg_sub_02456.json",
+  "n_cols": 297,
+  "independent_verdicts": {
+   "True": 297
+  },
+  "worst_primal_residual": 1.537208449420291e-08,
+  "not_feasible": [],
+  "column_sizes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "lp_value_verified_columns": 43.5,
+  "lp_support": 54,
+  "dual_sum": "87/2",
+  "dual_max_over_final_columns": "1",
+  "weight_values": [
+   1,
+   4,
+   20,
+   24
+  ],
+  "time_s": 4.3046348094940186
+ },
+ "dual_weights_vs_P435": {
+  "orbits": [
+   {
+    "rep": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "orbit_index": 0,
+    "size": 18,
+    "P435_weights": [
+     4
+    ],
+    "claimed_x24": 4,
+    "match": true
+   },
+   {
+    "rep": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "orbit_index": 2,
+    "size": 18,
+    "P435_weights": [
+     20
+    ],
+    "claimed_x24": 20,
+    "match": true
+   },
+   {
+    "rep": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "orbit_index": 4,
+    "size": 18,
+    "P435_weights": [
+     24
+    ],
+    "claimed_x24": 24,
+    "match": true
+   },
+   {
+    "rep": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "orbit_index": 5,
+    "size": 36,
+    "P435_weights": [
+     4
+    ],
+    "claimed_x24": 4,
+    "match": true
+   },
+   {
+    "rep": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     2
+    ],
+    "orbit_index": 6,
+    "size": 36,
+    "P435_weights": [
+     1
+    ],
+    "claimed_x24": 1,
+    "match": true
+   }
+  ],
+  "test_set_equals_union_of_5_orbits": true,
+  "sum": "87/2",
+  "max_dev_track": 2.220446049250313e-16,
+  "max_dev_rerun": 2.220446049250313e-16,
+  "all_ok": true
+ },
+ "full_problem_restricted_LP": {
+  "lp_value": 43.5,
+  "n_cols": 583,
+  "support": 81,
+  "support_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   126,
+   126,
+   126,
+   126,
+   126,
+   126,
+   144,
+   144,
+   144
+  ],
+  "support_failed": 0,
+  "worst_primal_residual": 1.988618070214443e-08,
+  "min_coverage": 0.9999999999999996,
+  "time_s": 1.3984756469726562
+ },
+ "control_cabello": {
+  "status": "stopped (time cap): full cover enumeration did not finish in ~16 min; no result",
+  "log": "control_cabello.log"
+ },
+ "control_cabello_pairs": {
+  "config": "Cabello",
+  "words": 243,
+  "incompatible_pairs": 14004,
+  "undecided": 0,
+  "clique_number": 9,
+  "expected": "<= 9",
+  "time_s": 77.41408586502075
+ },
+ "notes": [
+  "All track numbers reproduced by rerunning the track scripts (outputs written only to this folder).",
+  "Independent oracle (indep.py): own special lines/planes/masks, dual SOCP with box normalisation, every infeasible verdict backed by a re-checked H (margin), feasible verdicts by value ~0 and (for columns) explicit primal decompositions.",
+  "Pair graph: 265,248 distinct generator sets over all 265,356 pairs decided without symmetry; edge set identical to the track (53,766 edges); infeasible gaps >= 2.44e-3, feasible |values| <= 4.4e-8.",
+  "Max clique 41: from-scratch Ostergard algorithm on the independent graph, complete; routine sanity-tested on 50 random graphs.",
+  "Max excludable set 144: all 1,578,190 closed word sets with >= 145 words enumerated; all 488,907 inclusion-minimal ones certified infeasible (box-normalised min Tr H <= -0.5). At K = 144: exactly 3 feasible minimal sets, all of size 144, equal to the 3 four-ray tight frames (equal weights 3/4).",
+  "W0 fractional cover 43.5: all 297 final columns independently feasible (worst primal residual 1.5e-8); LP over them 43.5; dual weights = P435/24 exactly (sum 87/2, max over columns 1).",
+  "Full fractional cover at G = I: a restricted LP over 583 archived columns (closures of the W0 columns + per-orbit pricing seeds, 36 images each) has value 43.5 with all 81 support columns independently verified (dual oracle + primal residual <= 2e-8). With the exact lower bound 87/2 (P435) the full fractional cover equals 43.5 (upper side numerical). The stated interval [43.5, 49.5] is therefore correct but not tight.",
+  "Provenance of 49.5: round one attack/povm/survivors/logs/cgclosed.log iteration 1 (restricted LP 49.5, incomplete pricing); its columns were not archived, and the C2 report / results JSON record 56.0. Not reproducible from archived artifacts; superseded by the 43.5 restricted LP here.",
+  "Positive control: Cabello 5 bases at G = I: independent pair graph has clique number 9 (= the known 9 settings)."
+ ],
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "summary": "Every number in claim E1-numerics reproduced (rerun) and independently re-derived (own oracle, no symmetry). The full fractional cover at G = I is in fact 43.5 (archived verified restricted LP), so the interval [43.5, 49.5] is correct but loose; the 49.5 comes from an unarchived round-one log line."
+ }
+}

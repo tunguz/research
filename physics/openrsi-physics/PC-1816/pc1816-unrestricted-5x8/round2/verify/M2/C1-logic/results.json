@@ -1,0 +1,173 @@
+{
+ "claim": "M2/C1: coincident-ray steered-basis model, no 4xB pseudo-telepathy game for any B <= 11; two DRAT-checked routes (A: base+lex+orbits of B2 25 edge-only cores, 280,621 clauses; B: base+lex+orbits of 27 fresh cores with C/N premises, 235,045 clauses)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high",
+  "label": "exact within the stated model (DRAT + exact certificates), encoding completeness by proof-reading plus a sampled physical-vector test"
+ },
+ "checks": {
+  "sha256_inputs_match_results_json": true,
+  "drat_recheck_drup_check_compiled_here_from_reviewed_source": {
+   "routeB": "P4B11_coinc_fresh: 637193 lemmas, 0 failures, top-level conflict at lemma 636385, s VERIFIED (250.3 s)",
+   "routeA": "P4B11_coinc_B2: 880981 lemmas, 0 failures, top-level conflict at lemma 880692, s VERIFIED (529.4 s)",
+   "log": "logs/drup_mine_both.log",
+   "binary": "bin/drup_check_mine (cc -O2 attack/exact/cegar4x11/drup_check.c, sha256 81c54a7b...)"
+  },
+  "drat_recheck_myrup_compiled_here": {
+   "binary": "bin/myrup_mine (cc -O2 attack/verify/B2/C1-independent/myrup.c)",
+   "routeA": "VERIFIED: empty clause derived after 880692 lemmas (1130545 deletions ignored) - logs/myrup_mine_routeA.log",
+   "routeB": "VERIFIED: empty clause derived after 636385 lemmas (817916 deletions ignored) - logs/myrup_mine_routeB.log"
+  },
+  "independent_certificate_checker": {
+   "script": "indep_cert_cnf_check.py",
+   "routeA_B2_certs_ok": 25,
+   "routeB_certs_ok": 27,
+   "notes": "checker written from scratch; B2 certificates are all combinatorial, use only setting/edge/transfer/perp/chain/eigen, every perp independence is REL-based (no distinct-ray or non-coincidence use), no C/N premises; route B: 7 cores use a coincidence, 16 use 1-2 named non-coincidences; premises equal the state-file cores used by final_c.py"
+  },
+  "independent_cnf_composition": {
+   "routeA_certs_ok": 25,
+   "routeB_certs_ok": 27,
+   "routeB_C_N_hist": {
+    "C0_N0": 7,
+    "C0_N1": 11,
+    "C0_N2": 2,
+    "C1_N0": 3,
+    "C1_N2": 2,
+    "C2_N0": 1,
+    "C2_N1": 1
+   },
+   "routeA_cnf": {
+    "file_clauses": 280621,
+    "header": [
+     "p",
+     "cnf",
+     "9244",
+     "280621"
+    ],
+    "expected_clauses": 280621,
+    "multiset_equal": true,
+    "file_clauses_not_in_base_lex_or_certified_blocks": 0,
+    "base_plus_lex": 29737,
+    "block_images": 250884
+   },
+   "routeB_cnf": {
+    "file_clauses": 235045,
+    "header": [
+     "p",
+     "cnf",
+     "9244",
+     "235045"
+    ],
+    "expected_clauses": 235045,
+    "multiset_equal": true,
+    "file_clauses_not_in_base_lex_or_certified_blocks": 0,
+    "base_plus_lex": 29737,
+    "block_images": 205308
+   }
+  },
+  "lex_audit_rerun": {
+   "P": 4,
+   "B": 11,
+   "base_noncard_clauses": 22278,
+   "distinct": 22278,
+   "card_clauses": 6314,
+   "generator_violations": 0,
+   "card_named_vars_equal_all_groups": true,
+   "card_semantics_ok_300": true,
+   "image_sets": 250884,
+   "image_generator_violations": 0
+  },
+  "check_coinc_rerun_routeB": {
+   "checked": 27,
+   "ok": 27,
+   "failed": 0
+  },
+  "physical_vector_completeness_test": {
+   "script": "phys_enc_test.py",
+   "seed11": {
+    "samples": 3000,
+    "ok": 3000,
+    "fail": 0,
+    "E_total": 40676,
+    "C_total": 15022,
+    "credited_same_total": 17352,
+    "groups_total": 26395,
+    "T3_same_setting_groups": 6906,
+    "groups_on_coincident_vertex": 19964,
+    "words_required_total": 150399,
+    "all_words_required_samples": 0,
+    "fail_examples": [],
+    "seconds": 2.4
+   },
+   "seed21": {
+    "samples": 20000,
+    "ok": 20000,
+    "fail": 0,
+    "E_total": 274414,
+    "C_total": 101246,
+    "credited_same_total": 116844,
+    "groups_total": 177142,
+    "T3_same_setting_groups": 48593,
+    "groups_on_coincident_vertex": 135740,
+    "words_required_total": 1012472,
+    "all_words_required_samples": 0,
+    "fail_examples": [],
+    "seconds": 16.0
+   },
+   "negative_control_overcredit": {
+    "samples": 1000,
+    "ok": 692,
+    "fail": 308,
+    "E_total": 14203,
+    "C_total": 5180,
+    "credited_same_total": 7378,
+    "groups_total": 9787,
+    "T3_same_setting_groups": 3383,
+    "groups_on_coincident_vertex": 7616,
+    "words_required_total": 51633,
+    "all_words_required_samples": 0,
+    "seconds": 0.8
+   },
+   "negative_control_extra_word": {
+    "samples": 1000,
+    "ok": 0,
+    "fail": 1000,
+    "E_total": 13775,
+    "C_total": 5031,
+    "credited_same_total": 5874,
+    "groups_total": 9262,
+    "T3_same_setting_groups": 2733,
+    "groups_on_coincident_vertex": 7196,
+    "words_required_total": 50786,
+    "all_words_required_samples": 0,
+    "seconds": 0.9
+   },
+   "meaning": "with e, c and group variables fixed to the values of a structured physical configuration, the base CNF (no cardinality, word selectors) is SAT whenever exactly the physically excluded words are required: 23,000/23,000; controls fail as they must (308/1000 and 1000/1000), so the test is sensitive. Label: numerical/sampled."
+  },
+  "no_lex_solves": {
+   "routeA": "stopped by verifier after ~11.5 CPU min, no answer (inconclusive)",
+   "routeB": "stopped by verifier after ~18.6 CPU min, no answer (inconclusive)",
+   "note": "cadical195 ignored the pysat interrupt; lex soundness rests on the (re-run) generator-invariance audit and the reviewed lex_leq encoding"
+  },
+  "glucose4_rerun_routeB": {
+   "cnf": "P4B11_coinc_fresh",
+   "solver": "glucose4",
+   "clauses": 235045,
+   "result": "UNSAT",
+   "seconds": 23.8
+  }
+ },
+ "proof_reading": {
+  "rules": "R1prime, R2, R3prime, Q1-Q5 re-derived by hand: all valid for K Hermitian PD and nonzero vectors; R3prime via K^2 diagonal in the orthonormal basis K^(1/2) y_j",
+  "check_coinc_rules": "transfer, chain, eigen, perp (independence via REL(b,c,r): b = l K^j c would give c^* K^(j+r) c = 0, impossible), noncoinc independence; contradictions positivity/self-orthogonal/noncoinc: all valid without any distinct-ray assumption",
+  "encoding_completeness": "case analysis: T1/T2 exclusions and T3 exclusions of words meeting a class of an anchor go through cw (served propagates along c; any credited partner n of the anchor class is a cross-setting e-partner of the word vertex), T3 exclusions of words disjoint from the anchor classes go through dw with e or the s-witness; same-setting T2 is the same basis as a cross-setting T2 on the coincident partner",
+  "lex": "symbreak.lex_leq is a correct non-strict <=_lex encoding; generators are involutions acting on all named variables; base clause set invariant (re-run audit); core images are full S4 x S3^4 orbits",
+  "drat_checkers": "drup_check.c and myrup.c read line by line: forward RUP with deletions ignored (sound), RAT-only lemmas rejected, acceptance only on a top-level conflict"
+ },
+ "caveats": [
+  "Both routes share the same base encoding (cmodel.build) and the same lex clauses; their independence is in the core sets (B2 certificates versus fresh M2 certificates). I found no error in the shared part.",
+  "Scope is the model only: Bob restricted to T1/T2/T3 bases; same-setting Hermitian orthogonality is credited only when one of the two rays coincides with a ray of another setting (for example, Bob measuring an Alice setting that is an eigenbasis of K is not available unless that setting shares a ray with another one); incidental zeros of perp vectors, Bob vectors on special lines and general Bob POVMs are not covered. This is stated in the track (model.not_covered) and is not a statement about general Bob POVMs.",
+  "Encoding completeness is established by proof-reading plus sampled tests (theirs against Config semantics, mine against physical vectors); it is not machine-proved."
+ ]
+}

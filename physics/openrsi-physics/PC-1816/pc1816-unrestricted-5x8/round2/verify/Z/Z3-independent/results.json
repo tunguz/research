@@ -1,0 +1,99 @@
+{
+ "claim_id": "Z3",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "exact_independent_check": {
+  "label": "exact (own Q(omega) arithmetic, own configuration rebuild, own PSD/PD tests; shares no code with round2/phasecopy)",
+  "script": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/z3check.py",
+  "log": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/z3check.log",
+  "details": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/z3check_results.json",
+  "seeds": "25 seeds exact-ized from seeds_eis21.json floats (column norms = k, exact orthogonality); cert seed columns agree ray-wise",
+  "configs_rebuilt": 400,
+  "rebuild_max_dev_vs_cfg_eis_floats": 4.440892098500627e-16,
+  "classes": 163,
+  "old": 69,
+  "new": 94,
+  "wempty_certs_valid": "134 of 134",
+  "wempty_new": 67,
+  "wempty_old": 67,
+  "dead_certs_valid": "147 of 147",
+  "wempty_subset_of_dead": true,
+  "old_classes_without_wempty": [
+   "eis3_0:Z6c_01_o6",
+   "eis3_0:Z6c_02_o3"
+  ],
+  "member_equivalence": "all 198 non-rep members of the 147 certified classes exactly monomially equivalent to their rep (0 failures)"
+ },
+ "tester_controls": {
+  "label": "controls of my checker",
+  "file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/controls_results.json",
+  "random_tests": {
+   "n": 3000,
+   "psd_on_perp_true": 1821,
+   "posdef_true": 1150,
+   "mismatch_psd_on_perp": 0,
+   "mismatch_posdef": 0
+  },
+  "corruption_tests": {
+   "word_changed_rejected": 36,
+   "word_changed_total": 40,
+   "offdiag_flip_rejected": 22,
+   "offdiag_flip_total": 40,
+   "dead_trace_rejected": 40,
+   "dead_trace_total": 40,
+   "dead_word_changed_rejected": 40,
+   "dead_word_changed_total": 40,
+   "cross_class_rejected": 15,
+   "cross_class_total": 16,
+   "original_accepted": 80,
+   "original_total": 80
+  }
+ },
+ "old_label_check": {
+  "label": "exact equivalence to round-one configurations + round-one verdicts",
+  "file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/old_equiv_results.json",
+  "old_classes": 69,
+  "classes_with_an_exact_equivalence": 69,
+  "equivalences_ok": 119,
+  "equivalences_failed": 0,
+  "skipped_gauss": 4,
+  "round_one_verdicts": "the 67 old classes with wempty certificates are exactly the old classes whose round-one configurations had verdict W empty (numerical SDP); old classes 0 (Fourier) and 1 (4-MUB) went to column generation"
+ },
+ "alive_at_I_side_check": {
+  "label": "numerical (own SDP formulation; Clarabel, non-optimal statuses re-solved with SCS)",
+  "files": [
+   "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/alive_check.py",
+   "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/alive_check2.py",
+   "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/alive_check2_results.json",
+   "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/Z/Z3-independent/alive_check2.log"
+  ],
+  "classes": [
+   0,
+   1,
+   14,
+   15,
+   24,
+   31,
+   32,
+   33,
+   58,
+   95,
+   119,
+   151,
+   152,
+   154,
+   160,
+   161
+  ],
+  "words": 32886,
+  "words_with_t_below_-1e-6": 0,
+  "min_t": -4.572791359861083e-09
+ },
+ "track_verifier_rerun": [
+  "verified 134 of 134 certificate files",
+  "verified 147 of 147 certificate files"
+ ]
+}

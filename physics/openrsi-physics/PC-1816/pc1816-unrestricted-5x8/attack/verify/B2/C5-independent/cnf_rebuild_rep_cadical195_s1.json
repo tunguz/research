@@ -1,0 +1,60 @@
+{
+ "run": "rep_cadical195_s1",
+ "cores": 26,
+ "images_per_core": [
+  3888,
+  324,
+  648,
+  15552,
+  2592,
+  3888,
+  3888,
+  2592,
+  15552,
+  1944,
+  15552,
+  1944,
+  7776,
+  2592,
+  7776,
+  15552,
+  3888,
+  7776,
+  1944,
+  31104,
+  1728,
+  7776,
+  15552,
+  31104,
+  15552,
+  15552
+ ],
+ "image_clauses": 234036,
+ "base_clauses": 16362,
+ "lex_clauses": 1145,
+ "mine_total": 251543,
+ "archived_total": 251543,
+ "archived_header": [
+  "p",
+  "cnf",
+  "5554",
+  "251543"
+ ],
+ "multiset_equal": true,
+ "only_in_archived": 0,
+ "only_in_mine": 0,
+ "max_var_mine": 5554,
+ "build_seconds": 2.6,
+ "solves": [
+  {
+   "solver": "glucose3",
+   "result": "UNSAT",
+   "seconds": 4.0
+  },
+  {
+   "solver": "maplecm",
+   "result": "UNSAT",
+   "seconds": 27.1
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C6-independent/mub_W_proj.py:58: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  p=cp.Problem(cp.Maximize(lam),cons); p.solve(solver=cp.CLARABEL); return lam.value
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C6-independent/mub_W_proj.py:70: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  try: p.solve(solver=cp.CLARABEL)
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C6-independent/mub_W_proj.py:72: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  p.solve(solver=cp.SCS,eps=1e-9,max_iters=200000)
+I in C_w: min over words of max lambda_min(S)/1 (=1 iff I in C_w): 0.9999999613214041
+face dimension (numerical rank of sampled traceless Y in C_w^*) by word type: {'B': [2, 3, 4, 5], 'A': [0]}
+sampled face elements positively span the traceless space (=> tangent cone of W at I/3 is {0}): True  #Y: 456
+support SDP (SCS), 10 random traceless unit D: max t = [0.e+00 2.e-05 1.e-05 1.e-05 1.e-05 1.e-05 0.e+00 0.e+00 1.e-05 2.e-05]
+support SDP (Clarabel), 16 basis directions: max t = [ 0.  0.  0.  0. -0.  0.  0.  0.  0.  0.  0.  0.  0. -0. -0.  0.]
+t=80.2

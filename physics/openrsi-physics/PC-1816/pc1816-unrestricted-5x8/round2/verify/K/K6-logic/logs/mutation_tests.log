@@ -1,0 +1,85 @@
+P1_overlap_identity          original                                                       pass=True  expected=True  ok
+P1_overlap_identity          b_y sign flipped                                               pass=False expected=False ok
+P1_overlap_identity          b_z sign flipped                                               pass=False expected=False ok
+P1_overlap_identity          c(n) with exp(-i phi)                                          pass=False expected=False ok
+P1_overlap_identity          factor 1/2 -> 1/3                                              pass=False expected=False ok
+P1_eDe                       original                                                       pass=True  expected=True  ok
+P1_eDe                       (S - Delta n_z)/2                                              pass=False expected=False ok
+P2_archimedes                original                                                       pass=True  expected=True  ok
+P2_archimedes                target pi(b-a)                                                 pass=False expected=False ok
+P3_layer_cake                original                                                       pass=True  expected=True  ok
+P3_layer_cake                target kappa A^2/(2pi)                                         pass=False expected=False ok
+P3_bottom_hemisphere         original                                                       pass=True  expected=True  ok
+P3_bottom_hemisphere         target A^2/(2pi)                                               pass=False expected=False ok
+P3_bottom_sphere             original                                                       pass=True  expected=True  ok
+P3_bottom_sphere             target A^2/(4pi) + A                                           pass=False expected=False ok
+P4_budget_identity           original                                                       pass=True  expected=True  ok
+P4_budget_identity           tau_j with c q/p instead of 2c q/p                             pass=False expected=False ok
+P4_c_half                    original                                                       pass=True  expected=True  ok
+P4_c_half                    c = 1/2 claimed budget 2 s3                                    pass=False expected=False ok
+P4_c_asymH                   original                                                       pass=True  expected=True  ok
+P4_c_asymH                   c = 1 - S/(3T)                                                 pass=False expected=False ok
+P4_c_asymF                   original                                                       pass=True  expected=True  ok
+P4_c_asymF                   c = 1 - s1/T                                                   pass=False expected=False ok
+P4_auto_thresholds           original (x = S/(2T), s2/T)                                    pass=True  expected=True  ok
+P4_auto_thresholds           WRONG Alice thresholds x = S/T, s1/T (defined as 1-c)          pass=True  expected=False <-- NOT DETECTED
+needed:min_a_on_H            a(0) = S/(2T) (added check)                                    pass=True  expected=True  ok
+needed:min_a_on_S2           a(-1) = s2/T (added check)                                     pass=True  expected=True  ok
+needed:min_a_on_S2           mutant a(-1) = s1/T must fail                                  pass=False expected=False ok
+P5_two_theta                 original                                                       pass=True  expected=True  ok
+P5_two_theta                 2theta with +Delta n_z                                         pass=False expected=False ok
+P5_budget_at_s3p_eq_s3       original                                                       pass=True  expected=True  ok
+P5_budget_at_s3p_eq_s3       target 2 s3 - Delta n_z                                        pass=False expected=False ok
+P5_alpha_beta_split          original                                                       pass=True  expected=True  ok
+P5_alpha_beta_split          beta = Delta/T (no 1+t)                                        pass=False expected=False ok
+P5_kappa_ineq                original                                                       pass=True  expected=True  ok
+P5_kappa_ineq                target beta^2(1+h_z^2)                                         pass=False expected=False ok
+P5_Q_simplification          original                                                       pass=True  expected=True  ok
+P5_Q_simplification          target 2 s1 (2 s1 + s2)/T                                      pass=False expected=False ok
+P5_Q_ge_S_plus_Delta         original                                                       pass=True  expected=True  ok
+P5_Q_ge_S_plus_Delta         target Delta S/T                                               pass=False expected=False ok
+P6_bound_symH                original                                                       pass=True  expected=True  ok
+P6_bound_symH                wrong target 2*s3/s1                                           pass=False expected=False ok
+P6_bound_asymH               original                                                       pass=True  expected=True  ok
+P6_bound_asymH               wrong target s3/s1                                             pass=False expected=False ok
+P6_bound_symF                original                                                       pass=True  expected=True  ok
+P6_bound_symF                wrong target (s1 - s2 + s3)/s1                                 pass=False expected=False ok
+P6_bound_asymF               original                                                       pass=True  expected=True  ok
+P6_bound_asymF               wrong target (s1 - s2 + s3)/(2*s1)                             pass=False expected=False ok
+P6_bound_pdF                 original                                                       pass=True  expected=True  ok
+P6_bound_pdF                 wrong target (s1 - s2 + s3)/s1                                 pass=False expected=False ok
+P6_bound_pdH                 original                                                       pass=True  expected=True  ok
+P6_bound_pdH                 wrong target s3*(s1 + s2 + s3)/(s1*(2*s1 + s3))                pass=False expected=False ok
+P6_symH_to_constant1         literal True in the source (cannot fail)                       pass=True  expected=False <-- NOT DETECTED
+P7_E_resolves_D              original                                                       pass=True  expected=True  ok
+P7_E_resolves_D              both third components +sqrt(s3/2)                              pass=False expected=False ok
+P7_E_good_sets               original                                                       pass=True  expected=True  ok
+P7_E_good_sets               q of rows 1,2 dropped                                          pass=False expected=False ok
+P7_Ep_resolves_D             original                                                       pass=True  expected=True  ok
+P7_Ep_bad_set                original                                                       pass=True  expected=True  ok
+P7_Ep_bad_set                threshold 1/2 instead of 1 - s/T                               pass=False expected=False ok
+P7_Ep_band_inside            original (one sample point s3/s = 1/2)                         pass=True  expected=True  ok
+needed:Ep_band_general       bot+1 = -2*(u**2 + u - 1)/(u + 2) ; numerator zero at u=(sqrt5-1)/2 pass=True  expected=True  ok
+P8_two_vector                original                                                       pass=True  expected=True  ok
+P8_two_vector                target c + d - 2                                               pass=False expected=False ok
+P9_min_iB                    original                                                       pass=True  expected=True  ok
+P9_min_iB                    target 1/k                                                     pass=False expected=False ok
+P9_K1_monotone               original                                                       pass=True  expected=True  ok
+P9_K1_monotone               target k + (2+y)/(2-Delta+y)^2                                 pass=False expected=False ok
+P9_min_iK1                   original                                                       pass=True  expected=True  ok
+P9_min_iK1                   target 2/(4k+1)                                                pass=False expected=False ok
+{
+ "n_rows": 70,
+ "n_undetected": 2,
+ "undetected": [
+  [
+   "P4_auto_thresholds",
+   "WRONG Alice thresholds x = S/T, s1/T (defined as 1-c)"
+  ],
+  [
+   "P6_symH_to_constant1",
+   "literal True in the source (cannot fail)"
+  ]
+ ]
+}
+PYTHONHASHSEED=0 timeout 300  -u -B mutation_tests.py  1.55s user 0.05s system 99% cpu 1.598 total

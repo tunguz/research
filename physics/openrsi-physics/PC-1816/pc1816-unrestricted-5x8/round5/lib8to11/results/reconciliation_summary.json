@@ -1,0 +1,354 @@
+{
+  "e57_exact_bundles": {
+    "e57_m10_emptyW.json.gz": {
+      "m": 10,
+      "K": 4,
+      "orbits": 75,
+      "configs": 26190,
+      "types": {
+        "empty_W": 75
+      },
+      "tree_nodes": 0,
+      "gz_bytes": 23501
+    },
+    "e57_m10_live_exact.json.gz": {
+      "m": 10,
+      "K": 4,
+      "orbits": 32,
+      "configs": 10056,
+      "types": {
+        "tree": 32
+      },
+      "tree_nodes": 14769,
+      "gz_bytes": 1383403
+    },
+    "e57_m11_emptyW.json.gz": {
+      "m": 11,
+      "K": 4,
+      "orbits": 15,
+      "configs": 2934,
+      "types": {
+        "empty_W": 15
+      },
+      "tree_nodes": 0,
+      "gz_bytes": 4986
+    },
+    "e57_m11_live_exact.json.gz": {
+      "m": 11,
+      "K": 4,
+      "orbits": 9,
+      "configs": 1206,
+      "types": {
+        "tree": 9
+      },
+      "tree_nodes": 6596,
+      "gz_bytes": 750264
+    },
+    "e57_m8_emptyW.json.gz": {
+      "m": 8,
+      "K": 5,
+      "orbits": 554,
+      "configs": 174747,
+      "types": {
+        "empty_W": 554
+      },
+      "tree_nodes": 0,
+      "gz_bytes": 133205
+    },
+    "e57_m8_live_exact.json.gz": {
+      "m": 8,
+      "K": 5,
+      "orbits": 86,
+      "configs": 15057,
+      "types": {
+        "clique": 12,
+        "tree": 74
+      },
+      "tree_nodes": 35705,
+      "gz_bytes": 3268112
+    },
+    "e57_m9_emptyW.json.gz": {
+      "m": 9,
+      "K": 4,
+      "orbits": 44,
+      "configs": 12564,
+      "types": {
+        "empty_W": 44
+      },
+      "tree_nodes": 0,
+      "gz_bytes": 15214
+    },
+    "e57_m9_live_exact.json.gz": {
+      "m": 9,
+      "K": 4,
+      "orbits": 8,
+      "configs": 1584,
+      "types": {
+        "clique": 1,
+        "tree": 7
+      },
+      "tree_nodes": 1115,
+      "gz_bytes": 134303
+    }
+  },
+  "e57_exact_allstate_coverage": {
+    "m7": {
+      "total_binom": 170544,
+      "exact_emptyW_mono_from_m8plus": 132669,
+      "exact_emptyW_pct": 77.79
+    },
+    "m8": {
+      "total_binom": 319770,
+      "target_K": 5,
+      "exact_min_lb": 6,
+      "emptyW_direct": 174747,
+      "emptyW_total_with_mono": 174747,
+      "emptyW_pct": 54.65,
+      "live_direct_min6": 15057,
+      "total_exact_allstate_min6": 189804,
+      "total_exact_pct": 59.36
+    },
+    "m9": {
+      "total_binom": 497420,
+      "round3_cab9_supersets": 1,
+      "unrelated_total": 497419,
+      "target_K": 4,
+      "exact_min_lb": 5,
+      "emptyW_direct": 12564,
+      "emptyW_total_with_mono": 132876,
+      "emptyW_pct_of_unrelated": 26.71,
+      "live_direct_min5": 1584,
+      "r5_only_unrelated_min5": 155955,
+      "r5_only_pct_of_unrelated": 31.35,
+      "r3_plus_r5_unrelated_min5": 155955,
+      "r3_plus_r5_total_min5": 155956,
+      "r3_plus_r5_pct_of_binom": 31.35
+    },
+    "m10": {
+      "total_binom": 646646,
+      "round3_cab9_supersets": 13,
+      "unrelated_total": 646633,
+      "target_K": 4,
+      "exact_min_lb": 5,
+      "emptyW_direct": 26190,
+      "emptyW_total_with_mono": 42156,
+      "emptyW_pct_of_unrelated": 6.52,
+      "live_direct_min5": 10056,
+      "r5_only_unrelated_min5": 57612,
+      "r5_only_pct_of_unrelated": 8.91,
+      "r3_plus_r5_unrelated_min5": 57720,
+      "r3_plus_r5_total_min5": 57733,
+      "r3_plus_r5_pct_of_binom": 8.93
+    },
+    "m11": {
+      "total_binom": 705432,
+      "round3_cab9_supersets": 78,
+      "unrelated_total": 705354,
+      "target_K": 4,
+      "exact_min_lb": 5,
+      "emptyW_direct": 2934,
+      "emptyW_total_with_mono": 2934,
+      "emptyW_pct_of_unrelated": 0.42,
+      "live_direct_min5": 1206,
+      "r5_only_unrelated_min5": 4140,
+      "r5_only_pct_of_unrelated": 0.59,
+      "r3_plus_r5_unrelated_min5": 4140,
+      "r3_plus_r5_total_min5": 4218,
+      "r3_plus_r5_pct_of_binom": 0.6
+    }
+  },
+  "e57_tier1_initial_jsonl": {
+    "m8": {
+      "orbits": 1089,
+      "configs": 319770,
+      "by_class_orbits": {
+        "I3_in_W": 426,
+        "W_nonempty_missing_I3": 109,
+        "exact_empty_W": 554
+      },
+      "by_class_configs": {
+        "I3_in_W": 111831,
+        "W_nonempty_missing_I3": 33192,
+        "exact_empty_W": 174747
+      }
+    },
+    "m9": {
+      "orbits": 1598,
+      "configs": 497419,
+      "by_class_orbits": {
+        "I3_in_W_exact": 491,
+        "I3_in_W_pool": 459,
+        "W_nonempty_missing_I3": 249,
+        "exact_empty_W": 41,
+        "inconclusive_dead_I3": 3,
+        "mono_empty_W": 355
+      },
+      "by_class_configs": {
+        "I3_in_W_exact": 133881,
+        "I3_in_W_pool": 149746,
+        "W_nonempty_missing_I3": 81348,
+        "exact_empty_W": 11268,
+        "inconclusive_dead_I3": 1296,
+        "mono_empty_W": 119880
+      }
+    },
+    "m10": {
+      "orbits": 2012,
+      "configs": 646633,
+      "by_class_orbits": {
+        "I3_in_W_exact": 298,
+        "I3_in_W_pool": 1271,
+        "W_nonempty_missing_I3": 313,
+        "exact_empty_W": 71,
+        "inconclusive_dead_I3": 4,
+        "mono_empty_W": 55
+      },
+      "by_class_configs": {
+        "I3_in_W_exact": 90165,
+        "I3_in_W_pool": 408022,
+        "W_nonempty_missing_I3": 106290,
+        "exact_empty_W": 24462,
+        "inconclusive_dead_I3": 1728,
+        "mono_empty_W": 15966
+      }
+    },
+    "m11": {
+      "orbits": 2168,
+      "configs": 705354,
+      "by_class_orbits": {
+        "I3_in_W_exact": 89,
+        "I3_in_W_pool": 1871,
+        "W_nonempty_missing_I3": 191,
+        "exact_empty_W": 15,
+        "inconclusive_dead_I3": 2
+      },
+      "by_class_configs": {
+        "I3_in_W_exact": 18954,
+        "I3_in_W_pool": 619656,
+        "W_nonempty_missing_I3": 63306,
+        "exact_empty_W": 2934,
+        "inconclusive_dead_I3": 504
+      }
+    }
+  },
+  "hybrid_e57_titov_exact": {
+    "gz_bytes": 358187,
+    "direct_orbits": 132,
+    "direct_configs": 6478,
+    "types": {
+      "clique": 12,
+      "empty_W": 110,
+      "tree": 10
+    },
+    "tree_nodes": 8046,
+    "by_tag_orbits": {
+      "10T_plus_1E": 35,
+      "8of9_plus_1T": 4,
+      "9T_plus_1E": 87,
+      "nine_plus_1T": 2,
+      "nine_plus_2T": 4
+    },
+    "by_tag_configs": {
+      "10T_plus_1E": 1452,
+      "8of9_plus_1T": 108,
+      "9T_plus_1E": 4840,
+      "nine_plus_1T": 12,
+      "nine_plus_2T": 66
+    },
+    "mono_min5_m11": {
+      "total": 1518,
+      "mixed_hybrid": 1518,
+      "pure_e57": 0,
+      "pure_titov": 0
+    },
+    "mono_min5_m10": {
+      "total": 5512,
+      "mixed_hybrid": 5446,
+      "pure_e57": 0,
+      "pure_titov": 66
+    },
+    "mono_min5_m9": {
+      "total": 13595,
+      "mixed_hybrid": 13374,
+      "pure_e57": 1,
+      "pure_titov": 220
+    },
+    "mono_min5_total_9to11": {
+      "total": 20625,
+      "mixed_hybrid": 20338,
+      "pure_e57": 1,
+      "pure_titov": 286
+    },
+    "mono_emptyW_m8_mixed_bonus": 17424
+  },
+  "numerical_sweeps": {
+    "hybrid_e57_titov_jsonl": {
+      "orbits": 279,
+      "configs": 12797,
+      "statuses": {
+        "dead_at_I": 129,
+        "excluded_4part_at_I": 7,
+        "excluded_clique": 109,
+        "excluded_lb": 34
+      }
+    },
+    "hybrid_real2_povms_final_jsonl": {
+      "orbits": 120,
+      "configs": 523,
+      "statuses": {
+        "dead_at_I": 56,
+        "excluded_4part_at_I": 35,
+        "excluded_5part_at_I": 16,
+        "excluded_6part_at_I": 5,
+        "excluded_lb": 8
+      }
+    },
+    "hybrid_u12_cross_titov_json": {
+      "configs": 15,
+      "statuses": {
+        "dead_at_I": 5,
+        "excluded_4part_at_I": 9,
+        "excluded_clique": 1
+      }
+    },
+    "nonmax_multilib_scan_json": {
+      "gauss2": {
+        "configs": 18,
+        "W_status": {
+          "W_empty": 14,
+          "W_nonempty": 4
+        },
+        "sample_probes": {
+          "excluded_4part": 1,
+          "excluded_clique": 11
+        },
+        "total_sample_probes": 12
+      },
+      "real2": {
+        "configs": 13,
+        "W_status": {
+          "W_empty": 1,
+          "W_nonempty": 6,
+          "W_nonempty_missing_I3": 6
+        },
+        "sample_probes": {
+          "excluded_4part": 27,
+          "excluded_clique": 9
+        },
+        "total_sample_probes": 36
+      },
+      "u12": {
+        "configs": 21,
+        "W_status": {
+          "W_empty": 9,
+          "W_nonempty": 12
+        },
+        "sample_probes": {
+          "excluded_4part": 10,
+          "excluded_clique": 26
+        },
+        "total_sample_probes": 36
+      }
+    }
+  }
+}

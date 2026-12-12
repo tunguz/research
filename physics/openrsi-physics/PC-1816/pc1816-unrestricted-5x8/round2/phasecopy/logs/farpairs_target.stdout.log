@@ -1,0 +1,25 @@
+W radius 0.0675 threshold 0.0877 pairs 44850 far 49  43s
+far anticlique 2 [np.int64(1048), np.int64(831)]
+pair 831 1048 True 1 True 45s
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/phasecopy/farpairs.py", line 145, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/phasecopy/farpairs.py", line 138, in main
+    json.dump(out, open(os.path.join(CM.HERE, 'certs', 'pairsW_%s.json' % args.tag), 'w'))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 435, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 328, in _iterencode_list
+    yield from chunks
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 442, in _iterencode
+    o = _default(o)
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable

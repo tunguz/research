@@ -1,0 +1,45 @@
+{
+ "results": [
+  {
+   "control": "negative: formula minus images of core 0 (SAT), track proof",
+   "expected": "reject",
+   "rc": 1,
+   "verdict": "s NOT VERIFIED",
+   "detail": "c FAIL: lemma 147 is not RUP: -5464 -5495 3179 -5482 -5534 -5494 32 4512 29 10 28 -5497 -25 41 44 42 45 -26 -5 -8 0"
+  },
+  {
+   "control": "negative: formula minus images of core 13 (SAT), track proof",
+   "expected": "reject",
+   "rc": 1,
+   "verdict": "s NOT VERIFIED",
+   "detail": "c FAIL: lemma 674 is not RUP: -3201 35 13 32 28 3536 3104 36 18 3091 3102 3110 3098 3103 3094 3107 -12 11 -49 3540 3539 "
+  },
+  {
+   "control": "negative: formula minus images of core 24 (SAT), track proof",
+   "expected": "reject",
+   "rc": 1,
+   "verdict": "s NOT VERIFIED",
+   "detail": "c FAIL: lemma 301 is not RUP: -37 -2705 -34 -20 -27 3585 -50 3583 11 19 3597 45 36 -5 -8 0"
+  },
+  {
+   "control": "negative: full formula, proof truncated to lemmas 1..218026",
+   "expected": "reject",
+   "rc": 1,
+   "verdict": "s NOT VERIFIED (no top-level conflict)"
+  },
+  {
+   "control": "positive: PHP(6,5) with glucose3 DRUP proof",
+   "expected": "accept",
+   "rc": 0,
+   "verdict": "s VERIFIED",
+   "proof_lines": 261
+  },
+  {
+   "control": "negative: PHP(6,5) minus one pigeon clause (SAT) with the same proof",
+   "expected": "reject",
+   "rc": 1,
+   "verdict": "s NOT VERIFIED"
+  }
+ ],
+ "all_as_expected": true
+}

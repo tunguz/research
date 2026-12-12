@@ -1,0 +1,282 @@
+{
+ "claim": "M1/C4",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high"
+ },
+ "reproduction": {
+  "command_M1": "check_certificates.py certificates --cores M1=state_5x8_final.json",
+  "command_MP": "check_certificates.py certificates/prov_certs --cores MP=prov_cores.json",
+  "result_M1": "29/29 OK (venv python and isolated system python3 -I)",
+  "result_MP": "29/29 OK (venv python and isolated system python3 -I)",
+  "logs": [
+   "run_check_M1.log",
+   "run_check_MP.log"
+  ]
+ },
+ "provenance_audit": {
+  "problems": [],
+  "summary": {
+   "n_certs": 29,
+   "methods": {
+    "algebraic": 29
+   },
+   "settings_used": {
+    "4": 24,
+    "5": 4,
+    "3": 1
+   },
+   "distinct_flag_true": 0,
+   "distinct_rays_independence_used": 0,
+   "phase_fix": 6,
+   "phase_fix_cores": [
+    3,
+    4,
+    8,
+    14,
+    18,
+    23
+   ],
+   "degree_field_range": [
+    3,
+    9
+   ],
+   "degree_field_hist": {
+    "3": 2,
+    "4": 5,
+    "5": 4,
+    "6": 5,
+    "7": 5,
+    "8": 4,
+    "9": 4
+   },
+   "max_term_degree_range": [
+    3,
+    9
+   ],
+   "max_identity_degree_range": [
+    3,
+    9
+   ],
+   "modes": {
+    "A": 15,
+    "B": 14
+   },
+   "schmidt_rank_assumption": {
+    "3": 29
+   }
+  },
+  "attempts": {
+   "n": 82,
+   "by_settings_certified": {
+    "3:True": 1,
+    "4:False": 22,
+    "4:True": 24,
+    "5:False": 31,
+    "5:True": 4
+   }
+  },
+  "provisional_all": {
+   "n": 170,
+   "by_settings": {
+    "5": 101,
+    "3": 6,
+    "4": 63
+   },
+   "reasons": {
+    "no exact certificate": 170
+   },
+   "not_attempted_by_settings": {
+    "5": 66,
+    "4": 17,
+    "3": 5
+   }
+  },
+  "lazy": {
+   "n_images": 579,
+   "bad": [],
+   "duplicates": 0,
+   "lazy_cores": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "lazy_cores_without_identity_image": [],
+   "full_cores": [
+    17
+   ],
+   "full_cores_with_lazy_images": []
+  },
+  "full_orbits": {
+   "17": {
+    "settings": [
+     1,
+     2,
+     3
+    ],
+    "maps": 12960,
+    "distinct_images": 12960
+   }
+  },
+  "exact_formula_sections": {
+   "full": 12960,
+   "lazy": 579
+  }
+ },
+ "independent_numeric_recheck": {
+  "max_rel_err": {
+   "expr_rel": 3.507359741962215e-14,
+   "res_rel": 7.041159431029162e-14,
+   "id_rel": 6.920680028592106e-14
+  },
+  "min_rhs": 20.280022789047727,
+  "primitives": {
+   "primitives_max_rel_err": 2.8570801187863867e-15
+  },
+  "points_per_certificate": 6
+ },
+ "independent_fact_checker": {
+  "certificates_with_errors": 0
+ },
+ "mutation_probe": {
+  "baseline": [
+   29,
+   29
+  ],
+  "phase_fix_removed": [
+   0,
+   6
+  ],
+  "core_index_shifted": [
+   1,
+   29
+  ],
+  "edge_replaced_with_cores_and_without": [
+   0,
+   29
+  ],
+  "tag_absent_from_cores": [
+   3,
+   3
+  ],
+  "psatz_coef_perturbed": [
+   0,
+   29
+  ],
+  "residual_removed_atom_dropped": [
+   0,
+   15
+  ]
+ },
+ "mutation_notes": {
+  "phase_fix_removed": "all 6 phase-fixed identities fail off the slice b01=b12=0 (normalisation genuinely used; its justification checked)",
+  "core_index_shifted": "only 12->13 passes because cores 12 and 13 have identical edge sets",
+  "tag_absent_from_cores": "checker silently skips edge matching for a tag not given via --cores (not triggered in the claimed runs: tags M1/MP were supplied)"
+ },
+ "duplicates": {
+  "certified": {
+   "n": 29,
+   "distinct_edge_sets": 28,
+   "iso_classes": 28,
+   "nontrivial_classes": [
+    [
+     12,
+     13
+    ]
+   ]
+  },
+  "attempted": {
+   "n": 82,
+   "distinct_edge_sets": 78,
+   "iso_classes": 78,
+   "nontrivial_classes_prov_indices": [
+    [
+     53,
+     54
+    ],
+    [
+     101,
+     102
+    ],
+    [
+     119,
+     120
+    ],
+    [
+     113,
+     114
+    ]
+   ],
+   "classes_mixed_certified_and_not": [],
+   "iso_classes_by_settings": {
+    "4": 45,
+    "5": 32,
+    "3": 1
+   },
+   "certified_iso_classes_by_settings": {
+    "4": 23,
+    "5": 4,
+    "3": 1
+   }
+  },
+  "all_provisional": {
+   "n": 170,
+   "distinct_edge_sets": 166,
+   "iso_classes": 166,
+   "nontrivial_classes": [
+    [
+     53,
+     54
+    ],
+    [
+     101,
+     102
+    ],
+    [
+     113,
+     114
+    ],
+    [
+     119,
+     120
+    ]
+   ]
+  },
+  "lazy_images_recorded": 579,
+  "lazy_images_distinct": 569,
+  "note": "provisional 53 and 54 (state cores 12 and 13) are the same edge set; their 10 lazy images coincide"
+ },
+ "corrected_counts": {
+  "certified_distinct_edge_sets": 28,
+  "attempted_distinct_edge_sets": 78,
+  "four_setting": "23 of 45 distinct (24 of 46 entries)",
+  "five_setting": "4 of 32 distinct (4 of 35 entries)",
+  "three_setting": "1 of 1 attempted (5 further 3-setting provisional cores never attempted)"
+ }
+}

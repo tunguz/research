@@ -1,0 +1,258 @@
+{
+ "claim_id": "F1-5",
+ "verdict": {
+  "refuted": false,
+  "overstated": true
+ },
+ "configuration_exact": {
+  "label": "exact (Eisenstein-integer arithmetic)",
+  "n_rays": 21,
+  "n_lines": 90,
+  "n_generators": 111,
+  "line_incidence_profile": {
+   "2": 75,
+   "4": 12,
+   "7": 3
+  },
+  "group_order": 72,
+  "rays_match_track_json": true
+ },
+ "closed_sets_ge_600": {
+  "label": "exact (combinatorial enumeration, two algorithms)",
+  "bfs_orbits": 6533,
+  "bfs_total_sets": 423807,
+  "lcm_total_closed_sets": 423807,
+  "lcm_burnside_orbits": 6533.0,
+  "lcm_family_closed_under_group": true,
+  "max_closed_set_size": 2059,
+  "track_reps_vs_mine": {
+   "track_reps": 6533,
+   "track_reps_closed_in_my_structure": 6533,
+   "track_sizes_consistent": 6533,
+   "distinct_orbits_among_track_reps": 6533,
+   "track_orbits_found_in_mine": 6533,
+   "my_orbits": 6533
+  }
+ },
+ "WA_meeting": {
+  "label": "numerical (Clarabel distance SOCP; SCS cross-check on 72 sets)",
+  "n_meet": 27,
+  "n_not_meet": 6506,
+  "n_borderline": 0,
+  "max_dist_meeting": 3.821809167497061e-13,
+  "min_dist_not_meeting": 0.004396636272693684,
+  "reduced_accuracy_resolves": {
+   "n_rechecked_almost": 1394,
+   "min_dual_objective_lower_bound": 0.019322990416862213,
+   "statuses_after_recheck": {
+    "AlmostSolved": 267,
+    "Solved": 1127
+   },
+   "max_primal_dual_gap": 1.9629817216149092e-09,
+   "track_AlmostPrimalInfeasible": {
+    "n": 189,
+    "min_my_dist": 0.10724928335220332
+   },
+   "track_rank_lt3_shortcut": {
+    "n": 307,
+    "min_my_dist": 0.2705108880996049
+   },
+   "track_PrimalInfeasible": {
+    "n": 6005,
+    "min_my_dist": 0.004396636272693684
+   },
+   "smallest_dual_10": [
+    [
+     0.019322990416862213,
+     0.01932299050605503,
+     4144,
+     633,
+     "Solved"
+    ],
+    [
+     0.019322990419284078,
+     0.019322990507866115,
+     4145,
+     633,
+     "Solved"
+    ],
+    [
+     0.019322990535364543,
+     0.019322990562910553,
+     4954,
+     620,
+     "Solved"
+    ],
+    [
+     0.01932299054161111,
+     0.019322990565948637,
+     3927,
+     639,
+     "Solved"
+    ],
+    [
+     0.0708996856101474,
+     0.07089968543531218,
+     5962,
+     606,
+     "Solved"
+    ],
+    [
+     0.07231698704444577,
+     0.07231698704444646,
+     4133,
+     633,
+     "AlmostSolved"
+    ],
+    [
+     0.07231698786414494,
+     0.07231698707073358,
+     5896,
+     606,
+     "Solved"
+    ],
+    [
+     0.07676325872241643,
+     0.0767632587333686,
+     6045,
+     604,
+     "Solved"
+    ],
+    [
+     0.0767632587634544,
+     0.07676325874688401,
+     6040,
+     604,
+     "Solved"
+    ],
+    [
+     0.07907265177340445,
+     0.07907265189946944,
+     2248,
+     687,
+     "Solved"
+    ]
+   ],
+   "time_s": 50.07801699638367
+  },
+  "track_unresolved_5_my_distances": {
+   "700": 0.3798,
+   "670": 0.3408,
+   "635": 0.2113,
+   "624": 0.2818,
+   "610": 0.3141
+  },
+  "scs_cross_check_agrees": true,
+  "n_scs_checked": 72
+ },
+ "meeting_sets": {
+  "sizes": [
+   1080,
+   912,
+   796,
+   796,
+   771,
+   744,
+   744,
+   722,
+   720,
+   699,
+   699,
+   686,
+   681,
+   657,
+   651,
+   639,
+   639,
+   636,
+   628,
+   628,
+   621,
+   617,
+   608,
+   608,
+   608,
+   603,
+   603
+  ],
+  "max_size": 1080,
+  "all_feasible_at_I3_exact_rational_certificate": true,
+  "all_line_only": true,
+  "span_dim_range_exact": [
+   3,
+   7
+  ],
+  "all_lines_in_coordinate_planes": false,
+  "sets_using_a_fourier_basis_ray_as_line": [
+   {
+    "size": 720,
+    "orbit_size": 18,
+    "line_types": [
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "e3",
+     "generic-inc2"
+    ]
+   },
+   {
+    "size": 636,
+    "orbit_size": 72,
+    "line_types": [
+     "coordplane-inc4",
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "e3",
+     "generic-inc2"
+    ]
+   },
+   {
+    "size": 608,
+    "orbit_size": 72,
+    "line_types": [
+     "coordplane-inc4",
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "e3",
+     "generic-inc2"
+    ]
+   },
+   {
+    "size": 608,
+    "orbit_size": 36,
+    "line_types": [
+     "coordplane-inc4",
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "coordplane-inc7",
+     "e3",
+     "generic-inc2"
+    ]
+   }
+  ],
+  "note": "In these 4 orbits (198 of the 620 closed sets in the 27 orbits) the eligible generators include a Fourier-basis ray (incidence-2 line orthogonal to the other two rays of its own basis, no zero coordinate); it is essential: dropping it enlarges the set to 1080 or 912 words."
+ },
+ "I3_in_W": {
+  "label": "numerical",
+  "max_dist_over_2187_word_cones": 2.460245127174201e-12
+ },
+ "wording_any_state": {
+  "label": "numerical/construction",
+  "n_orbits_gt_1080_with_rank3_span": 39,
+  "example_full_rank": {
+   "size": 1533,
+   "eigs_G": [
+    0.07798518562700735,
+    0.27545060744435657,
+    0.6465642069286359
+   ],
+   "cone_to_WA_distance": 0.3690090001165769
+  },
+  "example_product_state": {
+   "size": 2059,
+   "G": "projector on a trine line (1,-w^k,0)/sqrt2"
+  }
+ }
+}

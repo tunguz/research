@@ -1,0 +1,118 @@
+W d334 0
+W seg0.3083 0
+W seg0.3167 0
+W seg0.3250 0
+W X0 0
+W X8 0
+W X10 0
+W R1 0
+W R6 0
+W R14 0
+W R2 0
+W R3 0
+W R4 0
+W R5 0
+W R30 0
+W R20 0
+W R22 0
+W R23 0
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F1/F1-2-independent/indep.py:127: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver)
+W R9 0
+W R13 0
+W mid_X0 0
+W mid_X8 0
+W mid_X10 0
+W mid_d334 0
+W mid_R1 0
+W mid_R2 0
+W mid_R6 0
+W rnd0 0
+W rnd1 0
+W rnd2 0
+W rnd3 0
+W rnd4 0
+W rnd5 0
+W near5_d334 0
+W near5_X0 0
+W near5_X8 0
+W near5_X10 0
+W near5_R1 0
+W near5_R6 0
+W trine0 0
+W trine1 0
+W b722_0 3
+W b722_1 0
+W I3 0
+scaled near5_d334 0.0 [(0.05, 10), (0.01, 10), (0.002, 10), (0.0005, 10), (0.0001, 10)]
+scaled near5_X10 0.0 [(0.05, 12), (0.01, 12), (0.002, 12), (0.0005, 12), (0.0001, 12)]
+scaled near5_R6 0.0 [(0.05, 14), (0.01, 14), (0.002, 14), (0.0005, 14), (0.0001, 14)]
+scaled near5_X8 0.0 [(0.05, 11), (0.01, 11), (0.002, 9), (0.0005, 9), (0.0001, 9)]
+scaled near5_X0 0.0 [(0.05, 15), (0.01, 15), (0.002, 9), (0.0005, 9), (0.0001, 9)]
+scaled near5_R1 0.0 [(0.05, 17), (0.01, 17), (0.002, 17), (0.0005, 17), (0.0001, 17)]
+scaled seg0.3250 5.551115123125783e-17 [(0.25, 10), (0.01, 9), (0.002, 9), (0.0005, 9), (0.0001, 9)]
+newdir R2@0.05 15 True 1.8
+newdir R2@0.01 15 True 1.8
+newdir R3@0.05 17 True 1.8
+newdir R3@0.01 16 True 1.9
+newdir R4@0.05 17 True 1.8
+newdir R4@0.01 17 True 1.9
+newdir R5@0.05 16 True 1.9
+newdir R5@0.01 15 True 2.0
+newdir R9@0.05 15 True 2.0
+newdir R9@0.01 15 True 2.0
+newdir R13@0.05 14 True 1.9
+newdir R13@0.01 14 True 2.0
+newdir R14@0.05 16 True 2.0
+newdir R14@0.01 16 True 2.0
+newdir R20@0.05 17 True 2.0
+newdir R20@0.01 17 True 2.0
+newdir R22@0.05 17 True 2.0
+newdir R22@0.01 17 True 2.0
+newdir R23@0.05 16 True 2.0
+newdir R23@0.01 16 True 2.0
+newdir R30@0.05 17 True 2.0
+newdir R30@0.01 17 True 2.0
+newdir rnd0@0.05 16 True 2.0
+newdir rnd0@0.01 16 True 1.9
+newdir rnd1@0.05 16 True 2.0
+newdir rnd1@0.01 16 True 1.9
+newdir rnd2@0.05 17 True 2.0
+newdir rnd2@0.01 17 True 2.0
+newdir rnd3@0.05 17 True 2.0
+newdir rnd3@0.01 17 True 2.0
+newdir rnd4@0.05 16 True 2.0
+newdir rnd4@0.01 16 True 2.0
+newdir rnd5@0.05 16 True 2.0
+newdir rnd5@0.01 16 True 2.0
+newdir trine0@0.05 15 True 1.9
+newdir trine0@0.01 14 True 2.0
+newdir trine1@0.05 17 True 2.0
+newdir trine1@0.01 14 True 2.0
+newdir b722_1@0.05 12 True 2.0
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F1/F1-2-independent/probe_near.py", line 111, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F1/F1-2-independent/probe_near.py", line 101, in main
+    cw, comp, nunc = graph_clique(m, G, pool, 30)
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F1/F1-2-independent/probe_near.py", line 28, in graph_clique
+    ok, val, cert = m.pair_incompatible(G, words[a], words[b])
+                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F1/F1-2-independent/indep.py", line 150, in pair_incompatible
+    val, z = self.separate(G, lines, slots, solver)
+             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F1/F1-2-independent/indep.py", line 127, in separate
+    prob.solve(solver=solver)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/cvxpy/problems/problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/cvxpy/problems/problem.py", line 1148, in _solve
+    self.unpack_results(solution, solving_chain, inverse_data)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/cvxpy/problems/problem.py", line 1453, in unpack_results
+    raise error.SolverError(
+    ...<2 lines>...
+            "information.")
+cvxpy.error.SolverError: Solver 'CLARABEL' failed. Try another solver, or solve with verbose=True for more information.

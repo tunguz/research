@@ -1,0 +1,30 @@
+{"core": 43, "P": 5, "n_edges": 14, "jac_fd_err": 1.4812906456995734e-10, "starts": 120, "nfev": 3000, "best": {"cost": 4.349749585577459e-17, "s2": 0.983414956404004, "s3": 0.0387611650276636, "tri": 0.022176121431667584, "bnd": 0.0002996265661251371, "start": 27}, "n_subtol": 0, "n_interior_realizations": 0, "lowest5": [4.349749585577459e-17, 4.681615033411336e-17, 4.701123275765626e-17, 4.810601170270561e-17, 8.058200250093035e-17], "median": 2.1882855425063916e-06, "sec": 131.08987379074097}
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A2/C5-independent/my_realizer2.py", line 161, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A2/C5-independent/my_realizer2.py", line 143, in main
+    c, xx, (s2, s3) = pb.solve(rng, nfev)
+                      ~~~~~~~~^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A2/C5-independent/my_realizer2.py", line 107, in solve
+    r = least_squares(fun, x0, jac=self.jac, bounds=(lb, ub), method='trf', xtol=1e-15, ftol=1e-15,
+                      gtol=1e-15, max_nfev=nfev, x_scale='jac')
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/_lib/_util.py", line 662, in inner
+    return func(*args, **kwargs)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/optimize/_lsq/least_squares.py", line 1019, in least_squares
+    result = trf(vector_fun.fun, vector_fun.jac, x0, f0, J0, lb, ub, ftol, xtol,
+                 gtol, max_nfev, x_scale, loss_function, tr_solver,
+                 tr_options.copy(), verbose, callback=callback_wrapped)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py", line 124, in trf
+    return trf_bounds(
+        fun, jac, x0, f0, J0, lb, ub, ftol, xtol, gtol, max_nfev, x_scale,
+        loss_function, tr_solver, tr_options, verbose, callback=callback)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/optimize/_lsq/trf.py", line 303, in trf_bounds
+    U, s, V = svd(J_augmented, full_matrices=False)
+              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/linalg/_decomp_svd.py", line 207, in svd
+    _format_emit_errors_warnings(err_lst, lapack_driver)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/linalg/_decomp_svd.py", line 26, in _format_emit_errors_warnings
+    raise LinAlgError(f"SVD did not converge for slice = {num}.")
+numpy.linalg.LinAlgError: SVD did not converge for slice = 0.

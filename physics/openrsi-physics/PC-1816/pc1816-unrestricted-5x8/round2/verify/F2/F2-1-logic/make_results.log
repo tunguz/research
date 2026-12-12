@@ -1,0 +1,124 @@
+{
+ "claim_id": "F2-1",
+ "claim": "Seven Alice bases {standard} u {diag(1,1,zeta^b)F, b=0..5}: any state with a pure component whose Alice marginal satisfies ||3 rho_A - I||_F <= 1/5 admits no perfect game with <= 6 Bob settings (arbitrary finite Bob POVMs).",
+ "track_checker_main_run": {
+  "verdict": "OK",
+  "radius": "1/5",
+  "cuts_checked": 430,
+  "separators": 3362,
+  "weighted_words": 61,
+  "total_weight": 1378,
+  "unseparated_states": 16618,
+  "cap": 212,
+  "bob_settings_tested": 6,
+  "conclusion": "no game with <= 6 Bob inputs for any state whose marginal lies in the ball ||3G-I||_F <= 1/5 and satisfies all single-word cuts"
+ },
+ "track_checker_controls": [
+  {
+   "label": "== control: --drop-cuts"
+  },
+  {
+   "verdict": "FAIL",
+   "radius": "1/5",
+   "cuts_checked": 430,
+   "separators": 3362,
+   "weighted_words": 61,
+   "total_weight": 1378,
+   "unseparated_states": 304404,
+   "cap": 694,
+   "bob_settings_tested": 6,
+   "conclusion": "certificate does not prove the claim"
+  },
+  {
+   "label": "== control: --drop-separators 3"
+  },
+  {
+   "verdict": "FAIL",
+   "radius": "1/5",
+   "cuts_checked": 430,
+   "separators": 2241,
+   "weighted_words": 61,
+   "total_weight": 1378,
+   "unseparated_states": 20852,
+   "cap": 263,
+   "bob_settings_tested": 6,
+   "conclusion": "certificate does not prove the claim"
+  },
+  {
+   "label": "== control: --radius-num 1 --radius-den 4"
+  },
+  {
+   "verdict": "FAIL",
+   "reason": "a separator fails the ball margin"
+  },
+  {
+   "label": "== control: --bob 7"
+  },
+  {
+   "verdict": "FAIL",
+   "radius": "1/5",
+   "cuts_checked": 430,
+   "separators": 3362,
+   "weighted_words": 61,
+   "total_weight": 1378,
+   "unseparated_states": 16618,
+   "cap": 212,
+   "bob_settings_tested": 7,
+   "conclusion": "certificate does not prove the claim"
+  }
+ ],
+ "track_checker_other_certs": [
+  {
+   "label": "== ball_r006"
+  },
+  {
+   "verdict": "OK",
+   "radius": "3/50",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 24,
+   "total_weight": 49,
+   "separators": 205,
+   "unseparated_states": 239,
+   "cap": 8,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 3/50"
+  },
+  {
+   "label": "== ball_r008"
+  },
+  {
+   "verdict": "OK",
+   "radius": "2/25",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 31,
+   "total_weight": 336,
+   "separators": 480,
+   "unseparated_states": 756,
+   "cap": 48,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 2/25"
+  },
+  {
+   "label": "== ball_r010"
+  },
+  {
+   "verdict": "OK",
+   "radius": "1/10",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 33,
+   "total_weight": 119,
+   "separators": 590,
+   "unseparated_states": 1047,
+   "cap": 18,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 1/10"
+  },
+  {
+   "label": "== bp_r015"
+  },
+  {
+   "verdict": "OK",
+   "radius": "3/20"

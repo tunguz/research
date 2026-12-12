@@ -1,0 +1,24 @@
+[per-start] 8-edge core (expect no) [closed]: interior sub-tol 0/12, of which with coincident rays 0; min cost 6.5e-09, max cost 2.1e-02
+[per-start] 8-edge core (expect no) [open]: interior sub-tol 0/12, of which with coincident rays 0; min cost 6.5e-09, max cost 2.1e-02
+[per-start] perfect matching (expect yes) [closed]: interior sub-tol 12/12, of which with coincident rays 0; min cost 4.8e-33, max cost 6.8e-32
+[per-start] perfect matching (expect yes) [open]: interior sub-tol 12/12, of which with coincident rays 0; min cost 5.4e-33, max cost 2.6e-29
+[per-start] 5-edge path (expect yes) [closed]: interior sub-tol 11/12, of which with coincident rays 11; min cost 5.1e-33, max cost 1.0e-31
+[per-start] 5-edge path (expect yes) [open]: interior sub-tol 12/12, of which with coincident rays 12; min cost 1.5e-33, max cost 5.2e-29
+[per-start] triangle (expect yes) [closed]: interior sub-tol 11/12, of which with coincident rays 0; min cost 2.7e-32, max cost 1.3e-31
+[per-start] triangle (expect yes) [open]: interior sub-tol 12/12, of which with coincident rays 0; min cost 1.2e-32, max cost 1.0e-31
+[test m=13] 8-edge core (expect no) [closed]: ok=False res2=6.47e-09 amps=[1.      0.96355 0.03846] active=['2m'] slack=2.01e-03 dmin=1.4e-04 (3.6s)
+[test m=13] 8-edge core (expect no) [open]: ok=False res2=6.46e-09 amps=[1.      1.      0.03846] active=['2m', 'g1=g2'] slack=3.85e-02 dmin=-4.4e-16 (2.9s)
+[test m=13] perfect matching (expect yes) [closed]: ok=True res2=5.49e-32 amps=[1.      0.57508 0.45171] active=[] slack=2.68e-02 dmin=1.5e-01 (0.0s)
+[test m=13] perfect matching (expect yes) [open]: ok=True res2=8.64e-29 amps=[1.      0.50588 0.49412] active=['triangle'] slack=1.13e-07 dmin=3.5e-02 (0.2s)
+[test m=13] 5-edge path (expect yes) [closed]: ok=True res2=1.91e-32 amps=[1.     0.5225 0.5225] active=['g2=g3'] slack=4.50e-02 dmin=-4.4e-16 (0.5s)
+[test m=13] 5-edge path (expect yes) [open]: ok=True res2=1.44e-32 amps=[1.      1.      0.03916] active=['g1=g2'] slack=3.92e-02 dmin=4.4e-16 (0.1s)
+[test m=13] triangle (expect yes) [closed]: ok=True res2=1.65e-31 amps=[1.      0.5002  0.50015] active=[] slack=3.51e-04 dmin=2.1e-02 (0.4s)
+[test m=13] triangle (expect yes) [open]: ok=True res2=5.79e-32 amps=[1.      0.62941 0.54674] active=[] slack=1.76e-01 dmin=2.3e-01 (0.1s)
+[test m=15] 8-edge core (expect no) [closed]: ok=False res2=2.74e-09 amps=[1.      0.99919 0.03333] active=['2m'] slack=3.25e-02 dmin=6.6e-07 (5.2s)
+[test m=15] 8-edge core (expect no) [open]: ok=False res2=2.74e-09 amps=[1.      1.      0.03333] active=['2m', 'g1=g2'] slack=3.33e-02 dmin=-4.4e-16 (2.9s)
+[test m=15] perfect matching (expect yes) [closed]: ok=True res2=1.26e-31 amps=[1.      0.51103 0.51086] active=[] slack=2.19e-02 dmin=2.8e-02 (0.0s)
+[test m=15] perfect matching (expect yes) [open]: ok=True res2=2.33e-32 amps=[1.      0.54793 0.54793] active=[] slack=9.59e-02 dmin=5.6e-03 (0.0s)
+[test m=15] 5-edge path (expect yes) [closed]: ok=True res2=3.75e-32 amps=[1.     0.5115 0.5115] active=['g2=g3'] slack=2.30e-02 dmin=0.0e+00 (0.5s)
+[test m=15] 5-edge path (expect yes) [open]: ok=True res2=1.01e-32 amps=[1.      1.      0.03389] active=['g1=g2'] slack=3.39e-02 dmin=-4.4e-16 (0.1s)
+[test m=15] triangle (expect yes) [closed]: ok=True res2=3.36e-32 amps=[1.      0.51165 0.50464] active=[] slack=1.63e-02 dmin=2.5e-02 (0.5s)
+[test m=15] triangle (expect yes) [open]: ok=True res2=4.32e-32 amps=[1.      0.6292  0.54649] active=[] slack=1.76e-01 dmin=2.3e-01 (0.1s)

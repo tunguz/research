@@ -1,0 +1,87 @@
+{
+  "claim_id": "L2",
+  "verifier": "L2-sources (lens: open each cited source, check existence, citation details and content)",
+  "date": "2026-12-07",
+  "verdict": {
+    "refuted": false,
+    "overstated": false,
+    "confidence": "high",
+    "summary": "All three cited sources exist, the citation details are right, and each says what the claim attributes to it. The mathematical chain attributed to Titov (and re-derived by track L) is correct; it was re-proved by hand here and checked by an independent script. Minor wording nit only: 'any game ... has a perfect classical strategy' means 'any game that some two-qutrit quantum strategy wins with probability 1 also has a perfect classical strategy'."
+  },
+  "source_checks": [
+    {
+      "source": "E. Zambrini Cruzeiro, A. Cabello, 'Nature's simplest perfect strategy', arXiv:2611.36617",
+      "urls": ["https://arxiv.org/abs/2611.36617", "https://arxiv.org/html/2611.36617v1"],
+      "exists": true,
+      "citation_details": "Only v1, submitted Thu 26 Nov 2026 20:14:03 UTC; comments '4+8 pages'; quant-ph; no journal reference. The authors and ID match the claim.",
+      "theorem_1": "Statement (two independent WebFetch reads agree): 'Every finite-dimensional quantum correlation in the scenario (3,m,3,n), for arbitrary finite m,n, admits a deterministic support assignment.' 'The state may be mixed or pure, and all measurements may be arbitrary POVMs.' No restriction on Schmidt coefficients, local dimension or effect ranks. Notation: '(X,Y,A,B) indicates that Alice (Bob) has X (Y) inputs, each with A (B) outputs'.",
+      "app_C3": "C.3 completes the proof of Lemma 1 (common-density support lemma) and ends: 'Thus the same result holds if two of Alice's three measurements have at most three outcomes', with the remaining measurement having an arbitrary finite number of outcomes. Nothing covers two or three settings with more than three outcomes.",
+      "two_qutrit_coverage": "The paper never mentions qutrits. Applied to two qutrits, it covers 3xB and Bx3 only when at least two of the three-input party's settings have <= 3 outcomes (for example projective qutrit measurements). Qutrit POVMs with 4 to 9 rank-one outcomes on two or three settings are NOT covered. The claim states exactly this proviso.",
+      "matches_claim": true
+    },
+    {
+      "source": "D. Titov, physics-commons-research, pc-1816/proof.md at commit 71702b5bd55a",
+      "urls": [
+        "https://github.com/DTitovAI/physics-commons-research/blob/71702b5bd55a/pc-1816/proof.md",
+        "https://raw.githubusercontent.com/DTitovAI/physics-commons-research/71702b5bd55a41e5dfeec3210516b2e32028329a/pc-1816/proof.md",
+        "https://github.com/DTitovAI/physics-commons-research/commits/main/pc-1816/proof.md",
+        "https://github.com/DTitovAI/physics-commons-research/blob/main/pc-1816/proof.md"
+      ],
+      "exists": true,
+      "citation_details": "The short hash resolves to 71702b5bd55a41e5dfeec3210516b2e32028329a (Dec 7, 2026), the latest of two commits to this file (the earlier one is be12632, Dec 5, 2026). The current main-branch file has the same headings and hypotheses, and no correction or retraction note.",
+      "sections": ["Three arbitrary qutrit settings have a uniformly positive local component", "1. A quantitative obstruction to excluding three pure states", "2. Three ensembles from a common density", "3. A single local component for all of Bob's settings", "Relation to the submitted problem"],
+      "hypotheses": "'Suppose Alice has three inputs'; 'arbitrary finite POVMs'; no restriction on either party's number of outputs or on Bob's number of inputs; arbitrary shared density operator; 'If Bob has dimension at most three, then' L(rho) >= 1/2592. No restriction on Alice's dimension. The symmetric case (Bob with three inputs) is stated too. A Schmidt-rank-<=3 extension is also given.",
+      "section_1": "r_ij = |<v_i,v_j>|, d = r12^2+r23^2+r31^2+2 r12 r23 r31 - 1, comparison matrix C (diagonal 1, off-diagonal -r_ij), det C = -d. Proof: group the POVM into E_1..E_3; dilate v -> (sqrt(E_j) v)_j; delete block i from u_i; C' >= 0 as a sum of 2x2 blocks; ||C-C'||_F <= sqrt(8 eps); one negative eigenvalue lambda <= -d/4 (interlacing, Gershgorin, AM-GM); Weyl gives eps >= [d]_+^2/128. Every step re-checked by hand here and found correct. With eps = 0 it reduces to C = C' >= 0, which is exactly track L's 'antidistinguishable => C0 PSD'.",
+      "section_2": "Rank-one refinements of Bob's conditional states give three ensembles of the same rho (no-signalling). Independent draws give E r_ij^2 = tr rho^2 and E r12 r23 r31 >= |tr rho^3|, then Jensen. Qutrit bounds tr rho^2 >= 1/3 and tr rho^3 >= 1/9 appear in Sec. 3 and give 1/2592 = (2/9)^2/128.",
+      "review_status": "Self-labelled: 'The analytical local-weight argument and fixed-basis minimum require separate review.' The word 'unreviewed' does not appear, but the claim's label is a fair paraphrase.",
+      "credits": "The 'Relation to the submitted problem' section credits Zambrini Cruzeiro-Cabello with allowing 'one of Alice's three settings to have any finite number of outcomes' and the commuting-operator case. It states its own scope as every setting on both sides with any finite number of outcomes, local dimension at most three.",
+      "matches_claim": true
+    },
+    {
+      "source": "N. Gisin, A. A. Methot, V. Scarani, 'Pseudo-telepathy: input cardinality and Bell-type inequalities', arXiv:quant-ph/0610175",
+      "urls": ["https://arxiv.org/abs/quant-ph/0610175"],
+      "exists": true,
+      "citation_details": "v1 only, 20 Oct 2006; Int. J. Quantum Inf. 5, 525-534 (2007).",
+      "content": "Abstract: no bipartite pseudo-telepathy game exists in which one partner receives only two questions; corollary: the minimal number of questions is 3x3. Reproved in arXiv:2611.36617 App. B.2 with no bound on outcome numbers.",
+      "matches_claim": true
+    }
+  ],
+  "math_checks": {
+    "hand_proof": {
+      "a_antidistinguishable_implies_C0_psd": "If a POVM {E1,E2,E3} has E_i v_i = 0, then <v_i,v_j> = <sqrt(E_k) v_i, sqrt(E_k) v_j> (k the third index) and sum_{k != i} ||sqrt(E_k) v_i||^2 = 1. So C0 is the sum of three 2x2 blocks [[a_ik^2, -r_ij],[-r_ij, a_jk^2]], each PSD by Cauchy-Schwarz. Hence C0 >= 0, det C0 = -d >= 0, so d > 0 means not antidistinguishable, in any dimension and for any number of POVM outcomes (outcomes can be grouped into three).",
+      "b_averaging": "Exact identities: E|<v1,v2>|^2 = tr rho^2 and E <v1,v2><v2,v3><v3,v1> = tr rho^3. Then E r12 r23 r31 >= tr rho^3 by the triangle inequality. So E d >= 3 tr rho^2 + 2 tr rho^3 - 1 >= 1 + 2/9 - 1 = 2/9 for rank rho <= 3 (power means). At rank 4 the bound is -1/8, consistent with the 3x3 magic square in d = 4.",
+      "game_logic": "A triple with d > 0 drawn with positive weight is excluded by no Bob setting. Alice plays the corresponding word deterministically, and for each y Bob plays an outcome with positive probability against all three components. That is a perfect classical strategy, because every pair in the support of a perfect quantum strategy wins. Mixed states are handled directly via conditional-state refinements. Coarse Alice effects are covered because a non-excluded refined word implies a non-excluded coarse word.",
+      "label": "exact (proof, re-derived by hand)"
+    },
+    "track_script_rerun": {
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 venv/bin/python -B round2/literature/check_three_setting_argument.py",
+      "output": "{'det_identity': True, 'psd_decomposition_worst_min_eig_and_max_d': (0.000200407443047644, -0.0004260486482803305), 'expectation_worst_Ed_minus_2_over_9': 0.08430778879768508} ALL CHECKS PASSED",
+      "reproduces_log": true,
+      "log": "rerun_track_check.log",
+      "remark": "Check 2 only samples antidistinguishable triples (kernel vectors of a rank-2 three-outcome POVM), so it never meets d > 0. The independent SDP check C below covers that direction."
+    },
+    "independent_check": {
+      "script": "independent_check.py",
+      "output": "independent_check.json",
+      "log": "independent_check.log",
+      "A_det_identity": "exact (sympy): true",
+      "B_exact_ensemble_identities": "exact (sympy, Gaussian-rational W, W O1, W O2 with rational orthogonal O): 6/6 instances satisfy E r12^2 = tr rho^2 and E <v1,v2><v2,v3><v3,v1> = tr rho^3 exactly, and 3 tr rho^2 + 2 tr rho^3 - 1 >= 2/9 exactly. The triangle step was checked in floating point.",
+      "C_sdp": "numerical (cvxpy/Clarabel), 900 random triples in C^3: all 666 with d > 1e-3 have a positive dual-certified exclusion error (min 9.8e-8). Titov Eq. 2, eps* >= [d]_+^2/128, holds in all cases (min ratio 5.57, so the constant is loose). All 233 with d < -1e-3 and sum r^2 < 1 have eps* <= 2.4e-8, consistent with the CFS criterion. Max primal-dual gap 3.2e-7; Clarabel warned 'may be inaccurate' on a few instances, so dual bounds were shifted to floating-point feasibility.",
+      "D_end_to_end": "numerical, 40 random two-qutrit pure states with three random rank-one Alice POVMs of 3 to 9 outcomes: all satisfy E d >= 3 tr rho^2 + 2 tr rho^3 - 1 >= 2/9 (min bound 0.254). The max-d word is never excludable (min SDP lower bound 0.288). These instances are far from the boundary, so this is a weak stress test.",
+      "runtime_seconds": 16.7,
+      "cpu": "1 process"
+    }
+  },
+  "flags": [
+    "Wording: 'any game where one party has at most 3 inputs has a perfect classical strategy' should read 'any game that some two-qutrit quantum strategy (any state, any finite POVMs) wins with probability 1, where one party has at most 3 inputs, also has a perfect classical strategy'. The context makes this clear, so it is not counted as overstatement.",
+    "Scope split, correctly stated in the claim: Zambrini Cruzeiro-Cabello alone closes 3xB and Bx3 for two qutrits only when two of the three-input party's settings have <= 3 outcomes. The full POVM case rests on Titov's note, self-labelled as needing separate review, plus re-derivations (track L, and this verifier's hand proof and script).",
+    "arXiv:2611.36617 is an unrefereed v1 preprint, 11 days old. Its own proof (Lemma 1, h(t) inequality, App. C) was not checked here. That does not matter for the two-qutrit conclusion, because the Titov-type argument verified here covers every case ZC-C covers for qutrits.",
+    "Track L's results.json (not the L2 text) lists 'Lemma 1 (h(t) = t^3 - 8t^2 + 31t)'. Per the HTML, h(t) appears in the proof of Lemma 1, not in its statement. Trivial."
+  ],
+  "caps_and_limitations": [
+    "Sources were read with WebFetch, which returns model-generated summaries and limits verbatim quotes to about 125 characters. Key statements were cross-checked with two or three differently worded fetches (ZC-C: two reads; Titov: blob, raw and main-branch reads), and they agreed. No PDFs and no file downloads.",
+    "ZC-C's proof of Theorem 1 was not verified. Titov's Sec. 3 local-model construction was not verified beyond the arithmetic 1/2592 = (2/9)^2/128. Neither is needed for the qualitative claim.",
+    "Wall time about 20 minutes; 1 process."
+  ],
+  "files": ["results.json", "independent_check.py", "independent_check.json", "independent_check.log", "rerun_track_check.log"]
+}

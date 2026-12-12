@@ -1,0 +1,237 @@
+{
+ "seed": 99,
+ "trials": 4200,
+ "stats": {
+  "exp_derived": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 1
+  },
+  "exp_base": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "vertex_any": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "edge_nonedge": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "contra_repoint": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "premise_repoint": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "indep_repoint": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 1,
+   "B2_accept": 1,
+   "C3_accept": 1
+  },
+  "pair_or_j": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 200
+  },
+  "orient_flip": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 17
+  },
+  "sign_flip": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 4,
+   "C3_accept": 12
+  },
+  "type_flip": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "delete_fact": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "swap_adjacent": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 189,
+   "B2_accept": 189,
+   "C3_accept": 189
+  },
+  "drop_edge": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "add_edge": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "distinct_flag": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 200,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "contra_rule_swap": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 3,
+   "B2_accept": 0,
+   "C3_accept": 3
+  },
+  "P_change": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 103,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "dup_id": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "premise_forward": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 0
+  },
+  "rule_relabel": {
+   "trials": 200,
+   "skipped": 0,
+   "identical": 0,
+   "B1_accept": 0,
+   "B2_accept": 0,
+   "C3_accept": 200
+  }
+ },
+ "n_mutants_accepted_by_someone": 926,
+ "n_alerts": 303
+}
+{"trial": 7, "kind": "pair_or_j", "core": 6, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 12, "kind": "swap_adjacent", "core": 2, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 15, "kind": "distinct_flag", "core": 12, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 20, "kind": "rule_relabel", "core": 16, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 28, "kind": "pair_or_j", "core": 20, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 33, "kind": "swap_adjacent", "core": 14, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 36, "kind": "distinct_flag", "core": 11, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 41, "kind": "rule_relabel", "core": 4, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 49, "kind": "pair_or_j", "core": 12, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 54, "kind": "swap_adjacent", "core": 23, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 57, "kind": "distinct_flag", "core": 20, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 59, "kind": "P_change", "core": 23, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 62, "kind": "rule_relabel", "core": 12, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 70, "kind": "pair_or_j", "core": 19, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 75, "kind": "swap_adjacent", "core": 11, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 78, "kind": "distinct_flag", "core": 20, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 79, "kind": "contra_rule_swap", "core": 21, "B1": "accept", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 83, "kind": "rule_relabel", "core": 16, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 91, "kind": "pair_or_j", "core": 13, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 96, "kind": "swap_adjacent", "core": 4, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 99, "kind": "distinct_flag", "core": 22, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 104, "kind": "rule_relabel", "core": 15, "B1": "reject:ValueError", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 112, "kind": "pair_or_j", "core": 8, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 117, "kind": "swap_adjacent", "core": 9, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 120, "kind": "distinct_flag", "core": 7, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 122, "kind": "P_change", "core": 5, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 125, "kind": "rule_relabel", "core": 22, "B1": "reject:ValueError", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 133, "kind": "pair_or_j", "core": 20, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 138, "kind": "swap_adjacent", "core": 7, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 141, "kind": "distinct_flag", "core": 14, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 143, "kind": "P_change", "core": 5, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 146, "kind": "rule_relabel", "core": 0, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 154, "kind": "pair_or_j", "core": 17, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 159, "kind": "swap_adjacent", "core": 5, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 162, "kind": "distinct_flag", "core": 20, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 167, "kind": "rule_relabel", "core": 5, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 175, "kind": "pair_or_j", "core": 23, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 176, "kind": "orient_flip", "core": 13, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 180, "kind": "swap_adjacent", "core": 5, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 183, "kind": "distinct_flag", "core": 16, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 188, "kind": "rule_relabel", "core": 7, "B1": "reject:ValueError", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 196, "kind": "pair_or_j", "core": 23, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 201, "kind": "swap_adjacent", "core": 1, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 204, "kind": "distinct_flag", "core": 2, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 206, "kind": "P_change", "core": 10, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 209, "kind": "rule_relabel", "core": 5, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 217, "kind": "pair_or_j", "core": 1, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 222, "kind": "swap_adjacent", "core": 14, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 225, "kind": "distinct_flag", "core": 2, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 227, "kind": "P_change", "core": 9, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 230, "kind": "rule_relabel", "core": 19, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 238, "kind": "pair_or_j", "core": 18, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 243, "kind": "swap_adjacent", "core": 4, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 246, "kind": "distinct_flag", "core": 9, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 248, "kind": "P_change", "core": 13, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 251, "kind": "rule_relabel", "core": 23, "B1": "reject:ValueError", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 259, "kind": "pair_or_j", "core": 6, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+{"trial": 264, "kind": "swap_adjacent", "core": 17, "B1": "accept", "B2": "accept", "C3": "accept"}
+{"trial": 267, "kind": "distinct_flag", "core": 23, "B1": "accept", "B2": "reject:Bad", "C3": "reject:Reject", "ALERT": "accepted by a track checker but rejected by C3"}
+{"trial": 272, "kind": "rule_relabel", "core": 0, "B1": "reject:Fail", "B2": "reject:Bad", "C3": "accept"}
+/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python -B     4200  1.18s user 0.01s system 99% cpu 1.192 total

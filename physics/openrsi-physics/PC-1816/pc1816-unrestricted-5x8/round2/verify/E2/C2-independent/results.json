@@ -1,0 +1,2135 @@
+{
+ "claim": "C2 (track E2): 97 of the 143 orbits alive at G = I admit no 7x6 game at any shared state",
+ "exact_recheck": {
+  "method": "own exact verifier verify_c2.py: Z[w]/Q(w) pair arithmetic, own exact E57 rays and bases, 2x2 compression on explicit basis of a-perp, Cauchy-Schwarz parallel test, characteristic-polynomial positivity for -(H0 + sum H_w)",
+  "per_file": {
+   "anystate_certs.jsonl": {
+    "records": 27,
+    "verified": 27,
+    "failed": 0,
+    "skipped": 0
+   },
+   "anystate_certs2.jsonl": {
+    "records": 25,
+    "verified": 25,
+    "failed": 0,
+    "skipped": 0
+   },
+   "anystate_certs3.jsonl": {
+    "records": 5,
+    "verified": 4,
+    "failed": 0,
+    "skipped": 1
+   },
+   "anystate_certs4.jsonl": {
+    "records": 1,
+    "verified": 1,
+    "failed": 0,
+    "skipped": 0
+   },
+   "anystate_certs5.jsonl": {
+    "records": 38,
+    "verified": 36,
+    "failed": 0,
+    "skipped": 2
+   },
+   "anystate_certs6.jsonl": {
+    "records": 2,
+    "verified": 2,
+    "failed": 0,
+    "skipped": 0
+   },
+   "anystate_certs7.jsonl": {
+    "records": 2,
+    "verified": 2,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  "verified_total": 97,
+  "verified_distinct_idx": 97,
+  "failed": [],
+  "multiplier_matrices_per_pair_range": [
+   3,
+   107
+  ],
+  "min_float_eig_of_minus_sum": 3.0755537301849313e-05,
+  "library_crosscheck": {
+   "rays": 57,
+   "bases": 22,
+   "max_ray_mismatch": 2.220446049250313e-16
+  },
+  "label": "exact"
+ },
+ "bookkeeping": {
+  "group_order_on_rays": 432,
+  "distinct_on_bases": 432,
+  "orbits_all_7subsets": 644,
+  "reps_file_equals_my_canonical_set": true,
+  "alive_listed": 143,
+  "alive_distinct": 143,
+  "alive_distinct_orbits": 143,
+  "alive_lists_match_orbits7": true,
+  "certified_in_results_json": 97,
+  "my_verified": 97,
+  "results_json_certified_equals_my_verified": true,
+  "orbits7_anystate_equals_my_verified": true,
+  "my_verified_distinct_orbits": 97,
+  "my_verified_are_canonical": true,
+  "my_verified_subset_of_alive": true,
+  "breakdown": {
+   "W=I/3": [
+    10,
+    10
+   ],
+   "ambiguous": [
+    2,
+    2
+   ],
+   "W>I/3": [
+    85,
+    131
+   ]
+  },
+  "all_unimodular_alive": [
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ]
+  ],
+  "all_unimodular_alive_certified": [
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ]
+  ],
+  "all_unimodular_orbits_all644": 13
+ },
+ "negative_and_boundary_controls": {
+  "records_sampled": 12,
+  "tests": 180,
+  "gross_mutants": 132,
+  "gross_mutants_accepted": 2,
+  "inside_twins_and_genuine": 48,
+  "inside_twins_and_genuine_rejected": 0,
+  "mismatches": [
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     14
+    ],
+    "pair": 6,
+    "mutation": "change a multiplier word",
+    "expect_accept": false,
+    "accepted": true,
+    "why": null,
+    "mA": 9.99624999997728e-07,
+    "mB": 1e-06,
+    "lam": 0.0459923405287327
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     12,
+     16,
+     18
+    ],
+    "pair": 9,
+    "mutation": "change a multiplier word",
+    "expect_accept": false,
+    "accepted": true,
+    "why": null,
+    "mA": 1.0005000000978814e-06,
+    "mB": 9.998219031101307e-07,
+    "lam": 0.28139550486814924
+   }
+  ]
+ },
+ "negative_controls_note": "the 2 accepted gross mutants change the word of a multiplier that is ~1e-6 I (globally PSD), so the mutated certificates are still mathematically valid",
+ "sympy_spotcheck_condition_c": [
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    15
+   ],
+   "pair": [
+    [
+     1,
+     0,
+     0,
+     0,
+     2,
+     2,
+     0
+    ],
+    [
+     1,
+     1,
+     2,
+     0,
+     0,
+     0,
+     2
+    ]
+   ],
+   "pd": true,
+   "charpoly_float": [
+    1.0,
+    -0.158077955,
+    0.008329546618993967,
+    -0.00014630196617863533
+   ]
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    10,
+    12,
+    14,
+    16
+   ],
+   "pair": [
+    [
+     1,
+     1,
+     2,
+     2,
+     0,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1
+    ]
+   ],
+   "pd": true,
+   "charpoly_float": [
+    1.0,
+    -0.44915234,
+    0.06724594150915851,
+    -0.0033559635538157394
+   ]
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": [
+    [
+     2,
+     0,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   ],
+   "pd": true,
+   "charpoly_float": [
+    1.0,
+    -0.186453563,
+    0.011588310385131652,
+    -0.00024007575116196628
+   ]
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    8,
+    10,
+    12,
+    14
+   ],
+   "pair": [
+    [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     2,
+     2
+    ]
+   ],
+   "pd": true,
+   "charpoly_float": [
+    1.0,
+    -0.569458591,
+    0.10809436228790176,
+    -0.0068394736937235625
+   ]
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    14,
+    17,
+    19
+   ],
+   "pair": [
+    [
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   ],
+   "pd": true,
+   "charpoly_float": [
+    1.0,
+    -0.136120757,
+    0.006176286828751011,
+    -9.341342650874618e-05
+   ]
+  },
+  {
+   "idx": [
+    1,
+    4,
+    8,
+    10,
+    12,
+    14,
+    15
+   ],
+   "pair": [
+    [
+     2,
+     1,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   ],
+   "pd": true,
+   "charpoly_float": [
+    1.0,
+    -0.254362948,
+    0.021566836438416892,
+    -0.0006095337883899484
+   ]
+  }
+ ],
+ "W_breakdown_numerical": {
+  "method": "own SOCP (all 2187 words at once, Clarabel), support function in 16 directions +-GellMann/sqrt2",
+  "n_checked": 97,
+  "my_max_extent_range_by_track_label": {
+   "W=I/3": [
+    5.20107668357828e-11,
+    3.831523424435949e-08,
+    10
+   ],
+   "ambiguous": [
+    4.12522798003566e-07,
+    4.940343943258561e-07,
+    2
+   ],
+   "W>I/3": [
+    0.03252648830218031,
+    0.15583365992553677,
+    85
+   ]
+  },
+  "rows": [
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     3,
+     10,
+     12,
+     14
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 1.1782553738536239e-08,
+    "track_max_ext": 4.70427479403172e-09,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     4,
+     10,
+     12,
+     14
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 3.831523424435949e-08,
+    "track_max_ext": 1.3870107186742077e-08,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12,
+     13
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 5.20107668357828e-11,
+    "track_max_ext": 8.986448484901427e-09,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12,
+     14
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 5.757293022601297e-09,
+    "track_max_ext": 3.765082550959726e-08,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12,
+     16
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.04436817347704301,
+    "track_max_ext": 0.04436817084689685,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     16,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06428243464541643,
+    "track_max_ext": 0.06428243696655819,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     12,
+     14,
+     16
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.05360358531674319,
+    "track_max_ext": 0.0536035902936876,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     12,
+     16,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.059757568775285666,
+    "track_max_ext": 0.05975756892077754,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     12,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.07480584620800668,
+    "track_max_ext": 0.07480584598938615,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     13,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08305000219334185,
+    "track_max_ext": 0.08305000121580058,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     13,
+     18,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06567864446951223,
+    "track_max_ext": 0.06567864308237756,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 2.6218617545375105e-08,
+    "track_max_ext": 2.078977756261737e-08,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 2.671543308961665e-08,
+    "track_max_ext": 2.0944172629289583e-08,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     13
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.0690308861877352,
+    "track_max_ext": 0.06903088809524394,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     14
+    ],
+    "track_label": "ambiguous",
+    "my_max_extent": 4.12522798003566e-07,
+    "track_max_ext": 1.4446353630037725e-05,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     15
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06271881573357918,
+    "track_max_ext": 0.06271881570034864,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     16
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08519358810199741,
+    "track_max_ext": 0.08519360126248578,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09432345989788923,
+    "track_max_ext": 0.0943234583262097,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     13,
+     15
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.03252648830218031,
+    "track_max_ext": 0.03252649405370158,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     15,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10584084847807307,
+    "track_max_ext": 0.10584084476173206,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     15,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08519358778378797,
+    "track_max_ext": 0.08519358687311336,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     16,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11490485192311231,
+    "track_max_ext": 0.11490484998586842,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     18,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.115539404612023,
+    "track_max_ext": 0.11553940560896926,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     17
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 4.295959227409255e-10,
+    "track_max_ext": 6.659331051837137e-08,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.05849822274888682,
+    "track_max_ext": 0.05849822378573994,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     17,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08442979300407596,
+    "track_max_ext": 0.08442979301482116,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     19,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08471728846019844,
+    "track_max_ext": 0.08471728324481137,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     11,
+     12,
+     16,
+     17
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11490485194221929,
+    "track_max_ext": 0.11490485111095765,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     11,
+     12,
+     19,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11553272511051103,
+    "track_max_ext": 0.11553272475130788,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     11,
+     14,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.07885373814339233,
+    "track_max_ext": 0.07885373845211821,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.0721957986058884,
+    "track_max_ext": 0.07219579478258556,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     13,
+     16
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.07288727563565058,
+    "track_max_ext": 0.07288727652375986,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     13,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08221428943412545,
+    "track_max_ext": 0.08221428803451439,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     14,
+     17
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06485767129633521,
+    "track_max_ext": 0.06485767226757104,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     16,
+     17
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.07138768656005823,
+    "track_max_ext": 0.07138768927477493,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     16,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06557711897806665,
+    "track_max_ext": 0.06557712044732884,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09275775292133684,
+    "track_max_ext": 0.09275775238431067,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     16,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08943754758245871,
+    "track_max_ext": 0.08943754729734826,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     16,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10625859586541937,
+    "track_max_ext": 0.106258595935225,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     17,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.0940707249906636,
+    "track_max_ext": 0.09407072460882795,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     17,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10525222175344075,
+    "track_max_ext": 0.10525222313731858,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     16,
+     18,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06767713100483833,
+    "track_max_ext": 0.0676771316220959,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     12,
+     14,
+     16,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10137514736568601,
+    "track_max_ext": 0.1013751466674254,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16,
+     17
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06428243462867728,
+    "track_max_ext": 0.0642824309713533,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09835463534046045,
+    "track_max_ext": 0.09835463520664678,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09376436865857707,
+    "track_max_ext": 0.09376436898015267,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     14,
+     17,
+     18
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 1.201694113464755e-10,
+    "track_max_ext": 2.7161004438341203e-08,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.12629275102289098,
+    "track_max_ext": 0.12629274320773068,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     4,
+     10,
+     12,
+     14
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09514271539978308,
+    "track_max_ext": 0.09514271674406073,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     11,
+     12,
+     16
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10000498429600692,
+    "track_max_ext": 0.10000498446036128,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     11,
+     16,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.12198152333150114,
+    "track_max_ext": 0.12198152142176164,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     12,
+     14,
+     16
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11253911018243098,
+    "track_max_ext": 0.11253910461315766,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     12,
+     16,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.07933875671245559,
+    "track_max_ext": 0.07933876608433846,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     12,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11197585848072567,
+    "track_max_ext": 0.11197586026178914,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     13,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.14508632721114462,
+    "track_max_ext": 0.14508632482825198,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.04799501220826788,
+    "track_max_ext": 0.04799501601876081,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.04799501220052,
+    "track_max_ext": 0.047995014564458184,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     11,
+     12,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11738069736638147,
+    "track_max_ext": 0.11738069693282543,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     11,
+     18,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.15583365992553677,
+    "track_max_ext": 0.1558336583356724,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     12,
+     14,
+     17
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10125477718010541,
+    "track_max_ext": 0.10125478002858646,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     12,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09757289087110463,
+    "track_max_ext": 0.09757289068226195,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     12,
+     17,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10176212891068091,
+    "track_max_ext": 0.10176212733317046,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     12,
+     19,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08533735377887575,
+    "track_max_ext": 0.08533735572911234,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     13,
+     17,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10114722508992578,
+    "track_max_ext": 0.10114722478097915,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     14,
+     15,
+     17
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09136252781426438,
+    "track_max_ext": 0.09136252793728053,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     14,
+     17,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09515942945413576,
+    "track_max_ext": 0.09515942645192563,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     15,
+     17,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10495761515165929,
+    "track_max_ext": 0.10495761482838961,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     11,
+     13,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.07587273284107061,
+    "track_max_ext": 0.07587273266528273,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     11,
+     13,
+     17,
+     20
+    ],
+    "track_label": "ambiguous",
+    "my_max_extent": 4.940343943258561e-07,
+    "track_max_ext": 1.5248806787758244e-05,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     12,
+     14,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.0794154239240264,
+    "track_max_ext": 0.07941542666960295,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     12,
+     13
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11293547005836353,
+    "track_max_ext": 0.1129354690386667,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     12,
+     14
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.06956561316378185,
+    "track_max_ext": 0.06956561585852762,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     12,
+     15
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08837120976840457,
+    "track_max_ext": 0.08837121056459415,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     13,
+     15
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09576708056004236,
+    "track_max_ext": 0.0957670801163859,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     8,
+     10,
+     11,
+     12,
+     13
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10159933950125931,
+    "track_max_ext": 0.10159933944160912,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     8,
+     10,
+     11,
+     12,
+     14
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.07278866777294087,
+    "track_max_ext": 0.07278866807406656,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     8,
+     10,
+     12,
+     14,
+     15
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08122311220513095,
+    "track_max_ext": 0.08122311593040092,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     13,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11341270299896809,
+    "track_max_ext": 0.11341269616638068,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     15,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11306304832300947,
+    "track_max_ext": 0.11306304470173349,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     15,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.11388444952012214,
+    "track_max_ext": 0.11388444872215457,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     17,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10069022234038438,
+    "track_max_ext": 0.10069022353884806,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     19,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.1030731824523774,
+    "track_max_ext": 0.10307318281740735,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     16,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.12716392121517514,
+    "track_max_ext": 0.12716392052721634,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     14,
+     17,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10667364935854853,
+    "track_max_ext": 0.1066736494066317,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     15,
+     17,
+     18
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.12939923766322517,
+    "track_max_ext": 0.1293992382906038,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     12,
+     14,
+     17,
+     21
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09472821770494295,
+    "track_max_ext": 0.0947282186827931,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     4,
+     11,
+     12,
+     14,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09544760855610637,
+    "track_max_ext": 0.09544760816342789,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     12,
+     13,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.0881704802707881,
+    "track_max_ext": 0.08817048380825053,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     12,
+     14,
+     17,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08338620370093196,
+    "track_max_ext": 0.08338620444214397,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     14,
+     16,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.09547477379711213,
+    "track_max_ext": 0.09547477456574202,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     14,
+     17,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08963291936648082,
+    "track_max_ext": 0.08963292068223776,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     16,
+     17,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08805140785286192,
+    "track_max_ext": 0.08805141215846655,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     16,
+     17,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.0853309556183317,
+    "track_max_ext": 0.08533096040583549,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     16,
+     18,
+     19
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.10806336000551806,
+    "track_max_ext": 0.10806335932304859,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     16,
+     18,
+     20
+    ],
+    "track_label": "W>I/3",
+    "my_max_extent": 0.08878234225600613,
+    "track_max_ext": 0.08878234473909168,
+    "statuses": [
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 9.902544661225111e-09,
+    "track_max_ext": 9.835264047397341e-09,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   {
+    "idx": [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    "track_label": "W=I/3",
+    "my_max_extent": 1.1363627957252994e-08,
+    "track_max_ext": 4.0410650872734095e-08,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   }
+  ],
+  "label": "numerical"
+ },
+ "multiplier_count_note": {
+  "claim_says": "5 to 106 words per pair",
+  "found": "3 to 107 multiplier matrices per pair (2037 pairs, 25465 multipliers); 9204 of them are globally PSD (about 1e-6 I padding, float check); per pair 3 to 43 are not globally PSD",
+  "impact": "cosmetic; does not affect validity"
+ },
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "exact_part": "97/97 certificates re-verified exactly with independent code; logic re-derived; orbit bookkeeping independently reproduced",
+  "numerical_part": "W labels 10/2/85 reproduced numerically with an independent all-words SOCP (W>I/3 extents match the track to 1.3e-8)"
+ }
+}

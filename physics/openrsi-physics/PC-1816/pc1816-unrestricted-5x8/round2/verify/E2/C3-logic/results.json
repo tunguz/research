@@ -1,0 +1,215 @@
+{
+ "claim": "E2/C3 gauss2 leftovers",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "exact": {
+  "track_verifier_copy_rerun": {
+   "records": 6,
+   "verified": 6,
+   "failed": []
+  },
+  "independent_verifier": {
+   "library_rebuilt_exactly_matches_float_library": true,
+   "n_rays": 151,
+   "n_bases": 75,
+   "records": 6,
+   "verified": 6,
+   "ray_ids_match_record": true,
+   "mutations_rejected": true,
+   "other_words_certified_by_same_H": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "lp_of_archived_mask_family_exactly_25_2": {
+   "[1, 9, 23, 37, 39]": true,
+   "[1, 39, 45, 63, 68]": true,
+   "[3, 9, 17, 19, 23]": true,
+   "[3, 9, 17, 19, 24]": true,
+   "[3, 15, 35, 38, 62]": true,
+   "[3, 15, 36, 37, 62]": true
+  }
+ },
+ "numerical": {
+  "archive_lp_hist_round3_le_12.5": 481,
+  "archive_near_list": 475,
+  "merged_rescan_hist_equals_archive_lp_hist_all_bins": true,
+  "rescan_lp_le_12.5_set_equals_near_list": true,
+  "near_list_lp_rescan_vs_archive_max_absdiff": 0.0,
+  "boundary_not_near_equals_claimed_six": true,
+  "six_canonical_distinct_orbits_group192": [
+   true,
+   true,
+   192
+  ],
+  "next_lp_above_12.5005": 12.666666666666659,
+  "scan_provenance": {
+   "e2_rows": 70491,
+   "merged_from_round1_skeptic": 22764,
+   "prefiltered_total": 3263,
+   "prefiltered_lp_never_computed_by_rescan": 2487
+  },
+  "fresh_lp_six": [
+   [
+    [
+     1,
+     9,
+     23,
+     37,
+     39
+    ],
+    "12.500000000000002",
+    false,
+    true
+   ],
+   [
+    [
+     1,
+     39,
+     45,
+     63,
+     68
+    ],
+    "12.500000000000007",
+    false,
+    true
+   ],
+   [
+    [
+     3,
+     9,
+     17,
+     19,
+     23
+    ],
+    "12.500000000000014",
+    false,
+    true
+   ],
+   [
+    [
+     3,
+     9,
+     17,
+     19,
+     24
+    ],
+    "12.500000000000005",
+    false,
+    true
+   ],
+   [
+    [
+     3,
+     15,
+     35,
+     38,
+     62
+    ],
+    "12.500000000000018",
+    false,
+    true
+   ],
+   [
+    [
+     3,
+     15,
+     36,
+     37,
+     62
+    ],
+    "12.500000000000018",
+    false,
+    true
+   ]
+  ],
+  "sample600_max_absdiff_vs_e2_file": 0.0,
+  "prefiltered_2487_lp_computed_min": 18.53809807470983,
+  "prefiltered_2487_lp_le_12.5005": [],
+  "dead_word_counts_spectral_box_dual": {
+   "[1, 9, 23, 37, 39]": [
+    15,
+    15
+   ],
+   "[1, 39, 45, 63, 68]": [
+    11,
+    11
+   ],
+   "[3, 9, 17, 19, 23]": [
+    16,
+    16
+   ],
+   "[3, 9, 17, 19, 24]": [
+    15,
+    15
+   ],
+   "[3, 15, 35, 38, 62]": [
+    14,
+    14
+   ],
+   "[3, 15, 36, 37, 62]": [
+    11,
+    11
+   ]
+  },
+  "primal_distance_I_to_cone_cert_word": {
+   "[1, 9, 23, 37, 39]": [
+    0.5176916503364911,
+    "optimal"
+   ],
+   "[1, 39, 45, 63, 68]": [
+    0.45769922405443436,
+    "optimal_inaccurate"
+   ],
+   "[3, 9, 17, 19, 23]": [
+    0.5176916520528745,
+    "optimal"
+   ],
+   "[3, 9, 17, 19, 24]": [
+    0.5176916520528745,
+    "optimal"
+   ],
+   "[3, 15, 35, 38, 62]": [
+    0.43702570150483416,
+    "optimal"
+   ],
+   "[3, 15, 36, 37, 62]": [
+    0.422033114109213,
+    "optimal_inaccurate"
+   ]
+  }
+ },
+ "files": [
+  "track_verifier_copy.py",
+  "track_verifier_rerun.log",
+  "verify_dead_exact_copy_out.json",
+  "indep_verify_gauss2_dead.py",
+  "indep_verify_gauss2_dead.json",
+  "indep_verify_gauss2_dead.log",
+  "audit_scan.py",
+  "audit_scan.json",
+  "audit_scan.log",
+  "rescan_checks.py",
+  "rescan_checks.jsonl",
+  "rescan_checks_summary.json",
+  "rescan_checks.log",
+  "exact_lp_six.py",
+  "exact_lp_six.json",
+  "exact_lp_six.log",
+  "numeric_dead_count.py",
+  "numeric_dead_count.json",
+  "numeric_dead_count.log"
+ ],
+ "caps_notes": [
+  "CPU: at most 2 worker processes (rescan_checks.py); all else single process",
+  "full 93,255-orbit LP rescan NOT redone; replaced by: archive-histogram identity, 600-row random sample, fresh LP of the six, LP of all 2,487 never-computed prefiltered orbits",
+  "track verifier run as a copy in this folder (it writes its output next to itself)"
+ ]
+}

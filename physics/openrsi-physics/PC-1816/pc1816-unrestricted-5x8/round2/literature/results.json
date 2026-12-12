@@ -1,0 +1,192 @@
+{
+ "track": "L (literature / prior art), PC-1816 round 2",
+ "date": "2026-12-07",
+ "label_convention": "every item below is kind 'literature' unless marked 'check' (small standalone scripts in this folder)",
+ "headline": [
+  "No two-qutrit perfect-strategy game with question product below 45 is reported anywhere in the literature found (arXiv through 2026-12-07, GitHub issue #252). The record remains Cabello's 5x9 (PRL 135, 190203 (2025); arXiv:2508.07335). Next best: Titov's 4x12 = 48 (GitHub, checker-accepted 2026-12-07).",
+  "No published or preprint result rules out 5x8, 6x7, 7x6, 4x10 or 4x11 (any state, any POVMs; also not at the maximally entangled state).",
+  "Best general lower bounds: each party needs >= 3 inputs in any dimension (Gisin-Methot-Scarani 2007). For two qutrits the smaller party needs >= 4: Zambrini Cruzeiro-Cabello arXiv:2611.36617 Thm 1 prove it in any dimension when two of the three settings have <= 3 outcomes; Titov's unreviewed proof.md covers arbitrary POVMs when the other party's local dimension is <= 3. Track L re-derived the qualitative chain of that proof. Consequence: product >= 16. Projective-only basis count: |X|+|Y| >= 8 (Trandafir-Cabello Cor. 1 with v_3 >= 24).",
+  "The project's state condition (i) s1 < s2+s3 strictly contains, in d=3, the 'no pseudo-telepathy' content of Scarani 2008 (gamma>2 family) and of Renner et al. 2026 Sec. VI Results 3-4. Condition (ii) s1 <= 2m s3 was not found in the literature.",
+  "Renner et al. 2026 Thm 2 is exactly the project's W criterion: full nonlocality iff every Alice word's conditional states are antidistinguishable. Their App. F region for Cabello-type bases, lambda_min >= (22-sqrt259)/18, lies inside the variable-state kit's purity cap 661/1800 (exact check).",
+  "Attribution caveat: Kernaghan arXiv:2603.16988 v10 (2026-11-23), App. A items C10-C11, withdraws the bipartite-strategy cost tables of v1-v9, including v1 Sec. 7.4.1 Table 11, as non-exhaustive."
+ ],
+ "known_constructions_two_qutrit": [
+  {
+   "shape": "5x9",
+   "product": 45,
+   "state": "Phi_3",
+   "source": "A. Cabello, The simplest Kochen-Specker set, arXiv:2508.07335v3, PRL 135, 190203 (2025)",
+   "notes": "Alice: 5 bases of types i-ii; Bob: 9 bases of type iii; classical value 44/45. 'Minimal for this KS set' via Trandafir-Cabello's algorithm, not a general bound. Pavicic, arXiv:2512.10483, disputes priority and definitions of the 33-ray, 14-basis set (not the strategy)."
+  },
+  {
+   "shape": "4x12",
+   "product": 48,
+   "state": "Phi_3",
+   "source": "D. Titov, OpenRSI physics-commons issue #252 (opened 2026-12-05; checker-accepted 2026-12-07), repo DTitovAI/physics-commons-research @71702b5bd55a pc-1816",
+   "notes": "Hesse-based; four MUBs for Alice; classical value 47/48. The claim that 12 is optimal for these Alice bases is self-labelled 'require[s] proof review'. Sufficiency of four MUBs at Phi_3 is credited to Renner et al. 2604.26605 Thm 3/Sec. V."
+  },
+  {
+   "shape": "7x9",
+   "product": 63,
+   "state": "Phi_3",
+   "source": "Cabello PRL 134, 010201 (2025), arXiv:2311.17735, Conjecture 2 (Peres-33); Trandafir & Cabello PRA 111, 022408 (2025), arXiv:2410.17470, Sec. IV.9",
+   "notes": "superseded"
+  },
+  {
+   "shape": "31x17",
+   "product": 527,
+   "source": "cited in arXiv:2311.17735 as the earlier qutrit record",
+   "notes": "superseded"
+  }
+ ],
+ "constructions_other_dimensions_not_qutrit": [
+  {
+   "source": "O. Lalonde, Maximally entangled states are not complete for pseudo-telepathy, arXiv:2608.05378v1 (2026-08-05), Thm 1.1, Secs. 3-4",
+   "shape": "4x3, 6 outputs",
+   "local_dimension": 6,
+   "state": "(|11>+|22>+2|33>+...+2|66>)/sqrt18",
+   "notes": "inner product games: win iff <a|U_x^dag S V_y|b> != 0 (Sec. 3, Prop. 3.1). Exclusion of maximally entangled strategies via a level-4 tracial NPA relaxation with a rational infeasibility certificate (Sec. 4.2). Sec. 4.1: exhaustive enumeration of unitaries with entries in {-1,0,1} (before normalization) and non-scalar integer diagonal S found NO classically infeasible inner product game for m = 3, 4, 5."
+  },
+  {
+   "source": "R. Chen, Robust self-testing of nonmaximal entanglement from a reduced inner product game, arXiv:2609.24349v1 (2026-09-21)",
+   "shape": "4x3, 5 outputs",
+   "local_dimension": 5
+  },
+  {
+   "source": "L. Mancinska, The right entanglement for perfect nonlocality and zero-error communication, arXiv:2610.06512v1 (2026-10-05)",
+   "notes": "Flagged Magic Square: Schmidt coefficients proportional to (1, sqrt2, sqrt2, sqrt2, sqrt2), local dimension 5. The abstract suggests constraints on a rigid measurement geometry can force Schmidt ratios."
+  },
+  {
+   "source": "Mermin-Peres magic square",
+   "shape": "3x3",
+   "local_dimension": 4,
+   "notes": "proved minimal in inputs by Zambrini Cruzeiro-Cabello arXiv:2611.36617"
+  }
+ ],
+ "lower_bounds": [
+  {
+   "statement": "No bipartite pseudo-telepathy game in which one party has only two questions (any dimension); hence >= 3x3",
+   "source": "N. Gisin, A. A. Methot, V. Scarani, Int. J. Quantum Inf. 5, 525 (2007), arXiv:quant-ph/0610175; reproved in arXiv:2611.36617 App. B.2",
+   "covers_shapes": "2xB"
+  },
+  {
+   "statement": "Pseudo-telepathy needs local dimension at least 3x3 (two qubits never suffice)",
+   "source": "G. Brassard, A. A. Methot, A. Tapp, arXiv:quant-ph/0412136"
+  },
+  {
+   "statement": "Every finite-dimensional correlation in scenario (3,m,3,n) admits a deterministic support assignment. Hypotheses: any state, any POVMs, any dimension. Alice has 3 inputs with 3 outcomes each; App. C.3 lets one of them have any finite number of outcomes. App. D extends this to commuting-operator strategies.",
+   "source": "E. Zambrini Cruzeiro, A. Cabello, Nature's simplest perfect strategy, arXiv:2611.36617v1 (2026-11-26), Thm 1, Lemma 1 (h(t) = t^3 - 8t^2 + 31t), Apps. B-D",
+   "covers_shapes": "3xB and Bx3 for all B, when the 3-input party uses <= 3-outcome measurements on at least two settings (e.g. projective qutrit measurements)"
+  },
+  {
+   "statement": "If Alice has three inputs (arbitrary finite POVMs, any number of outcomes) and Bob's reduced state rho has rank <= 3, the local weight is at least [3 tr rho^2 + 2 tr rho^3 - 1]_+^2/128 >= 1/2592. Qualitatively: some triple of rank-one conditional states with d = r12^2+r23^2+r13^2+2 r12 r23 r13 - 1 > 0 exists, and such a triple is antidistinguishable by no POVM.",
+   "source": "D. Titov, physics-commons-research @71702b5bd55a, pc-1816/proof.md Secs. 1-3 (unreviewed; self-labelled 'require separate review')",
+   "track_L_check": "Re-derived by hand. (a) Antidistinguishability by {E_i} with E_i v_i = 0 makes C0 = [[1,-r12,-r13],[-r12,1,-r23],[-r13,-r23,1]] a sum of three 2x2 PSD Gram blocks via the dilation v -> (E_k^{1/2} v)_k, and det C0 = -d. (b) Independent draws from three rank-one ensembles of rho give E[sum r^2] = 3 tr rho^2 and E[r12 r23 r13] >= Re tr rho^3. Hence E[d] >= 2/9 when rank rho <= 3. Script check_three_setting_argument.py: symbolic identity; 2000 random antidistinguishable triples with C0 PSD; 300 random ensemble triples obey the expectation bounds.",
+   "covers_shapes": "3xB and Bx3 for all B, two qutrits, arbitrary POVMs on both sides"
+  },
+  {
+   "statement": "|X|+|Y| >= v_d/d, where v_d is the least KS-set size; v_3 >= 24 gives |X|+|Y| >= 8",
+   "source": "S. Trandafir, A. Cabello, PRA 111, 022408 (2025), arXiv:2410.17470v2, Cor. 1 (Sec. II.2); v_3 >= 24: Li-Bright-Ganesh (IJCAI 2024, arXiv:2306.13319) and Kirchweger-Peitl-Szeider (arXiv:2306.10427)",
+   "hypotheses": "BPQS <-> bipartite KS sets of projectors (Cabello PRL 134, 010201, Thm 1; Trandafir-Cabello Thms 1-2). For non-maximal states Bob's induced vectors are not orthonormal bases, and POVMs need a Naimark dilation that changes d, so this covers projective strategies at Phi_d."
+  },
+  {
+   "statement": "No BPQS with maximal observables for |X|=|Y|=|A|=|B|=3",
+   "source": "Cabello PRL 134, 010201 (2025), arXiv:2311.17735v3, Thm 2",
+   "notes": "superseded by 2611.36617"
+  },
+  {
+   "statement": "KS sets in d=3 with 14 complete bases exist (Cabello); minimality of 14 is only conjectured ('actively working to prove')",
+   "source": "arXiv:2508.07335v3, Conclusions; open-problem listing github.com/Okidoki9903/unsolved-science issue #4080",
+   "relevance": "A proof that every bipartite KS set in d=3 needs >= 14 bases would exclude every shape with |X|+|Y| <= 13 (5x8, 6x7, 7x6) for projective strategies at Phi_3 only. It would leave 4x10 and 4x11 open and would not cover POVMs or non-maximal states."
+  },
+  {
+   "statement": "NOT FOUND: any result excluding 5x8, 6x7, 7x6, 4x10 or 4x11 for two qutrits, or any general product bound above 16",
+   "source": "negative search over the sources listed in this file"
+  }
+ ],
+ "state_conditions_comparison": {
+  "project_conditions": "(i) s1 < s2 + s3 and (ii) s1 <= 2 m s3 for Schmidt amplitudes, arbitrary finite POVMs (attack/README.md Sec. 1.1)",
+  "Scarani_2008": "V. Scarani, PRA 77, 042112 (2008), arXiv:0712.2307: the family (|00>+|11>+gamma|22>)/sqrt(2+gamma^2) has nonzero local content for gamma > 2 (von Neumann measurements). This is exactly (i) with s2 = s3, where gamma = 2 is the boundary s1 = s2 + s3.",
+  "Renner_2026_SecVI": "Renner, Lobo, Konderak, Augusiak, Acin, arXiv:2604.26605v1, Sec. VI. Result 3 (projective): lambda0 > lambda1 (d-1)^2 implies LC > 0. Result 4 (POVM): lambda0 > lambda1 (d^2-1)^2. Here lambda are Schmidt weights and lambda1 is the second largest (Thm 4, App. G, Eq. (65)). In d=3: s1 > 2 s2 (projective) and s1 > 8 s2 (POVM). Both regions lie inside {s1 >= s2 + s3}, so (i) covers strictly more states for the statement 'no pseudo-telepathy'. Renner's results are quantitative (uniform LC lower bounds); (i) is not claimed quantitative.",
+  "condition_ii": "not found in any source; Renner Thm 4 depends on outcome numbers, not input numbers",
+  "caveat": "statements read through WebFetch summaries of the HTML; the exact wording of Results 3-4 should be re-read in the source"
+ },
+ "renner_appF_vs_kit_check": {
+  "renner": "App. F, Eqs. (57), (61)-(64): five Alice bases (stated in the PC-1816 research prompt to be Cabello's, sign of basis 4 from Eq. (57)) give full nonlocality for (22 - sqrt259)/18 <= lambda_min <= 1/3, via the JRS Frobenius criterion ||Gram||_F^2 <= 25/2. The number of Bob settings is not stated (generic construction: one per word).",
+  "kit": "pc1816-variable-state/PROOF.md Sec. 2: W(Cabello) is contained in {Tr G^2 <= 661/1800}",
+  "result": "consistent (exact, sympy): max purity in Renner's region 0.333495 < 0.367222 = 661/1800; extreme spectrum (0.34372, 0.32814, 0.32814) satisfies 3x <= 4z",
+  "script": "consistency_renner_appF_vs_kit.py"
+ },
+ "techniques_relevant_to_open_leads": [
+  {
+   "name": "Full nonlocality = antidistinguishability of conditional states for every Alice word",
+   "source": "Renner et al. arXiv:2604.26605v1 Thm 2 (Sec. III), converse App. B",
+   "use": "Identical to the project's W. Bob may need up to (outcomes)^(settings) settings in their generic construction."
+  },
+  {
+   "name": "Gram-matrix characterisation and thresholds for antidistinguishability",
+   "source": "N. Johnston, V. Russo, J. Sikora, Quantum 9, 1622 (2025), arXiv:2311.17047",
+   "use": "A word w is excludable at G iff the n x n Gram matrix K_ij = a_i^dag G a_j of its rays is (n-1)-incoherent. This is an n x n SDP, linear in G, which gives W as a spectrahedral shadow. Overlaps below sqrt((n-2)/(2n-2)) certify inner points of W (n=5: 0.612; n=7: 0.645). All overlaps above (n-2)/(n-1) (n=5: 3/4; n=7: 5/6) certify G outside W. Relevant to open lead 1 (7-basis Fourier configuration at non-maximal G)."
+  },
+  {
+   "name": "Conclusive exclusion SDP and its duality",
+   "source": "S. Bandyopadhyay, R. Jain, J. Oppenheim, C. Perry, PRA 89, 022336 (2014), arXiv:1306.4683",
+   "use": "Literature analogue of the project's Hermitian separators for single-word cones"
+  },
+  {
+   "name": "Three-state criterion",
+   "source": "C. M. Caves, C. A. Fuchs, R. Schack, PRA 66, 062111 (2002), arXiv:quant-ph/0206110, Sec. V.B Eq. (28)",
+   "use": "a+b+c < 1 and (a+b+c-1)^2 > 4abc (squared overlaps); proven there for projective measurements. Titov's determinant argument proves the necessity direction for POVMs."
+  },
+  {
+   "name": "Word-averaging purity argument",
+   "source": "Titov proof.md Sec. 2 (unreviewed)",
+   "use": "Configuration-independent: Born-weighted averages of Gram invariants over Alice words equal tr G^k. It closes three settings in d=3. Extending it to n = 4..7 needs an n-state non-antidistinguishability polynomial, which is not available in closed form; a universal purity cap complementing (i)-(ii) is a possible project."
+  },
+  {
+   "name": "Transversal support-projector lemma",
+   "source": "Zambrini Cruzeiro-Cabello arXiv:2611.36617 Lemma 1, App. C",
+   "use": "Analytic, dimension-free proof that three 3-outcome settings always leave a word unexcluded"
+  },
+  {
+   "name": "Inner product games and tracial-NPA certificates",
+   "source": "Lalonde arXiv:2608.05378 Secs. 3, 4.2",
+   "use": "Fixed bases at a non-maximal state are an inner product game with S = diag(s). A rational tracial-NPA certificate excludes maximally entangled strategies in every dimension, which matters only if a 7x6 game at a non-maximal state is found and one wants to show it needs non-maximal entanglement."
+  },
+  {
+   "name": "Steering / HJW realisation",
+   "source": "L. P. Hughston, R. Jozsa, W. K. Wootters, Phys. Lett. A 183, 14 (1993) (standard; not re-fetched)",
+   "use": "Justifies the converse in the project's G-model (any decomposition of G realised by POVMs on a purification)"
+  },
+  {
+   "name": "SAT + orderly generation with DRAT certificates for small KS sets in d=3",
+   "source": "Li, Bright, Trandafir, Cabello, Ganesh, arXiv:2604.19947 (2026); Li-Bright-Ganesh arXiv:2306.13319; Kirchweger-Peitl-Szeider arXiv:2306.10427",
+   "use": "Tooling for a possible exhaustive '<= 13 complete bases' bipartite KS search (projective, Phi_3 only)"
+  },
+  {
+   "name": "Prepare-and-measure analogue",
+   "source": "E. Zambrini Cruzeiro, Perfect Games in Dimension-Bounded Communication, arXiv:2608.05092",
+   "use": "Different scenario. Its minimum number of Bob inputs is an edge biclique-cover number, a combinatorial analogue of the project's word cover. Not directly applicable."
+  }
+ ],
+ "attribution_caveats": [
+  "Kernaghan arXiv:2603.16988: v1 Sec. 7.4.1 Table 11 reports an 'Exact' 5x9 = 45 minimum over subsets of the 14 Eisenstein bases. v10 (2026-11-23) App. A item C11 withdraws the bipartite-cost tables as non-exhaustive; recomputed values are said to be in repository files results/bpqs_exact_v10.jsonl (not inspected). Item C10 withdraws the pattern |S_A|+|S_B| >= |B|, which a Q(sqrt-7) row violated. The project's own exact replays (followup/check_eisenstein_products.py; attack C1) do not depend on Kernaghan.",
+  "Pavicic arXiv:2502.13787 comments on Trandafir-Cabello (reply arXiv:2503.02974), and arXiv:2512.10483 comments on Cabello's 14-basis set. These are definitional and priority disputes; neither claims a smaller qutrit game.",
+  "Cabello 2508.07335 Table 1 relies on Trandafir-Cabello computations; uniqueness proof 'in preparation' (Ref. [37])."
+ ],
+ "caps_and_limitations": [
+  "Wall time used: about 25 of 60 minutes. Web pages only, no file downloads. PDFs were not read: the Mello UB thesis, the Heinosaari-Kerppo full text, and Renner-Wolf ISIT 2004 (not fetched; cited only via secondary sources).",
+  "All source content was read through WebFetch, which returns model-generated summaries of HTML. Section, equation and theorem numbers are as reported by those summaries and should be spot-checked by a human. Long pages were read in parts: 2604.26605 offsets 0, 60000 and 100000; 2603.16988 v10 offsets 0 and 100000. Some intermediate text may have been summarised loosely.",
+  "Titov's four-bases.md (method for the 12-setting optimum) was not read. Its proof.md was read only via a summary. Track L's re-derivation covers only the qualitative three-setting chain.",
+  "CFS 2002 proves its three-state criterion for projective measurements only. The POVM necessity direction used here rests on the determinant argument (re-derived) and the necessary condition of Johnston-Russo-Sikora.",
+  "Searches: about 15 web searches (standard and extended). Coverage of 2026 preprints is limited by the search engine; a newer result could exist."
+ ],
+ "files": [
+  "results.json",
+  "check_three_setting_argument.py",
+  "check_three_setting_argument.log",
+  "consistency_renner_appF_vs_kit.py",
+  "consistency_renner_appF_vs_kit.log",
+  "build_results.py"
+ ]
+}

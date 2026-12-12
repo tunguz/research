@@ -1,0 +1,3210 @@
+{
+ "track": "B2: exact-only CEGAR, 4x11 steered-basis model",
+ "model": "nonmax/graph_sat.py build(P,B,None,tri_extra=True,symbreak=False) + nonmax/symbreak.py lex",
+ "main_run": {
+  "state": "state_fresh.json",
+  "solver": "cadical195",
+  "result": "UNSAT",
+  "exact_cores": 25,
+  "iterations": 25,
+  "provisional_blocks": 0,
+  "realizable_candidates": 0,
+  "elapsed_seconds": 35.5,
+  "log": "logs/fresh_run1.log"
+ },
+ "cores": [
+  {
+   "core": 0,
+   "edges": 5,
+   "settings": 3,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 15,
+   "contradiction": "self_orthogonal",
+   "images_blocked": 648,
+   "iteration": 0,
+   "cert_file": "certificates/B2_core000.json",
+   "edge_list": [
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 1,
+   "edges": 7,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 19,
+   "contradiction": "positivity",
+   "images_blocked": 3888,
+   "iteration": 1,
+   "cert_file": "certificates/B2_core001.json",
+   "edge_list": [
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 2,
+   "edges": 8,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 26,
+   "contradiction": "positivity",
+   "images_blocked": 3888,
+   "iteration": 2,
+   "cert_file": "certificates/B2_core002.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 3,
+   "edges": 5,
+   "settings": 3,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 15,
+   "contradiction": "self_orthogonal",
+   "images_blocked": 324,
+   "iteration": 3,
+   "cert_file": "certificates/B2_core003.json",
+   "edge_list": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 4,
+   "edges": 11,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 34,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 4,
+   "cert_file": "certificates/B2_core004.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 5,
+   "edges": 7,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 21,
+   "contradiction": "positivity",
+   "images_blocked": 1944,
+   "iteration": 5,
+   "cert_file": "certificates/B2_core005.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 6,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 26,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 6,
+   "cert_file": "certificates/B2_core006.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 7,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 34,
+   "contradiction": "self_orthogonal",
+   "images_blocked": 15552,
+   "iteration": 7,
+   "cert_file": "certificates/B2_core007.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 8,
+   "edges": 7,
+   "settings": 3,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 19,
+   "contradiction": "positivity",
+   "images_blocked": 2592,
+   "iteration": 8,
+   "cert_file": "certificates/B2_core008.json",
+   "edge_list": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 9,
+   "edges": 8,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 18,
+   "contradiction": "positivity",
+   "images_blocked": 3888,
+   "iteration": 9,
+   "cert_file": "certificates/B2_core009.json",
+   "edge_list": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 10,
+   "edges": 7,
+   "settings": 3,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 18,
+   "contradiction": "positivity",
+   "images_blocked": 2592,
+   "iteration": 10,
+   "cert_file": "certificates/B2_core010.json",
+   "edge_list": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 11,
+   "edges": 9,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 27,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 11,
+   "cert_file": "certificates/B2_core011.json",
+   "edge_list": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 12,
+   "edges": 11,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 34,
+   "contradiction": "self_orthogonal",
+   "images_blocked": 15552,
+   "iteration": 12,
+   "cert_file": "certificates/B2_core012.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 13,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 34,
+   "contradiction": "positivity",
+   "images_blocked": 7776,
+   "iteration": 13,
+   "cert_file": "certificates/B2_core013.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 14,
+   "edges": 8,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 23,
+   "contradiction": "positivity",
+   "images_blocked": 3888,
+   "iteration": 14,
+   "cert_file": "certificates/B2_core014.json",
+   "edge_list": [
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 15,
+   "edges": 9,
+   "settings": 3,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 30,
+   "contradiction": "positivity",
+   "images_blocked": 1728,
+   "iteration": 15,
+   "cert_file": "certificates/B2_core015.json",
+   "edge_list": [
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 16,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 37,
+   "contradiction": "positivity",
+   "images_blocked": 7776,
+   "iteration": 16,
+   "cert_file": "certificates/B2_core016.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 17,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 29,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 17,
+   "cert_file": "certificates/B2_core017.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 18,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 34,
+   "contradiction": "positivity",
+   "images_blocked": 7776,
+   "iteration": 18,
+   "cert_file": "certificates/B2_core018.json",
+   "edge_list": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 19,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 32,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 19,
+   "cert_file": "certificates/B2_core019.json",
+   "edge_list": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 20,
+   "edges": 11,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 44,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 20,
+   "cert_file": "certificates/B2_core020.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 21,
+   "edges": 12,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 45,
+   "contradiction": "self_orthogonal",
+   "images_blocked": 15552,
+   "iteration": 21,
+   "cert_file": "certificates/B2_core021.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 22,
+   "edges": 11,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 38,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 22,
+   "cert_file": "certificates/B2_core022.json",
+   "edge_list": [
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 23,
+   "edges": 10,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 34,
+   "contradiction": "positivity",
+   "images_blocked": 31104,
+   "iteration": 23,
+   "cert_file": "certificates/B2_core023.json",
+   "edge_list": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "core": 24,
+   "edges": 9,
+   "settings": 4,
+   "method": "combinatorial",
+   "distinct_rays": false,
+   "facts": 24,
+   "contradiction": "positivity",
+   "images_blocked": 15552,
+   "iteration": 24,
+   "cert_file": "certificates/B2_core024.json",
+   "edge_list": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   ]
+  }
+ ],
+ "verification": {
+  "B1_checker": "logs/verify_all.log (25/25 OK with core matching)",
+  "B2_independent_checker": "check_comb_independent.py (25/25 OK)",
+  "checker_mutation_tests": {
+   "stats": {
+    "edge": {
+     "trials": 160,
+     "B1_rejected": 160,
+     "B2_rejected": 160
+    },
+    "exponent": {
+     "trials": 144,
+     "B1_rejected": 144,
+     "B2_rejected": 144
+    },
+    "contradiction": {
+     "trials": 152,
+     "B1_rejected": 152,
+     "B2_rejected": 152
+    },
+    "vertex": {
+     "trials": 144,
+     "B1_rejected": 144,
+     "B2_rejected": 144
+    }
+   },
+   "accepted_mutants": []
+  },
+  "fresh_resolve": {
+   "state": "state_fresh.json",
+   "P": 4,
+   "B": 11,
+   "cores": 25,
+   "lex": true,
+   "vars": 5554,
+   "clauses": 268391,
+   "base_clauses": 16362,
+   "lex_clauses": 1145,
+   "image_clauses": 250884,
+   "cnf": "proof/P4B11_B2.cnf.gz",
+   "runs": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 5.2,
+     "proof": "proof/P4B11_B2.drat.gz",
+     "proof_lines": 624088
+    },
+    {
+     "solver": "glucose4",
+     "result": "UNSAT",
+     "seconds": 4.4
+    },
+    {
+     "solver": "maplechrono",
+     "result": "UNSAT",
+     "seconds": 12.0
+    },
+    {
+     "solver": "minisat22",
+     "result": "UNSAT",
+     "seconds": 4.0
+    }
+   ]
+  },
+  "cnf_audit": [
+   {
+    "header": [
+     "5554",
+     "268391"
+    ],
+    "clauses_read": 268391,
+    "base_match": true,
+    "lex_match": true,
+    "image_clauses": 250884,
+    "distinct_image_sets": 250884,
+    "non_image_clauses": 0,
+    "independent_orbit_size": 250884,
+    "images_equal_orbit_union": true,
+    "duplicate_image_clauses": 0
+   }
+  ],
+  "drat_check_main": {
+   "verified": true,
+   "lemmas": 196305,
+   "deletions_ignored": 427783,
+   "failures": 0,
+   "refuted_at_lemma": 196233,
+   "seconds": 31.8
+  },
+  "minimal_core_subset": {
+   "minimal_core_subset": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24
+   ],
+   "irredundant": true,
+   "fresh_solve_minimal": {
+    "result": "UNSAT",
+    "seconds": 3.6,
+    "proof_lines": 610019
+   },
+   "clauses": 210071
+  },
+  "drat_check_minimal": {
+   "verified": true,
+   "lemmas": 218142,
+   "deletions_ignored": 391877,
+   "failures": 0,
+   "refuted_at_lemma": 218027,
+   "seconds": 26.4
+  },
+  "drat_check_B1_proof": {
+   "verified": true,
+   "lemmas": 221802,
+   "deletions_ignored": 557573,
+   "failures": 0,
+   "refuted_at_lemma": 221704,
+   "seconds": 50.9
+  },
+  "numeric_control": {
+   "SMAX": 7.0,
+   "starts": 64,
+   "realizable_cores": [],
+   "least_residual2": 1.6343613955409394e-15
+  },
+  "model_crosscheck": {
+   "pairs": 1000,
+   "agree": 1000,
+   "disagree": 0,
+   "cnf_true": 448,
+   "cnf_false": 552,
+   "reasons": {
+    "ok": 448,
+    "uncovered word": 154,
+    "group not a clique": 266,
+    "R1": 106,
+    "too many groups": 26
+   },
+   "seconds": 0.2,
+   "graph_rules": {
+    "graphs": 3000,
+    "agree": 3000,
+    "disagree": 0,
+    "violating": 2158,
+    "injected_R2": 924,
+    "injected_R3": 912,
+    "rule_clauses": 693
+   }
+  },
+  "no_lex_resolve": {
+   "cadical195": [
+    {
+     "state": "state_fresh.json",
+     "P": 4,
+     "B": 11,
+     "cores": 25,
+     "lex": false,
+     "vars": 4949,
+     "clauses": 267246,
+     "base_clauses": 16362,
+     "lex_clauses": 0,
+     "image_clauses": 250884,
+     "cnf": "proof/P4B11_B2_nolex.cnf.gz"
+    }
+   ],
+   "others": [
+    {
+     "cnf": "proof/P4B11_B2_nolex.cnf.gz",
+     "solver": "cadical195",
+     "symmetry_breaking": "none",
+     "result": "no answer (stopped manually)",
+     "cpu_minutes": 77,
+     "note": "run by final_check.py --no-lex --time-limit 3000; the wall-clock interrupt was not honoured by cadical195 in this python-sat build; process stopped at 22:35"
+    },
+    {
+     "cnf": "proof/P4B11_B2_nolex.cnf.gz",
+     "solver": "glucose4",
+     "clauses": 267246,
+     "result": "interrupted",
+     "seconds": 1501.8,
+     "time_limit": 1500.0
+    },
+    {
+     "cnf": "proof/P4B11_B2_nolex.cnf.gz",
+     "solver": "maplechrono",
+     "clauses": 267246,
+     "result": "interrupted",
+     "seconds": 1500.1,
+     "time_limit": 1500.0
+    },
+    {
+     "cnf": "proof/P4B11_B2_nolex.cnf.gz",
+     "solver": "mergesat3",
+     "clauses": 267246,
+     "result": "interrupted",
+     "seconds": 1400.1,
+     "time_limit": 1400.0
+    },
+    {
+     "cnf": "proof/P4B11_B2_nolex.cnf.gz + unit served(0,0)",
+     "solver": "cadical195",
+     "symmetry_breaking": "served vertex (0,0) only",
+     "result": "no answer (stopped manually)",
+     "cpu_minutes": 44,
+     "note": "solve_cnf.py --served00 with time limit 1200 s; interrupt not honoured; process stopped at 22:35"
+    }
+   ]
+  },
+  "lex_leq_encoding_bruteforce": {
+   "assignments_tested": 9330,
+   "mismatches": 0,
+   "examples": []
+  },
+  "lex_premise_invariance": {
+   "plain_clauses": 12624,
+   "distinct_plain": 12624,
+   "aux_clauses": 3738,
+   "aux_named_vars_are_exactly_group_vars": true,
+   "group_vars": 174,
+   "maps": [
+    {
+     "map": [
+      "outcome swap",
+      0,
+      0
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "outcome swap",
+      0,
+      1
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "outcome swap",
+      1,
+      0
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "outcome swap",
+      1,
+      1
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "outcome swap",
+      2,
+      0
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "outcome swap",
+      2,
+      1
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "outcome swap",
+      3,
+      0
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "outcome swap",
+      3,
+      1
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "setting swap",
+      0,
+      1
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "setting swap",
+      1,
+      2
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "setting swap",
+      2,
+      3
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "random element",
+      0,
+      null
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "random element",
+      1,
+      null
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "random element",
+      2,
+      null
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "random element",
+      3,
+      null
+     ],
+     "invariant": true
+    },
+    {
+     "map": [
+      "random element",
+      4,
+      null
+     ],
+     "invariant": true
+    }
+   ],
+   "all_invariant": true
+  },
+  "drup_negative_controls": [
+   {
+    "cases": 13,
+    "as_expected": 13
+   }
+  ]
+ },
+ "archived_uncertified_cores_probe": [
+  {
+   "core": 16,
+   "edges": 11,
+   "SMAX": 5.0,
+   "realizable": false,
+   "best_residual2": 6.245310804492153e-10,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 21,
+   "edges": 11,
+   "SMAX": 5.0,
+   "realizable": false,
+   "best_residual2": 2.5795225257938386e-08,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 22,
+   "edges": 11,
+   "SMAX": 5.0,
+   "realizable": false,
+   "best_residual2": 1.181088264934383e-11,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 16,
+   "edges": 11,
+   "SMAX": 7.0,
+   "realizable": false,
+   "best_residual2": 2.427297728646713e-12,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 21,
+   "edges": 11,
+   "SMAX": 7.0,
+   "realizable": false,
+   "best_residual2": 2.4188024359534584e-10,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 22,
+   "edges": 11,
+   "SMAX": 7.0,
+   "realizable": false,
+   "best_residual2": 2.218213908672522e-14,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 16,
+   "edges": 11,
+   "SMAX": 9.0,
+   "realizable": false,
+   "best_residual2": 8.842372736631533e-14,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 21,
+   "edges": 11,
+   "SMAX": 9.0,
+   "realizable": false,
+   "best_residual2": 2.544409431823405e-12,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  },
+  {
+   "core": 22,
+   "edges": 11,
+   "SMAX": 9.0,
+   "realizable": false,
+   "best_residual2": 1.4500283701196375e-13,
+   "combinatorial": false,
+   "combinatorial_distinct_rays": false
+  }
+ ],
+ "replicates": [
+  {
+   "run": "rep_cadical195_s1",
+   "solver": "cadical195",
+   "phase_seed": 1,
+   "result": "UNSAT",
+   "exact_cores": 26,
+   "methods": [
+    [
+     "combinatorial",
+     false
+    ]
+   ],
+   "provisional": 0,
+   "realizable": 0,
+   "elapsed_seconds": 36.1,
+   "fresh_resolve": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 4.8,
+     "proof": "runs/rep_cadical195_s1/proof/P4B11_rep_cadical195_s1.drat.gz",
+     "proof_lines": 618359
+    }
+   ],
+   "drat_check": {
+    "verified": true,
+    "lemmas": 205380,
+    "deletions_ignored": 412979,
+    "failures": 0,
+    "refuted_at_lemma": 204712,
+    "seconds": 30.6
+   }
+  },
+  {
+   "run": "rep_glucose4_snone",
+   "solver": "glucose4",
+   "phase_seed": null,
+   "result": "UNSAT",
+   "exact_cores": 30,
+   "methods": [
+    [
+     "combinatorial",
+     false
+    ]
+   ],
+   "provisional": 0,
+   "realizable": 0,
+   "elapsed_seconds": 47.0,
+   "fresh_resolve": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 5.5,
+     "proof": "runs/rep_glucose4_snone/proof/P4B11_rep_glucose4_snone.drat.gz",
+     "proof_lines": 962847
+    }
+   ],
+   "drat_check": {
+    "verified": true,
+    "lemmas": 252210,
+    "deletions_ignored": 710637,
+    "failures": 0,
+    "refuted_at_lemma": 252004,
+    "seconds": 65.5
+   }
+  },
+  {
+   "run": "rep_maplechrono_s2",
+   "solver": "maplechrono",
+   "phase_seed": 2,
+   "result": "UNSAT",
+   "exact_cores": 35,
+   "methods": [
+    [
+     "combinatorial",
+     false
+    ]
+   ],
+   "provisional": 0,
+   "realizable": 0,
+   "elapsed_seconds": 64.8,
+   "fresh_resolve": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 5.3,
+     "proof": "runs/rep_maplechrono_s2/proof/P4B11_rep_maplechrono_s2.drat.gz",
+     "proof_lines": 823043
+    }
+   ],
+   "drat_check": {
+    "verified": true,
+    "lemmas": 195299,
+    "deletions_ignored": 627744,
+    "failures": 0,
+    "refuted_at_lemma": 195222,
+    "seconds": 50.1
+   }
+  },
+  {
+   "run": "rep_minisat22_s3",
+   "solver": "minisat22",
+   "phase_seed": 3,
+   "result": "UNSAT",
+   "exact_cores": 35,
+   "methods": [
+    [
+     "combinatorial",
+     false
+    ]
+   ],
+   "provisional": 0,
+   "realizable": 0,
+   "elapsed_seconds": 49.4,
+   "fresh_resolve": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 5.3,
+     "proof": "runs/rep_minisat22_s3/proof/P4B11_rep_minisat22_s3.drat.gz",
+     "proof_lines": 889643
+    }
+   ],
+   "drat_check": {
+    "verified": true,
+    "lemmas": 194685,
+    "deletions_ignored": 694958,
+    "failures": 0,
+    "refuted_at_lemma": 194588,
+    "seconds": 58.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "claim": "C2: condition (ii) s1 <= 2 m s3 (Schmidt amplitudes, m=|X|+|Y|) is an exact theorem",
+ "symbolic": {
+  "born_rule_uBdag_uA_equals_amplitude": true,
+  "frame_identity_entrywise": true,
+  "bloch_vector_of_c_is_n": true,
+  "bloch_overlap_identity |c^dag w|^2 = (p + n.(p h))/2": true,
+  "majority_equivalence 2|e^dag v|^2-|v|^2 = p n.h - q": true,
+  "w_wdag_equals_half(pI+P.sigma)": true,
+  "diag(s1,s2) = ((s1+s2) I + (s1-s2) sz)/2": true,
+  "pauli_basis_gram_is_2I": true,
+  "positive_part (|x|+x)/2 = max(x,0)": true,
+  "sphere_area_element_is_sin(theta)": true,
+  "P_H(n_z<=t) = t": true,
+  "P_S(|n.h|<=t) = t (rotated Archimedes)": true,
+  "note_abs_nh_hemisphere": "P_H(|n.h|<=t) = 2*P_S(|n.h|<=t, n in H) = P_S(|n.h|<=t) = t by the antipodal symmetry n->-n (H -> -H); checked numerically by quadrature in hemisphere_and_badset.py",
+  "bathtub int_0^b (b-u) du = b^2/2": true,
+  "bathtub attained by {X<=b}": true,
+  "(s1+s2)b^2/2 + (s1-s2)b^2/2 = s1 b^2": true,
+  "roots of s1 b^2 = 2 r b": [
+   "2*s3/s1"
+  ],
+  "thresholds 1/(2m)": {
+   "5x8 (m=13)": "1/26",
+   "6x7 (m=13)": "1/26",
+   "4x11 (m=15)": "1/30",
+   "4x10 (m=14)": "1/28",
+   "5x9 record (m=14)": "1/28"
+  },
+  "cd-(1-c)(1-d) = c+d-1": true,
+  "negative_controls_all_rejected": true,
+  "negative_controls": {
+   "wrong_sign_bloch (p - n.P)/2": false,
+   "wrong_majority 2|e^dag v|^2-|v|^2 = p n.h + q": false,
+   "wrong_moment w w^dag = (pI - P.sigma)/2": false,
+   "wrong_born (no conj on beta)": false,
+   "wrong_bathtub b^2": false
+  },
+  "all_boolean_checks_pass": true,
+  "n_boolean_checks": 17
+ },
+ "numeric_A": {
+  "nz_cdf_maxdev": {
+   "512": 3.3306690738754696e-16,
+   "8192": 3.3306690738754696e-16
+  },
+  "abs_nh_cdf_maxdev_43h_nphi2048": 5.5162252200272044e-05,
+  "abs_nh_cdf_maxdev_43h_nphi16384": 2.375787657937778e-06,
+  "abs_nh_cdf_maxdev_MC_2e6_10h": 0.0006790000000000962,
+  "MC_std_err_at_t=0.5": 0.00035355339059327376,
+  "nz_cdf_maxdev_MC_2e6": 0.0007260000000001154
+ },
+ "numeric_B": {
+  "max_abs_diff_in_mc_se_units": 11.32071345223904,
+  "reduction_mismatches_total": 0,
+  "max_frame_err": 5.88418203051333e-15,
+  "max_moment_err": 6.106226635438361e-15
+ },
+ "numeric_C": {
+  "ntrials": 3000,
+  "nphi": 1024,
+  "max_ratio_b_over_2r_over_s1": {
+   "ratio": 0.2676252256967258,
+   "b": 0.3936795664916398,
+   "s": [
+    0.6701685691719389,
+    0.554897552916481,
+    0.49291256289664326
+   ],
+   "k": 3,
+   "family": "rand"
+  },
+  "per_family_max": {
+   "rand": 0.2676252256967258,
+   "near_rank2": 0.013447597924102926,
+   "deg12": 0.19194461454759845,
+   "unbalanced": 0.07151990413534659
+  },
+  "violations": 0
+ },
+ "numeric_D": {
+  "partial": false,
+  "njobs": 72,
+  "max_ratio_nphi8192": 0.49999999997453787,
+  "max_ratio_mc": 0.505575,
+  "note": "ratio = b / (2 s3/s1); the theorem asserts ratio <= 1 for every frame"
+ },
+ "numeric_E": {
+  "all_success": true,
+  "max_sum_bad": 0.31389,
+  "max_union_bound": 0.9856458686595726,
+  "min_normalized_inner": 0.366824532893147,
+  "min_born": 0.0032845819144057694,
+  "max_born_err": 4.440892098500626e-16,
+  "lemma_ok": true
+ },
+ "numeric_B2": {
+  "max_abs_z": 1.9566819711854853,
+  "mismatches": 0,
+  "max_ratio": 0.5000000000000003,
+  "n_nonempty": 25
+ },
+ "numeric_F": {
+  "partial": false,
+  "njobs": 60,
+  "max_ratio_sa": 0.4997913584280256,
+  "max_ratio_mc": 0.5010083333333333,
+  "note": "ratio = b / (2 s3/s1); theorem: ratio <= 1"
+ },
+ "verdict": "no error found; every step re-derived and checked (exact identities by sympy, numerics by independent semi-analytic quadrature and direct C^3 Monte Carlo); per-input bad-set probability never exceeded s3/s1 (= half the proven 2 s3/s1) in any adversarial run"
+}

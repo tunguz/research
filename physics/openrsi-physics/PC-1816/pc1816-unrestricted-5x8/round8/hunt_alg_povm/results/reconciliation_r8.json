@@ -1,0 +1,240 @@
+{
+  "kind": "round8_hunt_alg_povm_reconciliation",
+  "peres33_7x7_witness": {
+    "alice_words": 2187,
+    "alice_uncovered": 0,
+    "bob_words_reversed": 2916,
+    "bob_uncovered_reversed": 0,
+    "bob_per_setting_covered": [
+      855,
+      855,
+      855,
+      855,
+      855,
+      855,
+      747
+    ],
+    "bob_drop1_uncovered": [
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      48
+    ],
+    "classical_max_wins": 48,
+    "classical_48_alice_word_count": 252,
+    "classical_48_witness_alice": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "classical_48_witness_bob": [
+      0,
+      0,
+      2,
+      2,
+      1,
+      2,
+      0
+    ]
+  },
+  "witness_neg_ctrls_rejected": 14,
+  "f7_raw_alarm_g432_verified": {
+    "raw_e57": [
+      0,
+      10,
+      12,
+      14,
+      17,
+      19,
+      21
+    ],
+    "f7_e57": [
+      0,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "g432_idx": 216,
+    "g432_spec": [
+      [
+        1,
+        2,
+        0
+      ],
+      0,
+      0,
+      false
+    ]
+  },
+  "mu_cut_source_order": {
+    "cut_lines": [
+      378,
+      426
+    ],
+    "sum_lines": [
+      379,
+      427
+    ]
+  },
+  "controls_passed": 6,
+  "raw_screening_tasks": {
+    "hunt_p12": {
+      "rows": 4980,
+      "comp_true": 4980,
+      "comp_false": 0,
+      "configs": 51523,
+      "nonmax": 21,
+      "raw_alarms": 0
+    },
+    "hunt_p345": {
+      "rows": 2127,
+      "comp_true": 2127,
+      "comp_false": 0,
+      "nonmax": 288,
+      "raw_alarms": 1
+    },
+    "peres7_and_disjoint": {
+      "rows": 895,
+      "comp_true": 867,
+      "comp_false": 28,
+      "comp_false_superseded_p7k": 19,
+      "comp_false_s2ext_m9": 9,
+      "nonmax": 199,
+      "raw_alarms": 3
+    },
+    "total_raw_tasks": 8002,
+    "total_raw_comp_true": 7974,
+    "total_raw_comp_false": 28
+  },
+  "escalation": {
+    "peres33_p7k_orbits": 27,
+    "peres33_p7k_configs": 255,
+    "peres33_p7k_all_comp_true": true,
+    "deep_nonmax_probed": 54,
+    "deep_nonmax_excluded": 54,
+    "res4_orbits": 4,
+    "res4_excluded": 4,
+    "res4_alarms": 0,
+    "res4_nonmax_probed": 16,
+    "res4_nonmax_excluded": 16,
+    "total_nonmax_probes_all_stages": 604,
+    "final_unresolved_alarms": 0
+  },
+  "exact_orbit_checks": {
+    "peres33_m567_orbits": {
+      "5": 249,
+      "6": 432,
+      "7": 597
+    },
+    "peres33_m567_configs": 23816,
+    "peres33_p7k_orbits": 27,
+    "peres33_p7k_configs": 255,
+    "zsqrt3_flagship_coverage": {
+      "cabello5_m5": {
+        "covered": 1,
+        "total": 1
+      },
+      "mubf6_75_m7": {
+        "covered": 0,
+        "total": 1
+      },
+      "f7_drop1_m6": {
+        "covered": 7,
+        "total": 7
+      },
+      "cab5_plus1_e57_m6": {
+        "covered": 17,
+        "total": 17
+      },
+      "cab5_plus1T_m6": {
+        "covered": 12,
+        "total": 12
+      },
+      "mub4_plus1T_m5": {
+        "covered": 12,
+        "total": 12
+      }
+    },
+    "peres33_cert_coverage": {
+      "orbits_by_m": {
+        "5": 249,
+        "6": 432,
+        "7": 596
+      },
+      "configs_by_m": {
+        "5": 4368,
+        "6": 8008,
+        "7": 11439
+      },
+      "total_orbits": 1277,
+      "total_configs": 23815,
+      "exhaustive_23816": false
+    }
+  },
+  "cert_bundle_stats": {
+    "flagships_zsqrt3": {
+      "file": "flagships_zsqrt3_r8.json.gz",
+      "gz_bytes": 395729,
+      "entries": 12,
+      "types": {
+        "clique": 2,
+        "empty_W": 1,
+        "tree": 9
+      },
+      "total_cuts": 1122,
+      "total_sym_cuts": 174,
+      "total_tree_nodes": 1554,
+      "total_G_splits": 0,
+      "max_g_depth": 0,
+      "total_P_leaves": 1306,
+      "empty_mask_P_leaves": 0,
+      "total_pd_evals": 1379,
+      "distinct_prune_contexts": 876
+    },
+    "flagships_zsqrt2": {
+      "file": "flagships_zsqrt2_r8.json.gz",
+      "gz_bytes": 88825,
+      "entries": 14,
+      "types": {
+        "clique": 5,
+        "empty_W": 9
+      },
+      "total_cuts": 1139,
+      "total_tree_nodes": 0,
+      "total_G_splits": 0,
+      "max_g_depth": 0,
+      "total_P_leaves": 0,
+      "empty_mask_P_leaves": 0,
+      "total_pd_evals": 136,
+      "distinct_dual_M": 136
+    },
+    "peres33_emptyw_zsqrt2": {
+      "file": "peres33_emptyw_zsqrt2_r8.json.gz",
+      "gz_bytes": 373374,
+      "entries": 1273,
+      "types": {
+        "empty_W": 1273
+      },
+      "total_cuts": 45596,
+      "total_tree_nodes": 0,
+      "total_G_splits": 0,
+      "max_g_depth": 0,
+      "total_P_leaves": 0,
+      "empty_mask_P_leaves": 0,
+      "total_pd_evals": 1273,
+      "distinct_dual_M": 1267
+    }
+  },
+  "total_certs_bytes": 868287,
+  "elapsed_sec": 2.204
+}

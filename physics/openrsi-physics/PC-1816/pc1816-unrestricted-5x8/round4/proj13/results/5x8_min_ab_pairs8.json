@@ -1,0 +1,81 @@
+{
+  "tag": "5x8_min_ab_pairs8",
+  "m": 5,
+  "n": 8,
+  "product": 40,
+  "status": "TIME_LIMIT",
+  "exact_only": false,
+  "all_blocks_exact": true,
+  "constraints": {
+    "use_symbreak": true,
+    "include_star": false,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "max_rays": null,
+    "exact_rays": null,
+    "exact_ab_shared_eq": null,
+    "max_ab_shared_eq": null,
+    "min_ab_shared_pairs": 8
+  },
+  "sat_meta": {
+    "m": 5,
+    "n": 8,
+    "S": 39,
+    "vars": 7724,
+    "clauses": 372679,
+    "sym_clauses": 12274,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "use_symbreak": true
+  },
+  "build_sec": 0.359,
+  "elapsed_sec": 22.16,
+  "stats": {
+    "models": 8,
+    "blocked_exact_4b_slot": 7,
+    "blocked_exact_4b_quot": 0,
+    "blocked_exact_embed": 1,
+    "blocked_exact_mlp": 0,
+    "blocked_exact_extracted": 0,
+    "blocked_numerical_lm": 0,
+    "clauses_exact": 45,
+    "clauses_numerical": 0,
+    "lm_tested": 0,
+    "lm_deep_escalations": 0,
+    "lm_cores_extracted": 0,
+    "lm_cores_certified": 0,
+    "embed_hits_by_core": {
+      "r4_5x8_Rle28_mlp_m5": 1
+    },
+    "sat_time_sec": 21.682,
+    "embed_time_sec": 0.0,
+    "mlp_time_sec": 0.0,
+    "lm_time_sec": 0.0,
+    "cert_time_sec": 0.0
+  },
+  "min_lm_cost": null,
+  "R_histogram": {
+    "22": 1,
+    "24": 2,
+    "25": 1,
+    "27": 1,
+    "28": 1,
+    "29": 2
+  },
+  "ab_shared_eq_histogram": {
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "14": 2,
+    "16": 1
+  },
+  "library_size_final": 13,
+  "new_certs": [],
+  "uncertified_cores": [],
+  "unresolved_count": 0,
+  "unresolved": [],
+  "found_count": 0,
+  "found": []
+}

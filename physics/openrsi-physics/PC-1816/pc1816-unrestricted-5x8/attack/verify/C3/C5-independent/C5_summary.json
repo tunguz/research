@@ -1,0 +1,623 @@
+{
+ "claim": "C5 (track C3): real analogue at the maximally entangled state",
+ "special_lines": 69,
+ "incidence_hist": {
+  "2": 51,
+  "3": 18
+ },
+ "projective": {
+  "conservative_superset_LP": 10.999999999999996,
+  "conservative_superset_ILP": 12,
+  "conservative_no_11_cover_SAT": true,
+  "exact_realizable_LP": 12.0,
+  "exact_realizable_ILP": 12,
+  "exact_cover_sizes": [
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   50,
+   9,
+   9,
+   9
+  ],
+  "max_projective_mask": 50
+ },
+ "povm_G_I": {
+  "fractional_cover": "21/2 (exact: rational dual with exhaustive certified pricing, rational primal)",
+  "dual_support": [
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "1/2"
+   ],
+   [
+    [
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "1"
+   ],
+   [
+    [
+     0,
+     1,
+     2,
+     1,
+     0
+    ],
+    "1"
+   ],
+   [
+    [
+     0,
+     1,
+     2,
+     1,
+     2
+    ],
+    "1"
+   ],
+   [
+    [
+     0,
+     2,
+     2,
+     0,
+     1
+    ],
+    "1"
+   ],
+   [
+    [
+     1,
+     0,
+     0,
+     2,
+     2
+    ],
+    "1"
+   ],
+   [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "1/2"
+   ],
+   [
+    [
+     1,
+     2,
+     0,
+     0,
+     1
+    ],
+    "1"
+   ],
+   [
+    [
+     1,
+     2,
+     2,
+     0,
+     1
+    ],
+    "1"
+   ],
+   [
+    [
+     1,
+     2,
+     2,
+     1,
+     0
+    ],
+    "1"
+   ],
+   [
+    [
+     2,
+     0,
+     1,
+     2,
+     0
+    ],
+    "1"
+   ],
+   [
+    [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "1/2"
+   ]
+  ],
+  "dfs": {
+   "nodes": 75,
+   "heavy_certified": 64,
+   "light_certified": 0,
+   "light_feasible": 11,
+   "violations": [],
+   "undecided": 0,
+   "time": 0.3,
+   "n_exact_certs": 57,
+   "max_pi_over_explored_feasible": "1"
+  },
+  "primal": {
+   "support": 12,
+   "sum": "21/2",
+   "covers_exactly": true,
+   "values": [
+    "1",
+    "1/2"
+   ],
+   "support_kinds": [
+    "proj",
+    "proj",
+    "proj",
+    "proj",
+    "proj",
+    "proj",
+    "proj",
+    "proj",
+    "proj",
+    "povm",
+    "povm",
+    "povm"
+   ],
+   "support_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    3,
+    4,
+    4
+   ],
+   "support_cols_exactly_excludable": true
+  },
+  "integer_cover": {
+   "size": 11,
+   "covers_all_words": true,
+   "all_exactly_excludable": true,
+   "composition": [
+    [
+     "povm",
+     5
+    ],
+    [
+     "povm",
+     4
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ],
+    [
+     "proj",
+     50
+    ]
+   ]
+  }
+ },
+ "nine_50_word_bases_survivors": [
+  [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ ],
+ "survivor_subsets": {
+  "[(0, 0, 0, 0, 0)]": {
+   "excludable": true,
+   "closure_size": 1,
+   "exact": true
+  },
+  "[(1, 1, 1, 1, 1)]": {
+   "excludable": true,
+   "closure_size": 1,
+   "exact": true
+  },
+  "[(2, 2, 2, 2, 2)]": {
+   "excludable": true,
+   "closure_size": 1,
+   "exact": true
+  },
+  "[(0, 0, 0, 0, 0), (1, 1, 1, 1, 1)]": {
+   "excludable": true,
+   "closure_size": 2,
+   "exact": true
+  },
+  "[(0, 0, 0, 0, 0), (2, 2, 2, 2, 2)]": {
+   "excludable": true,
+   "closure_size": 2,
+   "exact": true
+  },
+  "[(1, 1, 1, 1, 1), (2, 2, 2, 2, 2)]": {
+   "excludable": true,
+   "closure_size": 2,
+   "exact": true
+  },
+  "[(0, 0, 0, 0, 0), (1, 1, 1, 1, 1), (2, 2, 2, 2, 2)]": {
+   "excludable": false,
+   "closure_size": null,
+   "exact": "cert"
+  }
+ },
+ "largest_completing_columns_found": {
+  "[(0, 0, 0, 0, 0), (1, 1, 1, 1, 1)]": {
+   "max_found_size": 50,
+   "exact_verified": true
+  },
+  "[(0, 0, 0, 0, 0), (2, 2, 2, 2, 2)]": {
+   "max_found_size": 50,
+   "exact_verified": true
+  },
+  "[(1, 1, 1, 1, 1), (2, 2, 2, 2, 2)]": {
+   "max_found_size": 50,
+   "exact_verified": true
+  },
+  "[(0, 0, 0, 0, 0)]": {
+   "max_found_size": 50,
+   "exact_verified": true
+  },
+  "[(1, 1, 1, 1, 1)]": {
+   "max_found_size": 50,
+   "exact_verified": true
+  },
+  "[(2, 2, 2, 2, 2)]": {
+   "max_found_size": 41,
+   "exact_verified": true
+  }
+ },
+ "astra_povms": {
+  "tenth": {
+   "sum_is_identity": true,
+   "excluded_words": 12,
+   "closure_size_over_eligible": 12
+  },
+  "eleventh": {
+   "sum_is_identity": true,
+   "excluded_words": 12,
+   "closure_size_over_eligible": 12
+  }
+ },
+ "W_empty_subconfigs": [
+  {
+   "subset": [
+    "std",
+    "c(1,-1,-1)",
+    "c(1,-1,1)",
+    "c(1,1,-1)"
+   ],
+   "nonexcludable_words_at_I": 9,
+   "status": "optimal",
+   "delta": 0.01956388379964633,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 81
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,-1)",
+    "c(1,-1,1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 9,
+   "status": "optimal",
+   "delta": 0.01956388379964494,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 81
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,-1)",
+    "c(1,1,-1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 9,
+   "status": "optimal",
+   "delta": 0.01956388379964567,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 81
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,1)",
+    "c(1,1,-1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 9,
+   "status": "optimal",
+   "delta": 0.019563883799645868,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 81
+  },
+  {
+   "subset": [
+    "c(1,-1,-1)",
+    "c(1,-1,1)",
+    "c(1,1,-1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 24,
+   "status": "optimal",
+   "delta": 0.03647880024558779,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 81
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,-1)",
+    "c(1,-1,1)"
+   ],
+   "nonexcludable_words_at_I": 12,
+   "status": "optimal",
+   "delta": 0.09906741601013302,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,-1)",
+    "c(1,1,-1)"
+   ],
+   "nonexcludable_words_at_I": 12,
+   "status": "optimal",
+   "delta": 0.0990674160100694,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,-1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 12,
+   "status": "optimal_inaccurate",
+   "delta": 0.09906741311412838,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,1)",
+    "c(1,1,-1)"
+   ],
+   "nonexcludable_words_at_I": 12,
+   "status": "optimal_inaccurate",
+   "delta": 0.09906741311408229,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,-1,1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 12,
+   "status": "optimal",
+   "delta": 0.09906741601006334,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "std",
+    "c(1,1,-1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 12,
+   "status": "optimal",
+   "delta": 0.0990674160101046,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "c(1,-1,-1)",
+    "c(1,-1,1)",
+    "c(1,1,-1)"
+   ],
+   "nonexcludable_words_at_I": 16,
+   "status": "optimal",
+   "delta": 0.13821162653185434,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "c(1,-1,-1)",
+    "c(1,-1,1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 16,
+   "status": "optimal",
+   "delta": 0.1382116265318502,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "c(1,-1,-1)",
+    "c(1,1,-1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 16,
+   "status": "optimal",
+   "delta": 0.13821162653185173,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  },
+  {
+   "subset": [
+    "c(1,-1,1)",
+    "c(1,1,-1)",
+    "c(1,1,1)"
+   ],
+   "nonexcludable_words_at_I": 16,
+   "status": "optimal",
+   "delta": 0.13821162653185376,
+   "exact": true,
+   "den": 10000,
+   "nonzero_Z": 27
+  }
+ ],
+ "S6": {
+  "PO": [
+   {
+    "perm": [
+     0,
+     1,
+     2
+    ],
+    "equals_basis_index": [
+     4
+    ]
+   },
+   {
+    "perm": [
+     0,
+     2,
+     1
+    ],
+    "equals_basis_index": [
+     4
+    ]
+   },
+   {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "equals_basis_index": [
+     3
+    ]
+   },
+   {
+    "perm": [
+     1,
+     2,
+     0
+    ],
+    "equals_basis_index": [
+     2
+    ]
+   },
+   {
+    "perm": [
+     2,
+     0,
+     1
+    ],
+    "equals_basis_index": [
+     3
+    ]
+   },
+   {
+    "perm": [
+     2,
+     1,
+     0
+    ],
+    "equals_basis_index": [
+     2
+    ]
+   }
+  ],
+  "O_symmetric": true,
+  "OT": [
+   4
+  ]
+ }
+}

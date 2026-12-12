@@ -1,0 +1,368 @@
+{
+ "claim": "F1-1",
+ "folder": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F1/F1-1-stress",
+ "dual_certificates_tau1": {
+  "file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_tau1.json.nomeet.jsonl",
+  "range": [
+   0,
+   2467
+  ],
+  "n": 2467,
+  "n_certified": 2467,
+  "max_s_repaired": -9.080450775047817e-05,
+  "max_ymax": 2.7864116245103574,
+  "max_eps_tot": 5.892380115528924e-07,
+  "max_delta": 2.0049624183116066e-08,
+  "time": 68.3,
+  "n_not_certified": 0
+ },
+ "dual_certificates_status": {
+  "file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_status.json.nomeet.jsonl",
+  "range": [
+   0,
+   1275
+  ],
+  "n": 1275,
+  "n_certified": 1275,
+  "max_s_repaired": -9.080452240229382e-05,
+  "max_ymax": 2.7864116245103574,
+  "max_eps_tot": 4.327905122364979e-07,
+  "max_delta": 1.9988957063179414e-08,
+  "time": 35.3,
+  "n_not_certified": 0
+ },
+ "dual_certificates_dist": {
+  "file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_dist.json.nomeet.jsonl",
+  "range": [
+   0,
+   1356
+  ],
+  "n": 1356,
+  "n_certified": 1356,
+  "max_s_repaired": -9.080452240229382e-05,
+  "max_ymax": 3.0074581219669247,
+  "max_eps_tot": 6.711840992886427e-06,
+  "max_delta": 1.7023931930815195e-08,
+  "time": 37.2,
+  "n_not_certified": 0
+ },
+ "controls": {
+  "negative_controls": [
+   {
+    "set": "ALL",
+    "s_min": 0.33333333333343795,
+    "certified": false
+   },
+   {
+    "set": "elig(word 0)",
+    "s_min": 0.3333333333332241,
+    "certified": false
+   },
+   {
+    "set": "elig(word 13)",
+    "s_min": 0.33333333333335935,
+    "certified": false
+   },
+   {
+    "set": "elig(word 100)",
+    "s_min": 0.33333333333311016,
+    "certified": false
+   },
+   {
+    "set": "elig(word 1093)",
+    "s_min": 0.33333333333316817,
+    "certified": false
+   },
+   {
+    "set": "elig(word 2186)",
+    "s_min": 0.33333333333326226,
+    "certified": false
+   },
+   {
+    "set": "I3 cover column [1, 9, 14]",
+    "s_min": 0.33333333333498283,
+    "certified": false
+   },
+   {
+    "set": "I3 cover column [1, 10, 12]",
+    "s_min": 0.3333333333349829,
+    "certified": false
+   },
+   {
+    "set": "I3 cover column [1, 11, 13]",
+    "s_min": 0.3333333333349829,
+    "certified": false
+   },
+   {
+    "set": "I3 cover column [2, 6, 8]",
+    "s_min": 0.3333333333351391,
+    "certified": false
+   },
+   {
+    "set": "I3 cover column [4, 5, 8]",
+    "s_min": 0.33333333333513915,
+    "certified": false
+   },
+   {
+    "set": "I3 cover column [3, 7, 8]",
+    "s_min": 0.33333333333513915,
+    "certified": false
+   },
+   {
+    "set": "I3 cover column [0, 15, 16, 17]",
+    "s_min": 0.3333333333336957,
+    "certified": false
+   }
+  ],
+  "I3_integer_cover": {
+   "columns": [
+    {
+     "gens_track": [
+      1,
+      9,
+      14
+     ],
+     "size": 722,
+     "weight": "1",
+     "s_min": 0.33333333333498283,
+     "certified_missing": false
+    },
+    {
+     "gens_track": [
+      1,
+      10,
+      12
+     ],
+     "size": 722,
+     "weight": "1",
+     "s_min": 0.3333333333349829,
+     "certified_missing": false
+    },
+    {
+     "gens_track": [
+      1,
+      11,
+      13
+     ],
+     "size": 722,
+     "weight": "1",
+     "s_min": 0.3333333333349829,
+     "certified_missing": false
+    },
+    {
+     "gens_track": [
+      2,
+      6,
+      8
+     ],
+     "size": 722,
+     "weight": "1",
+     "s_min": 0.3333333333351391,
+     "certified_missing": false
+    },
+    {
+     "gens_track": [
+      4,
+      5,
+      8
+     ],
+     "size": 722,
+     "weight": "1",
+     "s_min": 0.33333333333513915,
+     "certified_missing": false
+    },
+    {
+     "gens_track": [
+      3,
+      7,
+      8
+     ],
+     "size": 722,
+     "weight": "1",
+     "s_min": 0.33333333333513915,
+     "certified_missing": false
+    },
+    {
+     "gens_track": [
+      0,
+      15,
+      16,
+      17
+     ],
+     "size": 1080,
+     "weight": "1",
+     "s_min": 0.3333333333336957,
+     "certified_missing": false
+    }
+   ],
+   "covers_all_words": true
+  },
+  "W_A": {
+   "max_lambda_min": null,
+   "min over W_A of lambda_min (via max t s.t. G - tI >= 0 gives the LARGEST lambda_min)": 0.33333333072457755,
+   "G33_max": 0.40000000002388614,
+   "G33_min": 0.3333333335345988,
+   "G11_max": 0.3636363638614109,
+   "sampled_extreme_points": 60,
+   "min_lambda_min_over_samples": 0.22087121476164295,
+   "max_lambda_min_over_samples": 0.282953728579633
+  }
+ },
+ "weights_orbits": {
+  "(0, 0, 0, 0, 0, 1, 1)": {
+   "orbit_size": 72,
+   "weight": "31/696",
+   "orbit_equals_weight_class": true
+  },
+  "(0, 0, 0, 0, 1, 1, 1)": {
+   "orbit_size": 36,
+   "weight": "31/522",
+   "orbit_equals_weight_class": true
+  },
+  "(0, 0, 0, 0, 1, 1, 2)": {
+   "orbit_size": 72,
+   "weight": "1/72",
+   "orbit_equals_weight_class": true
+  },
+  "(0, 0, 0, 1, 0, 1, 1)": {
+   "orbit_size": 36,
+   "weight": "19/1044",
+   "orbit_equals_weight_class": true
+  }
+ },
+ "logic_dfs_control_2088": {
+  "nomeet_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_tau1.json.nomeet.jsonl",
+  "THR_over_2088": 2088,
+  "complete": false,
+  "n_uncovered": 1,
+  "stats": {
+   "nodes": 355592,
+   "oracle": 378078,
+   "pruned_bound": 333101,
+   "pruned_covered": 22485,
+   "leaves": 1
+  },
+  "time": 90.0,
+  "uncovered_leaf_checks": [
+   {
+    "weight_x2088": 2088,
+    "size_T": 24,
+    "n_elig": 11,
+    "dual_s_min": 0.33333333333365045,
+    "certified_missing": false,
+    "I3_in_cone_residual": 3.1858199150173397e-16
+   }
+  ]
+ },
+ "logic_orb_control_2088": {
+  "nomeet_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_tau1.json.nomeet.jsonl",
+  "THR_over_2088": 2088,
+  "complete": true,
+  "n_uncovered": 3,
+  "algorithm": "own orbital B&B (own group/oracle), max-cut branching with last-index tie-break",
+  "stats": {
+   "nodes": 11595,
+   "oracle": 368725,
+   "pruned_bound": 11534,
+   "pruned_covered": 0,
+   "leaves": 3,
+   "forced": 2349
+  },
+  "time": 76.2,
+  "uncovered_leaf_checks": [
+   {
+    "weight_x2088": 2088,
+    "size_T": 24,
+    "n_elig": 11,
+    "dual_s_min": 0.33333333333332793,
+    "certified_missing": false,
+    "I3_in_cone_residual": 1.2551841563213367e-16
+   },
+   {
+    "weight_x2088": 2088,
+    "size_T": 24,
+    "n_elig": 11,
+    "dual_s_min": 0.33333333333332793,
+    "certified_missing": false,
+    "I3_in_cone_residual": 1.2551841563213367e-16
+   },
+   {
+    "weight_x2088": 2088,
+    "size_T": 72,
+    "n_elig": 4,
+    "dual_s_min": 0.3333333333336957,
+    "certified_missing": false,
+    "I3_in_cone_residual": 0.0
+   }
+  ]
+ },
+ "logic_orb_2089": {
+  "nomeet_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_tau1.json.nomeet.jsonl",
+  "THR_over_2088": 2089,
+  "complete": true,
+  "n_uncovered": 0,
+  "uncovered_first": [],
+  "algorithm": "own orbital B&B (own group/oracle), max-cut branching with last-index tie-break",
+  "stats": {
+   "nodes": 11528,
+   "oracle": 367012,
+   "pruned_bound": 11473,
+   "pruned_covered": 0,
+   "leaves": 0,
+   "forced": 2338
+  },
+  "time": 75.8
+ },
+ "logic_dfsb_2089": {
+  "nomeet_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_tau1.json.nomeet.jsonl",
+  "THR_over_2088": 2089,
+  "complete": true,
+  "n_uncovered": 0,
+  "uncovered_first": [],
+  "stats": {
+   "nodes": 127798,
+   "oracle": 3492451,
+   "pruned_bound": 127802,
+   "pruned_covered": 0,
+   "leaves": 0,
+   "forced": 36313
+  },
+  "time": 719.8
+ },
+ "partial_runs": {
+  "plain_dfs_lowest_index_THR2089": {
+   "status": "stopped by me (superseded by the orbital and forcing variants); incomplete",
+   "last_progress_line": "(0, 0, 0, 0, 0, 1, 1) 1100000 10 1168730 268.3",
+   "uncovered_found": 0
+  },
+  "track_gf_bb5_negative_control_tau_0.9999": {
+   "status": "stopped by me after the first progress line (purpose served); incomplete",
+   "progress_lines": [
+    "{\"nodes\": 500, \"stack\": 35, \"sdp\": 1226, \"fast\": 1974, \"forced\": 239, \"best\": 1.000000000000178, \"leaves_over_tau\": 1, \"status\": {\"PrimalInfeasible\": 241, \"Solved\": 971, \"AlmostPrimalInfeasible\": 14}, \"min_margin\": null, \"t\": 65.8}"
+   ],
+   "note": "a leaf of weight 1.000000000000178 was found within 500 nodes: the track search does find the tight weight-1 sets when tau < 1"
+  },
+  "cabello_5x9_positive_control_povm_check": [
+   "fractional projective cover 9.0000  mu-total 9.0000  threshold 1.1250  support 20  DFS nodes 35  SDPs 283  3s",
+   "no POVM excludes weight >= total/8: 8 settings impossible"
+  ]
+ },
+ "milp_attempts": {
+  "logic_control_2088 (objective MILP, HiGHS)": {
+   "nomeet_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/gf_bb5_tau1.json.nomeet.jsonl",
+   "THR_over_2088": 2088,
+   "status": "timeout",
+   "iterations": 3,
+   "n_cuts": 180,
+   "found": [],
+   "time": 480.0,
+   "group_order": 72
+  },
+  "logic_feas_2089 (feasibility MILP)": "stopped by me after 10+ lazy iterations (HiGHS too slow); inconclusive, superseded by the DFS checks"
+ },
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "summary": "All 5098 recorded missing decisions (2467 from the tau=1.0001 run, 1275 + 1356 from the 7/6 runs) carry float-verified dual separating certificates (worst repaired s = -9.08e-5, |Y| <= 3.01). Two independent searches on an independent rebuild (own orbital B&B: 11528 nodes; non-orbital forcing DFS with orbit-representative fixing: 127798 nodes) find no word set of weight > 1 outside the images of the certified missing sets. Controls: threshold-1 runs find exactly the tight weight-1 sets (I/3 in their cones); the I/3 integer cover has 7 sets of exact weight 1 covering all 2187 words; meeting sets are never certified; Cabello 5x9 gives 9 at G = I with the shared tools. Label stays numerical (float certificates, not exact arithmetic)."
+ }
+}

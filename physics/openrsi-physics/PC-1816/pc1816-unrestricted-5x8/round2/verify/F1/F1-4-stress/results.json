@@ -1,0 +1,722 @@
+{
+ "claim": "F1-4",
+ "verdict": "claim confirmed; core statement upgraded to exact: rational group-invariant weights (sum 7, from uniform_bound_certificate_data.json) give every one of the 3359 pool columns weight <= 1 (67 at exactly 1), so no 6 pool columns cover the 2187 words; an explicit 7-cover (1080 + 6x722) exists, so LP = IP = 7 exactly.",
+ "checks": {
+  "reproduction_21_points": {
+   "label": "numerical (HiGHS LP/MILP), reproduced",
+   "result": {
+    "pool": 3359,
+    "uncoverable_words_by_pool": 0,
+    "geometry_free_lp": 7.000000000000003,
+    "geometry_free_milp": 7,
+    "geometry_free_milp_dual": 7.0,
+    "verdict": "no 6-cover even ignoring the common G"
+   },
+   "files": "pool21_files.txt (cols files with mtime <= 06:48:20, the run time of cegar_pool300.json)"
+  },
+  "stated_check_command_all_43_points": {
+   "label": "numerical (HiGHS)",
+   "result": {
+    "pool": 4651,
+    "uncoverable_words_by_pool": 0,
+    "geometry_free_lp": 6.999999999999654,
+    "geometry_free_milp": 7,
+    "geometry_free_milp_dual": 7.0,
+    "verdict": "no 6-cover even ignoring the common G"
+   },
+   "note": "cols/cols_*.npz now matches 43 files, so the stated command builds 1087 -> 4651 columns, not 945 -> 3359"
+  },
+  "reproduction_test1": {
+   "label": "numerical (HiGHS)",
+   "result": {
+    "pool": 3041,
+    "uncoverable_words_by_pool": 0,
+    "geometry_free_lp": 6.999999999999947,
+    "geometry_free_milp": 7,
+    "geometry_free_milp_dual": 7.0,
+    "verdict": "no 6-cover even ignoring the common G"
+   }
+  },
+  "exact_certificate_pool21": {
+   "label": "exact (integer arithmetic, independent rebuild of bases and group)",
+   "result": {
+    "min_size": 300,
+    "bases_match_cfg": true,
+    "group_order_on_words": 72,
+    "base_columns": 945,
+    "pool_closed": 3359,
+    "pool_max_size": 1080,
+    "pool_min_size": 302,
+    "uncovered_words": 0,
+    "weights_den": 2088,
+    "weights_total": "7",
+    "weights_nonneg": true,
+    "weights_group_invariant": true,
+    "max_column_weight": "1",
+    "n_columns_weight_gt_1": 0,
+    "n_columns_weight_eq_1": 67,
+    "certificate_valid": true,
+    "conclusion": "exact: every cover of all 2187 words by pool columns has >= 7 members (sum y = 7, y(T) <= 1)"
+   }
+  },
+  "exact_certificate_all43": {
+   "label": "exact (integer arithmetic, independent rebuild of bases and group)",
+   "result": {
+    "min_size": 300,
+    "bases_match_cfg": true,
+    "group_order_on_words": 72,
+    "base_columns": 1087,
+    "pool_closed": 4651,
+    "pool_max_size": 1080,
+    "pool_min_size": 302,
+    "uncovered_words": 0,
+    "weights_den": 2088,
+    "weights_total": "7",
+    "weights_nonneg": true,
+    "weights_group_invariant": true,
+    "max_column_weight": "1",
+    "n_columns_weight_gt_1": 0,
+    "n_columns_weight_eq_1": 103,
+    "certificate_valid": true,
+    "conclusion": "exact: every cover of all 2187 words by pool columns has >= 7 members (sum y = 7, y(T) <= 1)"
+   }
+  },
+  "exact_certificate_test1": {
+   "label": "exact (integer arithmetic, independent rebuild of bases and group)",
+   "result": {
+    "min_size": 100,
+    "bases_match_cfg": true,
+    "group_order_on_words": 72,
+    "base_columns": 2461,
+    "pool_closed": 3041,
+    "pool_max_size": 1080,
+    "pool_min_size": 100,
+    "uncovered_words": 0,
+    "weights_den": 2088,
+    "weights_total": "7",
+    "weights_nonneg": true,
+    "weights_group_invariant": true,
+    "max_column_weight": "1",
+    "n_columns_weight_gt_1": 0,
+    "n_columns_weight_eq_1": 61,
+    "certificate_valid": true,
+    "conclusion": "exact: every cover of all 2187 words by pool columns has >= 7 members (sum y = 7, y(T) <= 1)"
+   }
+  },
+  "explicit_7_cover_pool21": {
+   "label": "exact (boolean check of an explicit cover)",
+   "result": {
+    "pool": 3359,
+    "lp_highs-ds": 7.000000000000005,
+    "lp_highs-ipm": 7.0,
+    "milp_value": 7,
+    "explicit_cover_size": 7,
+    "explicit_cover_covers_all": true,
+    "explicit_cover_column_sizes": [
+     1080,
+     722,
+     722,
+     722,
+     722,
+     722,
+     722
+    ],
+    "explicit_cover_column_weights_x2088": [
+     2088,
+     2088,
+     2088,
+     2088,
+     2088,
+     2088,
+     2088
+    ]
+   }
+  },
+  "closedness_and_generators": {
+   "label": "exact (combinatorial, independent generator rebuild)",
+   "result": {
+    "n_lines": 90,
+    "n_planes": 21,
+    "n_generators": 111,
+    "fl_common_n_generators": 111,
+    "mask_sets_equal": true,
+    "base_columns": 1087,
+    "closed": 1087,
+    "not_closed": [],
+    "max_weight_of_closures_x2088": 2088,
+    "max_weight_of_closures": 1.0
+   },
+   "note_diff_settings_only": {
+    "n_lines": 69,
+    "n_planes": 21,
+    "n_generators": 90,
+    "fl_common_n_generators": 111,
+    "mask_sets_equal": false,
+    "base_columns": 1087,
+    "closed": 171,
+    "max_weight_of_closures_x2088": 10440,
+    "max_weight_of_closures": 5.0
+   }
+  },
+  "closed600_enumeration": {
+   "label": "exact (combinatorial BFS, independent)",
+   "result": {
+    "theta": 600,
+    "n_orbits": 6533,
+    "time_s": 3.6,
+    "track_n_orbits": 6533,
+    "orbit_sets_equal": true,
+    "mine_minus_track": 0,
+    "track_minus_mine": 0,
+    "pool_big600_in_enumeration": 27,
+    "pool_big600_distinct_orbits": 27,
+    "size_hist_100": {
+     "600": 4540,
+     "700": 1298,
+     "800": 417,
+     "900": 150,
+     "1000": 61,
+     "1100": 28,
+     "1200": 16,
+     "1300": 11,
+     "1400": 6,
+     "1500": 1,
+     "1600": 1,
+     "1700": 1,
+     "1800": 1,
+     "1900": 1,
+     "2000": 1
+    }
+   }
+  },
+  "uniform_weight_scan": {
+   "label": "exact (integer arithmetic)",
+   "cg_columns_all_43_files_all_sizes_max_weight": "1",
+   "closed600_n": 6533,
+   "closed600_n_weight_gt_1": 5618,
+   "closed600_gt1_by_track_meetsW": {
+    "False": 5613,
+    "None": 5
+   },
+   "closed600_undecided": [
+    {
+     "i": 4990,
+     "size": 771,
+     "weight": "7/12",
+     "status": "AlmostSolved"
+    },
+    {
+     "i": 4951,
+     "size": 744,
+     "weight": "1/2",
+     "status": "AlmostSolved"
+    },
+    {
+     "i": 1804,
+     "size": 700,
+     "weight": "1499/696",
+     "status": "InsufficientProgress"
+    },
+    {
+     "i": 2865,
+     "size": 670,
+     "weight": "11/6",
+     "status": "InsufficientProgress"
+    },
+    {
+     "i": 4100,
+     "size": 635,
+     "weight": "677/522",
+     "status": "InsufficientProgress"
+    },
+    {
+     "i": 4269,
+     "size": 624,
+     "weight": "137/72",
+     "status": "InsufficientProgress"
+    },
+    {
+     "i": 4627,
+     "size": 610,
+     "weight": "43/29",
+     "status": "InsufficientProgress"
+    }
+   ],
+   "pool_big600": [
+    {
+     "closed600_i": 795,
+     "size": 1080,
+     "weight": "1",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 2757,
+     "size": 912,
+     "weight": "3/4",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 4981,
+     "size": 796,
+     "weight": "2/3",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 4986,
+     "size": 796,
+     "weight": "1/2",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 4990,
+     "size": 771,
+     "weight": "7/12",
+     "meetsW": null,
+     "status": "AlmostSolved"
+    },
+    {
+     "closed600_i": 4951,
+     "size": 744,
+     "weight": "1/2",
+     "meetsW": null,
+     "status": "AlmostSolved"
+    },
+    {
+     "closed600_i": 4959,
+     "size": 744,
+     "weight": "1/2",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 127,
+     "size": 722,
+     "weight": "1",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 2770,
+     "size": 720,
+     "weight": "2/3",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6256,
+     "size": 699,
+     "weight": "1/2",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6254,
+     "size": 699,
+     "weight": "7/12",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 815,
+     "size": 686,
+     "weight": "2/3",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6289,
+     "size": 681,
+     "weight": "0",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6257,
+     "size": 657,
+     "weight": "1/2",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 2772,
+     "size": 651,
+     "weight": "1/3",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6479,
+     "size": 639,
+     "weight": "1/2",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6477,
+     "size": 639,
+     "weight": "1/2",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 4997,
+     "size": 636,
+     "weight": "13/24",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6247,
+     "size": 628,
+     "weight": "1/4",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6248,
+     "size": 628,
+     "weight": "5/12",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6478,
+     "size": 621,
+     "weight": "1/2",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 4999,
+     "size": 617,
+     "weight": "0",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 4996,
+     "size": 608,
+     "weight": "11/24",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 4995,
+     "size": 608,
+     "weight": "7/12",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 814,
+     "size": 608,
+     "weight": "1",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6249,
+     "size": 603,
+     "weight": "1/3",
+     "meetsW": true,
+     "status": null
+    },
+    {
+     "closed600_i": 6246,
+     "size": 603,
+     "weight": "1/3",
+     "meetsW": true,
+     "status": null
+    }
+   ]
+  },
+  "undecided_orbits_redecided": {
+   "label": "numerical (SCS + Clarabel via cvxpy, distance formulation)",
+   "result": [
+    {
+     "i": 4990,
+     "kind": "undecided",
+     "size": 771,
+     "orig_status": "AlmostSolved",
+     "dist": [
+      5.032725031038369e-13,
+      1.3203090168349017e-13
+     ],
+     "status": [
+      "optimal",
+      "optimal"
+     ]
+    },
+    {
+     "i": 4951,
+     "kind": "undecided",
+     "size": 744,
+     "orig_status": "AlmostSolved",
+     "dist": [
+      1.0305106450974802e-09,
+      3.5727110705721393e-11
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    },
+    {
+     "i": 1804,
+     "kind": "undecided",
+     "size": 700,
+     "orig_status": "InsufficientProgress",
+     "dist": [
+      0.379802559615872,
+      0.37980256368436976
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    },
+    {
+     "i": 2865,
+     "kind": "undecided",
+     "size": 670,
+     "orig_status": "InsufficientProgress",
+     "dist": [
+      0.340829917155467,
+      0.3408299180896088
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    },
+    {
+     "i": 4100,
+     "kind": "undecided",
+     "size": 635,
+     "orig_status": "InsufficientProgress",
+     "dist": [
+      0.21125363705447547,
+      0.21125363731507366
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    },
+    {
+     "i": 4269,
+     "kind": "undecided",
+     "size": 624,
+     "orig_status": "InsufficientProgress",
+     "dist": [
+      0.2817760572718751,
+      null
+     ],
+     "status": [
+      "optimal",
+      "Solver 'CLARABEL' failed. Try another solver, or solve with verbose=True for more information."
+     ]
+    },
+    {
+     "i": 4627,
+     "kind": "undecided",
+     "size": 610,
+     "orig_status": "InsufficientProgress",
+     "dist": [
+      0.314061129608506,
+      0.3140611319055176
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    },
+    {
+     "i": 795,
+     "kind": "control_meetsW_true",
+     "size": 1080,
+     "orig_status": null,
+     "dist": [
+      6.368672075852949e-13,
+      2.670985844847169e-15
+     ],
+     "status": [
+      "optimal",
+      "optimal"
+     ]
+    },
+    {
+     "i": 127,
+     "kind": "control_meetsW_true",
+     "size": 722,
+     "orig_status": null,
+     "dist": [
+      6.745209981280666e-13,
+      5.029537522360172e-11
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    },
+    {
+     "i": 3,
+     "kind": "control_meetsW_false",
+     "size": 2059,
+     "orig_status": null,
+     "dist": [
+      0.7708859576255518,
+      0.7708859578650638
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    },
+    {
+     "i": 41,
+     "kind": "control_meetsW_false",
+     "size": 1933,
+     "orig_status": null,
+     "dist": [
+      0.5400617248601423,
+      0.5400617306449897
+     ],
+     "status": [
+      "optimal",
+      "optimal_inaccurate"
+     ]
+    }
+   ]
+  },
+  "spot_check_false_heavy": {
+   "label": "numerical (SCS)",
+   "n_checked": 75,
+   "min_dist": 0.01932299062522062,
+   "n_false_weight_gt1": 5613,
+   "n_false_weight_gt1_rank_lt3": 303
+  },
+  "all_heavy_false_orbits_redecided": {
+   "label": "numerical (direct Clarabel, distance formulation)",
+   "n": 5310,
+   "status_counts": {
+    "Solved": 4368,
+    "AlmostSolved": 942
+   },
+   "n_dist_none": 0,
+   "min_dist": 0.019322990583450987,
+   "smallest": [
+    {
+     "i": 5182,
+     "control": false,
+     "size": 620,
+     "w2088": 2219,
+     "status": "Solved",
+     "dist": 0.019322990583450987
+    },
+    {
+     "i": 5180,
+     "control": false,
+     "size": 639,
+     "w2088": 2350,
+     "status": "Solved",
+     "dist": 0.019322990583778853
+    },
+    {
+     "i": 3011,
+     "control": false,
+     "size": 819,
+     "w2088": 2784,
+     "status": "Solved",
+     "dist": 0.019322990588840974
+    },
+    {
+     "i": 3012,
+     "control": false,
+     "size": 819,
+     "w2088": 2784,
+     "status": "Solved",
+     "dist": 0.019322990588857065
+    },
+    {
+     "i": 4931,
+     "control": false,
+     "size": 650,
+     "w2088": 2784,
+     "status": "Solved",
+     "dist": 0.019322990601465598
+    }
+   ],
+   "controls": [
+    {
+     "i": 795,
+     "control": true,
+     "size": 1080,
+     "w2088": 2088,
+     "status": "Solved",
+     "dist": 2.5227322763075072e-15
+    },
+    {
+     "i": 127,
+     "control": true,
+     "size": 722,
+     "w2088": 2088,
+     "status": "Solved",
+     "dist": 1.0069968496179958e-13
+    }
+   ]
+  },
+  "adversarial_pricing_uniform_weights": {
+   "label": "negative-search (greedy dives + budgeted B&B, Clarabel cone tests)",
+   "n_points": 44,
+   "max_weight_found": 1.0,
+   "violations_gt_1": 0,
+   "points_outside_W": [
+    [
+     "b722_0",
+     3
+    ]
+   ],
+   "bb_exact_any": false
+  },
+  "positive_control_K7": {
+   "label": "numerical (SAT + Clarabel SOCP)",
+   "note": "the original landscape/cegar.py crashes when the SAT stage is reached (pysat cadical195 add_clause: TypeError integer expected, numpy int64 literals); the run used cegar_patched.py (only change: int() cast).  So the SAT/SDP stage of the original script never ran and could not have run.",
+   "result": {
+    "pool": 3359,
+    "uncoverable_words_by_pool": 0,
+    "geometry_free_lp": 7.000000000000003,
+    "geometry_free_milp": 7,
+    "geometry_free_milp_dual": 7.0,
+    "verdict": "FOUND candidate cover",
+    "iters": 1,
+    "learned": 0,
+    "time": 30.2,
+    "eig": [
+     0.33333333333333315,
+     0.3333333333333333,
+     0.33333333333333337
+    ],
+    "learned_core_sizes": {}
+   },
+   "cover_sizes": [
+    1080,
+    722,
+    722,
+    722,
+    722,
+    722,
+    722
+   ]
+  },
+  "pool_big600_feasible_at_I3": {
+   "label": "numerical (SCS)",
+   "max_dist": 2.0430113607079986e-11,
+   "n": 27
+  }
+ }
+}

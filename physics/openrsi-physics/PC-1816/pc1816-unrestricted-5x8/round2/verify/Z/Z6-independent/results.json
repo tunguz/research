@@ -1,0 +1,166 @@
+{
+ "claim_id": "Z6",
+ "verdict": "confirmed (not refuted, not overstated); class structure verified in exact arithmetic over Q(omega)",
+ "labels": {
+  "rebuild_and_m": "exact",
+  "monomial_classes_163": "exact (maps found and re-applied exactly over Q(omega))",
+  "no_merge_under_unitaries_antiunitaries": "exact (163 distinct exact unitary+antiunitary invariants)",
+  "old_class_equivalences": "exact monomial maps for all 123 claimed monomial equivalences (round-one configs rebuilt exactly from stored floats); 2 claimed unitary equivalences: exact invariants equal + float unitary map",
+  "new_classes_not_equivalent_to_roundone": "exact (invariants vs all 17 seven-basis round-one families configs; overlap values vs whole E57 library)"
+ },
+ "counts": {
+  "n_configs": 400,
+  "order_m_counts": {
+   "3|2": 9,
+   "3|4": 91,
+   "6|2": 8,
+   "6|3": 19,
+   "6|4": 24,
+   "6|7": 249
+  },
+  "queue_copies": {
+   "cfg_queue1.json": {
+    "z6c_entries": 300,
+    "identical_to_cfg_eis": 300,
+    "distinct_names": 300
+   },
+   "cfg_queue2.json": {
+    "z6c_entries": 36,
+    "identical_to_cfg_eis": 36,
+    "distinct_names": 36
+   }
+  },
+  "max_float_dev_exact_vs_cfg_eis": 4.518280359883027e-16,
+  "exact_invariant_groups": 163,
+  "monomial_classes": 163,
+  "invariant_groups_with_several_monomial_classes": 0,
+  "class_counts_by_m_order": {
+   "m2_o3": 1,
+   "m2_o6": 8,
+   "m3_o6": 9,
+   "m4_o3": 50,
+   "m7_o6": 95
+  },
+  "same_partition_as_track": true,
+  "m_agrees_with_track": true,
+  "old_classes_confirmed": 69,
+  "old_configs_confirmed": 160,
+  "unconfirmed_claimed_equivalences": [],
+  "new_classes": 94,
+  "new_configs": 240,
+  "new_m_values": {
+   "7": 94
+  },
+  "roundone_families_configs_with_7_bases": 17,
+  "roundone_m7_sharing_invariants_with_new": 0,
+  "new_classes_excluded_from_E57_exact_overlap_value": 94,
+  "track_member_maps_checked_failing": [
+   400,
+   0
+  ],
+  "track_evaluated_maps_checked_failing": [
+   123,
+   0
+  ],
+  "census_three_basis_new_equal_class_of_mubF6_s2_000_003": true,
+  "track_dedup_replay_identical_to_archived_file": true
+ },
+ "caveat_new_definition": {
+  "note": "'new' = not equivalent to any configuration with a round-one result record in attack/povm/families/data (track definition); I extended the check to every 7-basis families cfg and the whole E57 library (covers track C2's 184 seven-basis E57 orbits). Round one's C3 skeptic spot runs (attack/verify/C3) nevertheless hold numerical records for 13 Z6c configurations in 12 of the 94 'new' classes, including the target eis21_24:Z6c_13_o6 (round one's open lead 3).",
+  "skeptic_records": [
+   [
+    "eis12_6:Z6c_01_o6",
+    27,
+    true
+   ],
+   [
+    "eis13_9:Z6c_01_o6",
+    45,
+    true
+   ],
+   [
+    "eis16_13:Z6c_01_o6",
+    68,
+    true
+   ],
+   [
+    "eis19_16:Z6c_01_o6",
+    92,
+    true
+   ],
+   [
+    "eis21_20:Z6c_01_o6",
+    123,
+    true
+   ],
+   [
+    "eis21_23:Z6c_01_o6",
+    148,
+    true
+   ],
+   [
+    "eis21_24:Z6c_13_o6",
+    161,
+    true
+   ],
+   [
+    "eis4_1:Z6c_15_o6",
+    5,
+    true
+   ],
+   [
+    "eis7_2:Z6c_21_o6",
+    10,
+    false
+   ],
+   [
+    "eis7_2:Z6c_32_o6",
+    11,
+    false
+   ],
+   [
+    "eis7_3:Z6c_01_o6",
+    12,
+    true
+   ],
+   [
+    "eis9_4:Z6c_01_o6",
+    17,
+    true
+   ],
+   [
+    "eis9_4:Z6c_13_o6",
+    20,
+    true
+   ],
+   [
+    "eis9_5:Z6c_01_o6",
+    22,
+    true
+   ],
+   [
+    "eis9_5:Z6c_10_o6",
+    22,
+    true
+   ]
+  ]
+ },
+ "files": [
+  "qw_exact.py",
+  "z6_classes_exact.py",
+  "z6_classes_exact.log",
+  "classes_exact.json",
+  "z6_roundone_equiv.py",
+  "z6_roundone_equiv.log",
+  "roundone_equiv.json",
+  "z6_track_maps.py",
+  "z6_track_maps.log",
+  "track_maps.json",
+  "e57_exact.py",
+  "e57_exact.log",
+  "e57_exact.json",
+  "track_replay/ (patched copy of the track dedup.py writing only here)",
+  "track_replay_dedup.log"
+ ],
+ "cpu": "1 process at a time; total compute under 15 s"
+}

@@ -1,0 +1,467 @@
+{
+  "r7_certs_total_gz_bytes": 1236331,
+  "r7_shard_cap_bytes": 10485760,
+  "r7_total_cap_bytes": 104857600,
+  "r7_shard_count": 1,
+  "r5_direct_orbits": 132,
+  "r5_direct_configs": 6478,
+  "r6_direct_orbits": 143,
+  "r6_direct_configs": 6205,
+  "r7_direct_orbits": 4,
+  "r7_direct_configs": 114,
+  "cum_direct_orbits": 279,
+  "total_benchmark_orbits": 279,
+  "cum_direct_configs": 12797,
+  "total_benchmark_configs": 12797,
+  "pct_direct_orbits": 100.0,
+  "pct_direct_configs": 100.0,
+  "families_100pct_exact": 20,
+  "total_families": 20,
+  "unresolved_after_r7": [],
+  "r7_tree_nodes": 8138,
+  "r7_G_splits": 1,
+  "r7_empty_mask_P": 0,
+  "r7_max_g_depth": 1,
+  "r7_entries": [
+    {
+      "shard": "hybrid_e57_titov_r7_s01.json.gz",
+      "tag": "cab5_plus_2T",
+      "bases": [
+        0,
+        10,
+        13,
+        18,
+        21
+      ],
+      "titov": [
+        6,
+        9
+      ],
+      "orbit_size": 27,
+      "m": 7,
+      "K": 6,
+      "min_lb": 7,
+      "type": "tree",
+      "n_cuts": 342,
+      "n_sym": 3,
+      "n_words": 15,
+      "n_prunes": 286,
+      "nodes": 909,
+      "nB": 156,
+      "nF": 0,
+      "nP": 753,
+      "nG": 0,
+      "nP_empty": 0,
+      "nP_gp": 0,
+      "max_g_depth": 0
+    },
+    {
+      "shard": "hybrid_e57_titov_r7_s01.json.gz",
+      "tag": "cab5_plus_5T",
+      "bases": [
+        0,
+        10,
+        13,
+        18,
+        21
+      ],
+      "titov": [
+        0,
+        1,
+        2,
+        6,
+        9
+      ],
+      "orbit_size": 27,
+      "m": 10,
+      "K": 4,
+      "min_lb": 5,
+      "type": "tree",
+      "n_cuts": 116,
+      "n_sym": 3,
+      "n_words": 16,
+      "n_prunes": 485,
+      "nodes": 1627,
+      "nB": 398,
+      "nF": 42,
+      "nP": 1187,
+      "nG": 0,
+      "nP_empty": 0,
+      "nP_gp": 0,
+      "max_g_depth": 0
+    },
+    {
+      "shard": "hybrid_e57_titov_r7_s01.json.gz",
+      "tag": "cab5_plus_6T",
+      "bases": [
+        0,
+        10,
+        13,
+        18,
+        21
+      ],
+      "titov": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "orbit_size": 6,
+      "m": 11,
+      "K": 4,
+      "min_lb": 5,
+      "type": "tree",
+      "n_cuts": 135,
+      "n_sym": 17,
+      "n_words": 20,
+      "n_prunes": 295,
+      "nodes": 820,
+      "nB": 202,
+      "nF": 18,
+      "nP": 600,
+      "nG": 0,
+      "nP_empty": 0,
+      "nP_gp": 0,
+      "max_g_depth": 0
+    },
+    {
+      "shard": "hybrid_e57_titov_r7_s01.json.gz",
+      "tag": "cab5_plus_6T",
+      "bases": [
+        0,
+        10,
+        13,
+        18,
+        21
+      ],
+      "titov": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        9
+      ],
+      "orbit_size": 54,
+      "m": 11,
+      "K": 4,
+      "min_lb": 5,
+      "type": "tree",
+      "n_cuts": 268,
+      "n_sym": 1,
+      "n_words": 33,
+      "n_prunes": 1814,
+      "nodes": 4782,
+      "nB": 1179,
+      "nF": 82,
+      "nP": 3520,
+      "nG": 1,
+      "nP_empty": 0,
+      "nP_gp": 3520,
+      "max_g_depth": 1
+    }
+  ],
+  "r7_shards": {
+    "hybrid_e57_titov_r7_s01.json.gz": {
+      "orbits": 4,
+      "configs": 114,
+      "types": {
+        "tree": 4
+      },
+      "tree_nodes": 8138,
+      "G_splits": 1,
+      "empty_mask_P": 0,
+      "max_g_depth": 1,
+      "gz_bytes": 1236331
+    }
+  },
+  "disjoint_checks": {
+    "r5_cap_r6": 0,
+    "r5_cap_r7": 0,
+    "r6_cap_r7": 0,
+    "all_K_eq_floor_44_div_m": true
+  },
+  "downward_monotonicity": {
+    "m7_mixed_min7_configs": 22930,
+    "m8_mixed_min6_configs": 18849,
+    "emptyW_mixed_m7_m8": {
+      "7": 22512,
+      "8": 17886
+    },
+    "emptyW_mixed_m9to11": {
+      "9": 10881,
+      "10": 4800,
+      "11": 1269
+    },
+    "min5_mixed_by_m": {
+      "9": 39195,
+      "10": 14443,
+      "11": 3021
+    },
+    "min5_mixed_m9to11_total": 56659,
+    "min5_pure_e57_by_m": {
+      "9": 1,
+      "10": 0,
+      "11": 0
+    },
+    "min5_pure_e57_m9to11_total": 1,
+    "min5_pure_titov_by_m": {
+      "9": 220,
+      "10": 66,
+      "11": 0
+    },
+    "min5_pure_titov_m9to11_total": 286
+  },
+  "nonmax_probes_r7": {
+    "orbits": 4,
+    "configs": 114,
+    "states_probed": 52,
+    "nonmax_states_probed": 48,
+    "alarms": 0,
+    "all_complete_mc": true
+  },
+  "by_family": {
+    "10T_plus_1E": {
+      "r5_orbits": 35,
+      "r6_orbits": 0,
+      "r7_orbits": 0,
+      "cum_orbits": 35,
+      "total_orbits": 35,
+      "r5_configs": 1452,
+      "r6_configs": 0,
+      "r7_configs": 0,
+      "cum_configs": 1452,
+      "total_configs": 1452
+    },
+    "4MUB_plus_3T": {
+      "r5_orbits": 0,
+      "r6_orbits": 9,
+      "r7_orbits": 0,
+      "cum_orbits": 9,
+      "total_orbits": 9,
+      "r5_configs": 0,
+      "r6_configs": 220,
+      "r7_configs": 0,
+      "cum_configs": 220,
+      "total_configs": 220
+    },
+    "4MUB_plus_4T": {
+      "r5_orbits": 0,
+      "r6_orbits": 12,
+      "r7_orbits": 0,
+      "cum_orbits": 12,
+      "total_orbits": 12,
+      "r5_configs": 0,
+      "r6_configs": 414,
+      "r7_configs": 0,
+      "cum_configs": 414,
+      "total_configs": 414
+    },
+    "4MUB_plus_5T": {
+      "r5_orbits": 0,
+      "r6_orbits": 12,
+      "r7_orbits": 0,
+      "cum_orbits": 12,
+      "total_orbits": 12,
+      "r5_configs": 0,
+      "r6_configs": 531,
+      "r7_configs": 0,
+      "cum_configs": 531,
+      "total_configs": 531
+    },
+    "4MUB_plus_6T": {
+      "r5_orbits": 0,
+      "r6_orbits": 12,
+      "r7_orbits": 0,
+      "cum_orbits": 12,
+      "total_orbits": 12,
+      "r5_configs": 0,
+      "r6_configs": 516,
+      "r7_configs": 0,
+      "cum_configs": 516,
+      "total_configs": 516
+    },
+    "4MUB_plus_7T": {
+      "r5_orbits": 0,
+      "r6_orbits": 12,
+      "r7_orbits": 0,
+      "cum_orbits": 12,
+      "total_orbits": 12,
+      "r5_configs": 0,
+      "r6_configs": 513,
+      "r7_configs": 0,
+      "cum_configs": 513,
+      "total_configs": 513
+    },
+    "5of9_plus_2T_m7": {
+      "r5_orbits": 0,
+      "r6_orbits": 10,
+      "r7_orbits": 0,
+      "cum_orbits": 10,
+      "total_orbits": 10,
+      "r5_configs": 0,
+      "r6_configs": 594,
+      "r7_configs": 0,
+      "cum_configs": 594,
+      "total_configs": 594
+    },
+    "6of9_plus_2T_m8": {
+      "r5_orbits": 0,
+      "r6_orbits": 7,
+      "r7_orbits": 0,
+      "cum_orbits": 7,
+      "total_orbits": 7,
+      "r5_configs": 0,
+      "r6_configs": 198,
+      "r7_configs": 0,
+      "cum_configs": 198,
+      "total_configs": 198
+    },
+    "7of9_plus_1T_m8": {
+      "r5_orbits": 0,
+      "r6_orbits": 10,
+      "r7_orbits": 0,
+      "cum_orbits": 10,
+      "total_orbits": 10,
+      "r5_configs": 0,
+      "r6_configs": 432,
+      "r7_configs": 0,
+      "cum_configs": 432,
+      "total_configs": 432
+    },
+    "8of9_plus_1T": {
+      "r5_orbits": 4,
+      "r6_orbits": 0,
+      "r7_orbits": 0,
+      "cum_orbits": 4,
+      "total_orbits": 4,
+      "r5_configs": 108,
+      "r6_configs": 0,
+      "r7_configs": 0,
+      "cum_configs": 108,
+      "total_configs": 108
+    },
+    "8of9_plus_2T": {
+      "r5_orbits": 0,
+      "r6_orbits": 12,
+      "r7_orbits": 0,
+      "cum_orbits": 12,
+      "total_orbits": 12,
+      "r5_configs": 0,
+      "r6_configs": 594,
+      "r7_configs": 0,
+      "cum_configs": 594,
+      "total_configs": 594
+    },
+    "8of9_plus_3T": {
+      "r5_orbits": 0,
+      "r6_orbits": 12,
+      "r7_orbits": 0,
+      "cum_orbits": 12,
+      "total_orbits": 12,
+      "r5_configs": 0,
+      "r6_configs": 684,
+      "r7_configs": 0,
+      "cum_configs": 684,
+      "total_configs": 684
+    },
+    "9T_plus_1E": {
+      "r5_orbits": 87,
+      "r6_orbits": 0,
+      "r7_orbits": 0,
+      "cum_orbits": 87,
+      "total_orbits": 87,
+      "r5_configs": 4840,
+      "r6_configs": 0,
+      "r7_configs": 0,
+      "cum_configs": 4840,
+      "total_configs": 4840
+    },
+    "cab5_plus_2T": {
+      "r5_orbits": 0,
+      "r6_orbits": 6,
+      "r7_orbits": 1,
+      "cum_orbits": 7,
+      "total_orbits": 7,
+      "r5_configs": 0,
+      "r6_configs": 171,
+      "r7_configs": 27,
+      "cum_configs": 198,
+      "total_configs": 198
+    },
+    "cab5_plus_3T": {
+      "r5_orbits": 0,
+      "r6_orbits": 8,
+      "r7_orbits": 0,
+      "cum_orbits": 8,
+      "total_orbits": 8,
+      "r5_configs": 0,
+      "r6_configs": 381,
+      "r7_configs": 0,
+      "cum_configs": 381,
+      "total_configs": 381
+    },
+    "cab5_plus_4T": {
+      "r5_orbits": 0,
+      "r6_orbits": 8,
+      "r7_orbits": 0,
+      "cum_orbits": 8,
+      "total_orbits": 8,
+      "r5_configs": 0,
+      "r6_configs": 351,
+      "r7_configs": 0,
+      "cum_configs": 351,
+      "total_configs": 351
+    },
+    "cab5_plus_5T": {
+      "r5_orbits": 0,
+      "r6_orbits": 7,
+      "r7_orbits": 1,
+      "cum_orbits": 8,
+      "total_orbits": 8,
+      "r5_configs": 0,
+      "r6_configs": 360,
+      "r7_configs": 27,
+      "cum_configs": 387,
+      "total_configs": 387
+    },
+    "cab5_plus_6T": {
+      "r5_orbits": 0,
+      "r6_orbits": 6,
+      "r7_orbits": 2,
+      "cum_orbits": 8,
+      "total_orbits": 8,
+      "r5_configs": 0,
+      "r6_configs": 246,
+      "r7_configs": 60,
+      "cum_configs": 306,
+      "total_configs": 306
+    },
+    "nine_plus_1T": {
+      "r5_orbits": 2,
+      "r6_orbits": 0,
+      "r7_orbits": 0,
+      "cum_orbits": 2,
+      "total_orbits": 2,
+      "r5_configs": 12,
+      "r6_configs": 0,
+      "r7_configs": 0,
+      "cum_configs": 12,
+      "total_configs": 12
+    },
+    "nine_plus_2T": {
+      "r5_orbits": 4,
+      "r6_orbits": 0,
+      "r7_orbits": 0,
+      "cum_orbits": 4,
+      "total_orbits": 4,
+      "r5_configs": 66,
+      "r6_configs": 0,
+      "r7_configs": 0,
+      "cum_configs": 66,
+      "total_configs": 66
+    }
+  }
+}

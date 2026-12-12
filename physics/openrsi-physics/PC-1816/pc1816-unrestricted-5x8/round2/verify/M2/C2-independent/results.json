@@ -1,0 +1,399 @@
+{
+ "claim": "C2 (track M2): which steered-basis rules survive with coincident rays (R2 unchanged, R1', R3', Q1-Q5, c=0 specialisation)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false
+ },
+ "labels": {
+  "hand_proofs": "exact (derivation, re-done independently; R3' by two routes)",
+  "encoding_compare": "exact (clause-set equality, my generator from the stated rules vs track cmodel.build vs archived graph_sat.py)",
+  "exact_rules_check": "consistency check in exact integer arithmetic (not a proof): 0 violations",
+  "track_reproduction": "numerical (track script re-run, output redirected here)"
+ },
+ "proofs": {
+  "R2": "exact (hand proof): u orthogonal to y0,y1,y2 (a basis of C^3) forces u = 0.",
+  "R1'": "exact (hand proof): a-b-c-d 4-cycle gives a,c in {b,d}^perp; if b,d independent this is a line, so a ~ c; else b ~ d. K-orthogonal nonzero vectors (same setting) are never proportional (y^*Ky > 0 = y^*Ky'), so same-setting disjuncts are false and may be dropped; if both diagonals are same-setting the 4-cycle is impossible.",
+  "R3'": "exact (two independent hand proofs). (a) Track route re-derived: x_i ~ K y_pi(i) (pole rule, (K y_l)^* y_j = y_l^* K y_j = 0); K-orthogonality of x gives y_a^* K^3 y_b = 0 (a != b); with w_j = K^{1/2} y_j orthonormal this is w_a^* K^2 w_b = 0, so K^2 = sum lambda_j w_j w_j^*, and by uniqueness of the PSD square root K = sum sqrt(lambda_j) w_j w_j^*; hence y_j ~ w_j are eigenvectors of K and x_i ~ K y_pi(i) ~ y_pi(i). (b) Independent route in Alice's picture (orthonormal bases Phi, Psi, e(u,v) <=> phi_u^* G phi_v = 0): M = Phi^* G Psi is invertible with zeros off the permutation pattern, so monomial; G^2 = G G^* = Phi (M M^*) Phi^* and G^2 = G^* G = Psi (M^* M) Psi^* with diagonal middles, so Phi and Psi are eigenbases of G^2, hence of G (G > 0); then 0 = phi_i^* G psi_j = g_i phi_i^* psi_j for j != pi(i), g_i > 0, so phi_i ~ psi_pi(i). Proportionality and eigen-property transfer to steered vectors because the steering map is invertible and commutes with G. Positivity of K is essential (K^2 diagonal does not imply K diagonal for indefinite K).",
+  "Q1": "exact: u = lambda v != 0 gives u^* v = conj(lambda)|v|^2 != 0.",
+  "Q2": "exact: u ~ y_j and u ~ y_k would make y_j ~ y_k, impossible for K-orthogonal nonzero vectors.",
+  "Q3": "exact: proportionality is an equivalence relation on nonzero vectors (same-setting case excluded by Q2).",
+  "Q4": "exact: u = lambda v gives u^* w = conj(lambda) v^* w.",
+  "Q5": "exact: x_i ~ y_j, x_i' ~ y_j' (i != i', j != j') give the same plane; x_i'' and y_j'' both span its K-orthogonal complement (a line, K nondegenerate), so they coincide.",
+  "c0_specialisation": "exact: with all c = 0, R1' clauses lose their c-literals (no 4-cycle), R3' clauses become the hexagon ban, Q1-Q5 are satisfied; clause-set comparison with nonmax/graph_sat.py agrees for P = 3, 4, 5."
+ },
+ "encoding_compare": {
+  "3": {
+   "R1": {
+    "mine": 108,
+    "track_distinct": 108,
+    "track_raw": 108,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "R2": {
+    "mine": 18,
+    "track_distinct": 18,
+    "track_raw": 18,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "R3": {
+    "mine": 54,
+    "track_distinct": 54,
+    "track_raw": 54,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q1": {
+    "mine": 27,
+    "track_distinct": 27,
+    "track_raw": 27,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q2": {
+    "mine": 54,
+    "track_distinct": 54,
+    "track_raw": 54,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q3": {
+    "mine": 81,
+    "track_distinct": 81,
+    "track_raw": 81,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q4": {
+    "mine": 162,
+    "track_distinct": 162,
+    "track_raw": 162,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q5": {
+    "mine": 54,
+    "track_distinct": 54,
+    "track_raw": 54,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "c0_specialisation_vs_archived": {
+    "spec": 144,
+    "archived": 144,
+    "spec_minus_arch": 0,
+    "arch_minus_spec": 0
+   },
+   "coinc_false_track_vs_archived": {
+    "track": 144,
+    "archived": 144,
+    "diff": 0,
+    "mine_c0_vs_arch_diff": 0
+   }
+  },
+  "4": {
+   "R1": {
+    "mine": 621,
+    "track_distinct": 621,
+    "track_raw": 621,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "R2": {
+    "mine": 36,
+    "track_distinct": 36,
+    "track_raw": 36,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "R3": {
+    "mine": 108,
+    "track_distinct": 108,
+    "track_raw": 108,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q1": {
+    "mine": 54,
+    "track_distinct": 54,
+    "track_raw": 54,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q2": {
+    "mine": 108,
+    "track_distinct": 108,
+    "track_raw": 108,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q3": {
+    "mine": 324,
+    "track_distinct": 324,
+    "track_raw": 324,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q4": {
+    "mine": 648,
+    "track_distinct": 648,
+    "track_raw": 648,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q5": {
+    "mine": 108,
+    "track_distinct": 108,
+    "track_raw": 108,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "c0_specialisation_vs_archived": {
+    "spec": 693,
+    "archived": 693,
+    "spec_minus_arch": 0,
+    "arch_minus_spec": 0
+   },
+   "coinc_false_track_vs_archived": {
+    "track": 693,
+    "archived": 693,
+    "diff": 0,
+    "mine_c0_vs_arch_diff": 0
+   }
+  },
+  "5": {
+   "R1": {
+    "mine": 2115,
+    "track_distinct": 2115,
+    "track_raw": 2115,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "R2": {
+    "mine": 60,
+    "track_distinct": 60,
+    "track_raw": 60,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "R3": {
+    "mine": 180,
+    "track_distinct": 180,
+    "track_raw": 180,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q1": {
+    "mine": 90,
+    "track_distinct": 90,
+    "track_raw": 90,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q2": {
+    "mine": 180,
+    "track_distinct": 180,
+    "track_raw": 180,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q3": {
+    "mine": 810,
+    "track_distinct": 810,
+    "track_raw": 810,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q4": {
+    "mine": 1620,
+    "track_distinct": 1620,
+    "track_raw": 1620,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "Q5": {
+    "mine": 180,
+    "track_distinct": 180,
+    "track_raw": 180,
+    "missing_in_track": 0,
+    "extra_in_track": 0
+   },
+   "c0_specialisation_vs_archived": {
+    "spec": 2235,
+    "archived": 2235,
+    "spec_minus_arch": 0,
+    "arch_minus_spec": 0
+   },
+   "coinc_false_track_vs_archived": {
+    "track": 2235,
+    "archived": 2235,
+    "diff": 0,
+    "mine_c0_vs_arch_diff": 0
+   }
+  },
+  "all_match": true
+ },
+ "exact_rules_check": {
+  "per_seed": {
+   "303": {
+    "seed": 303,
+    "trials": 300000,
+    "pool_rays": 367,
+    "pool_bases": 1591,
+    "setting_kinds": {
+     "eig": 314486,
+     "pole": 105138,
+     "share": 157850,
+     "rand": 351696,
+     "perp": 263327,
+     "dup": 157503
+    },
+    "counts": {
+     "true_e": 3527354,
+     "true_c": 1588284,
+     "Q1_premise": 1588284,
+     "Q2_premise": 3176568,
+     "Q4_premise": 24732204,
+     "Q3_premise": 3493704,
+     "Q5_premise": 1131549,
+     "configs_all_c0": 33789,
+     "R1_premise": 8769616,
+     "R1_premise_one_diagonal_same_setting": 2618016,
+     "R1_exactly_one_diagonal_coincides": 7612600,
+     "R3_premise": 400584,
+     "R1_both_diagonals_coincide": 1157016
+    },
+    "violations": {},
+    "exhaustive": {
+     "pool_rays": 31,
+     "pool_bases": 55,
+     "num_G": 105,
+     "counts": {
+      "exh_R3_premise": 1009,
+      "exh_Q5_premise": 17325,
+      "exh_R1_pairs": 48825,
+      "exh_R1_pairs_with_a_common_perp": 7595,
+      "exh_R1_premise_two_common_perp_rays": 0
+     },
+     "violations": {},
+     "examples": []
+    },
+    "seconds": 162.0
+   },
+   "404": {
+    "seed": 404,
+    "trials": 300000,
+    "pool_rays": 367,
+    "pool_bases": 1591,
+    "setting_kinds": {
+     "rand": 352716,
+     "dup": 158121,
+     "eig": 313527,
+     "perp": 262748,
+     "share": 157521,
+     "pole": 105367
+    },
+    "counts": {
+     "true_e": 3521332,
+     "true_c": 1585434,
+     "R1_premise": 8729308,
+     "R1_premise_one_diagonal_same_setting": 2604630,
+     "R1_exactly_one_diagonal_coincides": 7582464,
+     "R3_premise": 399038,
+     "Q1_premise": 1585434,
+     "Q2_premise": 3170868,
+     "Q4_premise": 24684252,
+     "Q3_premise": 3478200,
+     "Q5_premise": 1129065,
+     "R1_both_diagonals_coincide": 1146844,
+     "configs_all_c0": 33598
+    },
+    "violations": {},
+    "seconds": 153.4
+   }
+  },
+  "total_trials": 600000,
+  "total_counts": {
+   "true_e": 7048686,
+   "true_c": 3173718,
+   "Q1_premise": 3173718,
+   "Q2_premise": 6347436,
+   "Q4_premise": 49416456,
+   "Q3_premise": 6971904,
+   "Q5_premise": 2260614,
+   "configs_all_c0": 67387,
+   "R1_premise": 17498924,
+   "R1_premise_one_diagonal_same_setting": 5222646,
+   "R1_exactly_one_diagonal_coincides": 15195064,
+   "R3_premise": 799622,
+   "R1_both_diagonals_coincide": 2303860
+  },
+  "total_violations": {}
+ },
+ "track_reproduction": {
+  "P4_seed7_20000": {
+   "trials": 20000,
+   "P": 4,
+   "violations": {},
+   "premises_exercised": {
+    "R1": 245435,
+    "R3": 41823,
+    "Q3": 99375,
+    "Q4": 511230,
+    "Q5": 59529,
+    "Q6": 201164
+   },
+   "true_relations_seen": {
+    "e": 302307,
+    "c": 104142
+   },
+   "seed": 7,
+   "families": {
+    "R1": 621,
+    "R2": 36,
+    "R3": 108,
+    "Q1": 54,
+    "Q2": 108,
+    "Q3": 324,
+    "Q4": 648,
+    "Q5": 108,
+    "Q6": 432
+   }
+  },
+  "P5_seed8_8000": {
+   "trials": 8000,
+   "P": 5,
+   "violations": {},
+   "premises_exercised": {
+    "Q4": 513962,
+    "R1": 401098,
+    "R3": 27240,
+    "Q3": 98733,
+    "Q5": 37257,
+    "Q6": 128608
+   },
+   "true_relations_seen": {
+    "e": 204100,
+    "c": 68328
+   },
+   "seed": 8,
+   "families": {
+    "R1": 2115,
+    "R2": 60,
+    "R3": 180,
+    "Q1": 90,
+    "Q2": 180,
+    "Q3": 810,
+    "Q4": 1620,
+    "Q5": 180,
+    "Q6": 720
+   }
+  }
+ },
+ "notes": [
+  "Track evidence wording \"every family's premises exercised\" cannot hold literally for R2, Q1, Q2: their clauses are all-negative (forbidden patterns), so a fully exercised premise would itself be a violation; the track logs list premise counts only for R1, R3, Q3, Q4, Q5 (Q6). Cosmetic; does not affect the claim.",
+  "The rules are necessary conditions only (soundness); completeness of the rule set is not claimed and was not tested.",
+  "Rules 4-5 of the archived list (pole rule, positivity) also survive unchanged (they never assume distinct rays); C2 does not discuss them."
+ ]
+}

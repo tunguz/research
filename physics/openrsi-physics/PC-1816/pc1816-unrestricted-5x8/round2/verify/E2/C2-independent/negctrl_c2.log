@@ -1,0 +1,154 @@
+{
+ "records_sampled": 12,
+ "tests": 180,
+ "gross_mutants": 132,
+ "gross_mutants_accepted": 2,
+ "inside_twins_and_genuine": 48,
+ "inside_twins_and_genuine_rejected": 0,
+ "mismatches": [
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": true,
+   "why": null,
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  }
+ ],
+ "reasons": [
+  [
+   "A: H0 - (min+eps) I",
+   "ValueError: H0 negative on a common perpendicular"
+  ],
+  [
+   "A: H0 - (min+eps) I",
+   "ValueError: H0 not PSD on a shared plane"
+  ],
+  [
+   "B: H_w - (min+eps) I",
+   "ValueError: multiplier not PSD on a plane of its word"
+  ],
+  [
+   "C: H0 + lam(1+1e-4) I",
+   "ValueError: -(H0 + sum H_w) not positive definite"
+  ],
+  [
+   "H0 - 10 I",
+   "ValueError: H0 negative on a common perpendicular"
+  ],
+  [
+   "H0 - 10 I",
+   "ValueError: H0 not PSD on a shared plane"
+  ],
+  [
+   "break Hermiticity of H0",
+   "ValueError: not Hermitian"
+  ],
+  [
+   "change a multiplier word",
+   "ValueError: multiplier not PSD on a plane of its word"
+  ],
+  [
+   "drop all multipliers",
+   "ValueError: -(H0 + sum H_w) not positive definite"
+  ],
+  [
+   "duplicate clique word",
+   "ValueError: clique is not 7 distinct valid words"
+  ],
+  [
+   "negate H0",
+   "ValueError: H0 negative on a common perpendicular"
+  ],
+  [
+   "negate H0",
+   "ValueError: H0 not PSD on a shared plane"
+  ],
+  [
+   "other configuration",
+   "ValueError: H0 negative on a common perpendicular"
+  ],
+  [
+   "other configuration",
+   "ValueError: H0 not PSD on a shared plane"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (0, 0, 2, 1, 1, 2, 1) (1, 0, 1, 0, 0, 1, 0)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (0, 1, 1, 0, 0, 1, 0) (2, 1, 1, 0, 0, 2, 0)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (0, 1, 1, 0, 1, 1, 0) (1, 2, 0, 2, 2, 2, 1)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (0, 2, 1, 1, 1, 1, 1) (1, 2, 0, 2, 2, 2, 1)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (1, 0, 1, 0, 1, 2, 0) (0, 0, 1, 0, 1, 1, 0)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (2, 0, 0, 0, 0, 2, 2) (0, 1, 2, 1, 1, 1, 0)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (2, 0, 0, 1, 1, 0, 2) (0, 1, 1, 0, 0, 2, 0)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (2, 0, 1, 1, 0, 0, 0) (1, 0, 0, 0, 0, 0, 0)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (2, 1, 0, 0, 0, 0, 0) (0, 0, 1, 0, 1, 0, 1)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (2, 1, 1, 0, 0, 0, 0) (0, 0, 0, 2, 2, 2, 2)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (2, 1, 1, 0, 0, 0, 0) (2, 2, 1, 1, 2, 1, 1)"
+  ],
+  [
+   "replace a clique word",
+   "ValueError: missing certificate for pair (2, 2, 2, 1, 0, 0, 1) (1, 0, 0, 0, 0, 0, 1)"
+  ]
+ ]
+}

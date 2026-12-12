@@ -1,0 +1,1908 @@
+{
+ "claim": "C3 (track F3): at G = I, mubF6_s5:000|001|002|004|010 has fractional cover exactly 12 and an integer cover with 12 POVM settings",
+ "verdict": "confirmed (not refuted, not overstated); both bounds re-verified, in fact in exact arithmetic",
+ "geometry": {
+  "rays_match_track_config_up_to_phase": true,
+  "n_lines": 78,
+  "n_planes": 18,
+  "incidence_hist": {
+   "2": 66,
+   "3": 3,
+   "4": 3,
+   "5": 6
+  },
+  "min_nonzero_overlap": 0.20412414523193143,
+  "max_zero_overlap": 4.711016468430267e-16,
+  "coincident_ray_pairs": 0
+ },
+ "upper_bound": {
+  "label": "exact (Z[w] arithmetic) construction; POVMs located numerically",
+  "columns": 12,
+  "sizes": [
+   216,
+   216,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   108
+  ],
+  "every_povm_sums_to_I_exactly": true,
+  "all_coefficients_positive": true,
+  "each_column_inside_exact_exclusion_set": true,
+  "union_of_exact_exclusions_is_all_729_words": true,
+  "float_check_union": true,
+  "povm_shape": "4 rank-one effects per setting: coefficients 1, 2/3, 2/3, 2/3 on special lines"
+ },
+ "lower_bound": {
+  "dual": "track dual mu (30 words, numerators over 18, total 216/18 = 12), read as input",
+  "cg_float_dual_equals_exact_numerators": true,
+  "my_dfs_pricing_clarabel": {
+   "violations": [],
+   "nodes": 138,
+   "stats": {
+    "sdp": 1390,
+    "infeasible_certified": 0,
+    "feasible_or_uncertified": 266,
+    "min_margin": 0.0017590986335340802,
+    "min_dist_infeasible": 0.01055459230570932,
+    "max_dist_feasible": 5.029351613328114e-10,
+    "uncertified_with_d_gt_1e-6": 0
+   },
+   "farley_bound": 12.0,
+   "max_feasible_numerator_found": 18
+  },
+  "my_dfs_pricing_scs": {
+   "violations": [],
+   "nodes": 138,
+   "stats": {
+    "sdp": 1390,
+    "infeasible_certified": 1124,
+    "feasible_or_uncertified": 266,
+    "min_margin": 0.0017590987809346925,
+    "min_dist_infeasible": 0.010554592685669606,
+    "max_dist_feasible": 7.643021586592618e-11,
+    "uncertified_with_d_gt_1e-6": 0
+   },
+   "farley_bound": 12.0,
+   "max_feasible_numerator_found": 18
+  },
+  "exact_separator_check": {
+   "violations": [],
+   "nodes": 138,
+   "stats": {
+    "sdp": 1390,
+    "exact_certified": 1124,
+    "empty_E": 0,
+    "float_ok_exact_fail": 0,
+    "not_certified": 266,
+    "min_exact_trace_margin": 0.005277239802454667,
+    "min_exact_line_value": 0.0017590230773803215
+   },
+   "conclusion": "every word set excludable by one Bob POVM at G=I has mu <= 1; sum mu = 12 => fractional cover >= 12 (exact)",
+   "time": 5.1
+  },
+  "label": "exact: 1124 infeasible generator sets, each with a Q(w)-rational separator verified in exact arithmetic; no feasible word set of weight > 1"
+ },
+ "controls": {
+  "column_numerators": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18
+  ],
+  "support_cover_multiplicity": [
+   1
+  ],
+  "controls": [
+   {
+    "control": "mu[170] += 1/18 (word in column 2, column has 1 support words)",
+    "violations_found": 1,
+    "first_heavy_set": [
+     170
+    ],
+    "numerator": 19,
+    "primal_distance_of_heavy_set": 4.0534632574273804e-11
+   },
+   {
+    "control": "mu[363] += 1/18 (word in column 11, column has 5 support words)",
+    "violations_found": 3,
+    "first_heavy_set": [
+     400,
+     492,
+     483,
+     363
+    ],
+    "numerator": 19,
+    "primal_distance_of_heavy_set": 7.125274883949966e-10
+   },
+   {
+    "control": "mu[711] += 1/18 (word in column 0, column has 3 support words)",
+    "violations_found": 3,
+    "first_heavy_set": [
+     79,
+     713,
+     711
+    ],
+    "numerator": 19,
+    "primal_distance_of_heavy_set": 5.878674236066059e-09
+   },
+   {
+    "control": "mu scaled by 19/18",
+    "violations_found": 5
+   }
+  ],
+  "time": 3.1
+ },
+ "not_done": [
+  "did not run the track scripts (t1_check.py would overwrite the track data file)",
+  "did not re-run column generation from scratch (the dual is verified directly instead)"
+ ],
+ "exact_povms": [
+  {
+   "column": 0,
+   "excluded_words": 216,
+   "effects": [
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "-1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 1,
+   "excluded_words": 216,
+   "effects": [
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 2,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "1",
+       "2"
+      ],
+      [
+       "1",
+       "2"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 3,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "-2",
+       "-1"
+      ],
+      [
+       "-2",
+       "-1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 4,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "-1",
+       "1"
+      ],
+      [
+       "-1",
+       "-2"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       3,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 5,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "-1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "-2",
+       "-1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 6,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "-2",
+       "-1"
+      ],
+      [
+       "-2",
+       "-1"
+      ],
+      [
+       "1",
+       "2"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       4,
+       1
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 7,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "-1",
+       "-1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "-1",
+       "-2"
+      ],
+      [
+       "2",
+       "1"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 8,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "-1",
+       "-1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "-2",
+       "-1"
+      ],
+      [
+       "1",
+       "2"
+      ],
+      [
+       "-2",
+       "-1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 9,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "-1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "2",
+       "1"
+      ],
+      [
+       "-1",
+       "1"
+      ],
+      [
+       "-1",
+       "1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 10,
+   "excluded_words": 182,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "-1",
+       "-1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "-1"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "1",
+       "-1"
+      ],
+      [
+       "1",
+       "2"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "column": 11,
+   "excluded_words": 108,
+   "effects": [
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "1",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "-1"
+      ],
+      [
+       "-1",
+       "-1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ]
+    },
+    {
+     "coef": "2/3",
+     "v_Zw": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "1"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "coef": "1",
+     "v_Zw": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ],
+      [
+       "0",
+       "0"
+      ]
+     ],
+     "annihilated_alice_slots": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

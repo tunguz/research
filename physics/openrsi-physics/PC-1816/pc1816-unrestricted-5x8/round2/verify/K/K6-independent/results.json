@@ -1,0 +1,302 @@
+{
+ "claim_id": "K6",
+ "claim": "Every algebraic identity used in the proofs is verified symbolically (33 sympy checks).",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high"
+ },
+ "labels": {
+  "independent_symbolic": "exact (sympy, independent derivations)",
+  "numeric_chain": "numerical (equal-area grid quadrature, Nelder-Mead adversarial search)",
+  "setting_check": "numerical (float64)"
+ },
+ "track_rerun": {
+  "n_checks_passed": 33,
+  "all_ok": true,
+  "note": "copy of the track script run inside this folder; reproduces 33/33"
+ },
+ "track_static_audit": {
+  "hard_coded_true": [
+   "P6_symH_to_constant1"
+  ],
+  "tautological": [
+   "P4_auto_thresholds (cH, cF are defined as 1 - S/(2T), 1 - s2/T)"
+  ],
+  "single_point": [
+   "P7_Ep_band_inside"
+  ],
+  "formula_only": [
+   "P9_K1_monotone"
+  ],
+  "pre_reduced": [
+   "P6_bound_* (solve hand-reduced linear equations)",
+   "P9_min_iB"
+  ]
+ },
+ "independent_symbolic": {
+  "summary": {
+   "n_checks": 62,
+   "n_pass": 62,
+   "n_fail": 0
+  },
+  "failures": []
+ },
+ "numeric_chain": [
+  {
+   "worst_ratio": {
+    "symH": 1.0,
+    "symF": 1.0,
+    "asymH": 0.78375,
+    "asymF": 1.0,
+    "pdF": 1.0,
+    "pdH": 0.776
+   },
+   "bathtub_all_ok": true,
+   "n_random": 240,
+   "grid": {
+    "H": "1000x360",
+    "F": "2000x360",
+    "z_step": 0.001
+   },
+   "n_adversarial": 24,
+   "elapsed_s": 108.31254410743713
+  },
+  {
+   "worst_ratio": {
+    "symH": 1.0,
+    "symF": 1.0,
+    "asymH": 0.78375,
+    "asymF": 1.0,
+    "pdF": 1.0,
+    "pdH": 0.776
+   },
+   "bathtub_all_ok": true,
+   "n_random": 240,
+   "grid": {
+    "H": "1000x360",
+    "F": "2000x360",
+    "z_step": 0.001
+   },
+   "n_adversarial": 24,
+   "elapsed_s": 109.29040789604187
+  }
+ ],
+ "setting_check": {
+  "A1_setting_max_err": 1.1102230246251565e-15,
+  "two_vector_lemma": {
+   "samples": 639,
+   "violations": 0,
+   "min_lower_bound": 0.00699541738997006
+  },
+  "bathtub_random_sets": {
+   "trials": 300,
+   "max_rhs_over_lhs": 0.9996941283392122
+  }
+ },
+ "coverage": [
+  {
+   "step": "1",
+   "item": "overlap identity |c^dag w|^2 = (|w|^2 + n.b(w))/2",
+   "track_check": "P1_overlap_identity",
+   "track_status": "covered"
+  },
+  {
+   "step": "1",
+   "item": "e^dag D e = (S + Delta n_z)/2",
+   "track_check": "P1_eDe",
+   "track_status": "covered"
+  },
+  {
+   "step": "1",
+   "item": "averaging: some outcome has r >= a(n)",
+   "track_check": "-",
+   "track_status": "not checked (trivial weighted mean)"
+  },
+  {
+   "step": "2",
+   "item": "two-vector lemma",
+   "track_check": "P8_two_vector",
+   "track_status": "partial: only ab-(1-a)(1-b) = a+b-1; decomposition/Cauchy-Schwarz by hand"
+  },
+  {
+   "step": "3",
+   "item": "Archimedes",
+   "track_check": "P2_archimedes",
+   "track_status": "covered"
+  },
+  {
+   "step": "3",
+   "item": "layer-cake integral",
+   "track_check": "P3_layer_cake",
+   "track_status": "covered"
+  },
+  {
+   "step": "3",
+   "item": "equality band of the bathtub (general f)",
+   "track_check": "P3_bottom_* (n_z cases only)",
+   "track_status": "partial"
+  },
+  {
+   "step": "4",
+   "item": "frame moments sum p = S, sum p h = Delta z, sum q = s3",
+   "track_check": "-",
+   "track_status": "NOT checked (assumed when typing the budgets)"
+  },
+  {
+   "step": "4",
+   "item": "r_i = (1+n.h)/(2(1+t)), r_i <= theta iff d_i >= 0",
+   "track_check": "-",
+   "track_status": "NOT checked (used implicitly in P7)"
+  },
+  {
+   "step": "4",
+   "item": "slack-sum identity",
+   "track_check": "P4_budget_identity",
+   "track_status": "covered (4 outcomes, symbolic threshold)"
+  },
+  {
+   "step": "4",
+   "item": "inequality <= when some outcome has p_i = 0 < q_i",
+   "track_check": "-",
+   "track_status": "not checked (track substitutes sum q = s3)"
+  },
+  {
+   "step": "4a-4d",
+   "item": "budgets at the four thresholds",
+   "track_check": "P4_c_half, P4_c_asymH, P4_c_asymF, P5_two_theta, P5_budget_at_s3p_eq_s3",
+   "track_status": "covered"
+  },
+  {
+   "step": "4",
+   "item": "thresholds >= 0 (needed for the <=)",
+   "track_check": "-",
+   "track_status": "not checked"
+  },
+  {
+   "step": "5",
+   "item": "free-party thresholds a(n) >= S/(2T) on H, >= s2/T on S^2",
+   "track_check": "P4_auto_thresholds",
+   "track_status": "effectively NOT checked: the check is the tautology c + (1-c) = 1"
+  },
+  {
+   "step": "4d",
+   "item": "alpha/beta split",
+   "track_check": "P5_alpha_beta_split",
+   "track_status": "covered"
+  },
+  {
+   "step": "4d",
+   "item": "kappa inequality",
+   "track_check": "P5_kappa_ineq",
+   "track_status": "covered"
+  },
+  {
+   "step": "4d",
+   "item": "weighted sum: p_i beta_i = Delta(p_i+q_i)/T and sum p_i kappa_i >= S - Delta(s3-Delta)/T",
+   "track_check": "-",
+   "track_status": "NOT checked (the track docstring lists \"the weighted sum\" under P5, but no such check exists)"
+  },
+  {
+   "step": "4d",
+   "item": "Q simplification, Q >= S + Delta",
+   "track_check": "P5_Q_simplification, P5_Q_ge_S_plus_Delta",
+   "track_status": "covered"
+  },
+  {
+   "step": "4a-4d",
+   "item": "reduction (bathtub) <= (budget integral) -> linear bound on A",
+   "track_check": "P6_bound_*",
+   "track_status": "partial: P6 solves the already-reduced linear equation; the reduction is by hand"
+  },
+  {
+   "step": "5",
+   "item": "union bound -> T1..T6",
+   "track_check": "P6_symH_to_constant1",
+   "track_status": "NOT checked: hard-coded ok(..., True); T2..T6 translations absent"
+  },
+  {
+   "step": "5",
+   "item": "implications T5=>T4=>T3, T6=>T2=>T1",
+   "track_check": "P5_Q_ge_S_plus_Delta",
+   "track_status": "partial"
+  },
+  {
+   "step": "6",
+   "item": "strictness algebra tau >= s3/T > 0 at Delta = 0 (asymmetric rules)",
+   "track_check": "-",
+   "track_status": "NOT checked"
+  },
+  {
+   "step": "sharp",
+   "item": "E resolves D, bad set {0<=n_z<=s3/s1}",
+   "track_check": "P7_E_resolves_D, P7_E_good_sets",
+   "track_status": "covered (orthonormal-basis property not checked)"
+  },
+  {
+   "step": "sharp",
+   "item": "E' resolves D, bad-set measure s3/s",
+   "track_check": "P7_Ep_resolves_D, P7_Ep_bad_set",
+   "track_status": "covered"
+  },
+  {
+   "step": "sharp",
+   "item": "E' band inside [-1,1] for s3/s <= (sqrt5-1)/2",
+   "track_check": "P7_Ep_band_inside",
+   "track_status": "partial: one point (s3/s = 1/2)"
+  },
+  {
+   "step": "region",
+   "item": "T5 <=> F(Delta,y) > 0 at s1 = 1",
+   "track_check": "-",
+   "track_status": "not checked (F typed directly)"
+  },
+  {
+   "step": "region",
+   "item": "dF/dDelta >= k - 5/8 > 0",
+   "track_check": "P9_K1_monotone",
+   "track_status": "partial: only the derivative formula"
+  },
+  {
+   "step": "region",
+   "item": "inf s3/s1 = 2/(4k-1); 1/(2k)",
+   "track_check": "P9_min_iK1, P9_min_iB",
+   "track_status": "covered (P9_min_iB solves a hand-reduced equation)"
+  },
+  {
+   "step": "region",
+   "item": "shape table",
+   "track_check": "P9_table",
+   "track_status": "covered"
+  },
+  {
+   "step": "limits",
+   "item": "symmetric E/E' zone bad sets, covering thresholds",
+   "track_check": "-",
+   "track_status": "not symbolic (numerical in track)"
+  }
+ ],
+ "issues": [
+  "Coverage: several algebraic steps used in the proof are not checked by the track script (frame moment identities, r_i/threshold equivalence, weighted-sum bound in 4d, reduction to each linear bound, translation to T1..T6, strictness inequalities, monotonicity inequality, general band-inside condition, threshold positivity). All of them are correct: re-derived here (independent_symbolic.py).",
+  "Two of the 33 track checks are vacuous: P6_symH_to_constant1 is ok(..., True, ...); P4_auto_thresholds is a tautology by construction.",
+  "Summary wording: \"exact identity sum p_i d_i = s3 - (s1-s2) n_z\" holds only if no outcome has p_i = 0 < q_i (fails e.g. for the computational-basis frame, where the sum is -Delta n_z); in general it is <=, which is what the proof text uses, so the bounds are unaffected."
+ ],
+ "files": [
+  "independent_symbolic.json",
+  "independent_symbolic.py",
+  "logs/independent_symbolic.log",
+  "logs/make_results.log",
+  "logs/numeric_chain_a.log",
+  "logs/numeric_chain_b.log",
+  "logs/setting_check.log",
+  "logs/track_copy_rerun.log",
+  "make_results.py",
+  "numeric_chain.py",
+  "numeric_chain_a.json",
+  "numeric_chain_b.json",
+  "setting_check.json",
+  "setting_check.py",
+  "track_copy/results/symbolic_checks.json",
+  "track_copy/symbolic_checks_copy.py"
+ ]
+}

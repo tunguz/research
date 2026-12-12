@@ -1,0 +1,257 @@
+{
+ "part1": {
+  "sum_vvdag_equals_diag211": true,
+  "c_values": [
+   "1/2",
+   "1/2",
+   "1/2",
+   "1/2"
+  ],
+  "tie_s1_eq_s2_plus_s3": true,
+  "gram_matrix": [
+   [
+    "1",
+    "0",
+    "1/2",
+    "1/2"
+   ],
+   [
+    "0",
+    "1",
+    "1/2",
+    "1/2"
+   ],
+   [
+    "1/2",
+    "1/2",
+    "1",
+    "0"
+   ],
+   [
+    "1/2",
+    "1/2",
+    "0",
+    "1"
+   ]
+  ],
+  "orthogonal_ordered_pairs": [
+   [
+    "(1,1,0)",
+    "(1,-1,0)"
+   ],
+   [
+    "(1,-1,0)",
+    "(1,1,0)"
+   ],
+   [
+    "(1,0,1)",
+    "(1,0,-1)"
+   ],
+   [
+    "(1,0,-1)",
+    "(1,0,1)"
+   ]
+  ],
+  "inner_(1,1,0)_(1,-1,0)": "0"
+ },
+ "part2": {
+  "state_amplitudes": [
+   "sqrt(6)/3",
+   "sqrt(6)/6",
+   "sqrt(6)/6"
+  ],
+  "alice_povm_vectors": [
+   [
+    "1/2",
+    "sqrt(2)/2",
+    "0"
+   ],
+   [
+    "1/2",
+    "-sqrt(2)/2",
+    "0"
+   ],
+   [
+    "1/2",
+    "0",
+    "sqrt(2)/2"
+   ],
+   [
+    "1/2",
+    "0",
+    "-sqrt(2)/2"
+   ]
+  ],
+  "bob_povm_vectors": [
+   [
+    "1/2",
+    "sqrt(2)/2",
+    "0"
+   ],
+   [
+    "1/2",
+    "-sqrt(2)/2",
+    "0"
+   ],
+   [
+    "1/2",
+    "0",
+    "sqrt(2)/2"
+   ],
+   [
+    "1/2",
+    "0",
+    "-sqrt(2)/2"
+   ]
+  ],
+  "povm_completeness_exact": true,
+  "born_table_p[a][b]": [
+   [
+    "1/6",
+    "0",
+    "1/24",
+    "1/24"
+   ],
+   [
+    "0",
+    "1/6",
+    "1/24",
+    "1/24"
+   ],
+   [
+    "1/24",
+    "1/24",
+    "1/6",
+    "0"
+   ],
+   [
+    "1/24",
+    "1/24",
+    "0",
+    "1/6"
+   ]
+  ],
+  "sum_of_table": "1",
+  "filtered_vectors_match_frame": true,
+  "born_equals_filtered_overlap_squared": true
+ },
+ "part3": {
+  "naive_rules_over_all_orderings": {
+   "first_index_attaining_max_c": {
+    "ordering_pairs": 576,
+    "losing_ordering_pairs": 144
+   },
+   "last_index_attaining_max_c": {
+    "ordering_pairs": 576,
+    "losing_ordering_pairs": 144
+   }
+  },
+  "claim_instance": {
+   "alice_order": [
+    "(1,1,0)",
+    "(1,-1,0)",
+    "(1,0,1)",
+    "(1,0,-1)"
+   ],
+   "bob_order": [
+    "(1,-1,0)",
+    "(1,1,0)",
+    "(1,0,1)",
+    "(1,0,-1)"
+   ],
+   "naive_alice_pick": "(1,1,0)",
+   "naive_bob_pick": "(1,-1,0)",
+   "exact_inner_product": "0",
+   "exact_born_probability": "0"
+  },
+  "arbitrary_tied_choices_with_zero_probability": [
+   [
+    "(1,1,0)",
+    "(1,-1,0)"
+   ],
+   [
+    "(1,-1,0)",
+    "(1,1,0)"
+   ],
+   [
+    "(1,0,1)",
+    "(1,0,-1)"
+   ],
+   [
+    "(1,0,-1)",
+    "(1,0,1)"
+   ]
+  ],
+  "support_game_quantum_win_probability": "1",
+  "support_game_naive_strategy_wins": false,
+  "support_game_number_of_winning_deterministic_strategies": 12
+ },
+ "part4": {
+  "transverse_vectors_u": [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "-1",
+    "0"
+   ],
+   [
+    "0",
+    "1"
+   ],
+   [
+    "0",
+    "-1"
+   ]
+  ],
+  "weighted_mean_of_u_is_zero": true,
+  "functionals_tested": 441,
+  "admissible": 324,
+  "inadmissible_(zero_on_some_u)": 117,
+  "eligible_sets_seen": [
+   [
+    "(1,-1,0)",
+    "(1,0,-1)"
+   ],
+   [
+    "(1,-1,0)",
+    "(1,0,1)"
+   ],
+   [
+    "(1,1,0)",
+    "(1,0,-1)"
+   ],
+   [
+    "(1,1,0)",
+    "(1,0,1)"
+   ]
+  ],
+  "orthogonal_or_zero_probability_pairs_within_eligible_sets": 0,
+  "note": "f(u)=a Re u1+b Im u1+c Re u2+d Im u2; on this frame f takes values +-a, +-c, so admissible iff a,c != 0 and the eligible set is {(1,sgn a,0),(1,0,sgn c)}/sqrt2; the 4 sign classes are all covered, so the check is exhaustive for this frame."
+ },
+ "part5": {
+  "identity_|u+w|^2=|u|^2+|w|^2+2Re(u^dag w)": true,
+  "identity_v^dag v_prime=conj(t)t_prime(1+u^dag u_prime)": true,
+  "identity_offdiag_of_frame_operator=sum|t_k|^2 conj(u_k)": true,
+  "consequence": "tied v=t(1,u), v'=t'(1,u') with |u|=|u'|=1, t,t' != 0 are orthogonal iff 1+u^dag u'=0, which forces Re(u^dag u')=-1, so |u+u'|^2=0, i.e. u'=-u, hence f(u')=-f(u); two selections with f>0 can never be orthogonal. A diagonal frame operator makes sum|t_k|^2 u_k = 0, so every tied frame has some u with f(u)>0."
+ },
+ "part6_negative_controls": {
+  "wrong_identity_1_minus_detected": true,
+  "same_order_naive_probability": "1/6",
+  "a_zero_functional_values": [
+   "0",
+   "0",
+   "1",
+   "-1"
+  ],
+  "weak_rule_eligible": [
+   "(1,1,0)",
+   "(1,-1,0)",
+   "(1,0,1)"
+  ],
+  "weak_rule_admits_orthogonal_pair": true,
+  "naive_pair_probability_if_state_were_(3,1,1)/sqrt11_with_same_POVMs": "1/176"
+ },
+ "seconds": 0.15
+}

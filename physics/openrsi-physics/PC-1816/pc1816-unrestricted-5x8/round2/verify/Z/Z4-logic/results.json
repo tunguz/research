@@ -1,0 +1,28 @@
+{
+  "claim_id": "Z4",
+  "lens": "logic (line-by-line audit of reasoning and verifier code)",
+  "verdict": {"refuted": false, "overstated": false, "confidence": "high"},
+  "checks": {
+    "rerun_track_verifier": {"cmd": "python3 -B verify_certs.py certs/pairsI_*.json (in phasecopy)", "result": "15/15 OK (12 files >=12, target >=10, c151 >=9, c001 4-MUB >=12)", "log": "rerun_verify_certs_pairsI.log", "label": "exact"},
+    "rerun_track_verifier_dead": {"result": "147/147 dead certificates OK", "log": "rerun_verify_certs_dead.log", "label": "exact"},
+    "independent_exact_pairI_check": {"script": "z4_check.py", "result": "15/15 files, all 66/66, 45/45, 36/36 pairs pass; seeds match floats to 1e-12; rebuilt configurations equal stored cfg_eis.json floats (1e-9); words valid and distinct; m = 7 (m = 4 for the 4-MUB class); 4-MUB class is an exact complete set of MUBs", "arithmetic": "Q(omega) as p + q*omega (different from verify_certs.py's a + b*sqrt(-3)); plane-PSD via 2x2 compression on an explicit basis of a-perp (different from Q H Q minors)", "output": "z4_check.json", "label": "exact"},
+    "coverage": {"script": "z4_coverage.py", "result": "all 400 Z6c configurations appear once; every member exactly monomially equivalent to its class representative (stored maps, phases multiples of pi/3, verified in exact arithmetic); every class has a dead or pairsI certificate with matching seed/gen/m; new classes without a dead certificate are exactly the 14 with pairsI certificates", "output": "z4_coverage.json", "label": "exact"},
+    "dead_recheck_independent": {"script": "z4_dead_recheck.py", "result": "147/147 dead certificates pass the independent exact check", "label": "exact"},
+    "old_alive_classes": {"script": "z4_old_equiv.py", "result": "class 0 (Fourier) matches mubF6_s6:000|001|002|003|004|005 and class 1 matches mubF6_s3:000|002|004 via the stored monomial maps (floats, 1e-9)", "label": "numerical"},
+    "mutation_tests": {"script": "z4_mutation.py", "result": "verify_certs.py rejects all mutants (negated H, duplicated word, dropped pair, other generator, wrong m, line-violating H) on 3 files; independent checker agrees", "label": "exact"},
+    "unit_test_plane_psd": {"script": "z4_unit_psd.py", "result": "3000 random cases: verify_certs.psd_on_perp, z4_check.psd_on_plane and numpy eigenvalues agree in all", "label": "numerical cross-check"}
+  },
+  "logic_review": [
+    "Pair cone at G: F(y,b) must annihilate a ray of w1 and a ray of w2, so range(F) lies in a-perp cap b-perp: the line conj(a x b) if a, b are not parallel, the plane a-perp if they are. The verifier enumerates all (a,b) in w1 x w2 with exactly these generators (it even includes lines from two rays of the same setting, which the special-line definition omits; that only enlarges the cone, so the certificates are at least as strong).",
+    "Separation: H >= 0 on every generator and tr H < 0 gives I/3 outside the pair cone; trace normalization (1 vs 3) only rescales tr(HG).",
+    "Anticlique bound: each Bob setting excludes at most one word of a pairwise-incompatible set, so B >= r; this also bounds the fractional cover.",
+    "Conjugation convention (a = conj(u)) and monomial/unitary class maps leave I/3 invariant, so the bound transfers to all class members."
+  ],
+  "caveats": [
+    "The 14 classes being alive at I is numerical, but the bound holds whether or not they are alive, and every other new class has an exact dead word, so the 'every new class' quantifier is exact.",
+    "The labels 'old' for the Fourier and 4-MUB classes rest on float (1e-9) matches with explicit monomial maps.",
+    "Scope: the bounds concern the full 7-basis (resp. 4-basis) Alice configurations at the maximally entangled state only."
+  ],
+  "cpu": "single process throughout (cap 2)",
+  "wall_minutes": 20
+}

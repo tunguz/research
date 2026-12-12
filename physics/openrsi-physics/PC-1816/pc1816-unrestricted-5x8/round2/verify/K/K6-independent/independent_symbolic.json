@@ -1,0 +1,579 @@
+{
+ "summary": {
+  "n_checks": 62,
+  "n_pass": 62,
+  "n_fail": 0
+ },
+ "checks": [
+  {
+   "step": "1",
+   "name": "projector identity c c^dag = (I + n.sigma)/2 for every unit spinor, n = c^dag sigma c",
+   "ok": true,
+   "method": "Groebner remainder mod |c|^2=1",
+   "track_check": "no (track uses explicit psi,phi spinor)",
+   "note": ""
+  },
+  {
+   "step": "1",
+   "name": "|n| = |c|^2 (so n is a unit vector for unit c)",
+   "ok": true,
+   "method": "polynomial identity",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "1",
+   "name": "b(w) = w^dag sigma w equals (2Re(w1* w2), 2Im(w1* w2), |w1|^2-|w2|^2) [same convention as n]",
+   "ok": true,
+   "method": "expansion",
+   "track_check": "partly (track writes the component formula directly)",
+   "note": ""
+  },
+  {
+   "step": "1",
+   "name": "overlap identity |c^dag w|^2 = (|w|^2 + n.b(w))/2 (any unit spinor c with Bloch vector n)",
+   "ok": true,
+   "method": "Groebner remainder mod |c|^2=1",
+   "track_check": "yes (P1_overlap_identity, different parametrisation)",
+   "note": ""
+  },
+  {
+   "step": "1",
+   "name": "|b(w)| = |w|^2, so h = b(w)/p is a unit vector when p>0",
+   "ok": true,
+   "method": "polynomial identity",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "1",
+   "name": "e(n)^dag D e(n) = (S + Delta n_z)/2",
+   "ok": true,
+   "method": "Groebner remainder mod |c|^2=1",
+   "track_check": "yes (P1_eDe)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "b(w) = Tr(sigma w w^dag) and p = Tr(w w^dag) (linear in w w^dag)",
+   "ok": true,
+   "method": "expansion",
+   "track_check": "no (moment identities are not checked by the track)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "frame moments: sum p_i = S, sum p_i h_i = Delta z, sum q_i = s3 (from sum v v^dag = D)",
+   "ok": true,
+   "method": "trace identities",
+   "track_check": "no (assumed in P4/P6 of the track)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "moment identities on a 3-parameter symbolic family of filtered orthonormal bases (Cayley rotation)",
+   "ok": true,
+   "method": "exact rational functions",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "r_i = (1+n.h_i)/(2(1+t_i)) and r_i - theta = (n.h_i - tau_i)/(2(1+t_i)), tau_i = 2 theta(1+t_i)-1 (so r_i <= theta iff d_i = tau_i - n.h_i >= 0, as 1+t_i > 0)",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "no (used implicitly in P4/P7)",
+   "note": ""
+  },
+  {
+   "step": "1",
+   "name": "on the Cayley family, any n: sum |e^dag v_i|^2 = (S+Delta n_z)/2 and sum |v_i|^2 = T (weighted mean => some r_i >= a(n) = (S+Delta n_z)/(2T))",
+   "ok": true,
+   "method": "exact",
+   "track_check": "partly (P1_eDe)",
+   "note": ""
+  },
+  {
+   "step": "2",
+   "name": "two-vector lemma: ab - (1-a)(1-b) = a + b - 1 (a=|x.e|^2>=c, b=|y.e|^2>1-c => sqrt(ab) > sqrt((1-a)(1-b)))",
+   "ok": true,
+   "method": "polynomial identity",
+   "track_check": "yes (P8_two_vector)",
+   "note": ""
+  },
+  {
+   "step": "2",
+   "name": "x^dag y = conj(x_e) y_e + x_perp^dag y_perp (then reverse triangle + Cauchy-Schwarz)",
+   "ok": true,
+   "method": "identity",
+   "track_check": "no (inequality steps not symbolic in track)",
+   "note": ""
+  },
+  {
+   "step": "3",
+   "name": "hat-box Jacobian |r_z x r_phi| = 1 on the unit sphere (Archimedes: area{a<=n.k<=b} = 2pi(b-a))",
+   "ok": true,
+   "method": "symbolic Jacobian",
+   "track_check": "yes (P2_archimedes, different route)",
+   "note": ""
+  },
+  {
+   "step": "3",
+   "name": "layer cake: int_0^oo (A - 2 pi sigma/kappa)^+ dsigma = kappa A^2/(4pi)",
+   "ok": true,
+   "method": "Piecewise integral",
+   "track_check": "yes (P3_layer_cake)",
+   "note": ""
+  },
+  {
+   "step": "3",
+   "name": "equality case: int over the band {alpha - kappa h < kappa n.k <= alpha}, h=A/2pi, of f = kappa A^2/(4pi)",
+   "ok": true,
+   "method": "integral in hat-box coordinates",
+   "track_check": "no (track checks only the two n_z special cases)",
+   "note": ""
+  },
+  {
+   "step": "3",
+   "name": "special cases: zone {0<=n_z<=A/2pi}: int n_z = A^2/4pi; south cap: int n_z = A^2/4pi - A",
+   "ok": true,
+   "method": "integral",
+   "track_check": "yes (P3_bottom_*)",
+   "note": ""
+  },
+  {
+   "step": "3",
+   "name": "n_z bathtubs are the lemma with (alpha,kappa,k)=(0,1,-z) on H and (1,1,-z) for 1+n_z on S^2; their equality cases are the zone/cap integrals above",
+   "ok": true,
+   "method": "identity",
+   "track_check": "n/a",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "sum_{p_i>0} p_i d_i = 2 theta sum(p_i+q_i) - sum p_i - n.sum p_i h_i (theta any scalar, may depend on n)",
+   "ok": true,
+   "method": "identity, 5 outcomes",
+   "track_check": "yes (P4_budget_identity, 4 outcomes)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "budget = 2 theta (T - q0) - S - Delta n_z <= 2 theta T - S - Delta n_z (theta>=0, q0>=0); equality iff q0 = 0, so the summary phrase \"exact identity sum p_i d_i = s3-(s1-s2)n_z\" holds only when no outcome has p_i = 0 < q_i (e.g. it fails for the computational-basis frame)",
+   "ok": true,
+   "method": "identity",
+   "track_check": "partly (track substitutes sum q = s3 directly)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "budget at theta=1/2 equals -n_z*(s1 - s2) + s3",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "yes (P4_c_* / P5_budget_at_s3p_eq_s3)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "budget at theta=1-S/(2T) equals -n_z*(s1 - s2) + 2*s3",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "yes (P4_c_* / P5_budget_at_s3p_eq_s3)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "budget at theta=1-s2/T equals -n_z*(s1 - s2) + s1 - s2 + 2*s3",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "yes (P4_c_* / P5_budget_at_s3p_eq_s3)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "budget at theta=1-a(n) equals -n_z*(2*s1 - 2*s2) + 2*s3",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "yes (P4_c_* / P5_budget_at_s3p_eq_s3)",
+   "note": ""
+  },
+  {
+   "step": "4",
+   "name": "thresholds are positive: 1-S/(2T)=(S+2s3)/(2T), 1-s2/T=(s1+s3)/T, 1-a(n) >= (s2+s3)/T",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "free party: a(n) - S/(2T) = Delta n_z/(2T) >= 0 on H, a(n) - s2/T = Delta(1+n_z)/(2T) >= 0 on S^2",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "partly (P4_auto_thresholds is the tautology c + (1-c) = 1)",
+   "note": ""
+  },
+  {
+   "step": "4d",
+   "name": "tau_i(n) = alpha_i - beta_i n_z with alpha_i = (S+2s3)(1+t_i)/T - 1, beta_i = Delta(1+t_i)/T",
+   "ok": true,
+   "method": "coefficient extraction",
+   "track_check": "yes (P5_alpha_beta_split)",
+   "note": ""
+  },
+  {
+   "step": "4d",
+   "name": "|h+beta z|^2 = (1+beta h_z)^2 + beta^2(1-h_z^2) for |h|=1, so kappa_i >= |1+beta_i h_iz| >= 1+beta_i h_iz",
+   "ok": true,
+   "method": "Groebner remainder mod |h|^2=1",
+   "track_check": "yes (P5_kappa_ineq)",
+   "note": ""
+  },
+  {
+   "step": "4d",
+   "name": "weighted sum: p_i beta_i = Delta (p_i+q_i)/T, so sum p_i(1+beta_i h_iz) = S + (Delta/T) sum (p_i+q_i) h_iz",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "NO (listed in the track docstring but no check exists)",
+   "note": ""
+  },
+  {
+   "step": "4d",
+   "name": "sum p_i kappa_i >= S + (Delta/T)(Delta - s3) = S - Delta(s3-Delta)/T (uses sum p_i h_iz = Delta, q_i h_iz >= -q_i, sum q_i <= s3, Delta >= 0)",
+   "ok": true,
+   "method": "identity + sign argument",
+   "track_check": "NO",
+   "note": ""
+  },
+  {
+   "step": "4d",
+   "name": "Q = S + 2Delta - Delta(s3-Delta)/T = 2 s1 (2 s1 + s3)/T",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "yes (P5_Q_simplification)",
+   "note": ""
+  },
+  {
+   "step": "4/6",
+   "name": "derived bound 4a symH: mu <= s3/s1  (coefficient of A: 2*s1/(4pi) > 0)",
+   "ok": true,
+   "method": "generic reduction from bathtub + budget",
+   "track_check": "final linear solve only (P6_bound_*)",
+   "note": ""
+  },
+  {
+   "step": "4/6",
+   "name": "derived bound 4a symF: mu <= (s1 - s2 + s3)/(2*s1)  (coefficient of A: 2*s1/(4pi) > 0)",
+   "ok": true,
+   "method": "generic reduction from bathtub + budget",
+   "track_check": "final linear solve only (P6_bound_*)",
+   "note": ""
+  },
+  {
+   "step": "4/6",
+   "name": "derived bound 4b asymH: mu <= 2*s3/s1  (coefficient of A: 2*s1/(4pi) > 0)",
+   "ok": true,
+   "method": "generic reduction from bathtub + budget",
+   "track_check": "final linear solve only (P6_bound_*)",
+   "note": ""
+  },
+  {
+   "step": "4/6",
+   "name": "derived bound 4c asymF: mu <= (s1 - s2 + s3)/s1  (coefficient of A: 2*s1/(4pi) > 0)",
+   "ok": true,
+   "method": "generic reduction from bathtub + budget",
+   "track_check": "final linear solve only (P6_bound_*)",
+   "note": ""
+  },
+  {
+   "step": "4/6",
+   "name": "derived bound 4d pdF: mu <= (s1 - s2 + s3)*(s1 + s2 + s3)/(s1*(2*s1 + s3))  (coefficient of A: 2*s1*(2*s1 + s3)/(s1 + s2 + s3)/(4pi) > 0)",
+   "ok": true,
+   "method": "generic reduction from bathtub + budget",
+   "track_check": "final linear solve only (P6_bound_*)",
+   "note": ""
+  },
+  {
+   "step": "4/6",
+   "name": "derived bound 4d pdH: mu <= 2*s3*(s1 + s2 + s3)/(s1*(2*s1 + s3))  (coefficient of A: 2*s1*(2*s1 + s3)/(s1 + s2 + s3)/(4pi) > 0)",
+   "ok": true,
+   "method": "generic reduction from bathtub + budget",
+   "track_check": "final linear solve only (P6_bound_*)",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "T1: (count x bound) - 1 = [m*s3 - s1]/(s1), positive denominator => game needs m*s3 - s1 > 0",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "P6_symH_to_constant1 is a hard-coded True; T2..T6 translation not checked",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "T2: (count x bound) - 1 = [2*k*s3 - s1]/(s1), positive denominator => game needs 2*k*s3 - s1 > 0",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "P6_symH_to_constant1 is a hard-coded True; T2..T6 translation not checked",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "T3: (count x bound) - 1 = [m*(s1 - s2 + s3) - 2*s1]/(2*s1), positive denominator => game needs m*(s1 - s2 + s3) - 2*s1 > 0",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "P6_symH_to_constant1 is a hard-coded True; T2..T6 translation not checked",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "T4: (count x bound) - 1 = [k*(s1 - s2 + s3) - s1]/(s1), positive denominator => game needs k*(s1 - s2 + s3) - s1 > 0",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "P6_symH_to_constant1 is a hard-coded True; T2..T6 translation not checked",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "T5: (count x bound) - 1 = [k*(s1 - s2 + s3)*(s1 + s2 + s3) - s1*(2*s1 + s3)]/(s1*(2*s1 + s3)), positive denominator => game needs k*(s1 - s2 + s3)*(s1 + s2 + s3) - s1*(2*s1 + s3) > 0",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "P6_symH_to_constant1 is a hard-coded True; T2..T6 translation not checked",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "T6: (count x bound) - 1 = [2*k*s3*(s1 + s2 + s3) - s1*(2*s1 + s3)]/(s1*(2*s1 + s3)), positive denominator => game needs 2*k*s3*(s1 + s2 + s3) - s1*(2*s1 + s3) > 0",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "P6_symH_to_constant1 is a hard-coded True; T2..T6 translation not checked",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "implications: asymF-pdF = (s1-s2+s3)Delta/(s1(2s1+s3)) >= 0, asymH-pdH = 2 s3 Delta/(...) >= 0, m symF - k asymF = (m-2k)(..)/(2s1), m symH - k asymH = (m-2k)s3/s1  => T5=>T4=>T3, T6=>T2=>T1 (2k<=m)",
+   "ok": true,
+   "method": "rational identities",
+   "track_check": "partly (P5_Q_ge_S_plus_Delta only)",
+   "note": ""
+  },
+  {
+   "step": "5",
+   "name": "on the edge s1-s2 = s3, T5 and T6 coincide; for s1-s2 < s3 (condition (i)) T5 implies T6",
+   "ok": true,
+   "method": "substitution",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "6",
+   "name": "at Delta=0 the three asymmetric thresholds coincide (=1-s/T) and tau_i = s3/T + 2 theta t_i >= s3/T > 0",
+   "ok": true,
+   "method": "rational identity",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "sharp",
+   "name": "E resolves D and D^(-1/2) E is an orthonormal basis (filtered frame of a projective measurement)",
+   "ok": true,
+   "method": "exact",
+   "track_check": "partly (P7_E_resolves_D; orthonormality not checked)",
+   "note": ""
+  },
+  {
+   "step": "sharp",
+   "name": "E (raw overlaps): r_1=r_2=s1(1+n_z)/(2(s1+s3)), r_3=(1-n_z)/2; bad set in H = {0<=n_z<=s3/s1}, mu_H = s3/s1 = bound 4a(H)",
+   "ok": true,
+   "method": "exact from |e^dag v|^2/|v|^2",
+   "track_check": "yes (P7_E_good_sets, via h-formula)",
+   "note": ""
+  },
+  {
+   "step": "sharp",
+   "name": "E' resolves diag(s,s,s3) and is the filtered frame of an orthonormal basis",
+   "ok": true,
+   "method": "exact",
+   "track_check": "partly (P7_Ep_resolves_D)",
+   "note": ""
+  },
+  {
+   "step": "sharp",
+   "name": "E' at s1=s2=s, theta=1-s/T: bad set {bot<=n_z<=top}, full-sphere measure (top-bot)/2 = s3/s = bound 4c (= bound 4d at Delta=0)",
+   "ok": true,
+   "method": "exact from raw overlaps",
+   "track_check": "yes (P7_Ep_bad_set)",
+   "note": ""
+  },
+  {
+   "step": "sharp",
+   "name": "E' band inside [-1,1] iff (bot+1)(2+x) = 2(1-x-x^2) >= 0, x=s3/s, i.e. x <= (sqrt5-1)/2 (all x)",
+   "ok": true,
+   "method": "exact, general x",
+   "track_check": "partly (P7_Ep_band_inside checks the single point x=1/2)",
+   "note": ""
+  },
+  {
+   "step": "sharp",
+   "name": "at s1=s2: pdF and asymF bounds both equal s3/s1, so T5 reduces to s1 < k s3 and E' attains it",
+   "ok": true,
+   "method": "substitution",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "limits",
+   "name": "symmetric E' (4 vectors, p=s/2, q=s3/4, directions +-u): bad set {|n.u| <= s3/s} at theta=1-s/T (measure s3/s); symmetric E at theta=1/2: {|n.u| <= s3/(2s)}",
+   "ok": true,
+   "method": "exact",
+   "track_check": "no (numerical only in track)",
+   "note": ""
+  },
+  {
+   "step": "region",
+   "name": "T5 at s1=1, s2=1-Delta, s3=y is F(Delta,y)*(2-Delta+y) with F = k(Delta+y)-(2+y)/(2-Delta+y)",
+   "ok": true,
+   "method": "identity",
+   "track_check": "no (track defines F directly)",
+   "note": ""
+  },
+  {
+   "step": "region",
+   "name": "dF/dDelta = k - (2+y)/(2-Delta+y)^2 >= k - (2+y)/4 >= k - 5/8 > 0 on 0<=Delta<=y<=1/2 (g increasing in Delta: dg = 2(2+y)/(2-Delta+y)^3 > 0)",
+   "ok": true,
+   "method": "exact",
+   "track_check": "partly (P9_K1_monotone checks only the derivative formula)",
+   "note": ""
+  },
+  {
+   "step": "region",
+   "name": "F(y,y) = ((4k-1)y - 2)/2, so (i)+T5 => y > 2/(4k-1) (strict; inf attained only in the limit Delta->y)",
+   "ok": true,
+   "method": "exact",
+   "track_check": "yes (P9_min_iK1)",
+   "note": ""
+  },
+  {
+   "step": "region",
+   "name": "for k>=2 the vertex y=2/(4k-1) < 1/2 satisfies s2 = 1-y >= s3 = y (so the restriction y<=1/2 is harmless)",
+   "ok": true,
+   "method": "exact rational",
+   "track_check": "no",
+   "note": ""
+  },
+  {
+   "step": "region",
+   "name": "(i)+T4: 1 < k(Delta+y) < 2ky => y > 1/(2k)",
+   "ok": true,
+   "method": "exact",
+   "track_check": "yes (P9_min_iB)",
+   "note": ""
+  },
+  {
+   "step": "region",
+   "name": "shape table (k=min(|X|,|Y|)): 5x8 2/19, 6x7/7x6 2/23, 4x11/4x10 2/15; round one 1/26,1/26,1/30,1/28",
+   "ok": true,
+   "method": "exact rational",
+   "track_check": "yes (P9_table)",
+   "note": ""
+  },
+  {
+   "step": "region",
+   "name": "5x8 minimal g3 at Tr G=1: round one 1/1353 = 7.3910e-04 (at s1=s2, s3=s1/26); new inf 2/327 = 6.1162e-03 at the vertex; numeric scan along the T5 boundary (1200 y-values) finds nothing lower (min 6.1520e-03)",
+   "ok": true,
+   "method": "exact at vertex + numeric-sanity scan",
+   "track_check": "no (numerics in track)",
+   "note": ""
+  },
+  {
+   "step": "open-lead",
+   "name": "band frame E' under pdF at (19,17,2): measure 19/160 (= 59.4% of 1/5); at (15,13,2): 62.5% of 1/4; k*measure(1,1-y,y)=1 has the root (2/3)(sqrt((k+1)^2+3)-(k+1)) = 0.1633/0.1943/0.1407",
+   "ok": true,
+   "method": "exact",
+   "track_check": "n/a (conjecture section, numerical in track)",
+   "note": ""
+  },
+  {
+   "step": "numeric",
+   "name": "300 random POVM frames (3-6 outcomes): moments, overlap identity via direct spinor product, budget identity; max abs error 1.78e-15",
+   "ok": true,
+   "method": "numeric-sanity (float64)",
+   "track_check": "n/a",
+   "note": ""
+  }
+ ],
+ "table": [
+  {
+   "shape": "5x8",
+   "m": 13,
+   "k": 5,
+   "new": "2/19",
+   "new_float": 0.10526315789473684,
+   "old": "1/26",
+   "g3_over_g1": "4/361"
+  },
+  {
+   "shape": "6x7",
+   "m": 13,
+   "k": 6,
+   "new": "2/23",
+   "new_float": 0.08695652173913043,
+   "old": "1/26",
+   "g3_over_g1": "4/529"
+  },
+  {
+   "shape": "7x6",
+   "m": 13,
+   "k": 6,
+   "new": "2/23",
+   "new_float": 0.08695652173913043,
+   "old": "1/26",
+   "g3_over_g1": "4/529"
+  },
+  {
+   "shape": "4x11",
+   "m": 15,
+   "k": 4,
+   "new": "2/15",
+   "new_float": 0.13333333333333333,
+   "old": "1/30",
+   "g3_over_g1": "4/225"
+  },
+  {
+   "shape": "4x10",
+   "m": 14,
+   "k": 4,
+   "new": "2/15",
+   "new_float": 0.13333333333333333,
+   "old": "1/28",
+   "g3_over_g1": "4/225"
+  },
+  {
+   "shape": "3x14",
+   "m": 17,
+   "k": 3,
+   "new": "2/11",
+   "new_float": 0.18181818181818182,
+   "old": "1/34",
+   "g3_over_g1": "4/121"
+  },
+  {
+   "shape": "8x5",
+   "m": 13,
+   "k": 5,
+   "new": "2/19",
+   "new_float": 0.10526315789473684,
+   "old": "1/26",
+   "g3_over_g1": "4/361"
+  },
+  {
+   "shape": "5x9",
+   "m": 14,
+   "k": 5,
+   "new": "2/19",
+   "new_float": 0.10526315789473684,
+   "old": "1/28",
+   "g3_over_g1": "4/361"
+  }
+ ]
+}

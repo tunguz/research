@@ -1,0 +1,99 @@
+{
+ "P": 4,
+ "B": 174,
+ "model": "coincident_model.build (no distinct-ray assumption)",
+ "closure": {
+  "L": 3,
+  "PM": 2,
+  "PJ": 2,
+  "distinct": false
+ },
+ "cores": 0,
+ "lazy_images": 0,
+ "vars": 16757,
+ "clauses": 339959,
+ "sections": [
+  [
+   "base",
+   12087
+  ],
+  [
+   "coinc:c4",
+   621
+  ],
+  [
+   "coinc:zdef",
+   108
+  ],
+  [
+   "lex",
+   1145
+  ],
+  [
+   "closure:set",
+   12
+  ],
+  [
+   "closure:pos",
+   3234
+  ],
+  [
+   "closure:trans",
+   48840
+  ],
+  [
+   "closure:chain",
+   24420
+  ],
+  [
+   "closure:chaineig",
+   2772
+  ],
+  [
+   "closure:eigR",
+   5544
+  ],
+  [
+   "closure:eigP",
+   6468
+  ],
+  [
+   "closure:pole",
+   720
+  ],
+  [
+   "closure:ind",
+   378
+  ],
+  [
+   "closure:hdef",
+   11940
+  ],
+  [
+   "closure:perp",
+   221670
+  ],
+  [
+   "full",
+   0
+  ],
+  [
+   "lazy",
+   0
+  ]
+ ],
+ "runs": [
+  {
+   "solver": "cadical195",
+   "result": "UNSAT",
+   "seconds": 6.5,
+   "proof": "proof/P4Ball_coinc_M1.drat.gz",
+   "proof_lines": 1416833
+  },
+  {
+   "solver": "glucose4",
+   "result": "UNSAT",
+   "seconds": 5.2
+  }
+ ]
+}

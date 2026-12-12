@@ -1,0 +1,644 @@
+{
+ "claim": "F1-3 (geometry of W for the seven-basis Fourier configuration)",
+ "verdict": "confirmed; several numerical parts upgraded to exact",
+ "symmetry_group": {
+  "label": "exact (enumeration + argument)",
+  "order_roots6_12_36": [
+   72,
+   72,
+   72
+  ],
+  "order_exact_sympy": 72,
+  "coordinate_permutations": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    0,
+    2
+   ]
+  ],
+  "only_basis_unbiased_to_all_others": [
+   0
+  ],
+  "note": "the standard basis is the only basis unbiased to all six others, so every symmetry fixes it and is monomial; monomial phases must be 6th roots for Fourier rays to map to Fourier rays",
+  "fixed_space_dim_on_Hermitian": 2,
+  "fixed_space": "diag(a,a,b)",
+  "word_orbits": 54,
+  "spec_matches_archived_config": true
+ },
+ "G33_bounds_on_W": {
+  "label": "exact (sympy certificates in Q(sqrt3,i), group averaging)",
+  "lower": {
+   "word": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Z": "[[-1,-1,0],[-1,0,0],[0,0,1]]",
+   "in_dual_cone": true,
+   "group_average": [
+    [
+     "-1/2",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "-1/2",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "1"
+    ]
+   ],
+   "consequence": "(3 G33 - 1)/2 >= 0 on W"
+  },
+  "upper": {
+   "word": [
+    2,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "Z": "[[0,0,-3-sqrt3 i],[0,4,0],[-3+sqrt3 i,0,-3]]",
+   "in_dual_cone": true,
+   "<Z,diag(.3,.3,.4)>": "0",
+   "group_average": [
+    [
+     "2",
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "2",
+     "0"
+    ],
+    [
+     "0",
+     "0",
+     "-3"
+    ]
+   ],
+   "consequence": "2 - 5 G33 >= 0 on W"
+  }
+ },
+ "min_face_G33_eq_1/3": {
+  "label": "exact (complementary slackness on w0 and swap(w0))",
+  "I3_in_K(w0)_exact": true,
+  "w0_generators_force_G12_G23_0_G11_eq_G33": true,
+  "swap_w0_generators_force_G12_G13_0_G22_eq_G33": true,
+  "numerical_lines_through_I3": {
+   "l1": [
+    -4.971957068888508e-13,
+    4.468803130266296e-12
+   ],
+   "l2": [
+    -3.566765012360268e-13,
+    3.571386103555429e-13
+   ],
+   "l3": [
+    -2.8417696750340393e-12,
+    2.8427331690096062e-12
+   ],
+   "l4": [
+    -1.3055344596688112e-08,
+    4.296269530538101e-08
+   ],
+   "l5": [
+    -1.74243645138205e-08,
+    9.08859492102386e-09
+   ],
+   "l6": [
+    -2.9333481972752992e-08,
+    1.5532265325094406e-08
+   ],
+   "l7": [
+    -4.39603921768233e-08,
+    2.3601839745057923e-08
+   ]
+  },
+  "numerical_slack_scaling": {
+   "lines_from_diag(g,g,1/3+eps)": {
+    "0.01": {
+     "l1": 0.00741624265718926,
+     "l2": 0.008532242024550638,
+     "l3": 0.015000000001392049,
+     "l4": 0.044356882823461584,
+     "l5": 0.03841418736053248,
+     "l6": 0.04435688282346137,
+     "l7": 0.0384141873605298
+    },
+    "0.001": {
+     "l1": 0.0007491568858503204,
+     "l2": 0.0008647283087616542,
+     "l3": 0.0015000000026881512,
+     "l4": 0.0315990506186646,
+     "l5": 0.03159905061869357,
+     "l6": 0.031599050618738404,
+     "l7": 0.031599050618744136
+    },
+    "0.0001": {
+     "l1": 7.499156761340745e-05,
+     "l2": 8.658955230140453e-05,
+     "l3": 0.0001500000028270448,
+     "l4": 0.009999249971878945,
+     "l5": 0.009999249971890794,
+     "l6": 0.009999249971883888,
+     "l7": 0.009999249971901623
+    },
+    "1e-05": {
+     "l1": 7.499920095991386e-06,
+     "l2": 8.660124491908956e-06,
+     "l3": 1.5000002840928958e-05,
+     "l4": 0.003162253943005323,
+     "l5": 0.0031622539434918444,
+     "l6": 0.0031622539431610977,
+     "l7": 0.0031622539431782116
+    },
+    "1e-06": {
+     "l1": 7.500036250613712e-07,
+     "l2": 8.660244616250519e-07,
+     "l3": 1.5000028420280319e-06,
+     "l4": 0.0009999992500332802,
+     "l5": 0.0009999992500138704,
+     "l6": 0.000999999250774223,
+     "l7": 0.0009999992500954898
+    },
+    "1e-07": {
+     "l1": 7.50044605776851e-08,
+     "l2": 8.660288351215005e-08,
+     "l3": 1.5000284278153957e-07,
+     "l4": 0.00031622774243078914,
+     "l5": 0.00031622774240791236,
+     "l6": 0.00031622774309981934,
+     "l7": 0.0003162277424960133
+    },
+    "1e-08": {
+     "l1": 7.50446891270583e-09,
+     "l2": 8.660610487535798e-09,
+     "l3": 1.500284201541334e-08,
+     "l4": 9.999999992093634e-05,
+     "l5": 9.999999936116655e-05,
+     "l6": 0.00010000000101302336,
+     "l7": 0.00010000000216694003
+    }
+   },
+   "golden_supports_l4_l5": {
+    "l4_eps0.001": 0.044686328851085755,
+    "l5_eps0.001": 0.04337590441706679,
+    "l4_eps1e-05": 0.004471954804601721,
+    "l5_eps1e-05": 0.004471954804650201,
+    "l4_eps1e-07": 0.0004472008987924969,
+    "l5_eps1e-07": 0.0004472008988640669
+   },
+   "note": "G13/G23 extent = sqrt(2 eps) (sqrt(eps) on the symmetric base line), others linear in eps; matches the track value 8.98e-5 = 2 Re G13 at slack 1e-9"
+  }
+ },
+ "max_face_G33_eq_2/5": {
+  "label": "in-plane: exact; extents: exact upper bounds, attained numerically; shape: numerical",
+  "span_{hZ2}+I_rank": 7,
+  "orthogonal_complement": "Re G12, Im G12 only",
+  "Re_G12_lower_bound_exact": "3/20 - sqrt(21)/20",
+  "Re_G12_upper_bound_exact": "-3/10 + sqrt(3)/5",
+  "certificates_in_dual_cone": {
+   "Za": true,
+   "Zac": true,
+   "Z8": true,
+   "Z2": true
+  },
+  "r_theta_numerical": {
+   "G12_angle_0": 0.04641016151390051,
+   "G12_angle_30": 0.052442278784778626,
+   "G12_angle_60": 0.07912878474794031,
+   "G12_angle_90": 0.05244227878477883,
+   "G12_angle_120": 0.04641016151390016,
+   "G12_angle_150": 0.052442278784778515,
+   "G12_angle_180": 0.07912878474794303,
+   "G12_angle_210": 0.05244227878477853,
+   "G12_angle_240": 0.04641016151390024,
+   "G12_angle_270": 0.05244227878477854,
+   "G12_angle_300": 0.07912878474794184,
+   "G12_angle_330": 0.05244227878477867,
+   "G12_angle_15": 0.04781837645477066,
+   "G12_angle_45": 0.06172924439662142,
+   "G12_angle_75": 0.06172924439680447,
+   "G12_angle_105": 0.04781837645477026,
+   "G12_angle_135": 0.047818376454769926,
+   "G12_angle_165": 0.06172924439680674
+  },
+  "off_plane_ray_exits_from_d334": {
+   "off_G11-G22": -3.486387733883427e-13,
+   "off_G13_re": -4.822951747353665e-14,
+   "off_G13_im": -1.3883563185587094e-13,
+   "off_G23_re": -4.7691355623290095e-14,
+   "off_G23_im": -1.3962809864274646e-13,
+   "off_G11-G22_neg": -3.4889427679789744e-13,
+   "off_G13_re_neg": -4.760980125183857e-14,
+   "off_G13_im_neg": -1.397056938109313e-13,
+   "off_G23_re_neg": -4.8434917831358874e-14,
+   "off_G23_im_neg": -1.4189870011520594e-13,
+   "off_rnd0": 1.1147986090356376e-13,
+   "off_rnd1": 7.844287397435405e-14,
+   "off_rnd2": 8.940845623239957e-14,
+   "off_rnd3": 5.76552053079526e-13,
+   "off_rnd4": 3.569716086854062e-13,
+   "off_rnd5": -2.0720901074981842e-12,
+   "off_rnd6": 2.3139345556752794e-13,
+   "off_rnd7": 6.067892786786748e-14,
+   "off_rnd8": 1.2621875303488927e-13,
+   "off_rnd9": 1.5582174552785834e-14
+  }
+ },
+ "special_points": {
+  "label": "membership numerical (per-word SDP, max nu <= 2e-11); non-interior exact (<Z2,X> = 0)",
+  "per_point": {
+   "I3": {
+    "stab_order": 72,
+    "n_orbit_reps": 54,
+    "max_nu": -8.5814672024845e-13,
+    "max_nu_word": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "n_reps_nu_gt_1e-8": 0,
+    "eig": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ]
+   },
+   "d334": {
+    "stab_order": 72,
+    "n_orbit_reps": 54,
+    "max_nu": -1.9393326904499454e-11,
+    "max_nu_word": [
+     2,
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "n_reps_nu_gt_1e-8": 0,
+    "eig": [
+     0.3,
+     0.3,
+     0.4
+    ],
+    "T_boundary_multiplier": 1.0000000001289695,
+    "n_words_binding_within_1e-7": 12,
+    "n_words_unexcludable_at_1.002x": 12,
+    "n_words_unexcludable_at_1.0002x": 12,
+    "binding_words": [
+     [
+      2,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ]
+    ],
+    "ray_statuses": [
+     "Solved"
+    ],
+    "max_nu_at_1.0001x": 2.3333372535324205e-05,
+    "max_nu_at_1.002x": 0.0004666899674134299
+   },
+   "X0": {
+    "stab_order": 24,
+    "n_orbit_reps": 126,
+    "max_nu": -4.3519623216950225e-15,
+    "max_nu_word": [
+     2,
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "n_reps_nu_gt_1e-8": 0,
+    "eig": [
+     0.22087121525220801,
+     0.379128784747792,
+     0.4
+    ],
+    "T_boundary_multiplier": 1.000000000000054,
+    "n_words_binding_within_1e-7": 16,
+    "n_words_unexcludable_at_1.002x": 16,
+    "n_words_unexcludable_at_1.0002x": 16,
+    "binding_words": [
+     [
+      2,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "ray_statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "max_nu_at_1.0001x": 2.3333390713438245e-05,
+    "max_nu_at_1.002x": 0.00046668998359531875
+   },
+   "X8": {
+    "stab_order": 24,
+    "n_orbit_reps": 126,
+    "max_nu": -4.046819397709252e-13,
+    "max_nu_word": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "n_reps_nu_gt_1e-8": 0,
+    "eig": [
+     0.2535898384862246,
+     0.3464101615137754,
+     0.4
+    ],
+    "T_boundary_multiplier": 1.0000000000001714,
+    "n_words_binding_within_1e-7": 14,
+    "n_words_unexcludable_at_1.002x": 14,
+    "n_words_unexcludable_at_1.0002x": 14,
+    "binding_words": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ]
+    ],
+    "ray_statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "max_nu_at_1.0001x": 2.3333379621054567e-05,
+    "max_nu_at_1.002x": 0.00046668997535521055
+   },
+   "X10": {
+    "stab_order": 36,
+    "n_orbit_reps": 96,
+    "max_nu": -2.392628123524376e-15,
+    "max_nu_word": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     2,
+     2
+    ],
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "n_reps_nu_gt_1e-8": 0,
+    "eig": [
+     0.2727272727272727,
+     0.36363636363636365,
+     0.36363636363636365
+    ],
+    "T_boundary_multiplier": 1.0000000000073195,
+    "n_words_binding_within_1e-7": 12,
+    "n_words_unexcludable_at_1.002x": 12,
+    "n_words_unexcludable_at_1.0002x": 12,
+    "binding_words": [
+     [
+      2,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ]
+    ],
+    "ray_statuses": [
+     "AlmostSolved",
+     "Solved"
+    ],
+    "max_nu_at_1.0001x": 2.3333397497650286e-05,
+    "max_nu_at_1.002x": 0.0004666923206243154
+   }
+  },
+  "segment_rays_from_I3": {
+   "+G33": {
+    "T": 0.09999999999926666,
+    "G33_at_exit": 0.3999999999995111,
+    "g_at_exit": 0.3000000000002444,
+    "n_binding": 12,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   },
+   "-G33": {
+    "T": 5.643545257927775e-13,
+    "G33_at_exit": 0.33333333333295706,
+    "g_at_exit": 0.33333333333352144,
+    "n_binding": 6,
+    "statuses": [
+     "AlmostSolved",
+     "Solved"
+    ]
+   }
+  },
+  "<Z2,X>": {
+   "d334": "0",
+   "X0": "0",
+   "X8": "0",
+   "X10": "0"
+  },
+  "<Za,X0>": "0",
+  "<Z8,X8>": "0"
+ },
+ "track_samples_w_map": {
+  "label": "numerical re-check of the 250 archived maximisers",
+  "n": 250,
+  "eig_min": 0.22087121523173442,
+  "eig_max": 0.4016407613165061,
+  "max_nu_over_samples": 4.7534846645972904e-09,
+  "n_nu_gt_1e-7": 0,
+  "n_nu_gt_1e-8": 0,
+  "T_min": 0.3629044521854642,
+  "T_max": 4.28756622470141,
+  "cond_i_min_margin": 0.453248190865717,
+  "cond_ii_max_ratio": 1.3457377503363912,
+  "G33_min": 0.3333333333332434,
+  "G33_max": 0.39999999997030355,
+  "trace_range": [
+   0.9999999999999867,
+   1.0000000000000748
+  ],
+  "note": "247/250 maximisers have boundary multiplier |T-1| <= 7.5e-8 along the ray from I/3; records 14 and 21 are I/3 up to 1e-9 (T meaningless); record 13 (diag(3,4,4)/11) got T = 0.363 from one AlmostSolved ray-exit solve for word (1,1,1,1,1,1,1), whose cone has the whole segment [I/3,G] on its boundary (nu <= 8e-10 along it): a solver inaccuracy, the point itself has max nu = 8e-10, i.e. it is in W to solver precision"
+ },
+ "scs_crosscheck": {
+  "label": "numerical, second solver (SCS via CVXPY, complex PSD formulation)",
+  "I3": {
+   "n_reps": 54,
+   "max_nu_scs": -3.6380889951002574e-10,
+   "n_failed": 0,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "d334": {
+   "n_reps": 54,
+   "max_nu_scs": -8.213707527149206e-13,
+   "n_failed": 0,
+   "statuses": [
+    "optimal"
+   ],
+   "max_nu_scs_at_1.002x": 0.0004666899862554345,
+   "n_words_nu_gt_1e-6_at_1.002x": 12
+  },
+  "X0": {
+   "n_reps": 126,
+   "max_nu_scs": -8.126553524680887e-16,
+   "n_failed": 0,
+   "statuses": [
+    "optimal"
+   ],
+   "max_nu_scs_at_1.002x": 0.0004666899830980098,
+   "n_words_nu_gt_1e-6_at_1.002x": 16
+  },
+  "X8": {
+   "n_reps": 126,
+   "max_nu_scs": 4.708460323210904e-10,
+   "n_failed": 0,
+   "statuses": [
+    "optimal"
+   ],
+   "max_nu_scs_at_1.002x": 0.00046669009011031474,
+   "n_words_nu_gt_1e-6_at_1.002x": 14
+  },
+  "X10": {
+   "n_reps": 96,
+   "max_nu_scs": 2.4330691870395788e-11,
+   "n_failed": 0,
+   "statuses": [
+    "optimal",
+    "optimal_retry"
+   ],
+   "max_nu_scs_at_1.002x": 0.00046669241546691136,
+   "n_words_nu_gt_1e-6_at_1.002x": 12
+  }
+ },
+ "cluster_maximisers_up_to_symmetry": {
+  "2e-05": 58,
+  "0.0001": 58,
+  "0.001": 58
+ },
+ "exact_membership": {
+  "label": "exact (Q(omega) arithmetic: rounded+corrected decompositions, tight orbits on certificate kernels)",
+  "I3": {
+   "stabiliser_order": 72,
+   "all_reps_exact_member": true,
+   "n_reps": 54,
+   "words_covered": 2187,
+   "min_float_margin_nontight": 0.00686735027490014
+  },
+  "d334": {
+   "stabiliser_order": 72,
+   "all_reps_exact_member": true,
+   "n_reps": 54,
+   "words_covered": 2187,
+   "min_float_margin_nontight": 0.0060965857056401
+  },
+  "X10": {
+   "stabiliser_order": 36,
+   "all_reps_exact_member": true,
+   "n_reps": 96,
+   "words_covered": 2187,
+   "min_float_margin_nontight": 0.006493506091776096
+  },
+  "note": "I/3, diag(3,3,4)/10 and diag(4,3,4)/11 are exactly in W; with <Z2,d334> = <Z2,X10> = 0 they are exact boundary points; X0 and X8 (entries in Q(sqrt21), Q(sqrt3)) were not done exactly: membership numerical (Clarabel and SCS), non-interior exact"
+ },
+ "overall_labels": {
+  "group order 72, fixed set = segment": "exact",
+  "segment cap W = [0.3, 1/3]": "exact (bounds by certificates, endpoints exact members)",
+  "G33 in [1/3, 2/5] on W, both attained": "exact",
+  "I/3 unique point with G33 = 1/3 (exposed)": "exact",
+  "face G33 = 2/5 lies in the G12-plane through diag(.3,.3,.4)": "exact",
+  "face extents 0.0791 / 0.0464": "exact upper bounds; attained numerically (X0, X8 in W to 1e-11, two solvers)",
+  "rounded-triangle shape between the extremes": "numerical (per-word ray exits, D3-symmetric to 1e-12)",
+  "boundary points d334, X10": "exact; X0, X8: exact non-interior + numerical membership",
+  "sampled eigenvalues [0.2209, 0.4016], state conditions at samples": "numerical re-check of the archived samples"
+ }
+}

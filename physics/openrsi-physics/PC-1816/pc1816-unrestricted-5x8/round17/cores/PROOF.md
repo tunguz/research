@@ -1,0 +1,19 @@
+# Relabelling the minimal 5×6 predicates
+
+The 23,705 minimal weakenings of the round-sixteen finite-field predicate give **5,939** different games up to arbitrary relabelling of each side's inputs and independent permutations of its three outcomes at each input. Of these classes, 5,915 contain four of the frozen predicates, 21 contain two, and three contain one. The representatives use the 26 mandatory and 40 optional entries from the earlier lift calculation. A representative includes every mandatory entry and the optional entries whose bits are set in its integer mask. [Representative masks and multiplicities](classes.json.gz) · [Original predicate](../../round16/lift/PROOF.md)
+
+## Exact classification
+
+Construct a graph with four vertex colors for Alice inputs, Bob inputs, Alice outcomes and Bob outcomes. Each outcome is attached to its input. Each forbidden joint outcome adds a cross-party edge. An isomorphism preserving the colors permutes inputs separately by party and outcomes within their new inputs. Conversely every such game relabelling gives a color-preserving graph isomorphism. The input counts differ between the two parties, which fixes their roles in the comparison of 5×6 games.
+
+The verifier reconstructs the entire collection of minimal sets. For each colored graph, it splits each vertex class by the ordered vector of neighbor counts in all current classes until the partition stops changing. If any class still contains multiple vertices, it chooses the first smallest such class, separates each possible individual vertex in turn, and repeats. A discrete partition gives a complete ordered adjacency matrix. The lexicographically least matrix over these branches is an isomorphism invariant because every splitting and ordering rule commutes with isomorphism. Equality of two final matrices supplies an explicit isomorphism by their two vertex orders. Equality of the complete canonical matrices therefore distinguishes all classes without a hashing assumption. For each class the archived representative is its least optional-entry mask.
+
+## One-use local reductions
+
+Call a deterministic reduction from a source strategy to a target game the following procedure. On each target input, each party sends a fixed input to its own source strategy and translates the returned outcome into a target outcome. Require that every pair of outputs allowed by the source maps to a pair allowed by the target at the corresponding inputs. Such a reduction would transport any perfect source strategy to a perfect target strategy.
+
+Pull the target's forbidden pairs back through these maps and take their union at each source input pair. All pulled-back pairs are forbidden in the source. A deterministic strategy avoiding the pullback would give a deterministic strategy avoiding the target. The target is classically impossible. Since the source is inclusion-minimal among impossible forbidden sets, its full list of forbidden pairs must equal the pullback.
+
+The verifier checks that every source input occurs in the forbidden list. Each must therefore be queried by at least one target input. With equal input counts this makes the input maps permutations. The verifier also checks that the three outcomes of each source input have distinct forbidden neighborhoods. If two mapped to the same target outcome then the pullback would give them identical neighborhoods, an impossibility. Thus the outcome maps too are permutations, and the source and target differ only by relabelling. This proves that no further classes can share an exclusion by this particular deterministic reduction. The argument does not decide simultaneous tests using quantum moment inequalities shared by many games.
+
+Run `python3 -B verify.py` in this directory with Python 3.9+ and a C++17 compiler supporting 64-bit popcount and trailing-zero intrinsics. [Census verifier](verify.py) · [Canonical graph labeller](canonical.cpp)

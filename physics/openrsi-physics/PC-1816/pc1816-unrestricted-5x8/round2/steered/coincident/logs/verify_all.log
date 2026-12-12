@@ -1,0 +1,24 @@
+== 1a. B2 certificates, B1 checker
+{"checked": 25, "ok": 25, "failed": 0, "cores_by_tag": {"B2": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]}}
+== 1b. fresh-run certificates
+{"checked": 27, "ok": 27, "failed": 0}
+== 2a. route A (B2 cores), regenerated into proof_regen/
+{"solver": "cadical195", "result": "UNSAT", "seconds": 38.6}
+{"solver": "glucose4", "result": "UNSAT", "seconds": 40.7}
+{"solver": "minisat22", "result": "UNSAT", "seconds": 102.2}
+== 2b. route B (fresh cores), regenerated into proof_regen/
+{"solver": "cadical195", "result": "UNSAT", "seconds": 26.7}
+{"solver": "glucose4", "result": "UNSAT", "seconds": 20.5}
+{"solver": "minisat22", "result": "UNSAT", "seconds": 37.2}
+route A CNF identical to archived
+route B CNF identical to archived
+== 3. audits
+{"cnf": "proof/P4B11_coinc_B2.cnf.gz", "file_clauses": 280621, "expected_clauses": 280621, "identical_multisets": true, "orbit_sets": 250884, "cores": 25}
+{"cnf": "proof/P4B11_coinc_fresh.cnf.gz", "file_clauses": 235045, "expected_clauses": 235045, "identical_multisets": true, "orbit_sets": 205308, "cores": 27}
+{"P": 4, "B": 11, "base_noncard_clauses": 22278, "distinct": 22278, "card_clauses": 6314, "generator_violations": 0, "card_named_vars_equal_all_groups": true, "card_semantics_ok_300": true, "image_sets": 250884, "image_generator_violations": 0}
+== 4. DRAT checks of the archived proofs (about 10 and 5 min)
+s VERIFIED
+s VERIFIED
+== 5. consistency tests
+{"trials": 2000, "P": 4, "violations": {}, "premises_exercised": {"R1": 25054, "Q3": 10188, "Q4": 52406, "R3": 4359, "Q5": 5922, "Q6": 20428}, "true_relations_seen": {"e": 30910, "c": 10532}, "seed": 11, "families": {"R1": 621, "R2": 36, "R3": 108, "Q1": 54, "Q2": 108, "Q3": 324, "Q4": 648, "Q5": 108, "Q6": 432}}
+{"samples": 100, "complete_ok": 100, "complete_fail": 0, "sound_tests": 389, "sound_ok": 389, "sound_fail": 0, "with_coincidence": 100, "same_setting_T3_used": 20, "groups_total": 197, "group_on_merged_class": 100, "words_covered_total": 6205}

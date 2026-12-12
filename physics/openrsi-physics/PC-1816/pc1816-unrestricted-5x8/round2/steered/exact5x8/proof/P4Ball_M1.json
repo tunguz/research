@@ -1,0 +1,95 @@
+{
+ "state": "runs/p4all/state.json",
+ "P": 4,
+ "B": 174,
+ "cores": 0,
+ "lazy_images": 0,
+ "closure": {
+  "L": 3,
+  "PM": 2,
+  "PJ": 2,
+  "distinct": false
+ },
+ "full_max": 3,
+ "lex": true,
+ "provisional_premises": null,
+ "vars": 16637,
+ "clauses": 339767,
+ "sections": [
+  [
+   "base",
+   12624
+  ],
+  [
+   "lex",
+   1145
+  ],
+  [
+   "closure:set",
+   12
+  ],
+  [
+   "closure:pos",
+   3234
+  ],
+  [
+   "closure:trans",
+   48840
+  ],
+  [
+   "closure:chain",
+   24420
+  ],
+  [
+   "closure:chaineig",
+   2772
+  ],
+  [
+   "closure:eigR",
+   5544
+  ],
+  [
+   "closure:eigP",
+   6468
+  ],
+  [
+   "closure:pole",
+   720
+  ],
+  [
+   "closure:ind",
+   378
+  ],
+  [
+   "closure:hdef",
+   11940
+  ],
+  [
+   "closure:perp",
+   221670
+  ],
+  [
+   "full",
+   0
+  ],
+  [
+   "lazy",
+   0
+  ]
+ ],
+ "cnf": "proof/P4Ball_M1.cnf.gz",
+ "runs": [
+  {
+   "solver": "cadical195",
+   "result": "UNSAT",
+   "seconds": 4.9,
+   "proof": "proof/P4Ball_M1.drat.gz",
+   "proof_lines": 1439951
+  },
+  {
+   "solver": "glucose4",
+   "result": "UNSAT",
+   "seconds": 3.1
+  }
+ ]
+}

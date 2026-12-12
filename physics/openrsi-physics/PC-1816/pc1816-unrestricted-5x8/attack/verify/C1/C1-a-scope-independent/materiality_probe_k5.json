@@ -1,0 +1,182 @@
+{
+ "note": "E1/E2 exact; >=3 distinct rays decided by SDP (numerical, Clarabel)",
+ "k=1": {
+  "subsets": 22,
+  "blocked": 22,
+  "blocked_with_universal_survivor_exact": 22,
+  "blocked_with_universal_survivor_sdp": 0,
+  "blocked_all_survivors_povm_excludable": 0,
+  "sdp_status_counts": {},
+  "examples_all_survivors_excludable": []
+ },
+ "k=2": {
+  "subsets": 231,
+  "blocked": 231,
+  "blocked_with_universal_survivor_exact": 231,
+  "blocked_with_universal_survivor_sdp": 0,
+  "blocked_all_survivors_povm_excludable": 0,
+  "sdp_status_counts": {},
+  "examples_all_survivors_excludable": []
+ },
+ "k=3": {
+  "subsets": 1540,
+  "blocked": 1540,
+  "blocked_with_universal_survivor_exact": 309,
+  "blocked_with_universal_survivor_sdp": 1231,
+  "blocked_all_survivors_povm_excludable": 0,
+  "sdp_status_counts": {
+   "infeasible": 1231,
+   "optimal": 47
+  },
+  "examples_all_survivors_excludable": []
+ },
+ "k=4": {
+  "subsets": 7315,
+  "blocked": 7315,
+  "blocked_with_universal_survivor_exact": 219,
+  "blocked_with_universal_survivor_sdp": 7092,
+  "blocked_all_survivors_povm_excludable": 4,
+  "sdp_status_counts": {
+   "infeasible": 7091,
+   "optimal": 2264,
+   "optimal_inaccurate": 1
+  },
+  "examples_all_survivors_excludable": [
+   {
+    "alice_subset": [
+     0,
+     10,
+     13,
+     14
+    ],
+    "n_survivors": 81,
+    "distinct_ray_counts": [
+     4
+    ]
+   },
+   {
+    "alice_subset": [
+     0,
+     11,
+     12,
+     15
+    ],
+    "n_survivors": 81,
+    "distinct_ray_counts": [
+     4
+    ]
+   },
+   {
+    "alice_subset": [
+     0,
+     16,
+     19,
+     20
+    ],
+    "n_survivors": 81,
+    "distinct_ray_counts": [
+     4
+    ]
+   },
+   {
+    "alice_subset": [
+     0,
+     17,
+     18,
+     21
+    ],
+    "n_survivors": 81,
+    "distinct_ray_counts": [
+     4
+    ]
+   }
+  ]
+ },
+ "k=5": {
+  "subsets": 26334,
+  "blocked": 26331,
+  "blocked_with_universal_survivor_exact": 54,
+  "blocked_with_universal_survivor_sdp": 26112,
+  "blocked_all_survivors_povm_excludable": 165,
+  "sdp_status_counts": {
+   "infeasible": 25891,
+   "optimal": 30573,
+   "optimal_inaccurate": 221
+  },
+  "examples_all_survivors_excludable": [
+   {
+    "alice_subset": [
+     0,
+     1,
+     11,
+     12,
+     15
+    ],
+    "n_survivors": 97,
+    "distinct_ray_counts": [
+     4,
+     5
+    ]
+   },
+   {
+    "alice_subset": [
+     0,
+     1,
+     16,
+     19,
+     20
+    ],
+    "n_survivors": 97,
+    "distinct_ray_counts": [
+     4,
+     5
+    ]
+   },
+   {
+    "alice_subset": [
+     0,
+     2,
+     16,
+     19,
+     20
+    ],
+    "n_survivors": 97,
+    "distinct_ray_counts": [
+     4,
+     5
+    ]
+   },
+   {
+    "alice_subset": [
+     0,
+     3,
+     10,
+     13,
+     14
+    ],
+    "n_survivors": 97,
+    "distinct_ray_counts": [
+     4,
+     5
+    ]
+   },
+   {
+    "alice_subset": [
+     0,
+     3,
+     16,
+     19,
+     20
+    ],
+    "n_survivors": 97,
+    "distinct_ray_counts": [
+     4,
+     5
+    ]
+   }
+  ]
+ },
+ "example_survivor_excluded_by_nonlibrary_basis": null,
+ "sdp_cache_size": 25371,
+ "seconds": 309.5
+}

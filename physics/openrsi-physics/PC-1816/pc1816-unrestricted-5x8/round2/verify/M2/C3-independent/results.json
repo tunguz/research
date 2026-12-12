@@ -1,0 +1,483 @@
+{
+ "claim": "C3 (track M2): archived 5x8 cores re-certified for the coincident-ray model",
+ "verdict": "confirmed (all headline numbers reproduced exactly by independent code); nits only",
+ "labels": {
+  "certificate_validity": "exact (independent standalone checker, standard library, own derivation of every rule)",
+  "counts": "exact (independent recount + independent closure engine reproducing the same sets)",
+  "irredundancy_of_N": "exact relative to the metric-power rules at L=4 (independent closure, least fixpoint)",
+  "smaller_N_sets": "exact (certificates emitted by my closure, checked by my checker; also accepted by the track checker)",
+  "soundness_probe": "numerical (20,000 structured realizable configurations, 0 contradictions)",
+  "necessity_probe": "numerical (least-squares realizations with the N pair forced to coincide)"
+ },
+ "recount": {
+  "distinct_cores": 1037,
+  "per_source_distinct": {
+   "nonmaxB8": 137,
+   "B1X5": 49,
+   "A3main": 418,
+   "A3coinc": 433
+  },
+  "lib_entries": 1037,
+  "lib_order_matches": true,
+  "cert_files": 759,
+  "lib_certified_entries": 759,
+  "lib_vs_files_same_keys": true,
+  "lib_N_matches_files": true
+ },
+ "independent_certificate_check": {
+  "ok": 759,
+  "failed": [],
+  "N_hist_from_certs": {
+   "0": 490,
+   "1": 99,
+   "2": 97,
+   "3": 58,
+   "4": 13,
+   "5": 2
+  },
+  "per_source": {
+   "nonmaxB8": {
+    "distinct": 137,
+    "certified": 25,
+    "certified_no_N": 15
+   },
+   "B1X5": {
+    "distinct": 49,
+    "certified": 30,
+    "certified_no_N": 28
+   },
+   "A3main": {
+    "distinct": 418,
+    "certified": 284,
+    "certified_no_N": 28
+   },
+   "A3coinc": {
+    "distinct": 433,
+    "certified": 420,
+    "certified_no_N": 419
+   }
+  },
+  "listed_vs_used_N_mismatch": [],
+  "edges_subset_of_archived_core": "checked for all 759 (108 use a strict subset)",
+  "coincidence_premises": "none in any certificate"
+ },
+ "mutation_test_of_checker": {
+  "exp_rel": {
+   "accepted": 0,
+   "rejected": 388
+  },
+  "perp_vertex": {
+   "accepted": 0,
+   "rejected": 371
+  },
+  "contra_ref": {
+   "accepted": 0,
+   "rejected": 358
+  },
+  "exp_prop": {
+   "accepted": 0,
+   "rejected": 357
+  },
+  "transfer_vertex": {
+   "accepted": 0,
+   "rejected": 358
+  },
+  "drop_edge": {
+   "accepted": 0,
+   "rejected": 342
+  },
+  "drop_fact": {
+   "accepted": 0,
+   "rejected": 397
+  },
+  "drop_N": {
+   "accepted": 0,
+   "rejected": 133
+  }
+ },
+ "independent_closure": {
+  "4": {
+   "certified_fullN": 759,
+   "certified_noN": 490,
+   "noN_but_not_fullN": 0,
+   "fullN_mine_minus_claimed": [],
+   "fullN_claimed_minus_mine": [],
+   "noN_mine_minus_claimed": [],
+   "noN_claimed_minus_mine": [],
+   "per_source": {
+    "nonmaxB8": {
+     "cores": 137,
+     "certified_fullN": 25,
+     "certified_noN": 15
+    },
+    "B1X5": {
+     "cores": 49,
+     "certified_fullN": 30,
+     "certified_noN": 28
+    },
+    "A3main": {
+     "cores": 418,
+     "certified_fullN": 284,
+     "certified_noN": 28
+    },
+    "A3coinc": {
+     "cores": 433,
+     "certified_fullN": 420,
+     "certified_noN": 419
+    }
+   },
+   "irred_tested": 269,
+   "irred_with_N_certified": 269,
+   "irred_all_drops_fail": 269,
+   "irred_redundant_examples": [],
+   "seconds": 3.2
+  },
+  "6": {
+   "certified_fullN": 759,
+   "certified_noN": 490,
+   "noN_but_not_fullN": 0,
+   "fullN_mine_minus_claimed": [],
+   "fullN_claimed_minus_mine": [],
+   "noN_mine_minus_claimed": [],
+   "noN_claimed_minus_mine": [],
+   "per_source": {
+    "nonmaxB8": {
+     "cores": 137,
+     "certified_fullN": 25,
+     "certified_noN": 15
+    },
+    "B1X5": {
+     "cores": 49,
+     "certified_fullN": 30,
+     "certified_noN": 28
+    },
+    "A3main": {
+     "cores": 418,
+     "certified_fullN": 284,
+     "certified_noN": 28
+    },
+    "A3coinc": {
+     "cores": 433,
+     "certified_fullN": 420,
+     "certified_noN": 419
+    }
+   },
+   "irred_tested": 269,
+   "irred_with_N_certified": 269,
+   "irred_all_drops_fail": 268,
+   "irred_redundant_examples": [
+    "A3main:381"
+   ],
+   "seconds": 5.8
+  },
+  "10": {
+   "certified_fullN": 759,
+   "certified_noN": 490,
+   "noN_but_not_fullN": 0,
+   "fullN_mine_minus_claimed": [],
+   "fullN_claimed_minus_mine": [],
+   "noN_mine_minus_claimed": [],
+   "noN_claimed_minus_mine": [],
+   "per_source": {
+    "nonmaxB8": {
+     "cores": 137,
+     "certified_fullN": 25,
+     "certified_noN": 15
+    },
+    "B1X5": {
+     "cores": 49,
+     "certified_fullN": 30,
+     "certified_noN": 28
+    },
+    "A3main": {
+     "cores": 418,
+     "certified_fullN": 284,
+     "certified_noN": 28
+    },
+    "A3coinc": {
+     "cores": 433,
+     "certified_fullN": 420,
+     "certified_noN": 419
+    }
+   },
+   "irred_tested": 269,
+   "irred_with_N_certified": 269,
+   "irred_all_drops_fail": 268,
+   "irred_redundant_examples": [
+    "A3main:381"
+   ],
+   "seconds": 11.7
+  }
+ },
+ "minimum_cardinality_search": {
+  "tested": 170,
+  "listed_not_minimum": 2,
+  "examples": [
+   [
+    "A3main:122",
+    {
+     "listed": 3,
+     "smaller_found": 2
+    }
+   ],
+   [
+    "A3main:172",
+    {
+     "listed": 2,
+     "smaller_found": 1
+    }
+   ]
+  ],
+  "seconds": 353.3
+ },
+ "smaller_N_certificates": {
+  "L4": {
+   "A3main:172": {
+    "listed": 2,
+    "listed_N": [
+     [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    ],
+    "smaller": 1,
+    "N": [
+     [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    ],
+    "indep_check": true,
+    "edges_subset_of_core": true,
+    "file": "smaller_N_certs/A3main_172_N1_L4.json"
+   },
+   "A3main:122": {
+    "listed": 3,
+    "listed_N": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    ],
+    "smaller": 2,
+    "N": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "indep_check": true,
+    "edges_subset_of_core": true,
+    "file": "smaller_N_certs/A3main_122_N2_L4.json"
+   }
+  },
+  "L6": {
+   "A3main:381": {
+    "listed": 2,
+    "listed_N": [
+     [
+      [
+       0,
+       2
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    ],
+    "smaller": 1,
+    "N": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "indep_check": true,
+    "edges_subset_of_core": true,
+    "file": "smaller_N_certs/A3main_381_N1_L6.json"
+   }
+  }
+ },
+ "soundness_probe": {
+  "configs": 20000,
+  "skipped": 112,
+  "contradictions": 0,
+  "with_props": 19467,
+  "edges_hist": {
+   "30": 9660,
+   "24": 417,
+   "28": 393,
+   "15": 373,
+   "12": 545,
+   "10": 613,
+   "7": 474,
+   "22": 302,
+   "20": 408,
+   "11": 537,
+   "9": 593,
+   "21": 377,
+   "18": 397,
+   "29": 241,
+   "17": 423,
+   "26": 372,
+   "8": 595,
+   "25": 222,
+   "14": 411,
+   "1": 7,
+   "5": 234,
+   "19": 416,
+   "6": 354,
+   "3": 90,
+   "16": 392,
+   "13": 439,
+   "27": 354,
+   "23": 191,
+   "2": 23,
+   "4": 142,
+   "0": 5
+  },
+  "coinc_configs": 18747,
+  "max_edges": 60,
+  "max_props": 285,
+  "total_props": 1919292,
+  "seconds": 97.4
+ },
+ "necessity_probe": {
+  "realized": 34,
+  "tested": 40,
+  "min_res2_unrealized": 3.256660562036379e-17,
+  "seconds": 214.9
+ },
+ "track_command_reproduced": "check_coinc.py lib/P5_certs_v2 -> {\"checked\": 759, \"ok\": 759, \"failed\": 0}; lib/P5.json summary identical to the claim",
+ "necessity_probe_detail": {
+  "tested": 40,
+  "realized": 34,
+  "realized_with_eig_ratio_ge_1e-2": 20,
+  "unrealized": {
+   "nonmaxB8:4": {
+    "res2": 8.243785065701488e-17,
+    "eig_ratio": 0.00011238896448864399,
+    "starts_used": 8,
+    "sec": 24.8,
+    "realized": false
+   },
+   "nonmaxB8:121": {
+    "res2": 1.0120842838333637e-12,
+    "eig_ratio": 6.79909840608281e-05,
+    "starts_used": 8,
+    "sec": 22.0,
+    "realized": false
+   },
+   "A3main:94": {
+    "res2": 1.8868618182731405e-13,
+    "eig_ratio": 7.225902238953299e-05,
+    "starts_used": 8,
+    "sec": 24.1,
+    "realized": false
+   },
+   "A3main:216": {
+    "res2": 3.3512701733507505e-13,
+    "eig_ratio": 8.751391457390096e-05,
+    "starts_used": 8,
+    "sec": 24.2,
+    "realized": false
+   },
+   "A3main:210": {
+    "res2": 4.590356234891221e-15,
+    "eig_ratio": 7.330314620684782e-05,
+    "starts_used": 8,
+    "sec": 26.1,
+    "realized": false
+   },
+   "nonmaxB8:130": {
+    "res2": 3.256660562036379e-17,
+    "eig_ratio": 7.79124245367435e-05,
+    "starts_used": 8,
+    "sec": 25.3,
+    "realized": false
+   }
+  },
+  "acceptance": "res2 < 1e-22; G eigenvalue ratio floor ~7e-5 built into the parametrization"
+ }
+}

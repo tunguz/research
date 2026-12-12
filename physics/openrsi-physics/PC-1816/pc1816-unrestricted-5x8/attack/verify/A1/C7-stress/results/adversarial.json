@@ -1,0 +1,135 @@
+{
+ "description": "C7 stress test, part 2: independent adversarial searches for frames with b > s3/s1.\n\nDifferences from the track's search (test_hemisphere.py part C):\n * general frame family: rows of conj(Q) D^{1/2} for a K x 3 isometry Q (any rank-1 POVM with K\n   outcomes), K in {3,5,8}; no doubling/softmax structure imposed;\n * spectra include the hardest case s1 = s2 (the bad-set problem is monotone in s2/s1, see README\n   note in results) and large s3/s1 (0.2, 0.5, 0.9), where the track did not look;\n * every optimised frame is LP-polished: for its grid bad set B, the cheapest frame whose bad set\n   contains B is found by a linear program over atom directions (p_j >= 0, sum p_j = s1+s2,\n   sum p_j u_j = (s1-s2) z, cost sum p_j max(0, max_B n.u_j)); the polished frame's ratio\n   b / c_LP is >= the frame's own ratio b / s3 and is re-measured on an independent rotated grid;\n * a set-level search: random bad-set shapes B (intersections of cap complements with H) with LP\n   cost; the ratio mu(B)/c_LP must be <= 1 if the theorem holds.\nWrites results/adversarial.json (checkpoint after each block).\n",
+ "random_sets": {
+  "n": 359,
+  "max_ratio_mu_over_cLP": 1.0000583532707008,
+  "quantiles": [
+   0.3855324560087893,
+   0.8431904198411669,
+   1.0000305846859865
+  ],
+  "worst": {
+   "ratio": 1.0000583532707008,
+   "mu": 0.08569,
+   "c_lp": 0.085685,
+   "a": 0.97,
+   "J": 1,
+   "mode": 3,
+   "H": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "T": [
+    0.08569201626054906
+   ]
+  }
+ },
+ "frame_search": [
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.02
+   ],
+   "r_over_s1": 0.02,
+   "ratio_frame": 0.9985,
+   "ratio_polished": 1.0,
+   "b_frame": 0.01997,
+   "K_frame": 5,
+   "restart_frame": 0,
+   "b_polished": 0.020145,
+   "c_lp": 0.020145,
+   "K_pol": 3,
+   "restart_pol": 1
+  },
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.07692307692307693
+   ],
+   "r_over_s1": 0.07692307692307693,
+   "ratio_frame": 0.9993424999999999,
+   "ratio_polished": 1.0,
+   "b_frame": 0.0768725,
+   "K_frame": 3,
+   "restart_frame": 2,
+   "b_polished": 0.077035,
+   "c_lp": 0.077035,
+   "K_pol": 3,
+   "restart_pol": 0
+  },
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.2
+   ],
+   "r_over_s1": 0.2,
+   "ratio_frame": 0.999725,
+   "ratio_polished": 1.0,
+   "b_frame": 0.199945,
+   "K_frame": 3,
+   "restart_frame": 0,
+   "b_polished": 0.200135,
+   "c_lp": 0.200135,
+   "K_pol": 3,
+   "restart_pol": 0
+  },
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.5
+   ],
+   "r_over_s1": 0.5,
+   "ratio_frame": 0.999895,
+   "ratio_polished": 1.0,
+   "b_frame": 0.4999475,
+   "K_frame": 3,
+   "restart_frame": 1,
+   "b_polished": 0.500135,
+   "c_lp": 0.500135,
+   "K_pol": 3,
+   "restart_pol": 0
+  },
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.9
+   ],
+   "r_over_s1": 0.9,
+   "ratio_frame": 0.9999527777777777,
+   "ratio_polished": 1.0,
+   "b_frame": 0.8999575,
+   "K_frame": 8,
+   "restart_frame": 0,
+   "b_polished": 0.900065,
+   "c_lp": 0.900065,
+   "K_pol": 3,
+   "restart_pol": 0
+  },
+  {
+   "s": [
+    1.0,
+    0.95,
+    0.05
+   ],
+   "r_over_s1": 0.05,
+   "ratio_frame": 0.999,
+   "ratio_polished": 1.0,
+   "b_frame": 0.04995,
+   "K_frame": 3,
+   "restart_frame": 1,
+   "b_polished": 0.050095,
+   "c_lp": 0.050095,
+   "K_pol": 3,
+   "restart_pol": 1
+  }
+ ],
+ "seconds": 888.5284547805786
+}

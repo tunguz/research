@@ -1,0 +1,52 @@
+{
+ "claim": "C6 (4 MUBs in d=3: W={I/3}; no projective Bob basis excludes a word at I; all-POVM fractional cover = 12; integer cover 12 POVMs x 12 words)",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "structure": {
+  "special_lines": 21,
+  "MUB_type": 12,
+  "SIC_type": 9,
+  "word_types": {
+   "A_concurrent": 9,
+   "B": 72
+  },
+  "closed_word_sets": 95003
+ },
+ "cover_at_I": {
+  "method": "exhaustive enumeration of all intersections of killed sets; dual SDP per closed set with independently re-checked floating-point certificates",
+  "sdps": 8725,
+  "min_certificate_slack": 0.2193,
+  "maximal_excludable_sets": {
+   "(12 words: 6A+6B)": 12,
+   "(9 A words, SIC POVM)": 1
+  },
+  "max_B_words_in_excludable_set": 6,
+  "fractional_cover": 12.0,
+  "integer_cover": 12,
+  "cover_povms": "for each MUB ray a_{x,k}: {a a^H} + (2/3) s_p s_p^H for the 3 SIC vectors on line (x,k); each excludes exactly 12 words; B words covered once, A words 8 times; POVM identity verified exactly in Q(omega)"
+ },
+ "projective_at_I": {
+  "criterion_min_|r0|": 1.41421356,
+  "needs_<=1": true,
+  "any_excluding_ONB": false,
+  "numerical_U3_search_min_residual": 0.0104
+ },
+ "W": {
+  "exact": "for each of 72 type-B words the traceless part of C_w^* is a ray R+ Y_w (exact nullspace in Q(omega)), PSD compressions verified exactly; the 72 Y_w positively span the traceless Hermitian space (exact solves); with I in C_w for all 81 words this gives W={I/3}",
+  "numerical_support_SCS_10_random": "max t <= 2e-5",
+  "numerical_support_Clarabel_16_basis": "max t = 0"
+ },
+ "logs": [
+  "cover_log.txt",
+  "w_log.txt",
+  "wexact_log.txt",
+  "wproj_log.txt"
+ ],
+ "scripts": [
+  "mub_struct.py",
+  "mub_cover.py",
+  "mub_povms.py",
+  "mub_W_proj.py",
+  "mub_W_exact.py",
+  "face_dim_check.py"
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "claim": "K1: T5  s1(2s1+s3) < k(s1-s2+s3)(s1+s2+s3) for k=|X| and k=|Y|; with (i): s3/s1 > 2/(4k-1)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "independent_derivation": [
+  "A1 frame picture: v=D^{1/2}conj(alpha) (Alice), D^{1/2}beta (Bob), sum v v^dag = D=diag(s), p(a,b) >= |v_b^dag v_a|^2.",
+  "Averaging: sum_i |v_i|^2 r_i(n) = e^dag D e = (S+Delta n_z)/2, sum |v_i|^2 = T, so max_i r_i >= a(n) for every frame of either party.",
+  "Two-vector lemma: r_P > 1-a, r_Q >= a  =>  r_P + r_Q > 1  =>  non-orthogonal picks; Q inputs never enter.",
+  "Bad set of one P input: B={n: r_i <= 1-a(n) for all i}; slacks d_i = tau_i - n.h_i >= 0 on B, tau_i = 2(1-a)(1+t_i)-1.",
+  "Budget: sum_{p_i>0} p_i d_i = (2-(S+Delta n_z)/T)(S+Q') - S - Delta n_z <= 2 s3 - 2 Delta n_z (Q'<=s3, coefficient >= 0).",
+  "d_i = alpha_i - n.(h_i+beta_i z), beta_i = Delta(1+t_i)/T >= 0; kappa_i=|h_i+beta_i z| >= 1+beta_i h_iz; sum p_i kappa_i >= S + (Delta/T)(Delta - s3).",
+  "Bathtub (Archimedes + layer cake): int_B (alpha - kappa n.k) >= kappa A^2/(4pi) when the integrand is >= 0 on B; and int_B n_z >= A^2/(4pi) - A.",
+  "Chain: (sum p kappa + 2 Delta) A/(4pi) <= 2(s3+Delta); sum p kappa + 2 Delta >= Q = 2 s1(2 s1+s3)/T, so mu(B) <= b5 = (s1-s2+s3)T/(s1(2s1+s3)).",
+  "Union bound over the k inputs of P: k b5 < 1 gives a classical perfect strategy; equality case excluded (Delta>0: every B is the same south cap a.e.; Delta=0: zones containing great circles in their interiors since tau >= s3/T > 0; s3=0 has b5=0 at Delta=0).",
+  "With (i) Delta < s3: F(Delta)=k(Delta+y)-(2+y)/(2-Delta+y) increasing on [0,y] (k>=2), so admissible iff F(y)>0 limit, i.e. y > 2/(4k-1) strictly (holds even with non-strict T5).",
+  "T5 => T4 (T <= 2s1+s3) => T3 (2k <= m); T2 (s1 < 2k s3) needs T5 together with (i) [2/(4k-1) > 1/(2k)] (or the separate rule 4b): T5 alone allows s=(1,0,0) at k=3."
+ ],
+ "checks": {
+  "sym_verify (exact, sympy)": {
+   "n_pass": 24,
+   "n_total": 24
+  },
+  "adv_search (numerical, Nelder-Mead, 10 spectra x K in {3,4,5,6,8}, 8 starts each)": {
+   "n_tasks": 50,
+   "max_ratio_fine": 1.000000251202618,
+   "argmax": [
+    "D0_s3_0.5",
+    5
+   ],
+   "max_ratio_fib": 1.0000874999999998,
+   "per_spectrum_max_fine": {
+    "D0_s3_0.05": 0.9999931568632787,
+    "D0_s3_0.2": 0.9999999955002388,
+    "D0_s3_0.5": 1.000000251202618,
+    "vertex_5x8": 0.5937436155625991,
+    "vertex_4x11": 0.6249987532720093,
+    "in_i_a": 0.7637661845507996,
+    "in_i_b": 0.8628470865345315,
+    "in_i_c": 0.6768314011392924,
+    "out_i_a": 0.9714283582473212,
+    "s2eqs3": 0.9405362890432798
+   }
+  },
+  "precise_recheck (adaptive quadrature of best frames)": {
+   "n": 17,
+   "max_ratio_quad_minus_1": -3.5729152969565803e-10,
+   "max_ratio_mer200k_minus_1": -4.499761230292165e-09
+  },
+  "adv_search2 (numerical, Powell, random spectra)": {
+   "n_spectra": 67,
+   "max_ratio_quad": 0.9995715760626773,
+   "max_ratio_quad_in_i": 0.9995715760626773,
+   "seconds": 546.8440339565277
+  },
+  "step_check (numerical, each proof step on 302 frames)": {
+   "n_frames": 302,
+   "S1_min": 9.910723597350568e-08,
+   "S2_min_d_on_B": 0,
+   "S2_max_budget_violation": 2.220446049250313e-15,
+   "S3_min_margin": -8.881784197001252e-16,
+   "S4_min_margin": -8.377692110705937e-05,
+   "S5_min_margin": 0.0,
+   "S6_max_ratio_meridian": 0.9999999955002389,
+   "n_nonempty_bad": 237,
+   "lattice_N": 300000
+  },
+  "multi_input (numerical, 40 cases just outside T5)": {
+   "n_cases": 40,
+   "n_success": 40,
+   "min_born_prob": 0.0051978156443415365,
+   "max_union_bad": 0.622645,
+   "max_single_ratio": 1.0000179012672594
+  },
+  "artifact_check (rotated E' at Delta=0: ratio exactly 1 by quadrature)": {
+   "max_ratio_quad": 1.0000000000000038,
+   "max_ratio_meridian_4000": 1.0000000000000009
+  },
+  "region_scan (numerical)": {
+   "5x8": {
+    "k": 5,
+    "grid_min_s3_over_s1": 0.105375,
+    "claimed_inf": 0.10526315789473684,
+    "grid_min_g3_TrG1": 0.006129052436810407,
+    "grid_argmin_Delta_s3": [
+     0.10525,
+     0.105375
+    ],
+    "boundary_min_g3_TrG1": 0.00611748113007122,
+    "boundary_argmin_Delta_s3": [
+     0.10525000000000001,
+     0.10527486912784215
+    ],
+    "vertex_g3_TrG1": 0.006116207951070336,
+    "implications_sampled": {
+     "T1 s1<m s3": true,
+     "T2 s1<2k s3": true,
+     "T3 2s1<m(D+s3)": true,
+     "T4 s1<k(D+s3)": true,
+     "T6": true,
+     "n_samples_in_region": 191602,
+     "min_s3_over_s1_sampled": 0.10642070048265151
+    }
+   },
+   "6x7": {
+    "k": 6,
+    "grid_min_s3_over_s1": 0.08712500000000001,
+    "claimed_inf": 0.08695652173913043,
+    "grid_min_g3_TrG1": 0.004122306377677017,
+    "grid_argmin_Delta_s3": [
+     0.08687500000000001,
+     0.08712500000000001
+    ],
+    "boundary_min_g3_TrG1": 0.0041073077506745565,
+    "boundary_argmin_Delta_s3": [
+     0.08695,
+     0.08696245487729853
+    ],
+    "vertex_g3_TrG1": 0.004106776180698151,
+    "implications_sampled": {
+     "T1 s1<m s3": true,
+     "T2 s1<2k s3": true,
+     "T3 2s1<m(D+s3)": true,
+     "T4 s1<k(D+s3)": true,
+     "T6": true,
+     "n_samples_in_region": 194009,
+     "min_s3_over_s1_sampled": 0.08780455730356185
+    }
+   },
+   "4x11": {
+    "k": 4,
+    "grid_min_s3_over_s1": 0.1335,
+    "claimed_inf": 0.13333333333333333,
+    "grid_min_g3_TrG1": 0.0100743166151715,
+    "grid_argmin_Delta_s3": [
+     0.13325,
+     0.1335
+    ],
+    "boundary_min_g3_TrG1": 0.0100512381351911,
+    "boundary_argmin_Delta_s3": [
+     0.133325,
+     0.1333404958767649
+    ],
+    "vertex_g3_TrG1": 0.010050251256281407,
+    "implications_sampled": {
+     "T1 s1<m s3": true,
+     "T2 s1<2k s3": true,
+     "T3 2s1<m(D+s3)": true,
+     "T4 s1<k(D+s3)": true,
+     "T6": true,
+     "n_samples_in_region": 186928,
+     "min_s3_over_s1_sampled": 0.13470664507499208
+    }
+   },
+   "4x10": {
+    "k": 4,
+    "grid_min_s3_over_s1": 0.1335,
+    "claimed_inf": 0.13333333333333333,
+    "grid_min_g3_TrG1": 0.0100743166151715,
+    "grid_argmin_Delta_s3": [
+     0.13325,
+     0.1335
+    ],
+    "boundary_min_g3_TrG1": 0.0100512381351911,
+    "boundary_argmin_Delta_s3": [
+     0.133325,
+     0.1333404958767649
+    ],
+    "vertex_g3_TrG1": 0.010050251256281407,
+    "implications_sampled": {
+     "T1 s1<m s3": true,
+     "T2 s1<2k s3": true,
+     "T3 2s1<m(D+s3)": true,
+     "T4 s1<k(D+s3)": true,
+     "T6": true,
+     "n_samples_in_region": 186729,
+     "min_s3_over_s1_sampled": 0.13407737991688617
+    }
+   }
+  },
+  "track_symbolic_checks_reproduced": "ran a scratch copy of the track symbolic_checks.py: all 33 checks passed (logs/track_symbolic_repro.log); reproducibility only, not used as evidence"
+ },
+ "notes": [
+  "S4 lattice margins down to -8.4e-5 occur only for band-shaped bad sets where the slack bathtub is an equality; they are lattice (N=300000) discretization error. Final per-input ratios were re-evaluated with exact-in-z roots and adaptive quadrature in phi: max ratio - 1 = -3.6e-10 (Delta=0, tight case).",
+  "Coarse phi grids (nphi=600-20000) produced ratios up to 1.0042 (optimizer exploiting the grid) and 1.00000025; adaptive quadrature shows these are artifacts.",
+  "Numerical checks cannot prove the bound; the exact status rests on the analytic proof, which was re-derived step by step and whose algebra was re-checked symbolically.",
+  "T5 is a necessary condition only; at Delta>0 it is not tight (best frames found reach 59% of b5 at the 5x8 vertex, 62.5% at 4x11, matching the track)."
+ ]
+}

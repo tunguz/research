@@ -1,0 +1,66 @@
+{
+ "X1_symbolic": {
+  "frame_resolves_D": true,
+  "povm_resolves_identity": true,
+  "all_c_equal_t": true,
+  "pair_inner_minus_floor": "0",
+  "floor_expr": "(s1 - s2 - s3)/(s1 + s2 + s3)",
+  "born_minus_w2floor2": "0",
+  "dg_dc": "(-sqrt(c)*sqrt((c - 1)*(d - 1)) + sqrt(d)*(c - 1))/(2*sqrt(c)*(c - 1))",
+  "g_tt_minus_floor": "0",
+  "track_spectra": {
+   "[6/5, 3/5, 2/5]": {
+    "floor": "1/11",
+    "floor_float": 0.09090909090909091,
+    "pair_inner": "1/11"
+   },
+   "[3, 1, 1]": {
+    "floor": "1/5",
+    "floor_float": 0.2,
+    "pair_inner": "1/5"
+   },
+   "[1001/1000, 1/2, 1/2]": {
+    "floor": "1/2001",
+    "floor_float": 0.0004997501249375312,
+    "pair_inner": "1/2001"
+   },
+   "[2, 9/10, 1/10]": {
+    "floor": "1/3",
+    "floor_float": 0.3333333333333333,
+    "pair_inner": "1/3"
+   }
+  },
+  "track_B1_example": {
+   "resolves_diag211": true,
+   "naive_pair_inner": 0
+  }
+ },
+ "X2_tied": {
+  "families": 200,
+  "frames": 1822,
+  "naive_failures": 200,
+  "tiebreak_failures": 0,
+  "min_sq_overlap_selected": 0.0019230769230769232,
+  "resolve_failures": 0,
+  "tied_pairs_checked": 430184,
+  "zero_iff_opposite_violations": 0,
+  "kinds": {
+   "tied": 1822
+  }
+ },
+ "X2_mixed": {
+  "families": 100,
+  "frames": 647,
+  "naive_failures": 90,
+  "tiebreak_failures": 0,
+  "min_sq_overlap_selected": 0.005128205128205128,
+  "resolve_failures": 0,
+  "tied_pairs_checked": 27568,
+  "zero_iff_opposite_violations": 0,
+  "kinds": {
+   "tied": 346,
+   "strict": 301
+  }
+ },
+ "seconds": 16.147336959838867
+}

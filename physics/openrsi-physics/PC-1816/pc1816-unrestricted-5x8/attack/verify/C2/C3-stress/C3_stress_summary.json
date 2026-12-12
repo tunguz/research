@@ -1,0 +1,249 @@
+{
+ "claim": "C3 (track C2): 5x8 at G=I, 1,928 untested five-basis configurations ruled out; family coverage",
+ "coverage": {
+  "e57": {
+   "group_size": 432,
+   "orbits_union_find": 150,
+   "reps_file": 150,
+   "orbits_ruled_out": 150,
+   "n_orbits_missing": 0,
+   "near_misses": 12,
+   "near_in_earlier_ok": 12,
+   "jobs_for_lib": 138
+  },
+  "real2": {
+   "group_size": 24,
+   "orbits_union_find": 2928,
+   "reps_file": 2928,
+   "orbits_ruled_out": 2928,
+   "n_orbits_missing": 0,
+   "near_misses": 1542,
+   "near_in_earlier_ok": 1540,
+   "jobs_for_lib": 1388
+  },
+  "gauss2": {
+   "near_misses": 475,
+   "near_ruled_out": 475,
+   "near_in_earlier_ok": 73,
+   "jobs_for_lib": 402
+  },
+  "u12": {
+   "near_misses": 17,
+   "near_ruled_out": 17,
+   "near_in_earlier_ok": 17,
+   "jobs_for_lib": 0
+  }
+ },
+ "earlier_results": {
+  "earlier_records": 1642,
+  "earlier_distinct_configs": 1642,
+  "earlier_ok_lb_gt_8": 1642,
+  "earlier_by_lib": {
+   "e57": 12,
+   "u12": 17,
+   "gauss2": 73,
+   "real2": 1540
+  }
+ },
+ "jobs": {
+  "jobs": 1928,
+  "jobs_distinct": 1928,
+  "jobs_with_result_gt_8": 1928,
+  "jobs_flagged_dead": 1923,
+  "jobs_flagged_dead_with_exact_cert": 1923,
+  "jobs_overlapping_earlier": []
+ },
+ "exact_certificates_independent": {
+  "records": 1923,
+  "verified": 1923,
+  "failed": [],
+  "not_in_jobs": 0,
+  "by_lib": {
+   "e57": 133,
+   "gauss2": 402,
+   "real2": 1388
+  },
+  "word_ray_patterns": {
+   "distinct rays in certified word -> count": {
+    "2": 16,
+    "3": 190,
+    "4": 808,
+    "5": 909
+   }
+  }
+ },
+ "verifier_negative_controls": {
+  "cabello_word_cert_pairs_tested": 32319,
+  "cabello_accepted (must be 0)": 0,
+  "trace_shifted_accepted (must be 0)": 0,
+  "random_other_word_accepted": 0,
+  "random_other_word_tested": 300
+ },
+ "positive_controls_track_pipeline": [
+  [
+   "e57",
+   [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   9.0,
+   0,
+   9.0,
+   false
+  ],
+  [
+   "real2",
+   [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   10.5,
+   0,
+   11.0,
+   false
+  ],
+  [
+   "u12",
+   [
+    0,
+    19,
+    25,
+    47,
+    53
+   ],
+   9.0,
+   0,
+   9.0,
+   false
+  ]
+ ],
+ "robust_oracle_reruns (tol 1e-4 distance, failures=feasible)": [
+  [
+   "e57",
+   [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   19.0,
+   "converged",
+   0
+  ],
+  [
+   "e57",
+   [
+    0,
+    10,
+    11,
+    12,
+    16
+   ],
+   21.0,
+   "converged",
+   0
+  ],
+  [
+   "e57",
+   [
+    1,
+    10,
+    13,
+    16,
+    19
+   ],
+   23.0,
+   "converged",
+   0
+  ],
+  [
+   "e57",
+   [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   8.000000000000002,
+   "iter-cap",
+   0
+  ],
+  [
+   "e57",
+   [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   12.0,
+   "converged",
+   0
+  ],
+  [
+   "real2",
+   [
+    0,
+    1,
+    4,
+    14,
+    21
+   ],
+   8.333333333333334,
+   "stopped-lb>8",
+   8
+  ],
+  [
+   "gauss2",
+   [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   14.0,
+   "stopped-lb>8",
+   6
+  ]
+ ],
+ "robust_oracle_track_subset_replication": [
+  [
+   "e57",
+   [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   [
+    [
+     150,
+     10.0,
+     15.0,
+     70.0
+    ],
+    [
+     243,
+     12.0,
+     12.0,
+     99.5
+    ]
+   ]
+  ]
+ ],
+ "notes": [
+  "robust full-word CG on e57 [0,10,11,12,14] stalled at LP 16 / W 2 (Farley 8.0, not >8) for 64 iterations (degenerate duals); the track's own subset mu (U=150, seed 11) gives 10.0 under the robust oracle and U=243 converges to 12.0",
+  "C2 summary breakdown double counts the 2 real2 node-limit configurations: 402+2+133+1388=1925 != 1923; correct: 402 gauss2 + 133 e57 + 1388 real2 (1386 outside near-miss list + 2 node-limit near-misses)"
+ ]
+}

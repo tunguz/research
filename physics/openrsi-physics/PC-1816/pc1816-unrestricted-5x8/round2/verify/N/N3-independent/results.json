@@ -1,0 +1,145 @@
+{
+ "claim_id": "N3",
+ "config": {
+  "lib": "e57",
+  "idx": [
+   10,
+   11,
+   12,
+   14,
+   16,
+   19
+  ],
+  "n_words": 729,
+  "built_by": "geom.py, exact arithmetic in Q(sqrt(-3)); ray/basis order matches search/library_sweep.py; word list identical to the track file",
+  "n_special_lines_all_pairs": 108,
+  "line_profiles": {
+   "(1,1) in two settings": 81,
+   "Alice rays themselves (2 rays of own basis, nothing else)": 18,
+   "(1,1,1,1) in four settings": 9
+  }
+ },
+ "W_equals_I3": {
+  "verdict": "CONFIRMED, upgraded to EXACT",
+  "I3_in_W": {
+   "label": "exact",
+   "n_words_line_decomposition_exact": 711,
+   "n_hard_words_exact_5term_decomposition": 18,
+   "all_729_words_excludable_at_I": true,
+   "note": "18 hard words (exactly the track singleton columns) need non-special vectors of a^perp; I lies on the boundary of their cones K(w)"
+  },
+  "W_subset_I3": {
+   "label": "exact",
+   "method": "normal cone of K(w) at I for each of the 18 hard words is one ray Y_w (exact); Y_w in K(w)* checked by exact 2x2 minors; the 18 Y_w have exact rank 8 and an exact strictly positive combination summing to 0 (min coeff 137362587/5000000000)",
+   "result": true
+  },
+  "numerical_crosschecks": {
+   "full_W_cvxpy_psd_clarabel_max_abs_support_28_dirs": 7.963646014275377e-10,
+   "W_hard18_clarabel_max_abs_support": 5.024452298663107e-09,
+   "W_hard18_scs_max_abs_support": 2.0039805925797793e-10,
+   "note": "SCS run on the full 729-word model was stopped by me for CPU (not completed)"
+  },
+  "standalone_exact": true
+ },
+ "cover_at_I": {
+  "verdict": "CONFIRMED: fractional POVM cover at I = 43.5 (upper bound exact, lower bound numerical)",
+  "upper_bound_exact": {
+   "n_track_columns": 495,
+   "n_columns_exactly_feasible": 495,
+   "master_lp_exact_vertex_sum": "87/2",
+   "exact_nonneg": true,
+   "exact_cover_all_words": true,
+   "max_column_size": 144,
+   "standalone_exact_vertex": true
+  },
+  "lower_bound_numerical": {
+   "method": "own pairwise compatibility (line LP / polyhedral outer-approximation LP / Clarabel SDP residual) + clique branch and bound with conic tests on every node of size >= 3 (clique_bb2.py)",
+   "n_support_words": 147,
+   "pair_stats": {
+    "feas": 2982,
+    "infeas": 7749,
+    "amb": 0
+   },
+   "ambiguous_pairs": 0,
+   "max_weight_feasible_set": 1.0000000000010063,
+   "heavier_than_1_found": false,
+   "nodes": 653,
+   "set_conic_tests": 490,
+   "sum_mu": 43.49999999995499,
+   "verdict_margins": {
+    "infeasible_pairs_decided_by_outer_approximation_LP": 7749,
+    "min_outer_LP_L1_residual_of_infeasible_pairs": 0.0031,
+    "feasible_pairs_by_line_LP": 2586,
+    "feasible_pairs_by_SDP_residual_le_1.15e-8_treated_feasible(conservative)": 396,
+    "ambiguous": 0,
+    "note": "every infeasibility verdict comes from a valid relaxation with a large residual; borderline sets are counted feasible, which can only raise the max weight found"
+   }
+  },
+  "exact_integer_lower_bound": {
+   "label": "exact",
+   "n_words": 21,
+   "all_pairs_certified_not_coexcludable": true,
+   "n_pairs": 210,
+   "min_margin": 0.3375846993093457,
+   "consequence": "every cover at G=I needs >= 21 Bob settings (integer and fractional)",
+   "standalone_exact": true
+  }
+ },
+ "conclusion_no_6x7_any_state": "CONFIRMED, EXACT within the model: W = {I/3} (exact) and >= 21 settings needed at I (exact)",
+ "process_log": {
+  "milp_price.py": "MILP max-weight pricing (HiGHS, outer-approximated planes) killed after ~6 CPU-min without finishing round 1; no result used",
+  "clique_bb.py (v1)": "reported pairs with weight up to 1.177 because 780 pairs were classified ambiguous and treated as compatible; re-checked: those pairs have conic residual 0.027-0.048 (Clarabel and SCS agree) and outer-LP residual 0.027-0.041, i.e. clearly infeasible; superseded by clique_bb2.py (0 ambiguous)",
+  "w_check.py": "SCS pass on full model stopped by me (CPU); Clarabel pass completed"
+ },
+ "label_summary": {
+  "W={I/3}": "exact",
+  "cover<=43.5": "exact",
+  "cover>=43.5": "numerical",
+  "cover>=21 (integer)": "exact",
+  "no 6x7 at any state": "exact (within the steered-basis model)"
+ },
+ "standalone_exact_verifier": {
+  "script": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/verify_exact.py",
+  "python": "/usr/bin/python3 -I (standard library only, Fractions, no floats)",
+  "result": {
+   "A_I3_in_W": true,
+   "B_W_subset_I3": true,
+   "C_21_pairwise_incompatible": true,
+   "D_master_vertex_valid_sum_87_2": true,
+   "all": true
+  },
+  "runtime_s": 3.0,
+  "checks": "A: I/3 in W (729 exact decompositions); B: W subset {I/3} (18 exact normal functionals, rank 8, positive combination 0); C: 21 words pairwise not co-excludable at I (210 exact separators); D: master LP vertex >= 0, covers all words, sum 87/2"
+ },
+ "files": [
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/clique2_track_mu.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/clique2_track_mu_pairs.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/clique_bb.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/clique_bb2.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/clique_track_mu.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/geom.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/hard_words_exact.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/hard_words_exact.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/input_unresolved_cg2.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/master_exact.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/master_exact.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/milp_price.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/pair_exact.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/pair_exact.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/primal_check.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/primal_check.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/primal_exact.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/primal_exact.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/verify_exact.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/verify_exact.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/w_check.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/w_check_full.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/w_exact.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/w_exact.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/w_hard.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/w_hard.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/words_at_I.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/words_at_I.py"
+ ],
+ "wall_time_used_min": 30
+}

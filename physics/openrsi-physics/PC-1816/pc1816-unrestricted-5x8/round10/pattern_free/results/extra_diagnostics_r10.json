@@ -1,0 +1,20 @@
+{
+  "kind": "extra_landscape_diagnostics_r10",
+  "local_min_curvature": [
+    {"name": "4x12_m8", "f0": 4.3815333839e-04, "l_mm_sum": 2.4959783848e-02, "l_mm_max": 4.0249767162e-03, "uncov9": 81, "gnorm": 3.749622e-09, "n_dirs": 200, "n_desc_1e4": 0, "n_neg_curv": 0, "min_curv": 4.483453e-03, "max_curv": 3.016287e-02, "min_df": 2.241525e-11},
+    {"name": "5x9_m8", "f0": 2.4032551634e-04, "l_mm_sum": 4.4427033588e-02, "l_mm_max": 5.9048733220e-03, "uncov9": 243, "gnorm": 9.507776e-10, "n_dirs": 200, "n_desc_1e4": 0, "n_neg_curv": 0, "min_curv": 5.421497e-03, "max_curv": 3.084043e-02, "min_df": 2.710256e-11},
+    {"name": "7x7_real_m8", "f0": 6.7890036559e-05, "l_mm_sum": 1.1693621403e-01, "l_mm_max": 1.1686041227e-02, "uncov9": 2187, "gnorm": 1.352033e-09, "n_dirs": 200, "n_desc_1e4": 0, "n_neg_curv": 0, "min_curv": 5.357214e-03, "max_curv": 4.441931e-02, "min_df": 2.675489e-11}
+  ],
+  "l_poly_underflow": [
+    {"name": "4x12", "n_samples": 20, "avg_log10_L_poly": -38.7742, "max_L_poly": 2.578546e-38},
+    {"name": "5x9", "n_samples": 20, "avg_log10_L_poly": -33.6172, "max_L_poly": 1.204056e-31},
+    {"name": "7x7_mix", "n_samples": 20, "avg_log10_L_poly": -37.8472, "max_L_poly": 1.013523e-36}
+  ],
+  "single_party_anti_collapse": [
+    {"bench": "cabello_5x9", "mode": "bob_random_alice_exact", "trials": 32, "success": 0, "best_mm_sum": 4.2278297033e-01, "min_uncov9": 105},
+    {"bench": "cabello_5x9", "mode": "alice_random_bob_exact", "trials": 32, "success": 3, "best_mm_sum": 1.2320972333e-26, "min_uncov9": 0},
+    {"bench": "titov_4x12", "mode": "bob_random_alice_exact", "trials": 32, "success": 3, "best_mm_sum": 7.9954748885e-25, "min_uncov9": 0},
+    {"bench": "titov_4x12", "mode": "alice_random_bob_exact", "trials": 32, "success": 18, "best_mm_sum": 1.5533112676e-29, "min_uncov9": 0}
+  ],
+  "higher_rank_povm_note": "Any rank-r effect F_{y,b} = sum_{t=1}^r |v_t><v_t| has P(a,b|x,y) = sum_t |<u_{x,a}|M|v_t>|^2 >= |<u_{x,a}|M|v_1>|^2, reducing effect nullspace dimension from 2D (rank 1) to <=1D (rank 2) or 0D (rank 3). Refining every higher-rank effect into its spectral rank-1 components yields a rank-1 POVM (of outcome count <=3k) whose zero-error game strictly dominates the original (consistent with RESULTS.md sec. 1)."
+}

@@ -1,0 +1,105 @@
+{
+ "claim_id": "F2-6",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high (transcription and reproducibility); claim is a negative search, so only its accuracy can be checked"
+ },
+ "label": "numerical (re-pricing with the track oracle; independent cvxpy feasibility checks); log/JSON audit",
+ "log_audit": {
+  "stopped_run_best_farley_lb": {
+   "bcs0.22": 5.7000738774,
+   "bcs0.25": 4.8026533997,
+   "bcs0.3": 5.2560299819,
+   "whole_s2": 5.079099142,
+   "upper2": 4.8951048951,
+   "upcore1": 5.8897485493,
+   "up2core": 4.6083333333
+  },
+  "all_match_claim": true,
+  "restricted_master_in_every_stopped_run": 7.0,
+  "checkpoint_consistency": "sum(mu)=7 and sum(mu)/best_cap = best_lb for all 10 checkpoints",
+  "iterations_completed": {
+   "bcs0.22": "3 pricing rounds, 1800 s",
+   "bcs0.25": "2 rounds, 602 s",
+   "bcs0.3": "3 rounds, 2260 s",
+   "whole_s2": "3 rounds, 2375 s",
+   "upper2": "4 rounds, 296 s",
+   "upcore1": "11 rounds, 727 s",
+   "up2core": "1 round (55.8 s), then ~14 min without finishing round 2"
+  },
+  "rim_pieces": "piece_rim2.log, piece_rimlow.log, piece_up2rim.log (and piece_side_d002.log) contain only the header line: no pricing round completed, no Farley bound exists; rim2/up2rim headers at 07:28:48, up2core (started together) stopped 07:43",
+  "cliquetree_t2": "28 nodes in log, 11 closed (compatible_pairs 0), branching by depth 16/12/11/4/5/8/9/6/0 matches summary; run stopped manually, no final record; ~1e5 is an extrapolation",
+  "clique_region": "clique_side_d002 size 6, clique_top_d002 size 3 (found=false): best found by a randomized heuristic (6 rounds, random pools of 200 of 2187 words, region graph restricted to vertices of large fixed-G cliques), default 504-cut file, not proven maxima"
+ },
+ "reproductions_cold_cache": {
+  "upcore1": {
+   "price_best": 1.1885057471264364,
+   "price_upper": 1.1885057471264364,
+   "exact": true,
+   "nodes": 507,
+   "farley": 5.88974854932302,
+   "logged": 5.88974854932302
+  },
+  "bcs0.22": {
+   "price_best": 1.2280542586919585,
+   "price_upper": 1.2280542586919585,
+   "exact": true,
+   "nodes": 9417,
+   "farley": 5.7000738774001185,
+   "logged": 5.7000738774001185
+  },
+  "whole_s2_budget2500": {
+   "closure_weight_of_best_set": 1.378197157478925,
+   "logged_cap": 1.378197157478925
+  }
+ },
+ "independent_binding_set_checks": {
+  "method": "rays rebuilt from definition (all 7 bases match), 90 special lines rebuilt, C(T) rebuilt in cvxpy; witness checked against 552 float cuts, extra half-spaces, ball, PSD",
+  "upcore1": {
+   "words": 7,
+   "mu_T": 1.1885057471264364,
+   "witness_inside_piece": true,
+   "dist_to_C_T": -3.5e-12
+  },
+  "bcs0.22": {
+   "words": 8,
+   "mu_T": 1.2280542586919587,
+   "witness_dist_3G_minus_I": 0.2197,
+   "dist_to_C_T": -1.2e-13
+  },
+  "whole_s2": {
+   "words": 36,
+   "mu_T": 1.378197157478925,
+   "witness_dist_3G_minus_I": 0.2274,
+   "dist_to_C_T": -1.9e-12
+  },
+  "meaning": "for these stored duals the Farley bound genuinely cannot exceed 5.89 / 5.70 / 5.08 (binding sets are real, not oracle artefacts)"
+ },
+ "piece_geometry_check": "rim_check.json: all band pieces non-empty in W' (552 cuts + PSD); rim2/rimlow reach ||3G-I||_F >= 0.278 and up2rim >= 0.309 (beyond the certified ball r = 0.2), so the unevaluated rim pieces are not vacuous",
+ "positive_controls": {
+  "fourier7_fixed_I3_F2_code": 7.0,
+  "fourier7_region_ball_1e-4": 7.0,
+  "cabello5x9_fixed_I_povm_check": 9.0
+ },
+ "files": [
+  "reprice.py",
+  "reprice_upcore1_firstpass.json",
+  "reprice_bcs0.22.json",
+  "reprice_whole_s2_b2500.json",
+  "indep_bestset.py",
+  "indep_bestset_upcore1_firstpass.json",
+  "indep_bestset_bcs0.22.json",
+  "indep_bestset_whole_s2_b2500.json",
+  "rim_check.py",
+  "rim_check.json",
+  "controls.py",
+  "controls_both.json",
+  "*.log"
+ ],
+ "notes": [
+  "reprice_upcore1_firstpass.json: fields best_set_words_with_mu / best_set_mu_weight were computed with a wrong word-set rule (fixed afterwards in reprice.py); the price, bound, E mask and witness in that file are correct, and indep_bestset_upcore1_firstpass.json recomputes T correctly (7 words, mu(T) = 1.1885).",
+  "All runs used 1 process each, at most 2 at a time; no files written outside this folder.",
+  "Not checked: whether better duals could push any piece above 6 (the claim is only about what the stopped runs reached)."
+ ]
+}

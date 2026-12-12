@@ -1,0 +1,284 @@
+{
+ "claim_id": "C1",
+ "track": "F3",
+ "claim": "mubF6_s5:000|001|002|004|010 (std basis + diag(z^e)F, e=000,001,002,004,010, z=exp(i pi/3)) needs >= 12 Bob settings at G = I with arbitrary Bob POVMs; exceeds T(6)=7",
+ "verdict": "CONFIRMED (exact)",
+ "refuted": false,
+ "overstated": false,
+ "checks": {
+  "logic_rederived": "T excludable by one POVM at G=I iff I in C(T) (rank-one refinement; v hitting all of T lies in a finite union of special lines conj(a x b) over ALL non-parallel ray pairs and planes a^perp with a in every word); closure of T cap supp(mu) is a heavy closed set; separator Z (tr Z<0, >=0 on lines, PSD on planes) excludes I; monotone in K. Conjugation (a=conj(u), z vs conj z) is irrelevant at G=I.",
+  "config_from_claim_statement": "rays built from z^{e_j} w^{jk} exactly in Z[i,sqrt3]; match the certificate ray list and order (so word indices in mu refer to the claimed configuration); 18 pairwise non-parallel rays",
+  "independent_exact_verifier": "indep_verify_c1.py (stdlib, integer arithmetic in Z[i,sqrt3], own representation, own enumeration)",
+  "track_certificate": {
+   "claim": "C1: mubF6_s5:000|001|002|004|010 needs >= 12 Bob settings at G = I",
+   "certificate_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/family/data/t1_exact_cert.json",
+   "ray_order_matches_claim": true,
+   "n_lines": 78,
+   "n_planes": 18,
+   "support": 30,
+   "mu_total": "12",
+   "heavy_closed_sets": 95815,
+   "minimal_heavy_closed_sets": 1356,
+   "certificates_in_file": 1356,
+   "separators_verified": 1356,
+   "separators_failed": 0,
+   "failures_sample": [],
+   "minimal_sets_without_verified_separator": 0,
+   "heavy_sets_not_containing_a_verified_set": 0,
+   "verified_sets_not_heavy_closed": 0,
+   "conclusion": "EXACT: every one-setting excludable word set has mu <= 1; >= 12 settings",
+   "time_s": 1.3
+  },
+  "own_certificate_SCS": {
+   "summary": {
+    "minimal_sets": 1356,
+    "separators_found": 1356,
+    "failed": 0,
+    "E_lines_min_max_mean": [
+     6,
+     45,
+     17.134955752212388
+    ],
+    "E_planes_min_max_mean": [
+     0,
+     5,
+     0.5294985250737463
+    ],
+    "n_sets_with_empty_E": 0,
+    "margin_min": 0.9999999957116138,
+    "den_max": 4,
+    "time_s": 27.5
+   },
+   "exact_check": {
+    "claim": "C1: mubF6_s5:000|001|002|004|010 needs >= 12 Bob settings at G = I",
+    "certificate_file": "my_cert.json",
+    "ray_order_matches_claim": true,
+    "n_lines": 78,
+    "n_planes": 18,
+    "support": 30,
+    "mu_total": "12",
+    "heavy_closed_sets": 95815,
+    "minimal_heavy_closed_sets": 1356,
+    "certificates_in_file": 1356,
+    "separators_verified": 1356,
+    "separators_failed": 0,
+    "failures_sample": [],
+    "minimal_sets_without_verified_separator": 0,
+    "heavy_sets_not_containing_a_verified_set": 0,
+    "verified_sets_not_heavy_closed": 0,
+    "conclusion": "EXACT: every one-setting excludable word set has mu <= 1; >= 12 settings",
+    "time_s": 1.2
+   },
+   "note": "first SCS run with Frobenius bound 10 at trace -1 missed 23 sets (separators need ||Z||_F ~35-52 at trace -1, as the track Z show); with bound 500 all 1356 found, entries with denominator <= 4, max |entry| 991/4"
+  },
+  "constraint_stats": {
+   "minimal_sets": 1356,
+   "line_constraints_checked_per_certificate_total": 23235,
+   "plane_constraints_checked_total": 718,
+   "minimal_sets_with_a_plane_in_E": 496,
+   "weights_numerators_sorted": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    12,
+    9,
+    9,
+    9,
+    9,
+    8,
+    7,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "mutation_controls": [
+   {
+    "mutation": "drop_middle_certificate",
+    "rejected": true,
+    "first_failure_reason": null,
+    "expected_reason": null,
+    "reason_ok": true
+   },
+   {
+    "mutation": "negate_Z_of_certificate_7",
+    "rejected": true,
+    "first_failure_reason": "trace >= 0",
+    "expected_reason": "trace >= 0",
+    "reason_ok": true
+   },
+   {
+    "mutation": "break_line_0_in_certificate_0",
+    "rejected": true,
+    "first_failure_reason": "line negative",
+    "expected_reason": "line negative",
+    "reason_ok": true
+   },
+   {
+    "mutation": "break_plane_0_in_certificate_0_(E has lines too)",
+    "rejected": true,
+    "first_failure_reason": "line negative",
+    "expected_reason": null,
+    "reason_ok": true
+   },
+   {
+    "mutation": "mu_total_217",
+    "rejected": true,
+    "first_failure_reason": null,
+    "expected_reason": null,
+    "reason_ok": true
+   }
+  ],
+  "plane_controls": {
+   "unit_tests": [
+    {
+     "test": "diag(-5,1,1) on e0^perp is PSD",
+     "got": true,
+     "expected": true,
+     "ok": true
+    },
+    {
+     "test": "diag(1,-1,1) on e0^perp not PSD",
+     "got": false,
+     "expected": false,
+     "ok": true
+    },
+    {
+     "test": "diag(1,1,-1) on e0^perp not PSD",
+     "got": false,
+     "expected": false,
+     "ok": true
+    },
+    {
+     "test": "diag(9,0,0) on e0^perp is PSD (zero block)",
+     "got": true,
+     "expected": true,
+     "ok": true
+    },
+    {
+     "test": "rank-one along f is PSD on f^perp",
+     "got": true,
+     "expected": true,
+     "ok": true
+    },
+    {
+     "test": "J - 2I is not PSD on f^perp",
+     "got": false,
+     "expected": false,
+     "ok": true
+    }
+   ],
+   "plane_mutations": [
+    {
+     "certificate": 0,
+     "set": [
+      3,
+      18
+     ],
+     "plane": 0,
+     "lambda_min_block": 1.0600966616294791,
+     "rejected": true,
+     "first_failure_reason": "plane not PSD"
+    },
+    {
+     "certificate": 1,
+     "set": [
+      3,
+      79
+     ],
+     "plane": 0,
+     "lambda_min_block": 6.914773800366746,
+     "rejected": true,
+     "first_failure_reason": "plane not PSD"
+    },
+    {
+     "certificate": 2,
+     "set": [
+      3,
+      113
+     ],
+     "plane": 0,
+     "lambda_min_block": 8.610024843258216,
+     "rejected": true,
+     "first_failure_reason": "plane not PSD"
+    },
+    {
+     "certificate": 3,
+     "set": [
+      3,
+      157
+     ],
+     "plane": 0,
+     "lambda_min_block": 1.6715728752538088,
+     "rejected": true,
+     "first_failure_reason": "line negative"
+    },
+    {
+     "certificate": 4,
+     "set": [
+      18,
+      157
+     ],
+     "plane": 0,
+     "lambda_min_block": 6.156764242648671,
+     "rejected": true,
+     "first_failure_reason": "plane not PSD"
+    },
+    {
+     "certificate": 5,
+     "set": [
+      79,
+      157
+     ],
+     "plane": 0,
+     "lambda_min_block": 10.814975783312423,
+     "rejected": true,
+     "first_failure_reason": "plane not PSD"
+    }
+   ],
+   "all_ok": true,
+   "n_plane_specific_rejections": 5
+  },
+  "projective_consistency": {
+   "all_mutations_rejected": true,
+   "projective_bases_tested": 2345,
+   "max_mu_weight_excluded_by_projective": "1",
+   "max_info(line idx, second vector, |T| over 729 words)": [
+    "line",
+    0,
+    "line",
+    "15",
+    130
+   ],
+   "violations_mu_gt_1": [],
+   "n_violations": 0
+  },
+  "track_verifier_rerun": [
+   "mubF6_s5:000|001|002|004|010: lines 78, planes 18, support 30 words, mu total 12, heavy closed sets 95815 (minimal 1356), separators 1356 verified",
+   "=> every Bob setting excludes words of total weight <= 1 at G = I: at least 12 settings (exact)",
+   "negative: negative controls rejected: 3 of 3"
+  ]
+ },
+ "labels": {
+  "lower bound 12 at G=I": "exact (two independent certificates checked by my standalone exact verifier)",
+  "projective consistency max weight 1": "numerical (floating orthogonality tests, 2345 bases)"
+ },
+ "not_checked": "upper bound 12 (numerical, not part of C1); states other than G = I (not claimed)"
+}

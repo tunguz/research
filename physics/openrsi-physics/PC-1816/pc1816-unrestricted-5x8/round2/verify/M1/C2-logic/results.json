@@ -1,0 +1,90 @@
+{
+ "task": "adversarial verification of track M1 claim C2 (combinatorial closure cannot settle 5+ settings)",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high"
+ },
+ "reproduced_exact": {
+  "label": "exact (SAT models re-evaluated against every clause; witnesses re-checked by independent code)",
+  "sat_reruns": {
+   "P5B3_distinct_L3PM2PJ2": "SAT, 2 witnesses identical to sat_witness_P5B3_d.json (903,698 clauses), 0 clauses violated",
+   "P5B8_distinct_L3PM2PJ2": "SAT, 2 witnesses identical to sat_witness_P5B8_d.json",
+   "P6B7_distinct_L3PM2PJ2": "SAT, witness identical to sat_witness_P6B7_d.json (2,217,052 clauses)",
+   "P7B6_distinct_L3PM2PJ2": "SAT, witness identical to sat_witness_P7B6_d.json (5,745,725 clauses)",
+   "files": [
+    "rerun_sat.py",
+    "rerun_P5B3_d.log",
+    "rerun_P5B8_d.log",
+    "rerun_P6B7_d.log",
+    "rerun_P7B6_d.log"
+   ]
+  },
+  "monotonicity": "graph_sat uses an at-most-B cardinality constraint; closure and lex clauses do not involve B, so SAT for 5x3 implies SAT for every 5xB, B >= 3. Adding an isolated Alice setting satisfies every closure/expansion clause, so SAT also extends to more settings.",
+  "independent_witness_checks": {
+   "coverage": "all 3^P words excluded on every cover and model graph (own T1/T2/T3 implementation)",
+   "groups": "valid (<= B groups, pairs/triangles are edges)",
+   "rules_1_3": "no violation on any witness graph",
+   "B1_closure": "no contradiction at power limits 4, 6, 8, with and without distinct rays; fixpoint after 3-4 rounds (the 60-round cap of saturate() is not the reason); fact counts identical across power limits, so no REL/PROP derivation at any power refutes these graphs",
+   "own_reimplementation": "same rules re-coded independently: no contradiction at power limits 4, 8, 12; identical fact counts",
+   "P5B8_without_distinct_schemas": "B1 closure refutes both covers only with distinct rays (rule distinct_rays), as claimed",
+   "files": [
+    "recheck.py",
+    "recheck.log",
+    "recheck_sat_witness_*.json"
+   ]
+  }
+ },
+ "stronger_closures_full_formula": {
+  "label": "exact SAT results (formula satisfiable; no claim of realizability)",
+  "P5B3_distinct_L3PM2PJ2_expand2": "SAT",
+  "P5B3_distinct_L4PM3PJ3": "SAT",
+  "P5B3_distinct_L4PM3PJ3_expand3": "SAT",
+  "P5B8_distinct_L4PM3PJ3_expand3": "SAT (3 witnesses)",
+  "P6B7_distinct_L4PM3PJ3_expand3": "SAT",
+  "meaning": "the headline (the closure cannot settle 5+ settings) survives larger exponents and track M1's own, disabled, expansion schema"
+ },
+ "counterexample_to_final_sentence": {
+  "label": "exact (hand-checked derivation; replayed with B1's engine and with an independent closure implementation)",
+  "graph": "sat_witness_P5B8_d.json witness 1 (cover graph = model graph, 20 edges), one of the six graphs the claim cites as evidence that the remaining obstruction is non-combinatorial",
+  "argument": "B1's closure (power limit 4, no distinct rays) derives v^*K^3 X1 = 0 and X2^*K^-2 w = 0 for v=(2,0), w=(4,2), X = Alice setting 1. Since sum_i X_i X_i^* = K^-1 and v ~ w, 0 = v^*w = sum_i (v^*K^3 X_i)(X_i^*K^-2 w), so v^*K^3 X0 = 0 or X0^*K^-2 w = 0. Adding either fact, B1's closure ends in positivity: (0,2) ~ K (3,2) together with (3,2)^*K^-2 (0,2) = 0.",
+  "uses_distinct_rays": false,
+  "expansion_identity_numeric_check_max_rel_err": 5.9e-10,
+  "fixed_graph_SAT": "UNSAT with closure CNF L4 PM3 PJ3 + setting expansion E3 + triangle expansion T3 (distinct rays); SAT with the default L3 PM2 PJ2",
+  "files": [
+   "expansion_refute.py",
+   "expansion_refute_P5B8d1.log",
+   "expansion_refute_sat_witness_P5B8_d_1_cover_L4_d0_set1_tri0.json",
+   "explain_refutation.py",
+   "explain_refutation.log",
+   "crosscheck_refutation.py",
+   "crosscheck_refutation.json",
+   "fixed_graph_sat.py",
+   "fixed_graph_results.jsonl"
+  ]
+ },
+ "other_witnesses_under_stronger_rules": {
+  "label": "negative-search (no refutation within the stated rule sets)",
+  "result": "the other 5 witnesses (P5B3 #0, #1; P5B8 #0; P6B7; P7B6; cover and model graphs) survive B1 closure + setting and triangle expansion case splits (with and without distinct rays), and the fixed-graph SAT test with L4 PM3 PJ3 E3 T3 for P=5 and L3 PM2 PJ2 E2 T2 for P=6,7",
+  "negative_control": "the README's combinatorial core (v ~ K^2 E1, v perp E1) is UNSAT in the fixed-graph test, as it should be",
+  "files": [
+   "expansion_refute_all.log",
+   "expansion_refute_all_distinct.log",
+   "fixed_graph_results.jsonl",
+   "control_combinatorial_core.json",
+   "run_fixed.log",
+   "run_fixed67.log"
+  ]
+ },
+ "sample_5x8": {
+  "label": "negative-search / sample (40 models of the default closure CNF, each minimized cover blocked by a plain clause)",
+  "B1_closure_refutes": "0 of 40 (with and without distinct rays)",
+  "B1_plus_expansion_refutes": "1 of 40 (the same graph as witness 1)",
+  "files": [
+   "sample_b1.py",
+   "sample_b1_P5B8.log",
+   "sample_b1_P5B8.json"
+  ]
+ },
+ "corrected_statement": "graph_sat(5,3) + lex + the 12-schema closure CNF (L=3, PM=2, PJ=2, distinct-ray schemas) is satisfiable, so the CNF closure cannot rule out 5xB for any B >= 3 (5x8 included), nor 6x7 or 7x6; it stays satisfiable with L=4, PM=3, PJ=3 plus M1's expansion schema (E=3) for 5x3 and 5x8. On all six cited witness graphs B1's Horn closure finds no contradiction at any power limit, with or without distinct rays. So any proof for these shapes needs reasoning beyond B1's REL/PROP closure. It does not follow that every remaining obstruction is non-combinatorial or algebraic: witness 1 of sat_witness_P5B8_d.json is refuted exactly by B1's closure plus one expansion step through Alice setting 1 (two cases, both closed by positivity, no distinct rays). In a 40-model sample, 39 survive that extension."
+}

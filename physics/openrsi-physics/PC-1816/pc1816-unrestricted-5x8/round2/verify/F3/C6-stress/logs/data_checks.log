@@ -1,0 +1,73 @@
+raw records 365
+distinct (orbit, point, near) keys 353
+keys with duplicates 12 [(('mubF6_s5:000|001|002|010|011', 'I3', False), [9, 9]), (('mubF6_s5:000|001|002|010|013', 'I3', False), [8, 8]), (('mubF6_s5:000|001|002|010|013', 'l8-1_t0.35', False), [19, 19]), (('mubF6_s5:000|001|002|010|013', 'l8-1_t0.70', False), [23, 23]), (('mubF6_s5:000|001|002|010|013', 'l8-1_t0.98', False), [26, 26]), (('mubF6_s5:000|001|002|010|011', 'D210_t0.10', True), [16, 16]), (('mubF6_s5:000|001|002|010|011', 'D210_t0.20', True), [13, 13]), (('mubF6_s5:000|001|002|010|011', 'offdiag_6+1_t0.10', True), [15, 15]), (('mubF6_s5:000|001|002|010|011', 'offdiag_6+1_t0.20', True), [15, 15]), (('mubF6_s5:000|001|002|010|013', 'l8-1_t0.10', True), [21, 21])]
+records not in W: []
+
+I3 records: indep_lb vs round-one values
+mubF6_s6:000|001|002|003|004|010     indep_lb   6  r1 lb 8.25     r1 int_upper 12     ok(<=upper) True
+mubF6_s6:000|001|002|003|004|011     indep_lb   6  r1 lb 7.333333333333333 r1 int_upper 12     ok(<=upper) True
+mubF6_s6:000|001|002|003|010|011     indep_lb   7  r1 lb 15.0     r1 int_upper 15     ok(<=upper) True
+mubF6_s6:000|001|002|003|010|012     indep_lb   9  r1 lb 12.0     r1 int_upper 12     ok(<=upper) True
+mubF6_s6:000|001|002|003|010|013     indep_lb   7  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s6:000|001|002|003|010|014     indep_lb   7  r1 lb 6.428571428571428 r1 int_upper 9      ok(<=upper) True
+mubF6_s6:000|001|002|003|010|015     indep_lb   8  r1 lb 12.0     r1 int_upper 12     ok(<=upper) True
+mubF6_s6:000|001|002|003|012|015     indep_lb   5  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s6:000|001|002|004|010|011     indep_lb   4  r1 lb 6.947368421052632 r1 int_upper 12     ok(<=upper) True
+mubF6_s6:000|001|002|004|010|013     indep_lb   3  r1 lb 6.428571428571422 r1 int_upper 9      ok(<=upper) True
+mubF6_s6:000|001|002|010|011|015     indep_lb   7  r1 lb 15.0     r1 int_upper 15     ok(<=upper) True
+mubF6_s6:000|001|003|004|010|013     indep_lb   5  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s6:000|001|003|004|010|015     indep_lb   6  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s5:000|001|002|003|004         indep_lb   8  r1 lb 10.0     r1 int_upper None   ok(<=upper) True
+mubF6_s5:000|001|002|003|010         indep_lb  12  r1 lb 18.0     r1 int_upper 18     ok(<=upper) True
+mubF6_s5:000|001|002|003|012         indep_lb   8  r1 lb 15.0     r1 int_upper 15     ok(<=upper) True
+mubF6_s5:000|001|002|004|010         indep_lb   7  r1 lb None     r1 int_upper 15     ok(<=upper) True
+mubF6_s5:000|001|002|010|011         indep_lb   9  r1 lb 15.0     r1 int_upper 15     ok(<=upper) True
+mubF6_s5:000|001|002|010|013         indep_lb   8  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s4:000|003|012|015             indep_lb   8  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s4:000|001|010|015             indep_lb  13  r1 lb 15.0     r1 int_upper 15     ok(<=upper) True
+mubF6_s4:000|001|002|010             indep_lb  19  r1 lb 21.0     r1 int_upper 21     ok(<=upper) True
+mubF6_s5:000|001|003|012|015         indep_lb   7  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s5:000|001|003|010|013         indep_lb  10  r1 lb 12.0     r1 int_upper 12     ok(<=upper) True
+mubF6_s5:000|001|002|010|013         indep_lb   8  r1 lb 9.0      r1 int_upper 9      ok(<=upper) True
+mubF6_s5:000|001|002|010|011         indep_lb   9  r1 lb 15.0     r1 int_upper 15     ok(<=upper) True
+
+Tightest t>0 points (margin = best_lb - T(m)):
+margin   0.0 mubF6_s6:000|001|002|004|010|011     D210_t0.10             points2_near.jsonl     indep 6 best 6.0 T 6 eig [0.3364, 0.3364, 0.3273]
+margin   1.0 mubF6_s6:000|001|002|004|010|013     D150_t0.10             points2_near.jsonl     indep 7 best 7.0 T 6 eig [0.34, 0.33, 0.33]
+margin   1.0 mubF6_s6:000|001|002|010|011|015     D210_t0.20             points2_near.jsonl     indep 7 best 7.0 T 6 eig [0.3394, 0.3394, 0.3212]
+margin   2.0 mubF6_s6:000|001|002|003|004|011     D270_t0.10             points2_near.jsonl     indep 8 best 8.0 T 6 eig [0.3392, 0.3304, 0.3304]
+margin   2.0 mubF6_s6:000|001|002|003|010|011     D210_t0.10             points2_near.jsonl     indep 8 best 8.0 T 6 eig [0.3364, 0.3364, 0.3273]
+margin   2.0 mubF6_s6:000|001|002|004|010|013     D150_t0.20             points2_near.jsonl     indep 8 best 8.0 T 6 eig [0.3467, 0.3267, 0.3267]
+margin   2.0 mubF6_s6:000|001|002|010|011|015     D210_t0.10             points2_near.jsonl     indep 8 best 8.0 T 6 eig [0.3364, 0.3364, 0.3273]
+margin   3.0 mubF6_s5:000|001|002|004|010         D210_t0.10             points2_near.jsonl     indep 10 best 10.0 T 7 eig [0.3364, 0.3364, 0.3273]
+margin   3.0 mubF6_s5:000|001|002|004|010         D210_t0.20             points2_near.jsonl     indep 10 best 10.0 T 7 eig [0.3394, 0.3394, 0.3212]
+margin   3.0 mubF6_s6:000|001|002|004|010|011     D210_t0.20             points2_near.jsonl     indep 9 best 9.0 T 6 eig [0.3394, 0.3394, 0.3212]
+margin   3.0 mubF6_s6:000|001|002|004|010|011     offdiag_3+1_t0.10      points2_near.jsonl     indep 9 best 9.0 T 6 eig [0.339, 0.3363, 0.3246]
+margin   3.0 mubF6_s6:000|001|002|010|011|015     D210_t0.50             points2.jsonl          indep 9 best 9.0 T 6 eig [0.3485, 0.3485, 0.303]
+margin   4.0 mubF6_s6:000|001|002|003|004|010     D270_t0.10             points2_near.jsonl     indep 10 best 10.0 T 6 eig [0.3396, 0.3307, 0.3297]
+margin   4.0 mubF6_s6:000|001|002|003|004|011     D270_t0.20             points2_near.jsonl     indep 10 best 10.0 T 6 eig [0.3451, 0.3274, 0.3274]
+margin   4.0 mubF6_s6:000|001|002|003|010|011     offdiag_7+1_t0.10      points2_near.jsonl     indep 10 best 10.0 T 6 eig [0.3359, 0.3359, 0.3282]
+margin   4.0 mubF6_s6:000|001|003|004|010|013     D30_t0.10              points2_near.jsonl     indep 10 best 10.0 T 6 eig [0.34, 0.33, 0.33]
+margin   4.0 mubF6_s6:000|001|003|004|010|013     D30_t0.20              points2_near.jsonl     indep 10 best 10.0 T 6 eig [0.3467, 0.3267, 0.3267]
+margin   5.0 mubF6_s5:000|001|002|010|011         offdiag_7+1_t0.70      points2.jsonl          indep 12 best 12.0 T 7 eig [0.3391, 0.3391, 0.3217]
+margin   5.0 mubF6_s5:000|001|003|010|013         D90_t0.20              points2_near_b.jsonl   indep 12 best 12.0 T 7 eig [0.3394, 0.3394, 0.3212]
+margin   5.0 mubF6_s6:000|001|002|003|004|010     D270_t0.20             points2_near.jsonl     indep 11 best 11.0 T 6 eig [0.3459, 0.328, 0.3261]
+margin   5.0 mubF6_s6:000|001|002|003|010|013     D90_t0.10              points2_near.jsonl     indep 11 best 11.0 T 6 eig [0.3364, 0.3364, 0.3273]
+margin   5.0 mubF6_s6:000|001|002|003|010|013     D90_t0.20              points2_near.jsonl     indep 11 best 11.0 T 6 eig [0.3394, 0.3394, 0.3212]
+margin   6.0 mubF6_s5:000|001|002|010|011         D210_t0.20             points2_near.jsonl     indep 13 best 13.0 T 7 eig [0.3394, 0.3394, 0.3212]
+margin   6.0 mubF6_s5:000|001|002|010|011         D210_t0.35             points2.jsonl          indep 13 best 13.0 T 7 eig [0.3439, 0.3439, 0.3121]
+margin   6.0 mubF6_s5:000|001|002|010|011         offdiag_5+1_t0.70      points2.jsonl          indep 13 best 13.0 T 7 eig [0.3392, 0.3392, 0.3216]
+margin   6.0 mubF6_s5:000|001|002|010|011         offdiag_5+1_t0.98      points2.jsonl          indep 13 best 13.0 T 7 eig [0.3415, 0.3415, 0.317]
+margin   6.0 mubF6_s5:000|001|002|010|011         offdiag_6+1_t0.70      points2.jsonl          indep 13 best 13.0 T 7 eig [0.3392, 0.3392, 0.3215]
+margin   6.0 mubF6_s5:000|001|002|010|011         offdiag_6+1_t0.98      points2.jsonl          indep 13 best 13.0 T 7 eig [0.3416, 0.3416, 0.3168]
+margin   6.0 mubF6_s5:000|001|002|010|011         offdiag_7+1_t0.98      points2.jsonl          indep 13 best 13.0 T 7 eig [0.3415, 0.3415, 0.3171]
+margin   6.0 mubF6_s6:000|001|002|004|010|013     offdiag_7+1_t0.10      points2_near.jsonl     indep 12 best 12.0 T 6 eig [0.3402, 0.3376, 0.3222]
+number of t>0 points: 329  with margin <= 2: 7  <=3: 12
+
+ check_indep_flag.json {'name': 'mubF6_s6:000|001|002|004|010|011', 'point': 'D210_t0.10', 'indep_lb': None, 'best_lb': None, 'complete': None, 'lp': None, 'lp_restricted': None, 'int_upper': None, 'int_sizes': None, 'iters': None, 'pairs': 36, 'pairs_certified': 36, 'certified_lower_bound': 9, 'time': None, 'wall': None, 'tries': None}
+
+ flag_indep_mubF6_s6_000-001-002-004-010-011_D210_t0.10_s7.json {'name': 'mubF6_s6:000|001|002|004|010|011', 'point': 'D210_t0.10', 'indep_lb': 9, 'best_lb': None, 'complete': None, 'lp': None, 'lp_restricted': None, 'int_upper': None, 'int_sizes': None, 'iters': None, 'pairs': None, 'pairs_certified': None, 'certified_lower_bound': None, 'time': 621.8, 'wall': None, 'tries': 14}
+
+ flag_mubF6_s6_000-001-002-004-010-011_D210_t0.10.json {'name': 'mubF6_s6:000|001|002|004|010|011', 'point': 'D210_t0.10', 'indep_lb': 8, 'best_lb': 9.82456140350877, 'complete': False, 'lp': None, 'lp_restricted': 24.0, 'int_upper': 24, 'int_sizes': [650, 650, 650, 225, 225, 225, 225, 225, 225, 190, 190, 190, 149, 149, 149, 149, 149, 149, 7, 7, 7, 7, 7, 7], 'iters': 11, 'pairs': None, 'pairs_certified': None, 'certified_lower_bound': None, 'time': 1942.2, 'wall': 1942.2, 'tries': None}
+
+ flag_mubF6_s6_000-001-002-004-010-011_D210_t0.10_seedI.json {'name': 'mubF6_s6:000|001|002|004|010|011', 'point': 'D210_t0.10', 'indep_lb': 8, 'best_lb': 9.333333333333334, 'complete': False, 'lp': None, 'lp_restricted': 21.0, 'int_upper': 21, 'int_sizes': [650, 650, 650, 225, 225, 225, 225, 225, 225, 149, 149, 149, 149, 149, 149, 9, 9, 9, 9, 9, 9], 'iters': 19, 'pairs': None, 'pairs_certified': None, 'certified_lower_bound': None, 'time': 1249.6, 'wall': 1249.6, 'tries': None}

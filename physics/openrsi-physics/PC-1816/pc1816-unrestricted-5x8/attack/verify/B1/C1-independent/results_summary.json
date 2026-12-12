@@ -1,0 +1,120 @@
+{
+ "claim": "C1 (track B1): 4x11 steered-basis SAT model UNSAT with only exactly certified sets blocked",
+ "independent_sat_runs": {
+  "logs/g4_rev_all28.json": {
+   "solver": "glucose4",
+   "sb": "rev",
+   "card": "seq",
+   "n_sets": 28,
+   "distinct_blocking_clauses": 384588,
+   "vars": 6060,
+   "clauses": 402684,
+   "result": "UNSAT",
+   "solve_s": 6.4,
+   "model_check_problems": null
+  },
+  "logs/g4_rev_cert25.json": {
+   "solver": "glucose4",
+   "sb": "rev",
+   "card": "seq",
+   "n_sets": 25,
+   "distinct_blocking_clauses": 291276,
+   "vars": 6060,
+   "clauses": 309372,
+   "result": "SAT",
+   "solve_s": 0.2,
+   "model_check_problems": []
+  },
+  "logs/g4_rev_cert25_X4.json": {
+   "solver": "glucose4",
+   "sb": "rev",
+   "card": "seq",
+   "n_sets": 27,
+   "distinct_blocking_clauses": 353484,
+   "vars": 6060,
+   "clauses": 371580,
+   "result": "UNSAT",
+   "solve_s": 6.7,
+   "model_check_problems": null
+  },
+  "logs/g4_rev_cert25_X4c0.json": {
+   "solver": "glucose4",
+   "sb": "rev",
+   "card": "seq",
+   "n_sets": 26,
+   "distinct_blocking_clauses": 322380,
+   "vars": 6060,
+   "clauses": 340476,
+   "result": "SAT",
+   "solve_s": 2.6,
+   "model_check_problems": []
+  },
+  "logs/g4_rev_cert25_X4c1.json": {
+   "solver": "glucose4",
+   "sb": "rev",
+   "card": "seq",
+   "n_sets": 26,
+   "distinct_blocking_clauses": 322380,
+   "vars": 6060,
+   "clauses": 340476,
+   "result": "SAT",
+   "solve_s": 1.1,
+   "model_check_problems": []
+  },
+  "logs/kissat_pairs_cert25_X4.json": {
+   "solver": "kissat404",
+   "sb": "pairs",
+   "card": "tot",
+   "n_sets": 27,
+   "distinct_blocking_clauses": 353484,
+   "vars": 5456,
+   "clauses": 383952,
+   "result": "UNSAT",
+   "solve_s": 12.1,
+   "model_check_problems": null
+  },
+  "logs/maple_plain_cert25_X4.json": {
+   "solver": "maplechrono",
+   "sb": "plain",
+   "card": "tot",
+   "n_sets": 27,
+   "distinct_blocking_clauses": 353484,
+   "vars": 5456,
+   "clauses": 383952,
+   "result": "UNSAT",
+   "solve_s": 6.5,
+   "model_check_problems": null
+  }
+ },
+ "drup": {
+  "track_cnf_proof": [
+   "cnf: declared 370991 clauses, used 370991 (skipped last 0), vars 5554",
+   "VERIFIED: top-level conflict after lemma 221704 (proof line 779277); additions 221704, deletions ignored 557573",
+   "./drup_check track.cnf track.drat  58.52s user 0.07s system 99% cpu 58.745 total"
+  ],
+  "negative_control_track_cnf_without_X4_clauses": [
+   "cnf: declared 370991 clauses, used 308783 (skipped last 62208), vars 5554",
+   "FAIL: lemma 4241 (proof line 248179, size 16) is not RUP",
+   "./drup_check track.cnf track.drat 62208  0.41s user 0.01s system 99% cpu 0.421 total"
+  ],
+  "own_encoding_cadical195_proof": [
+   "cnf: declared 371580 clauses, used 371580 (skipped last 0), vars 6060",
+   "VERIFIED: top-level conflict after lemma 251198 (proof line 840386); additions 251198, deletions ignored 589188",
+   "./drup_check mine.cnf mine.drat  71.47s user 0.09s system 99% cpu 1:11.66 total"
+  ]
+ },
+ "certificates": {
+  "checked": 27,
+  "passed": 27,
+  "distinct_rays_assumed_any": false,
+  "mutation_test": "400 mutations, 398 rejected; the 2 accepted were no-ops (cert had no transfer fact / no PROPX expression)"
+ },
+ "embedding": {
+  "X4_core001_contains_image_of_core16": true,
+  "X4_core001_cert_uses_edges": 7,
+  "used7_subset_is_image_of_or_contains_any_saved_core": false,
+  "any_saved_core_image_inside_X4_core000": false
+ },
+ "numerical_minimality_X4_core000": "own realizer (scipy trf): full core best residual^2 9.9e-8 with G pinned at ratio bound e^5; all 11 one-edge-deleted subgraphs reach 1e-25..1e-31, but at G ratio ~140-148 (near the bound) and with nearly coincident rays across settings in most cases",
+ "no_symmetry_breaking_run": "kissat404, own encoding, no lex-leader constraints, 27 sets blocked: no answer within the 1200 s timeout (inconclusive; the archive README also reports the unsymmetrised model as hard)"
+}

@@ -1,0 +1,2039 @@
+{
+  "kind": "round11_pc1816_exact_theorem_registry",
+  "date": "2026-12-09",
+  "frozen_manifest_count": 38,
+  "frozen_entry_count": 884,
+  "frozen_manifests": {
+    "followup/SHA256SUMS": 12,
+    "round10/family_4param/SHA256SUMS": 8,
+    "round10/nonmax_dev56/SHA256SUMS": 19,
+    "round10/pattern_free/SHA256SUMS": 11,
+    "round10/proj13_complete/SHA256SUMS": 113,
+    "round10/sibling_families/SHA256SUMS": 15,
+    "round10/val_tails/SHA256SUMS": 12,
+    "round10/verify/SHA256SUMS": 7,
+    "round3/SHA256SUMS": 8,
+    "round4/lib8to11/SHA256SUMS": 37,
+    "round4/proj13/SHA256SUMS": 111,
+    "round4/rigidity4/SHA256SUMS": 13,
+    "round5/lib8to11/SHA256SUMS": 46,
+    "round5/proj13/SHA256SUMS": 49,
+    "round5/rigidity4/SHA256SUMS": 16,
+    "round6/lib8to11/SHA256SUMS": 35,
+    "round6/proj13/SHA256SUMS": 51,
+    "round6/rigidity4/SHA256SUMS": 17,
+    "round6/rigidity_c2/SHA256SUMS": 19,
+    "round7/fourier7/SHA256SUMS": 7,
+    "round7/hybrids/SHA256SUMS": 12,
+    "round7/real2/SHA256SUMS": 11,
+    "round7/t5_step6/SHA256SUMS": 4,
+    "round8/c2_sharp/SHA256SUMS": 18,
+    "round8/c2_sos/SHA256SUMS": 16,
+    "round8/hunt_alg_povm/SHA256SUMS": 33,
+    "round8/m56_bounds/SHA256SUMS": 10,
+    "round8/mubf6_exact/SHA256SUMS": 17,
+    "round8/peres33_p7_exact/SHA256SUMS": 9,
+    "round8/peres_deform/SHA256SUMS": 10,
+    "round8/synth_cont/SHA256SUMS": 12,
+    "round9/deform_strata/SHA256SUMS": 13,
+    "round9/exceptional/SHA256SUMS": 13,
+    "round9/nonmax_lattice/SHA256SUMS": 18,
+    "round9/pair_bound/SHA256SUMS": 14,
+    "round9/proj13_skel/SHA256SUMS": 47,
+    "round9/sum14/SHA256SUMS": 14,
+    "round9/verify/SHA256SUMS": 7
+  },
+  "frozen_top_pins": {
+    "RESULTS.md": {
+      "bytes": 80910,
+      "sha256": "0b136384d42f05ec5e49d21f112daac3b7adfd1a777554f456c044800eb99151",
+      "prefix_69770_sha256": "b54b2a357a82cd4d96f2151fcd962f785d873c2dbc2b5ebe7660c50f8f20b92e",
+      "prefix_60774_sha256": "35cf2f10656ca41b57d53733c564a90ef1683fe3832550cb90c9a35e0ba153dc"
+    },
+    "HANDOFF.md": {
+      "bytes": 27349,
+      "sha256": "bb04a38d06e5473b5f24b7e995f491d19b610e30c8024d3d14ffbe7a1b419ca7"
+    }
+  },
+  "theorem_count": 35,
+  "theorems": [
+    {
+      "id": "THM-U01",
+      "section": "I",
+      "round": "R2/R7",
+      "title": "Universal 1xB, 2xB, 3xB arbitrary-POVM impossibility and Schmidt conditions (i), (ii), T5 Step 6 strict (<)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xCd",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round7/t5_step6 && bash verify_all.sh",
+      "rational_bounds": {
+        "born_3xB_min_Ed": [
+          2,
+          9
+        ],
+        "inf_g3_k4": [
+          2,
+          199
+        ],
+        "inf_g3_k5": [
+          2,
+          327
+        ],
+        "inf_g3_k6": [
+          2,
+          487
+        ],
+        "inf_g3_k7": [
+          2,
+          679
+        ],
+        "heron_trG2_strict_ub": [
+          1,
+          2
+        ],
+        "c2_cap_t5_k4_lmin_strict_lb": [
+          29631661,
+          1000000000
+        ],
+        "c2_cap_t5_k4_trG2_strict_ub": [
+          117923011,
+          250000000
+        ]
+      },
+      "statement_summary": "Self-contained exact proof of 1xB/2xB (C^d), 3xB arbitrary-POVM impossibility in C^3 (CFS SOS + Born >= 2/9), s_1 < s_2 + s_3, s_1 < (|X|+|Y|)*s_3, strict (<) T5 Step 6, under (i) and strict T5(k) the infimum of lambda_3 is 2/(16k^2-16k+7), and Thm C2 cap T5(4) bounds.",
+      "pinned_files": [
+        {
+          "path": "round7/t5_step6/verify_universal_section1.py",
+          "sha256": "3476fe92756c4b01d1ffa77bdf8c22781fd7cbf5dc16be4fe0e90f9c118fec83",
+          "bytes": 88995,
+          "manifest": "round7/t5_step6/SHA256SUMS"
+        },
+        {
+          "path": "round7/t5_step6/verify_all.sh",
+          "sha256": "fc3d064299de7279dc4a94ead22d608d84f475870df45185f5d42291ac03e715",
+          "bytes": 1275,
+          "manifest": "round7/t5_step6/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-U02",
+      "section": "I",
+      "round": "R4",
+      "title": "Born-weighted 4-state theorems (Thms C1, C2 <=3-outcome, C3 min sum O_ij^4 = 11/9)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "C1_C3_proj_and_C2_le3out_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round4/rigidity4 && bash verify_all.sh",
+      "rational_bounds": {
+        "min_O3_fourth_power_sum": [
+          11,
+          9
+        ]
+      },
+      "statement_summary": "Pure-Q Farkas barriers (C1), <=3-outcome Bob POVM bound 3(Tr G^2)^2 + 3 Tr(G^4) <= 1 (C2), and unique minimum sum O_ij^4 = 11/9 on O(3) attained at Cabello signed permutations (C3).",
+      "pinned_files": [
+        {
+          "path": "round4/rigidity4/verify_born_theorems.py",
+          "sha256": "1cbc5d3549ae0d6db52ddb59bc9319a84c1c25087a6afd5d51ee302e74b69f47",
+          "bytes": 27814,
+          "manifest": "round4/rigidity4/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-U03",
+      "section": "I",
+      "round": "R5",
+      "title": "Universal 4-state SOS/PPT inequalities (Thms U1a, U1b, U2) and shared-ray exclusions (Thms S1-S3)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round5/rigidity4 && bash verify_all.sh",
+      "rational_bounds": {
+        "u1b_alpha": [
+          17,
+          25
+        ],
+        "u1b_lmin_lb_approx": [
+          1247,
+          1000000
+        ],
+        "u1b_rank2_min_margin": [
+          201,
+          200
+        ],
+        "s2_shared_ray_lmin_ub": [
+          261204,
+          1000000
+        ]
+      },
+      "statement_summary": "All-C^d U1a, 7 exact 3-way PPT cuts U1b proving 75(Tr G^2)^2 + 51 Tr(G^4) <= 25 (excluding all rank <= 2), 4-Heron reduction U2 (for c_sp >= c_sab >= 0, c_sr >= 0), and shared-ray exclusions S1-S3.",
+      "pinned_files": [
+        {
+          "path": "round5/rigidity4/cert_ppt18_cuts.json",
+          "sha256": "33830394b09943034624a34e65329ce6fa875739756ce53aa5aef942b8da04dd",
+          "bytes": 15708,
+          "manifest": "round5/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round5/rigidity4/verify_universal_4state.py",
+          "sha256": "a9841acdcc8489bd186e3bd9308d02520c202db07ac66ebacb2aea3dd5876e22",
+          "bytes": 47104,
+          "manifest": "round5/rigidity4/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-U04",
+      "section": "I",
+      "round": "R6",
+      "title": "Sharp Theorem C2 (f_C2 <= 1, eps = 0) in C^3 for all finite complex Bob POVMs",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round6/rigidity_c2 && bash verify_all.sh",
+      "rational_bounds": {
+        "fc2_c3_sharp_ub": [
+          1,
+          1
+        ],
+        "fc2_c4_counterexample": [
+          32,
+          27
+        ],
+        "c2_lmax_strict_ub": [
+          120891749,
+          200000000
+        ],
+        "c2_lmin_strict_lb": [
+          7404939,
+          250000000
+        ],
+        "c2_trG2_strict_ub": [
+          471696239,
+          1000000000
+        ],
+        "c2_rank2_min_F": [
+          9,
+          8
+        ]
+      },
+      "statement_summary": "Settles sharp f_C2 <= 1 across all complex phases and all boundary strata in C^3 via deg-5 S_4-symmetric 4-qubit PPT matrix-SOS cert (40 blocks, 57,344 exact Z eqs), proving 3(Tr G^2)^2 + 3 Tr(G^4) <= 1 for all finite complex POVMs.",
+      "pinned_files": [
+        {
+          "path": "round6/rigidity_c2/certs/cert_c2_exact_t1.json.gz",
+          "sha256": "e8b98c05005976003f97b3a10fc1e5588eff25ddd87a9c0c5ab85f4433acdea8",
+          "bytes": 63394,
+          "manifest": "round6/rigidity_c2/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity_c2/verify_c2_4outcome.py",
+          "sha256": "344f7934fa48da8466c7ce62ccd6cf88ecab008c900ff3e5e6b22677e8dd60c3",
+          "bytes": 116787,
+          "manifest": "round6/rigidity_c2/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-U05",
+      "section": "I",
+      "round": "R8",
+      "title": "All-C^d sharp SOS (Thms A1, A2), W1 C^3 bounds (A3-A6), and Hesse/Farkas moment barriers (B0-B2)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_all_Cd_and_C3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round8/c2_sos && bash verify_all.sh",
+      "rational_bounds": {
+        "a1_allcd_trG2_strict_ub": [
+          114356777,
+          250000000
+        ],
+        "a2_allcd_fc2_sharp_ub": [
+          32,
+          27
+        ],
+        "a5_trG2_strict_ub": [
+          52826451,
+          125000000
+        ]
+      },
+      "statement_summary": "All-C^d sharp SOS Thm A1 (2 sp2 + sr2 <= 4 => Tr G^2 < 0.457427108 in ALL C^d) & Thm A2 (f_C2 <= 32/27 in ALL C^d), C^3 A3-A6, plus deg <= 8 real & deg <= 6 complex Bargmann Farkas barriers (B0-B2).",
+      "pinned_files": [
+        {
+          "path": "round8/c2_sos/certs/cert_allcd_2sp2_sr2.json.gz",
+          "sha256": "cb28fadeefbd2aca85ea88b283979b6d0501a8acdd83e6a227800897cd74b645",
+          "bytes": 422,
+          "manifest": "round8/c2_sos/SHA256SUMS"
+        },
+        {
+          "path": "round8/c2_sos/certs/cert_allcd_fc2_32_27.json.gz",
+          "sha256": "28280308378a05c19cb0c5064c40a9a9849b9c7e8143b179850015900a71a287",
+          "bytes": 564,
+          "manifest": "round8/c2_sos/SHA256SUMS"
+        },
+        {
+          "path": "round8/c2_sos/certs/cert_farkas_barriers_r8.json.gz",
+          "sha256": "18df2e28e83540b8c6cc890c426d549b496f2264db54ccad40e81a6b737bffc1",
+          "bytes": 59843,
+          "manifest": "round8/c2_sos/SHA256SUMS"
+        },
+        {
+          "path": "round8/c2_sos/verify_c2_sos_r8.py",
+          "sha256": "c6da0b132e88e2681e5afd5ed95524e9bd5cb05af71f4e8849d3a64b558bd7b9",
+          "bytes": 189023,
+          "manifest": "round8/c2_sos/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-U06",
+      "section": "I",
+      "round": "R8",
+      "title": "Best universal 4xB two-qutrit state bounds (Thms W6c, W6b, W6a, W6d) and R_BE PPT no-go (Thm W4)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round8/c2_sharp && bash verify_all.sh",
+      "rational_bounds": {
+        "w6c_trG2_strict_ub": [
+          104823891,
+          250000000
+        ],
+        "w6c_lmax_ub": [
+          572724549,
+          1000000000
+        ],
+        "w6c_lmin_lb": [
+          46971059,
+          500000000
+        ],
+        "w6c_s3_s1_lb": [
+          447425887,
+          1000000000
+        ],
+        "w6b_trG2_strict_ub": [
+          419441031,
+          1000000000
+        ],
+        "w6b_lmin_lb": [
+          23434913,
+          250000000
+        ],
+        "w6a_trG2_strict_ub": [
+          105385321,
+          250000000
+        ],
+        "w4_ppt_be_522_val": [
+          5613584880743986,
+          622304209029581
+        ]
+      },
+      "statement_summary": "11 16x16 matrix-SOS certs (424,704 new Z eqs): headline Thm W6c (Tr G^2 < 0.419295564, lmax <= 0.572724549, lmin >= 0.093942118 = 3.17x R7, s3/s1 >= 0.447425887), sharp eps=0 W6b & W6a, R_BE no-go W4, and exact Q refutation of W1 numerical w19.",
+      "pinned_files": [
+        {
+          "path": "round8/c2_sharp/certs/cert_d5_522.json.gz",
+          "sha256": "a92436d97b2d1f24e7181aa8317512ef5ccd5997354c8a583d7587bab0b8f535",
+          "bytes": 198278,
+          "manifest": "round8/c2_sharp/SHA256SUMS"
+        },
+        {
+          "path": "round8/c2_sharp/certs/cert_d5_asym_522.json.gz",
+          "sha256": "d1c453d6393c73f338768db138d6a41c3bec01f1f7154f3d5cfa26c52f49ad87",
+          "bytes": 317962,
+          "manifest": "round8/c2_sharp/SHA256SUMS"
+        },
+        {
+          "path": "round8/c2_sharp/certs/cert_ppt_be_522_nogo.json.gz",
+          "sha256": "179369b8f9b6f026db0574aff5f4225aca47ebf5b00e2bae2c52d2912f588418",
+          "bytes": 832,
+          "manifest": "round8/c2_sharp/SHA256SUMS"
+        },
+        {
+          "path": "round8/c2_sharp/verify_c2_sharp_r8.py",
+          "sha256": "8bc194dda56810d4425c12bbbfe187e83988bd63bcfd93ab2ed8a606154e8de6",
+          "bytes": 141040,
+          "manifest": "round8/c2_sharp/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-U07",
+      "section": "I",
+      "round": "R8",
+      "title": "m = 5, 6 and general-m zero-slack all-C^d SOS bounds, E1-E5, Farkas barriers, and SR-1..8",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_all_Cd_and_C3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round8/m56_bounds && bash verify_all.sh",
+      "rational_bounds": {
+        "m5_allcd_trG2_ub": [
+          9,
+          16
+        ],
+        "m5_allcd_trG4_ub": [
+          81,
+          256
+        ],
+        "m6_allcd_trG2_ub": [
+          16,
+          25
+        ],
+        "m6_allcd_trG4_ub": [
+          256,
+          625
+        ]
+      },
+      "statement_summary": "9 zero-slack all-C^d SOS certs (m=5 Tr G^2 <= 9/16, m=6 Tr G^2 <= 16/25, general-m lmax < (m-2)/(m-1)), Spec-Odd Thms E1-E5, 11 Q^3 Farkas barriers (72 Pythagorean witnesses), and shared-ray Thms SR-1..8 (SR-7b at m=6).",
+      "pinned_files": [
+        {
+          "path": "round8/m56_bounds/certs/cert_m56_sos_exact.json.gz",
+          "sha256": "5b07e10bda466f6606565841ccf644ca7d5f55a3f3abdab15c0445cfc78dee44",
+          "bytes": 61296,
+          "manifest": "round8/m56_bounds/SHA256SUMS"
+        },
+        {
+          "path": "round8/m56_bounds/certs/cert_farkas_barriers_q.json.gz",
+          "sha256": "49bb3ba1bd410387ad1f234659b859df48b04e925d34c2bf999a02b4f506d06d",
+          "bytes": 7317,
+          "manifest": "round8/m56_bounds/SHA256SUMS"
+        },
+        {
+          "path": "round8/m56_bounds/verify_m56_bounds.py",
+          "sha256": "1ce48f9c25e38e63a4333526db45904643dc2cdacc7c58195b1834d3d0c3d295",
+          "bytes": 109354,
+          "manifest": "round8/m56_bounds/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-U08",
+      "section": "I",
+      "round": "R10",
+      "title": "Universal two-qutrit eigenvalue bounds lambda_max(G) <= 2/3 and lambda_min(G) > 0 for all m >= 1 (Thm U1)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q",
+      "replay_cmd": "cd round10/nonmax_dev56 && bash verify_all.sh",
+      "rational_bounds": {
+        "universal_lmax_ub": [
+          2,
+          3
+        ]
+      },
+      "statement_summary": "Elementary 5-line proof that for ALL m >= 1, ALL finite complex Alice POVMs on C^3 (any outcomes & ranks), and ALL G in W_C(A): lambda_max(G) <= 2/3 and lambda_min(G) > 0, tightening R8 m=5,6 eigenvalue bounds.",
+      "pinned_files": [
+        {
+          "path": "round10/nonmax_dev56/verify_nonmax_dev56_r10.py",
+          "sha256": "c7f7bb349f91ec26560877953a462ddfbec37c76bd49ab3c660d34620569b750",
+          "bytes": 51933,
+          "manifest": "round10/nonmax_dev56/SHA256SUMS"
+        },
+        {
+          "path": "round10/nonmax_dev56/verify_all.sh",
+          "sha256": "0f0b4839bd068444b053d15ccc9dbf35f7aaec88c812797370e252c18c4bde0e",
+          "bytes": 2951,
+          "manifest": "round10/nonmax_dev56/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-G01",
+      "section": "II",
+      "round": "R1/R4",
+      "title": "Exact real 5x11 = 55 game (Q), its exact reversed minimum = 5 over all states, and E57 projective min = 45",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3_for_lb_Phi3_for_game",
+      "povm_scope": "arbitrary_finite_complex_POVMs_for_lb_proj_and_8out_for_game",
+      "field": "Q",
+      "replay_cmd": "(cd round4/lib8to11 && bash verify_all.sh) && (cd followup && python3 -B verify_real_analogue_witness.py) && (cd followup && python3 -B check_eisenstein_products.py)",
+      "rational_bounds": {
+        "real_5x11_product": [
+          55,
+          1
+        ],
+        "real_5x11_rev_exact_min": [
+          5,
+          1
+        ],
+        "e57_both_sides_min_product": [
+          45,
+          1
+        ]
+      },
+      "statement_summary": "Exact rational real 5x11 game (0/1,259,712 reversed words uncovered; exact classical max 54/55), exact all-state reversed minimum = 5, and exact E57 projective both-sides minimum product = 45 at |Phi_3>.",
+      "pinned_files": [
+        {
+          "path": "followup/real-analogue-game.json",
+          "sha256": "8453707e94976575a005ca63467ad96ac4a80cca70019223c63c83d0b2a2cdf4",
+          "bytes": 5904,
+          "manifest": "followup/SHA256SUMS"
+        },
+        {
+          "path": "followup/verify_real_analogue.py",
+          "sha256": "2f6a3a0cd1c8a4cd46959bc619504095525a960ef13f7e99eb338ef016a76c0b",
+          "bytes": 6763,
+          "manifest": "followup/SHA256SUMS"
+        },
+        {
+          "path": "followup/verify_real_analogue_witness.py",
+          "sha256": "ff2b2f5545ae1c7095b7beebcbf313eed87131dde0efe03e25b5f57746dc3e7b",
+          "bytes": 3288,
+          "manifest": "followup/SHA256SUMS"
+        },
+        {
+          "path": "followup/check_eisenstein_products.py",
+          "sha256": "23b60a124e6849e492246509c9dd7b43962b22b09ec53f109941fb1d4b2610b1",
+          "bytes": 2881,
+          "manifest": "followup/SHA256SUMS"
+        },
+        {
+          "path": "round4/lib8to11/certs/cert_rev_real5x11.json",
+          "sha256": "881136c2bb20bb414baafe11a6950da26b26250d485172c19fb103f48dc69aef",
+          "bytes": 23231,
+          "manifest": "round4/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round4/lib8to11/verify_real_exact.py",
+          "sha256": "ba0e99def9f0160f757c06424caea9babe449e5d7521657e56e8d641060ec82a",
+          "bytes": 31250,
+          "manifest": "round4/lib8to11/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-G02",
+      "section": "II",
+      "round": "R7",
+      "title": "Seven-basis Fourier game F7 (7x7 = 49): zero-gap all-state exact minimum = f_cov = 7",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xH",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z[sqrt(-3)]",
+      "replay_cmd": "cd round7/fourier7 && bash verify_all.sh",
+      "rational_bounds": {
+        "f7_exact_min_allstate": [
+          7,
+          1
+        ],
+        "f7_G33_lb": [
+          1,
+          3
+        ],
+        "f7_G33_ub": [
+          2,
+          5
+        ],
+        "f7_G11_lb": [
+          1,
+          4
+        ],
+        "f7_G11_ub": [
+          4,
+          11
+        ],
+        "f7_lmin_lb": [
+          1,
+          18
+        ]
+      },
+      "statement_summary": "Zero-gap all-state proof for F7 = {I_3, diag(1,1,zeta^b)F : b=0..5}: G_72-invariant orbital tree (25,613 nodes, 898 strict-PD separators) proves f_cov(G) >= 7 everywhere, matching 7 exact POVMs covering 2,187/2,187 words at |Phi_3>.",
+      "pinned_files": [
+        {
+          "path": "round7/fourier7/certs/cert_fourier7_allstate.json.gz",
+          "sha256": "500b204b2acd4858f88fd82ca2971a9995637d6b67e00bd1159ffab05c6f3c40",
+          "bytes": 116639,
+          "manifest": "round7/fourier7/SHA256SUMS"
+        },
+        {
+          "path": "round7/fourier7/verify_fourier7_allstate.py",
+          "sha256": "cc65d3a283b60f69eac30683040364c0bd64950bdb43d87b624aff6b386e6a8e",
+          "bytes": 46631,
+          "manifest": "round7/fourier7/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-G03",
+      "section": "II",
+      "round": "R8",
+      "title": "All-real project record Peres-33 7x7 = 49 (Q(sqrt(2))), zero-gap all-state min = 7, and reversed b6+tet self-test",
+      "claim_label": "exact",
+      "state_scope": "Phi3_for_game_and_all_states_for_min7_and_b6tet",
+      "povm_scope": "arbitrary_finite_complex_POVMs_for_lb_real_6ONB_plus_tet4_for_game",
+      "field": "Q(sqrt(2))",
+      "replay_cmd": "(cd round8/peres33_p7_exact && bash verify_all.sh) && (cd round8/mubf6_exact && bash verify_all.sh) && (cd round8/hunt_alg_povm && bash verify_all.sh)",
+      "rational_bounds": {
+        "peres33_real_product": [
+          49,
+          1
+        ],
+        "peres33_classical_max": [
+          48,
+          49
+        ],
+        "p7_allstate_min": [
+          7,
+          1
+        ],
+        "p7_fro2_ub": [
+          20097,
+          1000000
+        ],
+        "p7_lmin_lb": [
+          92,
+          625
+        ]
+      },
+      "statement_summary": "All-real project record (7 real ONBs vs 6 real ONBs + 1 regular tetrahedron 4-POVM; 49/49 Born win = 1, 0/2,187 fwd & 0/2,916 rev uncov, uniform-input classical max 48/49 over 6,377,292 strategies), minimum over states with p7 fixed = 7, strict 8D int(W_C(p7)), and reversed W_C(b6+tet) = {I_3/3} self-test.",
+      "pinned_files": [
+        {
+          "path": "round8/hunt_alg_povm/certs/peres33_7x7_real_game_r8.json",
+          "sha256": "22246bc1fce78b00f0ef8cab3bdc9ba10e25b5c3efbfa8e933f416155e36bbeb",
+          "bytes": 10359,
+          "manifest": "round8/hunt_alg_povm/SHA256SUMS"
+        },
+        {
+          "path": "round8/peres33_p7_exact/certs/cert_peres33_p7_allstate_r8.json.gz",
+          "sha256": "3957c6266d48000e5b4cc989bf2e3dfbd63a178a83921986f40b7998c5dcc58d",
+          "bytes": 10678,
+          "manifest": "round8/peres33_p7_exact/SHA256SUMS"
+        },
+        {
+          "path": "round8/peres33_p7_exact/certs/cert_b6_and_wgeom_r8.json.gz",
+          "sha256": "e270e524b3124fa9e83fd7c8dc57ab17587ea6b277843a97530026db5dede814",
+          "bytes": 26814,
+          "manifest": "round8/peres33_p7_exact/SHA256SUMS"
+        },
+        {
+          "path": "round8/mubf6_exact/certs/cert_b6tet_allstate_r8w2.json.gz",
+          "sha256": "72afb9153f4a84f3cfeb522d96e247c368c554aa89dc0dd9f0aec394e1147452",
+          "bytes": 17933,
+          "manifest": "round8/mubf6_exact/SHA256SUMS"
+        },
+        {
+          "path": "round8/peres33_p7_exact/verify_peres33_p7_r8.py",
+          "sha256": "ec625832ec8d802cdd187a559a806ec18ba4062600aaed9518f301cd0d4d81fd",
+          "bytes": 76687,
+          "manifest": "round8/peres33_p7_exact/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-G04",
+      "section": "II",
+      "round": "R8",
+      "title": "NEW genuinely-complex P7(i) 7x7 = 49 game (Q(i*sqrt(2))) and Peres deformation Thms P1, P2",
+      "claim_label": "exact",
+      "state_scope": "Phi3",
+      "povm_scope": "6_ONB_plus_1_4POVM",
+      "field": "Q(i*sqrt(2))",
+      "replay_cmd": "cd round8/peres_deform && bash verify_all.sh",
+      "rational_bounds": {
+        "p7i_product": [
+          49,
+          1
+        ],
+        "p7i_classical_max": [
+          48,
+          49
+        ],
+        "p7i_max_im_bargmann_sq": [
+          25,
+          512
+        ]
+      },
+      "statement_summary": "Genuinely complex P7(i) 7x7 = 49 game (max |Im B|^2 = 25/512; 0/2,187 fwd & 0/2,916 rev uncov; classical max 48/49), Peres-33(i) KS UNSAT, rigidity Thm P1, and Laurent family Thm P2.",
+      "pinned_files": [
+        {
+          "path": "round8/peres_deform/certs/p7_imag_7x7_game_r8.json",
+          "sha256": "db7042cf4653b2d6b89592450683055c8fa2388c90d569eb421ca6f8379cc55f",
+          "bytes": 9436,
+          "manifest": "round8/peres_deform/SHA256SUMS"
+        },
+        {
+          "path": "round8/peres_deform/verify_peres_deform_r8.py",
+          "sha256": "689f5135a7d6b810a3da2639f3c0a7d4e80239d3e57e4fc092620b19cea201c6",
+          "bytes": 60840,
+          "manifest": "round8/peres_deform/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-G05",
+      "section": "II",
+      "round": "R9",
+      "title": "Exact pair-incidence & triangle-free general-POVM cover bounds for Hesse-4, Cabello-5, and Real-5",
+      "claim_label": "exact",
+      "state_scope": "Phi3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q(sqrt(-3))_and_Q",
+      "replay_cmd": "(cd round9/pair_bound && bash verify_all.sh) && (cd followup && python3 -B verify_real_analogue.py) && (cd round12/registry_audit && python3 -B verify.py)",
+      "rational_bounds": {
+        "hesse4_pair_alpha": [
+          12,
+          1
+        ],
+        "cabello5_pair_alpha": [
+          9,
+          1
+        ],
+        "real5_pair_alpha": [
+          10,
+          1
+        ],
+        "real5_exact_fcov": [
+          21,
+          2
+        ]
+      },
+      "statement_summary": "At I/3 the maximum pairwise-incompatible word sets have sizes 12, 9 and 10 for Hesse-4, Cabello-5 and Real-5. Real-5 has fractional full-cover value 21/2 and integer minimum 11. Here the independence number uses the graph of jointly excludable pairs. The fractional and integer minima concern full covers.",
+      "pinned_files": [
+        {
+          "path": "round9/pair_bound/certs/cert_hesse4_pair_graph_zsqrt3.json.gz",
+          "sha256": "387117e97fae7f3c385e1aa54c11045ee339d24ac7a40506438ab90c4303cfa3",
+          "bytes": 1252,
+          "manifest": "round9/pair_bound/SHA256SUMS"
+        },
+        {
+          "path": "round9/pair_bound/certs/cert_cabello5_pair_graph_zsqrt3.json.gz",
+          "sha256": "817f45b941199797b3a9188ac050dd3382ef0491eefb173e9aabd659747c5946",
+          "bytes": 27586,
+          "manifest": "round9/pair_bound/SHA256SUMS"
+        },
+        {
+          "path": "round9/pair_bound/certs/cert_real5_pair_graph_q.json.gz",
+          "sha256": "158a34936496a0d15f011913c939da2c8753cd68bba77d4af4c4e8f7c8a1aa21",
+          "bytes": 130382,
+          "manifest": "round9/pair_bound/SHA256SUMS"
+        },
+        {
+          "path": "round9/pair_bound/verify_pair_bound_r9.py",
+          "sha256": "194485bdd3f410ce8a34795da571f8c9e76a62d6071d541e1579604c688379c4",
+          "bytes": 43215,
+          "manifest": "round9/pair_bound/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-G06",
+      "section": "II",
+      "round": "R10",
+      "title": "Pattern-free zero-iff-game equivalence (Thms Z1-Z4) and Collapsed-Basis Symmetry Trap",
+      "claim_label": "exact",
+      "state_scope": "all_pure_states_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q(sqrt(-3))_and_Q(sqrt(2))",
+      "replay_cmd": "cd round10/pattern_free && bash verify_all.sh",
+      "rational_bounds": {
+        "z4_trap_3out": [
+          1,
+          3
+        ],
+        "z4_trap_4out": [
+          1,
+          4
+        ]
+      },
+      "statement_summary": "The four losses have the same zero set. For unweighted word sums the harmonic loss obeys explicit two-sided multiplicative bounds against minimax. The LSE approximation converges uniformly and the stated collapsed-basis controls are exact.",
+      "pinned_files": [
+        {
+          "path": "round10/pattern_free/certs/exact_controls_r10.json",
+          "sha256": "94165eb906afba0a9dd2e15316cb34670d71bdd9cb201eae91b0f0f6a56028a4",
+          "bytes": 49228,
+          "manifest": "round10/pattern_free/SHA256SUMS"
+        },
+        {
+          "path": "round10/pattern_free/verify_pattern_free_r10.py",
+          "sha256": "c3a8b9d691a406b3edc785af42881a709bcd911c659ec0fa04770a994326c296",
+          "bytes": 39860,
+          "manifest": "round10/pattern_free/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-R01",
+      "section": "III",
+      "round": "R4",
+      "title": "Quantitative Hesse local rigidity (Thms A, B), global 4D Haagerup family, real R1-R3, and 4,095 Titov subsets",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q(sqrt(3))_and_Z[omega]_and_Q",
+      "replay_cmd": "cd round4/rigidity4 && bash verify_all.sh",
+      "rational_bounds": {
+        "r4_unaligned_proj_radius": [
+          1,
+          1000
+        ],
+        "r4_haagerup_torus_radius": [
+          7,
+          100
+        ],
+        "titov_nonempty_subsets": [
+          4095,
+          1
+        ],
+        "titov_k11_exact_min": [
+          5,
+          1
+        ]
+      },
+      "statement_summary": "First quantitative Hesse isolation (unaligned projector radius 1/1000), complete 4D Haagerup uniqueness (W = empty except Hesse), 3 global 3D real O(3) families R1-R3 (W = empty), and all 4,095 Titov-12 subsets (k=12 min 4, k=11 min 5, k<=10 W = empty).",
+      "pinned_files": [
+        {
+          "path": "round4/rigidity4/cert_hadamard4.json.gz",
+          "sha256": "a3d3517e814dc3b694b71b488eaf6483795affc1520780f09d883f20bc369d1e",
+          "bytes": 2981370,
+          "manifest": "round4/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round4/rigidity4/cert_real_families.json.gz",
+          "sha256": "dd9e2ce007b06aa7b288e71b190bbf4bd3f21fa26633943884d4d1fceff6a534",
+          "bytes": 1336886,
+          "manifest": "round4/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round4/rigidity4/verify_hesse_radius.py",
+          "sha256": "d6deb42cf3b6a0fd1cebb72dbefc1fb7783d3147113d98fddc8ea83cb7af3ec2",
+          "bytes": 51022,
+          "manifest": "round4/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round4/rigidity4/verify_hadamard4_global.py",
+          "sha256": "a4dde0213f0daa7f635d3c7ba205b611e946f4583470c30ef2d8e6ca3f95a3f3",
+          "bytes": 33190,
+          "manifest": "round4/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round4/rigidity4/verify_real_families.py",
+          "sha256": "96eab74e1551eed9f9ff0ae3cfc33bc374c58a99c525dc2ee63ae837fdf08708",
+          "bytes": 22335,
+          "manifest": "round4/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round4/rigidity4/verify_titov_reversed.py",
+          "sha256": "36e559824a6af13149a303a8c445b40b4b0772523a785bc66ff05d3be9dcccc0",
+          "bytes": 20975,
+          "manifest": "round4/rigidity4/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-R02",
+      "section": "III",
+      "round": "R5",
+      "title": "Widened Hesse rigidity, weight-free non-projective POVM rigidity (P-R5), 4 real families, and C3_OM3/C4_dsym_SO3",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs_incl_rank123_wmin0_Alice_in_PR5",
+      "field": "Q(sqrt(3))[i]_and_Q[i]",
+      "replay_cmd": "cd round5/rigidity4 && bash verify_all.sh",
+      "rational_bounds": {
+        "r5_unaligned_proj_radius": [
+          187,
+          10000
+        ],
+        "r5_povm_cluster_radius_wmin0": [
+          33,
+          50000
+        ],
+        "r5_b3_radius": [
+          8,
+          125
+        ]
+      },
+      "statement_summary": "18.7x wider Hesse projective rigidity (d_0 = 187/10000), first weight-free all-outcome all-rank non-projective Alice POVM local rigidity when each positive-weight spectral ray clusters at its matching Hesse basis (delta_0 = 33/50000), 4 global real families (14,518 D-leaves), and 2 complex MUB-triple completions.",
+      "pinned_files": [
+        {
+          "path": "round5/rigidity4/cert_real4d_global.json.gz",
+          "sha256": "70ab4eb980be7473c303a1a5da7ff919f8ca926bf224bfe859a77c1f8b063b3b",
+          "bytes": 1685169,
+          "manifest": "round5/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round5/rigidity4/cert_complex4d_global.json.gz",
+          "sha256": "1472bb8df797c1e502f6d4b1292986c9d505a3ded71c1aaf9940b64913207c3b",
+          "bytes": 3842022,
+          "manifest": "round5/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round5/rigidity4/verify_hesse_povm_local.py",
+          "sha256": "0274dc78ccfc1f8b0aa6b0bae3964360389b68343b55fc1c89aa268788fb4473",
+          "bytes": 69591,
+          "manifest": "round5/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round5/rigidity4/verify_real4d_global.py",
+          "sha256": "e6fa241e36c8067c9b09e0667901b2ed169c2b3f3ec512e394e9589f60e6fb0e",
+          "bytes": 24889,
+          "manifest": "round5/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round5/rigidity4/verify_complex4d_global.py",
+          "sha256": "d2ae47b60fe0aa4abb6a505941b22157408447176855fef9156534927cabc4a8",
+          "bytes": 28604,
+          "manifest": "round5/rigidity4/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-R03",
+      "section": "III",
+      "round": "R6",
+      "title": "Complete 6D MUB-triple completion uniqueness (Thm C6-U3), C5-dSO3, widened B-R6/A-R6/P-R6, and true O_Cabello 3D-5D families",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs_incl_allrank_wmin0_Alice_in_PR6",
+      "field": "Q(sqrt(3))[i]_and_Q",
+      "replay_cmd": "cd round6/rigidity4 && bash verify_all.sh",
+      "rational_bounds": {
+        "r6_b3_radius": [
+          13,
+          100
+        ],
+        "r6_unaligned_proj_radius": [
+          27,
+          1250
+        ],
+        "r6_povm_cluster_radius_wmin0": [
+          7,
+          4000
+        ]
+      },
+      "statement_summary": "Full 6D MUB-triple uniqueness (for ANY 3 MUBs + ANY B_3 in U(3), W != empty <=> B_3 ~ M_3), 5D C5-dSO3, widened B-R6 (13/100) / A-R6 (27/1250) / P-R6 (7/4000), and true O_Cabello 3D/4D + 5D R5_zy global real exclusions (141,544 D-leaves total).",
+      "pinned_files": [
+        {
+          "path": "round6/rigidity4/certs/cert_b3_g14_sos.json.gz",
+          "sha256": "c48797419308cec5d3bf707077aa25a8fd2abad8b742c053d9122f4c711a11e0",
+          "bytes": 19715,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity4/certs/cert_mub3_c6_global.json.gz",
+          "sha256": "5c6e71068189398cdc8ff49fa4cc6a3d1db7421c7f2104a783c7e902c2a00551",
+          "bytes": 9844858,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity4/certs/cert_mub3_c5_global.json.gz",
+          "sha256": "cebd8d5543cd8e32f92d19b896362898eafcde774b3ecf7700a881536233c5c1",
+          "bytes": 6328278,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity4/certs/cert_real_cabello_global.json.gz",
+          "sha256": "afbb099f9be23f0f5862fd4cfe3a76783e63ddebda5483691ade861e52739e34",
+          "bytes": 2554011,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity4/certs/cert_real_r5_zy.json.gz",
+          "sha256": "0a6bcd6305e742cbb66280255fa94c1f7d975cdad920a14ba812aae07ff29f25",
+          "bytes": 3581526,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity4/verify_mub3_global.py",
+          "sha256": "ea45a4966b75a6bb47f32b5fb0d67ccb988d0bde736aab645b68e7d03cf02de2",
+          "bytes": 56205,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity4/verify_hesse_b3_wide.py",
+          "sha256": "52cc2eb8b539d0b0cf30af4573ccefa7dc9ac30710314a9994b456a1f1b02c43",
+          "bytes": 98040,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        },
+        {
+          "path": "round6/rigidity4/verify_real_cabello.py",
+          "sha256": "4859b0c592563a0777d8a9c7ab4157b1b8133377b55b47eaece4374cc37b5188",
+          "bytes": 42670,
+          "manifest": "round6/rigidity4/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-R04",
+      "section": "III",
+      "round": "R9",
+      "title": "Valentiner m=4 uniqueness in two separate libraries, Val_45 and Val_120",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z[omega,phi]",
+      "replay_cmd": "(cd round9/exceptional && bash verify_all.sh) && (cd round9/verify && python3 -B audit_exceptional.py)",
+      "rational_bounds": {
+        "val_m4_excluded_orbits": [
+          247,
+          248
+        ],
+        "val_m4_excluded_configs": [
+          118785,
+          118795
+        ]
+      },
+      "statement_summary": "All 64 orbits of quadruples in Val_45 (30 bases, 27,405 configurations) and 183 of 184 orbits in Val_120 (40 bases, 91,390 configurations) have empty W. The surviving Val_120 orbit contains ten Hesse copies. The census treats the two libraries separately.",
+      "pinned_files": [
+        {
+          "path": "round9/exceptional/certs/cert_val_m4_exact_r9.json.gz",
+          "sha256": "533700b3c15f00159886e39ae0186f64d61deb405f059dab759b9ea027e0a253",
+          "bytes": 18252,
+          "manifest": "round9/exceptional/SHA256SUMS"
+        },
+        {
+          "path": "round9/exceptional/verify_exceptional_r9.py",
+          "sha256": "8f0f7bbf21f0622ede564b805833e79329b5f12d33a1df757c1a66db91edbd4a",
+          "bytes": 65300,
+          "manifest": "round9/exceptional/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-F01",
+      "section": "IV",
+      "round": "R8",
+      "title": "Skew-orthogonality masks for G != I_3/3 (Thm S1) and exact 1-parameter Laurent families F7(z), Cab(z) (Thm S2)",
+      "claim_label": "exact",
+      "state_scope": "nonmax_G_gt_0_and_Phi3",
+      "povm_scope": "projective_and_trine_POVMs",
+      "field": "Q_and_Q(omega)[z,z^-1]",
+      "replay_cmd": "cd round8/synth_cont && bash verify_all.sh",
+      "rational_bounds": {
+        "skew_3x3_masks_count": [
+          15,
+          1
+        ],
+        "unitary_3x3_masks_count": [
+          4,
+          1
+        ],
+        "skew_z4_kills": [
+          90,
+          243
+        ],
+        "unitary_z4_kills": [
+          65,
+          243
+        ]
+      },
+      "statement_summary": "Proves bipartite C_4-freeness persists for all G > 0 while 3x3 zero masks expand from 4 unitary to 15 skew masks (increasing single-word kills 65 -> 90/243), plus exact Laurent families F7(z) and Cab(z) with Cab(z) interpolating the Cabello and Titov Alice configurations. F7(z) preserves a partial cover of 1,647 of 2,187 words.",
+      "pinned_files": [
+        {
+          "path": "round8/synth_cont/verify_synth_r8.py",
+          "sha256": "b0bf7acddcc5201bc051508a6fe8361e3243de8ef5336a51161bf4f2d7515b1a",
+          "bytes": 63912,
+          "manifest": "round8/synth_cont/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-F02",
+      "section": "IV",
+      "round": "R9",
+      "title": "Continuous F(U) deformation strata, Jarlskog -4J identity, 8/8 W = empty certs, and P7(z*)/Cab_real",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3_for_Wempty",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q(sqrt(p),i*sqrt(q))",
+      "replay_cmd": "cd round9/deform_strata && bash verify_all.sh",
+      "rational_bounds": {
+        "strata_w_empty_certs": [
+          8,
+          1
+        ],
+        "baseline_coplanarities": [
+          18,
+          1
+        ]
+      },
+      "statement_summary": "Identifies Real 5x11 == F(H_0), proves Im(Q_pi/det) = -4J and P_rc => J = 0, certifies 8/8 W_C = empty algebraic strata points over Q(sqrt(p), i*sqrt(q)), and constructs exact P7(z*) (Q(sqrt(2),i*sqrt(7))) and Cab_real (Q(sqrt(3))).",
+      "pinned_files": [
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_0d_u_ico.json.gz",
+          "sha256": "a513112bdaac3638cfa402ea5ddc950f606c5caf2fe1ea0b77e11e7f9e2ed514",
+          "bytes": 790,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_c1_pt.json.gz",
+          "sha256": "9fc0112b6e6193befd57961fa80177a6feb080d559754fff080040b0f17d373c",
+          "bytes": 1027,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_c2_pt.json.gz",
+          "sha256": "336816b4a87c56d70c62234987e106ac66f78e70658654bfeb183795629d4fb8",
+          "bytes": 1133,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_c3_mid.json.gz",
+          "sha256": "820ed382cf1819602d5bc224d4af07ba44e3cbfc644b83484e0de7f370d4a268",
+          "bytes": 1240,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_r2d_h00.json.gz",
+          "sha256": "04d4cd3407fcf17099ca6685775626e88e17e75fdf481d20711abeb6635d3ee2",
+          "bytes": 901,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_r2d_p00.json.gz",
+          "sha256": "ed5f0f1cee118ca7d05f9376395fc7e4fd3a37391829bef807e683678db58bf5",
+          "bytes": 862,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_r2d_q012.json.gz",
+          "sha256": "4725c334b3cd0edb8d7cdd2323532e641b9b09b11c11da2ebdce657236331667",
+          "bytes": 706,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/certs/cert_w_empty_r2d_z00.json.gz",
+          "sha256": "330d9a7c514cc6cd0ac9a794fff25d9cc984e30ab7bcafc5d7e0f34c6854a461",
+          "bytes": 828,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        },
+        {
+          "path": "round9/deform_strata/verify_deform_strata_r9.py",
+          "sha256": "4c42b0365207e7055749deeae000dd3163fbc83d987e0d0922dba4005c850c5a",
+          "bytes": 68504,
+          "manifest": "round9/deform_strata/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-F03",
+      "section": "IV",
+      "round": "R10",
+      "title": "Global 4-parameter complex continuum closure of F(U) (Thms F0, F1a, F1b, F2)",
+      "claim_label": "exact",
+      "state_scope": "I3_100pct_4D_and_92.203pct_allstate_3D_O3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q_interval_and_Z[omega]",
+      "replay_cmd": "cd round10/family_4param && bash verify_all.sh",
+      "rational_bounds": {
+        "fund_domain_vol": [
+          25,
+          216
+        ],
+        "o3_allstate_EA_vol": [
+          158125,
+          3538944
+        ],
+        "o3_allstate_nonpruned_frac": [
+          40480,
+          43903
+        ],
+        "f1a_leaves": [
+          671,
+          1
+        ],
+        "f1b_leaves": [
+          1717,
+          1
+        ],
+        "f2_leaves": [
+          17861,
+          1
+        ]
+      },
+      "statement_summary": "For F(U) the entire four-parameter domain excludes 5-by-8 at I/3. On the real slice 40480/43903 of the non-pruned parameter volume is certified W-empty for all states. The 17,861-leaf four-dimensional certificate includes U_{2/3}.",
+      "pinned_files": [
+        {
+          "path": "round10/family_4param/certs/cert_3d_real_I3_100pct_r10.json.gz",
+          "sha256": "dad6d8f4730ac099243028c1167309828ccfc3d70741ad65f36130e424fca35d",
+          "bytes": 25181,
+          "manifest": "round10/family_4param/SHA256SUMS"
+        },
+        {
+          "path": "round10/family_4param/certs/cert_3d_real_allstate_r10.json.gz",
+          "sha256": "811b3796c8ee28f499191177b080bf767687f31492ca321210b6e6b2a387c9a0",
+          "bytes": 209167,
+          "manifest": "round10/family_4param/SHA256SUMS"
+        },
+        {
+          "path": "round10/family_4param/certs/cert_4d_I3_100pct_r10.json.gz",
+          "sha256": "4d22e03ddfe32d9adfe8ed29c2c214b56389bff4354b1f9fd2a110bd5962d399",
+          "bytes": 992952,
+          "manifest": "round10/family_4param/SHA256SUMS"
+        },
+        {
+          "path": "round10/family_4param/verify_family_4param_r10.py",
+          "sha256": "ed13d1df59659fe8d1209d3664fb3c2c9c06816529c0659ca3cec3d4f94e3757",
+          "bytes": 41242,
+          "manifest": "round10/family_4param/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-F04",
+      "section": "IV",
+      "round": "R10",
+      "title": "Sibling diagonal-phase families F_H(U): classification (Thm S1), 1-axis necessity (Thm S2), and exact all-state / nonmax-only closures",
+      "claim_label": "exact",
+      "state_scope": "I3_for_ThmS2_and_all_states_for_H40_H42_and_G0_for_H60",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q(i,sqrt(3))",
+      "replay_cmd": "cd round10/sibling_families && bash verify_all.sh",
+      "rational_bounds": {
+        "subgroups_ord3456": [
+          29,
+          1
+        ],
+        "s3_classes": [
+          10,
+          1
+        ],
+        "h40_f3_allstate_min_lb": [
+          17,
+          1
+        ],
+        "h42_f3_allstate_min_lb": [
+          11,
+          1
+        ],
+        "h60_nonmax_only_min_lb": [
+          10,
+          1
+        ]
+      },
+      "statement_summary": "Classifies all 29 diagonal phase subgroups of orders 3..6 into 10 S_3-classes (proving H_6_1(F_3) ~= F7); 14-var Z-poly Thm S2 proves for all n >= 1 & U in U(3) that G_22 >= max(G_00,G_11) and I_3/3 in W_C(H_{n,0}(U)) => U ~ F_3 uniquely (exact <=> for n in {3,4,6}; false at n=1,2); exact all-state closures for H_4_0(F_3) (>=17), H_4_2(F_3) (>=11), 5 W_C=empty duals, and strictly nonmax-only H_6_0(U_{Qi,2021}) (>=10).",
+      "pinned_files": [
+        {
+          "path": "round10/sibling_families/certs/cert_w_empty_siblings_r10.json.gz",
+          "sha256": "3f93271cedce16dbe7358d80a46c699e083d269aa2b71db5fe1fe19e7440a90a",
+          "bytes": 1325,
+          "manifest": "round10/sibling_families/SHA256SUMS"
+        },
+        {
+          "path": "round10/sibling_families/certs/cert_h40_f3_allstate_q12.json.gz",
+          "sha256": "2aaeb6dcc16200ac76d707e1ec3be49d9b5bb1f8708ff499ea00103a7839fff5",
+          "bytes": 6744,
+          "manifest": "round10/sibling_families/SHA256SUMS"
+        },
+        {
+          "path": "round10/sibling_families/certs/cert_h42_f3_allstate_q12.json.gz",
+          "sha256": "a65050d2267e3fce4ac1c421034575538a3825a2b4f7913ff5ca1629f55b6eaf",
+          "bytes": 8983,
+          "manifest": "round10/sibling_families/SHA256SUMS"
+        },
+        {
+          "path": "round10/sibling_families/certs/cert_nonmax_only_h60_q12.json.gz",
+          "sha256": "e6820327c5cbd9e0dd1f7a50996bffa69d291e960e1e9a42342bfa483ccfafe0",
+          "bytes": 281342,
+          "manifest": "round10/sibling_families/SHA256SUMS"
+        },
+        {
+          "path": "round10/sibling_families/verify_sibling_families_r10.py",
+          "sha256": "4ae0e3a8b1574ceed10345260d1344a552e29d7bbf888cadf4387507cb03f275",
+          "bytes": 74099,
+          "manifest": "round10/sibling_families/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L01",
+      "section": "V",
+      "round": "R3",
+      "title": "All 92 E57 extensions of Cabello's nine bases (13 m=10 + 78 m=11 + Cabello-9): exact all-state minimum = 5",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z[sqrt(-3)]_and_Z[omega]",
+      "replay_cmd": "(cd round3 && python3 -B verify_ext_all_states.py certs/cert_10_19.json certs/cert_11_0_10.json certs/cert_11_10_14.json certs/cert_11_10_15.json certs/cert_11_10_18.json) && (cd review && python3 -B verify_nine_all_states.py)",
+      "rational_bounds": {
+        "cab9_ext_configs_closed": [
+          92,
+          1
+        ],
+        "cab9_ext_exact_min": [
+          5,
+          1
+        ]
+      },
+      "statement_summary": "Closes all 5 remaining G_432 symmetry orbits of E57 10- and 11-basis supersets of Cabello's nine bases over all states and arbitrary finite complex opposing POVMs (exact minimum = 5).",
+      "pinned_files": [
+        {
+          "path": "round3/certs/cert_10_19.json",
+          "sha256": "6dfa38a6b28870e6e4696b2352366fd6561b6eae5a45269dd0d07377d68539b2",
+          "bytes": 570376,
+          "manifest": "round3/SHA256SUMS"
+        },
+        {
+          "path": "round3/certs/cert_11_0_10.json",
+          "sha256": "d1de14ef90a7056bf1a11c189c54093f68f1e175041e22122e849b7613054109",
+          "bytes": 1472038,
+          "manifest": "round3/SHA256SUMS"
+        },
+        {
+          "path": "round3/certs/cert_11_10_14.json",
+          "sha256": "7b3781fe83ef26759dcb4dfba50abb1ea777bb19859bbc798cd57a8e40a625c0",
+          "bytes": 221521,
+          "manifest": "round3/SHA256SUMS"
+        },
+        {
+          "path": "round3/certs/cert_11_10_15.json",
+          "sha256": "1fe7c607e7cd9f394a666e36bc6ce74f4464f4ecd9a33e185a1445b6852e7856",
+          "bytes": 2559056,
+          "manifest": "round3/SHA256SUMS"
+        },
+        {
+          "path": "round3/certs/cert_11_10_18.json",
+          "sha256": "a25971e8a6bbd5964813be60fe9cda2cfe4598df3aa0e296eb2022b71f3ae75d",
+          "bytes": 564754,
+          "manifest": "round3/SHA256SUMS"
+        },
+        {
+          "path": "round3/verify_ext_all_states.py",
+          "sha256": "5a11b61b958f7b065fc57cbe539b9750aa666444bc4f3a0e9f0aaa73c5bca0c6",
+          "bytes": 23282,
+          "manifest": "round3/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L02",
+      "section": "V",
+      "round": "R4",
+      "title": "REAL9 (min >= 6), all 11/11 O(3,Z) orbits of REAL9 + 2 (136 configs, min >= 5), and all 9/9 E57 8-of-9 subsets (min >= 6)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Q_and_Z[sqrt(-3)]",
+      "replay_cmd": "cd round4/lib8to11 && bash verify_all.sh",
+      "rational_bounds": {
+        "real9_allstate_min_lb": [
+          6,
+          1
+        ],
+        "real9_plus2_configs": [
+          136,
+          1
+        ],
+        "e57_8of9_allstate_min_lb": [
+          6,
+          1
+        ]
+      },
+      "statement_summary": "All-state exact closures of REAL9 (min >= 6), all 136 REAL9 + 2 real2 m=11 configs (min >= 5), and all 9/9 eight-basis subsets of Cabello's nine in E57 (min >= 6 via 6-clique + antiunitary swap).",
+      "pinned_files": [
+        {
+          "path": "round4/lib8to11/certs/cert_real9_k5.json",
+          "sha256": "65bea5e90cd5937997cb6029e429fb6866680d06148603ac4a5040f6acc4db3a",
+          "bytes": 19908,
+          "manifest": "round4/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round4/lib8to11/certs/cert_real9_plus0.json",
+          "sha256": "3370422d67800e8abd4306a04a2a3020b81c41776e722b2ca35feffe5c836f91",
+          "bytes": 8353,
+          "manifest": "round4/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round4/lib8to11/certs/cert_e57_8of9_clique6.json",
+          "sha256": "d8c192132888af03503daaa6d2338b3aa4d30aca1f4e113f789fd2060a95e111",
+          "bytes": 5980,
+          "manifest": "round4/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round4/lib8to11/verify_real_exact.py",
+          "sha256": "ba0e99def9f0160f757c06424caea9babe449e5d7521657e56e8d641060ec82a",
+          "bytes": 31250,
+          "manifest": "round4/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round4/lib8to11/verify_e57_8of9.py",
+          "sha256": "296f6f9f159e9e30c118a2c002830956a7b4d99536d56aca493f3d9a7c1229da",
+          "bytes": 15113,
+          "manifest": "round4/lib8to11/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L03",
+      "section": "V",
+      "round": "R5/R6",
+      "title": "Cumulative E57 all-state orbit coverage for m=8,9,10,11",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z[sqrt(-3)]_and_Z[omega]",
+      "replay_cmd": "(cd round4/lib8to11 && bash verify_all.sh) && (cd round6/lib8to11 && bash verify_all.sh) && (cd round5/lib8to11 && bash verify_all.sh)",
+      "rational_bounds": {
+        "e57_m8_exact_orbits": [
+          743,
+          1089
+        ],
+        "e57_m9_exact_orbits": [
+          704,
+          1598
+        ],
+        "e57_m10_exact_orbits": [
+          312,
+          2012
+        ],
+        "e57_m11_exact_orbits": [
+          29,
+          2168
+        ]
+      },
+      "statement_summary": "The all-state E57 certificates and downward restrictions give lower bounds of six opposing settings for 743/1,089 eight-basis orbits, and five for 704/1,598, 312/2,012, and 29/2,168 unrelated nine-, ten-, and eleven-basis orbits. Configuration counts use separate denominators. The selected eleven-basis orbit minimizes the screening statistic excluded_lb within its comparison class.",
+      "pinned_files": [
+        {
+          "path": "round5/lib8to11/certs/e57_m8_emptyW.json.gz",
+          "sha256": "fe730b26d1660694d581d1d308d3462c0f4836eef69ffc2ab0782e82a5e71c0b",
+          "bytes": 133205,
+          "manifest": "round5/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round5/lib8to11/certs/e57_m8_live_exact.json.gz",
+          "sha256": "fd4dc2fa206e02061de359735f18af25584f6f2ef72bd8b72a302eb592eb75af",
+          "bytes": 3268112,
+          "manifest": "round5/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round5/lib8to11/certs/e57_m9_emptyW.json.gz",
+          "sha256": "eceb44ad0bb2699691abde95aa90bcd6602e8333639539f6d22ee24bb42aae47",
+          "bytes": 15214,
+          "manifest": "round5/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round5/lib8to11/certs/e57_m9_live_exact.json.gz",
+          "sha256": "a0abd6e9480564de0896d96fb55a25046443dabc59cdebf1cc7be4366ac5206a",
+          "bytes": 134303,
+          "manifest": "round5/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round6/lib8to11/certs/e57_m8_r6_s01.json.gz",
+          "sha256": "a4b136d5ef87d23e5abfa473680cea8ea4fd699663bd7751b391f114d310bf32",
+          "bytes": 7731720,
+          "manifest": "round6/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round6/lib8to11/certs/e57_m8_r6_s02.json.gz",
+          "sha256": "610ffef035688000e17b14813caf4e8b34d58675f1e675b3bc5b3f6572b9c7b6",
+          "bytes": 2999649,
+          "manifest": "round6/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round6/lib8to11/certs/e57_m9_r6_s01.json.gz",
+          "sha256": "548c31a7d532f43a2da797d3f822207913b934e6cccad70a47646c8c4d0f222a",
+          "bytes": 5938749,
+          "manifest": "round6/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round6/lib8to11/certs/e57_m10_r6_s01.json.gz",
+          "sha256": "3522aebbb76e1f4dde48a52d63f88773454e6884c636c536fae0f1dcb4fb3a12",
+          "bytes": 5417542,
+          "manifest": "round6/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round6/lib8to11/certs/e57_m11_r6_s01.json.gz",
+          "sha256": "91dfdb7cb510bd2f0af36651dca800cf8d3f7843851c03cc2de9146a541ef326",
+          "bytes": 1166953,
+          "manifest": "round6/lib8to11/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L04",
+      "section": "V",
+      "round": "R5/R6/R7",
+      "title": "100% E57 + Titov-12 hybrid all-state closure (279/279 orbits = 12,797 direct configs, 56,659 downward m=9..11)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z[sqrt(-3)]_and_Z[omega]",
+      "replay_cmd": "(cd round6/lib8to11 && bash verify_all.sh) && (cd round7/hybrids && bash verify_all.sh) && (cd round5/lib8to11 && bash verify_all.sh)",
+      "rational_bounds": {
+        "hybrid_orbits_closed": [
+          279,
+          279
+        ],
+        "hybrid_direct_configs": [
+          12797,
+          1
+        ],
+        "hybrid_downward_m9to11": [
+          56659,
+          1
+        ]
+      },
+      "statement_summary": "Complete 100% disjoint all-state closure across all 20 families (279/279 Stab(Titov-12) orbits = 12,797 direct configs) of mixed projective E57 + 4-outcome Titov POVM Alice settings.",
+      "pinned_files": [
+        {
+          "path": "round5/lib8to11/certs/hybrid_e57_titov_exact.json.gz",
+          "sha256": "1c14c276bccdfa740c9d5e3b14f3ec3775c1d2fba3736c97ee67192e8d266d2c",
+          "bytes": 358187,
+          "manifest": "round5/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round6/lib8to11/certs/hybrid_e57_titov_r6_s01.json.gz",
+          "sha256": "0cb17d0e958fe163ad2d69aa55bb6669031be339ee76f967892ed2a798a84a0d",
+          "bytes": 3330949,
+          "manifest": "round6/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round7/hybrids/certs/hybrid_e57_titov_r7_s01.json.gz",
+          "sha256": "008e382c6edab4b6ad37f4906d77a73711749700db09f0057d2f010769341400",
+          "bytes": 1236331,
+          "manifest": "round7/hybrids/SHA256SUMS"
+        },
+        {
+          "path": "round7/hybrids/verify_hybrids_zsqrt3_r7.py",
+          "sha256": "20f09d7922a5b2eb9234b0d3214c53540552e1a7974e9b33c3bc4ff6365421d7",
+          "bytes": 53049,
+          "manifest": "round7/hybrids/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L05",
+      "section": "V",
+      "round": "R4/R6/R7",
+      "title": "100% real2 benchmark all-state closure (80/80 O(3,Z) orbits = 1,353 direct configs)",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z",
+      "replay_cmd": "(cd round4/lib8to11 && bash verify_all.sh) && (cd round6/lib8to11 && bash verify_all.sh) && (cd round7/real2 && bash verify_all.sh)",
+      "rational_bounds": {
+        "real2_orbits_closed": [
+          80,
+          80
+        ],
+        "real2_direct_configs": [
+          1353,
+          1
+        ]
+      },
+      "statement_summary": "Complete 100% disjoint pure-Z all-state closure of all 80/80 indexed real2 O(3,Z) benchmark orbits (1,353 configs) over ALL complex states & arbitrary finite complex POVMs via real-part projection Re(F_{y,b}).",
+      "pinned_files": [
+        {
+          "path": "round6/lib8to11/certs/real2_r6_s01.json.gz",
+          "sha256": "0f988c81657783738ccbd2088f61ff26469164260aa4a84497ce313f0a9e2430",
+          "bytes": 735776,
+          "manifest": "round6/lib8to11/SHA256SUMS"
+        },
+        {
+          "path": "round7/real2/certs/real2_r7_s01.json.gz",
+          "sha256": "22858e7607d69a89bcdc5ce57140e10ad7a675d35468789f41d26771e77acb1d",
+          "bytes": 2089731,
+          "manifest": "round7/real2/SHA256SUMS"
+        },
+        {
+          "path": "round7/real2/verify_real2_z_r7.py",
+          "sha256": "8a35ed3b97bfe689b96da539ec39caa38f86a46fa3ddbe0d54295a3d19193f8d",
+          "bytes": 34107,
+          "manifest": "round7/real2/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L06",
+      "section": "V",
+      "round": "R8",
+      "title": "100% Peres-33 m = 5, 6, 7 all-state closure (1,278/1,278 orbits = 23,816 configs) and 50/50 Z[sqrt(-3)] flagships",
+      "claim_label": "exact",
+      "state_scope": "all_pure_and_mixed_C3xC3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z[sqrt(2)]_and_Z[sqrt(-3)]",
+      "replay_cmd": "(cd round8/peres33_p7_exact && bash verify_all.sh) && (cd round8/mubf6_exact && bash verify_all.sh) && (cd round8/hunt_alg_povm && bash verify_all.sh)",
+      "rational_bounds": {
+        "peres33_orbits_closed": [
+          1278,
+          1278
+        ],
+        "peres33_configs_closed": [
+          23816,
+          1
+        ],
+        "zsqrt3_flagships_closed": [
+          50,
+          50
+        ],
+        "mubf6_75_fcov_lb": [
+          27,
+          4
+        ]
+      },
+      "statement_summary": "100% all-state closure of every m = 5, 6, 7 subset of Peres-33 (1,278 O(3,Z) orbits) plus 100% of all 50/50 Z[sqrt(-3)] flagships including mubf6_75_m7 (G_36-orbital tree proving f_cov >= 27/4 > 6).",
+      "pinned_files": [
+        {
+          "path": "round8/hunt_alg_povm/certs/peres33_emptyw_zsqrt2_r8.json.gz",
+          "sha256": "cdaa89fb923692d9453f24c35a9a08d902184c31486ebe471729d1ff373e456f",
+          "bytes": 373374,
+          "manifest": "round8/hunt_alg_povm/SHA256SUMS"
+        },
+        {
+          "path": "round8/hunt_alg_povm/certs/flagships_zsqrt2_r8.json.gz",
+          "sha256": "79b0a2a47910b957ed828cb197a332a68d967f2051910530e7fb3da291fae8bf",
+          "bytes": 88825,
+          "manifest": "round8/hunt_alg_povm/SHA256SUMS"
+        },
+        {
+          "path": "round8/hunt_alg_povm/certs/flagships_zsqrt3_r8.json.gz",
+          "sha256": "04da2ef8be7477dcd148ce5c97a8c0d9046bb4b995eb44f76680f6f9139026e9",
+          "bytes": 395729,
+          "manifest": "round8/hunt_alg_povm/SHA256SUMS"
+        },
+        {
+          "path": "round8/mubf6_exact/certs/cert_mubf6_75_allstate_r8w2.json.gz",
+          "sha256": "799517b58f0a5890e4270bbd97fcad633d89e83953485d1357b34b7d228f760b",
+          "bytes": 643039,
+          "manifest": "round8/mubf6_exact/SHA256SUMS"
+        },
+        {
+          "path": "round8/mubf6_exact/verify_mubf6_allstate_r8w2.py",
+          "sha256": "efec9a93e0f7af97a2438ce228211ac6606e327526c1d162c1627033a11604c4",
+          "bytes": 54001,
+          "manifest": "round8/mubf6_exact/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L07",
+      "section": "V",
+      "round": "R9",
+      "title": "Non-maximal-only gauss2 m = 10, 11 all-state closures, twisted controls, and sum = 14 closures (8of9, 4MUB+2T, F7+-, p7+1)",
+      "claim_label": "exact",
+      "state_scope": "all_states_for_gauss2_4MUB_plus_2T_and_8of9_lower_bound_with_point_optima_at_I3",
+      "povm_scope": "arbitrary_finite_complex_POVMs",
+      "field": "Z[i]_and_Z[sqrt(-3)]_and_Z[sqrt(2)]",
+      "replay_cmd": "(cd round9/sum14 && bash verify_all.sh) && (cd round9/nonmax_lattice && bash verify_all.sh)",
+      "rational_bounds": {
+        "gauss2_nonmax_min_lb": [
+          5,
+          1
+        ],
+        "e57_8of9_allstate_min_lb": [
+          7,
+          1
+        ],
+        "e57_8of9_I3_integer_optimum": [
+          9,
+          1
+        ],
+        "e57_8of9_I3_fractional_optimum": [
+          7,
+          1
+        ],
+        "peres_p7_plus1_I3_min": [
+          7,
+          1
+        ]
+      },
+      "statement_summary": "The two specified gauss2 tuples admit diag(5,8,7)/20 and exclude I/3, with at least five opposing settings over all states. Four Hesse MUBs plus two Titov frames have minimum eleven over states. Eight of Cabello's nine need at least seven over states. At I/3 their fractional optimum is seven and their integer optimum is nine. Peres p7 plus one of ten indicated settings has integer optimum seven at I/3. Dropping the F7 coordinate basis gives empty W over all states. Dropping a phase copy gives integer minimum ten at I/3.",
+      "pinned_files": [
+        {
+          "path": "round9/nonmax_lattice/certs/cert_twisted_controls_r9.json",
+          "sha256": "a94b806ba0deee8d5f1f425f608df478e6a73d70a5b5743678b2be30b8938c72",
+          "bytes": 6354,
+          "manifest": "round9/nonmax_lattice/SHA256SUMS"
+        },
+        {
+          "path": "round9/nonmax_lattice/certs/cert_gauss2_nonmax_r9.json.gz",
+          "sha256": "3a29f5276856af5d5d9ff8a81d9e6b986afe84bf2c87b88ec15745e609bd02b9",
+          "bytes": 104349,
+          "manifest": "round9/nonmax_lattice/SHA256SUMS"
+        },
+        {
+          "path": "round9/sum14/certs/cert_4mub_plus_2t_allstate_zsqrt3.json.gz",
+          "sha256": "dc16b02f63272ada070d67ad4846420bf1160292d81e0cf7825ae66f7377a5fa",
+          "bytes": 4380,
+          "manifest": "round9/sum14/SHA256SUMS"
+        },
+        {
+          "path": "round9/sum14/certs/cert_8of9_allstate_min7_zsqrt3.json.gz",
+          "sha256": "9c150614a051f6f405cd6c042d276d7a75beef8b123be5d8679b0f4ec339e7ad",
+          "bytes": 207786,
+          "manifest": "round9/sum14/SHA256SUMS"
+        },
+        {
+          "path": "round9/sum14/certs/cert_peres_p7_plus1_zsqrt2.json.gz",
+          "sha256": "6d483067c0b43c1b692fda907caf42621920b521c49d9afa9c77e5e5a08f1c11",
+          "bytes": 13983,
+          "manifest": "round9/sum14/SHA256SUMS"
+        },
+        {
+          "path": "round9/sum14/certs/cert_sum14_neighbors_zsqrt3.json.gz",
+          "sha256": "e9b4061853c24e4e93ba9f85de087b72b4714b6d258e222ed681980d5c435ef3",
+          "bytes": 15944,
+          "manifest": "round9/sum14/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-L08",
+      "section": "V",
+      "round": "R9/R10",
+      "title": "Exceptional 3D reflection groups: Klein G_24 (Thms E1-E2, all 16,383 subsets) and Valentiner G_27 (33/33 tails, KS13 orbits, Val_70 m <= 6)",
+      "claim_label": "exact",
+      "state_scope": "all_states_for_Klein_and_128_empty_W_certificates_with_I3_for_33tails_and_14_point_cliques_and_Val70_projective_bounds",
+      "povm_scope": "arbitrary_finite_complex_Bob_POVMs_except_for_the_two_projective_Val70_bounds",
+      "field": "Z[(1+sqrt(-7))/2]_and_Z[omega,phi]",
+      "replay_cmd": "(cd round9/exceptional && bash verify_all.sh) && (cd round10/val_tails && bash verify_all.sh) && (cd round9/verify && python3 -B audit_exceptional.py)",
+      "rational_bounds": {
+        "klein_subsets_W_le_I3": [
+          16383,
+          1
+        ],
+        "klein_orbits_closed": [
+          131,
+          131
+        ],
+        "klein_m4_hybrid_orbits": [
+          291,
+          291
+        ],
+        "val_r9_tails_I3_closed": [
+          33,
+          33
+        ],
+        "val_r9_tails_I3_min_lb": [
+          5,
+          1
+        ]
+      },
+      "statement_summary": "For Klein, each of 16,383 nonempty subsets of the fourteen ONBs has viable set contained in {I/3} and an eight-setting lower bound. All 131 indexed ONB and 291 four-setting hybrid orbits meet the stated exclusions. For Valentiner the 33 tails have a five-setting lower bound at I/3. KS13 has 58 all-state exclusions at m=5 and 70 at m=6 from empty viable sets. Point cliques cover one further m=5 orbit, three m=6 orbits and four m=7 orbits. Seven numerically identified live Val70 m=5 representatives have point cliques. With both parties projective in Val70, the two orthogonality-convention exclusions apply at maximal entanglement. The projective bounds concern min(m,n) <= 6 in Conv1 and both sides up to 70 in Conv2.",
+      "pinned_files": [
+        {
+          "path": "round9/exceptional/certs/cert_klein_val_structure_r9.json.gz",
+          "sha256": "b310509ca8a9ad1e8d3d69ebdf15b23b0a51e27289adac67fb6ed8ff1ea24e10",
+          "bytes": 2951,
+          "manifest": "round9/exceptional/SHA256SUMS"
+        },
+        {
+          "path": "round9/exceptional/certs/cert_klein_allstate_r9.json.gz",
+          "sha256": "2fadd3ad4d64e80710f90c151d6cb9de623f13d1413c3f187d465e02bc93d8cf",
+          "bytes": 41615,
+          "manifest": "round9/exceptional/SHA256SUMS"
+        },
+        {
+          "path": "round10/val_tails/certs/cert_val_33tails_exact_r10.json.gz",
+          "sha256": "9c22c5c2d3eea8b5558cf6d551a54fd7ade16838d1e125328b29ea219d18aa69",
+          "bytes": 4162964,
+          "manifest": "round10/val_tails/SHA256SUMS"
+        },
+        {
+          "path": "round10/val_tails/certs/cert_val_mixed_standout_exact_r10.json.gz",
+          "sha256": "be91c77862f726584f2d675f8237523a0b5a7e5741c87e513ab1b478a0ae8905",
+          "bytes": 54522,
+          "manifest": "round10/val_tails/SHA256SUMS"
+        },
+        {
+          "path": "round10/val_tails/certs/cert_val70_proj_excl_r10.json.gz",
+          "sha256": "b6c5498a97af5422796a75cb279831a22693158112107e112d6b36e4317f96ff",
+          "bytes": 147559,
+          "manifest": "round10/val_tails/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-N01",
+      "section": "VI",
+      "round": "R10",
+      "title": "Hesse plus B1 singleton, two further E57 marginals and five rational Cayley deviation witnesses",
+      "claim_label": "exact",
+      "state_scope": "explicit_nonmax_G_in_W_C_and_W_R",
+      "povm_scope": "exact_ONBs_and_3x4_Stiefel_rank1_POVM",
+      "field": "Z[sqrt(-3)]_and_Q_and_Q(i)",
+      "replay_cmd": "cd round10/nonmax_dev56 && bash verify_all.sh",
+      "rational_bounds": {
+        "e57_m5_dF2_exact": [
+          2,
+          363
+        ],
+        "e57_m6_dF2_exact": [
+          1682209,
+          96000000
+        ],
+        "rec_m5_SO3_dF2_exact": [
+          953730493,
+          1500000000000
+        ],
+        "rec_m5_SO3_WR_dF2_exact": [
+          1601,
+          7500000
+        ],
+        "rec_m5_U3_dF2_exact": [
+          2460610129,
+          375000000000
+        ],
+        "rec_m5_mix33334_dF2_exact": [
+          2491979557,
+          375000000000
+        ],
+        "rec_m6_SO3_dF2_exact": [
+          278935441,
+          15000000000
+        ],
+        "rec_m6_U3_dF2_exact": [
+          959801,
+          30000000
+        ]
+      },
+      "statement_summary": "Hesse plus B1, E57 [0,1,10,12,14], has W={I_3/3}. E57 [0,10,11,16,21] admits the boundary point diag(3,4,4)/11. E57 [1,4,11,12,16,17] admits diag(1802,3099,3099)/8000 and excludes I_3/3. Five rational Cayley examples certify attained deviations and hence lower bounds on the respective suprema.",
+      "pinned_files": [
+        {
+          "path": "round10/nonmax_dev56/certs/cert_library_baselines_exact_r10.json.gz",
+          "sha256": "8450036b4841c65afa78a47e1a9df6c6af2dfdd076a9aa9fa736e62fcfdf3976",
+          "bytes": 33556,
+          "manifest": "round10/nonmax_dev56/SHA256SUMS"
+        },
+        {
+          "path": "round10/nonmax_dev56/certs/cert_unconstrained_records_exact_r10.json.gz",
+          "sha256": "10855c1a03437aa69334e8a614e808d0388a4fd80dbc50d477fbf41c3cc5fc31",
+          "bytes": 2423987,
+          "manifest": "round10/nonmax_dev56/SHA256SUMS"
+        },
+        {
+          "path": "round10/nonmax_dev56/verify_nonmax_dev56_r10.py",
+          "sha256": "c7f7bb349f91ec26560877953a462ddfbec37c76bd49ab3c660d34620569b750",
+          "bytes": 51933,
+          "manifest": "round10/nonmax_dev56/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-P01",
+      "section": "VII",
+      "round": "R4",
+      "title": "65 exact C^3 pure-orthogonality core certificates, 5x8 cross-party ray-equality incidence sum >= 2 necessity, and Reiman C_4-free bounds",
+      "claim_label": "exact",
+      "state_scope": "Phi3",
+      "povm_scope": "projective_both_sides",
+      "field": "Z_and_Q",
+      "replay_cmd": "(cd round4/proj13 && bash verify_all.sh) && (cd round4/verify && python3 -B audit_proj13.py)",
+      "rational_bounds": {
+        "r4_unique_cores": [
+          65,
+          1
+        ],
+        "proj_5x8_min_cross_party_equality_incidence_sum": [
+          2,
+          1
+        ]
+      },
+      "statement_summary": "Certifies 65 unique C^3 pure-orthogonality non-realizability cores down to 15v/26e (59 M_lp, 5 regamma_sdp, 1 pole_4basis) plus projective 5x8 cross-party ray-equality incidence sum >= 2 counted with multiplicity and Reiman bounds.",
+      "pinned_files": [
+        {
+          "path": "round4/proj13/verify_proj13_certs.py",
+          "sha256": "5bee2faeaafc37a3595dda2834dd60dbe6f3933d6fedab38086f33cd93db0ce7",
+          "bytes": 46434,
+          "manifest": "round4/proj13/SHA256SUMS"
+        },
+        {
+          "path": "round4/proj13/certs/r3_5x8_core0.json",
+          "sha256": "22a68a9f73835d376a4e34bb8768f560c6f0215a9f3d0e4ce3fcebeda62fa101",
+          "bytes": 47638,
+          "manifest": "round4/proj13/SHA256SUMS"
+        },
+        {
+          "path": "round4/proj13/certs/r3_6x7_core0.json",
+          "sha256": "7e4683d536fa0909783f740efdaf2119335c64f4e64ae31c1668304022f3a49a",
+          "bytes": 2429,
+          "manifest": "round4/proj13/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-P02",
+      "section": "VII",
+      "round": "R5/R6",
+      "title": "Unconditional C^3 KS / projective PT ray bound R >= 18 and complete two-sided R_min(7..13) = 13, 15, 16, 17, 18, 20, 21",
+      "claim_label": "exact",
+      "state_scope": "Phi3",
+      "povm_scope": "projective_both_sides",
+      "field": "Z_and_Z[q]/(q^6+q^4-1)_and_LRAT",
+      "replay_cmd": "(cd round6/proj13 && bash verify_all.sh) && (cd round5/proj13 && bash verify_all.sh)",
+      "rational_bounds": {
+        "ks_uncond_c3_R_lb": [
+          18,
+          1
+        ],
+        "Rmin_k07": [
+          13,
+          1
+        ],
+        "Rmin_k08": [
+          15,
+          1
+        ],
+        "Rmin_k09": [
+          16,
+          1
+        ],
+        "Rmin_k10": [
+          17,
+          1
+        ],
+        "Rmin_k11": [
+          18,
+          1
+        ],
+        "Rmin_k12": [
+          20,
+          1
+        ],
+        "Rmin_k13": [
+          21,
+          1
+        ]
+      },
+      "statement_summary": "Pure-RUP LRAT proofs (3.75M total steps across R5+R6) proving unconditional C^3 complete-triple KS ray bound R = |A cup B*| >= 18 (zero distinct-basis assumption) and exact two-sided R_min(7..13) = 13,15,16,17,18,20,21 identically over R^3 and C^3 (+ 12 distinct_sos cores).",
+      "pinned_files": [
+        {
+          "path": "round5/proj13/verify_round5.py",
+          "sha256": "7db844d8f353d2a0d6469ad9f19d0905d8cce6b9f5a0c4fe848a49fd319452d8",
+          "bytes": 58249,
+          "manifest": "round5/proj13/SHA256SUMS"
+        },
+        {
+          "path": "round6/proj13/verify_round6.py",
+          "sha256": "5b6f7afecbe5d15ad453e595b622dac0011360b6a1273f9e0672993fc971d176",
+          "bytes": 102497,
+          "manifest": "round6/proj13/SHA256SUMS"
+        },
+        {
+          "path": "round6/proj13/certs/r6_dsos_01_13v_22e.json",
+          "sha256": "a2e77e7b5ea3c1687e1c204a46abe2fb31ee9b8de18e53e5820771a760c1c1e1",
+          "bytes": 789,
+          "manifest": "round6/proj13/SHA256SUMS"
+        },
+        {
+          "path": "round6/proj13/certs/r6_dsos_12_14v_24e.json",
+          "sha256": "1c5e0d4325f4cfae5c33ce09d660ebc97192d5b108b0c20eede464cc37e123b4",
+          "bytes": 947,
+          "manifest": "round6/proj13/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-P03",
+      "section": "VII",
+      "round": "R9",
+      "title": "Fixed-skeleton projective 5x8/6x7 Farkas theorems (Thms T1, T2), 25 pure-RUP LRAT proofs, and 6 new M_lp cores",
+      "claim_label": "exact",
+      "state_scope": "Phi3",
+      "povm_scope": "projective_both_sides",
+      "field": "Z_and_LRAT",
+      "replay_cmd": "cd round9/proj13_skel && bash verify_all.sh",
+      "rational_bounds": {
+        "r9_lrat_proofs": [
+          25,
+          1
+        ],
+        "r9_new_mlp_cores": [
+          6,
+          1
+        ],
+        "r9_t1_leaves": [
+          8633,
+          1
+        ],
+        "r9_t2_leaves": [
+          302,
+          1
+        ]
+      },
+      "statement_summary": "Proves all 23 m=5,6 unitary kill-table rows, Farkas Thms T1 (8,633 leaves) & T2 (302 leaves), enumeration of C_4-free seven-triangle skeletons with at most three ray mergers (R=18..21), 25 pure-RUP LRAT proofs (474,047 steps), and 6 new exact M_lp cores.",
+      "pinned_files": [
+        {
+          "path": "round9/proj13_skel/certs/thm_5x8_sab_ge3.json.gz",
+          "sha256": "90d0d30477cb49faca5bd047506bd17beb96fff0f3dbd49f5e6ec6f52c706995",
+          "bytes": 442374,
+          "manifest": "round9/proj13_skel/SHA256SUMS"
+        },
+        {
+          "path": "round9/proj13_skel/certs/thm_a0star_4mask.json.gz",
+          "sha256": "773a4aeec647e147ef7c6284976c410ba897784020a1be1fa00445bd746f0382",
+          "bytes": 3306,
+          "manifest": "round9/proj13_skel/SHA256SUMS"
+        },
+        {
+          "path": "round9/proj13_skel/verify_proj13_skel_r9.py",
+          "sha256": "4398dd2ec796f0cacf7fda24ddb9d680b17ea8ecc85af8bb7874d174cae680ad",
+          "bytes": 77785,
+          "manifest": "round9/proj13_skel/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "id": "THM-P04",
+      "section": "VII",
+      "round": "R10",
+      "title": "Unconditional 5x8 A_0-star (10/10, Thm R10-T1) and 24 complete canonical E-matrix strata (Thms R10-T2, R10-T3)",
+      "claim_label": "exact",
+      "state_scope": "Phi3",
+      "povm_scope": "projective_both_sides",
+      "field": "Z_and_Z[omega]_and_LRAT",
+      "replay_cmd": "cd round10/proj13_complete && bash verify_all.sh",
+      "rational_bounds": {
+        "a0star_5x8_closed": [
+          10,
+          10
+        ],
+        "canonical_5x8_closed_cum": [
+          117,
+          21238
+        ],
+        "canonical_6x7_closed_cum": [
+          84,
+          25327
+        ],
+        "r10_lrat_bundles": [
+          26,
+          1
+        ],
+        "r10_new_mlp_cores": [
+          78,
+          1
+        ],
+        "total_c3_cores_r4_to_r10": [
+          164,
+          1
+        ]
+      },
+      "statement_summary": "Closes 10/10 projective 5x8 A_0-star patterns unconditionally across arbitrary A_1..A_4 & B-B sharing (Thm R10-T1), establishes exact A-A-disjoint universe census (21,238 5x8 & 25,327 6x7), and closes 24 complete max-S_AB strata (117/21,238 5x8, 84/25,327 6x7 cumulative, 700,871 pure-RUP steps, 847 lazy core lemmas, 78 new M_lp cores).",
+      "pinned_files": [
+        {
+          "path": "round10/proj13_complete/verify_proj13_complete_r10.py",
+          "sha256": "f2872d28050024d4bad880bc9c6719180f228ca69fedfcfe67090ea46ca66b92",
+          "bytes": 94817,
+          "manifest": "round10/proj13_complete/SHA256SUMS"
+        },
+        {
+          "path": "round10/proj13_complete/verify_all.sh",
+          "sha256": "04c56d5f9ba01ea877ddfc457c699e5c2b4ff2501186b219b6589e208daf3215",
+          "bytes": 265,
+          "manifest": "round10/proj13_complete/SHA256SUMS"
+        },
+        {
+          "path": "round10/proj13_complete/certs/r10_a0star_mlp_01_27v57e.json",
+          "sha256": "0c837637572d0ca11342d1c8bafef4d831035da90c6562ea4032e71f63d8ae46",
+          "bytes": 5046,
+          "manifest": "round10/proj13_complete/SHA256SUMS"
+        },
+        {
+          "path": "round10/proj13_complete/certs/r10_em_mlp_001_18v35e.json",
+          "sha256": "0a38e8450bac7f3f3c4ff11943ffcf02ec39946f6762de90da19429b1acb596c",
+          "bytes": 2093,
+          "manifest": "round10/proj13_complete/SHA256SUMS"
+        }
+      ]
+    }
+  ]
+}

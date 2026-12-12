@@ -1,0 +1,26 @@
+loaded: 5 Alice settings, 11 Bob settings, Bob outcomes [3, 3, 3, 3, 3, 3, 3, 3, 3, 8, 8]
+F: pinned control uses weight=[1,|v|^2] on all 42 effects
+M: Alice projective, Bob complete PSD POVMs (exact)
+P: 55 pairs, every table sums to 1 exactly; float sanity 1.11e-16
+Q: quantum value 1; accepted 541/645 cells; V == [dot != 0]
+C1: word-first max 54/55, attained by 86 words
+C2: Bob-first max 54/55 over 1259712 Bob strategies (2472 attain it, 0 perfect)
+C3: SAT perfect strategy exists = False; 53 pairs can be the unique failure
+S: cumulative [193, 151, 117, 85, 58, 37, 23, 11, 3, 1, 0]; after nine [(0, 0, 0, 0, 0), (1, 1, 1, 1, 1), (2, 2, 2, 2, 2)]; leave-one-out [12, 8, 8, 12, 8, 8, 12, 8, 8, 1, 1]
+R: {'alice_same_order': False, 'alice_same_as_sets_of_settings': True, 'bob_same_order': True, 'bob_same_as_sets_of_settings': True, 'weights_in_POVM_settings_10_11': ['3/128', '5/128'], 'alice_signed_copy_order_in_json_(s2,s3)': [[-1, -1], [-1, 1], [1, -1], [1, 1]], 'alice_outcome_k_has_unit_coordinate_k': True}
+{
+ "quantum_value_exactly_1": true,
+ "classical_value_exactly_54_over_55": true,
+ "no_perfect_classical_strategy": true,
+ "cumulative_matches_[193,151,117,85,58,37,23,11,3,1,0]": true,
+ "after_nine_are_constant_words": true,
+ "leave_one_out_matches_(12,8,8,12,8,8,12,8,8,1,1)": true,
+ "accepted_541_of_645": true,
+ "json_matches_readme": true,
+ "weights_5/128_and_3/128": true,
+ "outcome_counts_9x3_2x8": true
+}
+ALL CLAIM CHECKS PASS
+real 0.14
+user 0.13
+sys 0.00

@@ -1,0 +1,827 @@
+{
+ "description": "Independent re-check of claim C8 (track C3). Own code: c8lib.py (dual separation SOCP via Clarabel direct API, infeasibility only with verified separators), run_c8.py (LCM closed-set enumeration of all excludable subsets of a word subset + HiGHS LP), cg_full.py (column generation over all words with exact branch-and-bound pricing on the closed-set lattice; Farley bounds). All results numerical (floating point); every \"not excludable\" decision is backed by a separator verified with margin 1e-7.",
+ "subset_runs": {
+  "eis21_23_W_40.json": {
+   "name": "eis21_23:S5",
+   "unexcludable_at_I": [
+    96,
+    98,
+    102,
+    110,
+    116,
+    136,
+    154,
+    156
+   ],
+   "W_G_lambda_min": 0.32991450546834505,
+   "unexcludable_at_W": [],
+   "subsets": [
+    {
+     "seed": 1,
+     "size": 40,
+     "lp": 12.333333333333332,
+     "complete": true,
+     "maximal_sets": 127,
+     "max_set_size": 8,
+     "time": 1.6,
+     "stats_delta": {
+      "solves": 9140,
+      "certified_infeasible": 7759,
+      "feasible": 1381,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 2,
+     "size": 40,
+     "lp": 12.0,
+     "complete": true,
+     "maximal_sets": 139,
+     "max_set_size": 8,
+     "time": 1.5,
+     "stats_delta": {
+      "solves": 9409,
+      "certified_infeasible": 7771,
+      "feasible": 1638,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 3,
+     "size": 40,
+     "lp": 11.0,
+     "complete": true,
+     "maximal_sets": 182,
+     "max_set_size": 8,
+     "time": 1.6,
+     "stats_delta": {
+      "solves": 9904,
+      "certified_infeasible": 7967,
+      "feasible": 1937,
+      "ambiguous": 0
+     }
+    }
+   ]
+  },
+  "gauss13_18_I_40.json": {
+   "name": "gauss13_18:S5",
+   "unexcludable_at_I": [],
+   "W_G_lambda_min": null,
+   "unexcludable_at_W": null,
+   "subsets": [
+    {
+     "seed": 1,
+     "size": 40,
+     "lp": 9.0,
+     "complete": true,
+     "maximal_sets": 126,
+     "max_set_size": 12,
+     "time": 2.5,
+     "stats_delta": {
+      "solves": 16987,
+      "certified_infeasible": 12427,
+      "feasible": 4560,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 2,
+     "size": 40,
+     "lp": 11.5,
+     "complete": true,
+     "maximal_sets": 101,
+     "max_set_size": 13,
+     "time": 1.8,
+     "stats_delta": {
+      "solves": 11843,
+      "certified_infeasible": 8513,
+      "feasible": 3330,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 3,
+     "size": 40,
+     "lp": 11.0,
+     "complete": true,
+     "maximal_sets": 109,
+     "max_set_size": 12,
+     "time": 1.4,
+     "stats_delta": {
+      "solves": 9123,
+      "certified_infeasible": 6224,
+      "feasible": 2899,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 4,
+     "size": 40,
+     "lp": 14.0,
+     "complete": true,
+     "maximal_sets": 58,
+     "max_set_size": 11,
+     "time": 1.0,
+     "stats_delta": {
+      "solves": 5755,
+      "certified_infeasible": 4460,
+      "feasible": 1295,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 5,
+     "size": 40,
+     "lp": 8.0,
+     "complete": true,
+     "maximal_sets": 96,
+     "max_set_size": 14,
+     "time": 2.5,
+     "stats_delta": {
+      "solves": 17111,
+      "certified_infeasible": 11964,
+      "feasible": 5147,
+      "ambiguous": 0
+     }
+    }
+   ]
+  },
+  "mubF6_s4_000-001-002-004_I_40.json": {
+   "name": "mubF6_s4:000|001|002|004",
+   "unexcludable_at_I": [],
+   "W_G_lambda_min": null,
+   "unexcludable_at_W": null,
+   "subsets": [
+    {
+     "seed": 1,
+     "size": 40,
+     "lp": 9.0,
+     "complete": true,
+     "maximal_sets": 119,
+     "max_set_size": 11,
+     "time": 2.6,
+     "stats_delta": {
+      "solves": 17636,
+      "certified_infeasible": 13030,
+      "feasible": 4606,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 2,
+     "size": 40,
+     "lp": 10.0,
+     "complete": true,
+     "maximal_sets": 113,
+     "max_set_size": 14,
+     "time": 1.7,
+     "stats_delta": {
+      "solves": 11813,
+      "certified_infeasible": 8706,
+      "feasible": 3107,
+      "ambiguous": 0
+     }
+    },
+    {
+     "seed": 3,
+     "size": 40,
+     "lp": 9.0,
+     "complete": true,
+     "maximal_sets": 99,
+     "max_set_size": 14,
+     "time": 2.3,
+     "stats_delta": {
+      "solves": 16502,
+      "certified_infeasible": 9709,
+      "feasible": 6793,
+      "ambiguous": 0
+     }
+    }
+   ]
+  },
+  "gauss13_18_I_80.json": {
+   "name": "gauss13_18:S5",
+   "unexcludable_at_I": [],
+   "W_G_lambda_min": null,
+   "unexcludable_at_W": null,
+   "subsets": [
+    {
+     "seed": 1,
+     "size": 80,
+     "lp": 17.0,
+     "complete": true,
+     "maximal_sets": 343,
+     "max_set_size": 24,
+     "time": 20.6,
+     "stats_delta": {
+      "solves": 133531,
+      "certified_infeasible": 82073,
+      "feasible": 51458,
+      "ambiguous": 0
+     }
+    }
+   ]
+  }
+ },
+ "full_cg": {
+  "mubF6_s4:000|003|012|015 @ I": {
+   "n_words": 243,
+   "complete": true,
+   "fractional_cover": 9.0,
+   "best_lb": 9.0,
+   "lp_restricted": 9.0,
+   "int_upper_from_cols": 9,
+   "int_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "ncols": 545,
+   "seed_columns": 421,
+   "stats": {
+    "solves": 56199,
+    "certified_infeasible": 43417,
+    "feasible": 12782,
+    "ambiguous": 0
+   }
+  },
+  "eis21_23:S5 @ W": {
+   "n_words": 243,
+   "complete": true,
+   "fractional_cover": 30.0,
+   "best_lb": 29.999999969999998,
+   "lp_restricted": 30.0,
+   "int_upper_from_cols": 30,
+   "int_sizes": [
+    50,
+    50,
+    42,
+    25,
+    25,
+    25,
+    25,
+    25,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    7,
+    7,
+    7,
+    7,
+    5,
+    5,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "ncols": 1083,
+   "seed_columns": 916,
+   "stats": {
+    "solves": 81174,
+    "certified_infeasible": 66718,
+    "feasible": 14456,
+    "ambiguous": 0
+   }
+  },
+  "gauss13_18:S5 @ I": {
+   "n_words": 243,
+   "complete": true,
+   "fractional_cover": 33.0,
+   "best_lb": 32.999999967,
+   "lp_restricted": 33.0,
+   "int_upper_from_cols": 33,
+   "int_sizes": [
+    50,
+    50,
+    50,
+    42,
+    42,
+    42,
+    42,
+    31,
+    27,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "ncols": 702,
+   "seed_columns": 553,
+   "stats": {
+    "solves": 53069,
+    "certified_infeasible": 41826,
+    "feasible": 11243,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s4:000|001|002|003 @ I": {
+   "n_words": 243,
+   "complete": true,
+   "fractional_cover": 19.0,
+   "best_lb": 18.999999981,
+   "lp_restricted": 19.0,
+   "int_upper_from_cols": 19,
+   "int_sizes": [
+    72,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    8,
+    8,
+    6,
+    6,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2
+   ],
+   "ncols": 711,
+   "seed_columns": 600,
+   "stats": {
+    "solves": 61135,
+    "certified_infeasible": 42995,
+    "feasible": 18140,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s4:000|001|002|004 @ I": {
+   "n_words": 243,
+   "complete": true,
+   "fractional_cover": 12.0,
+   "best_lb": 11.999999987999999,
+   "lp_restricted": 12.0,
+   "int_upper_from_cols": 12,
+   "int_sizes": [
+    72,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    36,
+    36
+   ],
+   "ncols": 489,
+   "seed_columns": 407,
+   "stats": {
+    "solves": 56473,
+    "certified_infeasible": 40672,
+    "feasible": 15801,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s4:000|001|002|010 @ I": {
+   "n_words": 243,
+   "complete": true,
+   "fractional_cover": 21.0,
+   "best_lb": 20.999999979,
+   "lp_restricted": 21.0,
+   "int_upper_from_cols": 21,
+   "int_sizes": [
+    50,
+    50,
+    50,
+    38,
+    38,
+    38,
+    30,
+    30,
+    28,
+    15,
+    12,
+    7,
+    6,
+    6,
+    6,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "ncols": 953,
+   "seed_columns": 839,
+   "stats": {
+    "solves": 55943,
+    "certified_infeasible": 43390,
+    "feasible": 12553,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s4:000|001|010|015 @ I": {
+   "n_words": 243,
+   "complete": true,
+   "fractional_cover": 15.0,
+   "best_lb": 14.999999984999999,
+   "lp_restricted": 15.0,
+   "int_upper_from_cols": 15,
+   "int_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    46,
+    42,
+    42,
+    19,
+    14,
+    10,
+    8,
+    4,
+    4,
+    4
+   ],
+   "ncols": 927,
+   "seed_columns": 844,
+   "stats": {
+    "solves": 68837,
+    "certified_infeasible": 52096,
+    "feasible": 16741,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|002|004|010 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 12.0,
+   "best_lb": 11.999999987999999,
+   "lp_restricted": 12.0,
+   "int_upper_from_cols": 12,
+   "int_sizes": [
+    216,
+    216,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    108
+   ],
+   "ncols": 2055,
+   "seed_columns": 1864,
+   "stats": {
+    "solves": 337115,
+    "certified_infeasible": 245710,
+    "feasible": 91405,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|002|003|004 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 10.00000000000001,
+   "best_lb": 9.99999999000001,
+   "lp_restricted": 10.00000000000001,
+   "int_upper_from_cols": 10,
+   "int_sizes": [
+    300,
+    190,
+    190,
+    190,
+    190,
+    168,
+    168,
+    168,
+    160,
+    160
+   ],
+   "ncols": 1719,
+   "seed_columns": 1486,
+   "stats": {
+    "solves": 244720,
+    "certified_infeasible": 177493,
+    "feasible": 67227,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|002|003|010 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 18.0,
+   "best_lb": 17.999999982,
+   "lp_restricted": 18.0,
+   "int_upper_from_cols": 18,
+   "int_sizes": [
+    190,
+    190,
+    190,
+    190,
+    174,
+    170,
+    92,
+    86,
+    64,
+    29,
+    24,
+    22,
+    21,
+    12,
+    12,
+    6,
+    4,
+    2
+   ],
+   "ncols": 2773,
+   "seed_columns": 2608,
+   "stats": {
+    "solves": 197358,
+    "certified_infeasible": 138613,
+    "feasible": 58745,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|002|003|012 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 15.0,
+   "best_lb": 14.999999984999999,
+   "lp_restricted": 15.0,
+   "int_upper_from_cols": 15,
+   "int_sizes": [
+    190,
+    190,
+    190,
+    190,
+    190,
+    190,
+    130,
+    130,
+    92,
+    43,
+    30,
+    30,
+    16,
+    5,
+    5
+   ],
+   "ncols": 2662,
+   "seed_columns": 2489,
+   "stats": {
+    "solves": 217860,
+    "certified_infeasible": 152051,
+    "feasible": 65809,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|002|004|011 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 12.0,
+   "best_lb": 11.999999987999999,
+   "lp_restricted": 12.0,
+   "int_upper_from_cols": 12,
+   "int_sizes": [
+    216,
+    216,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    108
+   ],
+   "ncols": 2270,
+   "seed_columns": 2084,
+   "stats": {
+    "solves": 249662,
+    "certified_infeasible": 163137,
+    "feasible": 86525,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|002|010|011 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 15.0,
+   "best_lb": 14.999999984999999,
+   "lp_restricted": 15.0,
+   "int_upper_from_cols": 15,
+   "int_sizes": [
+    190,
+    190,
+    190,
+    190,
+    154,
+    150,
+    120,
+    60,
+    60,
+    60,
+    51,
+    43,
+    39,
+    24,
+    9
+   ],
+   "ncols": 2864,
+   "seed_columns": 2709,
+   "stats": {
+    "solves": 244904,
+    "certified_infeasible": 173809,
+    "feasible": 71095,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|002|010|013 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 8.999999999999979,
+   "best_lb": 8.999999990999978,
+   "lp_restricted": 8.999999999999979,
+   "int_upper_from_cols": 9,
+   "int_sizes": [
+    190,
+    190,
+    190,
+    190,
+    190,
+    190,
+    170,
+    170,
+    170
+   ],
+   "ncols": 3264,
+   "seed_columns": 3000,
+   "stats": {
+    "solves": 252095,
+    "certified_infeasible": 172676,
+    "feasible": 79419,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|003|010|013 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 12.0,
+   "best_lb": 11.999999987999999,
+   "lp_restricted": 12.0,
+   "int_upper_from_cols": 12,
+   "int_sizes": [
+    190,
+    190,
+    190,
+    190,
+    174,
+    174,
+    174,
+    158,
+    158,
+    126,
+    36,
+    25
+   ],
+   "ncols": 2846,
+   "seed_columns": 2692,
+   "stats": {
+    "solves": 224944,
+    "certified_infeasible": 155600,
+    "feasible": 69344,
+    "ambiguous": 0
+   }
+  },
+  "mubF6_s5:000|001|003|012|015 @ I": {
+   "n_words": 729,
+   "complete": true,
+   "fractional_cover": 9.0,
+   "best_lb": 8.999999991,
+   "lp_restricted": 9.0,
+   "int_upper_from_cols": 9,
+   "int_sizes": [
+    190,
+    190,
+    190,
+    190,
+    190,
+    190,
+    190,
+    190,
+    190
+   ],
+   "ncols": 2134,
+   "seed_columns": 2034,
+   "stats": {
+    "solves": 189336,
+    "certified_infeasible": 132340,
+    "feasible": 56996,
+    "ambiguous": 0
+   }
+  }
+ },
+ "checks": {
+  "gauss13_18_I_margin.json": {
+   "min_sep_value_at_I_over_words": 5.520524671269801e-12,
+   "n_words": 243,
+   "unexcludable_word_count_summed_over_5_random_G_at_eps_0.001": 0,
+   "unexcludable_word_count_summed_over_5_random_G_at_eps_0.01": 0
+  },
+  "primal_check_SCS.json": {
+   "gauss13_18:S5": {
+    "state": "I",
+    "max_residual_after_PSD_projection": 2.7349688152289192e-09,
+    "n_words": 243,
+    "worst_words": [
+     42,
+     57,
+     11,
+     22,
+     58,
+     19,
+     33,
+     38
+    ],
+    "worst_res": [
+     2.7349619571273617e-09,
+     2.7349627097293727e-09,
+     2.734962987671546e-09,
+     2.734963027561487e-09,
+     2.7349641318451403e-09,
+     2.7349649691468085e-09,
+     2.734967447413103e-09,
+     2.7349688152289192e-09
+    ]
+   },
+   "eis21_23:S5": {
+    "state": "W",
+    "max_residual_after_PSD_projection": 0.0016793262295174305,
+    "n_words": 243,
+    "worst_words": [
+     14,
+     34,
+     125,
+     109,
+     116,
+     96,
+     156,
+     102
+    ],
+    "worst_res": [
+     2.3197775529398752e-09,
+     2.319777573693833e-09,
+     2.321619335788557e-09,
+     2.5966250411341757e-09,
+     8.278553989278836e-08,
+     8.840101686541706e-08,
+     9.222205297861437e-08,
+     0.0016793262295174305
+    ]
+   }
+  }
+ }
+}

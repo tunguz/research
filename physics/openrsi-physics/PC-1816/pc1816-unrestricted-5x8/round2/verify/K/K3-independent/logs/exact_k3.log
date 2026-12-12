@@ -1,0 +1,30 @@
+OK   S0_unit_n : |n|^2 = 1 for n = (2cd cp, 2cd sp, c^2-d^2)
+OK   S0_bloch_of_e : Bloch vector of c(n) is n
+OK   A1_Ep_resolves_D : E' = {(sqrt s,0,0),(0,sqrt(s/2),+-sqrt(s3/2))} resolves diag(s,s,s3)
+OK   A1_Ep_is_orthonormal_basis : E' = D^1/2 beta with beta an orthonormal basis (projective measurement)
+OK   A2_Ep_overlaps : |e^dag v|^2 = s(1+n_z)/2, (s/2)(1-n_z)/2 (x2), from the qubit ray directly
+OK   A3_Ep_monotone : r1 increasing, r2=r3 decreasing in n_z, so the bad set is the zone {bot <= n_z <= top}
+OK   A4_Ep_top_bot : top = s3/(2s+s3), bot = -s3(3s+2s3)/(s(2s+s3))
+OK   A5_Ep_measure : zone width 2 s3/s, uniform sphere measure (Archimedes: width/2) = s3/s when the zone lies in [-1,1]
+OK   A6_Ep_range : bot >= -1 iff s3/s <= (sqrt5-1)/2 = 0.618...; for larger s3/s the zone is clipped
+OK   A7_Ep_clipped_measure : for s3/s > 0.618 the E' bad set measure is (1+x)/(2+x) < x (e.g. 2/3 < 1 at s3=s): E' attains the bound only for s3/s <= 0.618
+OK   A8_bounds_at_equal : per-input bounds of rules 4c (T4) and 4d (T5) both equal s3/s1 at s1 = s2
+OK   A9_T5_at_equal : T5 at s1=s2 factors as (2s1+s3)(s1 - k s3) < 0, i.e. s3/s1 > 1/k: the union bound stops exactly at 1/k
+OK   B1_symEp_resolves_D : symmetric E' {(sqrt(s/2),0,+-sqrt(s3)/2),(0,sqrt(s/2),+-sqrt(s3)/2)} resolves diag(s,s,s3)
+OK   B1b_symEp_is_rank1_POVM : 4-outcome rank-one POVM (not projective): sum beta beta^dag = I with 4 vectors in C^3
+OK   B2_symEp_overlaps : |e^dag v|^2 = s(1 +- n_z)/4, |v|^2 = (2s+s3)/4
+OK   B3_symEp_band_asym : at theta = 1-s/T: bad set {|n_z| <= s3/s}, measure s3/s = per-input bound, for every s3 <= s
+OK   B4_symEp_band_half : at theta = 1/2: bad set {|n_z| <= s3/(2s)} (sphere measure s3/(2s) = bound (s3+Delta)/(2s1) of rule 4a on S^2)
+OK   C1_U_unitary : U unitary (mod ca^2+sa^2=1)
+OK   C2_U_maps_z_to_u : U sigma_z U^dag = ca sigma_x + sa sigma_y: Bloch rotation z -> u = (cos alpha, sin alpha, 0)
+OK   C3_U_preserves_D : (U+1) D (U+1)^dag = D at s1 = s2
+OK   C4_rot_symEp_resolves_D : rotated symmetric E' resolves diag(s,s,s3)
+OK   C5_rot_symEp_overlaps : rotated symmetric E': |e(n)^dag v|^2 = s(1 +- n.u)/4 (direct), so max_i r_i = s(1+|n.u|)/(2s+s3)
+OK   C6_rot_band_asym : bad set of the rotated copy at theta = 1-s/T is {|n.u| <= s3/s}
+OK   C7_rot_band_half : bad set of the rotated copy at theta = 1/2 is {|n.u| <= s3/(2s)}
+OK   D1_rotE_resolves_D : rotated E = (U+1) {(sqrt(s/2),0,+-sqrt(s3/2)),(0,sqrt s,0)} resolves diag(s,s,s3)
+OK   D2_rotE_overlaps : rotated E: |e^dag v|^2 = (s/2)(1+n.u)/2 (x2), s(1-n.u)/2
+OK   D3_rotE_band_half : rotated E at theta = 1/2: bad set is the ONE-SIDED zone {0 <= n.u <= s3/s} (sphere measure s3/(2s))
+OK   E1_uncovered_point : n* = (-sin(pi/2k), cos(pi/2k), 0): n*.u_j = sin((2j-1)pi/(2k)), min_j |n*.u_j| = sin(pi/2k) (k = 1..20)
+E2_covering_proof: analytic (see JSON)
+ALL OK 29

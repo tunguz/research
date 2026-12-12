@@ -1,0 +1,60 @@
+{
+ "P": 4,
+ "B": 11,
+ "cores": 27,
+ "core_sources": [
+  "M2:0",
+  "M2:1",
+  "M2:2",
+  "M2:3",
+  "M2:4",
+  "M2:5",
+  "M2:6",
+  "M2:7",
+  "M2:8",
+  "M2:9",
+  "M2:10",
+  "M2:11",
+  "M2:12",
+  "M2:13",
+  "M2:14",
+  "M2:15",
+  "M2:16",
+  "M2:17",
+  "M2:18",
+  "M2:19",
+  "M2:20",
+  "M2:21",
+  "M2:22",
+  "M2:23",
+  "M2:24",
+  "M2:25",
+  "M2:26"
+ ],
+ "lex": true,
+ "vars": 9244,
+ "clauses": 235045,
+ "base_clauses": 28592,
+ "lex_clauses": 1145,
+ "image_clauses": 205308,
+ "cnf": "proof/P4B11_coinc_fresh.cnf.gz",
+ "runs": [
+  {
+   "solver": "cadical195",
+   "result": "UNSAT",
+   "seconds": 29.2,
+   "proof": "proof/P4B11_coinc_fresh.drat.gz",
+   "proof_lines": 1455109
+  },
+  {
+   "solver": "glucose4",
+   "result": "UNSAT",
+   "seconds": 22.8
+  },
+  {
+   "solver": "minisat22",
+   "result": "UNSAT",
+   "seconds": 43.4
+  }
+ ]
+}

@@ -1,0 +1,8482 @@
+{
+ "track": "F3 Fourier phase-copy family (round two)",
+ "skipped": [
+  "mubF6_s6:000|001|002|003|004|005 (tracks F1/F2)"
+ ],
+ "task1": {
+  "name": "mubF6_s5:000|001|002|004|010",
+  "state": "G = I (maximally entangled)",
+  "result": "exactly 12 Bob settings at G = I: lower bound 12 exact, upper bound 12 numerical; T(6) = 7",
+  "cg_run": {
+   "lp": 12.0,
+   "complete": true,
+   "best_lb": 12.0,
+   "G_diag": null,
+   "name": "mubF6_s5:000|001|002|004|010",
+   "m": 6,
+   "target": 7,
+   "symmetries": 12,
+   "iters": 94,
+   "ncols": 408,
+   "int_upper": 12,
+   "int_sizes": [
+    216,
+    216,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    182,
+    108
+   ],
+   "best_farley_U": 1.0000000000000002,
+   "symmu": false,
+   "budget": 5000,
+   "time": 1685.5,
+   "label": "numerical (Clarabel SDP cone tests, HiGHS LP/MILP)"
+  },
+  "independent_rechecks": {
+   "mu": {
+    "name": "mubF6_s5:000|001|002|004|010",
+    "mode": "mu",
+    "sum_mu": 12.0,
+    "U": 1.0000000000000002,
+    "exact_pricing": true,
+    "nodes": 141,
+    "sdps": 1417,
+    "farley_lower_bound": 11.999999999999998,
+    "settings_lower_bound": 12,
+    "time": 14.7
+   }
+  },
+  "exact_certificate": {
+   "file": "data/t1_exact_cert.json",
+   "verifier": "verify_t1_exact.py",
+   "dual_support_words": 30,
+   "mu_total": "12",
+   "lines": 78,
+   "planes": 18,
+   "heavy_closed_sets": 95815,
+   "minimal_heavy_closed_sets": 1356,
+   "separators": 1356
+  },
+  "labels": {
+   "lower bound 12": "exact (verify_t1_exact.py, stdlib, Q(zeta12) arithmetic)",
+   "fractional cover 12 / integer cover 12": "numerical (Clarabel SDP cone tests, HiGHS LP/MILP)"
+  }
+ },
+ "method_notes": {
+  "W": "wsoc.py: SOCP model of W (each 2x2 PSD block as a 4-dim second-order cone); support functions in the 16 directions +-lambda_k and 24 directions of the diagonal plane; W = {I/3} iff all 16 vanish (tolerance 1e-6); numerical (Clarabel). Validated against round one (4-MUB: W = {I/3}; seven-basis all-six configuration: supports 0.0928, 0.0909, 0.1155 reproduced).",
+  "W_empty_certificates": "wcert_fourier.py (search) + verify_wcert_fourier.py (stdlib exact check in Q(zeta12)); words = words not excludable at G = I; H_j with Q(i) entries (denominator 1000).",
+  "points": "run_points2.py: for each larger-W orbit, I/3 plus G_t = I/3 + t (G_ext - I/3) along 4 directions (1-2 diagonal extreme points of W, then the farthest Gell-Mann extreme points; duplicates by spectrum removed); t in {0.35, 0.7, 0.98} for m = 5, 6 and {0.5, 0.98} for m = 7; near-I probes t in {0.1, 0.2} along 2 directions. G in W re-checked by SOCP at every point.",
+  "bounds_at_points": "indep_lb = size of a greedy set of words pairwise not jointly excludable at G (Cone SDP per pair); equals a Farley bound with U = 1, so it bounds the fractional cover. 40 random greedy tries capped at 8-10 s (main) or 10 s (near-I) after the first try. Column generation was to run where indep_lb <= T(m); this never happened at a point with t > 0.",
+  "dual_check": "check_indep.py re-checks the pairs of the critical (minimum) point of every orbit with dual certificates of a from-scratch pair cone; a failed pair lowers the bound by one.",
+  "flagged": "One near-I point had indep_lb = T(m): mubF6_s6:000|001|002|004|010|011 at t = 0.1 toward the D210 extreme point (G = diag(0.3273, 0.3364, 0.3364)). flag_indep.py (600 s) found 9 pairwise-incompatible words (all 36 pairs dual-certified, data/check_indep_flag.json) and flag_cg.py gave a Farley bound 8.0 with exact pricing; so >= 9 > 6 there (numerical).",
+  "caps": "No integer covers were computed at points other than I/3 (not needed: no point had a bound <= T(m)). Points are a finite sample of W; other states remain numerically untested."
+ },
+ "files": {
+  "t1_cgsym.py": "task 1: symmetric column generation with Farley bounds (G = I or diagonal G)",
+  "t1_check.py": "task 1: recompute max_T mu(T) for the stored dual (exhaustive pricing)",
+  "t1_exact.py / verify_t1_exact.py": "task 1: exact dual certificate (search / stdlib verifier with --negative controls)",
+  "wsoc.py / wclass.py": "SOCP model of W and the classification of all orbits (wclass.py --recheck NAME for single orbits)",
+  "wcert_fourier.py / verify_wcert_fourier.py": "exact W-emptiness certificates in Q(zeta12) (search / stdlib verifier)",
+  "cgpt.py / run_points2.py": "bounds at points of W (pairwise-incompatible word sets, optional column generation)",
+  "check_indep.py": "independent dual-certificate re-check of the pairwise-incompatible sets",
+  "flag_cg.py / flag_indep.py": "deeper runs at the flagged point",
+  "summarize.py": "builds this file",
+  "lib/": "copies of round-one modules (attack/povm/families, search); only change: fam_common.SEARCH points to lib/",
+  "data/wclass.json": "W classification with support values, extreme points, diagonal slices",
+  "data/wcert_fourier.json": "69 exact W-emptiness certificates",
+  "data/t1cg_mubF6_s5_000-001-002-004-010.json": "task 1 CG result (dual mu, integer cover masks); _cols.json: columns",
+  "data/t1_exact_cert.json": "task 1 exact certificate (weights, 1,356 separators)",
+  "data/points2.jsonl, points2b.jsonl": "main grid of points (257)",
+  "data/points2_near.jsonl, points2_near_b.jsonl": "near-I probes (96)",
+  "data/check_indep*.json": "dual re-checks (critical point per orbit; near-I; flagged point)",
+  "data/flag_*.json": "flagged-point runs"
+ },
+ "dual_check_totals": {
+  "check_indep.json": {
+   "records": 24,
+   "pairs": 3886,
+   "pairs_certified": 3885
+  },
+  "check_indep_near.json": {
+   "records": 24,
+   "pairs": 2722,
+   "pairs_certified": 2719
+  },
+  "check_indep_flag.json": {
+   "records": 1,
+   "pairs": 36,
+   "pairs_certified": 36
+  }
+ },
+ "counts_by_size_and_W_type": {
+  "mubF12_s3|m4": {
+   "empty": 49,
+   "{I/3}": 1
+  },
+  "mubF6_s2|m3": {
+   "empty": 3
+  },
+  "mubF6_s3|m4": {
+   "empty": 5,
+   "{I/3}": 1
+  },
+  "mubF6_s4|m5": {
+   "{I/3}": 2,
+   "larger than {I/3}": 3,
+   "empty": 6
+  },
+  "mubF6_s5|m6": {
+   "larger than {I/3}": 8,
+   "{I/3}": 1,
+   "empty": 4
+  },
+  "mubF6_s6|m7": {
+   "larger than {I/3}": 13,
+   "{I/3}": 1,
+   "empty": 2
+  }
+ },
+ "n_orbits": 99,
+ "n_exact_W_empty_certificates": 69,
+ "table": [
+  {
+   "orbit": "mubF12_s3:000|001|002",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|003",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|004",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|005",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|006",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|010",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|011",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|013",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|014",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|015",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|016",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|017",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|020",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|021",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|001|024",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|004",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|005",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|006",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|007",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|014",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|015",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|016",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|017",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|020",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|021",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|022",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|002|025",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|006",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 36,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|007",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|012",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|015",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|016",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|017",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|018",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|003|021",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|004|008",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "{I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 3.584009200530147e-10,
+    "max_abs_support_diag_slice": 3.8566583260291054e-10,
+    "max_dist_from_I3": 2.827994055367771e-10,
+    "min_eigenvalue_over_extreme_points": 0.3333333331762566,
+    "max_eigenvalue_over_extreme_points": 0.333333333563965,
+    "min_s3_over_s1_over_extreme_points": 0.999999999466495
+   },
+   "cover_at_I": {
+    "lower_bound": 12.0,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 0,
+   "min_cover_over_W_points": {
+    "value": 12.0,
+    "note": "W = {I/3}: the bound at I covers every state"
+   },
+   "status": "excluded at every state (numerical)"
+  },
+  {
+   "orbit": "mubF12_s3:000|004|012",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|004|017",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|005|012",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|005|013",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|005|017",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|005|019",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|005|023",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|006|021",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|006|023",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|006|024",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|012|021",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|012|025",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|012|029",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF12_s3:000|013|029",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s2:000|001",
+   "m": 3,
+   "T(m)": 14,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s2:000|002",
+   "m": 3,
+   "T(m)": 14,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 27,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s2:000|003",
+   "m": 3,
+   "T(m)": 14,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s3:000|001|002",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s3:000|001|003",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s3:000|001|010",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s3:000|001|011",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s3:000|002|004",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "{I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 3.584009200530147e-10,
+    "max_abs_support_diag_slice": 3.8566583260291054e-10,
+    "max_dist_from_I3": 2.827994055367771e-10,
+    "min_eigenvalue_over_extreme_points": 0.3333333331762566,
+    "max_eigenvalue_over_extreme_points": 0.333333333563965,
+    "min_s3_over_s1_over_extreme_points": 0.999999999466495
+   },
+   "cover_at_I": {
+    "lower_bound": 12.0,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 0,
+   "min_cover_over_W_points": {
+    "value": 12.0,
+    "note": "W = {I/3}: the bound at I covers every state"
+   },
+   "status": "excluded at every state (numerical)"
+  },
+  {
+   "orbit": "mubF6_s3:000|003|012",
+   "m": 4,
+   "T(m)": 11,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|002|003",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "{I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 4.080353069272112e-09,
+    "max_abs_support_diag_slice": 3.6682640813801015e-09,
+    "max_dist_from_I3": 3.6520764757426822e-09,
+    "min_eigenvalue_over_extreme_points": 0.3333333304082147,
+    "max_eigenvalue_over_extreme_points": 0.333333335351967,
+    "min_s3_over_s1_over_extreme_points": 0.999999992666099
+   },
+   "cover_at_I": {
+    "lower_bound": 19.0,
+    "integer_upper": 19,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 0,
+   "min_cover_over_W_points": {
+    "value": 19.0,
+    "note": "W = {I/3}: the bound at I covers every state"
+   },
+   "status": "excluded at every state (numerical)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|002|004",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "{I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 5.6630534706059166e-09,
+    "max_abs_support_diag_slice": 5.652817935963839e-09,
+    "max_dist_from_I3": 4.501857781583867e-09,
+    "min_eigenvalue_over_extreme_points": 0.3333333296620075,
+    "max_eigenvalue_over_extreme_points": 0.33333333532822285,
+    "min_s3_over_s1_over_extreme_points": 0.9999999915052746
+   },
+   "cover_at_I": {
+    "lower_bound": 10.0,
+    "integer_upper": null,
+    "source": "round one (C3), numerical; round-one skeptics: complete CG 12 (coverage lens); 40-word subset 10 (stress lens); track value 9"
+   },
+   "points_tested": 0,
+   "min_cover_over_W_points": {
+    "value": 10.0,
+    "note": "W = {I/3}: the bound at I covers every state"
+   },
+   "status": "excluded at every state (numerical)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|002|010",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.06274606414120332,
+    "max_abs_support_diag_slice": 0.07245291594324757,
+    "max_dist_from_I3": 0.05123194669137604,
+    "min_eigenvalue_over_extreme_points": 0.29150262402555327,
+    "max_eigenvalue_over_extreme_points": 0.35424868816676275,
+    "min_s3_over_s1_over_extreme_points": 0.9071249432525756
+   },
+   "cover_at_I": {
+    "lower_bound": 21.0,
+    "integer_upper": 21,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 21.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 29.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34065,
+      0.34065,
+      0.31869
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 435,
+      "pairs_certified": 435,
+      "certified_lower_bound": 30
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34797,
+      0.34797,
+      0.30405
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 31,
+     "best_lb": 31.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35383,
+      0.35383,
+      0.29234
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.3368,
+      0.3368,
+      0.3264
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34027,
+      0.34027,
+      0.31946
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.34304,
+      0.34304,
+      0.31392
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33678,
+      0.33678,
+      0.32643
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34024,
+      0.34024,
+      0.31953
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.343,
+      0.343,
+      0.31401
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33677,
+      0.33677,
+      0.32646
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.3402,
+      0.3402,
+      0.31959
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.34295,
+      0.34295,
+      0.31409
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33542,
+      0.33542,
+      0.32915
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 406,
+      "pairs_certified": 406,
+      "certified_lower_bound": 29
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33752,
+      0.33752,
+      0.32497
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33432,
+      0.33432,
+      0.33135
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33531,
+      0.33531,
+      0.32937
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|002|011",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|003|004",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 18,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|003|010",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|003|012",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|010|011",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|010|013",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s4:000|001|010|015",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.09090909079665349,
+    "max_abs_support_diag_slice": 0.10497277606418458,
+    "max_dist_from_I3": 0.0742269618112924,
+    "min_eigenvalue_over_extreme_points": 0.2727272728017602,
+    "max_eigenvalue_over_extreme_points": 0.36363636360005025,
+    "min_s3_over_s1_over_extreme_points": 0.8660254039459447
+   },
+   "cover_at_I": {
+    "lower_bound": 15.0,
+    "integer_upper": 15,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 14,
+   "min_cover_over_W_points": {
+    "value": 15.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 18.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l3-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34394,
+      0.34394,
+      0.31212
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l3-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35455,
+      0.35455,
+      0.29091
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 31,
+     "best_lb": 31.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33769,
+      0.33769,
+      0.32462
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 153,
+      "pairs_certified": 153,
+      "certified_lower_bound": 18
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34204,
+      0.34204,
+      0.31591
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.34553,
+      0.34553,
+      0.30894
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33764,
+      0.33764,
+      0.32471
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34195,
+      0.34195,
+      0.31609
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3454,
+      0.3454,
+      0.3092
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l3-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 153,
+      "pairs_certified": 153,
+      "certified_lower_bound": 18
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "l3-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33458,
+      0.33458,
+      0.33084
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33582,
+      0.33582,
+      0.32836
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s4:000|003|012|015",
+   "m": 5,
+   "T(m)": 8,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.08346982978632388,
+    "max_abs_support_diag_slice": 0.06792356076175365,
+    "max_dist_from_I3": 0.063461430278653,
+    "min_eigenvalue_over_extreme_points": 0.28207872927566086,
+    "max_eigenvalue_over_extreme_points": 0.37116022988241526,
+    "min_s3_over_s1_over_extreme_points": 0.8784410676359239
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 25.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.3402,
+      0.3402,
+      0.31961
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34706,
+      0.34706,
+      0.30588
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 41,
+     "best_lb": 41.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35255,
+      0.35255,
+      0.2949
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 41,
+     "best_lb": 41.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D30_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34657,
+      0.32671,
+      0.32671
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 25,
+     "best_lb": 25.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 300,
+      "pairs_certified": 300,
+      "certified_lower_bound": 25
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D30_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35981,
+      0.32009,
+      0.32009
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 41,
+     "best_lb": 41.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D30_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3704,
+      0.3148,
+      0.3148
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 41,
+     "best_lb": 41.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34461,
+      0.34,
+      0.31539
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 39,
+     "best_lb": 39.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35588,
+      0.34666,
+      0.29746
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 54,
+     "best_lb": 54.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3649,
+      0.35199,
+      0.2831
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 61,
+     "best_lb": 61.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34279,
+      0.34126,
+      0.31595
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 44,
+     "best_lb": 44.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35225,
+      0.34919,
+      0.29856
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35981,
+      0.35554,
+      0.28465
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 50,
+     "best_lb": 50.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33529,
+      0.33529,
+      0.32941
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 378,
+      "pairs_certified": 378,
+      "certified_lower_bound": 28
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33725,
+      0.33725,
+      0.32549
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33655,
+      0.33524,
+      0.32821
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 36,
+     "best_lb": 36.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33978,
+      0.33714,
+      0.32308
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 35,
+     "best_lb": 35.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "Cabello: 9 settings for every state (exact, pc1816-variable-state kit); points consistent"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|003|004",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.10210027666873145,
+    "max_abs_support_diag_slice": 0.1021002766687116,
+    "max_dist_from_I3": 0.08574809495819506,
+    "min_eigenvalue_over_extreme_points": 0.2660526537444976,
+    "max_eigenvalue_over_extreme_points": 0.39404768334268475,
+    "min_s3_over_s1_over_extreme_points": 0.8320192605991199
+   },
+   "cover_at_I": {
+    "lower_bound": 10.0,
+    "integer_upper": null,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 10.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 18.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35397,
+      0.32302,
+      0.32302
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 351,
+      "pairs_certified": 351,
+      "certified_lower_bound": 27
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.3746,
+      0.3127,
+      0.3127
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35458,
+      0.33328,
+      0.31214
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 31,
+     "best_lb": 31.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3911,
+      0.30445,
+      0.30445
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 45,
+     "best_lb": 45.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.37583,
+      0.33322,
+      0.29095
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 37,
+     "best_lb": 37.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39283,
+      0.33317,
+      0.27399
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 46,
+     "best_lb": 46.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34839,
+      0.34183,
+      0.30979
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36344,
+      0.35032,
+      0.28624
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 38,
+     "best_lb": 38.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37549,
+      0.35712,
+      0.2674
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.3464,
+      0.34378,
+      0.30982
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35946,
+      0.35423,
+      0.28631
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 40,
+     "best_lb": 40.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36992,
+      0.36259,
+      0.2675
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 42,
+     "best_lb": 42.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33923,
+      0.33039,
+      0.33039
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 153,
+      "pairs_certified": 153,
+      "certified_lower_bound": 18
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34512,
+      0.32744,
+      0.32744
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.3394,
+      0.33332,
+      0.32728
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34548,
+      0.3333,
+      0.32122
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|003|010",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.06274606750198208,
+    "max_abs_support_diag_slice": 0.07245291749970931,
+    "max_dist_from_I3": 0.051231949029236556,
+    "min_eigenvalue_over_extreme_points": 0.29150262211669814,
+    "max_eigenvalue_over_extreme_points": 0.3542486896187203,
+    "min_s3_over_s1_over_extreme_points": 0.9071249384234849
+   },
+   "cover_at_I": {
+    "lower_bound": 18.0,
+    "integer_upper": 18,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 18.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 18.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 12,
+     "best_lb": 12.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34065,
+      0.34065,
+      0.31869
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 210,
+      "pairs_certified": 210,
+      "certified_lower_bound": 21
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34797,
+      0.34797,
+      0.30405
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 23,
+     "best_lb": 23.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35383,
+      0.35383,
+      0.29234
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33925,
+      0.33921,
+      0.32154
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34517,
+      0.34509,
+      0.30974
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3499,
+      0.34979,
+      0.30031
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33914,
+      0.33912,
+      0.32174
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34496,
+      0.3449,
+      0.31014
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.34961,
+      0.34953,
+      0.30086
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.3391,
+      0.33906,
+      0.32184
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34487,
+      0.34478,
+      0.31034
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.34949,
+      0.34936,
+      0.30115
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 31,
+     "best_lb": 31.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33542,
+      0.33542,
+      0.32915
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 171,
+      "pairs_certified": 170,
+      "certified_lower_bound": 18
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33752,
+      0.33752,
+      0.32497
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33502,
+      0.33501,
+      0.32996
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33671,
+      0.33669,
+      0.32659
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|003|012",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.10872474968435109,
+    "max_abs_support_diag_slice": 0.10011877799561372,
+    "max_dist_from_I3": 0.09355338820610562,
+    "min_eigenvalue_over_extreme_points": 0.2572615293978337,
+    "max_eigenvalue_over_extreme_points": 0.39113693676001055,
+    "min_s3_over_s1_over_extreme_points": 0.8237794958006845
+   },
+   "cover_at_I": {
+    "lower_bound": 15.0,
+    "integer_upper": 15,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 15.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 19.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35356,
+      0.32322,
+      0.32322
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 231,
+      "pairs_certified": 230,
+      "certified_lower_bound": 21
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.3738,
+      0.3131,
+      0.3131
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38998,
+      0.30501,
+      0.30501
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 39,
+     "best_lb": 39.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34874,
+      0.34455,
+      0.30671
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36415,
+      0.35576,
+      0.28008
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 37,
+     "best_lb": 37.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37648,
+      0.36473,
+      0.25878
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 52,
+     "best_lb": 52.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34985,
+      0.3431,
+      0.30705
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36637,
+      0.35286,
+      0.28076
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 39,
+     "best_lb": 39.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37959,
+      0.36068,
+      0.25974
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34869,
+      0.34391,
+      0.30739
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36405,
+      0.35449,
+      0.28145
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 38,
+     "best_lb": 38.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37634,
+      0.36296,
+      0.2607
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 57,
+     "best_lb": 57.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33911,
+      0.33044,
+      0.33044
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 171,
+      "pairs_certified": 171,
+      "certified_lower_bound": 19
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34489,
+      0.32755,
+      0.32755
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33774,
+      0.33654,
+      0.32573
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34214,
+      0.33974,
+      0.31812
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|004|010",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.11626303712778575,
+    "max_abs_support_diag_slice": 0.10497277446311247,
+    "max_dist_from_I3": 0.1007635502480967,
+    "min_eigenvalue_over_extreme_points": 0.2511391249397194,
+    "max_eigenvalue_over_extreme_points": 0.39959495961516117,
+    "min_s3_over_s1_over_extreme_points": 0.8155865381683665
+   },
+   "cover_at_I": {
+    "lower_bound": 12.0,
+    "integer_upper": 12,
+    "source": "this track: lower bound 12 exact (verify_t1_exact.py); fractional 12 and integer cover 12 numerical (t1_cgsym.py)"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 10.0,
+    "at": "D210_t0.10",
+    "min_over_non_I_points": 10.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34394,
+      0.34394,
+      0.31212
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 91,
+      "pairs_certified": 91,
+      "certified_lower_bound": 14
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35455,
+      0.35455,
+      0.29091
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 31,
+     "best_lb": 31.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34881,
+      0.34663,
+      0.30457
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36428,
+      0.35992,
+      0.2758
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 37,
+     "best_lb": 37.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37667,
+      0.37055,
+      0.25278
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 49,
+     "best_lb": 49.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35652,
+      0.33267,
+      0.31081
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.37972,
+      0.332,
+      0.28828
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 34,
+     "best_lb": 34.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39827,
+      0.33147,
+      0.27026
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 46,
+     "best_lb": 46.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34815,
+      0.34398,
+      0.30787
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36297,
+      0.35463,
+      0.2824
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 40,
+     "best_lb": 40.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37483,
+      0.36314,
+      0.26203
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 46,
+     "best_lb": 46.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 45,
+      "pairs_certified": 45,
+      "certified_lower_bound": 10
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33775,
+      0.33713,
+      0.32511
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34218,
+      0.34093,
+      0.31689
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|004|011",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "{I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 1.4452607430268513e-08,
+    "max_abs_support_diag_slice": 3.2496542679005813e-09,
+    "max_dist_from_I3": 1.522258475760826e-08,
+    "min_eigenvalue_over_extreme_points": 0.3333333267444892,
+    "max_eigenvalue_over_extreme_points": 0.3333333457548521,
+    "min_s3_over_s1_over_extreme_points": 0.9999999714844565
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 13,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 0,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "note": "W = {I/3}: the bound at I covers every state"
+   },
+   "status": "excluded at every state (numerical)"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|010|011",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.0909090874949191,
+    "max_abs_support_diag_slice": 0.10497277237103224,
+    "max_dist_from_I3": 0.07422695847420188,
+    "min_eigenvalue_over_extreme_points": 0.2727272755264832,
+    "max_eigenvalue_over_extreme_points": 0.36363636302151237,
+    "min_s3_over_s1_over_extreme_points": 0.8660254089609377
+   },
+   "cover_at_I": {
+    "lower_bound": 15.0,
+    "integer_upper": 15,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 12.0,
+    "at": "offdiag_7+1_t0.70",
+    "min_over_non_I_points": 12.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 9,
+     "best_lb": 9.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34394,
+      0.34394,
+      0.31212
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35455,
+      0.35455,
+      0.29091
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33628,
+      0.33628,
+      0.32743
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.33924,
+      0.33924,
+      0.32153
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3416,
+      0.3416,
+      0.31681
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33626,
+      0.33626,
+      0.32749
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.33918,
+      0.33918,
+      0.32164
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.34152,
+      0.34152,
+      0.31697
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.33623,
+      0.33623,
+      0.32753
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.33913,
+      0.33913,
+      0.32173
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 12,
+     "best_lb": 12.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 66,
+      "pairs_certified": 66,
+      "certified_lower_bound": 12
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.34145,
+      0.34145,
+      0.31709
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 78,
+      "pairs_certified": 78,
+      "certified_lower_bound": 13
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33418,
+      0.33418,
+      0.33165
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33502,
+      0.33502,
+      0.32996
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|010|013",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.12015106510094983,
+    "max_abs_support_diag_slice": 0.07480949647505525,
+    "max_dist_from_I3": 0.09477978602640842,
+    "min_eigenvalue_over_extreme_points": 0.2574796572027518,
+    "max_eigenvalue_over_extreme_points": 0.38453679682519704,
+    "min_s3_over_s1_over_extreme_points": 0.8182810786287124
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 19.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34845,
+      0.32577,
+      0.32577
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 171,
+      "pairs_certified": 171,
+      "certified_lower_bound": 19
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36357,
+      0.31822,
+      0.31822
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 23,
+     "best_lb": 23.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37566,
+      0.31217,
+      0.31217
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35125,
+      0.34196,
+      0.30678
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 31,
+     "best_lb": 31.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36918,
+      0.35059,
+      0.28024
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38351,
+      0.35749,
+      0.259
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34617,
+      0.34488,
+      0.30896
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.359,
+      0.35642,
+      0.28458
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 35,
+     "best_lb": 35.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36927,
+      0.36566,
+      0.26508
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 42,
+     "best_lb": 42.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34065,
+      0.34065,
+      0.31869
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 22.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34797,
+      0.34797,
+      0.30405
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 22.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35383,
+      0.35383,
+      0.29234
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33765,
+      0.33117,
+      0.33117
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 210,
+      "pairs_certified": 210,
+      "certified_lower_bound": 21
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34197,
+      0.32901,
+      0.32901
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33845,
+      0.3358,
+      0.32575
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34357,
+      0.33826,
+      0.31816
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|011|012",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|011|014",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|002|011|015",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|003|004|010",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|003|010|013",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.11876666771771976,
+    "max_abs_support_diag_slice": 0.10497277423465343,
+    "max_dist_from_I3": 0.09858875123066867,
+    "min_eigenvalue_over_extreme_points": 0.25579813709039406,
+    "max_eigenvalue_over_extreme_points": 0.3960482454239779,
+    "min_s3_over_s1_over_extreme_points": 0.8075415671870593
+   },
+   "cover_at_I": {
+    "lower_bound": 12.0,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 12.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 12.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34394,
+      0.34394,
+      0.31212
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 136,
+      "pairs_certified": 136,
+      "certified_lower_bound": 17
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.35455,
+      0.35455,
+      0.29091
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35528,
+      0.33765,
+      0.30706
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.37723,
+      0.34198,
+      0.28079
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 35,
+     "best_lb": 35.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39479,
+      0.34543,
+      0.25977
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 49,
+     "best_lb": 49.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35375,
+      0.33989,
+      0.30636
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.37417,
+      0.34645,
+      0.27938
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 35,
+     "best_lb": 35.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39051,
+      0.35169,
+      0.2578
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 43,
+     "best_lb": 43.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35119,
+      0.34262,
+      0.3062
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36904,
+      0.3519,
+      0.27906
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 36,
+     "best_lb": 36.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38333,
+      0.35932,
+      0.25735
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 50,
+     "best_lb": 50.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 12,
+     "best_lb": 12.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 66,
+      "pairs_certified": 66,
+      "certified_lower_bound": 12
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.3396,
+      0.33457,
+      0.32583
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34588,
+      0.3358,
+      0.31832
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s5:000|001|003|012|015",
+   "m": 6,
+   "T(m)": 7,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.10170221009764614,
+    "max_abs_support_diag_slice": 0.06792355975204989,
+    "max_dist_from_I3": 0.08667562429029797,
+    "min_eigenvalue_over_extreme_points": 0.2661990421998702,
+    "max_eigenvalue_over_extreme_points": 0.39443469561880423,
+    "min_s3_over_s1_over_extreme_points": 0.8302023340709377
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 17,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 16.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.3402,
+      0.3402,
+      0.31961
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 171,
+      "pairs_certified": 171,
+      "certified_lower_bound": 19
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.34706,
+      0.34706,
+      0.30588
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35255,
+      0.35255,
+      0.2949
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 35,
+     "best_lb": 35.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.35472,
+      0.33346,
+      0.31182
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.3761,
+      0.33359,
+      0.2903
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 45,
+     "best_lb": 45.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39321,
+      0.3337,
+      0.27309
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 50,
+     "best_lb": 50.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34785,
+      0.34231,
+      0.30984
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36236,
+      0.3513,
+      0.28634
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 36,
+     "best_lb": 36.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37398,
+      0.35848,
+      0.26754
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 44,
+     "best_lb": 44.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.35",
+     "t": 0.35,
+     "eig": [
+      0.34699,
+      0.34305,
+      0.30996
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.70",
+     "t": 0.7,
+     "eig": [
+      0.36065,
+      0.35277,
+      0.28658
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 36,
+     "best_lb": 36.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37157,
+      0.36055,
+      0.26788
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33529,
+      0.33529,
+      0.32941
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 153,
+      "pairs_certified": 151,
+      "certified_lower_bound": 16
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D330_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33725,
+      0.33725,
+      0.32549
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33944,
+      0.33337,
+      0.32719
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 23,
+     "best_lb": 23.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34555,
+      0.33341,
+      0.32104
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|004|010",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.1388148288478775,
+    "max_abs_support_diag_slice": 0.10863293554225131,
+    "max_dist_from_I3": 0.11143578498387186,
+    "min_eigenvalue_over_extreme_points": 0.24346929029669767,
+    "max_eigenvalue_over_extreme_points": 0.39904925064278435,
+    "min_s3_over_s1_over_extreme_points": 0.788287007670154
+   },
+   "cover_at_I": {
+    "lower_bound": 8.25,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 8.25,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 10.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 6,
+     "best_lb": 6.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36469,
+      0.32012,
+      0.31519
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 153,
+      "pairs_certified": 153,
+      "certified_lower_bound": 18
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3948,
+      0.30744,
+      0.29777
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 29,
+     "best_lb": 29.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3629,
+      0.34849,
+      0.28861
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39129,
+      0.36304,
+      0.24567
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 41,
+     "best_lb": 41.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35855,
+      0.35305,
+      0.2884
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38276,
+      0.37197,
+      0.24527
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3594,
+      0.35094,
+      0.28967
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38442,
+      0.36783,
+      0.24775
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 35,
+     "best_lb": 35.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33961,
+      0.33069,
+      0.3297
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 45,
+      "pairs_certified": 45,
+      "certified_lower_bound": 10
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34588,
+      0.32805,
+      0.32607
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 11,
+     "best_lb": 11.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33925,
+      0.33636,
+      0.32439
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34516,
+      0.3394,
+      0.31544
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|004|011",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.1322991338551542,
+    "max_abs_support_diag_slice": 0.10210027326288998,
+    "max_dist_from_I3": 0.10875811093608098,
+    "min_eigenvalue_over_extreme_points": 0.24459714967414728,
+    "max_eigenvalue_over_extreme_points": 0.403277090708939,
+    "min_s3_over_s1_over_extreme_points": 0.7917685889761427
+   },
+   "cover_at_I": {
+    "lower_bound": 7.333333333333333,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 7.333333333333333,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 8.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 6,
+     "best_lb": 6.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36281,
+      0.3186,
+      0.3186
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 136,
+      "pairs_certified": 136,
+      "certified_lower_bound": 17
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3911,
+      0.30445,
+      0.30445
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 31,
+     "best_lb": 31.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35698,
+      0.35405,
+      0.28897
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 22.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37968,
+      0.37394,
+      0.24637
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 42,
+     "best_lb": 42.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36633,
+      0.34183,
+      0.29184
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39801,
+      0.34998,
+      0.252
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 40,
+     "best_lb": 40.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3596,
+      0.34945,
+      0.29095
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 23,
+     "best_lb": 23.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38483,
+      0.36491,
+      0.25026
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 36,
+     "best_lb": 36.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33923,
+      0.33039,
+      0.33039
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 28,
+      "pairs_certified": 28,
+      "certified_lower_bound": 8
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34512,
+      0.32744,
+      0.32744
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33806,
+      0.33748,
+      0.32446
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34279,
+      0.34162,
+      0.31559
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|010|011",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.09090909061068425,
+    "max_abs_support_diag_slice": 0.10497277562473187,
+    "max_dist_from_I3": 0.07422696136084825,
+    "min_eigenvalue_over_extreme_points": 0.27272727316954626,
+    "max_eigenvalue_over_extreme_points": 0.363636363780242,
+    "min_s3_over_s1_over_extreme_points": 0.8660254043153142
+   },
+   "cover_at_I": {
+    "lower_bound": 15.0,
+    "integer_upper": 15,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 8.0,
+    "at": "D210_t0.10",
+    "min_over_non_I_points": 8.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34848,
+      0.34848,
+      0.30303
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 91,
+      "pairs_certified": 91,
+      "certified_lower_bound": 14
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 25,
+     "best_lb": 25.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34616,
+      0.34611,
+      0.30773
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35848,
+      0.35837,
+      0.28315
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34613,
+      0.34606,
+      0.30781
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35841,
+      0.35829,
+      0.2833
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34611,
+      0.34603,
+      0.30786
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.35837,
+      0.35822,
+      0.2834
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 28,
+      "pairs_certified": 28,
+      "certified_lower_bound": 8
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.3359,
+      0.33589,
+      0.32821
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33847,
+      0.33844,
+      0.32309
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|010|012",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.13798397196135767,
+    "max_abs_support_diag_slice": 0.10111255865518948,
+    "max_dist_from_I3": 0.11420192658510961,
+    "min_eigenvalue_over_extreme_points": 0.2405490642988549,
+    "max_eigenvalue_over_extreme_points": 0.40483426102791287,
+    "min_s3_over_s1_over_extreme_points": 0.7875148508033721
+   },
+   "cover_at_I": {
+    "lower_bound": 12.0,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 12.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 18.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 9,
+     "best_lb": 9.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36252,
+      0.31911,
+      0.31837
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 210,
+      "pairs_certified": 210,
+      "certified_lower_bound": 21
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39054,
+      0.30546,
+      0.304
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 34,
+     "best_lb": 34.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36054,
+      0.35252,
+      0.28694
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38666,
+      0.37094,
+      0.2424
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 46,
+     "best_lb": 46.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36165,
+      0.35077,
+      0.28759
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 22.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38883,
+      0.3675,
+      0.24367
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 40,
+     "best_lb": 40.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36396,
+      0.34679,
+      0.28925
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39336,
+      0.3597,
+      0.24694
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 50,
+     "best_lb": 50.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33917,
+      0.33049,
+      0.33034
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34501,
+      0.32764,
+      0.32735
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33877,
+      0.33717,
+      0.32405
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 153,
+      "pairs_certified": 153,
+      "certified_lower_bound": 18
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34422,
+      0.34101,
+      0.31478
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|010|013",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.15325541014204921,
+    "max_abs_support_diag_slice": 0.10497277452222209,
+    "max_dist_from_I3": 0.1186364490642658,
+    "min_eigenvalue_over_extreme_points": 0.2371922926195151,
+    "max_eigenvalue_over_extreme_points": 0.4002474829399622,
+    "min_s3_over_s1_over_extreme_points": 0.77749032213891
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 11.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34848,
+      0.34848,
+      0.30303
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 105,
+      "pairs_certified": 105,
+      "certified_lower_bound": 15
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 26,
+     "best_lb": 26.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36249,
+      0.35225,
+      0.28526
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39048,
+      0.3704,
+      0.23912
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 45,
+     "best_lb": 45.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3653,
+      0.34796,
+      0.28674
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 22.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36274,
+      0.35048,
+      0.28677
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 23,
+     "best_lb": 23.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39598,
+      0.36201,
+      0.24201
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 46,
+     "best_lb": 46.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39097,
+      0.36695,
+      0.24207
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 46,
+     "best_lb": 46.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 11,
+     "best_lb": 11.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 55,
+      "pairs_certified": 55,
+      "certified_lower_bound": 11
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 11,
+     "best_lb": 11.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33916,
+      0.33712,
+      0.32372
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.345,
+      0.3409,
+      0.31411
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|010|014",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.13909445159191922,
+    "max_abs_support_diag_slice": 0.07480949737521966,
+    "max_dist_from_I3": 0.11392470519659507,
+    "min_eigenvalue_over_extreme_points": 0.24598785147939298,
+    "max_eigenvalue_over_extreme_points": 0.41026987468976406,
+    "min_s3_over_s1_over_extreme_points": 0.7799687393182396
+   },
+   "cover_at_I": {
+    "lower_bound": 6.428571428571428,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 6.428571428571428,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 15.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35493,
+      0.32254,
+      0.32254
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 136,
+      "pairs_certified": 136,
+      "certified_lower_bound": 17
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37566,
+      0.31217,
+      0.31217
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3718,
+      0.33674,
+      0.29146
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.40873,
+      0.34001,
+      0.25126
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 44,
+     "best_lb": 44.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36644,
+      0.3439,
+      0.28966
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.37075,
+      0.33562,
+      0.29363
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39823,
+      0.35404,
+      0.24773
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 44,
+     "best_lb": 44.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_8-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.40667,
+      0.33782,
+      0.25552
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 41,
+     "best_lb": 41.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33765,
+      0.33117,
+      0.33117
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 105,
+      "pairs_certified": 105,
+      "certified_lower_bound": 15
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34197,
+      0.32901,
+      0.32901
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.34103,
+      0.33401,
+      0.32496
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34872,
+      0.3347,
+      0.31658
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|010|015",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.13260284377540435,
+    "max_abs_support_diag_slice": 0.1076436717801077,
+    "max_dist_from_I3": 0.11128163286526468,
+    "min_eigenvalue_over_extreme_points": 0.2425506566944011,
+    "max_eigenvalue_over_extreme_points": 0.4018009366108356,
+    "min_s3_over_s1_over_extreme_points": 0.7871621437126178
+   },
+   "cover_at_I": {
+    "lower_bound": 12.0,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 12.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 13.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36441,
+      0.32062,
+      0.31497
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 171,
+      "pairs_certified": 171,
+      "certified_lower_bound": 19
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39424,
+      0.30842,
+      0.29735
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 32,
+     "best_lb": 32.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3609,
+      0.35082,
+      0.28828
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38737,
+      0.3676,
+      0.24502
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 42,
+     "best_lb": 42.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35737,
+      0.35468,
+      0.28794
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35909,
+      0.35233,
+      0.28858
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38045,
+      0.37518,
+      0.24437
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38382,
+      0.37057,
+      0.24561
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 45,
+     "best_lb": 45.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33955,
+      0.33079,
+      0.32966
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 78,
+      "pairs_certified": 78,
+      "certified_lower_bound": 13
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34576,
+      0.32825,
+      0.32599
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33885,
+      0.33683,
+      0.32432
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34436,
+      0.34033,
+      0.31531
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|003|012|015",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.14288848934819798,
+    "max_abs_support_diag_slice": 0.11547004793136623,
+    "max_dist_from_I3": 0.11846107741124269,
+    "min_eigenvalue_over_extreme_points": 0.23799581781444498,
+    "max_eigenvalue_over_extreme_points": 0.40512979684914013,
+    "min_s3_over_s1_over_extreme_points": 0.7760951463387497
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 13.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 5,
+     "best_lb": 5.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36667,
+      0.31667,
+      0.31667
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 153,
+      "pairs_certified": 153,
+      "certified_lower_bound": 18
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39867,
+      0.30067,
+      0.30067
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36423,
+      0.3501,
+      0.28566
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35902,
+      0.35326,
+      0.28772
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 23,
+     "best_lb": 23.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39389,
+      0.3662,
+      0.2399
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 45,
+     "best_lb": 45.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36233,
+      0.34865,
+      0.28902
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38369,
+      0.37238,
+      0.24393
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 45,
+     "best_lb": 45.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39016,
+      0.36336,
+      0.24648
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 40,
+     "best_lb": 40.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.34,
+      0.33,
+      0.33
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34667,
+      0.32667,
+      0.32667
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33951,
+      0.33669,
+      0.3238
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 78,
+      "pairs_certified": 78,
+      "certified_lower_bound": 13
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34569,
+      0.34004,
+      0.31427
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|004|010|011",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.12987606258081924,
+    "max_abs_support_diag_slice": 0.10497277496331155,
+    "max_dist_from_I3": 0.1081723159455156,
+    "min_eigenvalue_over_extreme_points": 0.24644141011489568,
+    "max_eigenvalue_over_extreme_points": 0.3972470463362031,
+    "min_s3_over_s1_over_extreme_points": 0.7944236270239102
+   },
+   "cover_at_I": {
+    "lower_bound": 6.947368421052632,
+    "integer_upper": 12,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 6.947368421052632,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 9.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 4,
+     "best_lb": 4.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34848,
+      0.34848,
+      0.30303
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 91,
+      "pairs_certified": 91,
+      "certified_lower_bound": 14
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36191,
+      0.3482,
+      0.28989
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38935,
+      0.36247,
+      0.24818
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 37,
+     "best_lb": 37.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35836,
+      0.35077,
+      0.29086
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 17,
+     "best_lb": 17.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_4+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38239,
+      0.36751,
+      0.25009
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 35,
+     "best_lb": 35.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35958,
+      0.34867,
+      0.29174
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38478,
+      0.3634,
+      0.25182
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 36,
+     "best_lb": 36.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 6,
+     "best_lb": 9.82456140350877,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 15,
+      "pairs_certified": 15,
+      "certified_lower_bound": 6
+     },
+     "flag_runs": [
+      {
+       "file": "data/flag_indep_mubF6_s6_000-001-002-004-010-011_D210_t0.10_s7.json",
+       "indep_lb": 9,
+       "farley_best_lb": null,
+       "cg_complete": null,
+       "restricted_lp": null,
+       "int_upper": null,
+       "int_sizes": null,
+       "iters": null,
+       "tries": 14,
+       "time": 621.8,
+       "dual_check": {
+        "pairs": 36,
+        "pairs_certified": 36
+       }
+      },
+      {
+       "file": "data/flag_mubF6_s6_000-001-002-004-010-011_D210_t0.10.json",
+       "indep_lb": 8,
+       "farley_best_lb": 9.82456140350877,
+       "cg_complete": false,
+       "restricted_lp": 24.0,
+       "int_upper": 24,
+       "int_sizes": [
+        650,
+        650,
+        650,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        190,
+        190,
+        190,
+        149,
+        149,
+        149,
+        149,
+        149,
+        149,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+       ],
+       "iters": 11,
+       "tries": null,
+       "time": 1942.2
+      },
+      {
+       "file": "data/flag_mubF6_s6_000-001-002-004-010-011_D210_t0.10_seedI.json",
+       "indep_lb": 8,
+       "farley_best_lb": 9.333333333333334,
+       "cg_complete": false,
+       "restricted_lp": 21.0,
+       "int_upper": 21,
+       "int_sizes": [
+        650,
+        650,
+        650,
+        225,
+        225,
+        225,
+        225,
+        225,
+        225,
+        149,
+        149,
+        149,
+        149,
+        149,
+        149,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+       ],
+       "iters": 19,
+       "tries": null,
+       "time": 1249.6
+      }
+     ]
+    },
+    {
+     "point": "D210_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 9,
+     "best_lb": 9.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33905,
+      0.33631,
+      0.32464
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 9,
+     "best_lb": 9.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34476,
+      0.33928,
+      0.31595
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|004|010|013",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.17419421293683174,
+    "max_abs_support_diag_slice": 0.11547005246479963,
+    "max_dist_from_I3": 0.137167410719318,
+    "min_eigenvalue_over_extreme_points": 0.22232113381873214,
+    "max_eigenvalue_over_extreme_points": 0.4016717341671655,
+    "min_s3_over_s1_over_extreme_points": 0.7439688271642186
+   },
+   "cover_at_I": {
+    "lower_bound": 6.428571428571422,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 6.428571428571422,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 7.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 3,
+     "best_lb": 3.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36667,
+      0.31667,
+      0.31667
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 78,
+      "pairs_certified": 78,
+      "certified_lower_bound": 13
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39867,
+      0.30067,
+      0.30067
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3675,
+      0.35467,
+      0.27783
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 25,
+     "best_lb": 25.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.4003,
+      0.37515,
+      0.22454
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35693,
+      0.35555,
+      0.28752
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.37958,
+      0.37688,
+      0.24354
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 38,
+     "best_lb": 38.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34848,
+      0.34848,
+      0.30303
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D90_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 28,
+     "best_lb": 28.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.34,
+      0.33,
+      0.33
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 21,
+      "pairs_certified": 21,
+      "certified_lower_bound": 7
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D150_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34667,
+      0.32667,
+      0.32667
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.34017,
+      0.3376,
+      0.32223
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 12,
+     "best_lb": 12.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_7+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.347,
+      0.34187,
+      0.31113
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 13,
+     "best_lb": 13.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|004|011|012",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "{I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 2.310631132131787e-08,
+    "max_abs_support_diag_slice": 1.829654761031918e-09,
+    "max_dist_from_I3": 2.335773037439733e-08,
+    "min_eigenvalue_over_extreme_points": 0.33333332032898966,
+    "max_eigenvalue_over_extreme_points": 0.33333335191677455,
+    "min_s3_over_s1_over_extreme_points": 0.9999999526183242
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 18,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 0,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "note": "W = {I/3}: the bound at I covers every state"
+   },
+   "status": "excluded at every state (numerical)"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|010|011|015",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.12282070186185812,
+    "max_abs_support_diag_slice": 0.10497276537609314,
+    "max_dist_from_I3": 0.10242614444190053,
+    "min_eigenvalue_over_extreme_points": 0.25181735552415085,
+    "max_eigenvalue_over_extreme_points": 0.39967170166300353,
+    "min_s3_over_s1_over_extreme_points": 0.8004258766227071
+   },
+   "cover_at_I": {
+    "lower_bound": 15.0,
+    "integer_upper": 15,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 7.0,
+    "at": "D210_t0.20",
+    "min_over_non_I_points": 7.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.34848,
+      0.34848,
+      0.30303
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 9,
+     "best_lb": 9.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 36,
+      "pairs_certified": 36,
+      "certified_lower_bound": 9
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.36303,
+      0.36303,
+      0.27394
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.3665,
+      0.3388,
+      0.2947
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 22.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39834,
+      0.34405,
+      0.25761
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 41,
+     "best_lb": 41.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.35804,
+      0.34939,
+      0.29258
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38175,
+      0.3648,
+      0.25345
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 38,
+     "best_lb": 38.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36247,
+      0.32401,
+      0.31352
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "l8-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39044,
+      0.31506,
+      0.2945
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 33,
+     "best_lb": 33.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33636,
+      0.33636,
+      0.32727
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 8,
+     "best_lb": 8.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D210_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.33939,
+      0.33939,
+      0.32121
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 7,
+     "best_lb": 7.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 21,
+      "pairs_certified": 21,
+      "certified_lower_bound": 7
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33997,
+      0.33443,
+      0.32561
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.3466,
+      0.33552,
+      0.31788
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 15,
+     "best_lb": 15.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|002|011|012|014",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|003|004|010|012",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "empty",
+   "W_extent": "empty (SOCP infeasible)",
+   "W_label": "exact certificate (verify_wcert_fourier.py)",
+   "cert_words": 9,
+   "cover_at_I": "infinite (some word not excludable at I)",
+   "min_cover_over_W_points": "no game at any state",
+   "status": "excluded at every state (exact)"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|003|004|010|013",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.15549234788998612,
+    "max_abs_support_diag_slice": 0.11547005337181859,
+    "max_dist_from_I3": 0.1282856142952172,
+    "min_eigenvalue_over_extreme_points": 0.22953230295549407,
+    "max_eigenvalue_over_extreme_points": 0.408751591073815,
+    "min_s3_over_s1_over_extreme_points": 0.7600061475190024
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 10.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 5,
+     "best_lb": 5.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D30_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36667,
+      0.31667,
+      0.31667
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 91,
+      "pairs_certified": 91,
+      "certified_lower_bound": 14
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D30_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39867,
+      0.30067,
+      0.30067
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 27,
+     "best_lb": 27.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36536,
+      0.35321,
+      0.28143
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 20,
+     "best_lb": 20.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.3961,
+      0.37229,
+      0.23161
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 44,
+     "best_lb": 44.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.37104,
+      0.34332,
+      0.28564
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 24,
+     "best_lb": 24.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.362,
+      0.3441,
+      0.2939
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.40724,
+      0.35291,
+      0.23985
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38952,
+      0.35444,
+      0.25604
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D30_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.34,
+      0.33,
+      0.33
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 45,
+      "pairs_certified": 45,
+      "certified_lower_bound": 10
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D30_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34667,
+      0.32667,
+      0.32667
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 10,
+     "best_lb": 10.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.33974,
+      0.33731,
+      0.32295
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_6-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34614,
+      0.34128,
+      0.31257
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 18,
+     "best_lb": 18.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  },
+  {
+   "orbit": "mubF6_s6:000|001|003|004|010|015",
+   "m": 7,
+   "T(m)": 6,
+   "W_type": "larger than {I/3}",
+   "W_extent": {
+    "max_abs_support_gellmann": 0.17810523162028963,
+    "max_abs_support_diag_slice": 0.11547005269621863,
+    "max_dist_from_I3": 0.14553445119427333,
+    "min_eigenvalue_over_extreme_points": 0.21485801401415802,
+    "max_eigenvalue_over_extreme_points": 0.40049798967348865,
+    "min_s3_over_s1_over_extreme_points": 0.7324459944953942
+   },
+   "cover_at_I": {
+    "lower_bound": 9.0,
+    "integer_upper": 9,
+    "source": "round one (C3), numerical"
+   },
+   "points_tested": 13,
+   "min_cover_over_W_points": {
+    "value": 9.0,
+    "at": "I3 (round one / task 1)",
+    "min_over_non_I_points": 12.0,
+    "note": "minimum over the points tested of the best valid lower bound (Farley or pairwise-incompatible word set)"
+   },
+   "points": [
+    {
+     "point": "I3",
+     "t": 0.0,
+     "eig": [
+      0.33333,
+      0.33333,
+      0.33333
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 6,
+     "best_lb": 6.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36667,
+      0.31667,
+      0.31667
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 120,
+      "pairs_certified": 120,
+      "certified_lower_bound": 16
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39867,
+      0.30067,
+      0.30067
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 30,
+     "best_lb": 30.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36692,
+      0.35899,
+      0.2741
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 22,
+     "best_lb": 22.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39915,
+      0.38362,
+      0.21723
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 54,
+     "best_lb": 54.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36496,
+      0.35526,
+      0.27977
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 21,
+     "best_lb": 21.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.50",
+     "t": 0.5,
+     "eig": [
+      0.36103,
+      0.3566,
+      0.28237
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 19,
+     "best_lb": 19.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_5-1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.39533,
+      0.37632,
+      0.22835
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 47,
+     "best_lb": 47.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3+1_t0.98",
+     "t": 0.98,
+     "eig": [
+      0.38762,
+      0.37894,
+      0.23344
+     ],
+     "probe": "main",
+     "G_in_W": true,
+     "indep_lb": 43,
+     "best_lb": 43.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.34,
+      0.33,
+      0.33
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 12,
+     "best_lb": 12.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": {
+      "pairs": 66,
+      "pairs_certified": 66,
+      "certified_lower_bound": 12
+     },
+     "flag_runs": null
+    },
+    {
+     "point": "D270_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34667,
+      0.32667,
+      0.32667
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 12,
+     "best_lb": 12.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.10",
+     "t": 0.1,
+     "eig": [
+      0.34005,
+      0.33846,
+      0.32149
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 14,
+     "best_lb": 14.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    },
+    {
+     "point": "offdiag_3-1_t0.20",
+     "t": 0.2,
+     "eig": [
+      0.34677,
+      0.3436,
+      0.30964
+     ],
+     "probe": "near-I",
+     "G_in_W": true,
+     "indep_lb": 16,
+     "best_lb": 16.0,
+     "cg_complete": false,
+     "int_upper": null,
+     "triangle_ok": true,
+     "dual_check": null,
+     "flag_runs": null
+    }
+   ],
+   "flag_min_le_T": false,
+   "status": "excluded at I and at all tested points of W (numerical); other states open"
+  }
+ ]
+}

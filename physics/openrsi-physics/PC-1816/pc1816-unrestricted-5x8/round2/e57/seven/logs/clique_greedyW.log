@@ -1,0 +1,144 @@
+jobs 48 todo 48
+0 111s e57 [0, 1, 10, 11, 13, 16, 19] k_on_W 2 restarts 8 tests 3767 111s 
+1 112s e57 [0, 1, 10, 11, 13, 18, 21] k_on_W 3 restarts 8 tests 3763 112s 
+2 117s e57 [0, 1, 10, 11, 12, 14, 16] k_on_W 2 restarts 8 tests 3773 117s 
+3 225s e57 [0, 10, 11, 12, 13, 14, 15] k_on_W 2 restarts 8 tests 3762 114s 
+4 231s e57 [0, 1, 10, 12, 14, 16, 19] k_on_W 2 restarts 8 tests 3760 118s 
+5 248s e57 [0, 1, 10, 12, 14, 16, 18] k_on_W 4 restarts 8 tests 3852 130s 
+6 343s e57 [0, 10, 11, 12, 13, 14, 16] k_on_W 2 restarts 8 tests 3762 118s 
+7 381s e57 [0, 10, 11, 12, 13, 14, 17] k_on_W 4 restarts 8 tests 3774 151s 
+8 405s e57 [0, 10, 11, 12, 13, 16, 19] k_on_W 2 restarts 8 tests 3772 158s 
+9 474s e57 [0, 10, 11, 12, 13, 16, 18] k_on_W 2 restarts 8 tests 3763 131s 
+10 526s e57 [0, 10, 11, 12, 13, 16, 21] k_on_W 3 restarts 8 tests 3758 145s 
+11 540s e57 [0, 10, 11, 12, 14, 16, 17] k_on_W 2 restarts 8 tests 3765 134s 
+12 599s e57 [0, 10, 11, 12, 13, 18, 21] k_on_W 3 restarts 8 tests 3775 125s 
+13 682s e57 [0, 10, 11, 13, 14, 16, 21] k_on_W 2 restarts 8 tests 3759 156s 
+14 691s e57 [0, 10, 11, 12, 14, 16, 19] k_on_W 2 restarts 8 tests 3745 151s 
+Process SpawnPoolWorker-4:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-6:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-5:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-a057zmei', '/mp-dgkh8_04', '/mp-2qb1hc6z', '/mp-ljvip48h', '/mp-j2l2xims', '/mp-hrhe386_'}
+  warnings.warn(

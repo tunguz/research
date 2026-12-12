@@ -1,0 +1,167 @@
+{
+ "claim": "C6 (track A1): condition (i) stress tests -- construction never failed; never below floor 2 s1/trD - 1; balanced pair attains floor exactly",
+ "reproduction": {
+  "script": "repro/test_triangle.py (unchanged copy)",
+  "result": "bit-identical to track results/triangle.json except seconds",
+  "log": "logs/repro_triangle.log"
+ },
+ "independent_stress": {
+  "20261206": {
+   "P1_n": 4000,
+   "P1_failures": 0,
+   "P1_min_born": 6.18203598833322e-06,
+   "P1_min_ratio_excl_rank_one": 1.0334408948781155,
+   "P2_n": 1927,
+   "P2_attempted": 2000,
+   "P2_failures": 0,
+   "P2_min_ratio": 1.0000000112259908,
+   "P2_min_born": 2.6484044152186094e-16,
+   "P3_n": 1971,
+   "P3_attempted": 2000,
+   "P3_failures_over_6_rule_variants": 0,
+   "P3_min_inner": 0.0014122320837943424,
+   "P3_min_born": 3.57122608878126e-10,
+   "P3_negative_control_naive_born_zero": 1737,
+   "P3_negative_control_wrong_sign_born_zero": "1350/1350",
+   "P3_s3zero": 286,
+   "P3_generic_unpaired": 1000,
+   "P3_pm_paired": 1000,
+   "P3_mixed": 562
+  },
+  "777": {
+   "P1_n": 4000,
+   "P1_failures": 0,
+   "P1_min_born": 1.3114861197612037e-05,
+   "P1_min_ratio_excl_rank_one": 1.0487751060968036,
+   "P2_n": 1931,
+   "P2_attempted": 2000,
+   "P2_failures": 0,
+   "P2_min_ratio": 1.0000000182492979,
+   "P2_min_born": 2.0703573434720184e-16,
+   "P3_n": 1978,
+   "P3_attempted": 2000,
+   "P3_failures_over_6_rule_variants": 0,
+   "P3_min_inner": 0.0006419162704933555,
+   "P3_min_born": 9.065706778564001e-10,
+   "P3_negative_control_naive_born_zero": 1736,
+   "P3_negative_control_wrong_sign_born_zero": "1409/1409",
+   "P3_s3zero": 286,
+   "P3_generic_unpaired": 1000,
+   "P3_pm_paired": 1000,
+   "P3_mixed": 564
+  }
+ },
+ "exact_balanced_pair": {
+  "symbolic_gram_equals_D": true,
+  "all_overlaps_equal_cstar": true,
+  "symbolic_inner_minus_floor_is_zero": true,
+  "inner_symbolic": "(s1 - s2 - s3)/(s1 + s2 + s3)",
+  "note": "inner product of the +/- pair is real and positive iff s1 > s2+s3; at s1 = s2+s3 the pair is orthogonal (floor 0, tie-break needed)",
+  "rational_instance_311": {
+   "gram": "Matrix([[3, 0, 0], [0, 1, 0], [0, 0, 1]])",
+   "inner": "1/5",
+   "floor": "1/5"
+  }
+ },
+ "positive_control_real_analogue": {
+  "game": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup/real-analogue-game.json",
+  "shape": [
+   5,
+   11
+  ],
+  "construction_applicable": false,
+  "classical_perfect_words": 0,
+  "n_words": 243,
+  "note": "state maximally entangled: s1 = s2 = s3 so s1 < s2+s3; the construction must fail and the game must have no perfect deterministic strategy"
+ },
+ "local_adversary_around_floor": [
+  {
+   "s": [
+    1.2,
+    0.6,
+    0.4
+   ],
+   "best_over_floor": 1.0000000026586404,
+   "below_floor": false,
+   "lemma_violations": 0,
+   "evaluations": 144411
+  },
+  {
+   "s": [
+    3.0,
+    1.0,
+    1.0
+   ],
+   "best_over_floor": 1.0000000028906586,
+   "below_floor": false,
+   "lemma_violations": 0,
+   "evaluations": 149365
+  },
+  {
+   "s": [
+    1.001,
+    0.5,
+    0.5
+   ],
+   "best_over_floor": 1.000011514824794,
+   "below_floor": false,
+   "lemma_violations": 0,
+   "evaluations": 143626
+  },
+  {
+   "s": [
+    2.0,
+    0.9,
+    0.1
+   ],
+   "best_over_floor": 1.0000000029081195,
+   "below_floor": false,
+   "lemma_violations": 0,
+   "evaluations": 144587
+  },
+  {
+   "s": [
+    1.00001,
+    0.7,
+    0.3
+   ],
+   "best_over_floor": 1.0023116618718235,
+   "below_floor": false,
+   "lemma_violations": 0,
+   "evaluations": 141878
+  }
+ ],
+ "implementation_edge_case": {
+  "s": [
+   0.8164965809277261,
+   0.4082482904638631,
+   0.4082482904638631
+  ],
+  "cA": [
+   0.5000000000016777,
+   0.5000000000014101,
+   0.49999999999970896,
+   0.4999999999995145,
+   0.5000000000032866,
+   0.5000000000029063,
+   0.2000000000006052
+  ],
+  "cB_minus_half_max": 3.3306690738754696e-16,
+  "alice_max_c_minus_half": 3.286593219797851e-12,
+  "impl_kinds": [
+   "tied",
+   "tied"
+  ],
+  "impl_sel": [
+   6,
+   0
+  ],
+  "impl_selected_cA": 0.2000000000006052,
+  "impl_inner": 5.982159315459097e-13,
+  "exact_rule_alice_index": 4,
+  "exact_rule_inner": 0.7880575093403007,
+  "exact_rule_lemma_bound": 3.2865377086466196e-12,
+  "impl_born": -5.666747198602264e-29,
+  "exact_rule_born": 0.11766124853688975
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "claim_id": "E1-anystate",
+ "verdict": "confirmed (exact); not refuted, not overstated",
+ "label": "exact (certificates re-checked by two independently written exact verifiers of my own, standard library only)",
+ "inputs_read": [
+  "round2/e57/unresolved/cert_W.json",
+  "round2/e57/unresolved/cert_P435.json",
+  "round2/e57/unresolved/cert_member.json",
+  "search/zw.py, search/e57_search.py, search/library_sweep.py (read only for the E57 indexing convention)"
+ ],
+ "track_code_reused": "none",
+ "checks": {
+  "E57_identity": "own enumeration of the 57-ray library (value order 0, zeta^0..zeta^5, first appearance, bases i<j<k): 57 rays, 22 bases; library bases 10,11,12,14,16,19 equal the certificate bases ray by ray in order (all three cert files)",
+  "geometry": "18 rays pairwise non-parallel, bases orthonormal, no cross-setting orthogonality; 108 special lines = 18 Alice rays (2 incidences, own basis) + 81 lines (2 incidences, 2 bases) + 9 lines (4 incidences, 4 bases); 18 planes",
+  "model": "T excludable by one setting at G iff G in cone{vv^+: v hits every word of T}; generators = special lines hitting T + PSD(a-perp) for rays common to T (derived independently; plain convention rays = listed outcome vectors with G = rho_A, p(u,b) = u^+ sigma_b u; steered convention is its transpose)",
+  "W": "18 duals traceless, PSD on all 6 planes of their word, sum c_w H_w = 0 with c_w in {1,2}, exact rank 8 -> W subset {I/3}",
+  "member": "all 729 words have exact excluding POVMs at G = I (sum c v v^+ = I exactly, each v orthogonal to a ray of the word) -> I/3 in W",
+  "P435": "all 7182 listed pairs refuted by a listed certificate (Tr H < 0, nonnegative on every hitting line, PSD on every common plane); no other of the 7875 test pairs is refuted; fresh clique enumeration of the remaining 693 pairs: 2061 light cliques (max weight 24), 144 inclusion-minimal cliques of weight > 24, all triples, all refuted -> every Bob setting at G = I excludes test weight <= 24; total 1044 -> >= 87/2 -> >= 44 settings",
+  "second_path": "indep_direct.py: Z[w] arithmetic, ordered ray-pair lines without deduplication, orthogonality table, cliques from the listed pairs; same results (system python3)",
+  "controls": "in the steered convention the same proof passes after conjugating every certificate (consistency of C_conj = C_plain^T); the unconjugated certificates fail there, as they must; 11 mutations (W entry, W weight, W word swap, W drop one, member weight, U=23, weight bump, removing the 3 certificates of heavy pair (0,4), nonnegative traces, permuted basis order) are all rejected"
+ },
+ "main_results": {
+  "identity_W": {
+   "indices": true,
+   "eq_order": true,
+   "eq_set": true
+  },
+  "identity_P435": {
+   "indices": true,
+   "eq_order": true,
+   "eq_set": true
+  },
+  "identity_member": {
+   "indices": true,
+   "eq_order": true,
+   "eq_set": true
+  },
+  "plain": {
+   "lines": 108,
+   "line_stats": {
+    "inc2_sett1_aliceray": 18,
+    "inc4_sett4_other": 9,
+    "inc2_sett2_other": 81
+   },
+   "W_ok": true,
+   "W_rank": 8,
+   "member_ok": true,
+   "P_ok": true,
+   "P_info": {
+    "total": 1044,
+    "U": 24,
+    "n": 126,
+    "refuted_pairs": 7182,
+    "listed_pairs": 7182,
+    "listed_not_refuted": 0,
+    "light_cliques": 2061,
+    "heavy_leaves": 205,
+    "minimal_heavy": 144,
+    "minimal_heavy_sizes": {
+     "3": 144
+    },
+    "unrefuted": 0,
+    "max_unrefuted_clique_weight": 24
+   }
+  },
+  "conj": {
+   "lines": 108,
+   "line_stats": {
+    "inc2_sett1_aliceray": 18,
+    "inc4_sett4_other": 9,
+    "inc2_sett2_other": 81
+   },
+   "W_ok": false,
+   "W_rank": 8,
+   "member_ok": false,
+   "P_ok": false,
+   "P_info": {
+    "aborted": true,
+    "refuted_pairs": 2848,
+    "listed_pairs": 7182,
+    "listed_not_refuted": 4334
+   }
+  }
+ },
+ "direct_results": {
+  "W_planes_trace_sum": true,
+  "member_all_729": true,
+  "listed_pairs": 7182,
+  "listed_pairs_not_refuted": 0,
+  "minimal_heavy": 144,
+  "minimal_heavy_sizes": [
+   3
+  ],
+  "minimal_heavy_not_refuted": 0,
+  "max_light_clique_weight": 24,
+  "total_weight": 1044,
+  "U": 24,
+  "lower_bound_settings": 44
+ },
+ "controls_results": {
+  "conj_convention_with_conjugated_certs": [
+   true,
+   true,
+   true
+  ],
+  "plain_baseline": [
+   true,
+   true,
+   true
+  ],
+  "W_offdiag_entry": [
+   false,
+   true,
+   true
+  ],
+  "W_weight": [
+   false,
+   true,
+   true
+  ],
+  "W_word_swap": [
+   false,
+   true,
+   true
+  ],
+  "W_drop_one": [
+   false,
+   true,
+   true
+  ],
+  "member_weight": [
+   true,
+   false,
+   true
+  ],
+  "P_U23": [
+   true,
+   true,
+   false
+  ],
+  "P_weight_bump": [
+   true,
+   true,
+   false
+  ],
+  "P_remove_pair_certs": [
+   true,
+   true,
+   false
+  ],
+  "P_trace_nonneg": [
+   true,
+   true,
+   false
+  ],
+  "P_basis_order_permuted": [
+   false,
+   false,
+   false
+  ]
+ },
+ "logs": [
+  "indep_verify.log",
+  "indep_controls.log",
+  "indep_direct.log",
+  "num_context.log"
+ ],
+ "incidents": "first run enumerated cliques in the (wrong) steered convention without a cap; it reached ~19 GB RSS and was killed by me after ~1 min; rerun with weight pruning and a 1e6 cap (results unaffected)",
+ "not_checked": "orbit structure / 28 word orbits / stabilizer size (not needed for validity: any nonnegative weighting gives the bound); numerical claims (column generation 43.5, clique 41, uniform max 144, fractional cover upper value 49.5) not re-run",
+ "runtime_s": {
+  "indep_verify": 5.6,
+  "indep_controls": 32,
+  "indep_direct": 6.8
+ },
+ "numerical_context": {
+  "label": "numerical (own cvxpy/Clarabel formulation, not povm_check.Cone); context only, not needed for the exact claim",
+  "compatible_pairs_sample_excludable": "12/12",
+  "light_cliques_weight_24_total": 63,
+  "weight24_cliques_sample_excludable": "12/12",
+  "certified_pairs_sample_excludable": "0/40 (max feasibility scale 3.7e-08)",
+  "interpretation": "the weight bound 24 is attained by excludable sets, so this test set gives exactly 1044/24 = 43.5; certificates are not vacuous",
+  "file": "num_context.json, num_context.log"
+ }
+}

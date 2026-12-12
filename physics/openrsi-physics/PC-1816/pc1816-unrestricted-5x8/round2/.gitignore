@@ -1,0 +1,49 @@
+# Regenerable bulk, as in ../attack/.gitignore: SAT encodings, DRAT proofs, pickles, compiled
+# checkers, column-generation checkpoints and large intermediate files. The replay scripts
+# regenerate them: steered/exact5x8/verify_all.sh (about 6 min) and steered/coincident/final_c.py
+# (byte-identical CNFs), count_closed.py, the negative-control generators, and so on.
+*.cnf
+*.drat
+*.cnf.gz
+*.drat.gz
+*.pkl
+*.pid
+*.flag
+__pycache__/
+
+# Compiled RUP checkers. Sources: steered/exact5x8/drup_check.c, ../attack/exact/cegar4x11/drup_check.c,
+# ../attack/verify/B2/C1-independent/myrup.c.
+drup_check
+drup_check_mine
+myrup_indep
+myrup_mine
+vrup
+rupcheck
+
+# Keep the headline proof pairs: no 3xB and no 4xB game for any B in M1's coincident-ray model,
+# and no 3xB game in M2's.
+!steered/exact5x8/proof/P3Ball_coinc_M1.cnf.gz
+!steered/exact5x8/proof/P3Ball_coinc_M1.drat.gz
+!steered/exact5x8/proof/P4Ball_coinc_M1.cnf.gz
+!steered/exact5x8/proof/P4Ball_coinc_M1.drat.gz
+!steered/coincident/proof/P3B200_coinc.cnf.gz
+!steered/coincident/proof/P3B200_coinc.drat.gz
+
+# Checkpoints of stopped column-generation runs (their values are in the logs and results.json),
+# except the one the F2-6 skeptic re-priced.
+ckpt_*.json
+*_resume.json
+!fourier/uniform/data/ckpt_upcore1.json
+
+# Large regenerable intermediates.
+# count_closed.py 2,4,6 6 regenerates closed_S_*.json in about a minute.
+closed_S_*.json
+# negctrl_anystate.py and the E2-C2 skeptic's script regenerate the mutated certificates.
+e57/seven/results/negctrl_anystate.jsonl
+verify/E2/C2-logic/mine/my_negctrl_mutants.jsonl
+# Identical copy of steered/coincident/runs/P5B8_branchC_final.json.
+steered/coincident/runs/P5B8_branchC.json
+# Skeptics' re-run states and intermediate certificate dumps.
+verify/M2/C6-stress/resume/
+verify/N/N3-stress/step13_certs.json
+verify/E1/E1-xcheck-independent/families.json

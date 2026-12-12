@@ -1,0 +1,5318 @@
+{
+ "rows": [
+  {
+   "core": 35,
+   "n_edges": 9,
+   "settings": 5,
+   "it": 36,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 4.647946139885478e-31,
+     "state_s": [
+      1.0,
+      0.9625419542369003,
+      0.038461538800374194
+     ],
+     "triangle_slack": 0.0010034930372744277,
+     "twom_slack": 8.80972894634624e-09,
+     "unitarity_defect": 7.069655390048302e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       2,
+       2
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0032748065796125124,
+     "p": 0.9250089173911918,
+     "q": 3.6667342590042207e-10,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 62,
+      "n_free_unknowns": 85,
+      "cost_before": 4.7253489984191035e-30,
+      "cost_after": 4.7253489984191035e-30,
+      "rank": 58,
+      "full_row_rank": false,
+      "sigma_min_rows": 4.874114612547786e-13,
+      "sigma_max": 2.121710468694279,
+      "state_s": [
+       1.0,
+       0.9625419542369003,
+       0.038461538800374194
+      ],
+      "triangle_slack": 0.0010034930372744277,
+      "twom_slack": 8.80972894634624e-09,
+      "p_free": true,
+      "q_free": false,
+      "max_abs_norm_defect": 6.661338147750939e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.1430339813232422
+  },
+  {
+   "core": 36,
+   "n_edges": 8,
+   "settings": 4,
+   "it": 37,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 3.2592866642436152e-31,
+     "state_s": [
+      1.0,
+      0.9999995443591558,
+      0.03846316066353293
+     ],
+     "triangle_slack": 0.03846270502268867,
+     "twom_slack": 4.2177251856179154e-05,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 2.5809568279517847e-08,
+     "closest_pair": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.31955406828693006,
+     "p": 0.9999990878061177,
+     "q": 1.6870908737009796e-06,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 9,
+      "n_equations": 45,
+      "n_free_unknowns": 56,
+      "cost_before": 7.64538019677345e-13,
+      "cost_after": 7.64538019677345e-13,
+      "rank": 44,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.0541234364345226e-11,
+      "sigma_max": 2.8093443663297157,
+      "state_s": [
+       1.0,
+       0.9999995443591558,
+       0.03846316066353293
+      ],
+      "triangle_slack": 0.03846270502268867,
+      "twom_slack": 4.2177251856179154e-05,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 6.661338147750939e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.37089085578918457
+  },
+  {
+   "core": 37,
+   "n_edges": 9,
+   "settings": 5,
+   "it": 38,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 9.370269840461137e-32,
+     "state_s": [
+      1.0,
+      0.7301015826258649,
+      0.5878548921941454
+     ],
+     "triangle_slack": 0.3179564748200103,
+     "twom_slack": 14.284227197047782,
+     "unitarity_defect": 4.440892098500626e-16,
+     "min_ray_distance_across_settings": 2.1073424255447017e-08,
+     "closest_pair": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.19475942343572822,
+     "p": 0.45966282807980957,
+     "q": 0.690231467908673,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 60,
+      "n_free_unknowns": 86,
+      "cost_before": 2.0771103668860383e-30,
+      "cost_after": 2.0771103668860383e-30,
+      "rank": 58,
+      "full_row_rank": false,
+      "sigma_min_rows": 5.012977195613311e-11,
+      "sigma_max": 2.1284151643340388,
+      "state_s": [
+       1.0,
+       0.7301015826258649,
+       0.5878548921941454
+      ],
+      "triangle_slack": 0.3179564748200103,
+      "twom_slack": 14.284227197047782,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 6.661338147750939e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.052145957946777344
+  },
+  {
+   "core": 38,
+   "n_edges": 11,
+   "settings": 5,
+   "it": 39,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.0904540145192845e-31,
+     "state_s": [
+      1.0,
+      0.7320394706565003,
+      0.5350026498943308
+     ],
+     "triangle_slack": 0.2670421205508311,
+     "twom_slack": 12.9100688972526,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       1,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.12171212597318894,
+     "p": 0.4635424837967975,
+     "q": 0.5745070587673518,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 64,
+      "n_free_unknowns": 86,
+      "cost_before": 3.164529345859971e-30,
+      "cost_after": 3.164529345859971e-30,
+      "rank": 62,
+      "full_row_rank": false,
+      "sigma_min_rows": 6.563056877743581e-11,
+      "sigma_max": 1.9999999998281262,
+      "state_s": [
+       1.0,
+       0.7320394706565003,
+       0.5350026498943308
+      ],
+      "triangle_slack": 0.2670421205508311,
+      "twom_slack": 12.9100688972526,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.04765915870666504
+  },
+  {
+   "core": 41,
+   "n_edges": 9,
+   "settings": 4,
+   "it": 42,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 7.464558398908044e-32,
+     "state_s": [
+      1.0,
+      0.5130347431343878,
+      0.4936154417374749
+     ],
+     "triangle_slack": 0.006650184871862752,
+     "twom_slack": 11.834001485174348,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.3136100173533176,
+     "p": 0.025094580849625365,
+     "q": 0.22538095959709176,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 51,
+      "n_free_unknowns": 68,
+      "cost_before": 1.9086672926278962e-30,
+      "cost_after": 1.1838510812216052e-30,
+      "rank": 49,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.949301347226885e-11,
+      "sigma_max": 2.000000000426701,
+      "state_s": [
+       1.0,
+       0.5130347413086791,
+       0.4936154428257145
+      ],
+      "triangle_slack": 0.006650184134393555,
+      "twom_slack": 11.834001513468577,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 6.661338147750939e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.036443233489990234
+  },
+  {
+   "core": 42,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 43,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 5.301203746531836e-29,
+     "state_s": [
+      1.0,
+      0.5005000000000374,
+      0.500499999999988
+     ],
+     "triangle_slack": 0.001000000000025203,
+     "twom_slack": 12.012999999999687,
+     "unitarity_defect": 7.771561172376096e-16,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.15146769034878355,
+     "p": 7.491726412126796e-14,
+     "q": 0.34030071683024576,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 12,
+      "n_equations": 62,
+      "n_free_unknowns": 73,
+      "cost_before": 4.1285923412905284e-26,
+      "cost_after": 4.1285923412905284e-26,
+      "rank": 52,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.09721129672223e-12,
+      "sigma_max": 2.8136334969146026,
+      "state_s": [
+       1.0,
+       0.5005000000000374,
+       0.500499999999988
+      ],
+      "triangle_slack": 0.001000000000025203,
+      "twom_slack": 12.012999999999687,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 7.771561172376096e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.07957816123962402
+  },
+  {
+   "core": 44,
+   "n_edges": 8,
+   "settings": 4,
+   "it": 45,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "settings_map": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.9225445206568677e-31,
+     "state_s": [
+      1.0,
+      0.7931722764500915,
+      0.5925914399981949
+     ],
+     "triangle_slack": 0.38576371644828633,
+     "twom_slack": 14.407377439953066,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.1806861146455798,
+     "p": 0.5859304833835667,
+     "q": 0.6573286016618983,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 49,
+      "n_free_unknowns": 68,
+      "cost_before": 3.1741539174463115e-30,
+      "cost_after": 3.1741539174463115e-30,
+      "rank": 47,
+      "full_row_rank": false,
+      "sigma_min_rows": 8.545051144726934e-11,
+      "sigma_max": 2.0000000003582525,
+      "state_s": [
+       1.0,
+       0.7931722764500915,
+       0.5925914399981949
+      ],
+      "triangle_slack": 0.38576371644828633,
+      "twom_slack": 14.407377439953066,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 7.771561172376096e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.08946609497070312
+  },
+  {
+   "core": 45,
+   "n_edges": 14,
+   "settings": 5,
+   "it": 46,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.914849637063248e-29,
+     "state_s": [
+      1.0,
+      0.9356983327478869,
+      0.20186774410425776
+     ],
+     "triangle_slack": 0.13756607685214473,
+     "twom_slack": 4.2485613467107015,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 14,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.12237462892611306,
+     "p": 0.871267933429203,
+     "q": 0.15690096511842377,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 7,
+      "n_equations": 37,
+      "n_free_unknowns": 44,
+      "cost_before": 6.965385584088258e-14,
+      "cost_after": 7.395683833904665e-32,
+      "rank": 33,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.28030310873339e-16,
+      "sigma_max": 2.552001031967553,
+      "state_s": [
+       1.0,
+       0.9356983327480499,
+       0.20186774410429204
+      ],
+      "triangle_slack": 0.1375660768523419,
+      "twom_slack": 4.248561346711593,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 2.220446049250313e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.09036493301391602
+  },
+  {
+   "core": 49,
+   "n_edges": 16,
+   "settings": 5,
+   "it": 50,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 9.085940964543604e-31,
+     "state_s": [
+      1.0,
+      0.7471074754440673,
+      0.4191251995183799
+     ],
+     "triangle_slack": 0.1662326749624472,
+     "twom_slack": 9.897255187477878,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 30,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 1.0,
+     "p": 0.4937086595476823,
+     "q": 0.3350114887330808,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 3,
+      "n_equations": 15,
+      "n_free_unknowns": 20,
+      "cost_before": 4.687236231558371e-31,
+      "cost_after": 3.6926044011503797e-62,
+      "rank": 15,
+      "full_row_rank": true,
+      "sigma_min_rows": 0.24502630269363954,
+      "sigma_max": 2.0000000003909677,
+      "state_s": [
+       1.0,
+       0.7471074754440673,
+       0.4191251995183799
+      ],
+      "triangle_slack": 0.1662326749624472,
+      "twom_slack": 9.897255187477878,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 0.0
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.031638145446777344
+  },
+  {
+   "core": 50,
+   "n_edges": 10,
+   "settings": 5,
+   "it": 51,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.9714977477979917e-31,
+     "state_s": [
+      1.0,
+      0.5691557710231612,
+      0.4477313749115426
+     ],
+     "triangle_slack": 0.01688714593470375,
+     "twom_slack": 10.641015747700107,
+     "unitarity_defect": 1.1102230246251565e-15,
+     "min_ray_distance_across_settings": 2.5809568279517847e-08,
+     "closest_pair": [
+      [
+       1,
+       0
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.14760049109905038,
+     "p": 0.13744899103735986,
+     "q": 0.11570146032839897,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 62,
+      "n_free_unknowns": 86,
+      "cost_before": 5.2313862046622046e-30,
+      "cost_after": 5.2313862046622046e-30,
+      "rank": 60,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.748948181452559e-11,
+      "sigma_max": 2.000000000377849,
+      "state_s": [
+       1.0,
+       0.5691557710231612,
+       0.4477313749115426
+      ],
+      "triangle_slack": 0.01688714593470375,
+      "twom_slack": 10.641015747700107,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 1.1102230246251565e-15
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.09997892379760742
+  },
+  {
+   "core": 51,
+   "n_edges": 7,
+   "settings": 4,
+   "it": 52,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 3.7430436604019825e-32,
+     "state_s": [
+      1.0,
+      0.5972879964641601,
+      0.5557580883024015
+     ],
+     "triangle_slack": 0.15304608476656156,
+     "twom_slack": 13.449710295862438,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.07287478483357286,
+     "p": 0.1937697626910112,
+     "q": 0.7854594077833978,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 47,
+      "n_free_unknowns": 68,
+      "cost_before": 5.456655038582741e-30,
+      "cost_after": 5.456655038582741e-30,
+      "rank": 45,
+      "full_row_rank": false,
+      "sigma_min_rows": 3.9804018452060454e-11,
+      "sigma_max": 2.330461309185565,
+      "state_s": [
+       1.0,
+       0.5972879964641601,
+       0.5557580883024015
+      ],
+      "triangle_slack": 0.15304608476656156,
+      "twom_slack": 13.449710295862438,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 9.992007221626409e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.03835606575012207
+  },
+  {
+   "core": 52,
+   "n_edges": 10,
+   "settings": 5,
+   "it": 53,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 8.335684348460618e-32,
+     "state_s": [
+      1.0,
+      0.7602047422751441,
+      0.5759980466082675
+     ],
+     "triangle_slack": 0.3362027888834116,
+     "twom_slack": 13.975949211814955,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 2.1073424255447017e-08,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.17251759334578268,
+     "p": 0.5199294139642526,
+     "q": 0.6453536157000189,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 62,
+      "n_free_unknowns": 86,
+      "cost_before": 3.3435958797840084e-30,
+      "cost_after": 3.3435958797840084e-30,
+      "rank": 60,
+      "full_row_rank": false,
+      "sigma_min_rows": 6.200685502011051e-11,
+      "sigma_max": 2.1067635771089757,
+      "state_s": [
+       1.0,
+       0.7602047422751441,
+       0.5759980466082675
+      ],
+      "triangle_slack": 0.3362027888834116,
+      "twom_slack": 13.975949211814955,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.17068910598754883
+  },
+  {
+   "core": 54,
+   "n_edges": 7,
+   "settings": 4,
+   "it": 55,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 9.835069710731076e-32,
+     "state_s": [
+      1.0,
+      0.5007464029679292,
+      0.500290911798466
+     ],
+     "triangle_slack": 0.0010373147663951254,
+     "twom_slack": 12.007563706760115,
+     "unitarity_defect": 1.1102230246251565e-15,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0002419540821515348,
+     "p": 0.0004932992350935627,
+     "q": 0.07571898729303804,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 47,
+      "n_free_unknowns": 68,
+      "cost_before": 4.383735171169139e-30,
+      "cost_after": 4.383735171169139e-30,
+      "rank": 45,
+      "full_row_rank": false,
+      "sigma_min_rows": 4.309530810546825e-12,
+      "sigma_max": 2.0000000017796413,
+      "state_s": [
+       1.0,
+       0.5007464029679292,
+       0.500290911798466
+      ],
+      "triangle_slack": 0.0010373147663951254,
+      "twom_slack": 12.007563706760115,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 1.1102230246251565e-15
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.04804086685180664
+  },
+  {
+   "core": 55,
+   "n_edges": 12,
+   "settings": 4,
+   "it": 56,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "settings_map": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.913148991793796e-29,
+     "state_s": [
+      1.0,
+      0.9999999999999996,
+      0.9999999999999961
+     ],
+     "triangle_slack": 0.9999999999999956,
+     "twom_slack": 24.9999999999999,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 18,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 1.0,
+     "p": 0.9999999999999991,
+     "q": 0.9999999999999964,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 3,
+      "n_equations": 15,
+      "n_free_unknowns": 18,
+      "cost_before": 7.047707413405886e-30,
+      "cost_after": 7.047707413405886e-30,
+      "rank": 9,
+      "full_row_rank": false,
+      "sigma_min_rows": 9.478534824490049e-11,
+      "sigma_max": 2.000000000285999,
+      "state_s": [
+       1.0,
+       0.9999999999999996,
+       0.9999999999999961
+      ],
+      "triangle_slack": 0.9999999999999956,
+      "twom_slack": 24.9999999999999,
+      "p_free": false,
+      "q_free": false,
+      "max_abs_norm_defect": 2.220446049250313e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.07880330085754395
+  },
+  {
+   "core": 56,
+   "n_edges": 11,
+   "settings": 5,
+   "it": 57,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.5173920549340934e-31,
+     "state_s": [
+      1.0,
+      0.5005000000000001,
+      0.5005000000000001
+     ],
+     "triangle_slack": 0.001000000000000112,
+     "twom_slack": 12.013000000000002,
+     "unitarity_defect": 4.440892098500626e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.1780074170463043,
+     "p": 2.92605191419345e-16,
+     "q": 0.8066512282080112,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 12,
+      "n_equations": 62,
+      "n_free_unknowns": 73,
+      "cost_before": 3.2403710306158436e-30,
+      "cost_after": 3.2403710306158436e-30,
+      "rank": 50,
+      "full_row_rank": false,
+      "sigma_min_rows": 5.008149483738898e-13,
+      "sigma_max": 2.876975419927323,
+      "state_s": [
+       1.0,
+       0.5005000000000001,
+       0.5005000000000001
+      ],
+      "triangle_slack": 0.001000000000000112,
+      "twom_slack": 12.013000000000002,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 4.440892098500626e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.07353615760803223
+  },
+  {
+   "core": 58,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 59,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.58839987254076e-31,
+     "state_s": [
+      1.0,
+      0.6241898855240775,
+      0.40434031071940435
+     ],
+     "triangle_slack": 0.028530196243481853,
+     "twom_slack": 9.512848078704513,
+     "unitarity_defect": 5.656901071453271e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.059387376946382464,
+     "p": 0.24762739844660162,
+     "q": 0.11128717650127876,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 12,
+      "n_equations": 62,
+      "n_free_unknowns": 74,
+      "cost_before": 3.730808673286309e-29,
+      "cost_after": 3.730808673286309e-29,
+      "rank": 54,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.7645237617475266e-16,
+      "sigma_max": 2.4113652611403857,
+      "state_s": [
+       1.0,
+       0.6241898855240775,
+       0.40434031071940435
+      ],
+      "triangle_slack": 0.028530196243481853,
+      "twom_slack": 9.512848078704513,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 4.440892098500626e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.04791426658630371
+  },
+  {
+   "core": 59,
+   "n_edges": 11,
+   "settings": 5,
+   "it": 60,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.665995967800993e-31,
+     "state_s": [
+      1.0,
+      0.6111928089921373,
+      0.3961750297213162
+     ],
+     "triangle_slack": 0.007367838713453478,
+     "twom_slack": 9.300550772754221,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 2.1073424255447017e-08,
+     "closest_pair": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.13799570885647164,
+     "p": 0.2216072252094842,
+     "q": 0.028763560936943728,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 64,
+      "n_free_unknowns": 86,
+      "cost_before": 3.467767314803788e-30,
+      "cost_after": 3.467767314803788e-30,
+      "rank": 62,
+      "full_row_rank": false,
+      "sigma_min_rows": 9.822415145814375e-12,
+      "sigma_max": 2.0000000003394915,
+      "state_s": [
+       1.0,
+       0.6111928089921373,
+       0.3961750297213162
+      ],
+      "triangle_slack": 0.007367838713453478,
+      "twom_slack": 9.300550772754221,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.06253170967102051
+  },
+  {
+   "core": 60,
+   "n_edges": 9,
+   "settings": 5,
+   "it": 61,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 4.633019757926639e-31,
+     "state_s": [
+      1.0,
+      0.9999870706993179,
+      0.03846243327913714
+     ],
+     "triangle_slack": 0.038449503978455146,
+     "twom_slack": 2.3265257565574515e-05,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 2.1073424255447017e-08,
+     "closest_pair": [
+      [
+       1,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0036101667568948265,
+     "p": 0.99997411551415,
+     "q": 9.306228162180787e-07,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 60,
+      "n_free_unknowns": 86,
+      "cost_before": 1.1660357167428702e-27,
+      "cost_after": 1.6276759438983476e-30,
+      "rank": 58,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.9962389837759483e-13,
+      "sigma_max": 2.0000000012209074,
+      "state_s": [
+       1.0,
+       0.9999870856213553,
+       0.038462436652438384
+      ],
+      "triangle_slack": 0.038449522273793724,
+      "twom_slack": 2.335296339794901e-05,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 6.661338147750939e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.262251615524292
+  },
+  {
+   "core": 61,
+   "n_edges": 14,
+   "settings": 5,
+   "it": 62,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 4.766910556267775e-31,
+     "state_s": [
+      1.0,
+      0.7901247484433209,
+      0.6940312710945769
+     ],
+     "triangle_slack": 0.4841560195378978,
+     "twom_slack": 17.044813048458998,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 10,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.14342248625024873,
+     "p": 0.5798293262128549,
+     "q": 0.8341069299753757,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 65,
+      "n_free_unknowns": 68,
+      "cost_before": 4.520041925034249e-29,
+      "cost_after": 1.9952634223851763e-31,
+      "rank": 51,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.7302436633424543e-17,
+      "sigma_max": 3.256636180037509,
+      "state_s": [
+       1.0,
+       0.7901247484433209,
+       0.6940312710945769
+      ],
+      "triangle_slack": 0.4841560195378978,
+      "twom_slack": 17.044813048458998,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 2.220446049250313e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 2.5997371673583984
+  },
+  {
+   "core": 62,
+   "n_edges": 8,
+   "settings": 4,
+   "it": 63,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "attempts": [
+    {
+     "cost": 6.564788003014632e-32,
+     "state_s": [
+      1.0,
+      0.7121684851220383,
+      0.5360722136251276
+     ],
+     "triangle_slack": 0.24824069874716592,
+     "twom_slack": 12.937877554253317,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 2.9802322387695312e-08,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.05182363224491164,
+     "p": 0.42376073097505174,
+     "q": 0.5840281291865871,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 49,
+      "n_free_unknowns": 68,
+      "cost_before": 2.2384369043047542e-30,
+      "cost_after": 2.2384369043047542e-30,
+      "rank": 47,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.0368252497028134e-10,
+      "sigma_max": 2.000000000345543,
+      "state_s": [
+       1.0,
+       0.7121684851220383,
+       0.5360722136251276
+      ],
+      "triangle_slack": 0.24824069874716592,
+      "twom_slack": 12.937877554253317,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 7.771561172376096e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.40230679512023926
+  },
+  {
+   "core": 63,
+   "n_edges": 7,
+   "settings": 5,
+   "it": 64,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 9.62995064848999e-32,
+     "state_s": [
+      1.0,
+      0.6290677834706919,
+      0.5831415389509605
+     ],
+     "triangle_slack": 0.21220932242165258,
+     "twom_slack": 14.161680012724974,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       2,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.07636033683830871,
+     "p": 0.2573929599012853,
+     "q": 0.8213928743268696,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 56,
+      "n_free_unknowns": 86,
+      "cost_before": 1.1319101991243953e-29,
+      "cost_after": 1.1319101991243953e-29,
+      "rank": 54,
+      "full_row_rank": false,
+      "sigma_min_rows": 9.407997225079626e-11,
+      "sigma_max": 2.029636980163736,
+      "state_s": [
+       1.0,
+       0.6290677834706919,
+       0.5831415389509605
+      ],
+      "triangle_slack": 0.21220932242165258,
+      "twom_slack": 14.161680012724974,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.04544520378112793
+  },
+  {
+   "core": 64,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 65,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.6438791482553343e-31,
+     "state_s": [
+      1.0,
+      0.9076105969623647,
+      0.09344971382866922
+     ],
+     "triangle_slack": 0.0010603107910338583,
+     "twom_slack": 1.4296925595453995,
+     "unitarity_defect": 5.551115123125783e-16,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0017218469510856477,
+     "p": 0.8150362301548844,
+     "q": 7.407175284064009e-05,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 66,
+      "n_free_unknowns": 86,
+      "cost_before": 2.3108665170309433e-30,
+      "cost_after": 1.5658040311166813e-31,
+      "rank": 64,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.7488586790634167e-14,
+      "sigma_max": 2.0260609300437764,
+      "state_s": [
+       1.0,
+       0.9076105969623647,
+       0.09344971382866922
+      ],
+      "triangle_slack": 0.0010603107910338583,
+      "twom_slack": 1.4296925595453995,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 2.220446049250313e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.056951045989990234
+  },
+  {
+   "core": 66,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 67,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 6.854859730896902e-32,
+     "state_s": [
+      1.0,
+      0.6491035381771808,
+      0.38999976762274274
+     ],
+     "triangle_slack": 0.03910330579992349,
+     "twom_slack": 9.139993958191312,
+     "unitarity_defect": 9.992007221626409e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 4,
+     "coincident_pairs": [
+      [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.05244348017403203,
+     "p": 0.297504580935297,
+     "q": 0.12820457126159693,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 53,
+      "n_free_unknowns": 68,
+      "cost_before": 2.2450528695596607e-30,
+      "cost_after": 2.2450528695596607e-30,
+      "rank": 49,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.3871571665905714e-12,
+      "sigma_max": 2.0000000003803025,
+      "state_s": [
+       1.0,
+       0.6491035381771808,
+       0.38999976762274274
+      ],
+      "triangle_slack": 0.03910330579992349,
+      "twom_slack": 9.139993958191312,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.05369400978088379
+  },
+  {
+   "core": 67,
+   "n_edges": 14,
+   "settings": 5,
+   "it": 68,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.440743925587032e-29,
+     "state_s": [
+      1.0,
+      0.9999999999997702,
+      0.03856818634673779
+     ],
+     "triangle_slack": 0.03856818634650794,
+     "twom_slack": 0.00277284501518249,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 5.7260094375439034e-05,
+     "p": 0.9999999999995398,
+     "q": 0.0001109138006073221,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 12,
+      "n_equations": 66,
+      "n_free_unknowns": 73,
+      "cost_before": 1.049009606074534e-24,
+      "cost_after": 1.049009606074534e-24,
+      "rank": 54,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.1458323349955026e-16,
+      "sigma_max": 3.1276937852361106,
+      "state_s": [
+       1.0,
+       0.9999999999997702,
+       0.03856818634673779
+      ],
+      "triangle_slack": 0.03856818634650794,
+      "twom_slack": 0.00277284501518249,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 7.771561172376096e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 2.563124895095825
+  },
+  {
+   "core": 69,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 70,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.1975782253029406e-31,
+     "state_s": [
+      1.0,
+      0.6767068389753166,
+      0.4084170657660771
+     ],
+     "triangle_slack": 0.08512390474139364,
+     "twom_slack": 9.618843709918005,
+     "unitarity_defect": 4.440892098500626e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.10824149359114314,
+     "p": 0.35276644439502813,
+     "q": 0.23870783117895342,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 66,
+      "n_free_unknowns": 86,
+      "cost_before": 1.6892247964572102e-30,
+      "cost_after": 1.6892247964572102e-30,
+      "rank": 64,
+      "full_row_rank": false,
+      "sigma_min_rows": 4.5023873885152115e-11,
+      "sigma_max": 2.1580538411789414,
+      "state_s": [
+       1.0,
+       0.6767068389753166,
+       0.4084170657660771
+      ],
+      "triangle_slack": 0.08512390474139364,
+      "twom_slack": 9.618843709918005,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 4.440892098500626e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.03934812545776367
+  },
+  {
+   "core": 71,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 72,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.0171648538004281e-30,
+     "state_s": [
+      1.0,
+      0.5997043830127657,
+      0.40411422822336013
+     ],
+     "triangle_slack": 0.003818611236125813,
+     "twom_slack": 9.506969933807364,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.18081022170527944,
+     "p": 0.19860737339893048,
+     "q": 0.014206082183703934,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 66,
+      "n_free_unknowns": 86,
+      "cost_before": 5.576189354651051e-30,
+      "cost_after": 5.576189354651051e-30,
+      "rank": 64,
+      "full_row_rank": false,
+      "sigma_min_rows": 3.723278378562152e-11,
+      "sigma_max": 2.0000000011110735,
+      "state_s": [
+       1.0,
+       0.5997043830127657,
+       0.40411422822336013
+      ],
+      "triangle_slack": 0.003818611236125813,
+      "twom_slack": 9.506969933807364,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.06221604347229004
+  },
+  {
+   "core": 72,
+   "n_edges": 10,
+   "settings": 4,
+   "it": 73,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "settings_map": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.1885046464611e-28,
+     "state_s": [
+      1.0,
+      0.99999999999999,
+      0.03846948728165981
+     ],
+     "triangle_slack": 0.038469487281649783,
+     "twom_slack": 0.00020666932315505093,
+     "unitarity_defect": 1.1064490075064007e-15,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.004384101787001282,
+     "p": 0.99999999999998,
+     "q": 8.266772926202476e-06,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 9,
+      "n_equations": 49,
+      "n_free_unknowns": 55,
+      "cost_before": 1.5584252382801428e-27,
+      "cost_after": 1.5584252382801428e-27,
+      "rank": 39,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.0928480604758159e-16,
+      "sigma_max": 2.978755335069071,
+      "state_s": [
+       1.0,
+       0.99999999999999,
+       0.03846948728165981
+      ],
+      "triangle_slack": 0.038469487281649783,
+      "twom_slack": 0.00020666932315505093,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.07695388793945312
+  },
+  {
+   "core": 74,
+   "n_edges": 10,
+   "settings": 4,
+   "it": 75,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 3.572144288644902e-31,
+     "state_s": [
+      1.0,
+      0.8431527211726944,
+      0.16547678506523694
+     ],
+     "triangle_slack": 0.00862950623793135,
+     "twom_slack": 3.3023964116961606,
+     "unitarity_defect": 5.793041453411807e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0004975885041791907,
+     "p": 0.6859914337791679,
+     "q": 0.011133001091922164,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 53,
+      "n_free_unknowns": 68,
+      "cost_before": 3.95219009098054e-30,
+      "cost_after": 2.460886966110785e-30,
+      "rank": 51,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.928055803874474e-12,
+      "sigma_max": 2.0032236556880076,
+      "state_s": [
+       1.0,
+       0.8431527259411945,
+       0.16547678047350256
+      ],
+      "triangle_slack": 0.008629506414697063,
+      "twom_slack": 3.302396292311067,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 1.1102230246251565e-15
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.04715323448181152
+  },
+  {
+   "core": 75,
+   "n_edges": 8,
+   "settings": 5,
+   "it": 76,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 8.322217885177598e-32,
+     "state_s": [
+      1.0,
+      0.5506056265011446,
+      0.45524519437978134
+     ],
+     "triangle_slack": 0.005850820880926033,
+     "twom_slack": 10.836375053874315,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.04132273081221049,
+     "p": 0.10031156456685633,
+     "q": 0.04840594978704926,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 58,
+      "n_free_unknowns": 86,
+      "cost_before": 4.2506486982796344e-30,
+      "cost_after": 4.2506486982796344e-30,
+      "rank": 56,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.274475676399341e-11,
+      "sigma_max": 2.00000000013248,
+      "state_s": [
+       1.0,
+       0.5506056265011446,
+       0.45524519437978134
+      ],
+      "triangle_slack": 0.005850820880926033,
+      "twom_slack": 10.836375053874315,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 7.771561172376096e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.041493892669677734
+  },
+  {
+   "core": 77,
+   "n_edges": 9,
+   "settings": 5,
+   "it": 78,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.092440129774434e-31,
+     "state_s": [
+      1.0,
+      0.8807036817317557,
+      0.7393033935091926
+     ],
+     "triangle_slack": 0.6200070752409483,
+     "twom_slack": 18.221888231239006,
+     "unitarity_defect": 7.771561172376096e-16,
+     "min_ray_distance_across_settings": 2.9802322387695312e-08,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.09522035849198232,
+     "p": 0.7611685319955068,
+     "q": 0.8140466610179686,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 62,
+      "n_free_unknowns": 86,
+      "cost_before": 3.4180479303831695e-30,
+      "cost_after": 3.4180479303831695e-30,
+      "rank": 58,
+      "full_row_rank": false,
+      "sigma_min_rows": 8.155165262817386e-11,
+      "sigma_max": 2.1010130393175133,
+      "state_s": [
+       1.0,
+       0.8807036817317557,
+       0.7393033935091926
+      ],
+      "triangle_slack": 0.6200070752409483,
+      "twom_slack": 18.221888231239006,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 6.661338147750939e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.04955315589904785
+  },
+  {
+   "core": 78,
+   "n_edges": 10,
+   "settings": 5,
+   "it": 79,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.157564561937818e-30,
+     "state_s": [
+      1.0,
+      0.5005228615945597,
+      0.5004792275341619
+     ],
+     "triangle_slack": 0.0010020891287214617,
+     "twom_slack": 12.012459915888208,
+     "unitarity_defect": 1.1102230246251565e-15,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.06702210350220857,
+     "p": 4.576895807766346e-05,
+     "q": 0.0456907919568022,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 62,
+      "n_free_unknowns": 86,
+      "cost_before": 8.089434071791217e-30,
+      "cost_after": 8.089434071791217e-30,
+      "rank": 60,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.1739271550547896e-11,
+      "sigma_max": 2.0000000009458914,
+      "state_s": [
+       1.0,
+       0.5005228615945597,
+       0.5004792275341619
+      ],
+      "triangle_slack": 0.0010020891287214617,
+      "twom_slack": 12.012459915888208,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 1.1102230246251565e-15
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.052522897720336914
+  },
+  {
+   "core": 79,
+   "n_edges": 10,
+   "settings": 5,
+   "it": 80,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.4047523137190999e-30,
+     "state_s": [
+      1.0,
+      0.5005000000000033,
+      0.5005000000000027
+     ],
+     "triangle_slack": 0.0010000000000061071,
+     "twom_slack": 12.013000000000071,
+     "unitarity_defect": 1.7334343142535907e-15,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 3,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.27768230382660897,
+     "p": 6.707361180520474e-15,
+     "q": 0.9167561839872438,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 13,
+      "n_equations": 61,
+      "n_free_unknowns": 79,
+      "cost_before": 7.455546145341251e-29,
+      "cost_after": 7.455546145341251e-29,
+      "rank": 53,
+      "full_row_rank": false,
+      "sigma_min_rows": 4.0340838949754464e-12,
+      "sigma_max": 2.610052153974916,
+      "state_s": [
+       1.0,
+       0.5005000000000033,
+       0.5005000000000027
+      ],
+      "triangle_slack": 0.0010000000000061071,
+      "twom_slack": 12.013000000000071,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 2.624051809310913
+  },
+  {
+   "core": 80,
+   "n_edges": 8,
+   "settings": 5,
+   "it": 81,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 3.0858513460498297e-32,
+     "state_s": [
+      1.0,
+      0.6971701574097935,
+      0.5702830610146901
+     ],
+     "triangle_slack": 0.26745321842448355,
+     "twom_slack": 13.827359586381942,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 2.5809568279517847e-08,
+     "closest_pair": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.1035169286107386,
+     "p": 0.3937340488684554,
+     "q": 0.6774114129305494,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 58,
+      "n_free_unknowns": 86,
+      "cost_before": 4.943488265998925e-30,
+      "cost_after": 4.943488265998925e-30,
+      "rank": 56,
+      "full_row_rank": false,
+      "sigma_min_rows": 2.8594130755551904e-11,
+      "sigma_max": 2.0000000006550738,
+      "state_s": [
+       1.0,
+       0.6971701574097935,
+       0.5702830610146901
+      ],
+      "triangle_slack": 0.26745321842448355,
+      "twom_slack": 13.827359586381942,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.06013798713684082
+  },
+  {
+   "core": 81,
+   "n_edges": 12,
+   "settings": 4,
+   "it": 82,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "settings_map": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.3732275469582868e-31,
+     "state_s": [
+      1.0,
+      0.5005000000000001,
+      0.5005
+     ],
+     "triangle_slack": 0.0009999999999998899,
+     "twom_slack": 12.012999999999998,
+     "unitarity_defect": 1.1102230246251565e-15,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 8,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.18408478585476382,
+     "p": 3.1641250256524106e-16,
+     "q": 0.633932664895279,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 7,
+      "n_equations": 39,
+      "n_free_unknowns": 43,
+      "cost_before": 3.5366942427540375e-30,
+      "cost_after": 3.5366942427540375e-30,
+      "rank": 29,
+      "full_row_rank": false,
+      "sigma_min_rows": 6.324510835570552e-13,
+      "sigma_max": 2.6106479154798077,
+      "state_s": [
+       1.0,
+       0.5005000000000001,
+       0.5005
+      ],
+      "triangle_slack": 0.0009999999999998899,
+      "twom_slack": 12.012999999999998,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 1.1102230246251565e-15
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.040203094482421875
+  },
+  {
+   "core": 82,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 83,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.3858814281899594e-31,
+     "state_s": [
+      1.0,
+      0.5591898394513661,
+      0.44430540101534866
+     ],
+     "triangle_slack": 0.0034952404667147885,
+     "twom_slack": 10.551940426399065,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.21049573700165367,
+     "p": 0.11749717607881119,
+     "q": 0.021257857322838712,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 66,
+      "n_free_unknowns": 86,
+      "cost_before": 2.9770141028230014e-30,
+      "cost_after": 2.9770141028230014e-30,
+      "rank": 64,
+      "full_row_rank": false,
+      "sigma_min_rows": 3.555403307393698e-11,
+      "sigma_max": 2.0000000005306267,
+      "state_s": [
+       1.0,
+       0.5591898394513661,
+       0.44430540101534866
+      ],
+      "triangle_slack": 0.0034952404667147885,
+      "twom_slack": 10.551940426399065,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.051998138427734375
+  },
+  {
+   "core": 83,
+   "n_edges": 13,
+   "settings": 5,
+   "it": 84,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 3.7238079364479236e-31,
+     "state_s": [
+      1.0,
+      0.7609998368643505,
+      0.3311932093385707
+     ],
+     "triangle_slack": 0.09219304620292124,
+     "twom_slack": 7.611023442802839,
+     "unitarity_defect": 7.014173030444938e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.09179584410312903,
+     "p": 0.5215211949236247,
+     "q": 0.17503474723941578,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 12,
+      "n_equations": 64,
+      "n_free_unknowns": 74,
+      "cost_before": 2.5153769884834964e-29,
+      "cost_after": 2.5153769884834964e-29,
+      "rank": 54,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.746809672395106e-16,
+      "sigma_max": 2.9334250907726167,
+      "state_s": [
+       1.0,
+       0.7609998368643505,
+       0.3311932093385707
+      ],
+      "triangle_slack": 0.09219304620292124,
+      "twom_slack": 7.611023442802839,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 5.551115123125783e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 3.4642930030822754
+  },
+  {
+   "core": 84,
+   "n_edges": 14,
+   "settings": 5,
+   "it": 85,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 3.3782088099439094e-31,
+     "state_s": [
+      1.0,
+      0.8537522776760835,
+      0.19276466796788716
+     ],
+     "triangle_slack": 0.046516945643970686,
+     "twom_slack": 4.011881367165066,
+     "unitarity_defect": 5.188104311658449e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 8,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.012094384805380713,
+     "p": 0.7072117671192863,
+     "q": 0.06442555153983716,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 10,
+      "n_equations": 50,
+      "n_free_unknowns": 62,
+      "cost_before": 3.317944404315828e-30,
+      "cost_after": 6.387130946054946e-32,
+      "rank": 46,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.8086489487412783e-16,
+      "sigma_max": 2.5476610075499098,
+      "state_s": [
+       1.0,
+       0.8537522776760835,
+       0.19276466796788708
+      ],
+      "triangle_slack": 0.046516945643970686,
+      "twom_slack": 4.011881367165064,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 1.1102230246251565e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.05362892150878906
+  },
+  {
+   "core": 85,
+   "n_edges": 8,
+   "settings": 5,
+   "it": 86,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 9.059092975911461e-32,
+     "state_s": [
+      1.0,
+      0.758774458620805,
+      0.7560464100060568
+     ],
+     "triangle_slack": 0.5148208686268618,
+     "twom_slack": 18.657206660157478,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.19650229543302716,
+     "p": 0.5170659832248349,
+     "q": 0.9947187022880309,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 58,
+      "n_free_unknowns": 86,
+      "cost_before": 2.7016012387547332e-30,
+      "cost_after": 2.7016012387547332e-30,
+      "rank": 56,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.0756777373809036e-10,
+      "sigma_max": 2.000000000887231,
+      "state_s": [
+       1.0,
+       0.758774458620805,
+       0.7560464100060568
+      ],
+      "triangle_slack": 0.5148208686268618,
+      "twom_slack": 18.657206660157478,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 5.551115123125783e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.0637979507446289
+  },
+  {
+   "core": 86,
+   "n_edges": 11,
+   "settings": 4,
+   "it": 87,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.0406749100495173e-31,
+     "state_s": [
+      1.0,
+      0.6178866478225697,
+      0.5161938794147329
+     ],
+     "triangle_slack": 0.13408052723730268,
+     "twom_slack": 12.421040864783055,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0973019826180094,
+     "p": 0.23500830394908867,
+     "q": 0.5668469528086971,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 9,
+      "n_equations": 53,
+      "n_free_unknowns": 56,
+      "cost_before": 6.229129948787986e-29,
+      "cost_after": 9.255598015549721e-32,
+      "rank": 43,
+      "full_row_rank": false,
+      "sigma_min_rows": 5.654126683753527e-17,
+      "sigma_max": 2.962939636193671,
+      "state_s": [
+       1.0,
+       0.6178866478225697,
+       0.5161938794147328
+      ],
+      "triangle_slack": 0.13408052723730268,
+      "twom_slack": 12.421040864783054,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 2.220446049250313e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.05548286437988281
+  },
+  {
+   "core": 87,
+   "n_edges": 11,
+   "settings": 5,
+   "it": 88,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 7.010704210407344e-31,
+     "state_s": [
+      1.0,
+      0.5005,
+      0.5005
+     ],
+     "triangle_slack": 0.0009999999999998899,
+     "twom_slack": 12.012999999999998,
+     "unitarity_defect": 4.440892098500626e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.12257959327921156,
+     "p": 6.772251250758714e-17,
+     "q": 0.6316030995054137,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 12,
+      "n_equations": 60,
+      "n_free_unknowns": 73,
+      "cost_before": 3.820621133013525e-30,
+      "cost_after": 3.820621133013525e-30,
+      "rank": 50,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.7872249526785068e-14,
+      "sigma_max": 2.93857017576423,
+      "state_s": [
+       1.0,
+       0.5005,
+       0.5005
+      ],
+      "triangle_slack": 0.0009999999999998899,
+      "twom_slack": 12.012999999999998,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 5.551115123125783e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.06336283683776855
+  },
+  {
+   "core": 88,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 89,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 9.010173313288087e-32,
+     "state_s": [
+      1.0,
+      0.7420631511580305,
+      0.4116435448478985
+     ],
+     "triangle_slack": 0.153706696005929,
+     "twom_slack": 9.702732166045362,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 6,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.13264665184801,
+     "p": 0.4836099122282893,
+     "q": 0.3160802781257569,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 12,
+      "n_equations": 60,
+      "n_free_unknowns": 74,
+      "cost_before": 2.2796332360782486e-28,
+      "cost_after": 8.705832661285962e-29,
+      "rank": 54,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.4312696758632022e-16,
+      "sigma_max": 2.616597968077364,
+      "state_s": [
+       1.0,
+       0.7420631663635151,
+       0.4116435512044582
+      ],
+      "triangle_slack": 0.15370671756797338,
+      "twom_slack": 9.702732331315914,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 5.773159728050814e-15
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.06802082061767578
+  },
+  {
+   "core": 89,
+   "n_edges": 11,
+   "settings": 5,
+   "it": 90,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.1216089374642093e-30,
+     "state_s": [
+      1.0,
+      0.5006039551599335,
+      0.5004088919473917
+     ],
+     "triangle_slack": 0.0010128471073251877,
+     "twom_slack": 12.010631190632184,
+     "unitarity_defect": 1.1240151438116956e-15,
+     "min_ray_distance_across_settings": 2.5809568279517847e-08,
+     "closest_pair": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0005645059456785531,
+     "p": 0.00020811843830535856,
+     "q": 0.06179158078111458,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 64,
+      "n_free_unknowns": 86,
+      "cost_before": 6.683456132560652e-30,
+      "cost_after": 6.683456132560652e-30,
+      "rank": 62,
+      "full_row_rank": false,
+      "sigma_min_rows": 3.7329845409258474e-11,
+      "sigma_max": 2.000000000859062,
+      "state_s": [
+       1.0,
+       0.5006039551599335,
+       0.5004088919473917
+      ],
+      "triangle_slack": 0.0010128471073251877,
+      "twom_slack": 12.010631190632184,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.07685112953186035
+  },
+  {
+   "core": 90,
+   "n_edges": 14,
+   "settings": 5,
+   "it": 91,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 3.968153249368129e-30,
+     "state_s": [
+      1.0,
+      0.5005000000001173,
+      0.5005000000001165
+     ],
+     "triangle_slack": 0.0010000000002339249,
+     "twom_slack": 12.013000000003029,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 10,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.14958775761882545,
+     "p": 2.3484129092025943e-13,
+     "q": 0.9965961558300046,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 11,
+      "n_equations": 65,
+      "n_free_unknowns": 67,
+      "cost_before": 1.9695757722166006e-29,
+      "cost_after": 1.9695757722166006e-29,
+      "rank": 47,
+      "full_row_rank": false,
+      "sigma_min_rows": 5.98562994468812e-17,
+      "sigma_max": 3.2867532800673893,
+      "state_s": [
+       1.0,
+       0.5005000000001173,
+       0.5005000000001165
+      ],
+      "triangle_slack": 0.0010000000002339249,
+      "twom_slack": 12.013000000003029,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 5.551115123125783e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 3.000849962234497
+  },
+  {
+   "core": 92,
+   "n_edges": 8,
+   "settings": 5,
+   "it": 93,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 2.3424122948609756e-32,
+     "state_s": [
+      1.0,
+      0.5708689537858508,
+      0.5135188364759666
+     ],
+     "triangle_slack": 0.08438779026181731,
+     "twom_slack": 12.351489748375133,
+     "unitarity_defect": 6.661338147750939e-16,
+     "min_ray_distance_across_settings": 1.4901161193847656e-08,
+     "closest_pair": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 1,
+     "coincident_pairs": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.0851920086153953,
+     "p": 0.1408787863580598,
+     "q": 0.5925041213173783,
+     "start": 1,
+     "tried": 2,
+     "merged": {
+      "n_vectors": 14,
+      "n_equations": 58,
+      "n_free_unknowns": 86,
+      "cost_before": 2.151796387880787e-30,
+      "cost_after": 2.151796387880787e-30,
+      "rank": 56,
+      "full_row_rank": false,
+      "sigma_min_rows": 6.364469821452876e-11,
+      "sigma_max": 2.0000000009949255,
+      "state_s": [
+       1.0,
+       0.5708689537858508,
+       0.5135188364759666
+      ],
+      "triangle_slack": 0.08438779026181731,
+      "twom_slack": 12.351489748375133,
+      "p_free": true,
+      "q_free": true,
+      "max_abs_norm_defect": 6.661338147750939e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.08406496047973633
+  },
+  {
+   "core": 93,
+   "n_edges": 9,
+   "settings": 4,
+   "it": 94,
+   "rule": "distinct_rays",
+   "cert_pair": [
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "settings_map": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 1.316331926785002e-29,
+     "state_s": [
+      1.0,
+      0.5005000000000357,
+      0.5004999999999824
+     ],
+     "triangle_slack": 0.0010000000000180975,
+     "twom_slack": 12.012999999999543,
+     "unitarity_defect": 8.881784197001252e-16,
+     "min_ray_distance_across_settings": 0.0,
+     "closest_pair": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "n_coincident_pairs": 3,
+     "coincident_pairs": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     ],
+     "second_ray_distance_noncoinc": 0.30924877905829823,
+     "p": 7.162573524731656e-14,
+     "q": 0.25519321158796343,
+     "start": 0,
+     "tried": 1,
+     "merged": {
+      "n_vectors": 10,
+      "n_equations": 50,
+      "n_free_unknowns": 61,
+      "cost_before": 7.767320354580983e-28,
+      "cost_after": 7.767320354580983e-28,
+      "rank": 42,
+      "full_row_rank": false,
+      "sigma_min_rows": 1.0476961114639353e-12,
+      "sigma_max": 2.6541817765087368,
+      "state_s": [
+       1.0,
+       0.5005000000000357,
+       0.5004999999999824
+      ],
+      "triangle_slack": 0.0010000000000180975,
+      "twom_slack": 12.012999999999543,
+      "p_free": false,
+      "q_free": true,
+      "max_abs_norm_defect": 8.881784197001252e-16
+     },
+     "eps": 0.001
+    }
+   ],
+   "realized": true,
+   "eps_realized": 0.001,
+   "time_s": 0.05410313606262207
+  }
+ ],
+ "args": {
+  "state": "../../../state/cegar5x8/results/state.json",
+  "cores": "rest",
+  "part": "0/1",
+  "eps": "1e-3,1e-6,1e-8",
+  "starts": 60,
+  "nfev": 2500,
+  "seed": 991000,
+  "out": "results/rest230.json"
+ },
+ "elapsed_s": 17.738889932632446
+}

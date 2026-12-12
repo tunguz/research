@@ -1,0 +1,166 @@
+{
+ "claim": "C2 (track B2): DRAT proof check of the exact-only 4x11 CNF",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "independent_checker_rupfwd_main": [
+  "c formula: header vars 5554 clauses 268391; read 268391; tautologies 0; unit 11; empty 0; stored 268346; satisfied-at-top 0; top-level trail 45",
+  "c proof: lemmas read 196305 (processed up to refutation), deletions read+ignored 427783, tautological lemmas 0, lemmas already satisfied at top 2424, stored 193634, failures 0 (first -1), empty-clause line at lemma 196305, lemmas after refutation 72, propagations 143371096, 30.3 s",
+  "c top-level conflict reached after lemma 196233",
+  "s VERIFIED"
+ ],
+ "track_drup_check_main_rebuilt_from_source": [
+  "c formula: header 5554 vars 268391 clauses; read 268391 clauses; stored 268346; top-level units 45",
+  "c proof: 196305 lemmas read, 427783 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 196233; 26.1 s",
+  "s VERIFIED"
+ ],
+ "cnf_regeneration": {
+  "header": [
+   "p",
+   "cnf",
+   "5554",
+   "268391"
+  ],
+  "clauses_in_file": 268391,
+  "max_var_in_file": 5554,
+  "expected_counts": {
+   "base": 16362,
+   "lex": 1145,
+   "image_sets": 250884,
+   "total": 268391
+  },
+  "multiset_equal": true,
+  "file_prefix_equals_base_in_order": true,
+  "file_next_equals_lex_in_order": true,
+  "tail_sets_equal_orbit_union": true,
+  "duplicates_in_file": 0,
+  "sum_per_core_orbit_sizes": 250884,
+  "pool_top_after_lex": 5554,
+  "served00_unit_absent": true
+ },
+ "cores_vs_certificate_files": {
+  "n": 25,
+  "all_edges_match": true,
+  "all_index_match": true,
+  "all_images_match": true,
+  "methods": [
+   "combinatorial"
+  ],
+  "any_distinct_rays": false
+ },
+ "cadical195_regenerated_proof": {
+  "pysat_version": "1.9.dev26",
+  "result": "UNSAT",
+  "seconds": 4.9,
+  "proof_lines": 624088,
+  "lemmas": 196305,
+  "deletions": 427783,
+  "archived_lines": 624088,
+  "identical_to_archived": true,
+  "md5_new": "6cd77911755f068d7ec8b1613095444c",
+  "md5_archived": "6cd77911755f068d7ec8b1613095444c"
+ },
+ "python_naive_UP_spotcheck": {
+  "all_ok": true,
+  "checks": 13
+ },
+ "solvers": {
+  "glucose4": {
+   "result": "UNSAT",
+   "seconds": 3.7
+  },
+  "maplechrono": {
+   "result": "UNSAT",
+   "seconds": 9.7
+  },
+  "minisat22": {
+   "result": "UNSAT",
+   "seconds": 3.4
+  },
+  "lingeling": {
+   "result": "UNSAT",
+   "seconds": 22.4
+  },
+  "cadical153": {
+   "result": "UNSAT",
+   "seconds": 4.4
+  },
+  "mergesat3": {
+   "result": "UNSAT",
+   "seconds": 8.3
+  },
+  "glucose4_with_proof": {
+   "result": "UNSAT",
+   "seconds": 5.5,
+   "proof_lines": 393942
+  }
+ },
+ "controls": {
+  "main_proof_vs_SAT_nocores_cnf": {
+   "expect": false,
+   "rupfwd": false,
+   "drup_check": false
+  },
+  "main_proof_vs_cnf_without_last_core": {
+   "expect": false,
+   "rupfwd": false,
+   "drup_check": false
+  },
+  "main_cnf_proof_truncated_80pct": {
+   "expect": false,
+   "rupfwd": false,
+   "drup_check": false
+  },
+  "main_cnf_proof_lines_300000_305000_removed": {
+   "expect": null,
+   "rupfwd": false,
+   "drup_check": false
+  },
+  "main_cnf_bogus_nonRUP_unit_first": {
+   "expect": false,
+   "rupfwd": false,
+   "drup_check": false
+  },
+  "minimal_cnf_minimal_proof": {
+   "expect": true,
+   "rupfwd": true,
+   "drup_check": true
+  },
+  "main_cnf_fresh_glucose4_proof": {
+   "expect": true,
+   "rupfwd": true,
+   "drup_check": true
+  }
+ },
+ "semantic_status_of_control_formulas": {
+  "nocores": "SAT (model checked)",
+  "without_last_core": "SAT(model checked)"
+ },
+ "php_control": {
+  "php_vars": 42,
+  "php_clauses": 133,
+  "proof_lines": 1971,
+  "valid": {
+   "expect": true,
+   "rupfwd": true,
+   "track_drup_check": true
+  },
+  "lemmas_removed": {
+   "expect": false,
+   "rupfwd": false,
+   "track_drup_check": false
+  },
+  "first30pct_removed": {
+   "expect": false,
+   "rupfwd": false,
+   "track_drup_check": false
+  }
+ },
+ "tiny_controls": [
+  "sat3.cnf + p_empty.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED",
+  "sat3.cnf + p_bogus1.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED",
+  "sat3.cnf + p_bogus2.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED",
+  "sat3.cnf + p_other.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED",
+  "u2.cnf + p_del.drat expect_verified=1 | rupfwd: s VERIFIED | drup_check: s VERIFIED",
+  "u2.cnf + p_noempty.drat expect_verified=1 | rupfwd: s VERIFIED | drup_check: s VERIFIED",
+  "u2.cnf + p_empty.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED"
+ ]
+}

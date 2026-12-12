@@ -1,0 +1,116 @@
+{
+ "note": "F1-4 audit job A (numerical LP/MILP + exact integer dual certificate)",
+ "n_sym": 72,
+ "base_pool": 945,
+ "per_file_ge300": {
+  "cols_I3": 358,
+  "cols_R1": 21,
+  "cols_R14": 36,
+  "cols_R2": 14,
+  "cols_R20": 6,
+  "cols_R3": 19,
+  "cols_R30": 28,
+  "cols_R4": 16,
+  "cols_R5": 14,
+  "cols_R6": 45,
+  "cols_X0": 55,
+  "cols_X10": 141,
+  "cols_X8": 16,
+  "cols_d334": 91,
+  "cols_mid_X0": 49,
+  "cols_mid_X10": 243,
+  "cols_mid_X8": 37,
+  "cols_mid_d334": 118,
+  "cols_seg0.3083": 118,
+  "cols_seg0.3167": 118,
+  "cols_seg0.3250": 145
+ },
+ "base_from_pool_big600": 27,
+ "base_only_from_cols": 918,
+ "pool_closed_under_symmetry": 3359,
+ "pool_size_range": [
+  302,
+  1080
+ ],
+ "pool_columns_not_closed": 0,
+ "uncovered_words": 0,
+ "lp": 7.000000000000019,
+ "milp": 7,
+ "milp_dual_bound": 7.0,
+ "milp_msg": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+ "milp_cover_sizes": [
+  1080,
+  722,
+  722,
+  722,
+  722,
+  722,
+  722
+ ],
+ "milp_cover_covers_all_words": true,
+ "milp_cover_gens": [
+  [
+   0,
+   15,
+   16,
+   17
+  ],
+  [
+   2,
+   6,
+   8
+  ],
+  [
+   1,
+   10,
+   12
+  ],
+  [
+   3,
+   7,
+   8
+  ],
+  [
+   1,
+   9,
+   14
+  ],
+  [
+   1,
+   11,
+   13
+  ],
+  [
+   4,
+   5,
+   8
+  ]
+ ],
+ "exact_dual_certificate": {
+  "D": 1000000000,
+  "sum_y_int": 6999999978,
+  "max_column_sum": 999999998,
+  "lower_bound_on_cover": 6.999999992,
+  "lower_bound_exact": "3499999989/499999999",
+  "no_6_cover_proved": true,
+  "support_words": 29
+ },
+ "track_weights": {
+  "n_words_weighted": 216,
+  "total": "7",
+  "max_column_weight": "1",
+  "n_columns_weight_gt_1": 0,
+  "implies_cover_ge_7": true
+ },
+ "positive_control_planted_6cover": {
+  "lp": 5.999999999999977,
+  "milp": 6,
+  "dual_bound": 6.0,
+  "uses_planted_column": true
+ },
+ "positive_control_drop_one_column_words": {
+  "milp": 6,
+  "dual_bound": 6.0
+ },
+ "time_s": 10.9
+}

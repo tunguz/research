@@ -1,0 +1,943 @@
+{
+ "claim": "K3 (track K, round 2): limits of the common-ray method at s1 = s2 (frames E', symmetric E' / E coverings)",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high"
+ },
+ "summary": [
+  "(a) exact: E' resolves diag(s,s,s3); at the common asymF/pdF threshold (s+s3)/(2s+s3) its bad set is the band -s3(3s+2s3)/(s(2s+s3)) <= n_z <= s3/(2s+s3), sphere measure exactly s3/s = (s1-s2+s3)/s1, PROVIDED s3/s <= (sqrt5-1)/2 (band inside [-1,1]); beyond that E' is truncated and not extremal, but the symmetric E' attains s3/s for all s3 <= s. Hence the union bound over k inputs stops at s3/s1 <= 1/k at s1 = s2 (for any test measure, by SU(2) averaging, not only the uniform one).",
+  "(b) exact: rotated symmetric E' copies have top-block bad sets {|n.u_j| <= s3/s} (asym) and {|n.u_j| <= s3/(2s)} (threshold 1/2); max_n min_j |n.u_j| = sin(pi/2k) (attained at the equator point at azimuth pi/2 + pi/2k), so the k copies cover S^2 iff s3/s1 >= sin(pi/2k) and m copies cover H (and S^2, by z-reflection symmetry) iff s3/s1 >= 2 sin(pi/2m).",
+  "Scope (the overstatement): the final sentence 'no common-ray argument with these thresholds can exclude those spectra' holds for TOP-BLOCK common rays e(n) = (c(n),0) only (the track's Step 1). The two-vector lemma and the averaging step hold verbatim for any unit e in C^3 (threshold 1/2 for all inputs, or 1 - a(e) for party P with a(e) = e^dag D e / T automatic for the other party). Common rays with a nonzero third component defeat every blocking configuration of the claim by wide margins (numerical, 56/56 cases, up to 1.5x the covering threshold), and give explicit perfect deterministic strategies inside the quantum support for 3x3, 5x8, 4x11 and 6x7 configurations in which every top-block variant fails. The track itself lists CP^2 rays as not attempted.",
+  "Reading caveat: the limits are per rule. One configuration defeating every top-block variant at once needs more: for 5x8 the midpoint construction needs s3/s1 >= 2 sin(pi/20) = 0.3129 > sin(pi/10) = 0.3090 (numerical check R2)."
+ ],
+ "labels": {
+  "indep_symbolic": "exact (sympy, overlaps computed directly from the frame vectors; independent of the track code)",
+  "covering_lemma": "exact (elementary spacing argument + exact worst-point evaluation k=1..24) and numerical (optimisation matches closed form)",
+  "cp2_scope_probe": "numerical (floating-point optimisation; witnesses re-evaluated, robust to rounding e to 3 decimals; Born probabilities >= 0.0096)",
+  "combined_reading": "numerical (dense equator scans; worst points of horizontal-axis zones lie on the equator)"
+ },
+ "reproduction_of_track_evidence": {
+  "symbolic_checks_py_rerun_in_copy": {
+   "n_ok": 33,
+   "P7_present": [
+    "P7_E_resolves_D",
+    "P7_E_good_sets",
+    "P7_Ep_resolves_D",
+    "P7_Ep_bad_set",
+    "P7_Ep_band_inside"
+   ]
+  },
+  "test_bounds_partD_rerun_in_copy": {
+   "identical_to_track_bounds_json": true,
+   "cases": 16
+  },
+  "note": "Scripts were copied unchanged (sha1 verified) into repro/ and run there, so the track folder was not modified. P7 hard-codes the overlap formulas and checks band-inside only at s3/s = 1/2; it does not check the symmetric/rotated copies used in (b) (only test_bounds part D does, on grids: 200k hemisphere points for symH, 400k sphere points for asymF)."
+ },
+ "independent_symbolic": {
+  "n_ok": 21,
+  "checks": {
+   "S1_Ep_resolves": {
+    "ok": true,
+    "note": "E' resolves diag(s,s,s3)"
+   },
+   "S2_pdF_equals_asymF_at_Delta0": {
+    "ok": true,
+    "note": "theta_pdF = theta_asymF = (s+s3)/(2s+s3) at s1=s2"
+   },
+   "S2_row1_overlap": {
+    "ok": true,
+    "note": "row1 r = (1+n_z)/2 (direct)"
+   },
+   "S2_row23_overlap": {
+    "ok": true,
+    "note": "rows 2,3 r = s(1-n_z)/(2(s+s3)) (direct)"
+   },
+   "S2_monotone": {
+    "ok": true,
+    "note": "r1 increasing, r23 decreasing in n_z"
+   },
+   "S2_top": {
+    "ok": true,
+    "note": "top = s3/(2s+s3)"
+   },
+   "S2_bot": {
+    "ok": true,
+    "note": "bot = -s3(3s+2s3)/(s(2s+s3))"
+   },
+   "S2_measure": {
+    "ok": true,
+    "note": "measure (top-bot)/2 = s3/s = (s1-s2+s3)/s1 at s1=s2"
+   },
+   "S2_band_inside_condition": {
+    "ok": true,
+    "note": "bot+1 >= 0  <=>  x^2 + x - 1 <= 0, x = s3/s <= (sqrt5-1)/2 = 0.618 (holds for x <= 1/k, k >= 2)"
+   },
+   "S2_truncation_beyond_golden": {
+    "ok": true,
+    "note": "for s3/s = 0.9 (> 0.618) E' bad set is truncated and has measure (top+1)/2 < s3/s (E' not extremal there)"
+   },
+   "S3_bloch_u": {
+    "ok": true,
+    "note": "c(u), c(-u) have Bloch vectors +u, -u"
+   },
+   "S3_sym_resolves": {
+    "ok": true,
+    "note": "symmetric E' (4 rows, q split equally) resolves diag(s,s,s3)"
+   },
+   "S3_sym_overlaps": {
+    "ok": true,
+    "note": "rows: r = s(1 +- n.u)/(2s+s3) (direct)"
+   },
+   "S3_bad_asymF": {
+    "ok": true,
+    "note": "asymF bad set = {|n.u| <= s3/s}"
+   },
+   "S3_bad_half": {
+    "ok": true,
+    "note": "threshold-1/2 bad set = {|n.u| <= s3/(2s)}"
+   },
+   "S3_zone_area": {
+    "ok": true,
+    "note": "area{|n.u| <= x} = 4 pi x -> sphere measure x; asymF: s3/s = bound (extremal for every s3 <= s)"
+   },
+   "S4_worst_point_exact": {
+    "ok": true,
+    "note": "n* = equator at azimuth pi/2+pi/(2k): min_j |n*.u_j| = sin(pi/(2k)), k=1..24"
+   },
+   "S5_E_resolves": {
+    "ok": true,
+    "note": "E resolves diag(s1,s2,s3)"
+   },
+   "S5_E_overlaps": {
+    "ok": true,
+    "note": "E rows: r = s1(1+n_z)/(2(s1+s3)), (1-n_z)/2"
+   },
+   "S5_E_bad_H": {
+    "ok": true,
+    "note": "E bad set in H at 1/2 = {0 <= n_z <= s3/s1}, measure s3/s1 (= symH bound)"
+   },
+   "S5_symE_measure_H": {
+    "ok": true,
+    "note": "symmetric E at s1=s2: zone {|n.u| <= s3/(2s)} with u horizontal is z-reflection symmetric, hemisphere measure = sphere measure = s3/(2s) = half the symH bound s3/s1"
+   }
+  }
+ },
+ "independent_numeric_N1_topblock": {
+  "cases": 40,
+  "all_match_closed_form_1e-9": true,
+  "closed_form": "max_n min_j margin = s(sin(pi/2k) - x)/(2s+x) (asym), s(sin(pi/2m) - x/2)/(2s+x) (threshold 1/2), s=1"
+ },
+ "cp2_scope_probe_N2": [
+  {
+   "rule": "asym",
+   "copies": 2,
+   "x": 0.7071067811865475,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.20706483719455493,
+   "t": 0.5040560497044864
+  },
+  {
+   "rule": "asym",
+   "copies": 2,
+   "x": 0.714177848998413,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.20673623924046558,
+   "t": 0.507678109285792
+  },
+  {
+   "rule": "asym",
+   "copies": 2,
+   "x": 0.7424621202458749,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.20559068843006456,
+   "t": 0.5220743583222346
+  },
+  {
+   "rule": "asym",
+   "copies": 2,
+   "x": 0.7778174593052023,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.20452686752760763,
+   "t": 0.5398552340627486
+  },
+  {
+   "rule": "asym",
+   "copies": 2,
+   "x": 0.8485281374238569,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.20355209536574514,
+   "t": 0.5746539841233471
+  },
+  {
+   "rule": "asym",
+   "copies": 2,
+   "x": 0.9192388155425117,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.20398588098501658,
+   "t": 0.6083523100734124
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "x": 0.49999999999999994,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.12709630525025517,
+   "t": 0.39957514567340957
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "x": 0.5049999999999999,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.12655382846764207,
+   "t": 0.4025686756245176
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "x": 0.5249999999999999,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.12450194556179262,
+   "t": 0.41452219277010116
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "x": 0.5499999999999999,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.12219859211776829,
+   "t": 0.429415290280711
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "x": 0.5999999999999999,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.11843728456994773,
+   "t": 0.4590172549619615
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "x": 0.6499999999999999,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.11575555276515104,
+   "t": 0.4883241289466795
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "x": 0.7499999999999999,
+   "x_over_threshold": 1.5,
+   "cp2_min_margin": 0.11339121220689641,
+   "t": 0.5457613253022682
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "x": 0.3826834323650898,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.08766313004174942,
+   "t": 0.33111908760448666
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "x": 0.38651026668874067,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.08706985404709255,
+   "t": 0.3335845265105994
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "x": 0.40181760398334426,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.08477761999603617,
+   "t": 0.3434426177306213
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "x": 0.4209517756015988,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.08209272491168529,
+   "t": 0.35575803318972443
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "x": 0.4592201188381077,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.07731409953813928,
+   "t": 0.3803663575905265
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "x": 0.4974884620746167,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.07330506667797776,
+   "t": 0.4049359758979798
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "x": 0.5740251485476346,
+   "x_over_threshold": 1.5,
+   "cp2_min_margin": 0.06749959480058365,
+   "t": 0.45385235651844075
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "x": 0.3090169943749474,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.0656443240405471,
+   "t": 0.28502298593527187
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "x": 0.3121071643186969,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.06506357872244439,
+   "t": 0.2871071514026806
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "x": 0.3244678440936948,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.06279830741591574,
+   "t": 0.29544132662509826
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "x": 0.33991869381244216,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.060095846517903784,
+   "t": 0.30585591684400515
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "x": 0.3708203932499369,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.055116676376310014,
+   "t": 0.32668589552915045
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "x": 0.40172209268743164,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.05069661269996817,
+   "t": 0.3475272538106092
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "x": 0.46352549156242107,
+   "x_over_threshold": 1.5,
+   "cp2_min_margin": 0.04348947888716548,
+   "t": 0.3892388509104971
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "x": 0.25881904510252074,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.05197661346172611,
+   "t": 0.252251807449985
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "x": 0.26140723555354595,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.05142870499588148,
+   "t": 0.2540611318894661
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "x": 0.2717599973576468,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.04928014293667893,
+   "t": 0.2612937745889886
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "x": 0.2847009496127728,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.046690963576306976,
+   "t": 0.27032706665210104
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "x": 0.3105828541230249,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.0418318290348193,
+   "t": 0.28838311775733194
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "x": 0.33646475863327696,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.037393725270978284,
+   "t": 0.3064430135716758
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "x": 0.3882285676537811,
+   "x_over_threshold": 1.5,
+   "cp2_min_margin": 0.029756875365600233,
+   "t": 0.34261476865088836
+  },
+  {
+   "rule": "half",
+   "copies": 4,
+   "x": 0.7653668647301796,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.23012472536750017,
+   "t": 0.6300382277466443
+  },
+  {
+   "rule": "half",
+   "copies": 4,
+   "x": 0.7730205333774813,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.23063829238044653,
+   "t": 0.6327763571709424
+  },
+  {
+   "rule": "half",
+   "copies": 4,
+   "x": 0.8036352079666885,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.23268911261055247,
+   "t": 0.6435013822667537
+  },
+  {
+   "rule": "half",
+   "copies": 4,
+   "x": 0.8419035512031976,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.23524246858642084,
+   "t": 0.6564181204119399
+  },
+  {
+   "rule": "half",
+   "copies": 4,
+   "x": 0.9184402376762154,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.2403021565903295,
+   "t": 0.6807492992172275
+  },
+  {
+   "rule": "half",
+   "copies": 4,
+   "x": 0.9949769241492334,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.24528080695828403,
+   "t": 0.703277225546292
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "x": 0.3901806440322565,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.12618867000274714,
+   "t": 0.5014924755489929
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "x": 0.39408245047257906,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.12661398176907301,
+   "t": 0.5039934073298088
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "x": 0.4096896762338693,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.12832191195327258,
+   "t": 0.5138158757631558
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "x": 0.4291987084354822,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.13046941918700794,
+   "t": 0.5257018541010082
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "x": 0.4682167728387078,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.13479252653641804,
+   "t": 0.5482585274096168
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "x": 0.5072348372419334,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.13913230503250595,
+   "t": 0.5693393943123036
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "x": 0.5852709660483848,
+   "x_over_threshold": 1.5,
+   "cp2_min_margin": 0.1477840904690857,
+   "t": 0.6076646300909825
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "x": 0.2410733605106461,
+   "x_over_threshold": 1.0,
+   "cp2_min_margin": 0.08051766828321494,
+   "t": 0.41423822529724574
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "x": 0.24348409411575256,
+   "x_over_threshold": 1.01,
+   "cp2_min_margin": 0.08083408900251621,
+   "t": 0.41644239144755046
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "x": 0.2531270285361784,
+   "x_over_threshold": 1.05,
+   "cp2_min_margin": 0.08210825326208748,
+   "t": 0.42511338027368234
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "x": 0.2651806965617107,
+   "x_over_threshold": 1.1,
+   "cp2_min_margin": 0.08371818974544143,
+   "t": 0.4356362779987196
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "x": 0.2892880326127753,
+   "x_over_threshold": 1.2,
+   "cp2_min_margin": 0.08698482092163862,
+   "t": 0.4556993682877317
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "x": 0.31339536866383993,
+   "x_over_threshold": 1.3,
+   "cp2_min_margin": 0.09029747740053062,
+   "t": 0.4745634101864828
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "x": 0.36161004076596914,
+   "x_over_threshold": 1.5,
+   "cp2_min_margin": 0.09699770648801953,
+   "t": 0.5091541737380004
+  }
+ ],
+ "cp2_strategy_certificates": [
+  {
+   "shape": "3x3",
+   "x": 0.6,
+   "topblock": {
+    "topblock_asym_P_Alice": {
+     "max_min_margin": -0.038461538461538325,
+     "defeated": true
+    },
+    "topblock_asym_P_Bob": {
+     "max_min_margin": -0.038461538461538325,
+     "defeated": true
+    },
+    "topblock_half_all": {
+     "max_min_margin": -0.015838828806722494,
+     "defeated": true
+    }
+   },
+   "cp2": {
+    "asym_P_Alice": {
+     "min_margin": 0.11843728456994773,
+     "third_component_weight": 0.19630862517805875,
+     "min_born_selected_pairs": 0.020887677645386574,
+     "perfect_classical_in_support": true
+    },
+    "half_all": {
+     "min_margin": 0.17078814732912195,
+     "third_component_weight": 0.31417515175135907,
+     "min_born_selected_pairs": 0.020887677645386554,
+     "perfect_classical_in_support": true
+    }
+   }
+  },
+  {
+   "shape": "3x3",
+   "x": 0.75,
+   "topblock": {
+    "topblock_asym_P_Alice": {
+     "max_min_margin": -0.0909090909090905,
+     "defeated": true
+    },
+    "topblock_asym_P_Bob": {
+     "max_min_margin": -0.0909090909090906,
+     "defeated": true
+    },
+    "topblock_half_all": {
+     "max_min_margin": -0.04224761996271936,
+     "defeated": true
+    }
+   },
+   "cp2": {
+    "asym_P_Alice": {
+     "min_margin": 0.11339121220689652,
+     "third_component_weight": 0.26943259904596395,
+     "min_born_selected_pairs": 0.02515636796962109,
+     "perfect_classical_in_support": true
+    },
+    "half_all": {
+     "min_margin": 0.18465165656683125,
+     "third_component_weight": 0.3725338462001593,
+     "min_born_selected_pairs": 0.025156367969621108,
+     "perfect_classical_in_support": true
+    }
+   }
+  },
+  {
+   "shape": "5x8",
+   "x": 0.4,
+   "topblock": {
+    "topblock_asym_P_Alice": {
+     "max_min_margin": -0.037909585677104896,
+     "defeated": true
+    },
+    "topblock_asym_P_Bob": {
+     "max_min_margin": -0.08537903249327938,
+     "defeated": true
+    },
+    "topblock_half_all": {
+     "max_min_margin": -0.0020456991599464014,
+     "defeated": true
+    }
+   },
+   "cp2": {
+    "asym_P_Alice": {
+     "min_margin": 0.0509284058145989,
+     "third_component_weight": 0.11524757874859413,
+     "min_born_selected_pairs": 0.01207173360213461,
+     "perfect_classical_in_support": true
+    },
+    "half_all": {
+     "min_margin": 0.12726034614817516,
+     "third_component_weight": 0.23640365764244423,
+     "min_born_selected_pairs": 0.01207173360213461,
+     "perfect_classical_in_support": true
+    }
+   }
+  },
+  {
+   "shape": "5x8",
+   "x": 0.5,
+   "topblock": {
+    "topblock_asym_P_Alice": {
+     "max_min_margin": -0.07639320225002078,
+     "defeated": true
+    },
+    "topblock_asym_P_Bob": {
+     "max_min_margin": -0.12196387119354823,
+     "defeated": true
+    },
+    "topblock_half_all": {
+     "max_min_margin": -0.021963871193548534,
+     "defeated": true
+    }
+   },
+   "cp2": {
+    "asym_P_Alice": {
+     "min_margin": 0.04022592516609158,
+     "third_component_weight": 0.1617063668263606,
+     "min_born_selected_pairs": 0.01756977718837802,
+     "perfect_classical_in_support": true
+    },
+    "half_all": {
+     "min_margin": 0.1383273512312212,
+     "third_component_weight": 0.2871537937836965,
+     "min_born_selected_pairs": 0.014599179959021,
+     "perfect_classical_in_support": true
+    }
+   }
+  },
+  {
+   "shape": "4x11",
+   "x": 0.45,
+   "topblock": {
+    "topblock_asym_P_Alice": {
+     "max_min_margin": -0.027476150055065096,
+     "defeated": true
+    },
+    "topblock_asym_P_Bob": {
+     "max_min_margin": -0.12558578029661804,
+     "defeated": true
+    },
+    "topblock_half_all": {
+     "max_min_margin": -0.0337490456027405,
+     "defeated": true
+    }
+   },
+   "cp2": {
+    "asym_P_Alice": {
+     "min_margin": 0.0783941941773385,
+     "third_component_weight": 0.13377430570937363,
+     "min_born_selected_pairs": 0.01581245545558908,
+     "perfect_classical_in_support": true
+    },
+    "half_all": {
+     "min_margin": 0.1154406613544775,
+     "third_component_weight": 0.27861702392219884,
+     "min_born_selected_pairs": 0.013182951574117405,
+     "perfect_classical_in_support": true
+    }
+   }
+  },
+  {
+   "shape": "6x7",
+   "x": 0.46,
+   "topblock": {
+    "topblock_asym_P_Alice": {
+     "max_min_margin": -0.08178087597458483,
+     "defeated": true
+    },
+    "topblock_asym_P_Bob": {
+     "max_min_margin": -0.09653620570881516,
+     "defeated": true
+    },
+    "topblock_half_all": {
+     "max_min_margin": -0.0030402707494655568,
+     "defeated": true
+    }
+   },
+   "cp2": {
+    "asym_P_Alice": {
+     "min_margin": 0.02181698040879354,
+     "third_component_weight": 0.14655702042508542,
+     "min_born_selected_pairs": 0.009645940922422377,
+     "perfect_classical_in_support": true
+    },
+    "half_all": {
+     "min_margin": 0.14383164306888052,
+     "third_component_weight": 0.2599373949379668,
+     "min_born_selected_pairs": 0.014151827458766744,
+     "perfect_classical_in_support": true
+    }
+   }
+  }
+ ],
+ "robustness_R1": [
+  {
+   "nX": 3,
+   "nY": 3,
+   "x": 0.6,
+   "variant": "asym_P_Alice",
+   "margin_rounded_e": 0.11831125852090985,
+   "still_good": true
+  },
+  {
+   "nX": 3,
+   "nY": 3,
+   "x": 0.6,
+   "variant": "half_all",
+   "margin_rounded_e": 0.17078813125382208,
+   "still_good": true
+  },
+  {
+   "nX": 3,
+   "nY": 3,
+   "x": 0.75,
+   "variant": "asym_P_Alice",
+   "margin_rounded_e": 0.1132987971272208,
+   "still_good": true
+  },
+  {
+   "nX": 3,
+   "nY": 3,
+   "x": 0.75,
+   "variant": "half_all",
+   "margin_rounded_e": 0.18424488336917832,
+   "still_good": true
+  },
+  {
+   "nX": 5,
+   "nY": 8,
+   "x": 0.4,
+   "variant": "asym_P_Alice",
+   "margin_rounded_e": 0.05085099477405364,
+   "still_good": true
+  },
+  {
+   "nX": 5,
+   "nY": 8,
+   "x": 0.4,
+   "variant": "half_all",
+   "margin_rounded_e": 0.1272131500430982,
+   "still_good": true
+  },
+  {
+   "nX": 5,
+   "nY": 8,
+   "x": 0.5,
+   "variant": "asym_P_Alice",
+   "margin_rounded_e": 0.04022591991679525,
+   "still_good": true
+  },
+  {
+   "nX": 5,
+   "nY": 8,
+   "x": 0.5,
+   "variant": "half_all",
+   "margin_rounded_e": 0.1379240157451952,
+   "still_good": true
+  },
+  {
+   "nX": 4,
+   "nY": 11,
+   "x": 0.45,
+   "variant": "asym_P_Alice",
+   "margin_rounded_e": 0.0783816503034771,
+   "still_good": true
+  },
+  {
+   "nX": 4,
+   "nY": 11,
+   "x": 0.45,
+   "variant": "half_all",
+   "margin_rounded_e": 0.11531390226068416,
+   "still_good": true
+  },
+  {
+   "nX": 6,
+   "nY": 7,
+   "x": 0.46,
+   "variant": "asym_P_Alice",
+   "margin_rounded_e": 0.021588790825377124,
+   "still_good": true
+  },
+  {
+   "nX": 6,
+   "nY": 7,
+   "x": 0.46,
+   "variant": "half_all",
+   "margin_rounded_e": 0.14372707421037956,
+   "still_good": true
+  }
+ ],
+ "combined_reading_R2": [
+  {
+   "x": 0.3095,
+   "asym_P_Alice": -0.00020913861227633834,
+   "asym_P_Bob": -0.00020913861227644936,
+   "half_all": 0.0007293635160128265,
+   "thresholds": {
+    "asym": 0.3090169943749474,
+    "half": 0.31286893008046174
+   },
+   "all_topblock_variants_defeated": false
+  },
+  {
+   "x": 0.311,
+   "asym_P_Alice": -0.0008580725335579631,
+   "asym_P_Bob": -0.0008580725335580741,
+   "half_all": 0.00040435527487303613,
+   "thresholds": {
+    "asym": 0.3090169943749474,
+    "half": 0.31286893008046174
+   },
+   "all_topblock_variants_defeated": false
+  },
+  {
+   "x": 0.3125,
+   "asym_P_Alice": -0.0015061645946172764,
+   "asym_P_Bob": -0.0015061645946172764,
+   "half_all": 7.976866604608723e-05,
+   "thresholds": {
+    "asym": 0.3090169943749474,
+    "half": 0.31286893008046174
+   },
+   "all_topblock_variants_defeated": false
+  },
+  {
+   "x": 0.3135,
+   "asym_P_Alice": -0.0019377590771785247,
+   "asym_P_Bob": -0.0019377590771785247,
+   "half_all": -0.0001363885713284163,
+   "thresholds": {
+    "asym": 0.3090169943749474,
+    "half": 0.31286893008046174
+   },
+   "all_topblock_variants_defeated": true
+  },
+  {
+   "x": 0.32,
+   "asym_P_Alice": -0.004734054148729405,
+   "asym_P_Bob": -0.004734054148729405,
+   "half_all": -0.0015368685171415208,
+   "thresholds": {
+    "asym": 0.3090169943749474,
+    "half": 0.31286893008046174
+   },
+   "all_topblock_variants_defeated": true
+  }
+ ],
+ "minor_issues": [
+  "E' attains the bound only for s3/s1 <= (sqrt5-1)/2 ~ 0.618 (irrelevant for s3/s1 <= 1/k, k >= 2).",
+  "The m copies of 'symmetric E' have one-input hemisphere measure s3/(2 s1), half the symH bound: a covering device, not one-input extremal (the claim does not say otherwise).",
+  "The hemisphere covering implies the S^2 covering only through the z-reflection symmetry of horizontal-axis zones (needed if n ranges over S^2); true but unstated.",
+  "Evidence text says '400k-point grids'; the symH cases use the 200k-point hemisphere grid.",
+  "At s1 = s2 the union-bound limit 1/k holds for every test measure (average any measure over SU(2) rotations of the frame), so 'uniform' is not a restriction."
+ ],
+ "files": [
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/combined_and_robustness.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/combined_and_robustness.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/cp2_strategy.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/cp2_strategy_check.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/indep_numeric.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/indep_numeric.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/indep_numeric_quick.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/indep_symbolic.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/indep_symbolic.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/make_results.py",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/combined_and_robustness.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/cp2_strategy.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/indep_numeric_full.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/indep_numeric_quick.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/indep_symbolic.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/make_results.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/repro_partD.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/logs/repro_symbolic_checks.log",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/repro/results/partD_repro.json",
+  "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K3-logic/repro/results/symbolic_checks.json"
+ ]
+}

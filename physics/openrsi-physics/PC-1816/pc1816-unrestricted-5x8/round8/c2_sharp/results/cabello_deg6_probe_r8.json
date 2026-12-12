@@ -1,0 +1,346 @@
+{
+  "schema": "pc1816_cabello_deg6_probe_r8_v1",
+  "claim_label": "numerical",
+  "combinatorial_dims_claim_label": "exact",
+  "source_part_b_receipt": "round8/c2_sos/results/part_b_search_r8.json",
+  "seed": 20260891,
+  "elapsed_sec": 24.7,
+  "cabello_mean_repro_max_diff": 2.220446049250313e-15,
+  "cabello_w19_margin": 0.002693718252,
+  "r4_regular_tuple_w19": 0.075870648862,
+  "strata_bfgs": {
+    "R3_r1111": {
+      "n_starts": 60,
+      "max_w19": 0.01142788121
+    },
+    "R3_r2222": {
+      "n_starts": 60,
+      "max_w19": 0.011414175071
+    },
+    "R3_u3_0": {
+      "n_starts": 40,
+      "max_w19": -3.0215434e-05
+    },
+    "R3_m3_0": {
+      "n_starts": 40,
+      "max_w19": 0.011434038631
+    },
+    "R4_onb": {
+      "n_starts": 40,
+      "max_w19": 0.075870647984
+    },
+    "C3_r1111": {
+      "n_starts": 40,
+      "max_w19": 0.01181840346
+    }
+  },
+  "feature_subset_pool_lp": {
+    "deg4_only_7": {
+      "n_feats": 7,
+      "feats": [
+        "1",
+        "sr2",
+        "sr4",
+        "sp2",
+        "sadj",
+        "t3_re",
+        "q4_re"
+      ],
+      "pool_lp_margin": -0.0
+    },
+    "deg4_plus_sr6_8": {
+      "n_feats": 8,
+      "feats": [
+        "1",
+        "sr2",
+        "sr4",
+        "sp2",
+        "sadj",
+        "t3_re",
+        "q4_re",
+        "sr6"
+      ],
+      "pool_lp_margin": 0.0
+    },
+    "deg6_unsigned_11": {
+      "n_feats": 11,
+      "feats": [
+        "1",
+        "sr2",
+        "sr4",
+        "sp2",
+        "sadj",
+        "sr6",
+        "s_star",
+        "s_p3",
+        "t3_tri",
+        "s_e2_adj",
+        "s_e2_opp"
+      ],
+      "pool_lp_margin": 0.00378474
+    },
+    "deg6_no_q4_16": {
+      "n_feats": 16,
+      "feats": [
+        "1",
+        "sr2",
+        "sr4",
+        "sp2",
+        "sadj",
+        "t3_re",
+        "sr6",
+        "s_star",
+        "s_p3",
+        "t3_tri",
+        "s_e2_adj",
+        "s_e2_opp",
+        "t3_re2",
+        "t3_re_sq",
+        "t3_e_in",
+        "t3_e_out"
+      ],
+      "pool_lp_margin": 0.00732705
+    },
+    "deg6_all_19": {
+      "n_feats": 19,
+      "feats": [
+        "1",
+        "sr2",
+        "sr4",
+        "sp2",
+        "sadj",
+        "t3_re",
+        "q4_re",
+        "sr6",
+        "s_star",
+        "s_p3",
+        "t3_tri",
+        "s_e2_adj",
+        "s_e2_opp",
+        "t3_re2",
+        "t3_re_sq",
+        "t3_e_in",
+        "t3_e_out",
+        "q4_e_in",
+        "q4_e_out"
+      ],
+      "pool_lp_margin": 0.01419523
+    }
+  },
+  "r3_heron_cone_nonconvexity": {
+    "n_trials": 1000,
+    "n_midpoint_gt_max_endpoint": 600,
+    "max_midpoint_gap": 0.030527684691,
+    "note": "In R^3, b_k == 0 identically (all W_k are real symmetric PSD), so the interior cone is 12-var Heron H_k(d_k)>=0; w19 is non-convex across this cone, obstructing naive endpoint reduction to rank-(1,1,1,1)."
+  },
+  "exact_sos_combinatorial_barrier": {
+    "deg4_sym1_qubit_tensor_dim": 16,
+    "deg4_w_monomials": 35,
+    "deg5_w_monomials": 56,
+    "deg6_sym3_local_dim": 4,
+    "deg6_sym3_tensor_dim": 256,
+    "deg6_sym3_sym_entries_per_monom": 32896,
+    "deg6_w_monomials": 84,
+    "deg6_raw_matrix_entries_unreduced": 2763264,
+    "deg6_heron_12var_level3_gram_dim": 455,
+    "deg6_heron_12var_level6_monoms": 18564
+  },
+  "wave1_w19_int_m3_zero_counterexample": {
+    "claim_label": "exact",
+    "note": "Exact integer R^3 M_3=0 tuple excluded by standard ONB {e_0,e_1,e_2} (psi_k[k]==0 for k=0,1,2) strictly violating Wave 1's numerical (unproved) w19 hyperplane.",
+    "unnormalized_int_vectors": [
+      [
+        0,
+        -4,
+        -9
+      ],
+      [
+        7,
+        0,
+        -7
+      ],
+      [
+        -9,
+        4,
+        0
+      ],
+      [
+        -6,
+        5,
+        6
+      ]
+    ],
+    "norm_sq": [
+      97,
+      98,
+      97,
+      97
+    ],
+    "w19_value": 0.011256447438,
+    "w19_cabello_margin": 0.002693718252
+  },
+  "hardened_deg6_cutting_plane": {
+    "claim_label": "numerical",
+    "seed": 20260893,
+    "n_rounds": 18,
+    "final_pool_size": 9631,
+    "cabello_margin": 0.001285803482,
+    "w19_hardened": [
+      -0.242937185625,
+      0.458689511067,
+      -0.317996267728,
+      -0.709761119,
+      -0.712780293207,
+      0.857369829011,
+      -1.0,
+      0.082729491118,
+      0.089360603517,
+      1.0,
+      -0.7738133638,
+      0.187753763684,
+      0.248900918905,
+      1.0,
+      1.0,
+      -0.499689728479,
+      -1.0,
+      0.784707367641,
+      -0.731695487229
+    ],
+    "deep_60start_max": {
+      "R3_m3_0": 2.70129e-05,
+      "R3_r1111": 2.641e-07,
+      "R3_r2222": 2.639e-07
+    },
+    "net_margin_above_deep_max": 0.001258790582,
+    "random_so3_cubed_killed_of_500": 497,
+    "history": [
+      {
+        "round": 0,
+        "pool": 9049,
+        "margin": 0.005190871,
+        "adv_max": 0.018509081,
+        "added": 48
+      },
+      {
+        "round": 1,
+        "pool": 9094,
+        "margin": 0.002327472,
+        "adv_max": 0.002423424,
+        "added": 45
+      },
+      {
+        "round": 2,
+        "pool": 9134,
+        "margin": 0.001998244,
+        "adv_max": 0.000881353,
+        "added": 40
+      },
+      {
+        "round": 3,
+        "pool": 9173,
+        "margin": 0.001800253,
+        "adv_max": 0.007962137,
+        "added": 39
+      },
+      {
+        "round": 4,
+        "pool": 9213,
+        "margin": 0.001538237,
+        "adv_max": 0.001606168,
+        "added": 40
+      },
+      {
+        "round": 5,
+        "pool": 9251,
+        "margin": 0.001422062,
+        "adv_max": 0.000623563,
+        "added": 38
+      },
+      {
+        "round": 6,
+        "pool": 9292,
+        "margin": 0.001396758,
+        "adv_max": 0.000385569,
+        "added": 41
+      },
+      {
+        "round": 7,
+        "pool": 9327,
+        "margin": 0.001335563,
+        "adv_max": 0.000130764,
+        "added": 35
+      },
+      {
+        "round": 8,
+        "pool": 9370,
+        "margin": 0.001327903,
+        "adv_max": 5.6196e-05,
+        "added": 43
+      },
+      {
+        "round": 9,
+        "pool": 9404,
+        "margin": 0.001323958,
+        "adv_max": 0.00023733,
+        "added": 34
+      },
+      {
+        "round": 10,
+        "pool": 9438,
+        "margin": 0.001313867,
+        "adv_max": 5.0065e-05,
+        "added": 34
+      },
+      {
+        "round": 11,
+        "pool": 9471,
+        "margin": 0.001311581,
+        "adv_max": 0.000103906,
+        "added": 33
+      },
+      {
+        "round": 12,
+        "pool": 9510,
+        "margin": 0.001293031,
+        "adv_max": 6.2423e-05,
+        "added": 39
+      },
+      {
+        "round": 13,
+        "pool": 9542,
+        "margin": 0.001287822,
+        "adv_max": 3.104e-06,
+        "added": 32
+      },
+      {
+        "round": 14,
+        "pool": 9563,
+        "margin": 0.001287749,
+        "adv_max": 1.9171e-05,
+        "added": 21
+      },
+      {
+        "round": 15,
+        "pool": 9593,
+        "margin": 0.001287278,
+        "adv_max": 1.3925e-05,
+        "added": 30
+      },
+      {
+        "round": 16,
+        "pool": 9617,
+        "margin": 0.001286323,
+        "adv_max": 4.179e-06,
+        "added": 24
+      },
+      {
+        "round": 17,
+        "pool": 9631,
+        "margin": 0.001285803,
+        "adv_max": 1.3283e-05,
+        "added": 14
+      }
+    ],
+    "note": "Hardened separation remains numerical (not SOS-certified) because deg-6 R^3 SOS faces the Sym^3(R^2)^4 = R^256 (2.76M entries) / 12-var Heron non-convexity barrier documented below."
+  }
+}

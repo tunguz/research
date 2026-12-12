@@ -1,0 +1,240 @@
+{
+ "claim": "N3",
+ "config": "E57 [10,11,12,14,16,19] (bases D F, D = diag(1, z^p, z^q), z = exp(2 pi i/6), (p,q) in {(0,0),(0,1),(0,2),(0,4),(1,0),(1,3)})",
+ "verdict": {
+  "refuted": false,
+  "overstated": false
+ },
+ "W_equals_I3": {
+  "label": "exact",
+  "checker": "verify_exact_n3.py (stdlib only)",
+  "checker_output": {
+   "n_lines": 108,
+   "a_I_in_every_K(w)": true,
+   "b_rank": 8,
+   "b_W_subset_I3": true,
+   "c_clique_size": 21,
+   "c_pairwise_not_coexcludable": true,
+   "conclusion": "W = {I/3} and >= 21 Bob settings needed at every state"
+  },
+  "mutation_test": {
+   "n_lines": 108,
+   "a_fail_word": 0,
+   "a_I_in_every_K(w)": false,
+   "b_rank": 8,
+   "b_W_subset_I3": false,
+   "c_clique_size": 21,
+   "c_pairwise_not_coexcludable": false,
+   "conclusion": "NOT ESTABLISHED"
+  },
+  "details": {
+   "words_excludable_at_I_by_special_lines_only": 711,
+   "words_needing_generic_plane_vectors": 18,
+   "faces_rank": 8,
+   "note": "the 18 plane-requiring words alone force W = {I/3}"
+  }
+ },
+ "W_support_numerical_crosscheck": {
+  "gen18_clarabel_max_abs": 3.3354879253618335e-08,
+  "gen18_scs_max_abs": 1.3474920417258526e-09
+ },
+ "cover_at_I": {
+  "exact_lower_bound": "4349913/100000",
+  "exact_lower_bound_float": 43.49913,
+  "exact_lower_bound_checker": "verify_exact_lb.py (stdlib only)",
+  "checker_output": {
+   "n_lines": 108,
+   "nodes": 1310,
+   "certs_used_ok": 29077,
+   "max_weight_explored": 0.999980099998,
+   "valid": true,
+   "exact_lower_bound": "4349913/100000",
+   "exact_lower_bound_float": 43.49913
+  },
+  "checker_mutation_test_corrupted_certs": "not finished within the wall-time cap (process stopped)",
+  "checker_mutation_test_inflated_weights": {
+   "n_lines": 108,
+   "nodes": 1314,
+   "certs_used_ok": 29077,
+   "max_weight_explored": 1.000980080097998,
+   "valid": false,
+   "exact_lower_bound": "4354262913/100000000",
+   "exact_lower_bound_float": 43.54262913
+  },
+  "n_exact_separating_certificates": 29077,
+  "upper_bound_numerical": {
+   "n_columns": 495,
+   "max_column_distance_from_cone": 2.5887228121100935e-10,
+   "master_lp_simplex": 43.5
+  },
+  "upper_bound_partial_exact": {
+   "columns_exactly_feasible_special_lines": 405,
+   "columns_exactly_feasible_rank_one_planes": 18,
+   "columns_numerical_only": 72,
+   "note": "72 two-word columns have rank-two plane terms; not rationalised (numerically feasible, residual <= 2.6e-10)",
+   "exact_primal_sum": "87/2",
+   "exact_primal_covers_all_words": true
+  },
+  "relaxed_pricing_numerical": {
+   "eps1e-6": {
+    "best": 1.0000001,
+    "best_set": null,
+    "nodes": 1310,
+    "timed_out": false,
+    "min_dist_rejected_heavy": 0.033616537081226604,
+    "min_dist_rejected_heavy_set": [
+     [
+      511,
+      538
+     ],
+     1.156315,
+     "AlmostSolved"
+    ],
+    "passed_heavy": [],
+    "max_dist_accepted": 9.846808278518524e-09,
+    "eps": 1e-06,
+    "sum_mu": 43.49999999995499,
+    "nsolve": 30301,
+    "status_count": {
+     "Solved": 14668,
+     "AlmostSolved": 15633
+    },
+    "time": 9.3,
+    "label": "numerical"
+   },
+   "eps0.01": {
+    "best": 1.0000001,
+    "best_set": null,
+    "nodes": 1310,
+    "timed_out": false,
+    "min_dist_rejected_heavy": 0.033616537081226604,
+    "min_dist_rejected_heavy_set": [
+     [
+      511,
+      538
+     ],
+     1.156315,
+     "AlmostSolved"
+    ],
+    "passed_heavy": [],
+    "max_dist_accepted": 9.846808278518524e-09,
+    "eps": 0.01,
+    "sum_mu": 43.49999999995499,
+    "nsolve": 30301,
+    "status_count": {
+     "Solved": 14668,
+     "AlmostSolved": 15633
+    },
+    "time": 9.5,
+    "label": "numerical"
+   },
+   "random_orders": [
+    {
+     "seed": 1,
+     "eps": 1e-06,
+     "best_above_1": null,
+     "nodes": 1530,
+     "min_dist_rejected_heavy": 0.033616537081226604,
+     "complete": true,
+     "time": 11.3
+    },
+    {
+     "seed": 1,
+     "eps": 0.02,
+     "best_above_1": null,
+     "nodes": 1530,
+     "min_dist_rejected_heavy": 0.033616537081226604,
+     "complete": true,
+     "time": 0.0
+    },
+    {
+     "seed": 2,
+     "eps": 1e-06,
+     "best_above_1": null,
+     "nodes": 1537,
+     "min_dist_rejected_heavy": 0.033616537081226604,
+     "complete": true,
+     "time": 5.4
+    },
+    {
+     "seed": 2,
+     "eps": 0.02,
+     "best_above_1": null,
+     "nodes": 1537,
+     "min_dist_rejected_heavy": 0.033616537081226604,
+     "complete": true,
+     "time": 0.0
+    },
+    {
+     "seed": 3,
+     "eps": 1e-06,
+     "best_above_1": null,
+     "nodes": 1550,
+     "min_dist_rejected_heavy": 0.033616537081226604,
+     "complete": true,
+     "time": 3.6
+    },
+    {
+     "seed": 3,
+     "eps": 0.02,
+     "best_above_1": null,
+     "nodes": 1550,
+     "min_dist_rejected_heavy": 0.033616537081226604,
+     "complete": true,
+     "time": 0.0
+    }
+   ]
+  },
+  "pairs_among_support": {
+   "n_heavy_pairs": 2559,
+   "min_distance_heavy_pairs": 0.033616537081226604
+  },
+  "clique_exact": {
+   "label": "exact",
+   "clique_size": 21,
+   "all_pairs_certified": true,
+   "min_margin": 0.28601743279765485
+  }
+ },
+ "reproduction_of_track_run": [
+  {
+   "iter": 4,
+   "lp": 43.500000003430664,
+   "best": 1.0,
+   "U": 1.0,
+   "exact": true,
+   "lb": 43.49999999995499,
+   "best_lb": 43.49999999995499,
+   "nodes": 980,
+   "nsolve": 623351,
+   "ncols": 495,
+   "t": 127.8
+  }
+ ],
+ "positive_controls": {
+  "cabello_at_I": {
+   "converged": true,
+   "lp": 9.0,
+   "sum_mu": 9.0
+  },
+  "fourier7_at_I": {
+   "final": null,
+   "last_iter": {
+    "lp": 7.000000058431383,
+    "best": 1.0000001,
+    "sum_mu": 6.9999999998998454,
+    "farley": null,
+    "nodes": 71370937,
+    "complete": false,
+    "ncols": 123,
+    "t": 900.0
+   },
+   "note": "partial: master LP reached 7.0, final pricing round found nothing heavier than 1 but did not complete within 900 s"
+  }
+ },
+ "generators_exact_vs_float": {
+  "n_lines": 108,
+  "masks_equal": true,
+  "word_order_match": true
+ }
+}

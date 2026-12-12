@@ -1,0 +1,66 @@
+[
+  {
+    "id": "THM-L01",
+    "status": "qualified",
+    "claim": "Fix the nine Cabello reference Bob bases in reverse, or any of their 13 one-basis or 78 two-basis extensions in E57. The minimum opposing setting count over all shared states and arbitrary finite complex POVMs is five.",
+    "checks": "NINE is E57 indices 1 through 9. Its upper witness uses the genuine five bases [0,10,13,18,21] on all 19,683 words at maximal entanglement. The 432-element group partitions the extensions into sizes 1+12 and 12+12+18+36. Five new orbit certificates and downward restriction of their lower bounds account for 92 tuples including NINE itself. Five is attained at I/3.",
+    "evidence": ["round3/verify_ext_all_states.py:403", "round3/verify_ext_all_states.py:483", "round3/README.md:42", "review/verify_nine_all_states.py"],
+    "correction": "The historical registry command omits required certificate paths. From round3 run python3 -B verify_ext_all_states.py certs/cert_*.json. The five new certificate orbits cover 90 direct extensions; the singleton and coordinate extension complete the count through monotonicity."
+  },
+  {
+    "id": "THM-L02",
+    "status": "verified",
+    "claim": "For unrestricted opposing POVMs at any state, REAL9 needs at least six settings, its 136 two-basis extensions in real2 need at least five, and each eight-of-nine E57 Cabello subset needs at least six.",
+    "checks": "The real verifier reconstructs REAL9 as real2 [1,2,3,4,5,6,7,12,13], checks its signed-coordinate symmetry and enumerates C(17,2)=136 extensions in eleven orbits. The separate E57 certificate uses indices 1 through 8 of NINE, a six-word clique, and symmetry transfers. The full Round 4 suite loads all eleven real11 certificate files in addition to the small selection pinned in the registry.",
+    "evidence": ["round4/lib8to11/verify_real_exact.py:533", "round4/lib8to11/verify_real_exact.py:706", "round4/lib8to11/certs/cert_e57_8of9_clique6.json", "round4/lib8to11/verify_all.sh:17"],
+    "correction": ""
+  },
+  {
+    "id": "THM-L03",
+    "status": "corrected",
+    "claim": "The all-state E57 certificates and downward restrictions give lower bounds of six opposing settings for 743/1,089 eight-basis orbits, and five for 704/1,598, 312/2,012, and 29/2,168 unrelated nine-, ten-, and eleven-basis orbits.",
+    "checks": "Matched the orbit fractions and the underlying distinct-configuration counts against the Round 6 cumulative reconciliation. In order of m these configuration counts are 216759/319770, 215487/497419, 94494/646633, and 5238/705354. For m=10 the additional R3 coverage including Cabello-containing configurations gives 94615/646646. The registry's Round 6 command uses all available shards and reconciles with earlier results; the R5 suites supply earlier certificate replays.",
+    "evidence": ["round6/lib8to11/results/reconciliation_summary_r6.json", "round6/lib8to11/REPORT.md:20", "round6/lib8to11/REPORT.md:75", "round6/lib8to11/verify_all.sh:27", "round5/lib8to11/verify_all.sh"],
+    "correction": "Label 67.79%, 43.32%, 14.61%, and 0.74% as configuration-weighted coverage in the stated universe. 14.63% uses the larger m=10 universe including Round 3. The m=11 representative minimizes a historical numerical screening statistic, excluded_lb, among 2,168 unrelated orbits. Its exact certificate proves a setting lower bound of five."
+  },
+  {
+    "id": "THM-L04",
+    "status": "verified",
+    "claim": "Within the twenty indexed E57 and Titov-12 benchmark families, all 279 direct orbits (12,797 configurations) exclude product below 45 over all states. Downward restriction gives a five-setting lower bound for 56,659 distinct mixed configurations with nine through eleven fixed settings.",
+    "checks": "The verifier reconstructs the 57-ray, 22-basis E57 library, the twelve four-outcome frames and their 108-element stabilizer. The direct orbit counts 132+143+4 partition the benchmark. The four final representatives use genuine Cabello [0,10,13,18,21] and explicit Titov indices. The reconciliation checks disjointness, target budgets and mixed configurations after deleting settings.",
+    "evidence": ["round7/hybrids/verify_hybrids_zsqrt3_r7.py:230", "round7/hybrids/REPORT.md:29", "round7/hybrids/reconcile_hybrids_r7.py:416", "round7/hybrids/results/reconciliation_hybrids_r7.json"],
+    "correction": ""
+  },
+  {
+    "id": "THM-L05",
+    "status": "verified",
+    "claim": "All 80 indexed real2 benchmark orbits in 15 tags (1,353 configurations) exclude product below 45 for all complex shared states and finite complex opposing POVMs.",
+    "checks": "The R4/R6/R7 counts of 13+45+22 are pairwise disjoint under the signed-coordinate group. For real fixed rays, taking the real part of each Hermitian PSD conditional operator preserves positivity, the common marginal sum, and its zeros on these rays. This gives the advertised reduction to real arithmetic even for complex input states. The benchmark is a selected portion of the 26-basis library.",
+    "evidence": ["round7/real2/verify_real2_z_r7.py:14", "round7/real2/reconcile_real2_r7.py:331", "round7/real2/results/reconciliation_real2_r7.json", "round7/real2/REPORT.md:145"],
+    "correction": ""
+  },
+  {
+    "id": "THM-L06",
+    "status": "qualified",
+    "claim": "All choices of five, six or seven of the sixteen Peres-33 orthonormal bases, and the 50 indexed Eisenstein flagship specifications, exclude sub-45 product at all states. The E57 flagship [0,10,11,12,14,16,19] has fractional cover at least 27/4.",
+    "checks": "The Peres-33 count 23,816 equals C(16,5)+C(16,6)+C(16,7). Wave one covers 1,277 of 1,278 orbits, and p7=[0,10,11,12,13,14,15] closes the last with exact optimum seven. The separate Eisenstein suite comprises 13 distinct stabilizer orbits (126 configurations) among the 50 specifications. Its final seven-basis E57 representative is regenerated from coordinates before the orbital tree is checked.",
+    "evidence": ["round8/hunt_alg_povm/verify_all.sh", "round8/peres33_p7_exact/REPORT.md:114", "round8/peres33_p7_exact/verify_all.sh", "round8/mubf6_exact/verify_mubf6_allstate_r8w2.py:221", "round8/mubf6_exact/REPORT.md:13"],
+    "correction": "The registered mubf6_exact replay covers the final Eisenstein bound. Include hunt_alg_povm and peres33_p7_exact replays to reproduce the complete Peres and flagship claim."
+  },
+  {
+    "id": "THM-L07",
+    "status": "corrected",
+    "claim": "The two specified gauss2 tuples admit diag(5,8,7)/20 and exclude I/3, with at least five opposing settings over all states. Four Hesse MUBs plus two Titov frames have minimum eleven over states. Eight of Cabello's nine need at least seven over states. At I/3 their fractional optimum is seven and their integer optimum is nine. Peres p7 plus one of ten indicated settings has integer optimum seven at I/3.",
+    "checks": "Checked the Gaussian-integer library and the two certificate records. The ten-basis list [0,1,2,7,13,18,23,24,25,26] and its extension by basis 3 have exact decompositions at the common state across 463 and 731 minimal raysets. Separate sum14 certificates distinguish the all-state partition bound for eight-of-nine from the identity-marginal integrality gap. The three p7 extension orbits have sizes 6, 3, and 1. The pure F7 orbit obtained by dropping the coordinate basis is empty at all states; removing a phase copy gives minimum ten at I/3.",
+    "evidence": ["round9/nonmax_lattice/verify_nonmax_lattice_r9.py:392", "round9/nonmax_lattice/certs/cert_gauss2_nonmax_r9.json.gz", "round9/sum14/REPORT.md:6", "round9/sum14/REPORT.md:40", "round9/sum14/verify_sum14_r9.py:1037", "round9/sum14/verify_sum14_r9.py:1185"],
+    "correction": "Replace the unqualified 8-of-9 minimum seven and all-state p7-plus-one minimum seven with the bounds and marginal scopes above. Other sum14 neighbor classes have individually stated scopes. Replay nonmax_lattice as well as the registered sum14 suite."
+  },
+  {
+    "id": "THM-L08",
+    "status": "corrected",
+    "claim": "For Klein, each of 16,383 nonempty subsets of the fourteen ONBs has viable set contained in {I/3} and an eight-setting lower bound. All 131 indexed ONB and 291 four-setting hybrid orbits meet the stated exclusions. For Valentiner the 33 tails have a five-setting lower bound at I/3. KS13 has 58 all-state exclusions at m=5 and 70 at m=6 from empty viable sets. Point cliques cover one further m=5 orbit, three m=6 orbits and four m=7 orbits. Seven numerically identified live Val70 m=5 representatives have point cliques. With both parties projective in Val70, the two orthogonality-convention exclusions apply at maximal entanglement.",
+    "checks": "Klein's 24 traceless forms span an eight-dimensional space, sum to zero and each hit all fourteen ONBs. The eight certified m=7 clique words use ray sets that hit every ONB, so they extend to all fourteen without changing those ray sets. Deleting settings preserves the full-library lower bound. For Valentiner, the R10 verifier tests nine forms only on four Hesse planes each. For an enlarged tuple S containing H, every killable H word remains killable when extended, giving W(H) contained in W(S). The certificate's 33 trees test negative trace at I/3. Reading the mixed bundle by tag and proof_type yields 128 empty_W entries (58+70) and 14 clique_at_I entries.",
+    "evidence": ["round9/verify/audit_exceptional.py:721", "round9/exceptional/certs/cert_klein_allstate_r9.json.gz", "round10/val_tails/verify_val_tails_r10.py:441", "round10/val_tails/certs/cert_val_mixed_standout_exact_r10.json.gz", "round10/val_tails/results/val_33tails_summary_r10.json", "round10/val_tails/REPORT.md:75", "round10/val_tails/REPORT.md:88"],
+    "correction": "Withdraw the transfer of Hesse singleton viability to supersets. The all-state upgrades of the 33 tails and the containment-only point cliques await separate certificates. In Conv1 the projective no-go covers min(m,n) ≤ 6; in Conv2 it covers both sides up to 70. Include the round-nine exceptional verifier and its universal-Klein audit alongside round ten."
+  }
+]

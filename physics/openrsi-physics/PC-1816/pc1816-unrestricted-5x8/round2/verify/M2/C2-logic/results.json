@@ -1,0 +1,265 @@
+{
+ "claim": "C2 (track M2): which steered-model rules survive with coincident rays (R2 unchanged; R1' 4-cycle => c(a,c) or c(b,d), same-setting disjuncts dropped; R3' hexagon => c(x_i,y_pi(i)) for all i and both settings the same K-eigenbasis; Q1-Q5 valid; archived rules 1 and 3 = special case c = 0)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "proof_audit": {
+  "label": "exact (hand-checked proofs)",
+  "R2": "valid: three K-orthonormal vectors are independent, so a vector orthogonal to all three is 0",
+  "R1prime": "valid: a, c both in span{b,d}^perp; if b, d independent this is a line so a ~ c, else b ~ d; same-setting vertices are K-orthogonal hence independent, so dropping those disjuncts is sound; with both diagonals inside settings the 4-cycle stays forbidden",
+  "R3prime": "valid: pole rule x_i ~ K y_pi(i) (K y_l is Hermitian-orthogonal to y_j, y_k); K-orthogonality of x gives y_a^* K^3 y_b = 0 (a != b); with z = K^{1/2} y orthonormal, z^* K^2 z is diagonal, so z (hence y = K^{-1/2} z) are eigenvectors of K (K > 0, lambda -> lambda^2 injective); x_i ~ K y_pi(i) ~ y_pi(i)",
+  "Q1_Q5": "valid (proportionality vs orthogonality, independence within a setting, transitivity, orthogonality invariant under scaling, K-orthogonal complement of a common plane)",
+  "assumptions_used": "K = G^{-1} positive definite (Schmidt rank 3, a theorem: condition (i) of attack/README 1.1); Alice settings rank-one projective; relations scale-invariant so trace 1 vs trace 3 normalisation is irrelevant",
+  "completeness": "not claimed and not true: the valid 2-setting obstruction 'x0 ~ y0 and x1 perp y1, y2' is consistent with all listed rules (incompleteness_check.json); harmless for soundness"
+ },
+ "encoding_audit_partA": {
+  "label": "exact (combinatorial, P = 2..5)",
+  "result": {
+   "2": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "Q1": true,
+    "Q2": true,
+    "Q3": true,
+    "Q4": true,
+    "Q5": true
+   },
+   "3": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "Q1": true,
+    "Q2": true,
+    "Q3": true,
+    "Q4": true,
+    "Q5": true
+   },
+   "4": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "Q1": true,
+    "Q2": true,
+    "Q3": true,
+    "Q4": true,
+    "Q5": true
+   },
+   "5": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "Q1": true,
+    "Q2": true,
+    "Q3": true,
+    "Q4": true,
+    "Q5": true
+   }
+  },
+  "detail": "partAB.json"
+ },
+ "c0_special_case_partB": {
+  "label": "exact (combinatorial, P = 2..5)",
+  "result": {
+   "2": {
+    "specialised_rule_clauses": 21,
+    "archived_rule_clauses": 21,
+    "equal": true,
+    "only_specialised": 0,
+    "only_archived": 0
+   },
+   "3": {
+    "specialised_rule_clauses": 144,
+    "archived_rule_clauses": 144,
+    "equal": true,
+    "only_specialised": 0,
+    "only_archived": 0
+   },
+   "4": {
+    "specialised_rule_clauses": 693,
+    "archived_rule_clauses": 693,
+    "equal": true,
+    "only_specialised": 0,
+    "only_archived": 0
+   },
+   "5": {
+    "specialised_rule_clauses": 2235,
+    "archived_rule_clauses": 2235,
+    "equal": true,
+    "only_specialised": 0,
+    "only_archived": 0
+   }
+  },
+  "detail": "partAB.json"
+ },
+ "replay_rules_test": {
+  "label": "numerical (reproduction)",
+  "P4_seed7_identical_to_archived": true,
+  "P5_seed8_identical_to_archived": true,
+  "files": [
+   "rules_test_replay_P4_seed7.json",
+   "rules_test_replay_P5_seed8.json"
+  ],
+  "note": "run from byte-identical copies in track_copy/ (sha256 cmodel.py dbfddf98f855fa8805a9ee4d45f9a1900a78b6b134223e0c7efc37c3d85e6603, rules_test.py 594311c4195791858e5c6f62a926caf949fcc1f8c77a95a1dee07fab114e6bae)"
+ },
+ "independent_stress_partC": {
+  "label": "numerical (independent generator: non-diagonal K, degenerate spectra, shared rays, special lines, pole vectors, eigen-aligned and duplicated settings; robust sin/cos classification with gap check)",
+  "P4": {
+   "P": 4,
+   "trials": 30000,
+   "seed": 2026,
+   "violations": {},
+   "premises_exercised": {
+    "Q3": 271569,
+    "Q4": 1131664,
+    "Q5": 156543,
+    "R1": 616968,
+    "R3": 121185
+   },
+   "true_relations_seen": {
+    "e": 469627,
+    "c": 207632
+   },
+   "ambiguous_configs_skipped": 75,
+   "worst_ambiguous_gap": 1.0128339028127533e-08,
+   "hexagon_corollary": {
+    "hexagons": 80790
+   },
+   "R1_premises_by_number_of_c_disjuncts": {
+    "0": 0,
+    "1": 249846,
+    "2": 367122
+   },
+   "families": {
+    "R1": 621,
+    "R2": 36,
+    "R3": 108,
+    "Q1": 54,
+    "Q2": 108,
+    "Q3": 324,
+    "Q4": 648,
+    "Q5": 108
+   },
+   "seconds": 15.2
+  },
+  "P5": {
+   "P": 5,
+   "trials": 10000,
+   "seed": 2027,
+   "violations": {},
+   "premises_exercised": {
+    "Q3": 195678,
+    "Q4": 834660,
+    "Q5": 76302,
+    "R1": 716478,
+    "R3": 59082
+   },
+   "true_relations_seen": {
+    "e": 244671,
+    "c": 104080,
+    "rejected_generation": 1
+   },
+   "ambiguous_configs_skipped": 53,
+   "worst_ambiguous_gap": 3.764375206264016e-08,
+   "hexagon_corollary": {
+    "hexagons": 39388
+   },
+   "R1_premises_by_number_of_c_disjuncts": {
+    "0": 0,
+    "1": 182187,
+    "2": 534291
+   },
+   "families": {
+    "R1": 2115,
+    "R2": 60,
+    "R3": 180,
+    "Q1": 90,
+    "Q2": 180,
+    "Q3": 810,
+    "Q4": 1620,
+    "Q5": 180
+   },
+   "seconds": 7.9
+  }
+ },
+ "falsification_R3prime": {
+  "label": "numerical (BFGS, 30 starts per cell, K eigenvalue ratio <= e^smax)",
+  "result": {
+   "smax=0.0,delta=0.01": {
+    "objective": 0.019000000000007896,
+    "residual": 0.01799999822115872,
+    "sin2_x0_y0": 0.008999999110575807,
+    "k": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "penalty_free_bound_if_sin2_ge_delta": null
+   },
+   "smax=0.0,delta=0.1": {
+    "objective": 0.19900000000006157,
+    "residual": 0.19799999104834365,
+    "sin2_x0_y0": 0.09899999552415106,
+    "k": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "penalty_free_bound_if_sin2_ge_delta": null
+   },
+   "smax=2.0,delta=0.01": {
+    "objective": 0.006355219314819737,
+    "residual": 0.006250391494842855,
+    "sin2_x0_y0": 0.009676228753628613,
+    "k": [
+     1.0,
+     1.0000080595509586,
+     7.388789335906766
+    ],
+    "penalty_free_bound_if_sin2_ge_delta": null
+   },
+   "smax=2.0,delta=0.1": {
+    "objective": 0.06581837012441918,
+    "residual": 0.06570610136596056,
+    "sin2_x0_y0": 0.09966493469523297,
+    "k": [
+     1.0,
+     7.388977103061461,
+     1.0134552606959724
+    ],
+    "penalty_free_bound_if_sin2_ge_delta": null
+   },
+   "smax=4.0,delta=0.01": {
+    "objective": 0.0051276817727518445,
+    "residual": 0.005060219324007242,
+    "sin2_x0_y0": 0.009740264656343034,
+    "k": [
+     1.0,
+     54.55635579329291,
+     1.0024453063402745
+    ],
+    "penalty_free_bound_if_sin2_ge_delta": null
+   },
+   "smax=4.0,delta=0.1": {
+    "objective": 0.05284469500288172,
+    "residual": 0.05277484674113486,
+    "sin2_x0_y0": 0.09973571178280738,
+    "k": [
+     1.0,
+     54.52650970395364,
+     1.031254343331366
+    ],
+    "penalty_free_bound_if_sin2_ge_delta": null
+   }
+  },
+  "reading": "with sin^2(x0,y0) ~ delta the hexagon residual stays ~0.5-1.8 delta; no counterexample"
+ },
+ "nits": [
+  "Evidence wording 'every family's premises exercised' cannot hold for R2, Q1, Q2 (clauses without positive literals: an exercised premise is a violation); rules_test reports premises only for R1, R3, Q3-Q6, and its Q1 check is vacuous because the e and c tolerance classes are disjoint by construction.",
+  "The short form of Q4 in the claim omits 'for w in a third setting' (present in results.json and in the CNF); the statement is true either way.",
+  "rules_test.py uses only diagonal K (WLOG by unitary covariance) and checks ambiguity only near 0, not near |<u,v>| = 1; no effect on its outcome."
+ ],
+ "scope_not_checked": "Route A/B DRAT proofs, CEGAR cores and the 5x8 branch are outside claim C2 and were not re-checked here."
+}

@@ -1,0 +1,212 @@
+{
+ "claim": "C7 (track C3): 7-basis Fourier configuration std + diag(1,1,zeta^b)F, b=0..5",
+ "repro_track_run": 7.0,
+ "exact_upper_bound_7_settings": true,
+ "exact_lower_bound_7_clique_certified": true,
+ "clique_words_indexing": "w0 in {0,1,2}=e1,e2,e3; then j_b (column j of diag(1,1,zeta^b)F), b=0..5",
+ "clique_words": [
+  [
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   0,
+   0,
+   2,
+   2,
+   0
+  ],
+  [
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   2,
+   2,
+   0,
+   0
+  ],
+  [
+   0,
+   2,
+   2,
+   2,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   2,
+   2,
+   1,
+   1,
+   0
+  ]
+ ],
+ "controls_same_setting_pairs_no_certificate": true,
+ "W_membership_numerical": {
+  "(0.3, 0.3, 0.4)": {
+   "unexcludable": 0,
+   "examples": [],
+   "time": 66.9
+  },
+  "(0.2727272727272727, 0.36363636363636365, 0.36363636363636365)": {
+   "unexcludable": 0,
+   "examples": [],
+   "time": 67.0
+  },
+  "(0.4, 0.3, 0.3)": {
+   "unexcludable": 3,
+   "examples": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   ],
+   "time": 65.6
+  },
+  "(0.3333333333333333, 0.3333333333333333, 0.3333333333333333)": {
+   "unexcludable": 0,
+   "examples": [],
+   "time": 66.0
+  }
+ },
+ "clique_not_valid_on_all_of_W_numerical": {
+  "pair": [
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  ],
+  "eig_over3": [
+   0.2852453502572138,
+   0.3347848812736443,
+   0.37996976846914143
+  ],
+  "unexcludable_words_at_G": 0,
+  "pair_jointly_excludable_at_G": true,
+  "farkas_margin_at_G": -0.33333333363688855
+ },
+ "orbit_count_6subsets": {
+  "n_bases": 12,
+  "group_size": 144,
+  "n_orbits_6subsets": 17
+ },
+ "bonus_clique_other_orbit": {
+  "S": "000|001|002|004|010|013",
+  "clique_words": [
+   [
+    2,
+    2,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    2,
+    1,
+    1,
+    0
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    0,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   [
+    1,
+    2,
+    2,
+    0,
+    2,
+    2,
+    1
+   ]
+  ],
+  "size": 5,
+  "pair_tests": 19174,
+  "all_pairs_certified_exact": true,
+  "min_margin": 1.365200615589344
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "state": "state_5x8_final.json",
+ "P": 5,
+ "B": 8,
+ "cores": 29,
+ "lazy_images": 579,
+ "closure": {
+  "L": 3,
+  "PM": 2,
+  "PJ": 2,
+  "distinct": true
+ },
+ "full_max": 3,
+ "lex": true,
+ "provisional_premises": null,
+ "vars": 51790,
+ "clauses": 920867,
+ "sections": [
+  [
+   "base",
+   90819
+  ],
+  [
+   "lex",
+   2234
+  ],
+  [
+   "closure:set",
+   15
+  ],
+  [
+   "closure:pos",
+   5145
+  ],
+  [
+   "closure:trans",
+   101010
+  ],
+  [
+   "closure:chain",
+   50505
+  ],
+  [
+   "closure:chaineig",
+   4410
+  ],
+  [
+   "closure:eigR",
+   8820
+  ],
+  [
+   "closure:eigP",
+   10290
+  ],
+  [
+   "closure:pole",
+   1170
+  ],
+  [
+   "closure:ind",
+   630
+  ],
+  [
+   "closure:hdef",
+   24960
+  ],
+  [
+   "closure:perp",
+   607230
+  ],
+  [
+   "closure:dr",
+   90
+  ],
+  [
+   "full",
+   12960
+  ],
+  [
+   "lazy",
+   579
+  ]
+ ],
+ "cnf": "proof/P5B8_M1.cnf.gz",
+ "runs": [
+  {
+   "solver": "cadical195",
+   "result": "SAT",
+   "seconds": 0.3
+  }
+ ]
+}

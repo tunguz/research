@@ -1,0 +1,27 @@
+{
+ "claim_id": "F2-2",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "checks": {
+  "track_checker": {"label": "exact", "file": "run_verify_cuts.log", "result": "verify_cuts.py OK: 552 cuts PSD on the 7 planes of their words; structured phases {zeta,-1,conj zeta} present for diag (-1,0,1) and (0,-1,1); lemma flag true"},
+  "independent_exact_cut_check": {"label": "exact", "files": ["indep_check_cuts.py", "indep_check_cuts.json", "indep_check_cuts.log"],
+     "method": "own Q(i sqrt3) Fraction arithmetic; configuration rebuilt from definition; PSD test via all principal minors of P H P, P = |a|^2 I - a a^+",
+     "result": "552/552 valid; 552 distinct even up to positive scaling; certificate ray table = configuration (identity basis map; table lists unconjugated u, immaterial since the set of bases is closed under conjugation); Tr H >= 0 for all cuts, = 0 exactly for the 6 structured cuts only"},
+  "I_over_3_in_W": {"label": "exact", "files": ["check_I_in_W_lp.py", "check_I_in_W_lp.json", "check_I_in_W.py", "check_I_in_W.json"],
+     "result": "all 2187 words: I = sum c_l v_l v_l^+/|v_l|^2 with c_l >= 0 rational, each special line v_l orthogonal to a ray of the word, sum re-checked exactly (support <= 9 lines). Orthogonal triples alone cover 2103 words. This premise of 'I/3 is a boundary point' is not tested by the track's verify_cuts.py."},
+  "lemma_algebra": {"label": "exact (sympy) + numerical grid", "files": ["lemma_algebra.py", "lemma_algebra.json"],
+     "result": "Tr(HG) = G33 - G11 + 2Re(conj(z)G12) (resp. G22) identity residual 0; min over z in {zeta,-1,conj zeta} of 2Re(conj(z) g) <= -|g| (tight)"},
+  "full_W_sdp": {"label": "numerical", "files": ["sdp_W_lemma.py", "sdp_W_lemma.json", "sdp_W_lemma.log"],
+     "result": "W built from the definition (2187 words x 7 planes, Clarabel): min G33 = 0.3333333333 (at I/3), max G33 = 0.4 at diag(.3,.3,.4); min over W of G33-G_ii-Re(e^{-it}G12) in [-2e-9,-3e-11] for 11 angles, both i; min of the 552 cuts at all optima >= -2.6e-9"},
+  "face_probe": {"label": "numerical", "files": ["sdp_face.py", "sdp_face.json", "sdp_face.log"],
+     "result": "on G33 = 1/3: |G12| <= 2e-10, |G13|,|G23| <= 1.3e-4 (solver tolerance); max Re G13 with G33 <= 1/3+d gives (Re G13)^2/d ~ 2 for d = 1e-4, 1e-3; structured cut has eigenvalues (0,1) on e1-perp and (0,2/3) on each Fourier plane of its word"},
+  "negative_controls": {"label": "exact", "files": ["negative_controls.py", "negative_controls.json", "negative_controls.log"],
+     "result": "H - I, H33-1 in the structured cut, wrong word, conjugated phase: all caught by both checkers; dropping the H01=-1 structured cut makes the lemma flag false"}
+ },
+ "notes": [
+  "verify_cuts.py prints verdict OK even when its lemma flag is false (seen in the drop control); the flag must be read separately. Not an error in the claim.",
+  "Word labels such as (0,1,1,1,1,1,1) refer to the certificate ray table (unconjugated outcome vectors, bases b = 0..5). Steered labelling relabels words but leaves W unchanged.",
+  "Not tested here (not part of F2-2 as stated): 'these six are the only facets through I/3' and the 5111-facet polytope agreement."
+ ],
+ "processes_used": 1,
+ "wall_time_minutes": 12
+}

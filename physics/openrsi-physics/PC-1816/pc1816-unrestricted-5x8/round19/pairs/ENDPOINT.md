@@ -1,0 +1,22 @@
+# An explicit all-state radius at the orthogonal endpoint of type 6
+
+Let $p=|\langle u,v\rangle|^2$ be the overlap in the type 6 proof. Every shared state fails whenever $\sqrt p\le1/70{,}000$. This quantifies the low-overlap neighbourhood proved by compactness in Round 18. [Incidence and limiting star](../../round18/endpoints/PROOF.md)
+
+Write $w$ for the ray perpendicular to $s,u$. There is a unitary rotation on $s^\perp$, fixing $s$, that sends $v$ to $w$ as rays. Choose phases to give rotation angle $\theta$ with $\sin\theta=\sqrt p=:d$. Its eigenvalues are $1,e^{\pm i\theta}$, so its expectation on every unit vector has real part at least $\cos\theta$. It moves each projector by operator distance at most $d$. Rotate the second parent basis and its child together. The two parents now coincide up to labels, and the four effective bases form the Round 5 star with central axes $(u,s,w)$, one child through $u$, one through $w$, and arbitrary fifth basis.
+
+Suppose $G$ is viable for the measured five bases. A common purification then gives a perfect exclusion strategy using one Bob POVM per word. Round 7's five-setting condition gives $\sqrt{\lambda_{\max}(G)/\lambda_{\min}(G)}<19/2$, in particular $G$ is invertible. After steering by $G^{1/2}$ each ray moves by projector distance at most $\eta=(19/2)d$ between the actual and the nominal rotated settings. Indeed, if $x,y$ are unit rays and $T=G^{1/2}$, the distance of $Tx$ to the line spanned by $Ty$ is at most $\|T\|\,\|(I-P_y)x\|$; divide by $\|Tx\|$. [Round 7 marginal bound](../../round7/t5_step6/REPORT.md)
+
+For any four-setting word in the ideal star, select the same central outcome in its two nominal parent slots and lift the five slots back to the actual bases. The excluding measurement on the steered actual rays gives five positive effects $E_i$ summing to the identity; each effect annihilates its assigned ray. Compress the two effects in the rotated slots to the perpendicular planes of their nominal steered rays. Each effect changes in operator norm by at most $2\eta$, by the two-term projection estimate in the [main proof](PROOF.md). The resulting sum $S$ satisfies $\|S-I\|\le4\eta$. The new effects annihilate the nominal steered rays and can be merged if a ray repeats. Conjugation by $S^{-1/2}$ therefore gives exact exclusion after the common extra steering $S^{1/2}$ for that word. All normalized pair overlaps change by at most $2\|S-I\|\le8\eta$ in this extra step. For the original $G$-steering, both the three-ray CFS test and the sum of the six squared overlaps on four-ray words thus have their usual upper bounds with slack $h=96\eta=912d$. The CFS sum has three quadratic terms and twice one cubic term. The other sum has six quadratic terms. For an exactly excluded four-ray word that sum is at most three: for $F=\sum_i P_{\psi_i}$ use an isometric dilation with mutually orthogonal excluding bins $B_i$. For any unit $z$, $\sum_i|\langle z,\psi_i\rangle|^2\le\sum_i\|(I-B_i)z\|^2=3$. Hence $F\preceq3I$ and $\operatorname{tr}F=4$ imply $\operatorname{tr}F^2\le3^2+1^2$.
+
+It remains to track the slack through the exact Round 5 S1 calculation. Write $g_i$ for the diagonal of $G$ in the ideal basis $(u,s,w)$, $a=g_1$ and $b=g_0g_2$. The averaged three-ray CFS tests for the two shared axes require $2t(4t-1)\le h$, with $t=(1-a)/2$. This follows from the same lower bound on those averages as in S1, since the Born weights are computed at $G$. Writing $v=a-1/2$ gives $-v+2v^2\le h$, so $a\ge1/2-h$.
+
+For the ideal words choosing $s$, one ray from the perpendicular pair in each child, and one free-basis ray, let $L$ denote the Born average of the six squared overlaps. The exact S1 calculation bounds it below as
+$$
+ L\ge\frac{28}{9}
+    +\frac{(219/8)v+(85/2)v^2+(27/2)v^3}{9(a+b)}.
+$$
+Its polynomial proof drops nonnegative off-diagonal terms and uses $b\le(1-a)^2/4$ with negative coefficient $-19-18a$ in the residual; these steps hold for every $0<a<1$. At $v\ge0$ this immediately exceeds $3+h$ for $h\le1/75$. At $-h\le v<0$, the lower bound is at least
+$$
+  \frac{28}{9}-\frac{(219/8)h+(27/2)h^3}{9(1/2-h)} ,
+$$
+which still exceeds $3+h$ at $h=1/75$, and hence for every smaller $h$. This contradicts the four-word upper bound. Since $912/70{,}000<1/75$, the stated closed range is excluded, including mixed shared states by the conditional-operator necessity. [Round 5 polynomial proof](../../round5/rigidity4/REPORT.md) · [Exact endpoint replay](endpoint.py)

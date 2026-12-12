@@ -1,0 +1,11 @@
+read 308783 clauses (header says 370991), nv=5554, inconsistent after CNF: 0
+lemma 4241 (len 16) is NOT RUP
+lemma 4242 (len 12) is NOT RUP
+lemma 4243 (len 11) is NOT RUP
+lemma 4246 (len 12) is NOT RUP
+lemma 4248 (len 12) is NOT RUP
+checked 150000 lemmas, failures 65491
+checked 200000 lemmas, failures 103000
+{"lemmas_added": 221802, "deletions_ignored": 557573, "non_rup": 119901, "first_failure": 4241, "empty_clause_line_seen": 0, "top_level_conflict": 0, "VERIFIED_UNSAT": false}
+./rupcheck <(gzip -dc $S/P4B11_exact.cnf.gz | head -n $((1 + 370991 - 62208))  35.36s user 0.05s system 99% cpu 35.456 total
+exit=1

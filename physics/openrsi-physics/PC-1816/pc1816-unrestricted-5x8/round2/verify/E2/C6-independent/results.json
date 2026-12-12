@@ -1,0 +1,1110 @@
+{
+ "claim": "C6 (track E2): early-stopped Farley CG bounds > 6 for 110 of the 112 alive E57 7-orbits never run in round one (min 6.0147); the two all-unimodular orbits defeat CG (1.16 to 3.22) and are settled only by the C1 cliques",
+ "label": "numerical (independent code: exact Z[zeta6] incidence, HiGHS-LP cutting-plane cone oracle, closed-set B&B pricing)",
+ "archive_consistency": {
+  "pass1_records": 112,
+  "pass1_above_6": 110,
+  "pass1_min_above_6": 6.01470588235294,
+  "pass1_unresolved": [
+   [
+    [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    1.4666666666666666
+   ],
+   [
+    [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    1.1550387596899225
+   ]
+  ],
+  "pass2": [
+   [
+    [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    3.130434782608696
+   ],
+   [
+    [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    3.2238805970149254
+   ]
+  ]
+ },
+ "stored_dual_recheck": {
+  "records_checked": 110,
+  "all_U_match_within_1e-7": true,
+  "discrepancies": [],
+  "records_with_lb_mine_gt_6": 110,
+  "min_lb_mine": 6.014705882352941,
+  "argmin": [
+   1,
+   4,
+   7,
+   10,
+   11,
+   13,
+   15
+  ],
+  "max_abs_U_diff": 4.440892098500626e-16,
+  "oracle_ambiguous_declared_feasible_total": 851,
+  "oracle_odd_status_total": 1,
+  "oracle_calls_total": 1521540,
+  "nodes_total": 1521540,
+  "time_total_s": 1170.8535284996033
+ },
+ "independent_cg": [
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    13,
+    15
+   ],
+   "seed": 777,
+   "lb": 6.2222222222222205,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.2222222222222205,
+     "lp": 8.842105263157896,
+     "status": "lb>thr",
+     "iters": 9
+    }
+   ],
+   "archived_pass1_lb": 6.01470588235294,
+   "time_s": 38.81952905654907,
+   "oracle": {
+    "lp": 69562,
+    "odd": 0,
+    "cut_cap": 14,
+    "calls": 56753
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    14,
+    16
+   ],
+   "seed": 777,
+   "lb": 6.874999999999999,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.874999999999999,
+     "lp": 9.705882352941174,
+     "status": "lb>thr",
+     "iters": 11
+    }
+   ],
+   "archived_pass1_lb": 6.01782531194296,
+   "time_s": 39.446934938430786,
+   "oracle": {
+    "lp": 68698,
+    "odd": 0,
+    "cut_cap": 25,
+    "calls": 55870
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    8,
+    10,
+    12,
+    14,
+    15
+   ],
+   "seed": 777,
+   "lb": 3.5,
+   "verdict": "unresolved",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 3.5,
+     "lp": 9.0,
+     "status": "time-limit",
+     "iters": 22
+    }
+   ],
+   "archived_pass1_lb": 6.016666666666667,
+   "time_s": 151.40456581115723,
+   "oracle": {
+    "lp": 289342,
+    "odd": 0,
+    "cut_cap": 34,
+    "calls": 260208
+   }
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17
+   ],
+   "seed": 777,
+   "lb": 6.3,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.3,
+     "lp": 7.0,
+     "status": "lb>thr",
+     "iters": 53
+    }
+   ],
+   "archived_pass1_lb": 6.020134228187919,
+   "time_s": 125.90726208686829,
+   "oracle": {
+    "lp": 215542,
+    "odd": 0,
+    "cut_cap": 57,
+    "calls": 182607
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    13,
+    16,
+    21
+   ],
+   "seed": 777,
+   "lb": 6.1,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.1,
+     "lp": 7.625,
+     "status": "lb>thr",
+     "iters": 8
+    }
+   ],
+   "archived_pass1_lb": 6.030874785591767,
+   "time_s": 9.71260690689087,
+   "oracle": {
+    "lp": 13539,
+    "odd": 0,
+    "cut_cap": 9,
+    "calls": 9179
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    13,
+    18,
+    19
+   ],
+   "seed": 777,
+   "lb": 8.0,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 8.0,
+     "lp": 8.0,
+     "status": "lb>thr",
+     "iters": 5
+    }
+   ],
+   "archived_pass1_lb": 6.0322580645161334,
+   "time_s": 2.5876779556274414,
+   "oracle": {
+    "lp": 2144,
+    "odd": 0,
+    "cut_cap": 6,
+    "calls": 720
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    14,
+    17,
+    19
+   ],
+   "seed": 777,
+   "lb": 6.271428571428571,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.271428571428571,
+     "lp": 8.283018867924527,
+     "status": "lb>thr",
+     "iters": 14
+    }
+   ],
+   "archived_pass1_lb": 6.035995500562429,
+   "time_s": 43.56901288032532,
+   "oracle": {
+    "lp": 66497,
+    "odd": 0,
+    "cut_cap": 28,
+    "calls": 50649
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    12,
+    14,
+    17,
+    21
+   ],
+   "seed": 777,
+   "lb": 6.394736842105263,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.394736842105263,
+     "lp": 8.678571428571429,
+     "status": "lb>thr",
+     "iters": 9
+    }
+   ],
+   "archived_pass1_lb": 6.050420168067228,
+   "time_s": 10.558221101760864,
+   "oracle": {
+    "lp": 12074,
+    "odd": 0,
+    "cut_cap": 22,
+    "calls": 6615
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    13,
+    18,
+    21
+   ],
+   "seed": 777,
+   "lb": 6.4999999999999964,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.4999999999999964,
+     "lp": 6.499999999999999,
+     "status": "lb>thr",
+     "iters": 28
+    }
+   ],
+   "archived_pass1_lb": 6.052631578947369,
+   "time_s": 15.287913084030151,
+   "oracle": {
+    "lp": 18251,
+    "odd": 0,
+    "cut_cap": 16,
+    "calls": 10790
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    14,
+    17
+   ],
+   "seed": 777,
+   "lb": 6.151515151515151,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 5.5,
+     "lp": 8.600456621004566,
+     "status": "no-column",
+     "iters": 24
+    },
+    {
+     "usize": 700,
+     "lb": 6.151515151515151,
+     "lp": 11.277777777777777,
+     "status": "lb>thr",
+     "iters": 14
+    }
+   ],
+   "archived_pass1_lb": 6.02770083102493,
+   "time_s": 144.82693696022034,
+   "oracle": {
+    "lp": 246499,
+    "odd": 0,
+    "cut_cap": 63,
+    "calls": 210709
+   }
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "seed": 777,
+   "lb": 5.0,
+   "verdict": "unresolved",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 5.0,
+     "lp": 22.928571428571434,
+     "status": "time-limit",
+     "iters": 12
+    }
+   ],
+   "archived_pass1_lb": 1.1550387596899225,
+   "time_s": 151.52508068084717,
+   "oracle": {
+    "lp": 262692,
+    "odd": 0,
+    "cut_cap": 50,
+    "calls": 238347
+   }
+  },
+  {
+   "idx": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "seed": 777,
+   "lb": 4.176470588235294,
+   "verdict": "unresolved",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 4.176470588235294,
+     "lp": 20.75,
+     "status": "time-limit",
+     "iters": 13
+    }
+   ],
+   "archived_pass1_lb": 1.4666666666666666,
+   "time_s": 158.79524207115173,
+   "oracle": {
+    "lp": 277772,
+    "odd": 0,
+    "cut_cap": 50,
+    "calls": 253917
+   }
+  }
+ ],
+ "clique_check_hard": [
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "clique_words": [
+    1053,
+    80,
+    2,
+    1047,
+    128,
+    1127,
+    243
+   ],
+   "singletons_excludable": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "pairs_co_excludable": 0,
+   "U": 1.0,
+   "farley_lb": 7.0,
+   "oracle": {
+    "lp": 410,
+    "odd": 0,
+    "cut_cap": 2,
+    "calls": 28
+   }
+  },
+  {
+   "idx": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "clique_words": [
+    1201,
+    1969,
+    1047,
+    1151,
+    413,
+    927,
+    990
+   ],
+   "singletons_excludable": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "pairs_co_excludable": 0,
+   "U": 1.0,
+   "farley_lb": 7.0,
+   "oracle": {
+    "lp": 208,
+    "odd": 0,
+    "cut_cap": 0,
+    "calls": 28
+   }
+  }
+ ],
+ "unimodular_check": {
+  "unimodular_bases": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "all_unimodular_reps_among_112": [
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ]
+  ],
+  "all_unimodular_reps_among_143_alive": [
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ]
+  ],
+  "all_unimodular_reps_among_644": [
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    18
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    20
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    21
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    20
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    16,
+    17,
+    18
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    16,
+    17,
+    19
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    16,
+    18,
+    19
+   ],
+   [
+    10,
+    11,
+    12,
+    13,
+    16,
+    18,
+    21
+   ],
+   [
+    10,
+    11,
+    12,
+    17,
+    18,
+    20,
+    21
+   ],
+   [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ]
+  ]
+ },
+ "hard_dual_check": [
+  {
+   "file": "lb7_pass1.jsonl",
+   "idx": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "claimed_lb": 1.4666666666666666,
+   "claimed_U_up": 60.0,
+   "sum_mu": 88.0,
+   "supp": 88,
+   "unexcludable_in_supp": [],
+   "compatible_pairs": 2981,
+   "pairs": 3828,
+   "U_clique": 45.0,
+   "U_clique_dual_bound": 45.0,
+   "milp_status": 0,
+   "lb_clique": 1.9555555555555555,
+   "U_bb": 86.0,
+   "U_bb_best": 18.0,
+   "U_bb_exact": false,
+   "bb_nodes": 200348,
+   "lb_bb": 1.0232558139534884,
+   "bestT_bb": [
+    182,
+    190,
+    442,
+    694,
+    721,
+    1405,
+    1659,
+    1666,
+    1695,
+    1719,
+    1764,
+    1810,
+    1855,
+    1894,
+    1938,
+    1991,
+    2137,
+    2164
+   ],
+   "oracle": {
+    "lp": 249013,
+    "odd": 0,
+    "cut_cap": 78,
+    "calls": 203852
+   },
+   "time": 151.570209980011
+  },
+  {
+   "file": "lb7_pass1.jsonl",
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "claimed_lb": 1.1550387596899225,
+   "claimed_U_up": 129.0,
+   "sum_mu": 149.0,
+   "supp": 149,
+   "unexcludable_in_supp": [],
+   "compatible_pairs": 9920,
+   "pairs": 11026,
+   "U_clique": 94.0,
+   "U_clique_dual_bound": 94.0,
+   "milp_status": 0,
+   "lb_clique": 1.5851063829787233,
+   "U_bb": 147.0,
+   "U_bb_best": 27.0,
+   "U_bb_exact": false,
+   "bb_nodes": 200535,
+   "lb_bb": 1.0136054421768708,
+   "bestT_bb": [
+    122,
+    348,
+    369,
+    645,
+    854,
+    1091,
+    1337,
+    1506,
+    1583,
+    1590,
+    1611,
+    1614,
+    1617,
+    1695,
+    1719,
+    1850,
+    1853,
+    1857,
+    1934,
+    1938,
+    2022,
+    2049,
+    2100,
+    2123,
+    2124,
+    2130,
+    2174
+   ],
+   "oracle": {
+    "lp": 348977,
+    "odd": 0,
+    "cut_cap": 240,
+    "calls": 211172
+   },
+   "time": 255.39448499679565
+  },
+  {
+   "file": "lb7_pass2.jsonl",
+   "idx": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "claimed_lb": 3.130434782608696,
+   "claimed_U_up": 23.0,
+   "sum_mu": 72.0,
+   "supp": 72,
+   "unexcludable_in_supp": [],
+   "compatible_pairs": 291,
+   "pairs": 2556,
+   "U_clique": 5.999999999999995,
+   "U_clique_dual_bound": 5.999999999999995,
+   "milp_status": 0,
+   "lb_clique": 12.00000000000001,
+   "U_bb": 6.0,
+   "U_bb_best": 6.0,
+   "U_bb_exact": true,
+   "bb_nodes": 194,
+   "lb_bb": 12.0,
+   "bestT_bb": [
+    464,
+    602,
+    1047,
+    1080,
+    1989,
+    2186
+   ],
+   "oracle": {
+    "lp": 11333,
+    "odd": 0,
+    "cut_cap": 32,
+    "calls": 2670
+   },
+   "time": 14.204205989837646
+  },
+  {
+   "file": "lb7_pass2.jsonl",
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "claimed_lb": 3.2238805970149254,
+   "claimed_U_up": 33.5,
+   "sum_mu": 108.0,
+   "supp": 121,
+   "unexcludable_in_supp": [],
+   "compatible_pairs": 1645,
+   "pairs": 7260,
+   "U_clique": 12.99999999999999,
+   "U_clique_dual_bound": 12.99999999999999,
+   "milp_status": 0,
+   "lb_clique": 8.307692307692314,
+   "U_bb": 9.5,
+   "U_bb_best": 9.5,
+   "U_bb_exact": true,
+   "bb_nodes": 27633,
+   "lb_bb": 11.368421052631579,
+   "bestT_bb": [
+    27,
+    39,
+    158,
+    198,
+    482,
+    1707,
+    1984,
+    2031,
+    2145,
+    2155
+   ],
+   "oracle": {
+    "lp": 82903,
+    "odd": 0,
+    "cut_cap": 121,
+    "calls": 33651
+   },
+   "time": 76.72344207763672
+  }
+ ],
+ "hard_orbit_cg_logs": {
+  "10-11-12-13-14-16-19": [
+   {
+    "iters": 12,
+    "usize": 300,
+    "best_farley_lb": 5.0,
+    "last_restricted_lp": 22.928571428571434,
+    "iters_with_exact_pricing": 1,
+    "wall_s": 151.2
+   },
+   {
+    "iters": 48,
+    "usize": 300,
+    "best_farley_lb": 2.7142857142857144,
+    "last_restricted_lp": 11.344555411425652,
+    "iters_with_exact_pricing": 1,
+    "wall_s": 382.7
+   }
+  ],
+  "10-11-13-14-16-18-19": [
+   {
+    "iters": 13,
+    "usize": 300,
+    "best_farley_lb": 4.176470588235294,
+    "last_restricted_lp": 20.75,
+    "iters_with_exact_pricing": 1,
+    "wall_s": 158.5
+   }
+  ]
+ },
+ "notes": [
+  "cg seed 777 runs: 10 lowest-bound orbits + the 2 hard orbits, 150 s each, word samples 300/700/all, node cap 20000 per pricing",
+  "second hard-orbit run (seed 991, orbit 10-11-12-13-14-16-19) was stopped by me after ~7 min (pricing capped at every late iteration, restricted LP ~11.34 on 300 words); its orphaned pool worker was killed ~30 s later, so for ~30 s three of my processes ran (cap 2)",
+  "cg retry (seed 4242, 330 s) for orbit 1-4-8-10-12-14-15, the one low orbit my seed-777 run left unresolved at 3.5"
+ ],
+ "independent_cg_retry": [
+  {
+   "idx": [
+    1,
+    4,
+    8,
+    10,
+    12,
+    14,
+    15
+   ],
+   "seed": 4242,
+   "lb": 6.4999999999999964,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.4999999999999964,
+     "lp": 9.1,
+     "status": "lb>thr",
+     "iters": 10
+    }
+   ],
+   "time_s": 56.59976506233215
+  }
+ ],
+ "margin_check": [
+  {
+   "idx": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "incompatible_pairs": 2265,
+   "min_l1_margin_outer_lp": 0.018259468928194023,
+   "pairs_with_margin_below_1e-6_or_failed": 0,
+   "scs_sample": 60,
+   "scs_min_frobenius_distance": 0.016085410748910126,
+   "scs_statuses": [
+    "optimal"
+   ],
+   "time": 14.237791061401367
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "incompatible_pairs": 5615,
+   "min_l1_margin_outer_lp": 0.0,
+   "pairs_with_margin_below_1e-6_or_failed": 6,
+   "scs_sample": 60,
+   "scs_min_frobenius_distance": 0.012699138566167136,
+   "scs_statuses": [
+    "optimal"
+   ],
+   "time": 47.8498260974884
+  }
+ ],
+ "margin_fix": {
+  "idx": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   16,
+   19
+  ],
+  "sum_mu": 108.0,
+  "small_margin_pairs_made_compatible": [
+   [
+    110,
+    380,
+    0.0,
+    [
+     0.003024928904513328,
+     "optimal"
+    ]
+   ],
+   [
+    218,
+    677,
+    0.0,
+    [
+     0.003024928898545579,
+     "optimal"
+    ]
+   ],
+   [
+    795,
+    984,
+    0.0,
+    [
+     0.003024928930759624,
+     "optimal"
+    ]
+   ],
+   [
+    1200,
+    1389,
+    0.0,
+    [
+     0.003024928907039088,
+     "optimal"
+    ]
+   ],
+   [
+    1510,
+    1969,
+    0.0,
+    [
+     0.003024928904639463,
+     "optimal"
+    ]
+   ],
+   [
+    1807,
+    2077,
+    0.0,
+    [
+     0.003024929120745485,
+     "optimal"
+    ]
+   ]
+  ],
+  "U_clique_conservative": 12.999999999999998,
+  "U_clique_dual_bound": 12.999999999999998,
+  "milp_status": 0,
+  "farley_lb_conservative": 8.307692307692308
+ },
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "first_sentence": "reproduced: 112 records, 110 bounds > 6, min 6.014706 at (1,4,7,10,11,13,15); all 110 stored dual certificates re-priced with independent code give the identical U (max |diff| 4.4e-16); independent CG (own seeds/columns/pricing) exceeds 6 on all 10 lowest-bound orbits",
+  "second_sentence": "archived numbers (1.155/1.467 pass1, 3.130/3.224 pass2) reproduced as outputs, but they are artifacts of node-capped pricing: re-pricing the stored pass-2 duals gives U = 6 (orbit 10-11-13-14-16-18-19, Farley 12.0) and U = 9.5 (orbit 10-11-12-13-14-16-19, Farley 11.37; pairwise-clique bound U <= 13 gives >= 8.31 even counting near-feasible pairs as compatible). So CG duals do certify > 6 for these two orbits too; they do not defeat CG, only the capped pricing.",
+  "label": "numerical"
+ }
+}

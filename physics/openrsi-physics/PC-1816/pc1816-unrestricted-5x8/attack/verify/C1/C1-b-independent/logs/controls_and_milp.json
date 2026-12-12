@@ -1,0 +1,53 @@
+{
+ "milp": {
+  "optimum_pairs_won": 54,
+  "solution_reverified_pairs_won": 54,
+  "alice_word": [
+   1,
+   2,
+   0,
+   0,
+   1
+  ],
+  "bob_answers": [
+   1,
+   1,
+   2,
+   0,
+   0,
+   0,
+   2,
+   2,
+   2,
+   6,
+   2
+  ]
+ },
+ "negative_controls": [
+  {
+   "control": "drop Bob setting 11",
+   "detected": true,
+   "how": "perfect classical Alice word [0, 0, 0, 0, 0]"
+  },
+  {
+   "control": "drop Bob setting 10",
+   "detected": true,
+   "how": "perfect classical Alice word [1, 1, 1, 1, 1]"
+  },
+  {
+   "control": "weight 5/128 -> 5/127",
+   "detected": true,
+   "how": "AssertionError: Bob 9: effects sum to ((Fraction(16261, 16256), Fraction(-5, 8128), Fraction(-5,"
+  },
+  {
+   "control": "swap 5/128 and 3/128 in setting 11",
+   "detected": true,
+   "how": "AssertionError: Bob 10: effects sum to ((Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)), (Fract"
+  },
+  {
+   "control": "flip a sign in Alice setting 2 outcome 1",
+   "detected": true,
+   "how": "AssertionError: "
+  }
+ ]
+}

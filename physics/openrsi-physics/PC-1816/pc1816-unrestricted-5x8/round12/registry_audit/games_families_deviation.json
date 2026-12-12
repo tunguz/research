@@ -1,0 +1,136 @@
+[
+  {
+    "id": "THM-G01",
+    "status": "verified",
+    "claim": "The real five-by-eleven strategy wins perfectly on the maximally entangled state. Fixing its eleven measurements in reverse gives optimum five over states. Restricting both parties to the 22 E57 projective bases at maximal entanglement gives minimum product 45.",
+    "checks": "Compared the rational sign-reflected orthogonal matrix and nine bases plus two eight-outcome frames to the game transcription. The reverse proof checks all 1,259,712 words. The separate exhaustive E57 check enumerates sub-45 shapes and recovers a 5-by-9 cover.",
+    "evidence": [
+      "followup/verify_real_analogue_witness.py",
+      "followup/check_eisenstein_products.py",
+      "round4/lib8to11/verify_real_exact.py"
+    ],
+    "correction": ""
+  },
+  {
+    "id": "THM-G02",
+    "status": "verified",
+    "claim": "For the coordinate basis and the six phase copies diag(1,1,zeta^b)F3, the fractional and integer minima over shared states both equal seven.",
+    "checks": "The geometry builder constructs 21 distinct rays, 90 pair-perpendiculars and 21 planes. Seven explicit Bob POVMs cover all 2,187 words at I/3. The weighted tree bounds each measurement by 2,088 of 14,616 units throughout the viable region.",
+    "evidence": [
+      "round7/fourier7/verify_fourier7_allstate.py:272",
+      "round7/fourier7/verify_fourier7_allstate.py:575",
+      "round7/fourier7/REPORT.md:5"
+    ],
+    "correction": ""
+  },
+  {
+    "id": "THM-G03",
+    "status": "qualified",
+    "claim": "The specified Peres seven bases give an all-real 7-by-7 game and have minimum seven over shared states. The reversed six bases plus tetrahedron allow only the maximally mixed marginal.",
+    "checks": "Checked the real Peres construction over Q(sqrt(2)), its 7 vs 6+1 outcome structure, the two-sided word counts and the all-state p7 lower tree. The reverse rigidity uses a separate certificate. The classical 48/49 score uses uniform inputs.",
+    "evidence": [
+      "round8/hunt_alg_povm/certs/peres33_7x7_real_game_r8.json",
+      "round8/peres33_p7_exact/verify_peres33_p7_r8.py:462",
+      "round8/mubf6_exact/certs/cert_b6tet_allstate_r8w2.json.gz"
+    ],
+    "correction": "Best all-real game recorded in this project. The all-state optimum quantifies over states with the specified settings fixed."
+  },
+  {
+    "id": "THM-G04",
+    "status": "verified",
+    "claim": "P7(i) supplies a complex 7-by-7 game at maximal entanglement, classical value 48/49 for uniform inputs, with a co-phasing obstruction to a real representation of the given rays.",
+    "checks": "The certificate checks the rank-one effects and both word enumerations over Q(i sqrt(2)). The nonzero squared imaginary Bargmann invariant 25/512 survives an overall unitary, phases and conjugation. The support and Laurent-family arguments have separate checks.",
+    "evidence": [
+      "round8/peres_deform/verify_peres_deform_r8.py",
+      "round8/peres_deform/REPORT.md:49"
+    ],
+    "correction": ""
+  },
+  {
+    "id": "THM-G05",
+    "status": "qualified",
+    "claim": "At I/3 the maximum pairwise-incompatible word sets have sizes 12, 9 and 10 for Hesse-4, Cabello-5 and Real-5. The Real-5 full-word fractional cover has value 21/2 and the integral minimum is 11.",
+    "checks": "Matched E57 [0,10,12,14] and [0,10,13,18,21] to the Hesse and Cabello inputs and the signed rational Real-5 bases to the published control in the folder. The R9 graph proof gives independence numbers of the joint-excludability graph J. The follow-up dual assigns total word weight 42 with capacity at most 4 per setting. The new fractional upper witness gives individual weights 1, 1 and 1/2 to settings in signed-permutation orbits of sizes 3, 6 and 3, and covers all 243 words. The eleven-setting positive strategy attains the integral lower bound.",
+    "evidence": [
+      "round9/pair_bound/verify_pair_bound_r9.py:944",
+      "round9/pair_bound/REPORT.md:19",
+      "followup/verify_real_analogue.py:155",
+      "followup/verify_real_analogue_witness.py:29",
+      "round12/registry_audit/verify.py:123"
+    ],
+    "correction": "The pair graph and the full-word cover have different constraints. The exact fractional value combines the follow-up 42/4 lower certificate with the round-twelve 21/2 upper witness."
+  },
+  {
+    "id": "THM-G06",
+    "status": "corrected",
+    "claim": "The four losses have the same zero set. For unweighted word sums the harmonic loss obeys explicit two-sided multiplicative bounds against minimax. The LSE approximation converges uniformly and the stated collapsed-basis controls are exact.",
+    "checks": "Read the nested AND/OR proof and compared the hypotheses of Z1 and Z2. Only the harmonic/minimax pair appears in the multiplicative inequality. The verifier checks the four exact positive games, including the signed Fourier Cabello control, and ten negative controls.",
+    "evidence": [
+      "round10/pattern_free/REPORT.md:26",
+      "round10/pattern_free/REPORT.md:47",
+      "round10/pattern_free/verify_pattern_free_r10.py"
+    ],
+    "correction": "Remove the implication that the polynomial and geometric losses satisfy the harmonic/minimax bounds."
+  },
+  {
+    "id": "THM-F01",
+    "status": "qualified",
+    "claim": "For full-rank skew orthogonality the bipartite four-cycle obstruction survives and the list of 3-by-3 mask types expands to 15. Cab(z) specializes to the Cabello and Hesse Alice configurations. F7(z) preserves the stated incidences and partial cover.",
+    "checks": "The algebraic check derives the cofactor identity and enumerates invertible masks. Cabello is generated from signed Fourier bases; Titov uses four Hesse MUBs. The general F7(z) witness excludes 1,647 of 2,187 words.",
+    "evidence": [
+      "round8/synth_cont/verify_synth_r8.py:363",
+      "round8/synth_cont/verify_synth_r8.py:902",
+      "round8/synth_cont/REPORT.md:30"
+    ],
+    "correction": "The Laurent identities interpolate configurations. A continuous family of perfect games would require an additional coverage proof."
+  },
+  {
+    "id": "THM-F02",
+    "status": "verified",
+    "claim": "Real-5 equals F(H0) projectively, the determinant identities constrain the extra-incidence surfaces, and eight named algebraic sample points have empty W. P7(z*) and Cab_real have the specified exact coordinates.",
+    "checks": "Checked the 1/3 rational reflection against the real game builder, and the signed Fourier specialization against Cabello. The eight independent Farkas files are one per named point in the verifier; the 345-point wider screen uses numerical tests.",
+    "evidence": [
+      "round9/deform_strata/verify_deform_strata_r9.py",
+      "round9/deform_strata/REPORT.md:28",
+      "followup/verify_real_analogue_witness.py"
+    ],
+    "correction": ""
+  },
+  {
+    "id": "THM-F03",
+    "status": "qualified",
+    "claim": "For F(U) the entire four-parameter domain excludes 5-by-8 at I/3. On the real slice 40480/43903 of the non-pruned parameter volume is certified W-empty for all states.",
+    "checks": "Checked the K4 sign action on a single seed U, exact Fourier and real controls, CKM domain reduction, disjoint leaf coverage, and the distinct semantics of EA, EI and CI. The 17,861-leaf exclusion applies even at the separately probed U_{2/3} point. The full verifier does not establish that its sampled marginal is viable or that the reported 15-clique is maximum.",
+    "evidence": [
+      "round10/family_4param/verify_family_4param_r10.py:517",
+      "round10/family_4param/verify_family_4param_r10.py:668",
+      "round10/family_4param/REPORT.md:25"
+    ],
+    "correction": "The rational parameter volume is chart volume. Treat the fourth-island diagnostics as exploratory unless accompanied by point-specific certificates."
+  },
+  {
+    "id": "THM-F04",
+    "status": "verified",
+    "claim": "The 29 finite diagonal subgroups of orders 3 to 6 give ten permutation classes. S2 is a necessary condition for the one-axis family. The named H40 and H42 Fourier cases have all-state lower bounds 17 and 11. H60 has an exactly viable nonmaximal marginal with a ten-word obstruction at that marginal.",
+    "checks": "Checked diagonal generators, enumeration, row-swap identification of H61(F3) with F7, and the polynomial S2 proof. The H60 verifier checks all word orbits for diag(3,3,4)/10, excludes I/3 and verifies its ten-clique. This is the order-six certificate; the analogous R11 H50 membership used a numerical test.",
+    "evidence": [
+      "round10/sibling_families/verify_sibling_families_r10.py:492",
+      "round10/sibling_families/verify_sibling_families_r10.py:706",
+      "round10/sibling_families/verify_sibling_families_r10.py:1307"
+    ],
+    "correction": ""
+  },
+  {
+    "id": "THM-N01",
+    "status": "corrected",
+    "claim": "The Hesse quartet plus B1, E57 [0,1,10,12,14], has W={I/3}. The five rational Cayley examples and two other E57 records certify attained deviations.",
+    "checks": "Matched the 14-ray centre to Hesse plus B1 and the genuine 15-ray Cabello tuple to [0,10,13,18,21]. The 48 traceless duals force at most one marginal; the contained Hesse game supplies feasibility at I/3. Verified the boundary support at diag(3,4,4)/11, the six-setting I/3 separator and five primal record decompositions. R11 later attained a larger m=5 deviation.",
+    "evidence": [
+      "round10/nonmax_dev56/verify_nonmax_dev56_r10.py:485",
+      "round8/m56_bounds/REPORT.md:219",
+      "round11/family_allstate/REPORT.md",
+      "round12/cabello_neighbourhood/verify.py"
+    ],
+    "correction": "Reassign the singleton to Hesse plus B1. One supporting hyperplane establishes a boundary point. These witnesses give lower bounds on maximal deviation, with no proof of a sharp m=5 versus m=6 dichotomy."
+  }
+]

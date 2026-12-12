@@ -1,0 +1,135 @@
+{
+ "claim_id": "F2-3",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "label": "exact (independent exact-arithmetic re-check) + numerical cross-checks",
+ "per_certificate": {
+  "ball_r006.json": {
+   "radius": "3/50",
+   "weighted_words": 24,
+   "total_weight": 49,
+   "separators": 205,
+   "ball_margin_failures_exact": 0,
+   "largest_radius_all_separators_support": 0.06000664430350629,
+   "cap_exact_memo_recursion": 8,
+   "cap_exact_full_enumeration": 8,
+   "unseparated_subsets_enumerated": 243,
+   "cap_milp_highs": 8.0,
+   "claimed_cap": 8,
+   "six_times_cap_vs_total": [
+    48,
+    49
+   ],
+   "verdict_exact": "OK",
+   "control_7_settings": [
+    56,
+    49,
+    "fails as expected"
+   ],
+   "control_half_separators_cap": 13,
+   "control_half_separators_verdict": "FAIL",
+   "control_sign_flip_margin_failures": 205,
+   "control_double_radius_margin_failures": 205,
+   "float_mask_disagreements": 0,
+   "cap_witness_meets_ball_numerically": true,
+   "cap_witness_min_radius": 0.008336864847522572
+  },
+  "ball_r008.json": {
+   "radius": "2/25",
+   "weighted_words": 31,
+   "total_weight": 336,
+   "separators": 480,
+   "ball_margin_failures_exact": 0,
+   "largest_radius_all_separators_support": 0.08000226149845087,
+   "cap_exact_memo_recursion": 48,
+   "cap_exact_full_enumeration": 48,
+   "unseparated_subsets_enumerated": 795,
+   "cap_milp_highs": 48.0,
+   "claimed_cap": 48,
+   "six_times_cap_vs_total": [
+    288,
+    336
+   ],
+   "verdict_exact": "OK",
+   "control_7_settings": [
+    336,
+    336,
+    "fails as expected"
+   ],
+   "control_half_separators_cap": 85,
+   "control_half_separators_verdict": "FAIL",
+   "control_sign_flip_margin_failures": 480,
+   "control_double_radius_margin_failures": 480,
+   "float_mask_disagreements": 0,
+   "cap_witness_meets_ball_numerically": true,
+   "cap_witness_min_radius": 1.004182351067576e-13
+  },
+  "ball_r010.json": {
+   "radius": "1/10",
+   "weighted_words": 33,
+   "total_weight": 119,
+   "separators": 590,
+   "ball_margin_failures_exact": 0,
+   "largest_radius_all_separators_support": 0.10000160243870974,
+   "cap_exact_memo_recursion": 18,
+   "cap_exact_full_enumeration": 18,
+   "unseparated_subsets_enumerated": 1157,
+   "cap_milp_highs": 18.0,
+   "claimed_cap": 18,
+   "six_times_cap_vs_total": [
+    108,
+    119
+   ],
+   "verdict_exact": "OK",
+   "control_7_settings": [
+    126,
+    119,
+    "fails as expected"
+   ],
+   "control_half_separators_cap": 23,
+   "control_half_separators_verdict": "FAIL",
+   "control_sign_flip_margin_failures": 590,
+   "control_double_radius_margin_failures": 590,
+   "float_mask_disagreements": 0,
+   "cap_witness_meets_ball_numerically": true,
+   "cap_witness_min_radius": 0.0673180663594856
+  }
+ },
+ "configuration": {
+  "special_lines": 90,
+  "incidence_sizes": {
+   "2": 75,
+   "4": 12,
+   "7": 3
+  },
+  "lines_meeting_two_settings": 69,
+  "same_setting_lines_included": 21,
+  "matches_round_one_entry mubF6_s6:000|001|002|003|004|005": true,
+  "conjugation_closed": true
+ },
+ "track_script_reproduction": "verify_ball.py reproduces OK for all three (caps 18, 48, 8); run for reproducibility only, not relied on",
+ "notes": [
+  "All three certificates pass an independent exact check; r=1/10 alone implies the 3/50 and 2/25 statements.",
+  "r=3/50 is tight: 6*8=48 < 49; largest radius its separators support is 0.0600066.",
+  "Soundness needs the 21 same-setting lines (a ray of a basis as the perpendicular of the other two); both the track and this check include them, though the task text defines special lines with different settings only.",
+  "Scope: fixed Alice configuration (7 bases), any finite Bob POVMs, any state with a pure component whose Alice marginal is in the ball."
+ ],
+ "files": [
+  "indep_ball_check.py",
+  "float_cross_checks.py",
+  "enumerate_unseparated.py",
+  "witness_sdp.py",
+  "check_r006.json",
+  "check_r008.json",
+  "check_r010.json",
+  "float_cross_checks.json",
+  "enumerate_unseparated.json",
+  "witness_sdp.json",
+  "check_r006.log",
+  "check_r008.log",
+  "check_r010.log",
+  "float_cross_checks.log",
+  "enumerate_unseparated.log",
+  "witness_sdp.log",
+  "track_script_reproduction.log"
+ ]
+}

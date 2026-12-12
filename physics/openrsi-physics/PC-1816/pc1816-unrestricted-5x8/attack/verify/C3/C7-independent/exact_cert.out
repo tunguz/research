@@ -1,0 +1,15 @@
+heavy 98299 minimal 2558
+0 fails 0 min sdp margin 0.5241724069860589 t 0
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C7-independent/exact_cert.py:97: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+250 fails 1 min sdp margin 0.11549016263778807 t 7
+500 fails 1 min sdp margin 0.003592136927053106 t 12
+750 fails 1 min sdp margin 0.003592136927053106 t 17
+1000 fails 1 min sdp margin 0.003592136927053106 t 22
+1250 fails 1 min sdp margin 0.003592136927053106 t 27
+1500 fails 1 min sdp margin 0.003592136927053106 t 31
+1750 fails 2 min sdp margin 0.003592136927053106 t 36
+2000 fails 3 min sdp margin 0.003592136927053106 t 41
+2250 fails 4 min sdp margin 0.003592136927053106 t 45
+2500 fails 4 min sdp margin 0.003592136927053106 t 49
+{'n_heavy': 98299, 'n_minimal': 2558, 'n_exact_certified': 2554, 'n_fail': 4, 'fails': [('0b10010000000000000000000001000', "('sdp', 'optimal', -0.10256410903920249)"), ('0b10100100000000000010000', "('sdp', 'optimal', -0.06867401643279619)"), ('0b10100000010000000000', "('sdp', 'optimal', -0.048962027871815965)"), ('0b101100000000000010000', "('sdp', 'optimal_inaccurate', -0.06867444138509002)")], 'min_sdp_margin': 0.003592136927053106, 'weights_units_1_56': [24, 22, 10, 33, 12, 17, 6, 17, 14, 1, 11, 1, 22, 12, 17, 10, 22, 26, 6, 22, 13, 15, 11, 1, 4, 23, 2, 8, 10]}

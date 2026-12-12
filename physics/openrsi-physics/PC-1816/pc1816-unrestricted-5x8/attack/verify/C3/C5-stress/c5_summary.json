@@ -1,0 +1,16 @@
+{
+ "claim": "C5",
+ "verdict": "confirmed, not refuted, not overstated",
+ "reproduction": {
+  "rerun_real3_0.jsonl": "identical to archived real3_0:S5 record",
+  "rerun_test1.jsonl": "real3_7:S5 (same configuration) identical numbers",
+  "rerun_var.jsonl": "S4/C4/S30-32 W empty (numerical), S6p1-5/S6T m=5 identical numbers",
+  "rerun_cabello_control.jsonl": "positive control: projLP 9, povmLP 9 complete, integer 9"
+ },
+ "exact_checks": {
+  "c5_cover_certs.json": "12 fractional-primal columns (9x50 at weight 1; 17, 11, 9 at weight 1/2; total 21/2) and all 11 integer-cover columns certified by explicit rational POVMs (3-outcome bases, 6-outcome POVMs for 17 and 11 words); exact coverage 243/243",
+  "astra_verify.log": "Astra exact verifier: weight 42 on 39 words, max unseparated weight 4 -> fractional >= 10.5 at every admissible G incl. I/3",
+  "c5_proj.json": "independent integer enumeration of projective masks = pipeline set (231 maximal); LP = 11 with exact rational primal and dual; MILP min 12, <=11 infeasible (HiGHS)",
+  "c5_wcerts.json": "exact rational W-empty certificates for all 15 four- and three-basis subsets; S6 variants and O^T reduce to the 5 bases; 15-ray set invariant under all 48 signed permutations; negative control (full 5 bases) has no certificate"
+ }
+}

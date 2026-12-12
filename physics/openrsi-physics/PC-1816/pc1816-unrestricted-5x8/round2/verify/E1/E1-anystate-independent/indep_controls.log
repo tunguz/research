@@ -1,0 +1,31 @@
+conj convention, conjugated certificates                W=True member=True P=True  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+plain convention, original certificates                 W=True member=True P=True  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+removed 3 certificates refuting heavy pair (0, 4)
+mutation W_offdiag_entry                                W=False member=True P=True  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+mutation W_weight                                       W=False member=True P=True  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+mutation W_word_swap                                    W=False member=True P=True  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+mutation W_drop_one                                     W=False member=True P=True  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+mutation member_weight                                  W=True member=False P=True  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+mutation P_U23                                          W=True member=True P=False  | P: max weight of a clique containing no refuted heavy subset >= 24 (= max light clique weight if no unrefuted; U = 23); total weight 1044; bound total
+mutation P_weight_bump                                  W=True member=True P=False  | P: max weight of a clique containing no refuted heavy subset >= 25 (= max light clique weight if no unrefuted; U = 24); total weight 1045; bound total
+mutation P_remove_pair_certs                            W=True member=True P=False  | P: max weight of a clique containing no refuted heavy subset >= 28 (= max light clique weight if no unrefuted; U = 24); total weight 1044; bound total
+mutation P_trace_nonneg                                 W=True member=True P=False  | P: clique enumeration ABORTED at cap 1000000 (graph too dense: certificates do not fit this convention)
+mutation P_basis_order_permuted                         W=False member=False P=False  | P: clique enumeration ABORTED at cap 1000000 (graph too dense: certificates do not fit this convention)
+       32.24 real        32.09 user         0.08 sys
+           237617152  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               21849  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                4124  involuntary context switches
+        736862007093  instructions retired
+        137761455782  cycles elapsed
+           222593648  peak memory footprint

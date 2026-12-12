@@ -1,0 +1,16 @@
+U = 23                                                                 verify_e1      rejected (AssertionError)    OK
+U = 23                                                                 verify_e1_alt  rejected (AssertionError)    OK
+raise one weight-1 (orbit 6) word to weight 2                          verify_e1      rejected (AssertionError)    OK
+raise one weight-1 (orbit 6) word to weight 2                          verify_e1_alt  rejected (AssertionError)    OK
+raise one weight-4 word to weight 5                                    verify_e1      rejected (AssertionError)    OK
+raise one weight-4 word to weight 5                                    verify_e1_alt  rejected (AssertionError)    OK
+declare one compatible pair incompatible                               verify_e1      rejected (AssertionError)    OK
+declare one compatible pair incompatible                               verify_e1_alt  rejected (AssertionError)    OK
+keep only the first half of the certificates                           verify_e1      rejected (AssertionError)    OK
+keep only the first half of the certificates                           verify_e1_alt  rejected (AssertionError)    OK
+duplicate a test word (inflates total weight)                          verify_e1      rejected (AssertionError)    OK
+duplicate a test word (inflates total weight)                          verify_e1_alt  rejected (AssertionError)    OK
+POSITIVE: conjugate bases and certificates                             verify_e1      accepted                     OK
+POSITIVE: conjugate bases and certificates                             verify_e1_alt  accepted                     OK
+INFO: conjugate bases only (certificates unchanged)                    verify_e1      rejected (AssertionError)    OK
+INFO: conjugate bases only (certificates unchanged)                    verify_e1_alt  rejected (AssertionError)    OK

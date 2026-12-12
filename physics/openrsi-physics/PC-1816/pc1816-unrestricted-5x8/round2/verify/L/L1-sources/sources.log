@@ -1,0 +1,66 @@
+L1 source verification log (verifier for track L, claim L1). Date 2026-12-07, 05:57-06:20 EST.
+Method: WebFetch (HTML -> model summary) and WebSearch only. No downloads, no code run on fetched content.
+Caveat: WebFetch returns model-written summaries; short quotes below are as reported by those summaries.
+
+[1] arXiv:2508.07335 abs page
+    Cabello (sole author), "The simplest Kochen-Specker set"; v1 10 Aug 2025, v2 2 Sep 2025, v3 7 Nov 2025.
+    Journal-ref: Phys. Rev. Lett. 135, 190203 (2025); related DOI 10.1103/fx9d-488z.
+    Abstract: new record "for qutrit-qutrit perfect strategies with a minimum number of inputs: 5-9"; 14 bases; refutes Conj. 2 of PRL 134, 010201.
+[2] Crossref api.crossref.org/works/10.1103/fx9d-488z
+    "Simplest Kochen-Specker Set", Cabello, PRL vol 135 issue 19 art. 190203, online 2025-11-06. CONFIRMS journal details.
+    (link.aps.org returned 403; PubMed page needed cookies.)
+[3] arXiv HTML 2508.07335v3
+    Section "Qutrit-qutrit perfect strategy with minimal settings": Alice 5, Bob 9, "45 contexts", maximally entangled qutrit pair, W_C = 44/45, W_Q = 1.
+    Minimality: "no other way of distributing the elements of the KS set produces ... smaller |X|x|Y|" -> scoped to this KS set.
+    Table 1: Schutte-33 8-9; Conway-Kochen-31 8-9; Peres-33 7-9; Penrose-33 7-9; this Letter 5-9. No 6x8 / 4x12 entries.
+    Conclusions: 14-basis minimality is a conjecture ("We are actively working to prove this conjecture"). No lower bound on settings.
+[4] github.com/OpenRSI-Foundation/physics-commons/issues/252
+    "[PC-1816] Solution: Four inputs at the smaller party are necessary and sufficient for qutrit pseudo-telepathy", DTitovAI, opened 2026-12-05.
+    Labels: accepted, checker-passed, type:solution. Accepted 2026-12-07.
+    Checker (Dec 6, commit be126324ed6f; Dec 7, commit 71702b5bd55a): {"valid": true, "level": "A", "milestone": "L1", "score": 48, "improves_record": false}.
+    Issue text: known upper bound 45 unchanged; twelve-setting minimum "conditional on the stated state and bases"; lower bounds and fixed-basis optimality "require review".
+[5] github.com/DTitovAI/physics-commons-research/tree/71702b5bd55a/pc-1816 (README rendered)
+    4 MUBs for one player; other player has twelve FOUR-OUTCOME measurements on Hesse rays (POVMs, not bases); maximally entangled pair; classical 47/48.
+    "The uniform local-weight bound and the fixed-basis optimum require proof review." Minimum product "between 16 and 45".
+[6] OpenRSI issue searches (q=PC-1816, q=1816, q=qutrit): #252 is the only PC-1816 item; no other qutrit game claims.
+[7] arXiv:2608.05378 abs + HTML v1: Lalonde (sole), 5 Aug 2026, v1 only.
+    Thm 1.1: game G_{4,3,6,6}, input sets 4 and 3, outputs 6, perfect strategy with "an entangled state of local dimension 6",
+    no perfect maximally entangled strategy. State (|11>+|22>+2|33>+2|44>+2|55>+2|66>)/sqrt18. Search for m in {3,4,5} "unsuccessfully attempted". No qutrit discussion.
+[8] arXiv:2609.24349 abs + HTML v1: Ranyiliu Chen (sole), 21 Sep 2026.
+    Reduces Lalonde's game "from six to five dimensions"; Alice 4 questions, Bob 3, 5 answers each; state (2,2,2,2,1)/sqrt17; classical value 11/12 (Cor. 2.5); "make no minimality claim".
+[9] arXiv:2610.06512 abs + HTML v1: Laura Mancinska (sole), 5 Oct 2026.
+    Flagged Magic Square: X = {R1,R2,R3,T0,T1}, Y = {C1,C2,C3,U0,U1} (5x5 = 25), 5 answers; local space C|flag> + C^2 x C^2 (dimension 5);
+    Schmidt coefficients proportional to (1, sqrt2, sqrt2, sqrt2, sqrt2). Also a CK-31-based flagged construction in local dimension 4 (not below 45).
+[10] arXiv:2611.36617 abs + HTML v1: Zambrini Cruzeiro & Cabello, 26 Nov 2026, "Nature's simplest perfect strategy".
+    Thm 1: scenario with three <=3-outcome measurements on one side admits a deterministic support assignment (any state, POVMs, dimension).
+    App. C.3: holds if two of the three have <=3 outcomes. App. D: commuting-operator. Lemma 1 with h(t) = t^3 - 8t^2 + 31t.
+    No qutrit-specific statement, no 5x9, no 4xB / 5x8 statements. Cites GMS 2007 as [12].
+[11] arXiv:2410.17470v2 abs + HTML: Trandafir & Cabello, PRA 111, 022408 (2025).
+    Cor. 1 (Sec. II.2): |X|+|Y| >= v_d/d; v_3 >= 24 -> |X|+|Y| >= 8. d=3: P-33 7x9 (IV.9), MP-57 7x9, CK-31 8x9 (IV.6), CK-37 8x9, CK-33/Schutte 7x13 (IV.8).
+    Minimality relative to the given KS set only; no d=3 exclusion of 4xB, 5x8, 6x7, 7x6.
+[12] arXiv:2311.17735v3 abs + HTML: Cabello, PRL 134, 010201 (2025). Thm 2: no BPQS with maximal observables for |X|=|Y|=|A|=|B|=3.
+    Conj. 2 literally |X| = 9, |Y| = 7 (product 63; the track writes 7x9). Previous qutrit record |X|=31, |Y|=17, |A|=2, |B|=3. No exclusion of 4xB, 5x8, 6x7.
+[13] arXiv:2407.21473 abs + HTML: Trandafir, Gonzales-Ureta, Cabello (2024). Even-d families; d=3 only background (CK-31 17 bases, Peres-33 16 bases). No qutrit construction or bound.
+[14] arXiv:2604.19947 abs: Li, Bright, Trandafir, Cabello, Ganesh (21 Apr 2026). Exhaustive only over KS sets <=33 rays CONTAINING the complete 25-ray SI-C set;
+    Schutte-33 is the smallest such. No bound on the number of bases; no BPQS statements.
+[15] arXiv:2604.26605 abs + HTML (offsets 0, 100000): Renner, Lobo, Konderak, Augusiak, Acin (29 Apr 2026).
+    Four MUBs (d=3) at the maximally entangled state; Bob count NOT stated (generic bound (m_A)^n = 81); App. F: five qutrit bases for
+    0.328 ~ (22 - sqrt259)/18 <= lambda_min <= 1/3, Bob count not stated. Abstract: some pure entangled states in every dimension are NOT fully nonlocal.
+[16] arXiv:2603.16988 (Kernaghan): v1 17 Mar 2026 ... v10 23 Nov 2026 (comments field mentions "Version 11", tag v11.1).
+    v10 App. A: C10 withdraws |S_A|+|S_B| >= |B| (violated by v9's Q(sqrt-7) row); C11 withdraws bipartite-cost tables ("search that was not exhaustive"),
+    recomputed values in results/bpqs_exact_v10.jsonl.
+    v9 Table 10 (Sec. 7.4.1): Eisenstein 5x9=45 exact; Peres 7x9; Z[sqrt-2] 7x9; CK-31 <=72; Heegner-7 9x12 <=108; Golden 12x13 <=156. None below 45.
+[17] raw.githubusercontent.com/michaelkernaghan/contextuality/main/results/bpqs_exact_v10.jsonl (NOT inspected by track L):
+    eisenstein33 5x9=45, peres33 7x9=63, ck31 8x9=72, sqrtm2-33 7x9=63, heegner7-43 9x12=108, supergolden2-47 10x16=160,
+    golden 12x14=168, supergolden 10x19=190, cubic 13x14=182; all EXACT ("every (p,q), p<=q, with smaller product refuted"). None below 45.
+[18] arXiv:2512.10483 abs + HTML: Pavicic, "On Simplest Kochen-Specker Sets" (11 Dec 2025). Claims "many 3D contextual sets with a smaller number of complete bases";
+    Fig. 3a partially extended Yu-Oh set "is a KS set (in Cabello's notation, non-KS in our) with 13 complete bases". No game / BPQS claim.
+    Verifier note: a partial extension of Yu-Oh is a subset of the completed 25-ray SI-C set, which is KS-colourable ([14]: the smallest KS set
+    containing it has 33 rays); a subset of a colourable set is colourable, so this set cannot underlie a perfect strategy. No conflict with L1.
+[19] quant-ph/0610175: Gisin, Methot, Scarani, IJQI 5, 525-534 (2007): no bipartite pseudo-telepathy with two questions for one party; minimal input cardinality 3x3.
+[20] quant-ph/0412136: Brassard, Methot, Tapp: two-player pseudo-telepathy needs at least a 3x3 entangled system.
+[21] arXiv:2306.10427: Kirchweger, Peitl, Szeider (IJCAI 2023): improved KS lower bound (value not on abs page); 24 confirmed via search snippet of Li-Bright-Ganesh IJCAI 2024 (arXiv:2306.13319).
+Web searches (8): qutrit pseudo-telepathy fewer inputs 2026; qutrit-qutrit perfect strategy minimum settings KS bases 2026; KS dimension three minimum number of bases;
+  KS three-dimensional bases minimal proof SAT 2026; two-qutrit game product record 5x9 improved; four-input lower bound POVMs 2026; KS 13/12 bases bipartite game 2026;
+  two-qutrit non-maximally entangled pseudo-telepathy construction 2026; Gonzales-Ureta/Trandafir/Cabello qutrit 2025-2026.
+  Result: no construction below 45 and no exclusion of 5x8, 6x7, 7x6, 4x10, 4x11 surfaced. (CHTW Kochen-Specker game = two qutrits, ~527 input pairs.)

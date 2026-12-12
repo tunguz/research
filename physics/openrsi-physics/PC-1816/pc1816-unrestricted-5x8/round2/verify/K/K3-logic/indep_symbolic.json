@@ -1,0 +1,86 @@
+{
+ "S1_Ep_resolves": {
+  "ok": true,
+  "note": "E' resolves diag(s,s,s3)"
+ },
+ "S2_pdF_equals_asymF_at_Delta0": {
+  "ok": true,
+  "note": "theta_pdF = theta_asymF = (s+s3)/(2s+s3) at s1=s2"
+ },
+ "S2_row1_overlap": {
+  "ok": true,
+  "note": "row1 r = (1+n_z)/2 (direct)"
+ },
+ "S2_row23_overlap": {
+  "ok": true,
+  "note": "rows 2,3 r = s(1-n_z)/(2(s+s3)) (direct)"
+ },
+ "S2_monotone": {
+  "ok": true,
+  "note": "r1 increasing, r23 decreasing in n_z"
+ },
+ "S2_top": {
+  "ok": true,
+  "note": "top = s3/(2s+s3)"
+ },
+ "S2_bot": {
+  "ok": true,
+  "note": "bot = -s3(3s+2s3)/(s(2s+s3))"
+ },
+ "S2_measure": {
+  "ok": true,
+  "note": "measure (top-bot)/2 = s3/s = (s1-s2+s3)/s1 at s1=s2"
+ },
+ "S2_band_inside_condition": {
+  "ok": true,
+  "note": "bot+1 >= 0  <=>  x^2 + x - 1 <= 0, x = s3/s <= (sqrt5-1)/2 = 0.618 (holds for x <= 1/k, k >= 2)"
+ },
+ "S2_truncation_beyond_golden": {
+  "ok": true,
+  "note": "for s3/s = 0.9 (> 0.618) E' bad set is truncated and has measure (top+1)/2 < s3/s (E' not extremal there)"
+ },
+ "S3_bloch_u": {
+  "ok": true,
+  "note": "c(u), c(-u) have Bloch vectors +u, -u"
+ },
+ "S3_sym_resolves": {
+  "ok": true,
+  "note": "symmetric E' (4 rows, q split equally) resolves diag(s,s,s3)"
+ },
+ "S3_sym_overlaps": {
+  "ok": true,
+  "note": "rows: r = s(1 +- n.u)/(2s+s3) (direct)"
+ },
+ "S3_bad_asymF": {
+  "ok": true,
+  "note": "asymF bad set = {|n.u| <= s3/s}"
+ },
+ "S3_bad_half": {
+  "ok": true,
+  "note": "threshold-1/2 bad set = {|n.u| <= s3/(2s)}"
+ },
+ "S3_zone_area": {
+  "ok": true,
+  "note": "area{|n.u| <= x} = 4 pi x -> sphere measure x; asymF: s3/s = bound (extremal for every s3 <= s)"
+ },
+ "S4_worst_point_exact": {
+  "ok": true,
+  "note": "n* = equator at azimuth pi/2+pi/(2k): min_j |n*.u_j| = sin(pi/(2k)), k=1..24"
+ },
+ "S5_E_resolves": {
+  "ok": true,
+  "note": "E resolves diag(s1,s2,s3)"
+ },
+ "S5_E_overlaps": {
+  "ok": true,
+  "note": "E rows: r = s1(1+n_z)/(2(s1+s3)), (1-n_z)/2"
+ },
+ "S5_E_bad_H": {
+  "ok": true,
+  "note": "E bad set in H at 1/2 = {0 <= n_z <= s3/s1}, measure s3/s1 (= symH bound)"
+ },
+ "S5_symE_measure_H": {
+  "ok": true,
+  "note": "symmetric E at s1=s2: zone {|n.u| <= s3/(2s)} with u horizontal is z-reflection symmetric, hemisphere measure = sphere measure = s3/(2s) = half the symH bound s3/s1"
+ }
+}

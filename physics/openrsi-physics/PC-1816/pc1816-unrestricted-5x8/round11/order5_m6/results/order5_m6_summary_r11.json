@@ -1,0 +1,108 @@
+{
+  "track": "round11/order5_m6",
+  "alarms": 0,
+  "phaseA": {
+    "total_sec": 912.89,
+    "n_points": 1658,
+    "n_nm_runs": 6,
+    "n_alarms": 0,
+    "H_5_0_counts": {
+      "total": 829,
+      "degenerate": 0,
+      "W_empty": 791,
+      "live_I": 2,
+      "live_W_only": 36,
+      "alarms": 0
+    },
+    "H_5_0_omega": [
+      13,
+      18,
+      20
+    ],
+    "H_5_1_counts": {
+      "total": 829,
+      "degenerate": 0,
+      "W_empty": 718,
+      "live_I": 58,
+      "live_W_only": 53,
+      "alarms": 0
+    },
+    "H_5_1_omega": [
+      8,
+      12,
+      20
+    ]
+  },
+  "certs": {
+    "cert_h50_f3_allstate_r11.json.gz": {
+      "sha256": "3208970a47d40da35204887cad4c1c6ac73ee47f6d6602de7b1895df2fdef774",
+      "bytes": 65087,
+      "kind": "h_5_0_f3_allstate_r11",
+      "Q_size": 25,
+      "n_groups": 5,
+      "n_coplanar_ray_triples": 60,
+      "n_certified_triple_orbits": 435,
+      "n_surviving_triple_orbits": 25,
+      "n_certified_quad_orbits": 0,
+      "support_size": 25,
+      "max_cov_by_7": 21,
+      "rho_4d_box": "1/100000"
+    },
+    "cert_h51_f3_allstate_r11.json.gz": {
+      "sha256": "4f8b054c7fa70b5f3a3b96b173de48094afff7b9724e871b5a0cdeae961394be",
+      "bytes": 57192,
+      "kind": "h_5_1_f3_allstate_r11",
+      "Q_size": 25,
+      "n_groups": 5,
+      "n_coplanar_ray_triples": 0,
+      "n_certified_triple_orbits": 451,
+      "n_surviving_triple_orbits": 9,
+      "n_certified_quad_orbits": 2,
+      "support_size": 25,
+      "max_cov_by_7": 21,
+      "rho_4d_box": "1/100000"
+    },
+    "cert_h50_nonmax_witness_r11.json.gz": {
+      "sha256": "472544b7159bcff4328d850f20af78da4c8b58d994a3096b92c709770bab73af",
+      "bytes": 1168,
+      "kind": "h50_nonmax_witness_r11",
+      "U_label": "U_Qi_2021_345_d90",
+      "U_den": 4205,
+      "Tr_H_noI": -183767,
+      "G0_diag": [
+        3,
+        3,
+        4
+      ],
+      "G0_den": 10,
+      "clique_size": 12,
+      "n_pairs": 66
+    },
+    "cert_h50_3d_real_allstate_r11.json.gz": {
+      "sha256": "f3303bdb6821fd1c051c1ee3b9632b7ffd04e6bbd38b85340c0430af4700de43",
+      "bytes": 5583,
+      "kind": "h_5_0_3d_real_r11",
+      "n_leaves": 776,
+      "counts": {
+        "EA": 52,
+        "P": 85,
+        "EI": 639
+      },
+      "domain_vol": "25/216",
+      "per_sign_vol": "25/432",
+      "vols": {
+        "EA": "1775/110592",
+        "EI": "111325/1769472",
+        "P": "65075/1769472"
+      },
+      "vol_pcts": {
+        "EA": 13.8672,
+        "EI": 54.3579,
+        "P": 31.7749
+      },
+      "allstate_vol": "93475/1769472",
+      "allstate_pct": 45.6421,
+      "ea_of_nonP_pct": 20.3256
+    }
+  }
+}

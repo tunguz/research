@@ -1,0 +1,124 @@
+{
+ "claim_id": "E1-W",
+ "verdict": "confirmed (exact); not refuted, not overstated",
+ "exact_independent_check (check_W_exact.py, standard library Fractions, own Q(sqrt(-3)) arithmetic)": {
+  "E57_rebuilt_from_definition": {
+   "rays": 57,
+   "bases": 22,
+   "cert_bases_equal_library_[10,11,12,14,16,19]_in_order": true,
+   "library_order_cross_checked_against_search/library_sweep.py": true,
+   "bases_orthogonal": true
+  },
+  "part_a": {
+   "traceless": true,
+   "PSD_on_108_planes_listed_vectors_as_rays": true,
+   "PSD_on_108_planes_conjugated_vectors_as_rays": false,
+   "note": "listed vectors are the steered rays in the track convention; conj(H_w) works for the other reading; conclusion conjugation-invariant",
+   "weights_positive_1_or_2": true,
+   "weighted_sum_zero": true,
+   "rank_over_Q": 8,
+   "all_108_compressions_singular_PSD": true,
+   "pass": true
+  },
+  "orbit_structure": {
+   "group_size": 432,
+   "stabilizer_size": 36,
+   "word_orbits": 28,
+   "orbit_of_000000_size": 18,
+   "orbit_of_000000_equals_cert_words": true
+  },
+  "part_b": {
+   "all_729_words_once": true,
+   "terms_checked": 4236,
+   "words_failing": 0,
+   "convention_counts": {
+    "u": 729,
+    "conj_u": 0,
+    "both": 0
+   },
+   "line_only_words": 711,
+   "nonline_words_equal_orbit_of_000100": true,
+   "pass": true
+  },
+  "W_equals_I_over_3": true
+ },
+ "mutation_tests (mutate_check.py, mutate_extra.py)": {
+  "n": 15,
+  "all_as_expected": true,
+  "note": "a swap of word labels 200<->201 is accepted because each POVM also excludes the other word (valid certificate); swap 0<->728 rejected"
+ },
+ "numerical_primal_SDP (primal_W_sdp.py; steered convention; no track duals/POVMs used)": {
+  "control_single_word_CLARABEL": {
+   "n_directions": 3,
+   "max_spread": 3.985118723537724,
+   "min_spread": 1.4197128163337354,
+   "all_optimal": true
+  },
+  "orbit18_steered_CLARABEL": {
+   "n_directions": 5,
+   "max_spread": 1.3202763660125072e-08,
+   "min_spread": 2.682108868334865e-09,
+   "all_optimal": true
+  },
+  "orbit18_listed_vectors_as_rays_CLARABEL": {
+   "n_directions": 3,
+   "max_spread": 1.1681739436886218e-08,
+   "min_spread": 5.5495372741631854e-09,
+   "all_optimal": true
+  },
+  "all729_steered_CLARABEL": {
+   "n_directions": 4,
+   "max_spread": 3.5610654147699705e-09,
+   "min_spread": 3.625298949927469e-10,
+   "all_optimal": true
+  },
+  "all729_steered_SCS": {
+   "n_directions": 2,
+   "max_spread": 4.790420613520752e-06,
+   "min_spread": 6.463993562633163e-08,
+   "all_optimal": true
+  },
+  "reading": "max Tr(GR) - min Tr(GR) over W ~ 1e-9 (Clarabel), <= 5e-6 (SCS), and the value equals Tr(R)/3: W = {I/3} numerically, nonempty"
+ },
+ "numerical_tightness_scan (tight_scan.py; primal depth along 4 random directions per word; Clarabel)": {
+  "n_tight": 36,
+  "tight_equals_orbit000000_union_orbit000100": true,
+  "largest_tight_depth": 1.3660413748326624e-09,
+  "smallest_nontight_depth": 0.09053977295601129,
+  "solver_failures": 0
+ },
+ "track_verifiers_rerun_for_reproducibility_only": {
+  "verify_e1.py": "PART II VERIFIED, PART IV VERIFIED",
+  "verify_e1_alt.py": "alt PART II, alt PART IV verified"
+ },
+ "files": [
+  "check_W_exact.py",
+  "check_W_exact.json",
+  "check_W_exact.log",
+  "mutate_check.py",
+  "mutate_check.json",
+  "mutate_check.log",
+  "mutate_extra.py",
+  "mutate_extra.json",
+  "mutate_extra.log",
+  "primal_W_sdp.py",
+  "primal_W_sdp.json",
+  "primal_W_sdp.log",
+  "lines_and_orbit.py",
+  "lines_and_orbit.json",
+  "lines_and_orbit.log",
+  "lib_order_and_lines.py",
+  "lib_order_and_lines.json",
+  "lib_order_and_lines.log",
+  "tight_scan.py",
+  "tight_scan.json",
+  "tight_scan.log",
+  "track_verify_e1_rerun.log",
+  "track_verify_e1_alt_rerun.log",
+  "mut/"
+ ],
+ "caveats": [
+  "lib_order_and_lines.log line \"words whose POVM uses only special lines: 0\" used a strict definition (two rays from different bases); with the track definition (lines include the 18 Alice rays) the count is 711 (lines_and_orbit.json)",
+  "the tightness scan is numerical and uses 4 directions per word"
+ ]
+}

@@ -9,6 +9,20 @@
 
 Every configuration that combinatorics allows and that was tested turned out to be unrealizable with a Schmidt-rank-3 state, or realizable but with Alice words that no Bob POVM can exclude.
 
+**Update ([`../attack`](../attack/README.md)).** Later work on this folder's results found the following:
+- The 4×11 result below is now **exact within this model**. The UNSAT proof is DRAT-checked, and every blocked graph has an exact certificate.
+- 25 of the 28 four-setting cores and 55 of the 137 five-setting cores are certified unrealizable.
+- The realizer's state box (§4.2) did not cover the whole admissible region. Re-tested over all of it, every archived core still holds (numerically).
+- The 5×8 loop still has not converged.
+- Most exact cores learned for 5×8 rely on the distinct-ray assumption, and many are realizable once rays from different settings coincide.
+
+**Update ([`../round2`](../round2/README.md) §6).** Round two wrote the metric-power closure into the SAT formula itself.
+- **No game with 3 or 4 Alice settings exists in this model for any number of Bob settings** (exact, DRAT-checked twice, core-free).
+  - This removes the bound B ≤ 11 below.
+  - It also holds in a variant of the model in which rays from different settings may coincide (M1's coincident-ray model).
+- A second coincident-ray model (M2) rules out 4×B for B ≤ 11 and 3×B for every B (exact, DRAT-checked).
+- For 5 settings the closure is satisfiable already at 5×3, so metric-power reasoning alone cannot settle 5×8. It remains open. One 5×8 witness falls to a zero-pattern expansion step, so it is not established that only algebraic certificates can close it.
+
 ---
 
 ## 1. The steering picture for a general state
@@ -79,7 +93,7 @@ In 7 of 8 sampled cores, the near-solutions degenerate toward a state with one d
 - Bob vectors on special lines (perpendiculars of two steered vectors);
 - coincidental extra incidences.
 
-So they rule out the new mechanism on its own, not every game. They also assume Alice's measurement vectors are pairwise distinct across settings, and their numerical cores are not certified.
+So they rule out the new mechanism on its own, not every game. They also assume Alice's measurement vectors are pairwise distinct across settings. The numerical cores were not certified here. The 4×11 verdict has since been made exact without them ([`../attack`](../attack/README.md) §2.2).
 
 **Every word containing a G-adjacent pair** ([`nit_sat.py`](nit_sat.py), exact SAT under rules 1–3):
 - impossible with 3 settings;
@@ -94,7 +108,7 @@ Scored over *all* Bob POVMs at their own state, **all 48 configurations are dead
 
 ## 5. What remains open
 
-Bob vectors that are not steered states, such as lines orthogonal to two steered vectors (Cabello's Bob bases are of this kind), are outside the steered-basis model. The any-POVM scoring includes them only for configurations already built. A complete search would need the general model (Bob line vectors as unknowns; [`real3.py`](real3.py) already supports them) and a better way to block symmetric cores than listing every relabelling. The numerical cores would also need exact certificates (e.g. Gröbner bases) before anything here could become a proof.
+Bob vectors that are not steered states, such as lines orthogonal to two steered vectors (Cabello's Bob bases are of this kind), are outside the steered-basis model. The any-POVM scoring includes them only for configurations already built. A complete search would need two things: the general model (Bob line vectors as unknowns; [`real3.py`](real3.py) already supports them), and a better way to block symmetric cores than listing every relabelling. For 4×11 within the steered-basis model, exact certificates now replace the numerical cores ([`../attack`](../attack/README.md)). For 5×8 they do not yet.
 
 ## Files
 

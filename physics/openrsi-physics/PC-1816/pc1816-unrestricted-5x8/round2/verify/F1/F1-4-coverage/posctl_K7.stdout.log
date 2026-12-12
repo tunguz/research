@@ -1,0 +1,14 @@
+pool base 945 closed under symmetry 3359 max size 1080 6s
+{"pool": 3359, "uncoverable_words_by_pool": 0, "geometry_free_lp": 7.000000000000003, "geometry_free_milp": 7, "geometry_free_milp_dual": 7.0}
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/cegar.py", line 156, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/landscape/cegar.py", line 86, in main
+    sat.add_clause([j + 1 for j in np.nonzero(colbool[:, w])[0]])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/pysat/solvers.py", line 1680, in add_clause
+    res = self.solver.add_clause(clause, no_return)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/pysat/solvers.py", line 2962, in add_clause
+    res = pysolvers.cadical195_add_cl(self.cadical, clause)
+TypeError: integer expected

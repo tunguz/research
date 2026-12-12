@@ -1,0 +1,202 @@
+{
+ "note": "Critic spot check (numerical): is M1's provisional block 68 (12 edges, 5 settings) realizable\nwhen G also satisfies state condition (i) s1 < s2 + s3 (and K's T5 bound s3/s1 > 2/19 for k = 5)?\nThe M1 C3 skeptic found realizations only in a box g_max/g_min <= 676 that ignores condition (i).\nModel (as in verify/M1/C3-independent/num_recheck.py): orthonormal bases phi_{x,i} of C^3 and\nG = diag(g) > 0 with phi_u^* G phi_v = 0 for every edge (u, v); g_i = s_i^2 (Schmidt squares).\nMode 'box': log-eigenvalues in [-c, c], c = ln(676)/2 (positive control, condition (ii) only).\nMode 'adm': s3 = 1, s2 = 1 + u, s1 = s2 + v with 0 <= v <= 1 - 1e-6 (condition (i)) and s1 <= 9.5 (T5, k=5).\n",
+ "edges": [
+  [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  [
+   [
+    0,
+    2
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    0
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  [
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ ],
+ "witness_control": {
+  "maxres_at_skeptic_witness": 2.220446049250313e-16,
+  "witness_g_sorted": [
+   19.99999999999996,
+   0.3055219682432041,
+   0.050000000000001536
+  ],
+  "witness_cond_i_margin_s2+s3-s1": -3.695788740559078
+ },
+ "box": {
+  "mode": "box",
+  "starts": 12,
+  "n_realizable(maxres<1e-9)": 2,
+  "best": {
+   "start": 3,
+   "maxres": 2.220446049250313e-16,
+   "g_sorted": [
+    20.94258541884385,
+    2.0375259161788737,
+    0.16026055503304681
+   ],
+   "ratio": 130.67835322625302,
+   "cond_i_margin_s2+s3-s1": -2.7485620812388634
+  },
+  "maxres_quantiles": [
+   2.220446049250313e-16,
+   4.782932329208435e-06,
+   6.602605829549538e-05
+  ],
+  "realizable_examples": [
+   {
+    "start": 3,
+    "maxres": 2.220446049250313e-16,
+    "g_sorted": [
+     20.94258541884385,
+     2.0375259161788737,
+     0.16026055503304681
+    ],
+    "ratio": 130.67835322625302,
+    "cond_i_margin_s2+s3-s1": -2.7485620812388634
+   },
+   {
+    "start": 8,
+    "maxres": 1.232071777515924e-14,
+    "g_sorted": [
+     25.998546825220064,
+     0.4486634572141358,
+     0.03846502761472779
+    ],
+    "ratio": 675.9009010893193,
+    "cond_i_margin_s2+s3-s1": -4.232928533251944
+   }
+  ]
+ },
+ "adm": {
+  "mode": "adm",
+  "starts": 110,
+  "n_realizable(maxres<1e-9)": 0,
+  "best": {
+   "start": 2,
+   "maxres": 0.0009700964064753833,
+   "g_sorted": [
+    90.24998100000091,
+    72.24999999999994,
+    1.0
+   ],
+   "ratio": 90.24998100000091,
+   "cond_i_margin_s2+s3-s1": 1.0000000010279564e-06
+  },
+  "maxres_quantiles": [
+   0.0009700964064753833,
+   0.0010470163127323363,
+   0.006542943468360632
+  ],
+  "realizable_examples": []
+ },
+ "seconds": 457.36072874069214
+}

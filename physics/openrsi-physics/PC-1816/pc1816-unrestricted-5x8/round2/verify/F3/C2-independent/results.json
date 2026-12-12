@@ -1,0 +1,105 @@
+{
+ "claim": "C2 (track F3): 69 Fourier phase-copy orbits have empty W (exact), hence no perfect game at any state with any Bob settings/POVMs",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "label": "exact (independent exact re-check in Q(sqrt3)(i) arithmetic, stdlib only) + numerical cross-checks",
+ "exact_check": {
+  "script": "indep_verify_c2.py",
+  "log": "indep_verify_c2.log",
+  "summary": {
+   "n_certs": 69,
+   "n_all_ok": 69,
+   "n_fail": 0,
+   "neg_controls_[rejected,accepted]": {
+    "rotate": [
+     69,
+     0
+    ],
+    "shift_S": [
+     69,
+     0
+    ],
+    "shift_plane": [
+     69,
+     0
+    ]
+   },
+   "seconds": 16.1
+  },
+  "method": "rays rebuilt from orbit names; cert bases matched exactly (parallelism minors) to named bases; H PSD on a^perp via tr and E2 of P H P with P=(a^dag a)I-a a^dag; -(sum H) PD via tr, E2, det > 0; exact sign of p+q*sqrt3"
+ },
+ "negative_controls": "per certificate: word rotation, H_0 + tI (breaks PD of S), H_0 - tI (breaks a plane test); all 3x69 rejected",
+ "orbit_bookkeeping": {
+  "script": "enum_orbits_c2.py",
+  "N12": {
+   "n_bases": 48,
+   "group_order_nominal": 1728,
+   "group_closed_on_bases": true,
+   "distinct_basis_permutations": 576,
+   "orbits_by_size": {
+    "3": 50
+   },
+   "cfg_reps": 50,
+   "cfg_reps_pairwise_inequivalent": true,
+   "cfg_reps_cover_all_orbits": true,
+   "n_certified": 49,
+   "certified_in_cfg": true,
+   "certified_pairwise_inequivalent": true,
+   "certified_by_size": {
+    "3": 49
+   },
+   "uncertified_is_exactly_4MUB": true,
+   "uncertified_reps": [
+    "mubF12_s3:000|004|008"
+   ]
+  },
+  "N6": {
+   "n_bases": 12,
+   "group_order_nominal": 432,
+   "group_closed_on_bases": true,
+   "distinct_basis_permutations": 144,
+   "orbits_by_size": {
+    "2": 3,
+    "3": 6,
+    "4": 11,
+    "5": 13,
+    "6": 17
+   },
+   "cfg_reps": 50,
+   "cfg_reps_pairwise_inequivalent": true,
+   "cfg_reps_cover_all_orbits": true,
+   "n_certified": 20,
+   "certified_in_cfg": true,
+   "certified_pairwise_inequivalent": true,
+   "certified_by_size": {
+    "2": 3,
+    "3": 5,
+    "4": 6,
+    "5": 4,
+    "6": 2
+   }
+  }
+ },
+ "float_margins": {
+  "script": "float_margins_c2.py",
+  "summary": {
+   "n": 69,
+   "all_match": true,
+   "worst_min_plane_eig": 2.814941517998808,
+   "worst_min_eig_S": 0.9988973895795883,
+   "total_random_G_violations": 0
+  }
+ },
+ "exact_vs_float_crosscheck": {
+  "n_values_compared": 13248,
+  "max_relative_discrepancy": 8.224025350580153e-14,
+  "sign_q3_mismatches_of_20000": 0
+ },
+ "cfg_files_vs_names": {
+  "n": 100,
+  "all_match": true
+ },
+ "not_checked": [
+  "whether the certificate words are exactly the words not excludable at G=I (irrelevant to validity)",
+  "the track verifier itself was not rerun here (done in C2-logic)"
+ ]
+}

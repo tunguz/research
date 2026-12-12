@@ -1,0 +1,801 @@
+{
+  "penrose_40_note": "Penrose's classic 40-ray dodecahedral KS set (20 pure + 20 orthogonal) is a spin-3/2 (C^4, 2-qubit) construction, NOT a C^3 (qutrit) construction; omitted as a C^3 set and replaced by 3D icosahedral H_3 axis closure (217v/72b) and complex Z[phi, i].",
+  "controls": {
+    "cabello_5x9_E57": {
+      "n_words": 243,
+      "uncovered": 0,
+      "n_cols": 9,
+      "n_special_lines": 69,
+      "lp": 9.0,
+      "milp": 9
+    }
+  },
+  "exhaustive_lib_basis_sweeps": [
+    {
+      "name": "Conway_Kochen_31_Z",
+      "rays": 31,
+      "edges": 71,
+      "bases": 17,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "m": 5,
+          "target_T": 8,
+          "total_combos": 6188,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 6188,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 6,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "m": 6,
+          "target_T": 7,
+          "total_combos": 12376,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 12376,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 3,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "m": 7,
+          "target_T": 6,
+          "total_combos": 19448,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 19448,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 1,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 6.39
+    },
+    {
+      "name": "Peres_33_Zsqrt2",
+      "rays": 33,
+      "edges": 72,
+      "bases": 16,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "m": 5,
+          "target_T": 8,
+          "total_combos": 4368,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 4368,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 11,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "m": 6,
+          "target_T": 7,
+          "total_combos": 8008,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 8008,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 13,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "m": 7,
+          "target_T": 6,
+          "total_combos": 11440,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 11440,
+          "covered_by_lib_bases": 1,
+          "min_uncovered_words": 0,
+          "best_lp": 9.0,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.53
+    },
+    {
+      "name": "YuOh_13_step1_25v",
+      "rays": 25,
+      "edges": 48,
+      "bases": 16,
+      "is_complete_triple_KS": false,
+      "shapes": {
+        "m=5": {
+          "m": 5,
+          "target_T": 8,
+          "total_combos": 4368,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 4368,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 10,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "m": 6,
+          "target_T": 7,
+          "total_combos": 8008,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 8008,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 14,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "m": 7,
+          "target_T": 6,
+          "total_combos": 11440,
+          "exhaustive_vs_lib_bases": true,
+          "tested": 11440,
+          "covered_by_lib_bases": 0,
+          "min_uncovered_words": 14,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.92
+    }
+  ],
+  "special_line_libraries": [
+    {
+      "name": "CK31_spec_lines",
+      "rays": 31,
+      "edges": 71,
+      "bases": 17,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 6188,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 5,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 12376,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 3,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 19448,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 2,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.05
+    },
+    {
+      "name": "CK31_orth_comp",
+      "rays": 51,
+      "edges": 115,
+      "bases": 37,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 435897,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 8,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 2324784,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 7,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 10295472,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 4,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 4.45
+    },
+    {
+      "name": "real2_49v_Z2",
+      "rays": 49,
+      "edges": 138,
+      "bases": 26,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 65780,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 9,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 230230,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 4,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 657800,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 2,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 4.11
+    },
+    {
+      "name": "real2_orth_comp",
+      "rays": 109,
+      "edges": 258,
+      "bases": 86,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 34826302,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 14,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 470155077,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 8,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 5373200880,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 9,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.78
+    },
+    {
+      "name": "Peres_57_comp",
+      "rays": 57,
+      "edges": 120,
+      "bases": 40,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 658008,
+          "exhaustive": false,
+          "tested": 400,
+          "all_words_covered": 0,
+          "min_uncovered_words": 9,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 3838380,
+          "exhaustive": false,
+          "tested": 400,
+          "all_words_covered": 0,
+          "min_uncovered_words": 16,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 18643560,
+          "exhaustive": false,
+          "tested": 400,
+          "all_words_covered": 0,
+          "min_uncovered_words": 10,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 6.77
+    },
+    {
+      "name": "Zsqrt2_ext_bub",
+      "rays": 109,
+      "edges": 330,
+      "bases": 38,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 501942,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 7,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 2760681,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 7,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 12620256,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 4,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.78
+    },
+    {
+      "name": "YuOh_step2_c3",
+      "rays": 73,
+      "edges": 198,
+      "bases": 22,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 26334,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 7,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 74613,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 3,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 170544,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 1,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 2.87
+    },
+    {
+      "name": "u8_roots",
+      "rays": 91,
+      "edges": 231,
+      "bases": 13,
+      "is_complete_triple_KS": false,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 1287,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 20,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 1716,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 32,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 1716,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 48,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.12
+    },
+    {
+      "name": "u8_orth_comp",
+      "rays": 283,
+      "edges": 615,
+      "bases": 205,
+      "is_complete_triple_KS": null,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 2872408791,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 28,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 95746959700,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 48,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 2721949282900,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 108,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 4.39
+    },
+    {
+      "name": "Z_zeta8_small",
+      "rays": 325,
+      "edges": 1212,
+      "bases": 56,
+      "is_complete_triple_KS": null,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 3819816,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 20,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 32468436,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 32,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 231917400,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 48,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.62
+    },
+    {
+      "name": "u12_roots",
+      "rays": 183,
+      "edges": 633,
+      "bases": 67,
+      "is_complete_triple_KS": true,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 9657648,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 18,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 99795696,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 32,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 869648208,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 1,
+          "min_uncovered_words": 0,
+          "best_lp": 15.0,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 5.38
+    },
+    {
+      "name": "u12_orth_comp",
+      "rays": 450,
+      "edges": 1167,
+      "bases": 334,
+      "is_complete_triple_KS": null,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 33611622066,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 52,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 1843037276619,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 57,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 86359460961576,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 127,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 5.05
+    },
+    {
+      "name": "Z_phi_i_complex",
+      "rays": 295,
+      "edges": 1125,
+      "bases": 63,
+      "is_complete_triple_KS": null,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 7028847,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 20,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 67945521,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 32,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 553270671,
+          "exhaustive": false,
+          "tested": 220,
+          "all_words_covered": 0,
+          "min_uncovered_words": 64,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 4.29
+    },
+    {
+      "name": "H3_icosa_clos",
+      "rays": 181,
+      "edges": 588,
+      "bases": 60,
+      "is_complete_triple_KS": false,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 5461512,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 18,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 50063860,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 21,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 386206920,
+          "exhaustive": false,
+          "tested": 300,
+          "all_words_covered": 0,
+          "min_uncovered_words": 36,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 5.36
+    },
+    {
+      "name": "Plastic_k11_clos",
+      "rays": 78,
+      "edges": 186,
+      "bases": 17,
+      "is_complete_triple_KS": false,
+      "shapes": {
+        "m=5": {
+          "target_T": 8,
+          "total_combos": 6188,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 10,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=6": {
+          "target_T": 7,
+          "total_combos": 12376,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 10,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        },
+        "m=7": {
+          "target_T": 6,
+          "total_combos": 19448,
+          "exhaustive": false,
+          "tested": 260,
+          "all_words_covered": 0,
+          "min_uncovered_words": 9,
+          "best_lp": null,
+          "best_milp": null,
+          "hits_leq_target": []
+        }
+      },
+      "elapsed_sec": 3.27
+    }
+  ],
+  "total_elapsed_sec": 77.24
+}

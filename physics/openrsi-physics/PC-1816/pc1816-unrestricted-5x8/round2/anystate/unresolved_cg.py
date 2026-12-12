@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Fractional POVM cover at G = I for the E57 six-basis orbit
+[10,11,12,14,16,19] (round one: no lower bound obtained).  Track N found
+numerically that W = {I/3} for this orbit, so a bound > 7 at I would exclude
+6x7 for it at EVERY state.
+
+Symmetrised column generation (monomial symmetries of the configuration,
+search via attack/povm/families/cg_sym.symmetry_word_perms), Clarabel cone
+tests (fastcg.FastCone), best-first pricing with a wall-clock deadline;
+the Farley bound sum(mu)/max(1,U) of every round is a valid lower bound.
+NUMERICAL.  Usage: unresolved_cg.py [total_seconds] [price_seconds]
+Output: results/unresolved_cg.json, logs/unresolved_cg.log
+"""
+import json
+import os
+import sys
+import time
+
+for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ[v] = '1'
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import numpy as np  # noqa: E402
+import core  # noqa: E402
+import fastcg as FG  # noqa: E402
+import povm_check as PC  # noqa: E402
+from cover import maximal_masks, popcount  # noqa: E402
+from cg_sym import symmetry_word_perms, apply_perm  # noqa: E402
+
+
+def main():
+    total = float(sys.argv[1]) if len(sys.argv) > 1 else 2400
+    price_s = float(sys.argv[2]) if len(sys.argv) > 2 else 120
+    lib, idx = 'e57', [10, 11, 12, 14, 16, 19]
+    C = PC.Config(core.alice_from(lib, idx))
+    nb = len(C.words)
+    t0 = time.time()
+    perms = symmetry_word_perms(C)
+    log = open(os.path.join(HERE, 'logs', 'unresolved_cg.log'), 'w')
+    print('symmetries', len(perms), '%.1fs' % (time.time() - t0), file=log, flush=True)
+    cone = FG.FastCone(C, G=np.eye(3))
+    cols = maximal_masks([1 << i for i in range(nb)])
+    best_lb = 0.0
+    hist = []
+    outp = os.path.join(HERE, 'results', 'unresolved_cg.json')
+    it = 0
+    while time.time() - t0 < total:
+        val, mu = PC.lp_dual(cols, nb)
+        dl = min(time.time() + price_s, t0 + total)
+        best, bestT, U, nodes, exact = FG.price_deadline(C, mu, cone, 10 ** 9, deadline=dl)
+        lb = float(mu.sum() / max(1.0, U))
+        best_lb = max(best_lb, lb)
+        rec = {'iter': it, 'lp': float(val), 'best': float(best), 'U': float(U), 'exact': bool(exact), 'lb': lb,
+               'best_lb': best_lb, 'nodes': nodes, 'nsolve': cone.nsolve, 'ncols': len(cols),
+               't': round(time.time() - t0, 1)}
+        hist.append(rec)
+        print(json.dumps(rec), file=log, flush=True)
+        json.dump({'lib': lib, 'idx': idx, 'best_farley_lb': best_lb, 'complete': False, 'hist': hist,
+                   'symmetries': len(perms), 'label': 'numerical'}, open(outp, 'w'), indent=1)
+        if exact and best <= 1 + 1e-7:
+            json.dump({'lib': lib, 'idx': idx, 'best_farley_lb': max(best_lb, float(val)), 'complete': True, 'lp': float(val),
+                       'hist': hist, 'symmetries': len(perms), 'label': 'numerical'}, open(outp, 'w'), indent=1)
+            break
+        if bestT is None or best <= 1 + 1e-7:
+            # inexact pricing found no improving column: retry with more time
+            price_s *= 2
+            it += 1
+            continue
+        c = FG.closure(cone, nb, bestT[1])
+        cols = maximal_masks(cols + [apply_perm(c, wp) for wp in perms])
+        it += 1
+    print('done best_lb', best_lb, file=log, flush=True)
+
+
+if __name__ == '__main__':
+    main()

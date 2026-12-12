@@ -1,0 +1,248 @@
+{
+ "claim": "C4 (track M2): in the coincident-ray steered-basis model no 3-setting pseudo-telepathy game exists for any number of Bob settings; one 5-edge core blocks every 3-setting cover; B=200 makes the cardinality bound vacuous.",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "core_contradiction": {
+  "label": "exact (own derivation) + numerical sanity",
+  "argument": "X_x^* K X_x = I gives X_x^{-1} = X_x^* K, so a vector orthogonal to two vertices of setting x is proportional to K X_{x,k} (k the third). Hence X22 = l K X02, X02 = m K X11 (l,m != 0) and X11^* X22 = l m ||K X11||^2 != 0, contradicting edge (1,1)-(2,2). Uses only K = G^{-1} > 0; no distinct-ray assumption.",
+  "numerical_sanity": {
+   "trials": 2000,
+   "max_pole_misalignment": 5.551115123125783e-16,
+   "min_normalised_|X11^* X22|": 0.06007448809336399,
+   "label": "numerical sanity only; the exact argument is in the docstring"
+  },
+  "distinct_images_under_1296_relabellings": 162,
+  "note": "stabiliser of order 8; the track run JSON reports 1296 = group elements applied, its CNF contains 162 image clauses (consistent)"
+ },
+ "exhaustive_enumeration": {
+  "label": "exact (exhaustive integer enumeration, own code enum_p3.py, no SAT, no track code)",
+  "semantics": "class-level credited exclusions with every valid group available (T1 for all vertices, T3 for every class triangle; T2 dominated by T1); E variables tied only by Q4 (Q6 not imposed), so the search space contains every geometric configuration (true E, true C).",
+  "runs": {
+   "enum_main.json": {
+    "description": "rules R1p,R2,R3p,Q1-Q5 + core; orbit reps",
+    "partitions_used": 649,
+    "instances_searched": 8,
+    "instances_with_cover": 0,
+    "nodes": 215996,
+    "cover_classes": [],
+    "covers_contain_core_image": []
+   },
+   "enum_noorbit.json": {
+    "description": "rules R1p,R2,R3p,Q1-Q5 + core; every partition",
+    "partitions_used": 649,
+    "instances_searched": 649,
+    "instances_with_cover": 0,
+    "nodes": 1169369,
+    "cover_classes": [],
+    "covers_contain_core_image": []
+   },
+   "enum_noq5.json": {
+    "description": "rules R1p,R2,R3p,Q1-Q4 + core; orbit reps",
+    "partitions_used": 2971,
+    "instances_searched": 16,
+    "instances_with_cover": 0,
+    "nodes": 222920,
+    "cover_classes": [],
+    "covers_contain_core_image": []
+   },
+   "enum_noq5_nor3.json": {
+    "description": "rules R1p,R2,Q1-Q4 + core; orbit reps",
+    "partitions_used": 2971,
+    "instances_searched": 16,
+    "instances_with_cover": 0,
+    "nodes": 227152,
+    "cover_classes": [],
+    "covers_contain_core_image": []
+   },
+   "enum_noq5_nor3_noorbit.json": {
+    "description": "rules R1p,R2,Q1-Q4 + core; every partition",
+    "partitions_used": 2971,
+    "instances_searched": 2971,
+    "instances_with_cover": 0,
+    "nodes": 1700585,
+    "cover_classes": [],
+    "covers_contain_core_image": []
+   },
+   "enum_noq5_nor3_nor1.json": {
+    "description": "rules R2,Q1-Q4 + core (R1p dropped; control)",
+    "partitions_used": 2971,
+    "instances_searched": 16,
+    "instances_with_cover": 8,
+    "nodes": 815,
+    "cover_classes": [
+     [],
+     [
+      [
+       5,
+       6
+      ]
+     ],
+     [
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     [
+      [
+       2,
+       3
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     [
+      [
+       2,
+       3,
+       6
+      ]
+     ],
+     [
+      [
+       2,
+       3,
+       6
+      ],
+      [
+       5,
+       7
+      ]
+     ],
+     [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       5,
+       7
+      ]
+     ]
+    ],
+    "covers_contain_core_image": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "enum_nocore.json": {
+    "description": "rules R1p,R2,R3p,Q1-Q5, NO core (positive control)",
+    "partitions_used": 649,
+    "instances_searched": 8,
+    "instances_with_cover": 1,
+    "nodes": 39962,
+    "cover_classes": [
+     []
+    ],
+    "covers_contain_core_image": [
+     true
+    ]
+   }
+  }
+ },
+ "crosschecks": {
+  "label": "exact (brute force) / SAT (own CNF, 3 solvers)",
+  "brute_force_vs_bb_instances": 28,
+  "brute_force_vs_bb_all_agree": true,
+  "brute_force_positive_instances": 6,
+  "own_sat_C_empty": {
+   "with_core": {
+    "cadical195": "UNSAT",
+    "glucose4": "UNSAT",
+    "minisat22": "UNSAT",
+    "clauses": 1629
+   },
+   "without_core": {
+    "cadical195": "SAT",
+    "model_covers_class_semantics": true,
+    "model_contains_core": true,
+    "glucose4": "SAT",
+    "minisat22": "SAT",
+    "clauses": 1467
+   }
+  }
+ },
+ "track_evidence_reproduction": {
+  "own_rup_checker": "formula header (1208, 4163), input clauses 4163 (tautologies 0), lemmas 3670, deletions ignored 4028, top-level conflict after lemma 3499, 1.0s\ns VERIFIED",
+  "track_commands": "c formula: header 1208 vars 4163 clauses; read 4163 clauses; stored 4140; top-level units 23\nc proof: 3670 lemmas read, 4028 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 3499; 0.0 s\ns VERIFIED\nexit=0\ncore0000.json: OK\n{\"checked\": 1, \"ok\": 1, \"failed\": 0}\nexit=0",
+  "sha256_cnf": "be5324eb56452e549c023335d9489d8a8c0354e0e1bf34c7e5e336195ee890f0",
+  "sha256_drat": "96414f3be0520a15ad593781090e5607e0a4b4116b88fb5f091cb497013391b4",
+  "hashes_match_track_results_json": true
+ },
+ "cardinality_vacuity": {
+  "group_variables": {
+   "T1": 9,
+   "T2": 27,
+   "T3": 84,
+   "total": 120
+  },
+  "B": 200,
+  "cnf_clause_count": "4163 = 3537 base + 464 lex + 162 core images; 0 cardinality clauses (track audit card_clauses=0)"
+ },
+ "findings": [
+  "No cover exists for any coincidence pattern (8 orbit types / 649 partitions under Q5; 16 / 2971 without Q5) once the core orbit is forbidden.",
+  "Without the core, covers exist only with no coincidences, and every one found contains a core image.",
+  "R3prime and Q5 are not needed; R1prime is essential (dropping it gives core-free covers in 8 of 16 orbit types). R1prime, R2, Q1-Q4 and the core are all valid geometric facts.",
+  "Scope: the statement is internal to the restricted steered-basis model, as the claim says; it is not a statement about general 3-setting games."
+ ],
+ "files": [
+  "control_candidate.json",
+  "control_candidate.py",
+  "core_check.json",
+  "core_check.py",
+  "crosscheck.json",
+  "crosscheck.log",
+  "crosscheck.py",
+  "enum_main.json",
+  "enum_main.log",
+  "enum_nocore.json",
+  "enum_nocore.log",
+  "enum_noorbit.json",
+  "enum_noorbit.log",
+  "enum_noq5.json",
+  "enum_noq5.log",
+  "enum_noq5_nor3.json",
+  "enum_noq5_nor3.log",
+  "enum_noq5_nor3_noorbit.json",
+  "enum_noq5_nor3_noorbit.log",
+  "enum_noq5_nor3_nor1.json",
+  "enum_noq5_nor3_nor1.log",
+  "enum_p3.py",
+  "rup_P3B200.log",
+  "rup_check.py",
+  "track_check_reproduction.log"
+ ]
+}

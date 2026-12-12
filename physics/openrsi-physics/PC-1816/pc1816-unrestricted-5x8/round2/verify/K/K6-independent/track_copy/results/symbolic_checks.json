@@ -1,0 +1,224 @@
+{
+ "P1_overlap_identity": {
+  "ok": true,
+  "note": "|c(n)^dag w|^2 = (|w|^2 + n.b(w))/2 with b(w) the Bloch vector of w"
+ },
+ "P1_eDe": {
+  "ok": true,
+  "note": "e(n)^dag D e(n) = (S + Delta n_z)/2"
+ },
+ "P2_archimedes": {
+  "ok": true,
+  "note": "area{a<=n.h<=b} = 2 pi (b-a), -1<=a<=b<=1"
+ },
+ "P3_layer_cake": {
+  "ok": true,
+  "note": "int_0^{A kappa/2pi} (A - 2 pi s/kappa) ds = kappa A^2/(4 pi)"
+ },
+ "P3_bottom_hemisphere": {
+  "ok": true,
+  "note": "int over {0<=n_z<=A/2pi} of n_z dA = A^2/(4pi)"
+ },
+ "P3_bottom_sphere": {
+  "ok": true,
+  "note": "int over {n_z<=-1+A/2pi} of n_z dA = A^2/(4pi) - A"
+ },
+ "P4_budget_identity": {
+  "ok": true,
+  "note": "sum p_j d_j = (2c-1) sum p_j + 2c sum q_j - n.(sum p_j h_j)"
+ },
+ "P4_c_half": {
+  "ok": true,
+  "note": "c = 1/2: budget = s3"
+ },
+ "P4_c_asymH": {
+  "ok": true,
+  "note": "c = 1 - S/(2T): budget = 2 s3"
+ },
+ "P4_c_asymF": {
+  "ok": true,
+  "note": "c = 1 - s2/T: budget + Delta = 2(s1-s2+s3)"
+ },
+ "P4_auto_thresholds": {
+  "ok": true,
+  "note": "Alice thresholds S/(2T) (hemisphere) and s2/T (sphere) are exactly 1 - (Bob threshold)"
+ },
+ "P5_two_theta": {
+  "ok": true,
+  "note": "2 theta(n) = (S + 2 s3 - Delta n_z)/T"
+ },
+ "P5_budget_at_s3p_eq_s3": {
+  "ok": true,
+  "note": "budget with s3p = s3 equals 2 s3 - 2 Delta n_z (and is increasing in s3p since 2 theta > 0)"
+ },
+ "P5_alpha_beta_split": {
+  "ok": true,
+  "note": "d_j(n) = alpha_j - n.(h_j + beta_j z), beta_j = Delta (1+t_j)/T >= 0"
+ },
+ "P5_kappa_ineq": {
+  "ok": true,
+  "note": "|h + beta z|^2 - (1 + beta h_z)^2 = beta^2 (1 - h_z^2) >= 0 for |h| = 1"
+ },
+ "P5_Q_simplification": {
+  "ok": true,
+  "note": "Q = S + 2Delta - Delta(s3-Delta)/T = 2 s1 (2 s1 + s3)/T"
+ },
+ "P5_Q_ge_S_plus_Delta": {
+  "ok": true,
+  "note": "Q - (S + Delta) = Delta (S+Delta)/T >= 0"
+ },
+ "P6_bound_symH": {
+  "ok": true,
+  "note": "bad-set measure bound symH = s3/s1"
+ },
+ "P6_bound_asymH": {
+  "ok": true,
+  "note": "bad-set measure bound asymH = 2*s3/s1"
+ },
+ "P6_bound_symF": {
+  "ok": true,
+  "note": "bad-set measure bound symF = (s1 - s2 + s3)/(2*s1)"
+ },
+ "P6_bound_asymF": {
+  "ok": true,
+  "note": "bad-set measure bound asymF = (s1 - s2 + s3)/s1"
+ },
+ "P6_bound_pdF": {
+  "ok": true,
+  "note": "bad-set measure bound pdF = (s1 - s2 + s3)*(s1 + s2 + s3)/(s1*(2*s1 + s3))"
+ },
+ "P6_bound_pdH": {
+  "ok": true,
+  "note": "bad-set measure bound pdH = 2*s3*(s1 + s2 + s3)/(s1*(2*s1 + s3))"
+ },
+ "P6_symH_to_constant1": {
+  "ok": true,
+  "note": "m * s3/s1 < 1  <=>  s1 > m s3 (union over all m inputs)"
+ },
+ "P7_E_resolves_D": {
+  "ok": true,
+  "note": "E = {(sqrt(s1/2),0,+-sqrt(s3/2)), (0,sqrt(s2),0)} resolves D"
+ },
+ "P7_E_good_sets": {
+  "ok": true,
+  "note": "row 1,2 good iff n_z > s3/s1; row 3 good iff n_z < 0 -> bad set in H is {0 <= n_z <= s3/s1}, measure s3/s1 = bound symH"
+ },
+ "P7_Ep_resolves_D": {
+  "ok": true,
+  "note": "E' = {(sqrt(s),0,0), (0,sqrt(s/2),+-sqrt(s3/2))} resolves diag(s,s,s3)"
+ },
+ "P7_Ep_bad_set": {
+  "ok": true,
+  "note": "E' at s1=s2=s: bad set {bot <= n_z <= top}, full-sphere measure s3/s = bound asymF (sharp)"
+ },
+ "P7_Ep_band_inside": {
+  "ok": true,
+  "note": "band lies inside [-1,1] when s3/s <= (sqrt5-1)/2 (checked at s3/s = 1/2)"
+ },
+ "P8_two_vector": {
+  "ok": true,
+  "note": "sqrt(cd) > sqrt((1-c)(1-d))  <=>  c + d > 1; |x^dag y| >= |x.e||e.y| - |x_perp||y_perp|"
+ },
+ "P9_min_iB": {
+  "ok": true,
+  "note": "(i) + (B'): s3/s1 >= 1/(2k)"
+ },
+ "P9_K1_monotone": {
+  "ok": true,
+  "note": "dF/dDelta = k - (2+y)/(2-Delta+y)^2 >= k - 5/8 > 0 for 0 <= Delta <= y <= 1/2"
+ },
+ "P9_min_iK1": {
+  "ok": true,
+  "note": "(i) + (K1): s3/s1 > 2/(4k-1)"
+ },
+ "P9_table": [
+  {
+   "shape": "5x8",
+   "m": 13,
+   "k": 5,
+   "old_2m": "1/26",
+   "constant1": "1/13",
+   "i_plus_B": "1/10",
+   "i_plus_K1": "2/19",
+   "i_plus_K1_float": 0.10526315789473684,
+   "g3_over_g1_min": "4/361"
+  },
+  {
+   "shape": "6x7",
+   "m": 13,
+   "k": 6,
+   "old_2m": "1/26",
+   "constant1": "1/13",
+   "i_plus_B": "1/12",
+   "i_plus_K1": "2/23",
+   "i_plus_K1_float": 0.08695652173913043,
+   "g3_over_g1_min": "4/529"
+  },
+  {
+   "shape": "7x6",
+   "m": 13,
+   "k": 6,
+   "old_2m": "1/26",
+   "constant1": "1/13",
+   "i_plus_B": "1/12",
+   "i_plus_K1": "2/23",
+   "i_plus_K1_float": 0.08695652173913043,
+   "g3_over_g1_min": "4/529"
+  },
+  {
+   "shape": "4x11",
+   "m": 15,
+   "k": 4,
+   "old_2m": "1/30",
+   "constant1": "1/15",
+   "i_plus_B": "1/8",
+   "i_plus_K1": "2/15",
+   "i_plus_K1_float": 0.13333333333333333,
+   "g3_over_g1_min": "4/225"
+  },
+  {
+   "shape": "4x10",
+   "m": 14,
+   "k": 4,
+   "old_2m": "1/28",
+   "constant1": "1/14",
+   "i_plus_B": "1/8",
+   "i_plus_K1": "2/15",
+   "i_plus_K1_float": 0.13333333333333333,
+   "g3_over_g1_min": "4/225"
+  },
+  {
+   "shape": "3x14",
+   "m": 17,
+   "k": 3,
+   "old_2m": "1/34",
+   "constant1": "1/17",
+   "i_plus_B": "1/6",
+   "i_plus_K1": "2/11",
+   "i_plus_K1_float": 0.18181818181818182,
+   "g3_over_g1_min": "4/121"
+  },
+  {
+   "shape": "8x5",
+   "m": 13,
+   "k": 5,
+   "old_2m": "1/26",
+   "constant1": "1/13",
+   "i_plus_B": "1/10",
+   "i_plus_K1": "2/19",
+   "i_plus_K1_float": 0.10526315789473684,
+   "g3_over_g1_min": "4/361"
+  },
+  {
+   "shape": "5x9",
+   "m": 14,
+   "k": 5,
+   "old_2m": "1/28",
+   "constant1": "1/14",
+   "i_plus_B": "1/10",
+   "i_plus_K1": "2/19",
+   "i_plus_K1_float": 0.10526315789473684,
+   "g3_over_g1_min": "4/361"
+  }
+ ]
+}

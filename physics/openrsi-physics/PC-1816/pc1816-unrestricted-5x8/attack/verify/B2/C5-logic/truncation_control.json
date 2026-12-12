@@ -1,0 +1,73 @@
+{
+ "name": "rep_cadical195_s1",
+ "refuted_at": 204712,
+ "lemma_line_index": 617690,
+ "cases": [
+  {
+   "binary": "../../../exact/cegar4x11/drup_check",
+   "case": "cut before conflict lemma",
+   "expected_verified": false,
+   "verified": false,
+   "as_expected": true,
+   "stdout_tail": [
+    "c proof: 204711 lemmas read, 412979 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 27.1 s",
+    "s NOT VERIFIED"
+   ]
+  },
+  {
+   "binary": "../../../exact/cegar4x11/drup_check",
+   "case": "cut after conflict lemma",
+   "expected_verified": true,
+   "verified": true,
+   "as_expected": true,
+   "stdout_tail": [
+    "c proof: 204712 lemmas read, 412979 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 204712; 29.7 s",
+    "s VERIFIED"
+   ]
+  },
+  {
+   "binary": "../../../exact/cegar4x11/drup_check",
+   "case": "CNF without core images + full proof",
+   "expected_verified": false,
+   "verified": false,
+   "as_expected": true,
+   "stdout_tail": [
+    "c proof: 115 lemmas read, 68 deletions ignored, 0 tautologies skipped, 1 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 0.0 s",
+    "s NOT VERIFIED"
+   ]
+  },
+  {
+   "binary": "drup_check_rebuilt",
+   "case": "cut before conflict lemma",
+   "expected_verified": false,
+   "verified": false,
+   "as_expected": true,
+   "stdout_tail": [
+    "c proof: 204711 lemmas read, 412979 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 33.5 s",
+    "s NOT VERIFIED"
+   ]
+  },
+  {
+   "binary": "drup_check_rebuilt",
+   "case": "cut after conflict lemma",
+   "expected_verified": true,
+   "verified": true,
+   "as_expected": true,
+   "stdout_tail": [
+    "c proof: 204712 lemmas read, 412979 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 204712; 29.1 s",
+    "s VERIFIED"
+   ]
+  },
+  {
+   "binary": "drup_check_rebuilt",
+   "case": "CNF without core images + full proof",
+   "expected_verified": false,
+   "verified": false,
+   "as_expected": true,
+   "stdout_tail": [
+    "c proof: 115 lemmas read, 68 deletions ignored, 0 tautologies skipped, 1 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 0.0 s",
+    "s NOT VERIFIED"
+   ]
+  }
+ ]
+}

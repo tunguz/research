@@ -1,0 +1,265 @@
+{
+ "claim": "C1 (track C3) coverage audit",
+ "seed_counts": {
+  "real_n<=119": "224 classes, exact independent count (real_seed_count.py), bijection with seeds_real120.json",
+  "eisenstein_k<=21": "25 classes, independent exact-ring recount, bijection with seeds_eis21.json",
+  "gaussian_k<=26": "68 classes; the 72 seeds of seeds_gauss26.json cover all 68 (two k=16 classes appear 3 times each: harmless duplicates)"
+ },
+ "fourier_orbits": {
+  "N6_sizes_2_6": [
+   3,
+   6,
+   11,
+   13,
+   17
+  ],
+  "N12_size3": 50,
+  "all_orbits_present_in_cfg_files": true,
+  "N12_orbit_without_record": "mubF12_s3:000|004|008 = same bases as mubF6_s3:000|002|004 (4 MUBs, evaluated: 12)"
+ },
+ "not_evaluated": {
+  "Z6c": "cfg_eis.json/cfg_queue1/cfg_queue2 contain 400 Z6c configs, none has a record (queues terminated); 100 order-3 ones coincide with Z3c, 48 order-6 ones reduce to evaluated S/Z3c configs, 249 new m=7 + 3 new m=3 remain (9 of the m=7 ones, seed eis3_0, lie inside the evaluated mubF6 family)",
+  "S3_for_complex_seeds": "not generated/run (S3 only for real n=3)"
+ },
+ "track_skipped_W_test": {
+  "mubF6_s6:000|001|002|011|012|014": "W empty (subset SDP infeasible, Clarabel and SCS)",
+  "mubF6_s6:000|001|003|004|010|012": "W empty (subset SDP infeasible, Clarabel and SCS)"
+ },
+ "z6c_sample": [
+  {
+   "name": "eis4_1:Z6c_15_o6",
+   "m": 7,
+   "unexcludable_words": 39,
+   "W_sub_status": "infeasible",
+   "W_status": "infeasible",
+   "verdict": "W empty: no perfect game at any state (numerical SDP)",
+   "cg_state": null,
+   "proj_lp_cons": null
+  },
+  {
+   "name": "eis7_2:Z6c_32_o6",
+   "m": 3,
+   "unexcludable_words": 7,
+   "W_sub_status": "infeasible",
+   "W_status": "infeasible",
+   "verdict": "W empty: no perfect game at any state (numerical SDP)",
+   "cg_state": null,
+   "proj_lp_cons": null
+  },
+  {
+   "name": "eis7_3:Z6c_01_o6",
+   "m": 7,
+   "unexcludable_words": 8,
+   "W_sub_status": "optimal",
+   "W_status": "infeasible",
+   "verdict": "W empty: no perfect game at any state (numerical SDP)",
+   "cg_state": null,
+   "proj_lp_cons": 21.0
+  },
+  {
+   "name": "eis9_4:Z6c_13_o6",
+   "m": 7,
+   "unexcludable_words": 3,
+   "W_sub_status": "infeasible",
+   "W_status": "infeasible",
+   "verdict": "W empty: no perfect game at any state (numerical SDP)",
+   "cg_state": null,
+   "proj_lp_cons": 22.39042
+  },
+  {
+   "name": "eis21_24:Z6c_13_o6",
+   "m": 7,
+   "unexcludable_words": 0,
+   "W_sub_status": null,
+   "W_status": null,
+   "verdict": null,
+   "cg_state": "maximally entangled",
+   "proj_lp_cons": 22.390704
+  }
+ ],
+ "live_unbounded_Z6c": "eis21_24:Z6c_13_o6: m=7, all 2187 words excludable at G=I, no POVM lower bound obtained (symmetrised CG first pricing did not finish in >9 min; 40-word subset CG did not finish in 5.5 min) ; cgsym_one.py stopped at 22:12 after ~10.5 min with zero completed iterations (first pricing unfinished)",
+ "positive_controls": {
+  "eis3_0:S5": {
+   "m": 5,
+   "target": 8,
+   "unexcludable_words": 0,
+   "proj_lp_cons": 9.0,
+   "proj_milp_cons": 9,
+   "povm_lp": 9.0,
+   "povm_lp_complete": true,
+   "povm_lower": 9,
+   "povm_int_upper": 9,
+   "povm_int_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "error": null,
+   "wall": 8.2
+  },
+  "mubF6_s4:000|003|012|015": {
+   "m": 5,
+   "target": 8,
+   "unexcludable_words": 0,
+   "proj_lp_cons": 9.0,
+   "proj_milp_cons": 9,
+   "povm_lp": 9.0,
+   "povm_lp_complete": true,
+   "povm_lower": 9,
+   "povm_int_upper": 9,
+   "povm_int_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "error": null,
+   "wall": 8.0
+  },
+  "real3_0:S5": {
+   "m": 5,
+   "target": 8,
+   "unexcludable_words": 0,
+   "proj_lp_cons": 11.0,
+   "proj_milp_cons": 12,
+   "povm_lp": 10.5,
+   "povm_lp_complete": true,
+   "povm_lower": 11,
+   "povm_int_upper": 11,
+   "povm_int_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    17,
+    11
+   ],
+   "error": null,
+   "wall": 14.1
+  },
+  "W_cabello": {
+   "status": "optimal",
+   "tmax": 0.33333333330825127,
+   "eig": [
+    0.3333333333457918,
+    0.33333333333579773,
+    0.3333333333184105
+   ]
+  },
+  "overlap_patterns": {
+   "eis3_0:S5": [
+    [
+     0.1111,
+     0.1111,
+     0.1111,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444
+    ]
+   ],
+   "mubF6_s4:000|003|012|015": [
+    [
+     0.1111,
+     0.1111,
+     0.1111,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444
+    ]
+   ],
+   "mubF6_s4:000|001|002|004": [
+    [
+     0.1111,
+     0.1111,
+     0.1111,
+     0.1111,
+     0.1111,
+     0.1111,
+     0.7778,
+     0.7778,
+     0.7778
+    ],
+    [
+     0.1111,
+     0.1111,
+     0.1111,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444,
+     0.4444
+    ],
+    [
+     0.3333,
+     0.3333,
+     0.3333,
+     0.3333,
+     0.3333,
+     0.3333,
+     0.3333,
+     0.3333,
+     0.3333
+    ]
+   ]
+  }
+ },
+ "mubF6_s4:000|001|002|004": {
+  "lp": 12.0,
+  "complete": true,
+  "best_lb": 12.0,
+  "ncols": 29,
+  "int_upper_from_generated_cols": 12,
+  "int_sizes": [
+   72,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   36,
+   36
+  ],
+  "name": "mubF6_s4:000|001|002|004",
+  "iters": 151,
+  "last": {
+   "iter": 150,
+   "restricted_lp": 12.0,
+   "price_best": 1.0,
+   "price_upper": 1.0,
+   "exact_pricing": true,
+   "farley_lb": 12.0,
+   "best_lb": 12.0,
+   "nodes": 12,
+   "sdps": 30383,
+   "time": 202.5
+  }
+ },
+ "results_json_reproduced": true
+}

@@ -1,0 +1,157 @@
+{
+ "P4B11": {
+  "input_clauses_kept": 17507,
+  "removed": 325998,
+  "sat_check_noclosure": {
+   "sat": true,
+   "model_satisfies_all_clauses_own_check": true,
+   "seconds": 0.0
+  },
+  "drup_check_noclosure": {
+   "rc": 1,
+   "tail": [
+    "c lemma 68 is not RUP: -5567 0",
+    "c proof: 68 lemmas read, 67 deletions ignored, 0 tautologies skipped, 1 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 0.0 s",
+    "s NOT VERIFIED"
+   ],
+   "seconds": 0.0
+  },
+  "indep_rup_noclosure": {
+   "rc": 0,
+   "tail": [
+    "lemma not RUP: [-5567]",
+    "{\"cnf\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M1/C5-independent/tmp/B_noclosure_P4B11.cnf.gz\", \"proof\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P4B11_M1.drat.gz\", \"input_clauses\": 17507, \"lemmas_checked\": 67, \"failures\": 1, \"top_level_conflict_after_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.0}"
+   ],
+   "seconds": 0.0
+  },
+  "own_rup_noclosure": {
+   "status": "NOT VERIFIED",
+   "first_non_rup_lemma_index": 68,
+   "lemma": [
+    -5567
+   ],
+   "seconds": 0.0
+  }
+ },
+ "P3coinc": {
+  "input_clauses_kept": 2021,
+  "removed": 100116,
+  "sat_check_noclosure": {
+   "sat": true,
+   "model_satisfies_all_clauses_own_check": true,
+   "seconds": 0.0
+  },
+  "drup_check_noclosure": {
+   "rc": 1,
+   "tail": [
+    "c lemma 40 is not RUP: -729 0",
+    "c proof: 40 lemmas read, 39 deletions ignored, 0 tautologies skipped, 1 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 0.0 s",
+    "s NOT VERIFIED"
+   ],
+   "seconds": 0.0
+  },
+  "indep_rup_noclosure": {
+   "rc": 0,
+   "tail": [
+    "lemma not RUP: [-729]",
+    "{\"cnf\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M1/C5-independent/tmp/B_noclosure_P3coinc.cnf.gz\", \"proof\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_coinc_M1.drat.gz\", \"input_clauses\": 2021, \"lemmas_checked\": 39, \"failures\": 1, \"top_level_conflict_after_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.0}"
+   ],
+   "seconds": 0.0
+  },
+  "own_rup_noclosure": {
+   "status": "NOT VERIFIED",
+   "first_non_rup_lemma_index": 40,
+   "lemma": [
+    -729
+   ],
+   "seconds": 0.0
+  }
+ },
+ "P3coinc_valid_own": {
+  "status": "VERIFIED",
+  "conflict_at_lemma": 26945,
+  "seconds": 1.0
+ },
+ "P3coinc_corruptions": {
+  "truncated_before_conflict": {
+   "drup_check": {
+    "rc": 1,
+    "tail": [
+     "c formula: header 5669 vars 102137 clauses; read 102137 clauses; stored 90909; top-level units 95",
+     "c proof: 26944 lemmas read, 44145 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 0.0 s",
+     "s NOT VERIFIED"
+    ],
+    "seconds": 0.0
+   },
+   "indep_rup": {
+    "rc": 0,
+    "tail": [
+     "{\"cnf\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_coinc_M1.cnf.gz\", \"proof\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M1/C5-independent/tmp/B_P3coinc_truncated_before_conflict.drat.gz\", \"input_clauses\": 102137, \"lemmas_checked\": 26944, \"failures\": 0, \"top_level_conflict_after_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.3}"
+    ],
+    "seconds": 0.3
+   },
+   "own": {
+    "status": "NOT VERIFIED (no conflict at end)",
+    "lemmas": 26944,
+    "seconds": 0.9
+   }
+  },
+  "bogus_unit_first": {
+   "drup_check": {
+    "rc": 1,
+    "tail": [
+     "c lemma 1 is not RUP: 1 0",
+     "c proof: 1 lemmas read, 0 deletions ignored, 0 tautologies skipped, 1 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 0.0 s",
+     "s NOT VERIFIED"
+    ],
+    "seconds": 0.0
+   },
+   "indep_rup": {
+    "rc": 0,
+    "tail": [
+     "lemma not RUP: [1]",
+     "{\"cnf\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_coinc_M1.cnf.gz\", \"proof\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M1/C5-independent/tmp/B_P3coinc_bogus_unit_first.drat.gz\", \"input_clauses\": 102137, \"lemmas_checked\": 0, \"failures\": 1, \"top_level_conflict_after_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.1}"
+    ],
+    "seconds": 0.1
+   },
+   "own": {
+    "status": "NOT VERIFIED",
+    "first_non_rup_lemma_index": 1,
+    "lemma": [
+     1
+    ],
+    "seconds": 0.1
+   },
+   "bogus_literal": 1
+  },
+  "dropped_literal_late_lemma": {
+   "drup_check": {
+    "rc": 1,
+    "tail": [
+     "c lemma 26745 is not RUP: -5619 0",
+     "c proof: 26745 lemmas read, 42407 deletions ignored, 0 tautologies skipped, 1 failures; empty-clause line at lemma -1; top-level conflict reached at lemma -1; 0.0 s",
+     "s NOT VERIFIED"
+    ],
+    "seconds": 0.0
+   },
+   "indep_rup": {
+    "rc": 0,
+    "tail": [
+     "lemma not RUP: [-5619]",
+     "{\"cnf\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_coinc_M1.cnf.gz\", \"proof\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M1/C5-independent/tmp/B_P3coinc_dropped_literal_late_lemma.drat.gz\", \"input_clauses\": 102137, \"lemmas_checked\": 26744, \"failures\": 1, \"top_level_conflict_after_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.3}"
+    ],
+    "seconds": 0.3
+   },
+   "own": {
+    "status": "NOT VERIFIED",
+    "first_non_rup_lemma_index": 26745,
+    "lemma": [
+     -5619
+    ],
+    "seconds": 1.0
+   },
+   "modified_lemma_index": 26745
+  }
+ },
+ "threads_env_ok": true
+}

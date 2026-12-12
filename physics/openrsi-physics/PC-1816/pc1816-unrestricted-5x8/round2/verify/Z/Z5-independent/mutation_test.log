@@ -1,0 +1,14 @@
+original: (True, 'ok (46 lines, 3 common rays)', -6328143768987596865876658) time 0.0002
+n lines 46 min line value 27.51895678100702 zero lines 0
+tr(HG)*L*Lg -6328143768987596865876658
+negated H: (False, 'negative on a line')
+G -> I: (False, 'tr(HG) >= 0')
+word mutated: (False, 'not PSD on perp of common ray')
+H perturbed: (False, 'negative on a line')
+H non-Hermitian: (False, 'H not Hermitian')
+identical words (all rays common): (False, 'not PSD on perp of common ray')
+psd_on_perp(I)= True  psd_on_perp(-I)= False
+psd_on_perp(+-aa^dag, a)= True True
+psd_on_perp(-bb^dag, a)= False
+charpoly_psd(diag(1,1,-1))= False  charpoly_psd(aa^dag)= True
+a^dag v = (0, 0)  b^dag v = (0, 0)

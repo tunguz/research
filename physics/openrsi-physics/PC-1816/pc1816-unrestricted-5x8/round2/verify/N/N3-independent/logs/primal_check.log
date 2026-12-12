@@ -1,0 +1,8 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/milp_price.py:203: FutureWarning: 
+    You didn't specify the order of the vec expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  cons = [X >> 0 for X in Xs] + [cp.norm(cp.hstack([cp.real(cp.vec(R)), cp.imag(cp.vec(R))]), 2) <= t]
+{"ncols": 495, "n_exact_line_feasible": 405, "n_feasible_total": 495, "all_feasible": true, "max_col_size": 144, "min_col_size": 1, "cols_with_planes": 108, "master_lp_status": 0, "master_lp_value": 43.5, "nonexact_resids": [6.8714681338570925e-09, 7.3600119652492995e-09, 7.361769276627143e-09, 1.2809090400437158e-08, 1.289183424402524e-08], "label": "exact (line-only columns) / numerical (master LP value, plane columns)"}

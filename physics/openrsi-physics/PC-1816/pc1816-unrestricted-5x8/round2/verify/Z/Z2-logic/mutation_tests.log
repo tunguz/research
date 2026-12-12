@@ -1,0 +1,14 @@
+m1_pair_deleted                track verifier:  pairW   FAIL FAILED
+m2_not_pd                      track verifier:  pairW   FAIL FAILED
+m3_cone_violated               track verifier:  pairW   FAIL FAILED
+m4_word_replaced               track verifier:  pairW   FAIL FAILED
+m5_gen_changed                 track verifier:  pairW   FAIL FAILED
+m6_fake_pair_cert              track verifier:  pairW   OK   >= 9 Bob settings at every state
+m7_false_bound_via_loophole    track verifier:  pairW   OK   >= 10 Bob settings at every state
+m1_pair_deleted                independent: FAIL (missing pair)
+m2_not_pd                      independent: FAIL (not PD)
+m3_cone_violated               independent: FAIL (pair cone)
+m4_word_replaced               independent: FAIL (missing pair)
+m5_gen_changed                 independent: FAIL (pair cone)
+m6_fake_pair_cert              independent: FAIL (H/words length mismatch)
+m7_false_bound_via_loophole    independent: FAIL (H/words length mismatch)

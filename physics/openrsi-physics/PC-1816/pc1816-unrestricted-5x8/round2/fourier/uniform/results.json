@@ -1,0 +1,1494 @@
+{
+ "track": "F2 (uniform any-state bound, seven-basis Fourier configuration)",
+ "configuration": "mubF6_s6:000|001|002|003|004|005: standard basis + diag(1,1,zeta^b) F, b = 0..5",
+ "geometry": {
+  "rays": 21,
+  "special_lines": 90,
+  "planes": 21,
+  "generators": 111,
+  "words": 2187,
+  "symmetries": 72
+ },
+ "fixed_state_fractional_covers_numerical": {
+  "I": {
+   "G_hvec": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lp": 7.0,
+   "complete": true,
+   "best_lb": 7.0,
+   "int_upper": 7,
+   "int_sizes": [
+    1080,
+    722,
+    722,
+    722,
+    722,
+    722,
+    722
+   ]
+  },
+  "D04": {
+   "G_hvec": [
+    0.3,
+    0.3,
+    0.4,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lp": 40.0,
+   "complete": true,
+   "best_lb": 40.0,
+   "int_upper": 40,
+   "int_sizes": [
+    1080,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Q3": {
+   "G_hvec": [
+    0.30833083308330833,
+    0.30833083308330833,
+    0.3833383338333833,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lp": 34.00000000000002,
+   "complete": true,
+   "best_lb": 34.00000000000002,
+   "int_upper": 34,
+   "int_sizes": [
+    1080,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "F2": {
+   "G_hvec": [
+    0.3,
+    0.31,
+    0.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lp": 43.0,
+   "complete": true,
+   "best_lb": 43.0,
+   "int_upper": 43,
+   "int_sizes": [
+    540,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    530,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    35,
+    35,
+    35,
+    35,
+    35,
+    35,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "F3": {
+   "best_farley_lb": 47.49999999999997
+  },
+  "F4": {
+   "best_farley_lb": 51.11842105263108
+  },
+  "F6": {
+   "best_farley_lb": 49.99999999999997
+  },
+  "Q1_stopped": {
+   "best_farley_lb": 14.000000000000032
+  },
+  "CEN_stopped": {
+   "best_farley_lb": 17.677419354842982
+  },
+  "FLOW": {
+   "best_farley_lb": 1.2997431270103612
+  },
+  "FFAR": {
+   "best_farley_lb": 1.3937812696991911
+  }
+ },
+ "union_bounds_numerical": {
+  "piece_ball010": {
+   "best_farley_lb": 6.61111111111111,
+   "final": {
+    "lp_restricted": 7.0,
+    "complete": false,
+    "best_lb": 6.61111111111111,
+    "stopped": "target reached",
+    "iters": 2,
+    "ncols": 1618,
+    "best_cap": 1.0588235294117647,
+    "tag": "ball010",
+    "symmetries": 72,
+    "oracle_stats": {
+     "quick": 2858,
+     "full": 7617
+    },
+    "time": 82.9
+   }
+  },
+  "piece_bc0.2": {
+   "best_farley_lb": 5.398957270769582,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.296546656869948,
+    "price_upper": 1.296546656869948,
+    "exact": true,
+    "farley_lb": 5.398957270769582,
+    "best_lb": 5.398957270769582,
+    "ncols": 6982,
+    "new": 30,
+    "nodes": 1096,
+    "oracle_calls": 44343,
+    "time": 437.7
+   }
+  },
+  "piece_bc0.25": {
+   "best_farley_lb": 4.789473684210526,
+   "final": {
+    "iter": 2,
+    "restricted_lp": 7.0,
+    "price_best": 1.5352697095435666,
+    "price_upper": 1.5352697095435666,
+    "exact": true,
+    "farley_lb": 4.5594594594594655,
+    "best_lb": 4.789473684210526,
+    "ncols": 5002,
+    "new": 30,
+    "nodes": 1508,
+    "oracle_calls": 40745,
+    "time": 390.0
+   }
+  },
+  "piece_bc0.2_stopped": {
+   "best_farley_lb": 5.398957270769582,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.296546656869948,
+    "price_upper": 1.296546656869948,
+    "exact": true,
+    "farley_lb": 5.398957270769582,
+    "best_lb": 5.398957270769582,
+    "ncols": 6982,
+    "new": 30,
+    "nodes": 1096,
+    "oracle_calls": 44343,
+    "time": 437.7
+   }
+  },
+  "piece_bc0.3": {
+   "best_farley_lb": 4.934540389972148,
+   "final": {
+    "iter": 2,
+    "restricted_lp": 7.0,
+    "price_best": 1.4185718317809757,
+    "price_upper": 1.4185718317809757,
+    "exact": true,
+    "farley_lb": 4.934540389972148,
+    "best_lb": 4.934540389972148,
+    "ncols": 5146,
+    "new": 30,
+    "nodes": 1002,
+    "oracle_calls": 48273,
+    "time": 454.5
+   }
+  },
+  "piece_bc012": {
+   "best_farley_lb": 5.366666666666668,
+   "final": {
+    "iter": 0,
+    "restricted_lp": 7.0,
+    "price_best": 1.3043478260869563,
+    "price_upper": 1.3043478260869563,
+    "exact": true,
+    "farley_lb": 5.366666666666668,
+    "best_lb": 5.366666666666668,
+    "ncols": 1618,
+    "new": 9,
+    "nodes": 334,
+    "oracle_calls": 6723,
+    "time": 55.5
+   }
+  },
+  "piece_bc015": {
+   "best_farley_lb": 6.124999999999998,
+   "final": {
+    "lp_restricted": 7.0,
+    "complete": false,
+    "best_lb": 6.124999999999998,
+    "stopped": "target reached",
+    "iters": 4,
+    "ncols": 3850,
+    "best_cap": 1.1428571428571432,
+    "tag": "bc015",
+    "symmetries": 72,
+    "oracle_stats": {
+     "quick": 4619,
+     "full": 17491
+    },
+    "time": 229.2
+   }
+  },
+  "piece_bcs0.2": {
+   "best_farley_lb": 6.5522620904836195,
+   "final": {
+    "lp_restricted": 7.0,
+    "complete": false,
+    "best_lb": 6.5522620904836195,
+    "stopped": "target reached",
+    "iters": 2,
+    "ncols": 4894,
+    "best_cap": 1.0683333333333334,
+    "tag": "bcs0.2",
+    "symmetries": 72,
+    "oracle_stats": {
+     "quick": 9475,
+     "full": 57512
+    },
+    "time": 307.6
+   }
+  },
+  "piece_bcs0.22": {
+   "best_farley_lb": 5.7000738774001185,
+   "final": {
+    "iter": 2,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.100724225114711,
+    "price_upper": 1.2488675281705532,
+    "exact": false,
+    "farley_lb": 5.605078074416903,
+    "best_lb": 5.7000738774001185,
+    "ncols": 5182,
+    "new": 5,
+    "nodes": 20001,
+    "oracle_calls": 446642,
+    "time": 1800.5
+   }
+  },
+  "piece_bcs0.22_stopped": {
+   "best_farley_lb": 5.7000738774001185,
+   "final": {
+    "iter": 2,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.100724225114711,
+    "price_upper": 1.2488675281705532,
+    "exact": false,
+    "farley_lb": 5.605078074416903,
+    "best_lb": 5.7000738774001185,
+    "ncols": 5182,
+    "new": 5,
+    "nodes": 20001,
+    "oracle_calls": 446642,
+    "time": 1800.5
+   }
+  },
+  "piece_bcs0.25": {
+   "best_farley_lb": 4.8026533996683245,
+   "final": {
+    "iter": 1,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.4575276243093924,
+    "price_upper": 1.4575276243093924,
+    "exact": true,
+    "farley_lb": 4.8026533996683245,
+    "best_lb": 4.8026533996683245,
+    "ncols": 5254,
+    "new": 30,
+    "nodes": 6266,
+    "oracle_calls": 137880,
+    "time": 601.9
+   }
+  },
+  "piece_bcs0.25_stopped": {
+   "best_farley_lb": 4.8026533996683245,
+   "final": {
+    "iter": 1,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.4575276243093924,
+    "price_upper": 1.4575276243093924,
+    "exact": true,
+    "farley_lb": 4.8026533996683245,
+    "best_lb": 4.8026533996683245,
+    "ncols": 5254,
+    "new": 30,
+    "nodes": 6266,
+    "oracle_calls": 137880,
+    "time": 601.9
+   }
+  },
+  "piece_bcs0.3": {
+   "best_farley_lb": 5.256029981939332,
+   "final": {
+    "iter": 2,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.2057458563535914,
+    "price_upper": 1.5894634021157792,
+    "exact": false,
+    "farley_lb": 4.404001998839422,
+    "best_lb": 5.256029981939332,
+    "ncols": 4966,
+    "new": 30,
+    "nodes": 20001,
+    "oracle_calls": 506188,
+    "time": 2259.9
+   }
+  },
+  "piece_bcs0.3_stopped": {
+   "best_farley_lb": 5.256029981939332,
+   "final": {
+    "iter": 2,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.2057458563535914,
+    "price_upper": 1.5894634021157792,
+    "exact": false,
+    "farley_lb": 4.404001998839422,
+    "best_lb": 5.256029981939332,
+    "ncols": 4966,
+    "new": 30,
+    "nodes": 20001,
+    "oracle_calls": 506188,
+    "time": 2259.9
+   }
+  },
+  "piece_rim2": {
+   "best_farley_lb": null,
+   "final": {
+    "tag": "rim2",
+    "cuts": 552,
+    "extra": [
+     [
+      0.34833333333333333,
+      0.34833333333333333,
+      -0.6516666666666666,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0197,
+      -0.0197,
+      -0.0197,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "ball": null,
+    "symmetries": 6,
+    "witnesses": 0,
+    "init_cols": 8634,
+    "init_time": 16.8
+   }
+  },
+  "piece_rimlow": {
+   "best_farley_lb": null,
+   "final": {
+    "tag": "rimlow",
+    "cuts": 552,
+    "extra": [
+     [
+      0.3433333333333333,
+      0.3433333333333333,
+      -0.6566666666666667,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0164,
+      -0.0164,
+      -0.0164,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "ball": null,
+    "symmetries": 6,
+    "witnesses": 0,
+    "init_cols": 6228,
+    "init_time": 12.0
+   }
+  },
+  "piece_side_d002": {
+   "best_farley_lb": null,
+   "final": {
+    "tag": "side_d002",
+    "cuts": 504,
+    "extra": [
+     [
+      0.3353333333333333,
+      0.3353333333333333,
+      -0.6646666666666667,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0112,
+      -0.0112,
+      -0.0112,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "ball": null,
+    "symmetries": 6,
+    "witnesses": 0,
+    "init_cols": 4782,
+    "init_time": 2.1
+   }
+  },
+  "piece_slab_s3": {
+   "best_farley_lb": 4.351351351351352,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.7999999999999998,
+    "price_upper": 1.7999999999999998,
+    "exact": true,
+    "farley_lb": 3.8888888888888893,
+    "best_lb": 4.351351351351352,
+    "ncols": 1420,
+    "nodes": 605,
+    "oracle_calls": 17386,
+    "time": 158.2
+   }
+  },
+  "piece_slab_s4": {
+   "best_farley_lb": null,
+   "final": {
+    "tag": "slab_s4",
+    "cuts": 504,
+    "extra": [
+     [
+      -0.38,
+      -0.38,
+      0.62,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "ball": null,
+    "symmetries": 72,
+    "witnesses": 1,
+    "init_cols": 4902,
+    "init_time": 0.8
+   }
+  },
+  "piece_top_d002": {
+   "best_farley_lb": 4.4774774774774775,
+   "final": {
+    "iter": 2,
+    "restricted_lp": 7.0,
+    "price_best": 1.5633802816901408,
+    "price_upper": 1.5633802816901408,
+    "exact": true,
+    "farley_lb": 4.4774774774774775,
+    "best_lb": 4.4774774774774775,
+    "ncols": 1564,
+    "nodes": 565,
+    "oracle_calls": 10822,
+    "time": 88.6
+   }
+  },
+  "piece_up2core": {
+   "best_farley_lb": 4.608333333333333,
+   "final": {
+    "iter": 0,
+    "mode": "lp",
+    "restricted_lp": 7.0,
+    "price_best": 1.518987341772152,
+    "price_upper": 1.518987341772152,
+    "exact": true,
+    "farley_lb": 4.608333333333333,
+    "best_lb": 4.608333333333333,
+    "ncols": 4750,
+    "new": 30,
+    "nodes": 836,
+    "oracle_calls": 19390,
+    "time": 55.8
+   }
+  },
+  "piece_up2core_stopped": {
+   "best_farley_lb": 4.608333333333333,
+   "final": {
+    "iter": 0,
+    "mode": "lp",
+    "restricted_lp": 7.0,
+    "price_best": 1.518987341772152,
+    "price_upper": 1.518987341772152,
+    "exact": true,
+    "farley_lb": 4.608333333333333,
+    "best_lb": 4.608333333333333,
+    "ncols": 4750,
+    "new": 30,
+    "nodes": 836,
+    "oracle_calls": 19390,
+    "time": 55.8
+   }
+  },
+  "piece_up2rim": {
+   "best_farley_lb": null,
+   "final": {
+    "tag": "up2rim",
+    "cuts": 552,
+    "extra": [
+     [
+      -0.34833333333333333,
+      -0.34833333333333333,
+      0.6516666666666666,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.03,
+      -0.03,
+      -0.03,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "ball": null,
+    "symmetries": 6,
+    "witnesses": 0,
+    "init_cols": 8805,
+    "init_time": 15.2
+   }
+  },
+  "piece_upcore1": {
+   "best_farley_lb": 5.88974854932302,
+   "final": {
+    "iter": 10,
+    "restricted_lp": 7.0,
+    "price_best": 1.2987152034261242,
+    "price_upper": 1.2987152034261242,
+    "exact": true,
+    "farley_lb": 5.389942291838417,
+    "best_lb": 5.88974854932302,
+    "ncols": 9754,
+    "new": 25,
+    "nodes": 893,
+    "oracle_calls": 160125,
+    "time": 727.3
+   }
+  },
+  "piece_upcore1_stopped": {
+   "best_farley_lb": 5.88974854932302,
+   "final": {
+    "iter": 10,
+    "restricted_lp": 7.0,
+    "price_best": 1.2987152034261242,
+    "price_upper": 1.2987152034261242,
+    "exact": true,
+    "farley_lb": 5.389942291838417,
+    "best_lb": 5.88974854932302,
+    "ncols": 9754,
+    "new": 25,
+    "nodes": 893,
+    "oracle_calls": 160125,
+    "time": 727.3
+   }
+  },
+  "piece_upper": {
+   "best_farley_lb": 3.6458333333333335,
+   "final": {
+    "iter": 1,
+    "restricted_lp": 7.0,
+    "price_best": 2.0,
+    "price_upper": 2.0,
+    "exact": true,
+    "farley_lb": 3.5,
+    "best_lb": 3.6458333333333335,
+    "ncols": 5002,
+    "new": 30,
+    "nodes": 606,
+    "oracle_calls": 17912,
+    "time": 54.4
+   }
+  },
+  "piece_upper2": {
+   "best_farley_lb": 4.895104895104895,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.43,
+    "price_upper": 1.43,
+    "exact": true,
+    "farley_lb": 4.895104895104895,
+    "best_lb": 4.895104895104895,
+    "ncols": 6298,
+    "new": 30,
+    "nodes": 2082,
+    "oracle_calls": 73434,
+    "time": 296.4
+   }
+  },
+  "piece_upper2_stopped": {
+   "best_farley_lb": 4.895104895104895,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.43,
+    "price_upper": 1.43,
+    "exact": true,
+    "farley_lb": 4.895104895104895,
+    "best_lb": 4.895104895104895,
+    "ncols": 6298,
+    "new": 30,
+    "nodes": 2082,
+    "oracle_calls": 73434,
+    "time": 296.4
+   }
+  },
+  "piece_whole_c1": {
+   "best_farley_lb": 4.62179487179487,
+   "final": {
+    "iter": 10,
+    "restricted_lp": 7.0,
+    "price_best": 1.7272727272727275,
+    "price_upper": 1.7272727272727275,
+    "exact": true,
+    "farley_lb": 4.052631578947368,
+    "best_lb": 4.62179487179487,
+    "ncols": 1924,
+    "nodes": 404,
+    "oracle_calls": 103069,
+    "time": 1038.9
+   }
+  },
+  "piece_whole_c1_single_stopped": {
+   "best_farley_lb": 4.62179487179487,
+   "final": {
+    "iter": 10,
+    "restricted_lp": 7.0,
+    "price_best": 1.7272727272727275,
+    "price_upper": 1.7272727272727275,
+    "exact": true,
+    "farley_lb": 4.052631578947368,
+    "best_lb": 4.62179487179487,
+    "ncols": 1924,
+    "nodes": 404,
+    "oracle_calls": 103069,
+    "time": 1038.9
+   }
+  },
+  "piece_whole_multi": {
+   "best_farley_lb": 5.309197167054623,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.3184667624395994,
+    "price_upper": 1.3184667624395994,
+    "exact": true,
+    "farley_lb": 5.309197167054623,
+    "best_lb": 5.309197167054623,
+    "ncols": 3976,
+    "new": 30,
+    "nodes": 3022,
+    "oracle_calls": 111418,
+    "time": 1128.8
+   }
+  },
+  "piece_whole_multi_stopped": {
+   "best_farley_lb": 5.309197167054623,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.3184667624395994,
+    "price_upper": 1.3184667624395994,
+    "exact": true,
+    "farley_lb": 5.309197167054623,
+    "best_lb": 5.309197167054623,
+    "ncols": 3976,
+    "new": 30,
+    "nodes": 3022,
+    "oracle_calls": 111418,
+    "time": 1128.8
+   }
+  },
+  "piece_whole_s2": {
+   "best_farley_lb": 5.079099141957882,
+   "final": {
+    "iter": 2,
+    "mode": "smooth",
+    "restricted_lp": 7.000000000000002,
+    "price_best": 1.185425871239161,
+    "price_upper": 1.692380608800907,
+    "exact": false,
+    "farley_lb": 4.136185420465004,
+    "best_lb": 5.079099141957882,
+    "ncols": 4894,
+    "new": 30,
+    "nodes": 20001,
+    "oracle_calls": 558867,
+    "time": 2375.4
+   }
+  },
+  "piece_whole_s2_stopped": {
+   "best_farley_lb": 5.079099141957882,
+   "final": {
+    "iter": 2,
+    "mode": "smooth",
+    "restricted_lp": 7.000000000000002,
+    "price_best": 1.185425871239161,
+    "price_upper": 1.692380608800907,
+    "exact": false,
+    "farley_lb": 4.136185420465004,
+    "best_lb": 5.079099141957882,
+    "ncols": 4894,
+    "new": 30,
+    "nodes": 20001,
+    "oracle_calls": 558867,
+    "time": 2375.4
+   }
+  },
+  "piece_whole_smooth": {
+   "best_farley_lb": 4.505283381364073,
+   "final": {
+    "iter": 1,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.553731343283582,
+    "price_upper": 1.553731343283582,
+    "exact": true,
+    "farley_lb": 4.505283381364073,
+    "best_lb": 4.505283381364073,
+    "ncols": 4462,
+    "new": 30,
+    "nodes": 4725,
+    "oracle_calls": 118752,
+    "time": 488.9
+   }
+  },
+  "piece_whole_smooth_stopped": {
+   "best_farley_lb": 4.505283381364073,
+   "final": {
+    "iter": 1,
+    "mode": "smooth",
+    "restricted_lp": 7.0,
+    "price_best": 1.553731343283582,
+    "price_upper": 1.553731343283582,
+    "exact": true,
+    "farley_lb": 4.505283381364073,
+    "best_lb": 4.505283381364073,
+    "ncols": 4462,
+    "new": 30,
+    "nodes": 4725,
+    "oracle_calls": 118752,
+    "time": 488.9
+   }
+  },
+  "region_ball0.02": {
+   "best_farley_lb": 7.0,
+   "final": {
+    "lp": 7.0,
+    "complete": true,
+    "best_lb": 7.0,
+    "iters": 3,
+    "ncols": 1240,
+    "tag": "ball0.02",
+    "radius": 0.02,
+    "cuts_used": 0,
+    "symmetries": 72,
+    "oracle_stats": {
+     "quick": 2094,
+     "full": 5367
+    },
+    "time": 12.1
+   }
+  },
+  "region_ball0.04": {
+   "best_farley_lb": 6.999999999999998,
+   "final": {
+    "lp": 7.0,
+    "complete": true,
+    "best_lb": 7.0,
+    "iters": 5,
+    "ncols": 1312,
+    "tag": "ball0.04",
+    "radius": 0.04,
+    "cuts_used": 0,
+    "symmetries": 72,
+    "oracle_stats": {
+     "quick": 2919,
+     "full": 9351
+    },
+    "time": 79.7
+   }
+  },
+  "region_ball0.06": {
+   "best_farley_lb": 6.766666666666667,
+   "final": {
+    "iter": 15,
+    "restricted_lp": 7.0,
+    "price_best": 1.25,
+    "price_upper": 1.25,
+    "exact": true,
+    "farley_lb": 5.6,
+    "best_lb": 6.766666666666667,
+    "ncols": 2032,
+    "nodes": 66,
+    "oracle_calls": 32232,
+    "time": 266.0
+   }
+  },
+  "region_ball0.08": {
+   "best_farley_lb": 7.0,
+   "final": {
+    "lp": 7.0,
+    "complete": true,
+    "best_lb": 7.0,
+    "iters": 10,
+    "ncols": 1618,
+    "tag": "ball0.08",
+    "radius": 0.08,
+    "cuts_used": 0,
+    "symmetries": 72,
+    "oracle_stats": {
+     "quick": 4351,
+     "full": 18000
+    },
+    "time": 192.9
+   }
+  },
+  "region_ball0.1": {
+   "best_farley_lb": 6.363636363636363,
+   "final": {
+    "lp_restricted": 7.0,
+    "complete": false,
+    "best_lb": 6.363636363636363,
+    "stopped": "time",
+    "iters": 53,
+    "ncols": 3976,
+    "tag": "ball0.1",
+    "radius": 0.1,
+    "cuts_used": 0,
+    "symmetries": 72,
+    "oracle_stats": {
+     "quick": 21925,
+     "full": 142619
+    },
+    "time": 1510.9
+   }
+  },
+  "region_r0.02": {
+   "best_farley_lb": 7.0,
+   "final": {
+    "lp": 7.0,
+    "complete": true,
+    "best_lb": 7.0,
+    "iters": 3,
+    "ncols": 1240,
+    "tag": "r0.02",
+    "radius": 0.02,
+    "cuts_used": 3222,
+    "symmetries": 72,
+    "time": 132.7
+   }
+  },
+  "region_r0.06": {
+   "best_farley_lb": 6.766666666666667,
+   "final": {
+    "iter": 9,
+    "restricted_lp": 7.0,
+    "price_best": 1.3333333333333335,
+    "price_upper": 1.3333333333333335,
+    "exact": true,
+    "farley_lb": 5.249999999999999,
+    "best_lb": 6.766666666666667,
+    "ncols": 1618,
+    "nodes": 108,
+    "oracle_calls": 21752,
+    "time": 451.9
+   }
+  },
+  "region_r0.15": {
+   "best_farley_lb": 5.113043478260863,
+   "final": {
+    "iter": 2,
+    "restricted_lp": 7.0,
+    "price_best": 1.369047619047621,
+    "price_upper": 1.369047619047621,
+    "exact": true,
+    "farley_lb": 5.113043478260863,
+    "best_lb": 5.113043478260863,
+    "ncols": 1168,
+    "nodes": 322,
+    "oracle_calls": 10331,
+    "time": 216.1
+   }
+  },
+  "region_whole": {
+   "best_farley_lb": 4.644230769230769,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.6788154897494303,
+    "price_upper": 1.6788154897494303,
+    "exact": true,
+    "farley_lb": 4.169606512890096,
+    "best_lb": 4.644230769230769,
+    "ncols": 1168,
+    "nodes": 591,
+    "oracle_calls": 28303,
+    "time": 969.2
+   }
+  },
+  "region_whole_fine_stopped": {
+   "best_farley_lb": 4.644230769230769,
+   "final": {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.6788154897494303,
+    "price_upper": 1.6788154897494303,
+    "exact": true,
+    "farley_lb": 4.169606512890096,
+    "best_lb": 4.644230769230769,
+    "ncols": 1168,
+    "nodes": 591,
+    "oracle_calls": 28303,
+    "time": 969.2
+   }
+  }
+ },
+ "exact_certificates": {
+  "ball_r006": {
+   "verdict": "OK",
+   "radius": "3/50",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 24,
+   "total_weight": 49,
+   "separators": 205,
+   "unseparated_states": 239,
+   "cap": 8,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 3/50"
+  },
+  "ball_r008": {
+   "verdict": "OK",
+   "radius": "2/25",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 31,
+   "total_weight": 336,
+   "separators": 480,
+   "unseparated_states": 756,
+   "cap": 48,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 2/25"
+  },
+  "ball_r010": {
+   "verdict": "OK",
+   "radius": "1/10",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 33,
+   "total_weight": 119,
+   "separators": 590,
+   "unseparated_states": 1047,
+   "cap": 18,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 1/10"
+  },
+  "bp_r015": {
+   "verdict": "OK",
+   "radius": "3/20",
+   "cuts_checked": 454,
+   "separators": 942,
+   "weighted_words": 41,
+   "total_weight": 196,
+   "unseparated_states": 2888,
+   "cap": 32,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state whose marginal lies in the ball ||3G-I||_F <= 3/20 and satisfies all single-word cuts"
+  },
+  "bp_r020": {
+   "verdict": "OK",
+   "radius": "1/5",
+   "cuts_checked": 430,
+   "separators": 3362,
+   "weighted_words": 61,
+   "total_weight": 1378,
+   "unseparated_states": 16618,
+   "cap": 212,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state whose marginal lies in the ball ||3G-I||_F <= 1/5 and satisfies all single-word cuts"
+  },
+  "exact_cuts_c1": {
+   "verdict": "OK",
+   "cuts_checked": 552,
+   "structured_cuts_present": {
+    "(-1, 0, 1)": [
+     "(-1, 0)",
+     "(0, -1)",
+     "(1, 1)"
+    ],
+    "(0, -1, 1)": [
+     "(-1, 0)",
+     "(0, -1)",
+     "(1, 1)"
+    ]
+   },
+   "lemma_G33_minus_Gii_ge_abs_G12": true
+  }
+ },
+ "sample_far_beyond_r02": {
+  "points": 120,
+  "clique_histogram_pool150": [
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    8,
+    34
+   ],
+   [
+    9,
+    36
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    13,
+    2
+   ]
+  ],
+  "dist_range": [
+   0.20009100429584942,
+   0.2591654018102885
+  ]
+ },
+ "recheck_low_clique_points_pool300": [
+  {
+   "dist": 0.11923313457604016,
+   "old": 5,
+   "new": 10
+  },
+  {
+   "dist": 0.12418316147984251,
+   "old": 5,
+   "new": 10
+  },
+  {
+   "dist": 0.16538800801759798,
+   "old": 6,
+   "new": 11
+  },
+  {
+   "dist": 0.15330382706713067,
+   "old": 6,
+   "new": 11
+  },
+  {
+   "dist": 0.1828593204234495,
+   "old": 6,
+   "new": 12
+  },
+  {
+   "dist": 0.18875196021936574,
+   "old": 5,
+   "new": 12
+  },
+  {
+   "dist": 0.1755534851939296,
+   "old": 6,
+   "new": 13
+  },
+  {
+   "dist": 0.22411202043596534,
+   "old": 6,
+   "new": 11
+  },
+  {
+   "dist": 0.21153323108280322,
+   "old": 6,
+   "new": 12
+  },
+  {
+   "dist": 0.20144473574593874,
+   "old": 6,
+   "new": 14
+  },
+  {
+   "dist": 0.20105911777595548,
+   "old": 6,
+   "new": 10
+  },
+  {
+   "dist": 0.20848981951444748,
+   "old": 6,
+   "new": 12
+  },
+  {
+   "dist": 0.2035414931657878,
+   "old": 6,
+   "new": 11
+  },
+  {
+   "dist": 0.20314101928326622,
+   "old": 6,
+   "new": 16
+  },
+  {
+   "dist": 0.20888362614438433,
+   "old": 6,
+   "new": 14
+  }
+ ],
+ "r02_weights_priced_at_r021": {
+  "radius": 0.21,
+  "cuts": 408,
+  "mu_sum": 6.890000000000001,
+  "max_weight": 1.1799999999999997,
+  "upper": 1.1799999999999997,
+  "exact": true,
+  "bound": 5.838983050847459,
+  "nodes": 2723,
+  "argmax_words": [
+   4,
+   13,
+   510,
+   512,
+   742,
+   1379,
+   1383
+  ],
+  "time": 223.1
+ },
+ "sample_cliques": {
+  "points": 60,
+  "clique_histogram": [
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    8,
+    19
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    12,
+    1
+   ]
+  ],
+  "dist_range": [
+   0.11742324174010957,
+   0.21454419867925717
+  ]
+ },
+ "cliquetree_t2_summary": {
+  "nodes": 28,
+  "by_depth": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    4
+   ]
+  ],
+  "closed": 11,
+  "branching_by_depth": {
+   "0": 16,
+   "1": 12,
+   "2": 11,
+   "3": 4,
+   "4": 5,
+   "5": 8,
+   "6": 9,
+   "7": 6,
+   "8": 0
+  },
+  "stopped": "manually (estimated tree size ~1e5 nodes)"
+ },
+ "clique_side_d002": {
+  "tag": "side_d002",
+  "found": false,
+  "clique": [
+   1093,
+   1484,
+   351,
+   132,
+   44,
+   72
+  ],
+  "size": 6,
+  "margins": {
+   "1093-1484": -0.0014114085277934358,
+   "1093-351": -0.1433148749782116,
+   "1093-132": -0.15084649470216943,
+   "1093-44": -0.1508464947689229,
+   "1093-72": -0.1433148749853696,
+   "1484-351": -0.0697564633775098,
+   "1484-132": -0.043582068110824046,
+   "1484-44": -0.015075026387746512,
+   "1484-72": -0.08883066701897091,
+   "351-132": -0.013280397385221436,
+   "351-44": -0.04793114107231194,
+   "351-72": -0.021220293590389253,
+   "132-44": -0.007382871636555485,
+   "132-72": -0.0005013196246152054,
+   "44-72": -0.03826902707854767
+  },
+  "time": 44.0
+ },
+ "clique_top_d002": {
+  "tag": "top_d002",
+  "found": false,
+  "clique": [
+   715,
+   2145,
+   1502
+  ],
+  "size": 3,
+  "margins": {
+   "715-2145": -0.007216678879819697,
+   "715-1502": -0.0011373296013085323,
+   "2145-1502": -0.029514611766068087
+  },
+  "time": 42.8
+ },
+ "status": "partial",
+ "main_conclusions": {
+  "exact_local_theorem": "No perfect game with <= 6 Bob settings (arbitrary Bob POVMs) for any state whose Alice marginal satisfies ||3 rho_A - I||_F <= 1/5, i.e. Tr rho_A^2 <= 76/225 (cert/bp_r020.json, verify_bp.py; ball-only versions r = 3/50, 2/25, 1/10; r = 3/20 with cuts).",
+  "exact_outer_region": "552 exact single-word cuts valid on W (cert/exact_cuts_c1.json, verify_cuts.py); six of them give G33 - G11 >= |G12| and G33 - G22 >= |G12| on W, so G33 >= 1/3 and I/3 is a boundary point of W.",
+  "uniform_bound_whole_W": "not established: union-family fractional cover over the outer polytope bracketed in [5.31, 7] (numerical); no 7 words pairwise non-co-excludable over W within the 180-word support of the symmetrised I/3 dual (max 3).",
+  "landscape": "fixed-state covers 7 at I/3 and 34-51 at far symmetric points; >= 7 pairwise non-co-excludable words at all 180 sampled states (numerical); no 7x6 candidate found."
+ },
+ "open_issues": [
+  "W minus the certified ball (||3G-I||_F in (0.2, ~0.4]) is not certified; thin region, mostly G33 >= 0.348.",
+  "union LP over the whole outer polytope undecided (Farley lower bound 5.31, restricted master 7).",
+  "decomposition runs (rim/upper/slab pieces), larger balls (0.22, 0.25, 0.3) and whole-region runs stopped by the time cap below 6.",
+  "sampling cannot exclude an isolated low-cover point on a lower-dimensional stratum outside the ball."
+ ]
+}

@@ -1,0 +1,430 @@
+{
+ "claim_id": "C6",
+ "verifier_folder": "round2/verify/M2/C6-coverage",
+ "lens": "coverage",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "reproduction": {
+  "check_coinc_branch": "1093/1093 OK with core matching (rerun_check_branch_certs.log)",
+  "check_coinc_open_attack": "23/23 OK (rerun_check_open_attack.log); 23 algebraic, degrees {3:4,4:10,5:4,6:1,7:2,8:2}, 17 with coincidence premises",
+  "state_counts": {
+   "n_cores": 1093,
+   "n_open": 260,
+   "n_log": 1353,
+   "cores_with_coincidence": 955,
+   "core_C_premises": {
+    "0": 138,
+    "1": 845,
+    "2": 105,
+    "3": 4,
+    "4": 1
+   },
+   "open_numerics_tested": 246,
+   "open_numerics_untested": 14,
+   "open_untested_its": [
+    23,
+    147,
+    189,
+    190,
+    201,
+    219,
+    221,
+    222,
+    224,
+    233,
+    234,
+    243,
+    244,
+    246
+   ],
+   "open_numerics_realizable": 0,
+   "open_numerics_min_res2": 7.292373270257447e-07,
+   "cert_core_index_bijection": true,
+   "certs_without_source": [],
+   "result_field": null,
+   "n_converted_open": 19
+  },
+  "label": "exact (recount) / exact-checker rerun"
+ },
+ "split_and_wlog": {
+  "stabilizer": {
+   "generated_order": 10368,
+   "expected_order": 10368,
+   "all_preserve_pair": true,
+   "all_relabellings": true
+  },
+  "base_cnf_invariance_full_group": {
+   "generators": 14,
+   "all_invariant": true,
+   "n_noncard_clauses": 127128,
+   "card_literals_are_all_groups": true
+  },
+  "images_closed_sample": {
+   "sampled": 20,
+   "ok": 20,
+   "orbit_sizes_min_max": [
+    360,
+    12960
+   ]
+  },
+  "c0_branch_equals_graph_sat": "structural reading: with all c=0 every cmodel family reduces clause-for-clause to nonmax/graph_sat.build(tri_extra=True, symbreak=False), the model of M1 exact_loop.py (served<=>groups vs served=>groups is equisatisfiable)",
+  "label": "exact (finite computation) + proof by inspection"
+ },
+ "positive_controls": {
+  "peres33_diagonal_K": {
+   "configs_total": 46592,
+   "invariant_classes_checked": 1093,
+   "rule_violations": 0,
+   "core_embeddings": 0,
+   "n_cores": 1141,
+   "note": "K in {I, diag(1,1,3), diag(1,2,5), diag(1,3,3)}; 5 distinct triads or 4 + one duplicated; approximate dedupe by a relabelling invariant (one configuration per invariant class)"
+  },
+  "generic_K": {
+   "configs": 6000,
+   "rule_violations": 0,
+   "core_embeddings": 0,
+   "max_edges": 22,
+   "max_coinc": 30,
+   "discarded_borderline": 71
+  },
+  "embedder_selftest": {
+   "trials": 600,
+   "found_valid": 600,
+   "missed": 0,
+   "invalid": 0,
+   "neg_none": 594,
+   "neg_found_valid": 6,
+   "neg_found_invalid": 0
+  },
+  "creal2_power_generic": {
+   "n": 30,
+   "found": 30
+  },
+  "creal2_power_peres_rigid": {
+   "n": 40,
+   "found": 40
+  },
+  "label": "numerical (floating-point patterns, tolerance 1e-9) / negative-search for violations"
+ },
+ "numerics_open": {
+  "untested14": [
+   {
+    "it": 23,
+    "E": 16,
+    "C": 2,
+    "realizable": false,
+    "res2": 1.4552185804016396e-06,
+    "s_at_best": [
+     -6.999973058621936,
+     -6.999996852377327
+    ]
+   },
+   {
+    "it": 147,
+    "E": 14,
+    "C": 2,
+    "realizable": false,
+    "res2": 1.5591157568620492e-06,
+    "s_at_best": [
+     -6.999999999965394,
+     -6.999999999999963
+    ]
+   },
+   {
+    "it": 189,
+    "E": 12,
+    "C": 3,
+    "realizable": false,
+    "res2": 0.5401226994211965,
+    "s_at_best": [
+     -6.999517177449401,
+     -6.995230178684157
+    ]
+   },
+   {
+    "it": 190,
+    "E": 15,
+    "C": 2,
+    "realizable": false,
+    "res2": 0.540125494914995,
+    "s_at_best": [
+     -6.107424531829344,
+     -6.9973108618948245
+    ]
+   },
+   {
+    "it": 201,
+    "E": 18,
+    "C": 1,
+    "realizable": false,
+    "res2": 1.3858888709300864e-06,
+    "s_at_best": [
+     -6.99999990703171,
+     -6.999995215867054
+    ]
+   },
+   {
+    "it": 219,
+    "E": 16,
+    "C": 2,
+    "realizable": false,
+    "res2": 1.5801525245620937e-06,
+    "s_at_best": [
+     -6.999940811534338,
+     -6.999999999998451
+    ]
+   },
+   {
+    "it": 221,
+    "E": 13,
+    "C": 2,
+    "realizable": false,
+    "res2": 0.5276170275974016,
+    "s_at_best": [
+     -6.99777345723151,
+     -6.999939193007649
+    ]
+   },
+   {
+    "it": 222,
+    "E": 16,
+    "C": 2,
+    "realizable": false,
+    "res2": 1.5802306173977266e-06,
+    "s_at_best": [
+     -6.999999616122821,
+     -6.999462225990869
+    ]
+   },
+   {
+    "it": 224,
+    "E": 14,
+    "C": 2,
+    "realizable": false,
+    "res2": 0.5401215111878531,
+    "s_at_best": [
+     -6.998543475325291,
+     -7.0
+    ]
+   },
+   {
+    "it": 233,
+    "E": 16,
+    "C": 2,
+    "realizable": false,
+    "res2": 1.4553140102275127e-06,
+    "s_at_best": [
+     -6.99999842390176,
+     -6.999905776256318
+    ]
+   },
+   {
+    "it": 234,
+    "E": 15,
+    "C": 2,
+    "realizable": false,
+    "res2": 1.4564442690505455e-06,
+    "s_at_best": [
+     -6.999169993159895,
+     -6.999959151149274
+    ]
+   },
+   {
+    "it": 243,
+    "E": 17,
+    "C": 1,
+    "realizable": false,
+    "res2": 1.6630567467690799e-06,
+    "s_at_best": [
+     -6.999999999999034,
+     -6.999999999999964
+    ]
+   },
+   {
+    "it": 244,
+    "E": 15,
+    "C": 1,
+    "realizable": false,
+    "res2": 1.5591157595205781e-06,
+    "s_at_best": [
+     -6.999999998039264,
+     -6.999999999967972
+    ]
+   },
+   {
+    "it": 246,
+    "E": 15,
+    "C": 2,
+    "realizable": false,
+    "res2": 1.5591157570490558e-06,
+    "s_at_best": [
+     -6.9999999999997105,
+     -6.999999999826546
+    ]
+   }
+  ],
+  "deep48_lowest10": [
+   {
+    "it": 1136,
+    "realizable": false,
+    "res2": 7.291653502884516e-07,
+    "track_res2": 7.292373270257447e-07,
+    "s_at_best": [
+     -6.999981859644048,
+     -6.999995357867618
+    ]
+   },
+   {
+    "it": 553,
+    "realizable": false,
+    "res2": 7.291749512238052e-07,
+    "track_res2": 7.295693886018694e-07,
+    "s_at_best": [
+     -6.999993312034944,
+     -6.999914161415728
+    ]
+   },
+   {
+    "it": 1250,
+    "realizable": false,
+    "res2": 7.291684102350875e-07,
+    "track_res2": 7.388190823087505e-07,
+    "s_at_best": [
+     -6.9999496679370035,
+     -6.9999938968146145
+    ]
+   },
+   {
+    "it": 990,
+    "realizable": false,
+    "res2": 8.164955771303649e-07,
+    "track_res2": 8.165229263930732e-07,
+    "s_at_best": [
+     -6.99999999969976,
+     -6.9999897415656855
+    ]
+   },
+   {
+    "it": 1277,
+    "realizable": false,
+    "res2": 8.315309925004313e-07,
+    "track_res2": 8.31530779515097e-07,
+    "s_at_best": [
+     -6.99999997652723,
+     -6.844085949510023
+    ]
+   },
+   {
+    "it": 646,
+    "realizable": false,
+    "res2": 8.322876694196956e-07,
+    "track_res2": 8.322887508505766e-07,
+    "s_at_best": [
+     -7.0,
+     -6.999999980284958
+    ]
+   },
+   {
+    "it": 481,
+    "realizable": false,
+    "res2": 8.330453084264896e-07,
+    "track_res2": 8.330441197023518e-07,
+    "s_at_best": [
+     -6.999998075109463,
+     -6.999998770216953
+    ]
+   },
+   {
+    "it": 479,
+    "realizable": false,
+    "res2": 8.33070753277606e-07,
+    "track_res2": 8.330441989056272e-07,
+    "s_at_best": [
+     -6.999990317514054,
+     -6.9999762986132525
+    ]
+   },
+   {
+    "it": 757,
+    "realizable": false,
+    "res2": 8.330774376540258e-07,
+    "track_res2": 8.330442394521588e-07,
+    "s_at_best": [
+     -6.999947641267198,
+     -6.999999976709468
+    ]
+   },
+   {
+    "it": 956,
+    "realizable": false,
+    "res2": 8.330694831731917e-07,
+    "track_res2": 8.330459701576883e-07,
+    "s_at_best": [
+     -6.999999997141002,
+     -6.9999700490855465
+    ]
+   }
+  ],
+  "note": "all optima sit at the SMAX corner s=(-7,-7), G -> diag(1,0,0): outside condition (i) s1<s2+s3; SMAX=7 contains the admissible region (|log g ratio| <= log 676 = 6.52)",
+  "label": "numerical"
+ },
+ "duplicates": {
+  "pairs_tested": 198489,
+  "duplicates_up_to_relabelling": [
+   [
+    86,
+    266,
+    "full model of open candidate 2"
+   ],
+   [
+    272,
+    273,
+    "full model of open candidate 10"
+   ]
+  ],
+  "later_contains_earlier": 0
+ },
+ "minor_issues": [
+  "Timing: the 1,353 iterations span five resumed segments with ~87.0 min of loop time (351+187+26+273+4381 s); about 75 min (73.0) is the last segment only (iterations 358-1352).",
+  "Loop costs quoted (12,541 lazy rounds, 941 s embedding, 368 s SAT) are last-segment counters (stats reset at each restart); totals over all segments: 22,688 lazy rounds, ~1,091 s embedding, ~602 s SAT.",
+  "Provenance: the archived cegar_c2.py cannot run the --full-fallback conversion path that produced the 19 seg4 cores (lines 244-247 read how/ES/CS/NS/Efull/Cfull before their first assignment at 309-341 -> UnboundLocalError); the file was modified at 06:19:22 while seg4 ran. The 19 cores still pass check_coinc.py.",
+  "2 of the 1,093 cores are duplicates up to relabelling (core 266 ~ core 86; core 273 = core 272), both from the seg4 batch conversion of old open candidates: 1,091 distinct. No later core contains an image of an earlier one (blocking consistent).",
+  "14 of the 260 open candidates were never tested numerically by the track (iterations 23-246, seg1); the claim says 246 tested, which is accurate. Re-tested here: none realizable at 12 starts.",
+  "The 23 open_attack algebraic certificates were not fed back into the loop state (none equals a state core)."
+ ],
+ "files": [
+  "audit_state.py",
+  "audit_state.json",
+  "symmetry_check.py",
+  "symmetry_check.json",
+  "positive_control.py",
+  "positive_control_part0.json",
+  "positive_control_part1.json",
+  "positive_generic.py",
+  "positive_generic_seed1.json",
+  "positive_generic_seed2.json",
+  "embed_selftest.py",
+  "embed_selftest.json",
+  "numerics_open.py",
+  "numerics_open.json",
+  "creal_positive.py",
+  "creal_positive_seed5.json",
+  "creal_positive_seed6.json",
+  "creal_positive_peres.py",
+  "creal_positive_peres_seed7.json",
+  "creal_positive_peres_seed8.json",
+  "dup_check.py",
+  "dup_check.json",
+  "rerun_check_branch_certs.log",
+  "rerun_check_open_attack.log"
+ ],
+ "not_checked": [
+  "correctness of M1 closure schemas (other track)",
+  "soundness of B1 algebraic checker beyond running it",
+  "enc_test completeness/soundness of the CNF vs class semantics (not re-run)",
+  "whether the 260 open candidates are realizable at all (only numerical tests)"
+ ]
+}

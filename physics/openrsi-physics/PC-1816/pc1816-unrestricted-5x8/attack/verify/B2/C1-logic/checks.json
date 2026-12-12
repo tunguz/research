@@ -1,0 +1,309 @@
+{
+ "claim": "B2/C1 (exact 4x11 steered-basis UNSAT with exact-only cores)",
+ "my_cert_check": true,
+ "my_checker_mutants": "{\"drop_core_edge\": {\"mutants\": 225, \"rejected\": 225}, \"shift_power\": {\"mutants\": 265, \"rejected\": 265}, \"swap_vertex\": {\"mutants\": 237, \"rejected\": 237}, \"flag_distinct\": {\"mutants\": 25, \"rejected\": 25}}",
+ "rerun_identical_25_cores": true,
+ "my_resolve": {
+  "P4B11": {
+   "base": 16362,
+   "lex": 1145,
+   "images": 250884,
+   "total": 268391,
+   "cadical195": {
+    "result": "UNSAT",
+    "seconds": 4.15
+   },
+   "glucose4": {
+    "result": "UNSAT",
+    "seconds": 4.63
+   },
+   "lingeling": {
+    "result": "UNSAT",
+    "seconds": 25.0
+   }
+  },
+  "P4B11_nocores": {
+   "result": "SAT",
+   "seconds": 0.01
+  },
+  "P4B10": {
+   "result": "UNSAT",
+   "seconds": 4.26
+  },
+  "P4B9": {
+   "result": "UNSAT",
+   "seconds": 5.38
+  }
+ },
+ "their_cnf_equals_my_rebuild": true,
+ "drup_main": "s VERIFIED",
+ "drup_controls_rejected": [
+  true,
+  true
+ ],
+ "invariance": {
+  "named_clauses": 12624,
+  "distinct_named": 12624,
+  "card_clauses": 3738,
+  "group_vars": 174,
+  "card_named_vars_equal_group_vars": true,
+  "counter_semantics_ok_200_trials": true
+ },
+ "invariance_all_maps_zero": true,
+ "lex_brute": {
+  "assignments_tested": 1440,
+  "mismatches": 0
+ },
+ "no_c4_probe": {
+  "base_clauses": 16362,
+  "c4_clauses_removed": 621,
+  "result": "SAT",
+  "seconds": 0.1,
+  "model_groups": [
+   [
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     2,
+     2
+    ]
+   ],
+   [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  ],
+  "model_C4s": 4,
+  "example_C4": [
+   [
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ],
+   [
+    [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ]
+  ]
+ },
+ "c4_exact_example": {
+  "K": "identity (maximally entangled state)",
+  "settings_orthogonal": true,
+  "C4_edges_all_orthogonal": true,
+  "C4": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   [
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   [
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  ],
+  "note": "vertices (2,0) and (3,0) are the same ray (1,0,0) in two different settings"
+ },
+ "weak_model_cegar": {
+  "result": "UNSAT",
+  "new_cores": 23
+ },
+ "weak_model_resolve": {
+  "cores": 48,
+  "image_clauses": 491616,
+  "clauses": 508637,
+  "glucose4": {
+   "result": "UNSAT",
+   "seconds": 18.7
+  },
+  "cadical195": {
+   "result": "UNSAT",
+   "seconds": 23.2
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "claim": "C2 (track E2): 97 of the 143 G=I-alive E57 7-basis orbits admit no 7x6 game at any shared state (exact pair certificates H0 + sum H_w < 0 for all 21 pairs of a 7-clique)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "minor_corrections": [
+   "words per pair certificate range over the 97 verified records is 3 to 107 (5 to 106 is the range of anystate_certs.jsonl alone)",
+   "the W = {I/3} / ambiguous / W > {I/3} split (10/2/85) uses the track's numerical W labels"
+  ]
+ },
+ "checks": {
+  "track_verifier_rerun_copy": {
+   "script": "track_copy/verify_anystate.py (verbatim copy, run from my folder so outputs land here)",
+   "verified_per_file": {
+    "anystate_certs": 27,
+    "anystate_certs2": 25,
+    "anystate_certs3": 4,
+    "anystate_certs4": 1,
+    "anystate_certs5": 36,
+    "anystate_certs6": 2,
+    "anystate_certs7": 2
+   },
+   "total": 97,
+   "skipped_records": {
+    "anystate_certs3": [
+     [
+      "e57",
+      [
+       1,
+       2,
+       10,
+       11,
+       13,
+       16,
+       19
+      ]
+     ]
+    ],
+    "anystate_certs5": [
+     [
+      "e57",
+      [
+       1,
+       4,
+       10,
+       12,
+       14,
+       17,
+       21
+      ]
+     ],
+     [
+      "e57",
+      [
+       1,
+       10,
+       11,
+       13,
+       16,
+       18,
+       20
+      ]
+     ]
+    ]
+   },
+   "log": "track_copy/run_track_verify.log"
+  },
+  "independent_exact_verifier": {
+   "script": "mine/indep_verify.py",
+   "method": "E57 rays rebuilt exactly in Z[w] (same enumeration order; cross-checked equal to search/library_sweep rays and 22 bases); integer arithmetic a+b*w after scaling by positive lcm; H>=0 on a^perp via 2x2 Gram on explicit perp basis (trace>=0, det>=0); lines v=conj(a1 x a2) checked orthogonal exactly; negative definiteness by elementary symmetric functions e1,e2,e3>0 AND Hermitian Gaussian pivots (must agree)",
+   "info": {
+    "n_rays": 57,
+    "n_bases": 22,
+    "library_crosscheck": true
+   },
+   "verified_per_file": {
+    "anystate_certs.jsonl": 27,
+    "anystate_certs2.jsonl": 25,
+    "anystate_certs3.jsonl": 4,
+    "anystate_certs4.jsonl": 1,
+    "anystate_certs5.jsonl": 36,
+    "anystate_certs6.jsonl": 2,
+    "anystate_certs7.jsonl": 2
+   },
+   "words_per_pair_min_max_per_file": {
+    "anystate_certs.jsonl": [
+     5,
+     106
+    ],
+    "anystate_certs2.jsonl": [
+     3,
+     97
+    ],
+    "anystate_certs3.jsonl": [
+     3,
+     74
+    ],
+    "anystate_certs4.jsonl": [
+     5,
+     13
+    ],
+    "anystate_certs5.jsonl": [
+     3,
+     107
+    ],
+    "anystate_certs6.jsonl": [
+     6,
+     49
+    ],
+    "anystate_certs7.jsonl": [
+     6,
+     97
+    ]
+   },
+   "log": "mine/indep_verify.log"
+  },
+  "negative_controls": {
+   "track_60_mutants_via_my_verifier": {
+    "accepted": 0,
+    "rejected": 60,
+    "log": "mine/track_negctrl.log"
+   },
+   "track_60_mutants_via_track_verifier_copy": {
+    "accepted": 0,
+    "rejected": 60
+   },
+   "my_60_targeted_mutants (line broken, word plane broken, shared plane broken, sum not ND by |lmax|+1e-4, clique of 6)": {
+    "accepted_by_my_verifier": 0,
+    "accepted_by_track_verifier": 0,
+    "script": "mine/my_negctrl.py",
+    "mutants": "mine/my_negctrl_mutants.jsonl"
+   }
+  },
+  "bookkeeping": {
+   "distinct_verified_configs": 97,
+   "duplicates": [],
+   "all_idx_7_distinct_bases": true,
+   "all_in_644_orbit_reps": true,
+   "all_in_143_alive": true,
+   "W_label_split": {
+    "W={I/3}": 10,
+    "ambiguous": 2,
+    "W>{I/3}": 85
+   },
+   "remaining_46_disjoint_and_complete": true,
+   "all_unimodular_orbits_included": [
+    true,
+    true
+   ],
+   "clique_sizes": {
+    "7": 97
+   },
+   "words_per_pair_min_max_all_97": [
+    3,
+    107
+   ],
+   "n_pair_certificates": 2037,
+   "file": "mine/bookkeeping.json"
+  },
+  "logic_audit": [
+   "one setting excludes w1 and w2 => each nonzero F(y,b) has range in a1^perp cap a2^perp (a1 in w1, a2 in w2) => F in cone{v v^dag, v = conj(a1 x a2)} or PSD(a^perp) for a shared ray; verifier loops over all 49 (a1,a2) pairs incl. same-basis pairs (extra generators only strengthen the H0 condition) => generator set complete",
+   "any game at G => every word excluded by some setting => G in K_w = sum_{a in w} PSD(a^perp) for all words; certificate gives <H0,G> + sum <H_w,G> >= 0 and < 0 for nonzero PSD G: contradiction; homogeneous, so trace normalization (1 vs 3) and rank deficiency are irrelevant",
+   "pairwise incompatible 7 words => each Bob setting excludes at most one => >= 7 Bob settings; mixed states reduce to pure components; steered model G = rho_A^T, F_b = conj(Y) E_b Y^T rederived",
+   "Alice rays a = conj(u) vs library vectors: the conjugate certificate (conj H) certifies the conjugate configuration, so both readings are covered",
+   "orbit transfer: search/orbit_sweep.group_perms uses monomial unitaries with 6th-root phases, optionally composed with complex conjugation: genuine (anti)unitary symmetries, so a state-independent claim transfers to every orbit member"
+  ]
+ },
+ "not_checked": [
+  "generator-side numerics (cutting planes, SDP margins) - irrelevant to exactness",
+  "the numerical W labels themselves (only their bookkeeping)",
+  "the 46 orbits without any-state certificates (not claimed)"
+ ]
+}

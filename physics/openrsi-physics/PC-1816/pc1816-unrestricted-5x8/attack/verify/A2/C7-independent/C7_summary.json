@@ -1,0 +1,18 @@
+{
+ "claim": "C7",
+ "exact_recheck_metric_power": {
+  "code": "mp_closure.py (independent semi-naive worklist closure written from the rule statement; each contradiction's derivation re-checked by verify_trace)",
+  "power_limit_4": {"4x11_distinct": [0,2,3,4,18,19,26], "4x11_coincident": [0,2,3,4,18,26],
+                     "5x8_distinct": [2,3,4,6,7,10,11,12,18,33,59,60,62,71,77,94,107,111,121,122,123,130,132,135,136],
+                     "5x8_coincident": [2,3,7,10,11,12,18,59,60,71,77,107,111,122,123]},
+  "matches_core_table_flags_and_followup_receipt": true,
+  "power_limit_8_same_sets": true,
+  "logs": ["logs_mp_P4B11_L4.txt", "logs_mp_B8_L4.txt", "logs_mp_L8.txt"],
+  "sample_certificates": "sample_certificates.txt"
+ },
+ "numerical_recheck": {
+  "decode_minimizers.py": "residual at z_best recomputed (max rel diff 1e-13 / 1e-9); least cross-setting 1-|<u,v>|^2 after Loewdin orthonormalisation: <1e-8 for 14 (4x11) and 79 (5x8) cores; threshold counts 1e-10: 11/54, 1e-8: 14/79, 1e-6: 15/105; core_table.json field is NaN for 5x8 cores 100 and 127 (gives 77)",
+  "reopt_certified.py": "all 32 distinct-certified cores re-optimised with exact-unitary bases + different region parametrisation + TRF finite-difference + new seeds (16 starts x 600 nfev + warm start): none realised; least residual^2 1.42e-14; 5 cores slightly below the track's per-core minimum (e.g. 5x8 core 132: 2.83e-14 vs 1.005e-13)"
+ },
+ "vacuity": "summarize_tables.py counts realizable cores that are coincident-certified; since 0 of 165 cores are realizable, 'contradictions: 0' could not have come out otherwise"
+}

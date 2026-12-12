@@ -1,0 +1,64 @@
+{
+ "run": "rep_glucose4_snone",
+ "cores": 30,
+ "images_per_core": [
+  3888,
+  648,
+  15552,
+  31104,
+  7776,
+  5184,
+  15552,
+  324,
+  15552,
+  2592,
+  7776,
+  3888,
+  3888,
+  15552,
+  15552,
+  31104,
+  7776,
+  31104,
+  7776,
+  7776,
+  31104,
+  31104,
+  31104,
+  15552,
+  15552,
+  31104,
+  15552,
+  15552,
+  15552,
+  31104
+ ],
+ "image_clauses": 463644,
+ "base_clauses": 16362,
+ "lex_clauses": 1145,
+ "mine_total": 481151,
+ "archived_total": 481151,
+ "archived_header": [
+  "p",
+  "cnf",
+  "5554",
+  "481151"
+ ],
+ "multiset_equal": true,
+ "only_in_archived": 0,
+ "only_in_mine": 0,
+ "max_var_mine": 5554,
+ "build_seconds": 4.4,
+ "solves": [
+  {
+   "solver": "glucose3",
+   "result": "UNSAT",
+   "seconds": 5.4
+  },
+  {
+   "solver": "maplecm",
+   "result": "UNSAT",
+   "seconds": 99.6
+  }
+ ]
+}

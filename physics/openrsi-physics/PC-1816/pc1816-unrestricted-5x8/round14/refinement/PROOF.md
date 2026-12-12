@@ -1,0 +1,15 @@
+# Refining the nine constant-column word conditions
+
+For a nonzero trace-one marginal with diagonal entries $p_i$, put $q_i=\sqrt{p_i}$. For each column $j$, excluding the three words $(i,j,j,j,j,j)$ requires
+$$
+|U_{ij}|q_i\leq\sum_{k\ne i}|U_{kj}|q_k \qquad(i=0,1,2).
+$$
+The necessity follows by refining each steered POVM into positive rank-one terms and applying the triangle inequality to the vector of amplitudes across terms. [Round 13 derivation](../../round13/order5_h51/boxes/PROOF.md)
+
+These inequalities are also sufficient for covering these **nine words alone** at the diagonal marginal with those weights. For column $j$ the three lengths $|U_{ij}|q_i$ form a possibly degenerate triangle. Choose phases for a unit vector $v_j$ of component magnitudes $q_i$ such that $v_j^*U_j=0$. The five positive steered effects $(D^k v_j)(D^k v_j)^*/5$ sum to $\operatorname{diag}(p)$ because the three characters of $C_5$ are distinct. Each effect hits the chosen column in its own orbit basis. Thus one measurement excludes all three words for that $j$. At a singular marginal one can realize the corresponding POVM on its support and complete it on the orthogonal complement. Three measurements cover the nine words. The argument establishes why additional word constraints are needed on the portion of the chart with strictly feasible triangle inequalities. [Explicit mixed-word example](../mixed_example/PROOF.md)
+
+The native verifier bisects the same two sheets and uses the same outward bounds at scale $2^{32}$ as the previous partition. In each box it forms an outer polyhedral cone by lowering the left coefficient and raising the two right coefficients. The nonnegative orthant makes this a pointed cone. A nonzero feasible cone contains an extreme ray, so testing cross products of pairs of boundary row normals suffices. An outer cone containing only zero excludes all states. If the inner cone is feasible, further subdivision with these nine conditions cannot exclude any point inside that box. The test includes vectors on lower-dimensional boundary faces.
+
+At depth 20 the native result has exactly the previous 1,084,377 excluded units out of 2,097,152. Its full binary membership vector on both sheets has SHA-256 `60ad7abb828981c0dc78b128e5791d4cfffcfa9c92a4341968b501532a1c133d`, obtained independently by enumerating the original Python partition. At depth 26 the counts are 35,345,979 and 39,382,867 on the two sheets, giving 37,364,423/67,108,864 of the total chart. The gain from refinement alone is 2,664,359/67,108,864 of full-chart volume.
+
+For integer safety, all input trigonometric bounds lie between zero and $2^{32}$, and intervals for mixed-entry moduli are clamped from above by unitarity. A product of moduli bounds inside the cone cross product is at most $2^{64}$; scalar triple products fit in a signed 128-bit integer. The integer square-root routine corrects its initial approximation by testing consecutive squares in 128-bit arithmetic. No exclusion depends on the initial floating-point estimate. [C++ verifier](refine.cpp) · [Full replay](../verify_all.sh)

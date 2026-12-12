@@ -1,0 +1,53 @@
+{
+ "n_minimal": 269316,
+ "n_orbit_reps": 7576,
+ "part": 0,
+ "nparts": 2,
+ "sizes": [
+  6
+ ],
+ "all_within_S72": true,
+ "audit_reps": {
+  "label": "min6 orbit reps part 0/2",
+  "n_sets": 3788,
+  "replica_status_counts": {
+   "infeasible": 3788
+  },
+  "replica_feasible": 0,
+  "dual_certified": 3788,
+  "min_dual_margin": 0.16666666635385036,
+  "problems": [],
+  "n_problems": 0,
+  "time_s": 74.98561525344849
+ },
+ "audit_sample_nonreps": {
+  "label": "min6 random non-representatives part 0",
+  "n_sets": 4000,
+  "replica_status_counts": {
+   "infeasible": 4000
+  },
+  "replica_feasible": 0,
+  "dual_certified": 3998,
+  "min_dual_margin": 0.30940107486496404,
+  "problems": [
+   {
+    "T": "0x400010200048000000000000000000200000000000000000000000000000000000000000000000000000000000000",
+    "replica_status": "infeasible",
+    "dual": {
+     "certified": false,
+     "status": "EXCEPTION:SolverError"
+    }
+   },
+   {
+    "T": "0x800000000000000000004000000a000000000000000000000000000000000000000000000000000000000080400000000000000000000000000000",
+    "replica_status": "infeasible",
+    "dual": {
+     "certified": false,
+     "status": "EXCEPTION:SolverError"
+    }
+   }
+  ],
+  "n_problems": 2,
+  "time_s": 80.85949993133545
+ }
+}

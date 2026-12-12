@@ -1,0 +1,286 @@
+{
+ "checks": {
+  "state_normalized": {
+   "ok": true,
+   "note": "psi = (s|00>+s|11>+s3|22>)/N, N^2 = 2s^2+s3^2"
+  },
+  "Ep_resolves_D": {
+   "ok": true,
+   "note": "sum v v^dag = diag(s,s,s3)"
+  },
+  "Ep_is_orthonormal_basis": {
+   "ok": true,
+   "note": "D^-1/2 v_i = e1, (e2+-e3)/sqrt2: an orthonormal basis"
+  },
+  "Ep_A_effects_psd_rank1": {
+   "ok": true,
+   "note": "Hermitian, all 2x2 minors 0, trace >= 0"
+  },
+  "Ep_A_effects_complete": {
+   "ok": true,
+   "note": "sum of effects = I"
+  },
+  "Ep_B_effects_psd_rank1": {
+   "ok": true,
+   "note": "Hermitian, all 2x2 minors 0, trace >= 0"
+  },
+  "Ep_B_effects_complete": {
+   "ok": true,
+   "note": "sum of effects = I"
+  },
+  "theta_pdF_equals_asymF_at_Delta0": {
+   "ok": true,
+   "note": "theta(n) = 1 - (S + Delta n_z)/(2T) reduces to 1 - s2/T when Delta = 0"
+  },
+  "Ep_overlap_row1": {
+   "ok": true,
+   "note": "r = (1+n_z)/2"
+  },
+  "Ep_overlap_rows23": {
+   "ok": true,
+   "note": "r = s(1-n_z)/(2(s+s3))"
+  },
+  "Ep_monotone": {
+   "ok": true,
+   "note": "row 1 increasing, rows 2,3 decreasing in n_z"
+  },
+  "Ep_top": {
+   "ok": true,
+   "note": "row 1 bad iff n_z <= s3/(2s+s3)"
+  },
+  "Ep_bot": {
+   "ok": true,
+   "note": "rows 2,3 bad iff n_z >= -s3(3s+2s3)/(s(2s+s3))"
+  },
+  "Ep_measure_equals_bound": {
+   "ok": true,
+   "note": "unclipped band measure = s3/s = (s1-s2+s3)/s1"
+  },
+  "Ep_band_inside_iff": {
+   "ok": true,
+   "note": "band inside [-1,1] iff s3/s <= (sqrt5-1)/2 ~ 0.618; beyond that E' does NOT attain the bound"
+  },
+  "Ep_at_s3_eq_s_measure_2_3": {
+   "ok": true,
+   "note": "at s3 = s: E' bad-set measure 2/3 < bound 1"
+  },
+  "Ep_at_s3_0p7_below_bound": {
+   "ok": true,
+   "note": "at s3/s = 7/10: measure 17/27 < 7/10"
+  },
+  "sym_resolves_D_any_axis": {
+   "ok": true,
+   "note": "symmetric frame with equatorial axis at any azimuth a resolves diag(s,s,s3)"
+  },
+  "sym_a_A_effects_psd_rank1": {
+   "ok": true,
+   "note": "Hermitian, all 2x2 minors 0, trace >= 0"
+  },
+  "sym_a_A_effects_complete": {
+   "ok": true,
+   "note": "sum of effects = I"
+  },
+  "sym_a_B_effects_psd_rank1": {
+   "ok": true,
+   "note": "Hermitian, all 2x2 minors 0, trace >= 0"
+  },
+  "sym_a_B_effects_complete": {
+   "ok": true,
+   "note": "sum of effects = I"
+  },
+  "sym_row0_bloch": {
+   "ok": true,
+   "note": "Bloch vector + u(a)"
+  },
+  "sym_row1_bloch": {
+   "ok": true,
+   "note": "Bloch vector + u(a)"
+  },
+  "sym_row2_bloch": {
+   "ok": true,
+   "note": "Bloch vector - u(a)"
+  },
+  "sym_row3_bloch": {
+   "ok": true,
+   "note": "Bloch vector - u(a)"
+  },
+  "sym_row0_overlap": {
+   "ok": true,
+   "note": "r = s(1 + n.u)/(2s+s3)  (using cp + cm = 1)"
+  },
+  "sym_row1_overlap": {
+   "ok": true,
+   "note": "r = s(1 + n.u)/(2s+s3)  (using cp + cm = 1)"
+  },
+  "sym_row2_overlap": {
+   "ok": true,
+   "note": "r = s(1 - n.u)/(2s+s3)  (using cp + cm = 1)"
+  },
+  "sym_row3_overlap": {
+   "ok": true,
+   "note": "r = s(1 - n.u)/(2s+s3)  (using cp + cm = 1)"
+  },
+  "sym_asymF_zone": {
+   "ok": true,
+   "note": "bad iff |n.u| <= s3/s (= s3/s1)"
+  },
+  "sym_symH_zone": {
+   "ok": true,
+   "note": "threshold 1/2: bad iff |n.u| <= s3/(2s)"
+  },
+  "sym_asymF_measure": {
+   "ok": true,
+   "note": "zone {|n.u|<=c} has sphere measure c (Archimedes, c<=1): s3/s = bound, for every s3<=s"
+  },
+  "symz_resolves_D": {
+   "ok": true,
+   "note": "axis-z symmetric frame resolves D"
+  },
+  "E_resolves_D": {
+   "ok": true,
+   "note": "E resolves diag(s1,s2,s3)"
+  },
+  "E_is_orthonormal_basis": {
+   "ok": true,
+   "note": "E is the filtered frame of an orthonormal basis"
+  },
+  "E_overlaps": {
+   "ok": true,
+   "note": "rows 1,2: s1(1+n_z)/(2(s1+s3)); row 3: (1-n_z)/2"
+  },
+  "E_bad_set_H": {
+   "ok": true,
+   "note": "bad set in H: {0 <= n_z <= s3/s1}, H-measure s3/s1 (needs s3 <= s1)"
+  },
+  "cover_identity_symbolic": {
+   "ok": true,
+   "note": "n*.u_j = sin((2j-1) pi/(2k)) for symbolic j, k (angle-difference formula)"
+  },
+  "cover_point_k2": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k3": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k4": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k5": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k6": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k7": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k8": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k9": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k10": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k11": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  },
+  "cover_point_k12": {
+   "ok": true,
+   "note": "n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly"
+  }
+ },
+ "notes": [],
+ "Ep_measure_at_s3_over_s_0.7": "17/27",
+ "covering_explicit_points": [
+  {
+   "k": 2,
+   "sin_pi_over_2k": 0.7071067811865476,
+   "one_over_k": 0.5,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.4142135623730951
+  },
+  {
+   "k": 3,
+   "sin_pi_over_2k": 0.5,
+   "one_over_k": 0.3333333333333333,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5
+  },
+  {
+   "k": 4,
+   "sin_pi_over_2k": 0.3826834323650898,
+   "one_over_k": 0.25,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5307337294603591
+  },
+  {
+   "k": 5,
+   "sin_pi_over_2k": 0.30901699437494745,
+   "one_over_k": 0.2,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.545084971874737
+  },
+  {
+   "k": 6,
+   "sin_pi_over_2k": 0.25881904510252074,
+   "one_over_k": 0.16666666666666666,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5529142706151247
+  },
+  {
+   "k": 7,
+   "sin_pi_over_2k": 0.2225209339563144,
+   "one_over_k": 0.14285714285714285,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5576465376942008
+  },
+  {
+   "k": 8,
+   "sin_pi_over_2k": 0.19509032201612828,
+   "one_over_k": 0.125,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5607225761290262
+  },
+  {
+   "k": 9,
+   "sin_pi_over_2k": 0.17364817766693036,
+   "one_over_k": 0.1111111111111111,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5628335990023732
+  },
+  {
+   "k": 10,
+   "sin_pi_over_2k": 0.15643446504023087,
+   "one_over_k": 0.1,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5643446504023086
+  },
+  {
+   "k": 11,
+   "sin_pi_over_2k": 0.14231483827328514,
+   "one_over_k": 0.09090909090909091,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.5654632210061366
+  },
+  {
+   "k": 12,
+   "sin_pi_over_2k": 0.1305261922200516,
+   "one_over_k": 0.08333333333333333,
+   "explicit_point_ok": true,
+   "gap_ratio": 1.566314306640619
+  }
+ ],
+ "covering_proof": "For n=(sin psi cos phi, sin psi sin phi, cos psi), n.u_j = sin psi cos(phi - j pi/k). Let delta be the distance of phi - pi/2 to the lattice (pi/k)Z, delta <= pi/(2k); a lattice point j0 pi/k at that distance gives j = j0 mod k with |cos(phi - j pi/k)| = |sin(phi - pi/2 - j0 pi/k)| = sin(delta) <= sin(pi/2k). Hence min_j |n.u_j| <= sin psi sin(pi/2k) <= sin(pi/2k): the closed zones {|n.u_j| <= c} cover S^2 when c >= sin(pi/2k). Conversely at n* (equator, azimuth pi/2+pi/2k) the values are |sin((2j-1)pi/2k)| >= sin(pi/2k) (odd multiples of pi/2k inside (0,pi)), so for c < sin(pi/2k) n* lies in no zone. With c = s3/s1 (rule asymF/pdF at Delta=0, k zones) or c = s3/(2 s1) (threshold 1/2, m zones; the zones are symmetric under n_z -> -n_z, so covering H <=> covering S^2) this is exactly the claimed iff."
+}

@@ -1,0 +1,294 @@
+{
+ "claim": "C3 (track F3): at G = I, mubF6_s5:000|001|002|004|010 has fractional cover exactly 12 and an integer cover with 12 POVM settings, so it needs exactly 12 Bob settings at the maximally entangled state (upper bound numerical).",
+ "verdict": "confirmed; both bounds re-verified independently in exact arithmetic",
+ "reproduction": {
+  "name": "mubF6_s5:000|001|002|004|010",
+  "mode": "mu",
+  "sum_mu": 12.0,
+  "U": 1.0000000000000002,
+  "exact_pricing": true,
+  "nodes": 141,
+  "sdps": 1417,
+  "farley_lower_bound": 11.999999999999998,
+  "settings_lower_bound": 12,
+  "time": 12.0
+ },
+ "track_exact_verifier_log": [
+  "mubF6_s5:000|001|002|004|010: lines 78, planes 18, support 30 words, mu total 12, heavy closed sets 95815 (minimal 1356), separators 1356 verified",
+  "=> every Bob setting excludes words of total weight <= 1 at G = I: at least 12 settings (exact)"
+ ],
+ "model_consistency": {
+  "config_matches_track_file": true,
+  "rays_pairwise_distinct": true,
+  "n_lines": 78,
+  "n_planes": 18,
+  "line_incidence_hist": {
+   "2": 66,
+   "4": 3,
+   "3": 3,
+   "5": 6
+  },
+  "generator_masks_equal_track": true,
+  "line_masks_equal_track": true
+ },
+ "upper_bound_exact": {
+  "cover_size": 12,
+  "cover_sizes": [
+   216,
+   216,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   108
+  ],
+  "cover_union_is_all_729": true,
+  "all_columns_exact_rational_povm": true,
+  "outcomes_per_column": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "label": "exact (rational weights on Eisenstein-integer special lines; identity and exclusions checked in exact arithmetic)"
+ },
+ "explicit_game_classical_check": {
+  "bob_settings": 12,
+  "outcomes_per_setting": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "alice_words": 729,
+  "classically_winnable_words": 0,
+  "classical_value_below_1": true,
+  "note": "exact: Eisenstein-integer incidences, rational POVM weights"
+ },
+ "complementary_slackness": {
+  "dual_support": 30,
+  "dual_sum_times_18": 216,
+  "cover_column_weights_times_18": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18
+  ],
+  "support_word_cover_multiplicities": [
+   1
+  ]
+ },
+ "lower_bound_exact_independent": {
+  "mode": "main",
+  "support": 30,
+  "sum_k": 216,
+  "heavy_closed_sets": 95814,
+  "minimal_heavy_closed_sets": 1356,
+  "verdicts": {
+   "infeasible": 1356
+  },
+  "cert_kinds": {
+   "exact separator": 1356
+  },
+  "min_margin": 0.012456455987513031,
+  "max_heavy_weight_over_18": 198,
+  "time": 15.6
+ },
+ "lower_bound_label": "exact (independent code: exact Eisenstein incidences, exhaustive enumeration of heavy closed sets, Q(w) separators checked in exact rationals)",
+ "controls": {
+  "lp_duality_perturbation": [
+   {
+    "mode": "control",
+    "word": 0,
+    "old_k": 0,
+    "sum_k": 217,
+    "heavy_closed_sets": 108669,
+    "minimal": 1510,
+    "feasible_heavy_found": true,
+    "how": "exact LP vertex",
+    "weight_over_18": 19,
+    "set_size_words": 4,
+    "lp_tested": 897,
+    "time": 2.5
+   },
+   {
+    "mode": "control",
+    "word": 400,
+    "old_k": 7,
+    "sum_k": 217,
+    "heavy_closed_sets": 95913,
+    "minimal": 1350,
+    "feasible_heavy_found": true,
+    "how": "exact LP vertex",
+    "weight_over_18": 19,
+    "set_size_words": 4,
+    "lp_tested": 1138,
+    "time": 2.2
+   }
+  ],
+  "certifier_negative_control": {
+   "pair_verdicts": {
+    "feasible": 36
+   },
+   "any_feasible_set_wrongly_certified": false
+  },
+  "cabello_positive_control": {
+   "which": "cabello",
+   "result_file": "data/t1cg_cabello5.json",
+   "ray_match_dev": 0.0,
+   "rays_distinct": true,
+   "n_lines": 69,
+   "cg_reported": {
+    "lp": 9.0,
+    "complete": true,
+    "best_lb": 9.0,
+    "int_upper": 9,
+    "int_sizes": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "iters": 1
+   },
+   "dual_denominator": 1,
+   "dual_max_dev": 0.0,
+   "dual_support": 9,
+   "dual_sum": "9",
+   "heavy_closed_sets": 213,
+   "minimal_heavy": 31,
+   "minimal_verdicts": {
+    "infeasible": 31
+   },
+   "lower_bound_exact": true,
+   "lower_bound_value": "9",
+   "cover_size": 9,
+   "cover_union_all": true,
+   "cover_columns_exact_povm": 9,
+   "time": 1.5
+  },
+  "seven_basis_positive_control": {
+   "which": "m7",
+   "result_file": "data/t1cg_mubF6_s6_000-001-002-003-004-005.json",
+   "ray_match_dev": 0.0,
+   "rays_distinct": true,
+   "n_lines": 90,
+   "cg_reported": {
+    "lp": 7.0,
+    "complete": true,
+    "best_lb": 7.0,
+    "int_upper": 7,
+    "int_sizes": [
+     1080,
+     722,
+     722,
+     722,
+     722,
+     722,
+     722
+    ],
+    "iters": 46
+   },
+   "dual_denominator": 7,
+   "dual_max_dev": 1.5543122344752192e-15,
+   "dual_support": 25,
+   "dual_sum": "7",
+   "heavy_closed_sets": 46331,
+   "minimal_heavy": 2212,
+   "minimal_verdicts": {
+    "infeasible": 2212
+   },
+   "lower_bound_exact": true,
+   "lower_bound_value": "7",
+   "cover_size": 7,
+   "cover_union_all": true,
+   "cover_columns_exact_povm": 7,
+   "time": 24.4
+  }
+ },
+ "notes": [
+  "A first version of the separator SDP fixed tr Z = -1 together with -I <= Z <= I; that normalisation excludes valid separators and reported 1332 spurious \"feasible?\" verdicts (lower_main_buggy_normalisation.*). Corrected to tr Z <= -s; all 1356 then certified exactly. The negative control shows the corrected certifier does not certify feasible sets.",
+  "Heavy closed sets: 95,814 here vs 95,815 in the track verifier, which also counts supp(mu) itself (the intersection of the empty family); minimal sets 1,356 in both.",
+  "The full 94-iteration column generation (about 28 min) was not re-run; its outputs (dual, cover) were verified directly instead.",
+  "Scope: G = I only (maximally entangled state); no statement about other states."
+ ],
+ "track_exact_verifier_negative_log": [
+  "rejected as expected: drop last separator | minimal heavy closed set without separator",
+  "rejected as expected: move weight 1/18 from word 3 to word 698 | minimal heavy closed set without separator",
+  "rejected as expected: shift Z00 of the first separator by +10 | ",
+  "negative controls rejected: 3 of 3"
+ ],
+ "positive_control_cg_runs": {
+  "cabello": {
+   "lp": 9.0,
+   "complete": true,
+   "best_lb": 9.0,
+   "int_upper": 9,
+   "int_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+   ],
+   "iters": 1,
+   "time": 1.1
+  },
+  "seven_basis": {
+   "lp": 7.0,
+   "complete": true,
+   "best_lb": 7.0,
+   "int_upper": 7,
+   "int_sizes": [
+    1080,
+    722,
+    722,
+    722,
+    722,
+    722,
+    722
+   ],
+   "iters": 46,
+   "time": 536.4
+  },
+  "note": "track's t1_cgsym.py copied as ctrl_cgsym.py with all output redirected to this folder"
+ }
+}

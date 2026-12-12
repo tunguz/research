@@ -1,0 +1,383 @@
+{
+ "description": "C7 stress test, part 1: a short exact proof that the single-input bad set has\nmu_H(B) <= s3/s1, checked step by step on many frames.\n\nSetting (track A1 notation).  Filtered frame rows v_i in C^3 with sum v_i v_i^dag = D = diag(s1,s2,s3),\ns1 >= s2 >= s3 >= 0.  w_i = (v_i1, v_i2), p_i = |w_i|^2, h_i = Bloch vector of w_i, q_i = |v_i3|^2.\nBad set B = {n in H : p_i n.h_i <= q_i for all i},  H = closed northern hemisphere {n_z >= 0}.\nmu_H = normalised measure on H; sigma = normalised measure on S^2, so mu_H(B) = 2 sigma(B).\n\nProof.  Let m = (1/sigma(B)) int_B n dsigma and M_i = max_{n in B} n.h_i.\n (1) q_i >= p_i M_i                      [every n in B satisfies p_i n.h_i <= q_i]\n (2) M_i >= m.h_i + sigma(B)             [Archimedes: the push-forward of sigma|_B under n -> n.h_i has\n                                          density <= 1/2 on [-1, M_i]; its mean is largest when the mass\n                                          sigma(B) is packed on [M_i - 2 sigma(B), M_i]  (bathtub)]\n (3) m_z >= sigma(B)                     [same argument for n -> n_z, which lives on [0,1] since B is in H]\n Sum (1)+(2) over i with sum p_i = s1+s2, sum p_i h_i = (s1-s2) z, sum q_i = s3:\n     s3 >= (s1+s2) sigma(B) + (s1-s2) m_z >= (s1+s2) sigma(B) + (s1-s2) sigma(B) = s1 mu_H(B).\n Equality throughout for the explicit frame {(sqrt(s1/2),0,+-sqrt(s3/2)), (0,sqrt(s2),0)}.\n\nThis script evaluates every quantity on an equal-area hemisphere grid (grid sup <= true sup, so step (2)\ncan only fail by O(grid spacing)); it reports the minimum slack of each step and the maximum of\nb/(s3/s1).  Frames: random rank-1 refinements of random POVMs (both parties), the extremal frame,\nsmall perturbations of it, U(2)-rotated extremal frames at s1 = s2, and random frames concentrated\nnear the extremal one.  Writes results/proof_check.json.\n",
+ "grid_points": 400000,
+ "grid_spacing": 0.003963327297606011,
+ "spectra": [
+  [
+   1.0,
+   1.0,
+   0.002
+  ],
+  [
+   1.0,
+   1.0,
+   0.01
+  ],
+  [
+   1.0,
+   1.0,
+   0.03
+  ],
+  [
+   1.0,
+   1.0,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   1.0,
+   0.1
+  ],
+  [
+   1.0,
+   1.0,
+   0.2
+  ],
+  [
+   1.0,
+   1.0,
+   0.35
+  ],
+  [
+   1.0,
+   1.0,
+   0.5
+  ],
+  [
+   1.0,
+   1.0,
+   0.75
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   0.999,
+   0.002
+  ],
+  [
+   1.0,
+   0.999,
+   0.01
+  ],
+  [
+   1.0,
+   0.999,
+   0.03
+  ],
+  [
+   1.0,
+   0.999,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   0.999,
+   0.1
+  ],
+  [
+   1.0,
+   0.999,
+   0.2
+  ],
+  [
+   1.0,
+   0.999,
+   0.35
+  ],
+  [
+   1.0,
+   0.999,
+   0.5
+  ],
+  [
+   1.0,
+   0.999,
+   0.75
+  ],
+  [
+   1.0,
+   0.99,
+   0.002
+  ],
+  [
+   1.0,
+   0.99,
+   0.01
+  ],
+  [
+   1.0,
+   0.99,
+   0.03
+  ],
+  [
+   1.0,
+   0.99,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   0.99,
+   0.1
+  ],
+  [
+   1.0,
+   0.99,
+   0.2
+  ],
+  [
+   1.0,
+   0.99,
+   0.35
+  ],
+  [
+   1.0,
+   0.99,
+   0.5
+  ],
+  [
+   1.0,
+   0.99,
+   0.75
+  ],
+  [
+   1.0,
+   0.95,
+   0.002
+  ],
+  [
+   1.0,
+   0.95,
+   0.01
+  ],
+  [
+   1.0,
+   0.95,
+   0.03
+  ],
+  [
+   1.0,
+   0.95,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   0.95,
+   0.1
+  ],
+  [
+   1.0,
+   0.95,
+   0.2
+  ],
+  [
+   1.0,
+   0.95,
+   0.35
+  ],
+  [
+   1.0,
+   0.95,
+   0.5
+  ],
+  [
+   1.0,
+   0.95,
+   0.75
+  ],
+  [
+   1.0,
+   0.9,
+   0.002
+  ],
+  [
+   1.0,
+   0.9,
+   0.01
+  ],
+  [
+   1.0,
+   0.9,
+   0.03
+  ],
+  [
+   1.0,
+   0.9,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   0.9,
+   0.1
+  ],
+  [
+   1.0,
+   0.9,
+   0.2
+  ],
+  [
+   1.0,
+   0.9,
+   0.35
+  ],
+  [
+   1.0,
+   0.9,
+   0.5
+  ],
+  [
+   1.0,
+   0.9,
+   0.75
+  ],
+  [
+   1.0,
+   0.7,
+   0.002
+  ],
+  [
+   1.0,
+   0.7,
+   0.01
+  ],
+  [
+   1.0,
+   0.7,
+   0.03
+  ],
+  [
+   1.0,
+   0.7,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   0.7,
+   0.1
+  ],
+  [
+   1.0,
+   0.7,
+   0.2
+  ],
+  [
+   1.0,
+   0.7,
+   0.35
+  ],
+  [
+   1.0,
+   0.7,
+   0.5
+  ],
+  [
+   1.0,
+   0.4,
+   0.002
+  ],
+  [
+   1.0,
+   0.4,
+   0.01
+  ],
+  [
+   1.0,
+   0.4,
+   0.03
+  ],
+  [
+   1.0,
+   0.4,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   0.4,
+   0.1
+  ],
+  [
+   1.0,
+   0.4,
+   0.2
+  ],
+  [
+   1.0,
+   0.4,
+   0.35
+  ],
+  [
+   1.0,
+   0.15,
+   0.002
+  ],
+  [
+   1.0,
+   0.15,
+   0.01
+  ],
+  [
+   1.0,
+   0.15,
+   0.03
+  ],
+  [
+   1.0,
+   0.15,
+   0.07692307692307693
+  ],
+  [
+   1.0,
+   0.15,
+   0.1
+  ]
+ ],
+ "aggregate": {
+  "n_frames": 1710,
+  "max_b_over_r": 1.0,
+  "argmax": {
+   "family": "extremal",
+   "s": [
+    1.0,
+    1.0,
+    0.002
+   ],
+   "b": 0.002
+  },
+  "min_step1": 0.0,
+  "min_step2": -7.773494968499328e-06,
+  "min_step3": 0.0,
+  "min_sum_ineq": -4.163336342344337e-17,
+  "min_final": 0.0,
+  "max_moment_err": 4.785234708482022e-15
+ },
+ "per_family": {
+  "extremal": {
+   "n": 66,
+   "max_b_over_r": 1.0,
+   "min_step2": -1.250000000077578e-06,
+   "min_final": 0.0
+  },
+  "random_povm": {
+   "n": 792,
+   "max_b_over_r": 0.47274333333333335,
+   "min_step2": -1.250000000008189e-06,
+   "min_final": 0.0019975
+  },
+  "perturbed_extremal": {
+   "n": 792,
+   "max_b_over_r": 0.998675,
+   "min_step2": -7.773494968499328e-06,
+   "min_final": 0.0006475000000000001
+  },
+  "rotated_extremal_U2": {
+   "n": 60,
+   "max_b_over_r": 0.768185,
+   "min_step2": 0.0004529919859261821,
+   "min_final": 0.0009699999999999999
+  }
+ },
+ "seconds": 12.988250732421875
+}

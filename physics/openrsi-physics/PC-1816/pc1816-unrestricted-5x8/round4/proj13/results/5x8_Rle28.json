@@ -1,0 +1,105 @@
+{
+  "tag": "5x8_Rle28",
+  "m": 5,
+  "n": 8,
+  "product": 40,
+  "status": "TIME_LIMIT",
+  "exact_only": false,
+  "all_blocks_exact": true,
+  "constraints": {
+    "use_symbreak": true,
+    "include_star": false,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "max_rays": 28,
+    "exact_rays": null,
+    "exact_ab_shared_eq": null,
+    "max_ab_shared_eq": null,
+    "min_ab_shared_pairs": null
+  },
+  "sat_meta": {
+    "m": 5,
+    "n": 8,
+    "S": 39,
+    "vars": 7772,
+    "clauses": 373128,
+    "sym_clauses": 12274,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "use_symbreak": true
+  },
+  "build_sec": 0.331,
+  "elapsed_sec": 23.91,
+  "stats": {
+    "models": 11,
+    "blocked_exact_4b_slot": 7,
+    "blocked_exact_4b_quot": 0,
+    "blocked_exact_embed": 1,
+    "blocked_exact_mlp": 3,
+    "blocked_exact_extracted": 0,
+    "blocked_numerical_lm": 0,
+    "clauses_exact": 70,
+    "clauses_numerical": 0,
+    "lm_tested": 0,
+    "lm_deep_escalations": 0,
+    "lm_cores_extracted": 0,
+    "lm_cores_certified": 0,
+    "embed_hits_by_core": {
+      "r4_5x8_Rle28_mlp_m5": 1
+    },
+    "sat_time_sec": 23.094,
+    "embed_time_sec": 0.003,
+    "mlp_time_sec": 0.336,
+    "lm_time_sec": 0.0,
+    "cert_time_sec": 0.0
+  },
+  "min_lm_cost": null,
+  "R_histogram": {
+    "23": 1,
+    "24": 3,
+    "25": 1,
+    "26": 2,
+    "27": 1,
+    "28": 3
+  },
+  "ab_shared_eq_histogram": {
+    "8": 1,
+    "9": 1,
+    "10": 3,
+    "13": 3,
+    "14": 1,
+    "15": 2
+  },
+  "library_size_final": 11,
+  "new_certs": [
+    {
+      "file": "_stage_sub58/r4_5x8_Rle28_mlp_m5.json",
+      "R": 15,
+      "edges": 26,
+      "method": "M_lp",
+      "rhs": -332,
+      "size_kb": 1.4
+    },
+    {
+      "file": "_stage_sub58/r4_5x8_Rle28_mlp_m10.json",
+      "R": 17,
+      "edges": 30,
+      "method": "M_lp",
+      "rhs": -185,
+      "size_kb": 1.6
+    },
+    {
+      "file": "_stage_sub58/r4_5x8_Rle28_mlp_m11.json",
+      "R": 17,
+      "edges": 30,
+      "method": "M_lp",
+      "rhs": -340,
+      "size_kb": 1.8
+    }
+  ],
+  "uncertified_cores": [],
+  "unresolved_count": 0,
+  "unresolved": [],
+  "found_count": 0,
+  "found": []
+}

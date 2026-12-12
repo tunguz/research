@@ -1,0 +1,15 @@
+== 1a. B1 standalone checker
+{"checked": 25, "ok": 25, "failed": 0, "cores_by_tag": {"B2": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]}}
+== 1b. B2 independent checker
+{"checked": 25, "ok": 25}
+== 2. regenerate + re-solve
+{"solver": "cadical195", "result": "UNSAT", "seconds": 5.2, "proof": "proof/P4B11_B2.drat.gz", "proof_lines": 624088}
+{"solver": "glucose4", "result": "UNSAT", "seconds": 4.4}
+{"solver": "maplechrono", "result": "UNSAT", "seconds": 12.0}
+{"solver": "minisat22", "result": "UNSAT", "seconds": 4.0}
+== 3. CNF audit
+{"header": ["5554", "268391"], "clauses_read": 268391, "base_match": true, "lex_match": true, "image_clauses": 250884, "distinct_image_sets": 250884, "non_image_clauses": 0, "independent_orbit_size": 250884, "images_equal_orbit_union": true, "duplicate_image_clauses": 0}
+== 4. DRAT check
+c proof: 196305 lemmas read, 427783 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 196233; 31.8 s
+s VERIFIED
+./verify_all.sh  74.54s user 0.45s system 99% cpu 1:15.18 total

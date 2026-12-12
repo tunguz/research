@@ -1,0 +1,250 @@
+{
+ "claim": "C5 (track M1): the checkers are discriminating (7/7 unsound closure mutations rejected; lex_premise, drup_check, indep_rup controls)",
+ "verdict": {
+  "refuted": false,
+  "overstated": true
+ },
+ "reproduction": {
+  "negative_controls_reproduced_identically": true,
+  "positive_controls_pass": {
+   "check_closure_cnf_unmutated_accepted": true,
+   "lex_premise_unmutated_hold": true,
+   "drup_unmutated_verified": true,
+   "indep_rup_P3_original_verified": true
+  },
+  "lex_drop_fails_at_invariance_step_only": [
+   "2. generator 0: invariant False",
+   "2. generator 1: invariant False",
+   "2. generator 5: invariant False",
+   "2. generator 8: invariant False",
+   "2. generator 9: invariant False",
+   "2. generator 10: invariant False"
+  ],
+  "lex_forged_lazy": {
+   "reported_fail": true,
+   "caught_by": "only the count check len(state.lazy_images) == len(lazy) (0 != 1); the core-image matching loop runs over zero pairs and step 3 prints a misleading 1/1"
+  },
+  "drup_without_closure_rejected": true,
+  "indep_rup_without_closure_rejected_P3": [
+   "lemma not RUP: [-729]",
+   "{\"cnf\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M1/C5-logic/negctl/noclosure_P3.cnf.gz\", \"proof\": \"/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_coinc_M1.drat.gz\", \"input_clauses\": 2021, \"lemmas_checked\": 39, \"failures\": 1, \"top_level_conflict_after_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.0}"
+  ],
+  "closure_free_cnfs_satisfiable": {
+   "P4B11": true,
+   "P3Ball_coinc": true
+  }
+ },
+ "finding_3_of_7_mutations_are_valid_clauses": {
+  "valid (RUP-implied by the unmutated, valid closure clauses)": [
+   "mutate_perp",
+   "mutate_chain",
+   "mutate_eigR_wrong_eigenvector"
+  ],
+  "unsound (exact rational counterexample, K=diag(1,2,3))": [
+   "mutate_trans",
+   "mutate_pole",
+   "perp_without_independence",
+   "eigR_without_E"
+  ],
+  "proofs": {
+   "mutate_perp": "P((2,1),(2,2),k) is false in every realization for every k: (2,1),(2,2) are distinct members of one K-orthonormal basis, and (2,1) = lam K^k (2,2) would give (2,1)^*K(2,2) = conj(lam) (2,2)^*K^(k+1)(2,2) != 0.  The ORIGINAL clause (conclusion P((2,1),(2,2),-2)) is a valid perp instance, so its premises H,H,I are jointly unsatisfiable; hence the mutated clause (conclusion P(..,-1)) is valid too.",
+   "mutate_chain": "the premise P((0,1),(0,2),-3) is false in every realization (same-setting pair, as above), so the clause is satisfied in every realization.",
+   "mutate_eigR_wrong_eigenvector": "if X_02 is an eigenvector of K then X_00, X_01 lie in the K-invariant plane X_02^perp; with K = diag(k1,k2) there and s_i = conj(alpha_i)beta_i, K-orthogonality gives k1 s1 + k2 s2 = 0, so X_00^*K^n X_01 = k1 s1 (k1^(n-1) - k2^(n-1)), which vanishes for one n != 1 iff it vanishes for all n != 1.  Equivalently: eigR + set give R(X_00,X_02,-3), pole gives E(X_00), eigR gives R(X_00,X_01,-2)."
+  },
+  "label": "exact (algebraic proof + machine RUP check; exact-arithmetic witnesses)"
+ },
+ "replacement_unsound_controls_rejected": {
+  "chain3": {
+   "rejected": true,
+   "exact_witness_violates": true,
+   "distinct_rays": true,
+   "mutated": [
+    [
+     "-",
+     [
+      "P",
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      1
+     ]
+    ],
+    [
+     "-",
+     [
+      "P",
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      3
+     ]
+    ],
+    [
+     "+",
+     [
+      "P",
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      3
+     ]
+    ]
+   ]
+  },
+  "perpX4": {
+   "rejected": true,
+   "exact_witness_violates": true,
+   "distinct_rays": true,
+   "mutated": [
+    [
+     "-",
+     [
+      "H",
+      [
+       2,
+       0
+      ],
+      0,
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      -2
+     ]
+    ],
+    [
+     "-",
+     [
+      "H",
+      [
+       3,
+       0
+      ],
+      1,
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      -2
+     ]
+    ],
+    [
+     "-",
+     [
+      "I",
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    [
+     "+",
+     [
+      "P",
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ],
+      2
+     ]
+    ]
+   ]
+  },
+  "eigR3": {
+   "rejected": true,
+   "exact_witness_violates": true,
+   "distinct_rays": true,
+   "mutated": [
+    [
+     "-",
+     [
+      "E",
+      [
+       2,
+       0
+      ]
+     ]
+    ],
+    [
+     "-",
+     [
+      "R",
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      -3
+     ]
+    ],
+    [
+     "+",
+     [
+      "R",
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      -2
+     ]
+    ]
+   ]
+  }
+ },
+ "bogus_lemma_controls": "injected empty clause / unit 5 / unit -5 as first lemma of P3Ball_coinc_M1 proof: both drup_check and indep_rup.py report NOT VERIFIED (negctl/bogus_lemma_controls.log)",
+ "minor": [
+  "lex_premise_m1.py and indep_rup.py exit with code 0 on failure (verdict only in printed text)",
+  "the indep_rup control is not part of negative_controls.py (ad hoc scratchpad CNF); re-created here from the sections and reproduced exactly"
+ ],
+ "files": [
+  "rerun_controls.py",
+  "rerun_controls.json",
+  "rerun_controls.log",
+  "semantic_mutants.py",
+  "semantic_mutants.json",
+  "extra_unsound_controls.py",
+  "extra_unsound_controls.json",
+  "extra_unsound_v2.py",
+  "extra_unsound_v2.json",
+  "negctl/*.log"
+ ]
+}

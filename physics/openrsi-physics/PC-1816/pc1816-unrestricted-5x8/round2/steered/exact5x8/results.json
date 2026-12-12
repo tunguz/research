@@ -1,0 +1,1566 @@
+{
+ "track": "M1 (round 2): exact 5x8 loop of the steered-basis model",
+ "model_scope": "nonmax steered-basis model: graph_sat rules 1-3 (pairwise distinct Alice rays across settings), Bob settings = bases of steered states (T1/T2/T3), exclusions only through cross-setting G-adjacency, K = G^-1 positive definite (Schmidt rank 3, automatic by condition (i)); not covered: special-line Bob vectors, general POVMs, same-setting orthogonality, coincident rays, Alice POVMs",
+ "closure_cnf": "closure_enc.py (schemas set,pos,trans,chain,chaineig,eigR,eigP,pole,ind,hdef,perp[,dr])",
+ "exact_closure_only_results": {
+  "P4B11_M1": {
+   "P": 4,
+   "B": 11,
+   "cores": 0,
+   "clauses": 343505,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": false
+   },
+   "runs": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 5.1,
+     "proof": "proof/P4B11_M1.drat.gz",
+     "proof_lines": 1661901
+    },
+    {
+     "solver": "glucose4",
+     "result": "UNSAT",
+     "seconds": 3.5
+    }
+   ],
+   "lex_premises_all_ok": true,
+   "model": "nonmax/graph_sat.py (rules 1-3, distinct rays)",
+   "drat_checker": "drup_check (copy of attack/exact/cegar4x11/drup_check.c)"
+  },
+  "P4Ball_M1": {
+   "P": 4,
+   "B": 174,
+   "cores": 0,
+   "clauses": 339767,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": false
+   },
+   "runs": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 4.9,
+     "proof": "proof/P4Ball_M1.drat.gz",
+     "proof_lines": 1439951
+    },
+    {
+     "solver": "glucose4",
+     "result": "UNSAT",
+     "seconds": 3.1
+    }
+   ],
+   "lex_premises_all_ok": true,
+   "model": "nonmax/graph_sat.py (rules 1-3, distinct rays)",
+   "drat_checker": "drup_check (copy of attack/exact/cegar4x11/drup_check.c)"
+  },
+  "P3Ball_M1": {
+   "P": 3,
+   "B": 63,
+   "cores": 0,
+   "clauses": 102038,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": false
+   },
+   "runs": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 0.0,
+     "proof": "proof/P3Ball_M1.drat.gz",
+     "proof_lines": 44007
+    },
+    {
+     "solver": "glucose4",
+     "result": "UNSAT",
+     "seconds": 0.0
+    }
+   ],
+   "lex_premises_all_ok": true,
+   "model": "nonmax/graph_sat.py (rules 1-3, distinct rays)",
+   "drat_checker": "drup_check (copy of attack/exact/cegar4x11/drup_check.c)"
+  },
+  "P4Ball_coinc_M1": {
+   "P": 4,
+   "B": 174,
+   "cores": 0,
+   "clauses": 339959,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": false
+   },
+   "runs": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 6.5,
+     "proof": "proof/P4Ball_coinc_M1.drat.gz",
+     "proof_lines": 1416833
+    },
+    {
+     "solver": "glucose4",
+     "result": "UNSAT",
+     "seconds": 5.2
+    }
+   ],
+   "lex_premises_all_ok": true,
+   "model": "coincident_model.build (no distinct-ray assumption)",
+   "drat_checker": "drup_check (copy of attack/exact/cegar4x11/drup_check.c)"
+  },
+  "P3Ball_coinc_M1": {
+   "P": 3,
+   "B": 63,
+   "cores": 0,
+   "clauses": 102137,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": false
+   },
+   "runs": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 0.0,
+     "proof": "proof/P3Ball_coinc_M1.drat.gz",
+     "proof_lines": 72073
+    },
+    {
+     "solver": "glucose4",
+     "result": "UNSAT",
+     "seconds": 0.0
+    }
+   ],
+   "lex_premises_all_ok": true,
+   "model": "coincident_model.build (no distinct-ray assumption)",
+   "drat_checker": "drup_check (copy of attack/exact/cegar4x11/drup_check.c)"
+  },
+  "P4B11_coinc_M1": {
+   "P": 4,
+   "B": 11,
+   "cores": 0,
+   "clauses": 343697,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": false
+   },
+   "runs": [
+    {
+     "solver": "cadical195",
+     "result": "UNSAT",
+     "seconds": 6.5,
+     "proof": "proof/P4B11_coinc_M1.drat.gz",
+     "proof_lines": 1374984
+    },
+    {
+     "solver": "glucose4",
+     "result": "UNSAT",
+     "seconds": 5.4
+    }
+   ],
+   "lex_premises_all_ok": true,
+   "model": "coincident_model.build (no distinct-ray assumption)",
+   "drat_checker": "drup_check (copy of attack/exact/cegar4x11/drup_check.c)"
+  }
+ },
+ "five_by_eight": {
+  "result": "not converged: the exact formula and the conditional formula (all provisional blocks) are both still SAT; loop stopped by its time limit",
+  "state_file": "state_5x8_final.json (= state_ladder.json with B = 8)",
+  "rounds": 56,
+  "closure": {
+   "L": 3,
+   "PM": 2,
+   "PJ": 2,
+   "distinct": true
+  },
+  "exact_cores": 29,
+  "exact_core_info": [
+   {
+    "core_index": 0,
+    "edges": 9,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 6,
+    "cert_file": "M1_core0000.json",
+    "how": "provisional 5 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 1,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 8,
+    "cert_file": "M1_core0001.json",
+    "how": "provisional 14 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 2,
+    "edges": 9,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 6,
+    "cert_file": "M1_core0002.json",
+    "how": "provisional 19 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 3,
+    "edges": 11,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": true,
+    "degree": 9,
+    "cert_file": "M1_core0003.json",
+    "how": "provisional 21 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 4,
+    "edges": 11,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": true,
+    "degree": 9,
+    "cert_file": "M1_core0004.json",
+    "how": "provisional 26 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 5,
+    "edges": 8,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 3,
+    "cert_file": "M1_core0005.json",
+    "how": "provisional 28 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 6,
+    "edges": 13,
+    "settings": 5,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 7,
+    "cert_file": "M1_core0006.json",
+    "how": "provisional 16 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 7,
+    "edges": 17,
+    "settings": 5,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 4,
+    "cert_file": "M1_core0007.json",
+    "how": "provisional 23 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 8,
+    "edges": 13,
+    "settings": 5,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": true,
+    "degree": 7,
+    "cert_file": "M1_core0008.json",
+    "how": "provisional 40 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 9,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 4,
+    "cert_file": "M1_core0009.json",
+    "how": "provisional 47 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 10,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 8,
+    "cert_file": "M1_core0010.json",
+    "how": "provisional 50 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 11,
+    "edges": 9,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 4,
+    "cert_file": "M1_core0011.json",
+    "how": "provisional 52 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 12,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 7,
+    "cert_file": "M1_core0012.json",
+    "how": "provisional 53 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 13,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 7,
+    "cert_file": "M1_core0013.json",
+    "how": "provisional 54 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 14,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": true,
+    "degree": 9,
+    "cert_file": "M1_core0014.json",
+    "how": "provisional 79 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 15,
+    "edges": 9,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 4,
+    "cert_file": "M1_core0015.json",
+    "how": "provisional 81 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 16,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 6,
+    "cert_file": "M1_core0016.json",
+    "how": "provisional 82 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 17,
+    "edges": 8,
+    "settings": 3,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 7,
+    "cert_file": "M1_core0017.json",
+    "how": "provisional 4 certified offline",
+    "blocking": "full",
+    "round": null
+   },
+   {
+    "core_index": 18,
+    "edges": 11,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": true,
+    "degree": 9,
+    "cert_file": "M1_core0018.json",
+    "how": "provisional 22 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 19,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 6,
+    "cert_file": "M1_core0019.json",
+    "how": "provisional 46 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 20,
+    "edges": 11,
+    "settings": 5,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 4,
+    "cert_file": "M1_core0020.json",
+    "how": "provisional 73 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 21,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 5,
+    "cert_file": "M1_core0021.json",
+    "how": "provisional 86 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 22,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 5,
+    "cert_file": "M1_core0022.json",
+    "how": "provisional 87 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 23,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": true,
+    "degree": 8,
+    "cert_file": "M1_core0023.json",
+    "how": "provisional 96 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 24,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 5,
+    "cert_file": "M1_core0024.json",
+    "how": "provisional 97 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 25,
+    "edges": 11,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 8,
+    "cert_file": "M1_core0025.json",
+    "how": "provisional 109 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 26,
+    "edges": 8,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "A",
+    "phase_fix": false,
+    "degree": 3,
+    "cert_file": "M1_core0026.json",
+    "how": "provisional 115 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 27,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 5,
+    "cert_file": "M1_core0027.json",
+    "how": "provisional 121 certified offline",
+    "blocking": "lazy",
+    "round": null
+   },
+   {
+    "core_index": 28,
+    "edges": 10,
+    "settings": 4,
+    "method": "algebraic",
+    "distinct_rays": false,
+    "mode": "B",
+    "phase_fix": false,
+    "degree": 6,
+    "cert_file": "M1_core0028.json",
+    "how": "provisional 138 certified offline",
+    "blocking": "lazy",
+    "round": null
+   }
+  ],
+  "exact_lazy_images": 579,
+  "provisional_cores_active": 141,
+  "provisional_superseded_by_exact": 29,
+  "provisional_sizes": {
+   "5 settings / 13 edges": 37,
+   "5 settings / 21 edges": 4,
+   "5 settings / 12 edges": 15,
+   "5 settings / 20 edges": 9,
+   "4 settings / 9 edges": 11,
+   "5 settings / 14 edges": 20,
+   "4 settings / 11 edges": 13,
+   "4 settings / 10 edges": 15,
+   "5 settings / 17 edges": 1,
+   "5 settings / 19 edges": 3,
+   "3 settings / 8 edges": 4,
+   "5 settings / 11 edges": 7,
+   "3 settings / 7 edges": 1,
+   "5 settings / 22 edges": 1
+  },
+  "provisional_lazy_images": 577,
+  "realizable_candidates": 0,
+  "exact_formula_resolve": [
+   {
+    "solver": "cadical195",
+    "result": "SAT",
+    "seconds": 0.3
+   }
+  ],
+  "conditional_formula_resolve": [
+   {
+    "solver": "cadical195",
+    "result": "SAT",
+    "seconds": 1.8
+   }
+  ],
+  "offline_certification": {
+   "tried": 82,
+   "certified": 29,
+   "certified_by_settings": {
+    "4": 24,
+    "5": 4,
+    "3": 1
+   },
+   "tried_by_settings": {
+    "4": 46,
+    "5": 35,
+    "3": 1
+   }
+  },
+  "loop_parts": [
+   {
+    "log": "logs/loop_5x8_part1.log",
+    "B": 8,
+    "rounds": 2,
+    "note": "4 workers",
+    "final_stats": {
+     "sat_calls": 8,
+     "sat_time": 1.4,
+     "lazy_hits": 0,
+     "lazy_time": 0.0,
+     "cert_time": 130.6
+    },
+    "loop_seconds": 133.0
+   },
+   {
+    "log": "logs/loop_5x8_part2.log",
+    "B": 8,
+    "rounds": 18,
+    "note": "3 workers",
+    "final_stats": {
+     "sat_calls": 108,
+     "sat_time": 11.6,
+     "lazy_hits": 0,
+     "lazy_time": 0.2,
+     "cert_time": 1032.8,
+     "prov_lazy_hits": 91
+    },
+    "loop_seconds": 1047.0
+   },
+   {
+    "log": "logs/loop_5x8_part3.log",
+    "B": 8,
+    "rounds": 8,
+    "note": "3 workers, after first promotion",
+    "final_stats": {
+     "sat_calls": 54,
+     "sat_time": 8.2,
+     "lazy_hits": 21,
+     "lazy_time": 0.2,
+     "cert_time": 1005.4,
+     "prov_lazy_hits": 35
+    },
+    "loop_seconds": 1019.0
+   },
+   {
+    "log": "logs/loop_5x3.log",
+    "B": 3,
+    "rounds": 0,
+    "note": "first SAT call did not return within ~6 min; stopped"
+   },
+   {
+    "log": "logs/loop_5x5.log",
+    "B": 5,
+    "rounds": 28,
+    "note": "3 workers, B-ladder step reusing every 5-setting core",
+    "final_stats": {
+     "sat_calls": 432,
+     "sat_time": 65.9,
+     "lazy_hits": 300,
+     "lazy_time": 2.8,
+     "cert_time": 2989.5,
+     "prov_lazy_hits": 681
+    },
+    "loop_seconds": 3069.0
+   }
+  ],
+  "totals": {
+   "rounds": 56,
+   "sat_calls": 602,
+   "exact_lazy_hits": 321,
+   "provisional_lazy_hits": 807,
+   "loop_seconds": 5268.0
+  }
+ },
+ "sat_witnesses": {
+  "sat_witness_P5B3_d.json": {
+   "P": 5,
+   "B": 3,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": true
+   },
+   "witnesses": [
+    {
+     "seconds": 6.9,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": false,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": false
+     }
+    },
+    {
+     "seconds": 6.1,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": false,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": false
+     }
+    }
+   ]
+  },
+  "sat_witness_P5B8.json": {
+   "P": 5,
+   "B": 8,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": false
+   },
+   "witnesses": [
+    {
+     "seconds": 0.3,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": true,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": true
+     }
+    },
+    {
+     "seconds": 0.4,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": true,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": true
+     }
+    }
+   ]
+  },
+  "sat_witness_P5B8_d.json": {
+   "P": 5,
+   "B": 8,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": true
+   },
+   "witnesses": [
+    {
+     "seconds": 0.2,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": false,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": false
+     }
+    },
+    {
+     "seconds": 0.1,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        1
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": false,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": false
+     }
+    }
+   ]
+  },
+  "sat_witness_P6B7_d.json": {
+   "P": 6,
+   "B": 7,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": true
+   },
+   "witnesses": [
+    {
+     "seconds": 0.7,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        5,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        5,
+        2
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": false,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": false
+     }
+    }
+   ]
+  },
+  "sat_witness_P7B6_d.json": {
+   "P": 7,
+   "B": 6,
+   "closure": {
+    "L": 3,
+    "PM": 2,
+    "PJ": 2,
+    "distinct": true
+   },
+   "witnesses": [
+    {
+     "seconds": 3.8,
+     "clauses_violated_by_model": 0,
+     "groups": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        6,
+        1
+       ]
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        6,
+        2
+       ]
+      ]
+     ],
+     "B1_closure_contradiction": {
+      "cover_no_distinct": false,
+      "cover_distinct": false,
+      "model_graph_no_distinct": false,
+      "model_graph_distinct": false
+     }
+    }
+   ]
+  }
+ },
+ "controls": {
+  "mutate_trans": {
+   "rejected": true,
+   "message": "FAIL: bad trans clause [(-1, ('P', (0, 2), (1, 2), 1)), (-1, ('R', (0, 2), (1, 1), 3)), (1, ('R', (1, 1), (1, 2), 3))]"
+  },
+  "mutate_pole": {
+   "rejected": true,
+   "message": "FAIL: pole exponents differ [(-1, ('R', (0, 0), (2, 1), 3)), (-1, ('R', (0, 1), (2, 1), 2)), (1, ('P', (0, 2), (2, 1), 1))]"
+  },
+  "mutate_perp": {
+   "rejected": true,
+   "message": "FAIL: perp: bad P conclusion [(-1, ('H', (2, 1), 0, (0, 2), (3, 2), 2)), (-1, ('H', (2, 2), -2, (0, 2), (3, 2), 2)), (-1, ('I', (0, 2), (3, 2))), (1, ('P', (2, 1), (2, 2), -1))]"
+  },
+  "mutate_chain": {
+   "rejected": true,
+   "message": "FAIL: bad chain clause [(-1, ('P', (0, 2), (1, 2), 1)), (-1, ('P', (0, 1), (0, 2), -3)), (1, ('P', (0, 1), (1, 2), -3))]"
+  },
+  "perp_without_independence": {
+   "rejected": true,
+   "message": "FAIL: perp: no independence witness [(-1, ('H', (0, 1), 0, (0, 0), (1, 0), -2)), (-1, ('H', (0, 1), 1, (0, 0), (1, 0), -2)), (1, ('E', (0, 1)))]"
+  },
+  "mutate_eigR_wrong_eigenvector": {
+   "rejected": true,
+   "message": "FAIL: bad eigR [(-1, ('E', (0, 2))), (-1, ('R', (0, 0), (0, 1), -3)), (1, ('R', (0, 0), (0, 1), -2))]"
+  },
+  "eigR_without_E": {
+   "rejected": true,
+   "message": "FAIL: unrecognised clause [(-1, ('R', (0, 0), (0, 1), -3)), (1, ('R', (0, 0), (0, 1), -2))]"
+  },
+  "invariance_after_dropping_one_closure_clause": {
+   "premises_reported_hold": false,
+   "last_line": "LEX-LEADER PREMISES FAIL"
+  },
+  "forged_lazy_clause": {
+   "premises_reported_hold": false,
+   "last_line": "LEX-LEADER PREMISES FAIL"
+  },
+  "drat_without_closure": {
+   "verified": false,
+   "last_line": "s NOT VERIFIED"
+  },
+  "all_controls_behave_as_expected": true
+ },
+ "ablation_P4_anyB": {
+  "P": 4,
+  "B": 174,
+  "closure": {
+   "L": 3,
+   "PM": 2,
+   "PJ": 2,
+   "distinct": false
+  },
+  "removed_group_result": {
+   "perp (hdef+perp+ind)": "SAT",
+   "pole": "SAT",
+   "trans": "SAT",
+   "chain (+chaineig)": "UNSAT",
+   "eigen (eigR+eigP)": "SAT",
+   "none removed": "UNSAT"
+  }
+ },
+ "coincident_model_crosscheck": [
+  {
+   "P": 3,
+   "trials": 400,
+   "agree": 400,
+   "covered": 12,
+   "not_covered": 388,
+   "with_coincidence": 270
+  },
+  {
+   "P": 4,
+   "trials": 300,
+   "agree": 300,
+   "covered": 80,
+   "not_covered": 220,
+   "with_coincidence": 206
+  }
+ ],
+ "proof_checks": {
+  "drup_P3Ball_M1.log": [
+   "c proof: 16918 lemmas read, 27089 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 16303; 0.0 s",
+   "s VERIFIED"
+  ],
+  "drup_P3Ball_coinc_M1.log": [
+   "c proof: 27928 lemmas read, 44145 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 26945; 0.0 s",
+   "s VERIFIED"
+  ],
+  "drup_P4B11_M1.log": [
+   "c proof: 730850 lemmas read, 931051 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 730645; 12.5 s",
+   "s VERIFIED"
+  ],
+  "drup_P4B11_coinc_M1.log": [
+   "c proof: 640794 lemmas read, 734190 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 640438; 15.5 s",
+   "s VERIFIED"
+  ],
+  "drup_P4Ball_M1.log": [
+   "c proof: 670302 lemmas read, 769649 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 670287; 12.2 s",
+   "s VERIFIED"
+  ],
+  "drup_P4Ball_coinc.log": [
+   "c proof: 654958 lemmas read, 761875 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 653958; 15.5 s",
+   "s VERIFIED"
+  ],
+  "indep_rup_P3Ball_coinc.log": {
+   "cnf": "proof/P3Ball_coinc_M1.cnf.gz",
+   "proof": "proof/P3Ball_coinc_M1.drat.gz",
+   "input_clauses": 102137,
+   "lemmas_checked": 26945,
+   "failures": 0,
+   "top_level_conflict_after_lemma": 26945,
+   "status": "VERIFIED",
+   "seconds": 0.3
+  },
+  "indep_rup_P4Ball_coinc.log": {
+   "cnf": "proof/P4Ball_coinc_M1.cnf.gz",
+   "proof": "proof/P4Ball_coinc_M1.drat.gz",
+   "input_clauses": 339959,
+   "lemmas_checked": 653958,
+   "failures": 0,
+   "top_level_conflict_after_lemma": 653958,
+   "status": "VERIFIED",
+   "seconds": 59.6
+  },
+  "indep_rup_control_noclosure_P3.log": {
+   "cnf": "/private/tmp/claude-501/s/047177606681/scratchpad/noclosure_P3.cnf.gz",
+   "proof": "proof/P3Ball_coinc_M1.drat.gz",
+   "input_clauses": 2021,
+   "lemmas_checked": 39,
+   "failures": 1,
+   "top_level_conflict_after_lemma": null,
+   "status": "NOT VERIFIED",
+   "seconds": 0.0
+  }
+ },
+ "symmetry_free_P4_coincident": "CaDiCaL without lex-leader clauses did not finish within the 1500 s cap (see logs/coinc_nolex_P4.log)"
+}

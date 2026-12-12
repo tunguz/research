@@ -1,0 +1,256 @@
+{
+  "A": {
+    "alice_settings": 5,
+    "bob_settings": 11,
+    "bob_outcomes": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      8,
+      8
+    ],
+    "question_product": 55,
+    "alice_words_checked": 243,
+    "surviving_words_after_each_bob_setting": [
+      193,
+      151,
+      117,
+      85,
+      58,
+      37,
+      23,
+      11,
+      3,
+      1,
+      0
+    ],
+    "extra": {
+      "quantum_value_is_1": true,
+      "classical_value": "54/55",
+      "state_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "A_seconds": 0.12,
+  "C": {
+    "weight": 42,
+    "weighted_words": 39,
+    "line_types": 69,
+    "plane_types": 15,
+    "seed_matrices": 13,
+    "expanded_matrices": 264,
+    "max_unseparated_weight": 4,
+    "minimum_Bob_settings_lower_bound": 11,
+    "extra": {
+      "orbit_weight_histogram": {
+        "2": 3,
+        "1": 36
+      },
+      "H_nonneg_on_special_planes": true,
+      "H_orbit_size": 12,
+      "all_forms_pass_box_bound": true,
+      "distinct_K_masks": 240,
+      "maximal_K_masks": 240,
+      "empty_set_separated": false,
+      "unseparated_sets_by_total_weight": {
+        "1": 36,
+        "2": 375,
+        "3": 632,
+        "4": 390
+      }
+    }
+  },
+  "C_seconds": 0.08,
+  "B": {
+    "rays": 57,
+    "bases": 22,
+    "cases": [
+      {
+        "shape": [
+          1,
+          22
+        ],
+        "subsets_checked": 22,
+        "first_cover": null
+      },
+      {
+        "shape": [
+          2,
+          22
+        ],
+        "subsets_checked": 231,
+        "first_cover": null
+      },
+      {
+        "shape": [
+          3,
+          14
+        ],
+        "subsets_checked": 1540,
+        "first_cover": null
+      },
+      {
+        "shape": [
+          4,
+          11
+        ],
+        "subsets_checked": 7315,
+        "first_cover": null
+      },
+      {
+        "shape": [
+          5,
+          8
+        ],
+        "subsets_checked": 26334,
+        "first_cover": null
+      },
+      {
+        "shape": [
+          6,
+          7
+        ],
+        "subsets_checked": 74613,
+        "first_cover": null
+      },
+      {
+        "shape": [
+          5,
+          9
+        ],
+        "subsets_checked": 5596,
+        "first_cover": {
+          "alice": [
+            0,
+            10,
+            13,
+            18,
+            21
+          ],
+          "bob_set": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "size": 9
+        }
+      }
+    ],
+    "stats": {
+      "1x22": {
+        "unblocked_before_stop": 0,
+        "min_cover_sizes": {},
+        "C(22,k)": 22
+      },
+      "2x22": {
+        "unblocked_before_stop": 0,
+        "min_cover_sizes": {},
+        "C(22,k)": 231
+      },
+      "3x14": {
+        "unblocked_before_stop": 0,
+        "min_cover_sizes": {},
+        "C(22,k)": 1540
+      },
+      "4x11": {
+        "unblocked_before_stop": 0,
+        "min_cover_sizes": {},
+        "C(22,k)": 7315
+      },
+      "5x8": {
+        "unblocked_before_stop": 3,
+        "min_cover_sizes": {
+          "9": 3
+        },
+        "C(22,k)": 26334
+      },
+      "6x7": {
+        "unblocked_before_stop": 144,
+        "min_cover_sizes": {
+          "9": 144
+        },
+        "C(22,k)": 74613
+      },
+      "5x9": {
+        "unblocked_before_stop": 1,
+        "min_cover_sizes": {
+          "9": 1
+        },
+        "C(22,k)": 26334
+      }
+    },
+    "receipt_first_cover_is_valid_cover": true,
+    "receipt_first_cover_bob_distinct": true
+  },
+  "B_seconds": 1.25,
+  "comparison_with_receipt": {
+    "upper.alice_settings": true,
+    "upper.bob_settings": true,
+    "upper.bob_outcomes": true,
+    "upper.question_product": true,
+    "upper.alice_words_checked": true,
+    "upper.surviving_words_after_each_bob_setting": true,
+    "lower.weight": true,
+    "lower.weighted_words": true,
+    "lower.line_types": true,
+    "lower.plane_types": true,
+    "lower.seed_matrices": true,
+    "lower.expanded_matrices": true,
+    "lower.max_unseparated_weight": true,
+    "lower.minimum_Bob_settings_lower_bound": true,
+    "library.rays": true,
+    "library.bases": true,
+    "library.1x22.shape": true,
+    "library.1x22.subsets_checked": true,
+    "library.1x22.no_cover": true,
+    "library.2x22.shape": true,
+    "library.2x22.subsets_checked": true,
+    "library.2x22.no_cover": true,
+    "library.3x14.shape": true,
+    "library.3x14.subsets_checked": true,
+    "library.3x14.no_cover": true,
+    "library.4x11.shape": true,
+    "library.4x11.subsets_checked": true,
+    "library.4x11.no_cover": true,
+    "library.5x8.shape": true,
+    "library.5x8.subsets_checked": true,
+    "library.5x8.no_cover": true,
+    "library.6x7.shape": true,
+    "library.6x7.subsets_checked": true,
+    "library.6x7.no_cover": true,
+    "library.5x9.shape": true,
+    "library.5x9.subsets_checked": true,
+    "library.5x9.alice": true,
+    "library.5x9.bob_size": true,
+    "library.receipt_witness_valid": true,
+    "library.minimum_product_in_library": true
+  },
+  "all_fields_agree": true
+}

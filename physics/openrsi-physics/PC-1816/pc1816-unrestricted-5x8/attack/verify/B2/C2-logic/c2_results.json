@@ -1,0 +1,144 @@
+{
+ "claim": "C2 (track B2): DRAT proof of the exact-only 4x11 CNF is checked; CNF audit; negative controls",
+ "input_sha256": {
+  "P4B11_B2.cnf.gz": "32d5d44cf866a46dc11879022714e2a9b23a6901f3cf8aa56d34bc9d6535286d",
+  "P4B11_B2.drat.gz": "339338cb1f74081c2b85712060fd426d4a5ae093d55bf4fc73d027ec859f4dca",
+  "drup_check.c": "81c54a7bb7874c018766f0961d0c62b082d452ef15847e55505abd515e893e31"
+ },
+ "drup_check_own_build": [
+  "c formula: header 5554 vars 268391 clauses; read 268391 clauses; stored 268346; top-level units 45",
+  "c proof: 196305 lemmas read, 427783 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 196233; 31.4 s",
+  "s VERIFIED",
+  "./drup_check_mine $S/proof/P4B11_B2.cnf.gz $S/proof/P4B11_B2.drat.gz  31.37s user 0.06s system 99% cpu 31.480 total",
+  "exit=0"
+ ],
+ "minisat_engine_rup_check": {
+  "cnf": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/exact/cegar4x11/proof/P4B11_B2.cnf.gz",
+  "proof": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/exact/cegar4x11/proof/P4B11_B2.drat.gz",
+  "solver_engine": "minisat22",
+  "header_vars": 5554,
+  "header_clauses": 268391,
+  "clauses_read": 268391,
+  "max_var_in_cnf": 5554,
+  "input_refuted_by_up": false,
+  "input_top_level_up_conflict": false,
+  "lemmas_read": 196305,
+  "deletions_read_and_ignored": 427783,
+  "max_var_in_proof": 5553,
+  "first_failed_lemma": null,
+  "top_level_conflict_at_lemma": 196233,
+  "verified": true,
+  "seconds": 32.0
+ },
+ "fuzz_differential": {
+  "fuzz_small_20000.json": {
+   "cases": 20000,
+   "agree": 20000,
+   "unsound_drup_accepts_ref_rejects": 0,
+   "drup_rejects_ref_accepts": 0,
+   "detail_mismatch_same_verdict": 0,
+   "ref_verified": 12372,
+   "ref_rejected": 7628
+  },
+  "fuzz_large_1500.json": {
+   "cases": 1500,
+   "agree": 1500,
+   "unsound_drup_accepts_ref_rejects": 0,
+   "drup_rejects_ref_accepts": 0,
+   "detail_mismatch_same_verdict": 0,
+   "ref_verified": 824,
+   "ref_rejected": 676
+  },
+  "fuzz_3sat_600.json": {
+   "cases": 600,
+   "agree": 600,
+   "unsound_drup_accepts_ref_rejects": 0,
+   "drup_rejects_ref_accepts": 0,
+   "detail_mismatch_same_verdict": 0,
+   "ref_verified": 162,
+   "ref_rejected": 438
+  }
+ },
+ "cnf_audit_rerun": {
+  "header": [
+   "5554",
+   "268391"
+  ],
+  "clauses_read": 268391,
+  "base_match": true,
+  "lex_match": true,
+  "image_clauses": 250884,
+  "distinct_image_sets": 250884,
+  "non_image_clauses": 0,
+  "independent_orbit_size": 250884,
+  "images_equal_orbit_union": true,
+  "duplicate_image_clauses": 0
+ },
+ "var_linkage": {
+  "pool_top_after_build": 4949,
+  "edge_keys_in_pool": 54,
+  "cross_pairs": 54,
+  "all_cross_pairs_in_pool_before_any_ev_call": true,
+  "base_clauses": 16362,
+  "base_max_var": 4949,
+  "cnf_max_var": 5554,
+  "nonbase_clauses": 252029,
+  "image_like_clauses": 250884,
+  "other_nonbase_clauses(lex)": 1145,
+  "image_vars_subset_of_edge_vars_used_in_base": true,
+  "lex_vars_in_base": 54,
+  "lex_vars_not_in_base(aux)": 605,
+  "lex_aux_vars_above_build_top": true,
+  "edge_vars_used_in_base": 54
+ },
+ "lex_pool": {
+  "lex_clauses": 1145,
+  "new_pool_keys": 605,
+  "new_edge_keys": 0,
+  "distinct_ev_queries": 54,
+  "ev_queries_all_cross_pairs": true,
+  "new_key_kinds": [
+   "('lex', 0)",
+   "('lex', 1)",
+   "('lex', 10)",
+   "('lex', 2)",
+   "('lex', 3)",
+   "('lex', 4)",
+   "('lex', 5)",
+   "('lex', 6)",
+   "('lex', 7)",
+   "('lex', 8)",
+   "('lex', 9)"
+  ]
+ },
+ "cross_solve_file": [
+  {
+   "solver": "glucose4",
+   "clauses": 268391,
+   "result": "UNSAT",
+   "seconds": 4.4
+  },
+  {
+   "solver": "minisat22",
+   "clauses": 268391,
+   "result": "UNSAT",
+   "seconds": 4.0
+  },
+  {
+   "solver": "cadical153",
+   "clauses": 268391,
+   "result": "UNSAT",
+   "seconds": 4.6
+  },
+  {
+   "solver": "lingeling",
+   "clauses": 268391,
+   "result": "UNSAT",
+   "seconds": 23.0
+  }
+ ],
+ "negative_controls_rerun": [
+  "main CNF + main proof                         expected True  got True  OK",
+  "{\"cases\": 13, \"as_expected\": 13}"
+ ]
+}

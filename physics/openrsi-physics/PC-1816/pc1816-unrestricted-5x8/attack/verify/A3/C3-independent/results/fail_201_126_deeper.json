@@ -1,0 +1,135 @@
+{
+ "rows": [
+  {
+   "core": 201,
+   "n_edges": 12,
+   "settings": 5,
+   "it": 296,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 5.866278399119505e-17,
+     "state_s": [
+      1.0,
+      0.9615384700629788,
+      0.038472546621484735
+     ],
+     "triangle_slack": 1.1016684463571735e-05,
+     "twom_slack": 0.00028621215860313853,
+     "unitarity_defect": 7.771561172376096e-16,
+     "min_ray_distance_across_settings": 0.00032956699710473363,
+     "closest_pair": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "n_coincident_pairs": 0,
+     "coincident_pairs": [],
+     "second_ray_distance_noncoinc": 0.00032956699710473363,
+     "p": 0.923076939356727,
+     "q": 1.1923908077807045e-05,
+     "start": 48,
+     "tried": 80,
+     "eps": 1e-08
+    }
+   ],
+   "realized": false,
+   "eps_realized": null,
+   "time_s": 64.13148021697998
+  },
+  {
+   "core": 126,
+   "n_edges": 11,
+   "settings": 5,
+   "it": 127,
+   "rule": "positivity",
+   "cert_pair": [
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "settings_map": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "attempts": [
+    {
+     "cost": 8.932785077712431e-12,
+     "state_s": [
+      1.0,
+      0.9615384715253836,
+      0.03846240509472037
+     ],
+     "triangle_slack": 8.766201040621979e-07,
+     "twom_slack": 2.2532462729651925e-05,
+     "unitarity_defect": 1.1102230246251565e-15,
+     "min_ray_distance_across_settings": 0.0016447525210304308,
+     "closest_pair": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "n_coincident_pairs": 0,
+     "coincident_pairs": [],
+     "second_ray_distance_noncoinc": 0.0016447525210304308,
+     "p": 0.9230769422815368,
+     "q": 9.388384359207766e-07,
+     "start": 55,
+     "tried": 80,
+     "eps": 1e-08
+    }
+   ],
+   "realized": false,
+   "eps_realized": null,
+   "time_s": 46.76322603225708
+  }
+ ],
+ "args": {
+  "state": "../../../state/cegar5x8/results/state.json",
+  "cores": "201,126",
+  "part": "0/1",
+  "eps": "1e-8",
+  "starts": 80,
+  "nfev": 6000,
+  "seed": 737000,
+  "s3min": null,
+  "fastjac": true,
+  "out": "results/fail_201_126_deeper.json"
+ },
+ "elapsed_s": 110.8952226638794
+}

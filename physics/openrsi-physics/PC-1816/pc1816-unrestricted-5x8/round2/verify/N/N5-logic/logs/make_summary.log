@@ -1,0 +1,354 @@
+{
+ "claim_id": "N5",
+ "auditor_lens": "logic / line-by-line",
+ "labels": "all results NUMERICAL (floating point LP/SOCP/SDP) unless stated",
+ "A_robust_rerun": {
+  "e57_0-10-13-18-21": {
+   "robust_lb_all_W": 9.0,
+   "cover_seed_point": 9.0,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 0,
+   "time": 19.4,
+   "final_iter": {
+    "lp": 9.0,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 9.0,
+    "best_lb": 9.0,
+    "nodes": 9,
+    "nwords_Wpp": 75,
+    "nlincuts": 0,
+    "ncuts": 8,
+    "t": 19.4
+   },
+   "iters": 46,
+   "track_evidence_value": 9.0,
+   "track_evidence_iters": 46
+  },
+  "real2_0-22-23-24-25": {
+   "robust_lb_all_W": 10.5,
+   "cover_seed_point": 10.5,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 0,
+   "time": 10.4,
+   "final_iter": {
+    "lp": 10.5,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 10.5,
+    "best_lb": 10.5,
+    "nodes": 24,
+    "nwords_Wpp": 40,
+    "nlincuts": 0,
+    "ncuts": 0,
+    "t": 10.4
+   },
+   "iters": 34,
+   "track_evidence_value": 10.5,
+   "track_evidence_iters": 34
+  },
+  "e57_0-10-13-18-21_sym": {
+   "robust_lb_all_W": 9.0,
+   "cover_seed_point": 9.0,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 144,
+   "time": 4.6,
+   "final_iter": {
+    "lp": 9.0,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 9.0,
+    "best_lb": 9.0,
+    "nodes": 9,
+    "nwords_Wpp": 72,
+    "nlincuts": 0,
+    "ncuts": 3,
+    "t": 4.6
+   },
+   "iters": 6
+  },
+  "real2_0-22-23-24-25_sym": {
+   "robust_lb_all_W": 10.5,
+   "cover_seed_point": 10.5,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 24,
+   "time": 2.8,
+   "final_iter": {
+    "lp": 10.5,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 10.5,
+    "best_lb": 10.5,
+    "nodes": 24,
+    "nwords_Wpp": 40,
+    "nlincuts": 0,
+    "ncuts": 0,
+    "t": 2.8
+   },
+   "iters": 3
+  }
+ },
+ "A_independent_exactW_from_scratch_SOC": {
+  "e57_0-10-13-18-21": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   "tag": "e57_0-10-13-18-21",
+   "sum_mu": 9.0,
+   "weights_present": [
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 9,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 36,
+   "statuses": [
+    "PrimalInfeasible"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 9.0,
+   "time": 2.3
+  },
+  "real2_0-22-23-24-25": {
+   "lib": "real2",
+   "idx": [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   "tag": "real2_0-22-23-24-25",
+   "sum_mu": 10.5,
+   "weights_present": [
+    0.5,
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 15,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 153,
+   "statuses": [
+    "PrimalInfeasible",
+    "no generators"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 10.5,
+   "time": 7.0
+  },
+  "e57_0-10-13-18-21_sym": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   "tag": "e57_0-10-13-18-21_sym",
+   "sum_mu": 9.0,
+   "weights_present": [
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 9,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 36,
+   "statuses": [
+    "PrimalInfeasible"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 9.0,
+   "time": 2.2
+  },
+  "real2_0-22-23-24-25_sym": {
+   "lib": "real2",
+   "idx": [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   "tag": "real2_0-22-23-24-25_sym",
+   "sum_mu": 10.5,
+   "weights_present": [
+    0.5,
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 15,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 153,
+   "statuses": [
+    "PrimalInfeasible",
+    "no generators"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 10.5,
+   "time": 6.9
+  }
+ },
+ "A_independent_exactW_round_one_CVXPY": {
+  "e57_0-10-13-18-21": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   "tag": "e57_0-10-13-18-21",
+   "sum_mu": 9.0,
+   "support": [
+    91,
+    60,
+    108,
+    101,
+    131,
+    148,
+    164,
+    201,
+    11
+   ],
+   "weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "n_words": 243,
+   "n_generators": 84,
+   "singletons_feasible": 9,
+   "heavy_pairs_tested": 36,
+   "heavy_pairs_feasible": [],
+   "max_weight": 1.0,
+   "max_T": [
+    91
+   ],
+   "dfs_nodes": 10,
+   "n_cone_solves": 45,
+   "witness_G_eig": [
+    0.3282943697805046,
+    0.3347917269072277,
+    0.3369139033122681
+   ],
+   "farley_bound_exact_W": 9.0,
+   "time": 244.1
+  },
+  "real2_0-22-23-24-25": {
+   "lib": "real2",
+   "idx": [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   "tag": "real2_0-22-23-24-25",
+   "sum_mu": 10.5,
+   "support": [
+    210,
+    48,
+    197,
+    178,
+    98,
+    179,
+    121,
+    153,
+    212,
+    28,
+    162,
+    80,
+    206,
+    105,
+    89
+   ],
+   "weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "n_words": 243,
+   "n_generators": 84,
+   "singletons_feasible": 15,
+   "heavy_pairs_tested": 69,
+   "heavy_pairs_feasible": [],
+   "max_weight": 1.0,
+   "max_T": [
+    210
+   ],
+   "dfs_nodes": 28,
+   "n_cone_solves": 147,
+   "witness_G_eig": [
+    0.3331967327722166,
+    0.33333182297131825,
+    0.3334714442564651
+   ],
+   "farley_bound_exact_W": 10.5,
+   "time": 756.7
+  }
+ },
+ "A_negative_control": {
+  "e57_0-10-13-18-21": {
+   "columns_tested": [
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasib

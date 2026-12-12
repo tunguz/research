@@ -1,0 +1,677 @@
+{
+ "verifier": "C6-stress (adversarial, M2 claim C6)",
+ "claim": "C6: extended (coincident-ray) 5x8 not settled; exact split c=0 (M1) vs >=1 coincidence (WLOG c((0,0),(1,0)) + stabiliser lex-leader); 1353 SAT models, 1093 exact cores (955 with a coincidence); 260 closure-irrefutable candidates, none of 246 tested numerically realizable; 23/60 algebraic certificates; loop not converged",
+ "checks": {
+  "branch_certificates_recheck": {
+   "label": "exact (standalone checker re-run)",
+   "result": {
+    "checked": 1093,
+    "ok": 1093,
+    "failed": 0
+   }
+  },
+  "open_attack_certificates_recheck": {
+   "label": "exact (check_coinc.py + B1 algebraic checker)",
+   "result": {
+    "checked": 23,
+    "ok": 23,
+    "failed": 0
+   }
+  },
+  "invariance_and_stabilizer": {
+   "label": "exact (syntactic, own script)",
+   "result": {
+    "P": 5,
+    "B": 8,
+    "base_noncard_clauses": 127128,
+    "distinct": 127128,
+    "card_clauses": 9376,
+    "generators": {
+     "tau0_0": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau0_1": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau1_0": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau1_1": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau2_0": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau2_1": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau3_0": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau3_1": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau4_0": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "tau4_1": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "swap0": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "swap1": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "swap2": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     },
+     "swap3": {
+      "clauses_not_mapped_into_set": 0,
+      "group_set_invariant": true
+     }
+    },
+    "stabilizer": {
+     "n_generators": 11,
+     "each_fixes_pair_and_is_relabelling": true,
+     "generated_order": 10368,
+     "expected_order": 10368
+    },
+    "all_invariant": true
+   }
+  },
+  "resume_loop": {
+   "label": "negative-search (copy of the final state, 101 s, own folder)",
+   "new_sat_models": 10,
+   "new_exact_cores": 5,
+   "new_provisional": 5,
+   "new_provisional_res2": [
+    1.66e-06,
+    1.66e-06,
+    1.04e-06,
+    0.528,
+    1.25e-06
+   ],
+   "numerically_realizable": 0,
+   "cert_recheck_including_new": {
+    "checked": 1098,
+    "ok": 1098,
+    "failed": 0
+   }
+  },
+  "independent_realizability": {
+   "label": "numerical (own LM/trf solver, box |s|<=7 reachable, analytic Jacobian)",
+   "starts_per_candidate": 16,
+   "controls": [
+    {
+     "bad": false,
+     "res2": 4.946555452596752e-31,
+     "starts_run": 2,
+     "s": [
+      0.0,
+      -5.486392421379347,
+      -6.43783266852371
+     ],
+     "g_ratio": 625.0506387933873,
+     "at_bound": false,
+     "E": 13,
+     "C": 1,
+     "seconds": 2.7
+    },
+    {
+     "bad": false,
+     "res2": 1.0568786039982366e-30,
+     "starts_run": 2,
+     "s": [
+      0.0,
+      6.56528703671597,
+      -2.9214352873641825
+     ],
+     "g_ratio": 13183.513149326274,
+     "at_bound": false,
+     "E": 13,
+     "C": 1,
+     "seconds": 2.8
+    },
+    {
+     "bad": false,
+     "res2": 6.439051410453044e-29,
+     "starts_run": 1,
+     "s": [
+      0.0,
+      0.3192431818718483,
+      6.378243648930701
+     ],
+     "g_ratio": 588.8924968612243,
+     "at_bound": false,
+     "E": 12,
+     "C": 1,
+     "seconds": 0.1
+    },
+    {
+     "bad": false,
+     "res2": 3.305362220726903e-31,
+     "starts_run": 1,
+     "s": [
+      0.0,
+      2.555066774788793,
+      2.5167433840242786
+     ],
+     "g_ratio": 12.872159164534652,
+     "at_bound": false,
+     "E": 14,
+     "C": 1,
+     "seconds": 0.0
+    }
+   ],
+   "untested_by_track_run": 14,
+   "untested_min_res2": 1.382925921794957e-12,
+   "untested_realizable": 0,
+   "tested_rerun": 20,
+   "tested_min_res2": 1.3829582589087126e-12,
+   "tested_realizable": 0,
+   "all_at_bound_or_large": true,
+   "stopped": "stopped by the verifier after 34 candidates (time budget)",
+   "elapsed": null
+  },
+  "deep_probe_open4": {
+   "label": "numerical",
+   "result": {
+    "4": {
+     "open_index": 4,
+     "it": 201,
+     "E": 18,
+     "C": 1,
+     "track_numerics": null,
+     "admissible": {
+      "res2": 2.1882945389740495e-06,
+      "s12": [
+       6.516193076042963,
+       6.516193076042963
+      ],
+      "at_bound": true,
+      "starts_run": 24,
+      "bound": 6.516193076042964
+     },
+     "sym": {
+      "5.0": {
+       "res2": 4.122120124938139e-09,
+       "s12": [
+        4.999999999934945,
+        -4.999999995347581
+       ],
+       "at_bound": true,
+       "starts_run": 12
+      },
+      "7.0": {
+       "res2": 1.3830114593573314e-12,
+       "s12": [
+        -6.999952405770057,
+        6.999999657450283
+       ],
+       "at_bound": true,
+       "starts_run": 12
+      },
+      "9.0": {
+       "res2": 6.88720912397235e-16,
+       "s12": [
+        -8.80247118456023,
+        8.999950171489802
+       ],
+       "at_bound": false,
+       "starts_run": 12
+      },
+      "11.0": {
+       "res2": 1.1363766437406608e-18,
+       "s12": [
+        -10.291106171083005,
+        10.714810846928623
+       ],
+       "at_bound": false,
+       "starts_run": 12
+      },
+      "14.0": {
+       "res2": 3.141791070764488e-13,
+       "s12": [
+        13.8094133501784,
+        -2.4078535168342943
+       ],
+       "at_bound": false,
+       "starts_run": 12
+      }
+     },
+     "seconds": 245.6
+    }
+   }
+  },
+  "creal2_positive_control": {
+   "label": "numerical",
+   "result": {
+    "positive_controls": [
+     {
+      "E": 13,
+      "C": 1,
+      "creal2_realizable": true,
+      "creal2_res2": 2.1081637002828805e-31
+     },
+     {
+      "E": 17,
+      "C": 3,
+      "creal2_realizable": true,
+      "creal2_res2": 3.0717529370038075e-31
+     },
+     {
+      "E": 14,
+      "C": 2,
+      "creal2_realizable": true,
+      "creal2_res2": 1.175030547771227e-30
+     },
+     {
+      "E": 15,
+      "C": 1,
+      "creal2_realizable": true,
+      "creal2_res2": 6.421789592781681e-32
+     },
+     {
+      "E": 12,
+      "C": 1,
+      "creal2_realizable": true,
+      "creal2_res2": 3.7250544642370744e-32
+     },
+     {
+      "E": 15,
+      "C": 5,
+      "creal2_realizable": true,
+      "creal2_res2": 5.98151711009142e-32
+     }
+    ],
+    "negative_control": {
+     "creal2_realizable": false,
+     "bad_flag": true
+    },
+    "all_positive_detected": true
+   }
+  },
+  "core_consistency": {
+   "label": "numerical consistency of exact cores (sample stopped early by me after 7 cores)",
+   "rows": [
+    {
+     "core": 336,
+     "E": 13,
+     "C": 1,
+     "res2": 6.622721386589646e-13,
+     "at_bound": true,
+     "s": [
+      0.0,
+      -6.894849959671672,
+      6.999999999999999
+     ]
+    },
+    {
+     "core": 557,
+     "E": 11,
+     "C": 1,
+     "res2": 2.453753041630402e-16,
+     "at_bound": false,
+     "s": [
+      0.0,
+      -2.7595301185783794,
+      6.438128306451838
+     ]
+    },
+    {
+     "core": 761,
+     "E": 15,
+     "C": 0,
+     "res2": 6.914400500387423e-13,
+     "at_bound": true,
+     "s": [
+      0.0,
+      -6.999999999999999,
+      6.999999555783637
+     ]
+    },
+    {
+     "core": 771,
+     "E": 10,
+     "C": 0,
+     "res2": 3.1880967444218096e-15,
+     "at_bound": false,
+     "s": [
+      0.0,
+      -4.402702493487047,
+      5.716483515572044
+     ]
+    },
+    {
+     "core": 927,
+     "E": 11,
+     "C": 1,
+     "res2": 5.4739241154577256e-14,
+     "at_bound": false,
+     "s": [
+      0.0,
+      6.31079430112878,
+      -5.19426296802156
+     ]
+    }
+   ]
+  },
+  "core_557_771_probe": {
+   "label": "numerical",
+   "result": {
+    "557": {
+     "admissible": {
+      "res2": 1.4167502816842615e-14,
+      "s12": [
+       6.5161928899857235,
+       9.586084636321516e-08
+      ],
+      "at_bound": true,
+      "starts_run": 16
+     },
+     "fixed_interior_s": {
+      "s": [
+       -2.7595301185783794,
+       6.438128306451838
+      ],
+      "res2": 2.567420056020979e-16,
+      "s12": [
+       -2.7595301185791272,
+       6.438128306452744
+      ],
+      "at_bound": true,
+      "starts_run": 16
+     },
+     "box12": {
+      "res2": 3.4098165222588715e-17,
+      "s12": [
+       -1.1477077463044325,
+       10.726123303674607
+      ],
+      "at_bound": false,
+      "starts_run": 12
+     }
+    },
+    "note": "core 771 probe stopped by the verifier before completion (time); 557 complete"
+   },
+   "note": "core 557 certificate verified step by step by hand (valid); tiny residuals are positive minima of an exactly unrealizable configuration"
+  },
+  "second_independent_checker": {
+   "label": "exact (my_cert_check.py, written from scratch)",
+   "log": [
+    "{\"checked\": 1093, \"ok\": 1093, \"failed\": 0, \"fails\": []}",
+    "{\"checked\": 1098, \"ok\": 1098, \"failed\": 0, \"fails\": []}",
+    "{'mutations_tried': 155, 'rejected': 155}"
+   ]
+  },
+  "admissible_probe_open": {
+   "label": "numerical (admissible region only: eigenvalue ratio of G <= 676)",
+   "result": {
+    "246": {
+     "res2": 2.188296334650183e-06,
+     "s12": [
+      6.516193076042963,
+      9.787273733310204e-13
+     ],
+     "at_bound": true,
+     "starts_run": 12,
+     "open_index": 246,
+     "E": 16,
+     "C": 1
+    },
+    "214": {
+     "res2": 1.9214310012152358e-06,
+     "s12": [
+      6.516193076042963,
+      1.4561791902725239e-35
+     ],
+     "at_bound": true,
+     "starts_run": 12,
+     "open_index": 214,
+     "E": 15,
+     "C": 1
+    },
+    "7": {
+     "res2": 2.188295137553501e-06,
+     "s12": [
+      6.516193076042963,
+      6.516193076042963
+     ],
+     "at_bound": true,
+     "starts_run": 12,
+     "open_index": 7,
+     "E": 16,
+     "C": 2
+    }
+   }
+  },
+  "track_creal2_on_14_untested": {
+   "label": "numerical (track tool, 12 starts, SMAX 7)",
+   "result": {
+    "tool": "track creal2.test, SMAX 7, 12 starts",
+    "rows": [
+     {
+      "open_index": 0,
+      "realizable": false,
+      "res2": 1.4555461186745458e-06
+     },
+     {
+      "open_index": 1,
+      "realizable": false,
+      "res2": 1.5591157613488746e-06
+     },
+     {
+      "open_index": 2,
+      "realizable": false,
+      "res2": 0.5278319928619428
+     },
+     {
+      "open_index": 3,
+      "realizable": false,
+      "res2": 0.5403011057282675
+     },
+     {
+      "open_index": 4,
+      "realizable": false,
+      "res2": 1.3865396000061785e-06
+     },
+     {
+      "open_index": 5,
+      "realizable": false,
+      "res2": 1.58009430081927e-06
+     },
+     {
+      "open_index": 6,
+      "realizable": false,
+      "res2": 0.5276800530789589
+     },
+     {
+      "open_index": 7,
+      "realizable": false,
+      "res2": 1.5801504342506454e-06
+     },
+     {
+      "open_index": 8,
+      "realizable": false,
+      "res2": 0.5397485219651765
+     },
+     {
+      "open_index": 9,
+      "realizable": false,
+      "res2": 1.4554027378957718e-06
+     },
+     {
+      "open_index": 10,
+      "realizable": false,
+      "res2": 1.4560083116987752e-06
+     },
+     {
+      "open_index": 11,
+      "realizable": false,
+      "res2": 1.6630567179060676e-06
+     },
+     {
+      "open_index": 12,
+      "realizable": false,
+      "res2": 1.5591157603788635e-06
+     },
+     {
+      "open_index": 13,
+      "realizable": false,
+      "res2": 1.5591157579470204e-06
+     }
+    ],
+    "realizable": 0
+   }
+  },
+  "closure_recheck": {
+   "label": "exact engine re-run (track code, read-only)",
+   "result": {
+    "open_resist": [
+     {
+      "open_index": 231,
+      "refuted": false
+     },
+     {
+      "open_index": 238,
+      "refuted": false
+     },
+     {
+      "open_index": 97,
+      "refuted": false
+     },
+     {
+      "open_index": 94,
+      "refuted": false
+     },
+     {
+      "open_index": 243,
+      "refuted": false
+     },
+     {
+      "open_index": 95,
+      "refuted": false
+     },
+     {
+      "open_index": 48,
+      "refuted": false
+     },
+     {
+      "open_index": 228,
+      "refuted": false
+     },
+     {
+      "open_index": 155,
+      "refuted": false
+     },
+     {
+      "open_index": 72,
+      "refuted": false
+     },
+     {
+      "open_index": 46,
+      "refuted": false
+     },
+     {
+      "open_index": 21,
+      "refuted": false
+     }
+    ],
+    "core_refuted": [
+     {
+      "core": 811,
+      "refuted": true
+     },
+     {
+      "core": 927,
+      "refuted": true
+     },
+     {
+      "core": 322,
+      "refuted": true
+     },
+     {
+      "core": 30,
+      "refuted": true
+     },
+     {
+      "core": 1082,
+      "refuted": true
+     },
+     {
+      "core": 129,
+      "refuted": true
+     },
+     {
+      "core": 121,
+      "refuted": true
+     },
+     {
+      "core": 73,
+      "refuted": true
+     },
+     {
+      "core": 389,
+      "refuted": true
+     },
+     {
+      "core": 495,
+      "refuted": true
+     },
+     {
+      "core": 61,
+      "refuted": true
+     },
+     {
+      "core": 950,
+      "refuted": true
+     }
+    ],
+    "summary": {
+     "open_sampled": 12,
+     "open_refuted_by_closure": 0,
+     "cores_sampled": 12,
+     "cores_refuted": 12
+    }
+   }
+  },
+  "algebraic_cert_premises_subset_of_candidates": "23/23 (indices stable between snapshot and final state)",
+  "c0_restriction_equals_graph_sat": "code reading: with all c = 0 every s, sz, zz is forced false, same-setting T3 triples are forced off, and the remaining clause families (C4, R2, hexagon, g2/g3 validity, served, coverage incl. tri_extra, cardinality) coincide with nonmax/graph_sat.build(P,B,None,True,False)"
+ },
+ "discrepancies": [
+  "wall time of the branch loop: about 87 min cumulative over 5 segments (351+187+26+273+4381 s), not about 75 min; the last segment alone (995 of the 1353 models) took 73 min",
+  "loop-cost figures (12,541 lazy rounds, 941 s embedding, 368 s SAT) are the LAST segment only (stats are reset at every restart); cumulative lazy rounds about 22,700",
+  "smax_probe: 2 of its 8 rows are not monotone in SMAX and the numerical-core residuals are already 1e-11..1e-12 at SMAX 5-7, so that probe is weak evidence for the degenerate-limit reading of the numerical cores (the full candidates do show a clean law, see deep_probe_open4)"
+ ],
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high",
+  "summary": "claim reproduced and stress-tested; no counterexample, no invalid certificate, no gap in the split; only minor reporting discrepancies (wall time, last-segment-only loop costs, smax_probe monotonicity)"
+ },
+ "observations": [
+  "exact core 557 (certificate verified by hand, valid) still has residual^2 1.4e-14 in the admissible region and 2.6e-16 at a fixed interior G (ratio about 1e4): unrealizable configurations can be numerically very close to realizable, so the 1e-20 tolerance used by the track is appropriate and residuals alone cannot certify anything",
+  "open candidates sit far from that: admissible-region minima 1.9e-6..2.2e-6 (open 4, 7, 214, 246), always on the boundary ratio 676, with residual about g_min/g_max (2.19e-6 = 1/676^2): the degenerate-limit signature",
+  "23 of the 260 open candidates are exactly refuted by the algebraic certificates (premises are subsets of the candidates) although the final state still lists them as provisional, so 237 remain without exact refutation",
+  "resumed loop (101 s): 10 new SAT models -> 5 new exact cores, 5 new closure-irrefutable candidates, none realizable"
+ ],
+ "labels": {
+  "certificates, invariance, lex encoding, split": "exact",
+  "realizability": "numerical",
+  "branch status": "negative-search (not converged)"
+ }
+}

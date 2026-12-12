@@ -1,0 +1,953 @@
+{
+ "claim": "N6",
+ "verifier": "N6-logic",
+ "exact_track_verifier_rerun": {
+  "log": "rerun_verify_wempty_e57_seven.log",
+  "text": "  e57, 7 Alice bases: 470 certified\nverified W-emptiness certificates: 470\npython3 -B verify_wempty.py results/wcerts_e57_seven.json  139.90s user 0.22s system 99% cpu 2:20.39 total\nexit 0\n",
+  "label": "exact"
+ },
+ "exact_independent_checker": {
+  "script": "indep_exact_check.py",
+  "result": {
+   "file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/anystate/results/wcerts_e57_seven.json",
+   "certificates_checked_exactly": 470,
+   "distinct_orbits": 470,
+   "stats": {
+    "max_den": 1000,
+    "max_num": 150277,
+    "nwords": {
+     "60": 470
+    }
+   }
+  },
+  "label": "exact"
+ },
+ "mutation_test": {
+  "original_accepted": 20,
+  "drop_last_rejected": 10,
+  "plus_tenth_I_rejected": 0,
+  "negate_H1_rejected": 20,
+  "other_orbit_rejected": 20,
+  "flip_outcome_rejected": 20,
+  "n": 20
+ },
+ "orbit_count": {
+  "n_rays": 57,
+  "n_bases": 22,
+  "group_order_on_bases": 432,
+  "n_7subsets": 170544,
+  "burnside_orbits": 644,
+  "n_jobs": 644,
+  "jobs_distinct_orbits": 644,
+  "jobs_complete_and_irredundant": true
+ },
+ "farley_replays_small_orbits": {
+  "label": "numerical",
+  "by_orbit": {
+   "0-1-2-10-11-12-13": {
+    "replayed_best_lb": 10.029288007609198,
+    "clarabel_status_counts": {
+     "Solved": 24255,
+     "PrimalInfeasible": 38931,
+     "InsufficientProgress": 1,
+     "AlmostSolved": 1
+    },
+    "U_replay": 2.2932834297094082,
+    "U_conservative": 2.2932834297094082,
+    "conservative_tol": 0.0001,
+    "conservative_exact": true,
+    "farley_lb_conservative": 10.029288007609198
+   },
+   "0-1-2-10-11-12-14": {
+    "replayed_best_lb": 6.5999999578679684,
+    "clarabel_status_counts": {
+     "Solved": 11496,
+     "PrimalInfeasible": 22194
+    },
+    "U_replay": 5.000000011489402,
+    "U_conservative": 5.000000011489402,
+    "conservative_tol": 0.0001,
+    "conservative_exact": true,
+    "farley_lb_conservative": 6.5999999578679684
+   },
+   "0-1-2-3-10-12-14": {
+    "replayed_best_lb": 7.550616751518195,
+    "clarabel_status_counts": {
+     "Solved": 39609,
+     "PrimalInfeasible": 117963
+    },
+    "U_replay": 7.9463707369208105,
+    "U_conservative": 7.9463707369208105,
+    "conservative_tol": 0.0001,
+    "conservative_exact": true,
+    "farley_lb_conservative": 7.550616751518195
+   },
+   "0-1-2-4-10-12-14": {
+    "replayed_best_lb": 7.49999999999945,
+    "clarabel_status_counts": {
+     "Solved": 118747,
+     "PrimalInfeasible": 360284,
+     "AlmostSolved": 5,
+     "InsufficientProgress": 10
+    },
+    "U_replay": 8.0,
+    "U_conservative": 8.0,
+    "conservative_tol": 0.0001,
+    "conservative_exact": true,
+    "farley_lb_conservative": 7.49999999999945
+   },
+   "0-1-4-10-12-14-17": {
+    "replayed_best_lb": 6.0716704312683305,
+    "clarabel_status_counts": {
+     "Solved": 24128,
+     "PrimalInfeasible": 48742
+    },
+    "U_replay": 2.6351891429417265,
+    "U_conservative": 2.6351891429417265,
+    "conservative_tol": 1e-06,
+    "conservative_exact": true,
+    "farley_lb_conservative": 6.0716704312683305
+   },
+   "0-1-4-7-10-12-14": {
+    "replayed_best_lb": 6.677998291369502,
+    "clarabel_status_counts": {
+     "Solved": 147487,
+     "PrimalInfeasible": 310696,
+     "InsufficientProgress": 13
+    },
+    "U_replay": 9.134473735689932,
+    "U_conservative": 9.134473735689932,
+    "conservative_tol": 0.0001,
+    "conservative_exact": true,
+    "farley_lb_conservative": 6.677998291369502
+   },
+   "0-1-4-8-10-12-14": {
+    "replayed_best_lb": 6.779914777863759,
+    "clarabel_status_counts": {
+     "Solved": 228266,
+     "PrimalInfeasible": 406288,
+     "AlmostSolved": 3,
+     "InsufficientProgress": 6
+    },
+    "U_replay": 7.5222184300594535,
+    "U_conservative": 7.5222184300594535,
+    "conservative_tol": 0.0001,
+    "conservative_exact": true,
+    "farley_lb_conservative": 6.779914777863759
+   },
+   "0-10-11-12-14-17-18": {
+    "replayed_best_lb": 7.0,
+    "clarabel_status_counts": {
+     "Solved": 168,
+     "PrimalInfeasible": 1490
+    },
+    "U_replay": 3.0,
+    "U_conservative": 3.0,
+    "conservative_tol": 0.0001,
+    "conservative_exact": true,
+    "farley_lb_conservative": 7.0
+   }
+  }
+ },
+ "check_37p2_final_duals": {
+  "idx": [
+   10,
+   11,
+   13,
+   14,
+   16,
+   18,
+   19
+  ],
+  "claimed": 37.20000000398104,
+  "complete": true,
+  "words_match": true,
+  "mu_min": 0.0,
+  "sum_mu": 37.19999985253429,
+  "n_cols": 2154,
+  "max_mu_on_master_cols": 0.9999999999201401,
+  "master_cols_not_cone_feasible": 0,
+  "t_cols": 0.4,
+  "conservative_tol_1e-06": {
+   "tol_dist": 1e-06,
+   "U_conservative": 1.0000000049680169,
+   "best": 1.0000000049680169,
+   "exact": true,
+   "nodes": 1392,
+   "nsolve": 72363,
+   "unclear_counted_feasible": 0,
+   "farley_lb_conservative": 37.199999667724065,
+   "time": 23.5
+  },
+  "conservative_tol_0.0001": {
+   "tol_dist": 0.0001,
+   "U_conservative": 1.0000000049680169,
+   "best": 1.0000000049680169,
+   "exact": true,
+   "nodes": 1392,
+   "nsolve": 72363,
+   "unclear_counted_feasible": 0,
+   "farley_lb_conservative": 37.199999667724065,
+   "time": 22.2
+  },
+  "label": "numerical"
+ },
+ "rerun_symcg_29p8": {
+  "lib": "e57",
+  "idx": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   16,
+   19
+  ],
+  "best_farley_lb": 39.00000000093334,
+  "complete": true,
+  "lp": 39.00000000093334,
+  "symmetries": 6,
+  "label": "numerical",
+  "hist_tail": [
+   {
+    "iter": 17,
+    "lp": 38.999999999892346,
+    "best": 1.2047984626083694,
+    "U": 1.2047984626083694,
+    "exact": true,
+    "lb": 32.370559230429905,
+    "best_lb": 32.370559230429905,
+    "nodes": 4685,
+    "nsolve": 2850955,
+    "ncols": 1218,
+    "t": 820.6
+   },
+   {
+    "iter": 18,
+    "lp": 39.00000000234414,
+    "best": 1.278408083828399,
+    "U": 1.278408083828399,
+    "exact": true,
+    "lb": 30.50669056350694,
+    "best_lb": 32.370559230429905,
+    "nodes": 1293,
+    "nsolve": 2854709,
+    "ncols": 1218,
+    "t": 821.5
+   },
+   {
+    "iter": 19,
+    "lp": 39.000000000115314,
+    "best": 1.0001444982182695,
+    "U": 1.0001444982182695,
+    "exact": true,
+    "lb": 38.99436530854735,
+    "best_lb": 38.99436530854735,
+    "nodes": 818,
+    "nsolve": 2855015,
+    "ncols": 1251,
+    "t": 821.7
+   },
+   {
+    "iter": 20,
+    "lp": 39.00000000093334,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 38.9999998073675,
+    "best_lb": 38.9999998073675,
+    "nodes": 843,
+    "nsolve": 2855163,
+    "ncols": 1257,
+    "t": 821.9
+   }
+  ]
+ },
+ "recheck_U_29p8_conservative": {
+  "idx": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   16,
+   19
+  ],
+  "tol_dist": 0.0001,
+  "sum_mu": 38.9999998073675,
+  "mu_min": 0.0,
+  "U_conservative": 1.0,
+  "best": 1.0,
+  "exact": true,
+  "nodes": 843,
+  "nsolve": 33284,
+  "unclear_counted_feasible": 0,
+  "farley_lb_conservative": 38.9999998073675,
+  "time": 10.6,
+  "label": "numerical"
+ },
+ "rerun_29p8_master_check": {
+  "idx": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   16,
+   19
+  ],
+  "lp": 39.00000000093334,
+  "sum_mu": 38.9999998073675,
+  "mu_min": 0.0,
+  "n_cols": 1257,
+  "max_mu_on_master_cols": 1.0000000005411709,
+  "master_cols_not_cone_feasible": 0,
+  "label": "numerical"
+ },
+ "subset_consistency": [
+  {
+   "idx7": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "idx6": [
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "idx6": [
+    10,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    14,
+    16,
+    18,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    13,
+    16,
+    18,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    13,
+    14,
+    18,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "idx6": [
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "idx6": [
+    10,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    12,
+    14,
+    16,
+    19
+   ],
+   "lmin_status": "Solved",
+   "tmax": 0.3333333333328279,
+   "I_in_W": true,
+   "cg_at_I": {
+    "lp_restricted": 729.0,
+    "complete": false,
+    "best_lb": 1.0195804195804197,
+    "iters": 1,
+    "nsolve": 245097,
+    "time": 60.1,
+    "hist_tail": [
+     {
+      "iter": 0,
+      "lp": 729.0,
+      "price_best": 16.0,
+      "U": 715.0,
+      "exact": false,
+      "lb": 1.0195804195804197,
+      "best_lb": 1.0195804195804197,
+      "nodes": 3290,
+      "nsolve": 245097,
+      "t": 60.1,
+      "mu0": false
+     }
+    ],
+    "lb_first": 1.0195804195804197,
+    "n_seeds": 0,
+    "n_seeds_feasible": 0,
+    "n_cols": 706,
+    "n_cols_not_cone_feasible": 0
+   },
+   "time": 60.4
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    19
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  },
+  {
+   "idx7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "idx6": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16
+   ],
+   "lmin_status": "PrimalInfeasible",
+   "time": 0.2
+  }
+ ],
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "exact_part": "470/470 W-emptiness certificates verified exactly by the track verifier (rerun) and by an independent exact checker tied to the classification ray library; mutation test non-vacuous; the 644 job orbits are a complete irredundant orbit list (Burnside, 432-element group).",
+  "numerical_part": "W = {I/3} for the 10 orbits supported by a per-word point test (I/3 in W, 0/32 perturbed points in W at eps 1e-3 and 1e-5). All 8 small Farley bounds reproduced to all digits; U re-derived with a conservative distance oracle (identical). 37.2 confirmed from stored final duals (conservative U = 1.000000005; all master columns cone-feasible). The 29.8 orbit reran to convergence: fractional cover at I = 39.0 (conservative U = 1.0; all 1257 master columns cone-feasible), so 29.8 is a valid but weaker lower bound.",
+  "notes": [
+   "10/133/31 split of non-empty W is numerical (support threshold 1e-6); two of the 133 have max support only 3.4e-5 and 3.8e-5",
+   "FastCone treats InsufficientProgress as infeasible (<=13 occurrences per replay); conservative re-pricing shows no effect on any reported bound"
+  ]
+ },
+ "w_point_test_eps0.001": {
+  "label": "numerical",
+  "results": [
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     3,
+     10,
+     12,
+     14
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     4,
+     10,
+     12,
+     14
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12,
+     13
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12,
+     14
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     17
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     14,
+     17,
+     18
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    "eps": 0.001,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   }
+  ]
+ },
+ "w_point_test_eps1e-05": {
+  "label": "numerical",
+  "results": [
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     3,
+     10,
+     12,
+     14
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     4,
+     10,
+     12,
+     14
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12,
+     13
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12,
+     14
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     17
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     14,
+     17,
+     18
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   },
+   {
+    "idx": [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    "eps": 1e-05,
+    "I3_in_W": true,
+    "n_dirs": 32,
+    "n_perturbed_points_in_W": 0
+   }
+  ]
+ }
+}

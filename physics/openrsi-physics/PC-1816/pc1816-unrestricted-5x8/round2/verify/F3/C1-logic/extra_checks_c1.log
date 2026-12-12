@@ -1,0 +1,173 @@
+{
+ "negative_controls": [
+  [
+   "drop last separator",
+   "rejected: 1 heavy closed sets without certified subset"
+  ],
+  [
+   "move 1/18 from heaviest to lightest word",
+   "rejected: 209 heavy closed sets without certified subset"
+  ],
+  [
+   "Z00 of first separator +10",
+   "rejected: trace not negative"
+  ],
+  [
+   "non-Hermitian Z (5th separator)",
+   "rejected: not Hermitian"
+  ],
+  [
+   "swap separators of sets 0 and 1",
+   "rejected: line violated"
+  ],
+  [
+   "cert rays: 6th basis conjugated",
+   "rejected: cert ray differs from definition"
+  ]
+ ],
+ "cg_columns": {
+  "n": 408,
+  "max_mu": "1",
+  "n_mu_eq_1": 42,
+  "n_mu_gt_1": 0
+ },
+ "int_cover": {
+  "n": 12,
+  "covers_all_729": true,
+  "mu_each": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "disjoint_on_supp": true,
+  "sizes": [
+   216,
+   216,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   108
+  ]
+ },
+ "inflate_cover_controls": [
+  [
+   "cover col 0: +1/18 on word 574, -1/18 on word 3",
+   "rejected: 70 heavy closed sets without certified subset"
+  ],
+  [
+   "cover col 1: +1/18 on word 265, -1/18 on word 3",
+   "rejected: 173 heavy closed sets without certified subset"
+  ],
+  [
+   "cover col 2: +1/18 on word 170, -1/18 on word 3",
+   "rejected: 1 heavy closed sets without certified subset"
+  ]
+ ],
+ "float_model": {
+  "lines": 78,
+  "planes": 18
+ },
+ "cover_columns_sdp": [
+  {
+   "size": 216,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 216,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665026,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665031,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.999999999866503,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665031,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.999999999866503,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 108,
+   "feasible": "True",
+   "t": 0.9999999998665026,
+   "lines": 4,
+   "planes": 0
+  }
+ ]
+}
+cert_sets_sdp_sample: {'n': 60, 'n_feasible': 0, 'max_t': 2.512378450906482e-07}
+/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python -B   11.96s user 0.10s system 99% cpu 12.095 total

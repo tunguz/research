@@ -1,0 +1,578 @@
+{
+ "claim": "K1 (exact): s1(2s1+s3) < k(s1-s2+s3)(s1+s2+s3) for k=|X| and k=|Y|; with (i) s3/s1 > 2/(4k-1)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "proof_audit_by_hand": [
+  "Frame representation u=D^1/2 conj(alpha), v=D^1/2 beta, sum = D, p >= |v^dag u|^2: correct",
+  "Step 1 averaging: sum|e^dag v_i|^2 = (S+Delta n_z)/2, sum|v_i|^2 = T -> max r >= a(n): correct",
+  "Step 2 two-vector lemma (c + d > 1): correct",
+  "Step 3 bathtub via Archimedes + layer cake, and its equality case (B = band/zone/cap a.e.): correct",
+  "Step 4 slacks: r_i <= theta iff n.h_i <= 2theta(1+t_i)-1; sum p_i d_i = 2theta(S+sum q) - S - Delta n_z <= 2s3-2Delta n_z (theta>=0): correct",
+  "Step 4d: beta_i = Delta(1+t_i)/T, kappa_i >= 1+beta_i h_iz, sum p_i kappa_i >= S - Delta(s3-Delta)/T (uses sum q_i h_iz >= -s3): correct",
+  "Sphere bound: int_B n_z >= A^2/4pi - A gives mu_S <= 2(s3+Delta)/Q, Q = 2s1(2s1+s3)/T: correct",
+  "Step 5 union bound over the k inputs of one party, other party at automatic threshold a(n): correct; other party input count never enters",
+  "Step 6 strictness: Delta>0 -> all bad sets the same south cap; Delta=0 -> zones with tau_+-, >= s3/T > 0 contain a great circle in their interior -> pairwise overlap; needs k_P >= 2 (true for any PT game): correct",
+  "Infimum: F(Delta,y) increasing on [0,y] (y<=1), F(y,y) = 2ky-(2+y)/2, root 2/(4k-1), s2>=s3 at the vertex: correct; not attained (strict inequalities)",
+  "Mixed states: applies to s_i = sqrt(eig rho_A) (or rho_B) via purification, Bob (or Alice) measuring POVM x identity: fine"
+ ],
+ "minor_wording_notes": [
+  "s1 < 2k s3 follows from T5 only together with (i) (or directly from rule 4b/T6); it is a valid necessary condition either way",
+  "minimal g3 at Tr G = 1 is an infimum 2/327 ~ 6.116e-3 (not attained), round one 1/1353 ~ 7.39e-4 (attained)",
+  "track evidence numbers (40 pdF cases, min Born 5.2e-4) come from the FULL test_bounds run; the suggested quick run gives 10 cases (min Born 5.8e-9 > 0), all succeed"
+ ],
+ "symbolic_checks_track_rerun": "all symbolic checks passed: 33 (copy run in track_copy/, log logs/symbolic_checks_rerun.log)",
+ "symbolic_checks_independent": {
+  "S1_Q_identity": {
+   "ok": true,
+   "note": "Q = 2 s1 (2 s1 + s3)/T"
+  },
+  "S2_bound_formula": {
+   "ok": true,
+   "note": "a = (s1-s2+s3)T/(s1(2s1+s3))"
+  },
+  "S3_chain_rearrangement": {
+   "ok": true,
+   "note": "K0 x A <= 2(s3+Delta)A - 2 Delta x A  <=>  (K0 + 2Delta) x <= 2(s3+Delta)"
+  },
+  "S3_K0_lower_gives_Q": {
+   "ok": true,
+   "note": "K0 lower bound + 2Delta = Q; Q > 0 so x <= 2(s3+Delta)/Q"
+  },
+  "S4_budget": {
+   "ok": true,
+   "note": "2 theta T - S - Delta n_z = 2 s3 - 2 Delta n_z"
+  },
+  "S4_theta_nonneg": {
+   "ok": true,
+   "note": "theta = 1 - a(n) >= 1 - s1/T >= 0 since a(n) <= (S+Delta)/(2T) = s1/T (by hand)"
+  },
+  "S5_split": {
+   "ok": true,
+   "note": "d_i = alpha_i - n.(h_i + beta_i z), alpha_i = (1+t_i)(2 - S/T) - 1, beta_i = Delta(1+t_i)/T"
+  },
+  "S5_kappa": {
+   "ok": true,
+   "note": "|h+beta z|^2 - (1+beta h_z)^2 = beta^2(1-h_z^2) >= 0"
+  },
+  "S5_weighted_sum": {
+   "ok": true,
+   "note": "sum p_i beta_i h_iz = (Delta/T) sum (p_i+q_i) h_iz; sum p_i h_iz = Delta, sum q_i h_iz >= -s3 (by hand)"
+  },
+  "S6_T_le": {
+   "ok": true,
+   "note": "2 s1 + s3 - T = s1 - s2 >= 0"
+  },
+  "S6_T5_equiv_union": {
+   "ok": true,
+   "note": "k*bound - 1 = [k(s1-s2+s3)T - s1(2s1+s3)] / (s1(2s1+s3))"
+  },
+  "S6_implications_sampled": {
+   "ok": true,
+   "note": "violations over 20000 exact samples: {'T5_T4': 0, 'T4_i_T2': 0, 'T4_T3': 0, 'T5_i_T6': 0}"
+  },
+  "S7_F_matches_T5": {
+   "ok": true,
+   "note": "F*(T) = k(Dv+y)T - (2+y), T = 2 - Dv + y > 0"
+  },
+  "S7_dF": {
+   "ok": true,
+   "note": "dF/dDelta = k - (2+y)/(2-Delta+y)^2"
+  },
+  "S7_monotone_bound": {
+   "ok": true,
+   "note": "(2-Dv+y) >= 2 for Dv <= y, so (2+y)/(2-Dv+y)^2 <= (2+y)/4 <= 3/4 < k for y <= 1 (by hand)"
+  },
+  "S7_F_at_vertex": {
+   "ok": true,
+   "note": "F(y,y) = 2ky - (2+y)/2"
+  },
+  "S7_root": {
+   "ok": true,
+   "note": "root y = 2/(4k-1); F(y,y) > 0 iff y > 2/(4k-1)"
+  },
+  "S7_vertex_s2_ge_s3": {
+   "ok": true,
+   "note": "vertex s2 = 1 - 2/(4k-1) >= s3 = 2/(4k-1) for all k >= 2"
+  },
+  "S7_exact_spot_checks": {
+   "ok": true,
+   "note": "k=2..8: F(y*,y*)=0, F(Dv,y*)<0 for Dv in [0,y*), and admissible points just above y*"
+  },
+  "S8_5x8_values": {
+   "ok": true,
+   "note": "5x8: 2/19, g3 vertex 6.1162e-03 (scan 6.1263e-03), round one 7.3910e-04"
+  },
+  "S8_other_shapes": {
+   "ok": true,
+   "note": "6x7,7x6: 2/23; 4x11,4x10: 2/15"
+  }
+ },
+ "shape_table_independent": {
+  "5x8": {
+   "k": 5,
+   "m": 13,
+   "s3_over_s1_inf": "2/19",
+   "s3_over_s1_inf_float": 0.10526315789473684,
+   "g3_over_g1_inf": "4/361",
+   "g3_vertex_trace1": "2/327",
+   "g3_vertex_trace1_float": 0.0061162079510703364,
+   "g3_scan_min": 0.0061262984328585846,
+   "g3_scan_argmin_s2_s3": [
+    0.8948290560131579,
+    0.10535531578947369
+   ],
+   "g3_round1": "1/1353",
+   "g3_round1_float": 0.0007390983000739098
+  },
+  "6x7": {
+   "k": 6,
+   "m": 13,
+   "s3_over_s1_inf": "2/23",
+   "s3_over_s1_inf_float": 0.08695652173913043,
+   "g3_over_g1_inf": "4/529",
+   "g3_vertex_trace1": "2/487",
+   "g3_vertex_trace1_float": 0.004106776180698152,
+   "g3_scan_min": 0.0041082900115597286,
+   "g3_scan_argmin_s2_s3": [
+    0.9130488953858695,
+    0.08697284782608694
+   ],
+   "g3_round1": "1/1353",
+   "g3_round1_float": 0.0007390983000739098
+  },
+  "7x6": {
+   "k": 6,
+   "m": 13,
+   "s3_over_s1_inf": "2/23",
+   "s3_over_s1_inf_float": 0.08695652173913043,
+   "g3_over_g1_inf": "4/529",
+   "g3_vertex_trace1": "2/487",
+   "g3_vertex_trace1_float": 0.004106776180698152,
+   "g3_scan_min": 0.0041082900115597286,
+   "g3_scan_argmin_s2_s3": [
+    0.9130488953858695,
+    0.08697284782608694
+   ],
+   "g3_round1": "1/1353",
+   "g3_round1_float": 0.0007390983000739098
+  },
+  "4x11": {
+   "k": 4,
+   "m": 15,
+   "s3_over_s1_inf": "2/15",
+   "s3_over_s1_inf_float": 0.13333333333333333,
+   "g3_over_g1_inf": "4/225",
+   "g3_vertex_trace1": "2/199",
+   "g3_vertex_trace1_float": 0.010050251256281407,
+   "g3_scan_min": 0.010057232007371629,
+   "g3_scan_argmin_s2_s3": [
+    0.86671663755,
+    0.13338339999999999
+   ],
+   "g3_round1": "1/1801",
+   "g3_round1_float": 0.000555247084952804
+  },
+  "4x10": {
+   "k": 4,
+   "m": 14,
+   "s3_over_s1_inf": "2/15",
+   "s3_over_s1_inf_float": 0.13333333333333333,
+   "g3_over_g1_inf": "4/225",
+   "g3_vertex_trace1": "2/199",
+   "g3_vertex_trace1_float": 0.010050251256281407,
+   "g3_scan_min": 0.010057232007371629,
+   "g3_scan_argmin_s2_s3": [
+    0.86671663755,
+    0.13338339999999999
+   ],
+   "g3_round1": "1/1569",
+   "g3_round1_float": 0.0006373486297004461
+  },
+  "5x9": {
+   "k": 5,
+   "m": 14,
+   "s3_over_s1_inf": "2/19",
+   "s3_over_s1_inf_float": 0.10526315789473684,
+   "g3_over_g1_inf": "4/361",
+   "g3_vertex_trace1": "2/327",
+   "g3_vertex_trace1_float": 0.0061162079510703364,
+   "g3_scan_min": 0.0061262984328585846,
+   "g3_scan_argmin_s2_s3": [
+    0.8948290560131579,
+    0.10535531578947369
+   ],
+   "g3_round1": "1/1569",
+   "g3_round1_float": 0.0006373486297004461
+  }
+ },
+ "track_quick_rerun": {
+  "C_multi_input": {
+   "symH": {
+    "cases": 10,
+    "all_succeeded": true,
+    "min_born": 0.0006169847910502698,
+    "min_cross_inner": 0.056609973807819285,
+    "min_slack": 0.001
+   },
+   "asymH": {
+    "cases": 10,
+    "all_succeeded": true,
+    "min_born": 0.00044493863238178016,
+    "min_cross_inner": 0.3022797939825568,
+    "min_slack": 0.001
+   },
+   "asymF": {
+    "cases": 10,
+    "all_succeeded": true,
+    "min_born": 2.4843252320395883e-10,
+    "min_cross_inner": 0.14981065147429892,
+    "min_slack": 0.001
+   },
+   "pdF": {
+    "cases": 10,
+    "all_succeeded": true,
+    "min_born": 5.844940925389939e-09,
+    "min_cross_inner": 0.17594554839417104,
+    "min_slack": 0.001
+   }
+  },
+  "B_max_exact_ratio_per_rule": {
+   "symH": 1.000000000000113,
+   "symF": 1.0000000000001132,
+   "asymH": 0.8000000011284902,
+   "asymF": 1.0000000000001132,
+   "pdF": 1.0000000000001132,
+   "pdH": 0.794211271266088
+  },
+  "A_random_pdF": {
+   "n": 150,
+   "n_grid_ratio_above_0.97": 3,
+   "max_exact_ratio_of_those": 1.0000000000000036,
+   "max_ratio_grid": 1.0151418489280664
+  },
+  "seconds": 155.3892560005188
+ },
+ "N1_proof_steps": {
+  "frames": 160,
+  "grid": 400000,
+  "worst": {
+   "setmismatch": 0,
+   "budget": 2.2724877535296173e-15,
+   "kappa": -1.9984014443252818e-15,
+   "bathtub": -0.0036888221860981387,
+   "final": 0.8481352664415193,
+   "final_exact": 0.0
+  },
+  "note": "budget<=0 required; kappa>=0 required; bathtub relative slack >= -grid error; final ratio <= 1"
+ },
+ "N1_bathtub_diag": {
+  "worst_cases": [
+   {
+    "frame_index": 53,
+    "s": [
+     1.0,
+     1.0,
+     0.02409279786802155
+    ],
+    "slack_400k": -0.0036888221860981387,
+    "bad_measure_400k": 0.0119325,
+    "bad_points_400k": 4773,
+    "slack_1600000": -8.219439889921564e-05,
+    "bad_points_1600000": 19040,
+    "slack_3200000": -0.00016863786143848778,
+    "bad_points_3200000": 38081,
+    "exact_measure": 0.011903019666197421
+   },
+   {
+    "frame_index": 137,
+    "s": [
+     1.0,
+     1.0,
+     0.05896807790776391
+    ],
+    "slack_400k": -0.0024600866338737853,
+    "bad_measure_400k": 0.028635,
+    "bad_points_400k": 11454,
+    "slack_1600000": -0.0007091931751578445,
+    "bad_points_1600000": 45843,
+    "slack_3200000": -0.0006245240070348808,
+    "bad_points_3200000": 91653,
+    "exact_measure": 0.02863962996231147
+   },
+   {
+    "frame_index": 50,
+    "s": [
+     1.0,
+     1.0,
+     0.0878128404282023
+    ],
+    "slack_400k": -0.001308437175637076,
+    "bad_measure_400k": 0.04208749999999999,
+    "bad_points_400k": 16835,
+    "slack_1600000": -0.000367693496370178,
+    "bad_points_1600000": 67299,
+    "slack_3200000": -0.00029057545481118904,
+    "bad_points_3200000": 134589,
+    "exact_measure": 0.04205973243414428
+   },
+   {
+    "frame_index": 155,
+    "s": [
+     1.0,
+     1.0,
+     0.064679853032254
+    ],
+    "slack_400k": -0.0006024886489357779,
+    "bad_measure_400k": 0.031345,
+    "bad_points_400k": 12538,
+    "slack_1600000": -1.9409688956729842e-05,
+    "bad_points_1600000": 50123,
+    "slack_3200000": 1.9527249254675857e-05,
+    "bad_points_3200000": 100239,
+    "exact_measure": 0.0313267378833355
+   }
+  ],
+  "integrator_crosscheck": [
+   {
+    "s": [
+     1.0,
+     0.9,
+     0.2
+    ],
+    "frame": "E' (phased)",
+    "exact": 0.22522999999999999,
+    "grid2M": 0.22523
+   },
+   {
+    "s": [
+     1.0,
+     0.8947368421052632,
+     0.10526315789473684
+    ],
+    "frame": "E' (phased)",
+    "exact": 0.11875000000000002,
+    "grid2M": 0.11875
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "frame": "E' (phased)",
+    "exact": 0.07469500000000001,
+    "grid2M": 0.074695
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.15
+    ],
+    "frame": "rotated two-direction frame",
+    "exact": 0.15000000588068113,
+    "grid2M": 0.150018,
+    "bound": 0.15
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.15
+    ],
+    "frame": "rotated two-direction frame",
+    "exact": 0.15000000146660625,
+    "grid2M": 0.150005,
+    "bound": 0.15
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.15
+    ],
+    "frame": "rotated two-direction frame",
+    "exact": 0.1499999993124525,
+    "grid2M": 0.149966,
+    "bound": 0.15
+   }
+  ]
+ },
+ "N3_end_to_end": {
+  "cases": 120,
+  "failures": 0,
+  "min_born": 0.00148431502366019,
+  "min_slack": 0.001
+ },
+ "N2_adversarial_single_input_pdF": [
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.05
+   ],
+   "bound": 0.05,
+   "best_exact_ratio": 1.0000017060931754,
+   "best_exact_ratio_fine": 1.0000000227560664,
+   "best_from": "N=3 seed E'",
+   "Eprime_exact_ratio": 1.0000000000000002,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.2
+   ],
+   "bound": 0.2,
+   "best_exact_ratio": 1.0000001513754297,
+   "best_exact_ratio_fine": 0.9999999990408649,
+   "best_from": "N=3 random",
+   "Eprime_exact_ratio": 1.0000000000000002,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    0.97,
+    0.06
+   ],
+   "bound": 0.08868932038834952,
+   "best_exact_ratio": 0.6985057471264368,
+   "best_exact_ratio_fine": 0.6982238642583469,
+   "best_from": "N=4 seed E'",
+   "Eprime_exact_ratio": 0.6985057471264368,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    0.8947368421052632,
+    0.10526315789473684
+   ],
+   "bound": 0.2,
+   "best_exact_ratio": 0.5937499999999999,
+   "best_exact_ratio_fine": 0.5937499999994547,
+   "best_from": "N=3 seed E",
+   "Eprime_exact_ratio": 0.5937499999999999,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    0.8666666666666667,
+    0.13333333333333333
+   ],
+   "bound": 0.24999999999999994,
+   "best_exact_ratio": 0.6250000005289207,
+   "best_exact_ratio_fine": 0.6250000000820145,
+   "best_from": "N=3 random",
+   "Eprime_exact_ratio": 0.6250000000000002,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    0.7,
+    0.05
+   ],
+   "bound": 0.2987804878048781,
+   "best_exact_ratio": 0.46612504938019356,
+   "best_exact_ratio_fine": 0.4661251257204923,
+   "best_from": "N=3 random",
+   "Eprime_exact_ratio": 0.25001632653061223,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    0.5,
+    0.3
+   ],
+   "bound": 0.6260869565217393,
+   "best_exact_ratio": 0.9538133299625632,
+   "best_exact_ratio_fine": 0.9538135197755325,
+   "best_from": "N=6 random",
+   "Eprime_exact_ratio": 0.9027899305555553,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    0.95,
+    0.01
+   ],
+   "bound": 0.058507462686567216,
+   "best_exact_ratio": 0.3711466167266386,
+   "best_exact_ratio_fine": 0.37115806602261203,
+   "best_from": "N=4 random",
+   "Eprime_exact_ratio": 0.18031887755102025,
+   "starts": 12
+  },
+  {
+   "s": [
+    1.0,
+    0.99,
+    0.3
+   ],
+   "bound": 0.3086521739130435,
+   "best_exact_ratio": 0.9831455134525988,
+   "best_exact_ratio_fine": 0.9831131145231723,
+   "best_from": "N=3 random",
+   "Eprime_exact_ratio": 0.9831455134525988,
+   "starts": 12
+  }
+ ],
+ "N2_max_best_exact_ratio": 1.0000000227560664,
+ "integrator_check": [
+  {
+   "s": [
+    1.0,
+    0.9,
+    0.2
+   ],
+   "exact": 7.096170889309714e-19,
+   "grid": 0.0,
+   "ngrid": 2000000
+  },
+  {
+   "s": [
+    1.0,
+    0.9,
+    0.2
+   ],
+   "frame": "E'",
+   "exact": 0.22523000000000004,
+   "bound": 0.2863636363636363
+  },
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.1
+   ],
+   "exact": 6.615553737444115e-19,
+   "grid": 0.0,
+   "ngrid": 2000000
+  },
+  {
+   "s": [
+    1.0,
+    1.0,
+    0.1
+   ],
+   "frame": "E'",
+   "exact": 0.1,
+   "bound": 0.1
+  }
+ ],
+ "labels": {
+  "proof_audit": "exact (hand re-derivation) + sympy identities",
+  "N1,N2,N3,diag": "numerical",
+  "N2": "negative-search (no frame above the bound in the stated family)"
+ },
+ "caps": "N2: rank-one POVMs with N in {3,4,6} outcomes, 4 random + seeded starts per N (12 starts) per spectrum, Powell maxfev 2500 x 3 smoothing stages, 6000-point grid objective, exact latitude-slice evaluation (40000 / 400000 slices); N1: 160 random frames on a 400k grid; N3: 120 games, |X| 2..8, |Y| 2..11, slack 1e-3..0.1, Delta in [0,0.12]"
+}

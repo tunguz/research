@@ -1,0 +1,57 @@
+P5_core001.json: algebraic: OK
+P5_core002.json: combinatorial: OK
+P5_core003.json: combinatorial: OK
+P5_core004.json: combinatorial [distinct rays assumed]: OK
+P5_core006.json: algebraic: OK
+P5_core007.json: combinatorial: OK
+P5_core008.json: algebraic: OK
+P5_core009.json: algebraic: OK
+P5_core010.json: combinatorial: OK
+P5_core011.json: combinatorial: OK
+P5_core012.json: combinatorial: OK
+P5_core013.json: algebraic: OK
+P5_core018.json: combinatorial: OK
+P5_core019.json: algebraic: OK
+P5_core021.json: algebraic: OK
+P5_core023.json: algebraic: OK
+P5_core028.json: algebraic: OK
+P5_core031.json: algebraic: OK
+P5_core033.json: combinatorial [distinct rays assumed]: OK
+P5_core035.json: algebraic: OK
+P5_core045.json: algebraic: OK
+P5_core046.json: algebraic: OK
+P5_core050.json: algebraic: OK
+P5_core052.json: algebraic: OK
+P5_core056.json: algebraic: OK
+P5_core057.json: algebraic: OK
+P5_core058.json: algebraic: OK
+P5_core059.json: combinatorial: OK
+P5_core060.json: combinatorial: OK
+P5_core061.json: algebraic: OK
+P5_core062.json: algebraic: OK
+P5_core063.json: algebraic: OK
+P5_core065.json: algebraic: OK
+P5_core066.json: algebraic: OK
+P5_core067.json: algebraic: OK
+P5_core071.json: combinatorial: OK
+P5_core073.json: algebraic: OK
+P5_core075.json: algebraic: OK
+P5_core076.json: algebraic: OK
+P5_core077.json: combinatorial: OK
+P5_core080.json: algebraic: OK
+P5_core094.json: algebraic: OK
+P5_core098.json: algebraic: OK
+P5_core104.json: algebraic: OK
+P5_core107.json: combinatorial: OK
+P5_core111.json: combinatorial: OK
+P5_core117.json: algebraic: OK
+P5_core121.json: algebraic: OK
+P5_core122.json: combinatorial: OK
+P5_core123.json: combinatorial: OK
+P5_core126.json: algebraic: OK
+P5_core130.json: algebraic: OK
+P5_core132.json: combinatorial [distinct rays assumed]: OK
+P5_core135.json: combinatorial [distinct rays assumed]: OK
+P5_core136.json: combinatorial [distinct rays assumed]: OK
+{"checked": 55, "ok": 55, "failed": 0, "cores_by_tag": {"P5": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 21, 23, 28, 31, 33, 35, 45, 46, 50, 52, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 71, 73, 75, 76, 77, 80, 94, 98, 104, 107, 111, 117, 121, 122, 123, 126, 130, 132, 135, 136]}}
+python3 -B check_certificates.py certificates/P5_core*.json --cores   6.51s user 0.02s system 99% cpu 6.540 total

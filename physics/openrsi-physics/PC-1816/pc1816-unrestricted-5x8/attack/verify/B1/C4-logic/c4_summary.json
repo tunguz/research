@@ -1,0 +1,258 @@
+{
+ "claim": "C4",
+ "astra_counts_reproduced": {
+  "P4_distinct": [
+   0,
+   2,
+   3,
+   4,
+   18,
+   19,
+   26
+  ],
+  "P4_coincident": [
+   0,
+   2,
+   3,
+   4,
+   18,
+   26
+  ],
+  "P5_distinct": [
+   2,
+   3,
+   4,
+   6,
+   7,
+   10,
+   11,
+   12,
+   18,
+   33,
+   59,
+   60,
+   62,
+   71,
+   77,
+   94,
+   107,
+   111,
+   121,
+   122,
+   123,
+   130,
+   132,
+   135,
+   136
+  ],
+  "P5_coincident": [
+   2,
+   3,
+   7,
+   10,
+   11,
+   12,
+   18,
+   59,
+   60,
+   71,
+   77,
+   107,
+   111,
+   122,
+   123
+  ]
+ },
+ "independent_reimplementation_same_sets": true,
+ "independent_proofs_rechecked_stepwise": true,
+ "distinct_only_cores_all_use_assumption": true,
+ "coincident_mode_proofs_use_distinct_rule": false,
+ "power_limit_sensitivity": "identical index sets for power limits 2,3,4,6,8",
+ "realizable_stress_test": {
+  "configs": 2399,
+  "distinct_configs": 1001,
+  "astra_failures": 0,
+  "indep_failures": 0,
+  "by_family": {
+   "KI_lib_P4_any": {
+    "configs": 100,
+    "distinct": 0,
+    "fails": 0,
+    "nontrivP_runs": 100,
+    "edges_sum": 1645.0
+   },
+   "KI_lib_P4_disjoint": {
+    "configs": 100,
+    "distinct": 100,
+    "fails": 0,
+    "nontrivP_runs": 0,
+    "edges_sum": 600.0
+   },
+   "KI_lib_P5_any": {
+    "configs": 100,
+    "distinct": 0,
+    "fails": 0,
+    "nontrivP_runs": 100,
+    "edges_sum": 2368.0
+   },
+   "KI_lib_P5_disjoint": {
+    "configs": 100,
+    "distinct": 100,
+    "fails": 0,
+    "nontrivP_runs": 0,
+    "edges_sum": 929.0
+   },
+   "KI_lib_P6_any": {
+    "configs": 100,
+    "distinct": 0,
+    "fails": 0,
+    "nontrivP_runs": 100,
+    "edges_sum": 3212.0
+   },
+   "KI_lib_P6_disjoint": {
+    "configs": 99,
+    "distinct": 99,
+    "fails": 0,
+    "nontrivP_runs": 0,
+    "edges_sum": 1253.9099999999999
+   },
+   "gen_P3_nocoinc": {
+    "configs": 100,
+    "distinct": 91,
+    "fails": 0,
+    "nontrivP_runs": 139,
+    "edges_sum": 434.0
+   },
+   "gen_P3_coinc": {
+    "configs": 100,
+    "distinct": 68,
+    "fails": 0,
+    "nontrivP_runs": 145,
+    "edges_sum": 459.99999999999994
+   },
+   "gen_P4_nocoinc": {
+    "configs": 100,
+    "distinct": 76,
+    "fails": 0,
+    "nontrivP_runs": 149,
+    "edges_sum": 677.0
+   },
+   "gen_P4_coinc": {
+    "configs": 100,
+    "distinct": 45,
+    "fails": 0,
+    "nontrivP_runs": 123,
+    "edges_sum": 741.0
+   },
+   "gen_P5_nocoinc": {
+    "configs": 100,
+    "distinct": 76,
+    "fails": 0,
+    "nontrivP_runs": 143,
+    "edges_sum": 898.0
+   },
+   "gen_P5_coinc": {
+    "configs": 100,
+    "distinct": 24,
+    "fails": 0,
+    "nontrivP_runs": 117,
+    "edges_sum": 1093.0
+   },
+   "diag_P3_nocoinc": {
+    "configs": 100,
+    "distinct": 79,
+    "fails": 0,
+    "nontrivP_runs": 122,
+    "edges_sum": 466.0
+   },
+   "diag_P3_coinc": {
+    "configs": 100,
+    "distinct": 53,
+    "fails": 0,
+    "nontrivP_runs": 110,
+    "edges_sum": 516.0
+   },
+   "diag_P4_nocoinc": {
+    "configs": 100,
+    "distinct": 65,
+    "fails": 0,
+    "nontrivP_runs": 128,
+    "edges_sum": 792.0
+   },
+   "diag_P4_coinc": {
+    "configs": 100,
+    "distinct": 31,
+    "fails": 0,
+    "nontrivP_runs": 109,
+    "edges_sum": 911.0
+   },
+   "diag_P5_nocoinc": {
+    "configs": 100,
+    "distinct": 56,
+    "fails": 0,
+    "nontrivP_runs": 129,
+    "edges_sum": 1132.0
+   },
+   "diag_P5_coinc": {
+    "configs": 100,
+    "distinct": 29,
+    "fails": 0,
+    "nontrivP_runs": 111,
+    "edges_sum": 1266.0
+   },
+   "I_P3_nocoinc": {
+    "configs": 100,
+    "distinct": 6,
+    "fails": 0,
+    "nontrivP_runs": 94,
+    "edges_sum": 1023.0
+   },
+   "I_P3_coinc": {
+    "configs": 100,
+    "distinct": 1,
+    "fails": 0,
+    "nontrivP_runs": 99,
+    "edges_sum": 1324.0
+   },
+   "I_P4_nocoinc": {
+    "configs": 100,
+    "distinct": 2,
+    "fails": 0,
+    "nontrivP_runs": 98,
+    "edges_sum": 1910.0
+   },
+   "I_P4_coinc": {
+    "configs": 100,
+    "distinct": 0,
+    "fails": 0,
+    "nontrivP_runs": 100,
+    "edges_sum": 2561.0
+   },
+   "I_P5_nocoinc": {
+    "configs": 100,
+    "distinct": 0,
+    "fails": 0,
+    "nontrivP_runs": 100,
+    "edges_sum": 3072.0
+   },
+   "I_P5_coinc": {
+    "configs": 100,
+    "distinct": 0,
+    "fails": 0,
+    "nontrivP_runs": 100,
+    "edges_sum": 3691.0
+   }
+  }
+ },
+ "mutation_control": {
+  "configs": 400,
+  "original": 0,
+  "transfer_sign": 187,
+  "chain_sign": 187,
+  "cp_sign": 187,
+  "cp_no_independence": 312,
+  "cp_distinct_any_j": 109,
+  "parallel_inverse_sign": 187,
+  "setting_power_0": 240
+ }
+}

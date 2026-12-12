@@ -1,0 +1,127 @@
+{
+  "tag": "6x7_Rle32",
+  "m": 6,
+  "n": 7,
+  "product": 42,
+  "status": "TIME_LIMIT",
+  "exact_only": false,
+  "all_blocks_exact": true,
+  "constraints": {
+    "use_symbreak": true,
+    "include_star": false,
+    "force_shared_ab": false,
+    "min_shared_ab_eq": null,
+    "max_rays": 32,
+    "exact_rays": null,
+    "exact_ab_shared_eq": null,
+    "max_ab_shared_eq": null,
+    "min_ab_shared_pairs": null
+  },
+  "sat_meta": {
+    "m": 6,
+    "n": 7,
+    "S": 39,
+    "vars": 10847,
+    "clauses": 382877,
+    "sym_clauses": 12274,
+    "force_shared_ab": false,
+    "min_shared_ab_eq": null,
+    "use_symbreak": true
+  },
+  "build_sec": 0.341,
+  "elapsed_sec": 22.99,
+  "stats": {
+    "models": 28,
+    "blocked_exact_4b_slot": 21,
+    "blocked_exact_4b_quot": 2,
+    "blocked_exact_embed": 0,
+    "blocked_exact_mlp": 5,
+    "blocked_exact_extracted": 0,
+    "blocked_numerical_lm": 0,
+    "clauses_exact": 165,
+    "clauses_numerical": 0,
+    "lm_tested": 0,
+    "lm_deep_escalations": 0,
+    "lm_cores_extracted": 0,
+    "lm_cores_certified": 0,
+    "embed_hits_by_core": {},
+    "sat_time_sec": 21.648,
+    "embed_time_sec": 0.008,
+    "mlp_time_sec": 0.843,
+    "lm_time_sec": 0.0,
+    "cert_time_sec": 0.0
+  },
+  "min_lm_cost": null,
+  "R_histogram": {
+    "19": 1,
+    "21": 2,
+    "22": 3,
+    "23": 3,
+    "24": 9,
+    "26": 1,
+    "27": 3,
+    "28": 4,
+    "29": 1,
+    "30": 1
+  },
+  "ab_shared_eq_histogram": {
+    "9": 3,
+    "10": 3,
+    "11": 3,
+    "12": 3,
+    "14": 1,
+    "15": 7,
+    "16": 4,
+    "17": 1,
+    "18": 2,
+    "19": 1
+  },
+  "library_size_final": 24,
+  "new_certs": [
+    {
+      "file": "_stage_sub67/r4_6x7_Rle32_mlp_m3.json",
+      "R": 19,
+      "edges": 35,
+      "method": "M_lp",
+      "rhs": -356,
+      "size_kb": 1.7
+    },
+    {
+      "file": "_stage_sub67/r4_6x7_Rle32_mlp_m4.json",
+      "R": 18,
+      "edges": 33,
+      "method": "M_lp",
+      "rhs": -599,
+      "size_kb": 2.0
+    },
+    {
+      "file": "_stage_sub67/r4_6x7_Rle32_mlp_m9.json",
+      "R": 17,
+      "edges": 31,
+      "method": "M_lp",
+      "rhs": -525,
+      "size_kb": 1.5
+    },
+    {
+      "file": "_stage_sub67/r4_6x7_Rle32_mlp_m16.json",
+      "R": 17,
+      "edges": 31,
+      "method": "M_lp",
+      "rhs": -713,
+      "size_kb": 1.7
+    },
+    {
+      "file": "_stage_sub67/r4_6x7_Rle32_mlp_m20.json",
+      "R": 17,
+      "edges": 31,
+      "method": "M_lp",
+      "rhs": -64,
+      "size_kb": 1.8
+    }
+  ],
+  "uncertified_cores": [],
+  "unresolved_count": 0,
+  "unresolved": [],
+  "found_count": 0,
+  "found": []
+}

@@ -1,0 +1,42 @@
+{
+ "claim_id": "L4",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high"
+ },
+ "summary": "Citations exist and are correct; Renner Results 3-4 read correctly (raw LaTeX alttext re-read); containment algebra and strictness verified exactly. Missing caveat: Scarani's gamma > 2 is a numerical finding (Eq. (14): p_L^max(gamma) > 0 for gamma \\gtrsim 2, Matlab minimization, ~1e-5 precision), not a theorem; Renner et al. Sec. VI say their Result 3 gives the analytic proof of it. So the two earlier results are nested (Result 3 at s2=s3 is exactly Scarani's region lambda0 > 2/3 <=> gamma > 2).",
+ "sources_checked": {
+  "Scarani_2008": {
+   "arxiv_abs": "https://arxiv.org/abs/0712.2307 (v1 2007-12-14, v2 2008-04-08; journal-ref PRA 77, 042112 (2008))",
+   "crossref": "https://api.crossref.org/works/10.1103/PhysRevA.77.042112: 'Local and nonlocal content of bipartite qubit and qutrit correlations', V. Scarani, PRA 77(4), 042112, online 2008-04-17",
+   "aps_page": "journals.aps.org returned HTTP 403 (not read)",
+   "body": "https://ar5iv.labs.arxiv.org/html/0712.2307: Sec. II.B restricts to von Neumann measurements (all orthonormal bases); Sec. IV Eq. (13) |Psi(gamma)> = (|00>+|11>+gamma|22>)/sqrt(2+gamma^2); Eq. (14) 'p^max_L(gamma) > 0 for gamma \\gtrsim 2'; local part Eq. (15): each party deterministically outputs the basis vector with largest |<i|U|2>|^2; threshold obtained by 'numerical minimization algorithms in Matlab', Fig. 2 precision ~1e-5; nothing said for 1 < gamma < 2; 0 < gamma < 1 left open; no POVMs; no input-number condition.",
+   "abstract": "'non-zero local content is found for gamma>2'; 'single-copy von Neumann measurements'"
+  },
+  "Renner_2026": {
+   "arxiv_abs": "https://arxiv.org/abs/2604.26605 (v1 only, 2026-04-29; Renner, Lobo, Konderak, Augusiak, Acin; 'All pure entangled states can lead to fully nonlocal correlations'; no journal ref)",
+   "html": "https://arxiv.org/html/2604.26605v1 (offsets 0 and 100000)",
+   "sec_VI": "ordering \\lambda_{0}\\geq\\lambda_{1}\\geq\\cdots\\geq\\lambda_{d-1}; state Eq. (20) sum sqrt(lambda_i)|ii> (weights). Thm 4 Eq. (33) |<psi|A x B>| >= (sqrt(l0) - sqrt(l1) sqrt((mA-1)(mB-1)))/sqrt(mA mB). Result 3: \\lambda_{0}>\\lambda_{1}(d-1)^{2}, Eq. (34) LC >= [(sqrt(l0)-sqrt(l1)(d-1))/d]^2, Eq. (35). Result 4 (POVMs via extremal rank-one POVMs with <= d^2 outcomes): \\lambda_{0}>\\lambda_{1}(d^{2}-1)^{2}, Eq. (36), Eq. (37).",
+   "app_G": "Eq. (65) restates Thm 4; proof uses lambda_1 = max{lambda_1..lambda_{d-1}} (second largest); picks |<0|A>|^2 >= 1/m_A (Eqs. 66-67), triangle + Cauchy-Schwarz (Eqs. 68-74).",
+   "scarani_remark": "Sec. VI: for lambda_1 = ... = lambda_{d-1} the Result 3 condition is lambda_0 > (d-1)/d; 'For d=3, this gives us an analytic proof for the result by Scarani where it was shown numerically that when lambda0>2/3 ... the state has a nonzero local content.' Ref. [51] = Scarani, PRA 77(4), 042112 (2008).",
+   "necessary_conditions_search": "No necessary condition of triangle type (sqrt(l0) < sqrt(l1)+sqrt(l2)) and no lambda_min-vs-number-of-inputs necessary condition anywhere (both parts of the HTML). Conditions involving lambda_min (Thm 3 Sec. V; App. F) are sufficient conditions for full nonlocality (opposite direction). Sec. IV: single-copy two-qubit states: only the maximally entangled one is fully nonlocal, with infinitely many settings."
+  },
+  "project": "attack/README.md Sec. 1.1: (i) s1 < s2+s3, (ii) s1 <= 2m s3, arbitrary finite POVMs; attack/reports/A1.md line 81 already notes the nonmax lemma s1 > 2 s2 (same region as Renner Result 3 in d=3) is implied by (i)."
+ },
+ "checks": {
+  "script": "check_L4_containment.py (log check_L4_containment.log, output check_L4_containment.json)",
+  "partA_exact": "sympy: lambda0>2/3 <=> gamma>2; Result 3 (d=3) on Scarani line <=> gamma>2; Result 4 <=> gamma>8; (i) boundary at gamma=2; equal-tail Result-3 condition lambda0>2/3; identity s1-s2-s3=(s1-2s2)+(s2-s3); witness (15,10,4) violates (i) but lies outside Results 3-4 and off the line; area fractions in (s2/s1, s3/s1) triangle: (i) 1/2, Result 3 1/4, Result 4 1/64.",
+  "partB": "exact: Scarani's local part has amplitude floor (gamma-2)/3 (= Renner Eq. (35) at d=3), attained by the tied pair u=(1,1,1)/sqrt3 (Fourier basis), v=(-1,-1,1)/sqrt3 (diag(-1,-1,1)F); so the construction's threshold is exactly gamma=2. numerical: 5 gamma values x 20000 Haar pairs respect the floor.",
+  "partC": "numerical: Eq. (33) on 48000 random rank-one POVMs (m_A, m_B in {3,4,6,9}), 0 violations, min amp/bound 1.316."
+ },
+ "labels": {
+  "source_reading": "literature (WebFetch summaries plus raw LaTeX alttext of the HTML)",
+  "partA": "exact",
+  "partB": "exact + numerical",
+  "partC": "numerical"
+ },
+ "limitations": [
+  "Sources read through WebFetch (model summaries of HTML); key formulas cross-checked through raw LaTeX alttext and repeated queries. APS journal page returned 403; PRA metadata confirmed via arXiv journal-ref, Crossref and Renner's reference list. No PDFs downloaded."
+ ]
+}

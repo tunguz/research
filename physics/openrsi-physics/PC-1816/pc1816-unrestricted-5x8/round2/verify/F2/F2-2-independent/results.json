@@ -1,0 +1,219 @@
+{
+ "claim_id": "F2-2",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "labels": {
+  "cut_validity": "exact (own Q(sqrt-3) arithmetic, two independent PSD-on-plane tests)",
+  "structured_lemma": "exact (cut validity + trigonometric step proved; float sanity test)",
+  "I3_in_W": "exact (rational rank-one decompositions of I for all 2187 words)",
+  "orbit_structure": "exact (72 monomial symmetries computed independently)",
+  "W_shape_crosschecks": "numerical (Clarabel SDP over all 2187 words, own model)"
+ },
+ "cut_check": {
+  "n_cuts_in_file": 552,
+  "distinct_cuts": 552,
+  "cuts_psd_on_all_planes_method_A": 552,
+  "cuts_psd_on_all_planes_method_B": 552,
+  "failures": [],
+  "planes_where_cut_is_singular": 48,
+  "n_cuts_with_trace_zero": 6,
+  "trace_zero_cut_indices": [
+   546,
+   547,
+   548,
+   549,
+   550,
+   551
+  ],
+  "n_cuts_with_negative_trace": 0,
+  "ray_table_bases_match_configuration": true,
+  "raw_equals_steered_as_set_of_bases": true,
+  "orthogonal_pairs_across_bases": 0,
+  "structured_phases_present": {
+   "(-1, 0, 1)": [
+    1,
+    3,
+    5
+   ],
+   "(0, -1, 1)": [
+    1,
+    3,
+    5
+   ]
+  },
+  "structured_lemma_inputs_present": true,
+  "displayed_cut_psd_on_word_0111111": true,
+  "displayed_cut_in_file": true
+ },
+ "cuts_globally_psd_(trivial)": 0,
+ "non_structured_cut_min_slack_at_I3_rel_frobenius": 0.001046,
+ "negative_controls": {
+  "control_negated_rejected": 552,
+  "control_word_mutated_rejected": 552,
+  "control_tight_minus_eps_rejected": [
+   6,
+   6
+  ],
+  "control_offdiag_plus1_rejected": 96,
+  "methodC_min_relative_eig": -4.571574022342267e-16,
+  "methodC_count_below_minus_1e-12": 0,
+  "methodC_count_below_1e-9_(near_tight)": 12,
+  "lemma_trig_min_ratio_over_200000_samples": 1.0000299322498667,
+  "lemma_trig_ratio_at_theta_pi_over_3": 1.0000000000000002
+ },
+ "identity_in_W": {
+  "n_words": 2187,
+  "n_certified": 2187,
+  "failed_words": [],
+  "max_support": 9
+ },
+ "orbits": {
+  "small_orbits_members": [
+   [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   [
+    546,
+    547,
+    548,
+    549,
+    550,
+    551
+   ],
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   [
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185
+   ]
+  ],
+  "n_symmetries": 72,
+  "n_antiunitary": 36,
+  "images_not_in_file": 0,
+  "n_orbits": 11,
+  "orbit_sizes": [
+   6,
+   6,
+   12,
+   24,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72
+  ],
+  "orbit_size_of_cut_546_(displayed_structured_cut)": [
+   6
+  ]
+ },
+ "track_checker_rerun": "{\"verdict\": \"OK\", \"cuts_checked\": 552, \"structured_cuts_present\": {\"(-1, 0, 1)\": [\"(-1, 0)\", \"(0, -1)\", \"(1, 1)\"], \"(0, -1, 1)\": [\"(-1, 0)\", \"(0, -1)\", \"(1, 1)\"]}, \"lemma_G33_minus_Gii_ge_abs_G12\": true}",
+ "sdp_numerical": {
+  "min_G33": 0.33333333334090104,
+  "argmin_G33": [
+   0.33333333332955056,
+   0.3333333333295503,
+   0.33333333334090104,
+   8.104907892679682e-16,
+   -3.337848528109436e-16,
+   -5.38829457987293e-16,
+   7.069016973043976e-17,
+   -1.6769649223435524e-15,
+   -1.8966758726037877e-16
+  ],
+  "min_TrHG_over_normF_structured_cuts": [
+   -4.729189255247912e-10,
+   -4.728063214223928e-10,
+   -4.729318986041196e-10,
+   -4.728311908674954e-10,
+   -4.728116231866863e-10,
+   -4.727851166119734e-10
+  ],
+  "min_TrHG_over_normF_sampled_cuts": {
+   "0": 5.726039406306904e-07,
+   "72": 1.3565608353138304e-07,
+   "150": 4.2613469609366623e-07,
+   "230": 5.87566507844868e-07,
+   "300": 3.5336417439452543e-07,
+   "380": 4.0524564956253533e-07,
+   "460": 5.815332969512033e-07,
+   "530": 4.95725826802235e-07
+  },
+  "min_G33-Gii-Re(e^-ith G12)_all_th": -4.089843146113387e-10,
+  "max_G33": 0.39999999862529906,
+  "max_2ReG12": 0.09282032322100005,
+  "max_ReG13_on_slab_G33<=1/3+delta": {
+   "0": 9.142552887515031e-05,
+   "1e-06": 0.0014158062425417746,
+   "1e-05": 0.004472471246602888,
+   "0.0001": 0.014141237477693155,
+   "0.001": 0.04468792730002301
+  },
+  "note_slab": "max Re G13 ~ sqrt(2 delta): W meets G33 = 1/3 only at I/3 (numerically), quadratic in G13/G23",
+  "support_values_coordinate_directions": {
+   "max_+2Re12": 0.09282032322100005,
+   "max_-2Re12": 0.15825756633690655,
+   "max_+2Im12": 0.13705506296797745,
+   "max_-2Im12": 0.13705506296790937,
+   "max_+2Re13": 0.10772873962013592,
+   "max_-2Re13": 0.10772873962065269,
+   "max_+2Im13": 0.09427023483740349,
+   "max_-2Im13": 0.09427023486097189,
+   "max_+2Re23": 0.10772873962064226,
+   "max_-2Re23": 0.10772873962049573,
+   "max_+2Im23": 0.09427023518855188,
+   "max_-2Im23": 0.09427023501488961,
+   "min_G11": 0.2727272729185228,
+   "max_G11": 0.36363636359411106,
+   "min_G22": 0.2727272729218341,
+   "max_G22": 0.36363636359426954,
+   "min_G33": 0.33333333334090104,
+   "max_G33": 0.39999999862529906
+  },
+  "round_one_consistency": "max G33 = 0.4 at diag(.3,.3,.4) and max 2Re G12 = 0.092820 reproduce attack/povm/families/data/Wext_mubF6_s6_*.json; min G11 = 3/11 at diag(3/11,4/11,4/11) matches its eigenvalues (0.2727,0.3636,0.3636)"
+ },
+ "notes": [
+  "Word (0,1,1,1,1,1,1) indexes the certificate ray table, which lists raw columns (1, w^k, zeta^b w^2k) of diag(1,1,zeta^b)F; it is {e1} u {(1, w, zeta^b w^2): b = 0..5}. In the steered labelling (conj u) of the track verify_ball.configuration() the same rays carry index 2 (and b -> -b). The configuration is closed under conjugation, so W and the cut validity are convention independent.",
+  "Equality G33 = 1/3 leaves G13, G23 unconstrained by the six structured cuts; the claim correctly states only G11 = G22 = 1/3 and G12 = 0. The 552-cut polytope W' therefore meets G33 = 1/3 in a face larger than {I/3}; numerically W itself meets it only at I/3.",
+  "Only the six structured cuts are tight at I/3 (exact: Tr H = 0 exactly for cuts 546-551, all other cuts have Tr H > 0)."
+ ]
+}

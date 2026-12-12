@@ -1,0 +1,1829 @@
+{
+ "verifier": "N4-independent",
+ "claim": "N4",
+ "labels": "exact = exact arithmetic (Fractions over Q(sqrt3)(i)); numerical = CVXPY SDP (Clarabel/SCS) or LP",
+ "exact_certificate_recheck": {
+  "label": "exact",
+  "checker": "exact_check.py (own code: single field Q(sqrt3)(i), canonicalised rays, PSD-on-a^perp via all principal minors of P H P, P = |a|^2 I - a a^dag)",
+  "library_crosscheck_vs_round_one_float_library": {
+   "e57": [
+    57,
+    22
+   ],
+   "real2": [
+    49,
+    26
+   ],
+   "gauss2": [
+    151,
+    75
+   ],
+   "u12": [
+    183,
+    67
+   ]
+  },
+  "n_checked": 4870,
+  "n_ok": 4870,
+  "time_s": 81.05711197853088
+ },
+ "set_identities_from_round_one_files": {
+  "n_certs_checked": 4870,
+  "n_certs_ok": 4870,
+  "failed": [],
+  "ok_by_lib_m": {
+   "u12/6": 382,
+   "e57/6": 295,
+   "gauss2/5": 475,
+   "real2/5": 2927,
+   "real2/6": 510,
+   "e57/5": 143,
+   "gauss2/6": 123,
+   "u12/5": 15
+  },
+  "e57_six": {
+   "n_reps": 331,
+   "reps_all_distinct": true,
+   "n_cg_records": 319,
+   "n_cg_lb_gt7": 314,
+   "cg_lb_le7": [
+    [
+     [
+      10,
+      11,
+      12,
+      13,
+      14,
+      16
+     ],
+     0.0,
+     "time-limit"
+    ],
+    [
+     [
+      10,
+      11,
+      12,
+      13,
+      16,
+      18
+     ],
+     0.0,
+     "time-limit"
+    ],
+    [
+     [
+      10,
+      11,
+      12,
+      13,
+      16,
+      19
+     ],
+     0.0,
+     "time-limit"
+    ],
+    [
+     [
+      10,
+      11,
+      12,
+      13,
+      14,
+      17
+     ],
+     0.0,
+     "time-limit"
+    ],
+    [
+     [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     0.0,
+     "time-limit"
+    ]
+   ],
+   "n_hard": 16,
+   "n_dead_list": 27,
+   "dead_list_in_reps": 27,
+   "gt7_W_empty_certified": 279,
+   "gt7_not_certified": [
+    [
+     0,
+     1,
+     2,
+     10,
+     12,
+     14
+    ],
+    [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14
+    ],
+    [
+     0,
+     1,
+     10,
+     11,
+     12,
+     13
+    ],
+    [
+     0,
+     1,
+     10,
+     11,
+     12,
+     14
+    ],
+    [
+     0,
+     1,
+     10,
+     11,
+     12,
+     16
+    ],
+    [
+     0,
+     1,
+     10,
+     11,
+     16,
+     21
+    ],
+    [
+     0,
+     1,
+     10,
+     12,
+     14,
+     16
+    ],
+    [
+     0,
+     1,
+     10,
+     12,
+     16,
+     18
+    ],
+    [
+     0,
+     1,
+     10,
+     12,
+     16,
+     19
+    ],
+    [
+     0,
+     1,
+     10,
+     13,
+     16,
+     19
+    ],
+    [
+     0,
+     1,
+     10,
+     13,
+     18,
+     21
+    ],
+    [
+     0,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16
+    ],
+    [
+     0,
+     10,
+     11,
+     12,
+     13,
+     18
+    ],
+    [
+     0,
+     10,
+     11,
+     12,
+     14,
+     16
+    ],
+    [
+     0,
+     10,
+     11,
+     12,
+     14,
+     17
+    ],
+    [
+     0,
+     10,
+     11,
+     12,
+     16,
+     17
+    ],
+    [
+     0,
+     10,
+     11,
+     12,
+     16,
+     19
+    ],
+    [
+     0,
+     10,
+     11,
+     13,
+     16,
+     19
+    ],
+    [
+     0,
+     10,
+     11,
+     13,
+     18,
+     21
+    ],
+    [
+     1,
+     2,
+     10,
+     13,
+     16,
+     19
+    ],
+    [
+     1,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    [
+     1,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    [
+     1,
+     4,
+     10,
+     11,
+     12,
+     19
+    ],
+    [
+     1,
+     4,
+     10,
+     11,
+     15,
+     18
+    ],
+    [
+     1,
+     4,
+     10,
+     11,
+     18,
+     19
+    ],
+    [
+     1,
+     4,
+     10,
+     12,
+     17,
+     19
+    ],
+    [
+     1,
+     4,
+     10,
+     12,
+     19,
+     21
+    ],
+    [
+     1,
+     4,
+     10,
+     13,
+     18,
+     21
+    ],
+    [
+     1,
+     4,
+     11,
+     12,
+     16,
+     17
+    ],
+    [
+     1,
+     4,
+     11,
+     12,
+     19,
+     20
+    ],
+    [
+     1,
+     4,
+     11,
+     14,
+     16,
+     19
+    ],
+    [
+     1,
+     10,
+     11,
+     13,
+     16,
+     19
+    ],
+    [
+     1,
+     10,
+     11,
+     13,
+     17,
+     20
+    ],
+    [
+     1,
+     10,
+     12,
+     14,
+     16,
+     19
+    ]
+   ],
+   "hard_certified": 16,
+   "dead27_certified": 27,
+   "dead27_not_certified": [],
+   "dead27_inside_gt7": 11,
+   "reps_certified": 295,
+   "reps_not_in_cg_or_hard": [
+    [
+     10,
+     11,
+     12,
+     14,
+     16,
+     19
+    ]
+   ],
+   "cg_lb_of_gt7_certified": [
+    [
+     9.0,
+     24
+    ],
+    [
+     12.0,
+     13
+    ],
+    [
+     10.0,
+     13
+    ],
+    [
+     11.0,
+     12
+    ],
+    [
+     8.5,
+     11
+    ],
+    [
+     8.75,
+     11
+    ],
+    [
+     8.666666666666666,
+     10
+    ],
+    [
+     10.333333333333334,
+     10
+    ]
+   ],
+   "status_of_gt7": {
+    "stopped-lb>8": 314
+   },
+   "1-4-11-12-16-17": {
+    "in_reps": true,
+    "in_gt7": true,
+    "cg_lb": 12.5,
+    "in_dead27": false,
+    "certified_W_empty": false
+   }
+  },
+  "five_untested": {
+   "n_jobs": 1928,
+   "n_dead5": 1923,
+   "dead5_distinct": 1923,
+   "dead5_subset_of_jobs": true,
+   "dead5_certified": 1923,
+   "dead5_not_certified": [],
+   "non_dead_jobs": [
+    [
+     "e57",
+     [
+      0,
+      1,
+      10,
+      12,
+      14
+     ],
+     false
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      12,
+      13
+     ],
+     false
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      12,
+      14
+     ],
+     false
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      12,
+      16
+     ],
+     false
+    ],
+    [
+     "e57",
+     [
+      1,
+      10,
+      13,
+      16,
+      19
+     ],
+     false
+    ]
+   ]
+  },
+  "near5": {
+   "n": 1642,
+   "distinct": 1642,
+   "by_lib": {
+    "e57": 12,
+    "u12": 17,
+    "gauss2": 73,
+    "real2": 1540
+   },
+   "certified": 1637,
+   "not_certified": [
+    [
+     "e57",
+     [
+      0,
+      10,
+      13,
+      18,
+      21
+     ],
+     9.0
+    ],
+    [
+     "u12",
+     [
+      0,
+      19,
+      25,
+      47,
+      53
+     ],
+     9.0
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      16,
+      21
+     ],
+     15.0
+    ],
+    [
+     "u12",
+     [
+      0,
+      19,
+      21,
+      43,
+      53
+     ],
+     15.0
+    ],
+    [
+     "real2",
+     [
+      0,
+      22,
+      23,
+      24,
+      25
+     ],
+     10.5
+    ]
+   ],
+   "cg_values_of_certified": {
+    "min": 12.5,
+    "max": 35.0,
+    "n_None": 0,
+    "hist_low": [
+     [
+      12.5,
+      3
+     ],
+     [
+      13.0,
+      7
+     ],
+     [
+      13.666666666666666,
+      1
+     ],
+     [
+      14.0,
+      27
+     ],
+     [
+      14.333333333333332,
+      1
+     ],
+     [
+      14.5,
+      8
+     ]
+    ]
+   },
+   "overlap_with_untested_jobs": 0
+  },
+  "five_total": {
+   "n": 3570,
+   "certified": 3560,
+   "not_certified": [
+    [
+     "e57",
+     [
+      0,
+      1,
+      10,
+      12,
+      14
+     ]
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      12,
+      13
+     ]
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      12,
+      14
+     ]
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      12,
+      16
+     ]
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      11,
+      16,
+      21
+     ]
+    ],
+    [
+     "e57",
+     [
+      0,
+      10,
+      13,
+      18,
+      21
+     ]
+    ],
+    [
+     "e57",
+     [
+      1,
+      10,
+      13,
+      16,
+      19
+     ]
+    ],
+    [
+     "real2",
+     [
+      0,
+      22,
+      23,
+      24,
+      25
+     ]
+    ],
+    [
+     "u12",
+     [
+      0,
+      19,
+      21,
+      43,
+      53
+     ]
+    ],
+    [
+     "u12",
+     [
+      0,
+      19,
+      25,
+      47,
+      53
+     ]
+    ]
+   ]
+  }
+ },
+ "counterexample_dead_at_I_but_W_nonempty": {
+  "config": [
+   "e57",
+   [
+    1,
+    4,
+    11,
+    12,
+    16,
+    17
+   ]
+  ],
+  "round_one_status": "dead at G = I: 8 unexcludable words, exact Q(omega) certificates by round-one skeptic C2/C8-logic (attack/verify/C2/C8-logic/out/dead_cert_qw_e57_1-4-11-12-16-17.json); listed by C2 among the 314 orbits with bound > 7 (cg lb 12.5); not in C2 dead_list.txt",
+  "dead_at_I_exact_recheck_here": {
+   "n_words_tested": 729,
+   "n_dead_words_exact": 8,
+   "words": [
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     0,
+     0,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     2,
+     0,
+     2,
+     2
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     2,
+     1,
+     2
+    ]
+   ]
+  },
+  "W_nonempty_numerical_here": {
+   "max_lambda_min_over_W": 0.2435193481335696,
+   "max_lambda_min_status": "optimal",
+   "points": [
+    {
+     "diag": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "status": "optimal_inaccurate",
+     "max_resid": 0.03990333232206977
+    },
+    {
+     "diag": [
+      0.2435243524352435,
+      0.3782378237823782,
+      0.3782378237823782
+     ],
+     "status": "optimal_inaccurate",
+     "max_resid": 2.018277943613896e-06
+    },
+    {
+     "diag": [
+      0.235,
+      0.3825,
+      0.3825
+     ],
+     "status": "optimal",
+     "max_resid": 8.49029586386924e-08
+    },
+    {
+     "diag": [
+      0.225,
+      0.3875,
+      0.3875
+     ],
+     "status": "optimal",
+     "max_resid": 3.7892314056817653e-08
+    },
+    {
+     "diag": [
+      0.2,
+      0.4,
+      0.4
+     ],
+     "status": "optimal_inaccurate",
+     "max_resid": 0.019157286960125926
+    }
+   ]
+  },
+  "in_track_N_wcerts": false
+ },
+ "W_shape_numerical": {
+  "wshape_e57_0-1-10-12-14_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.3333333336537729,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 3.4039610928916807e-09,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-1-10-12-14_SCS_eps1e-6.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   "solver": "SCS",
+   "max_lambda_min": 0.3333332730517709,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 1.6403515918829926e-07,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-10-11-12-13_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.33333333329875675,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 1.0450097332016127e-08,
+   "statuses": [
+    "optimal",
+    "optimal_inaccurate"
+   ]
+  },
+  "wshape_e57_0-10-11-12-13_SCS_eps1e-6.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   "solver": "SCS",
+   "max_lambda_min": 0.3333333333921062,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 3.8892340562235555e-06,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-10-11-12-14_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.33333333257709263,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 2.1992835600521985e-08,
+   "statuses": [
+    "optimal",
+    "optimal_inaccurate"
+   ]
+  },
+  "wshape_e57_0-10-11-12-14_SCS_eps1e-6.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   "solver": "SCS",
+   "max_lambda_min": 0.3333333306600389,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 1.307426745867271e-07,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-10-11-12-16_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.3333333295616596,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 0.062746061478886,
+   "statuses": [
+    "optimal",
+    "optimal_inaccurate"
+   ]
+  },
+  "wshape_e57_1-10-13-16-19_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    1,
+    10,
+    13,
+    16,
+    19
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.3333333329056671,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 2.708271926165552e-08,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_1-10-13-16-19_SCS_eps1e-6.json": {
+   "lib": "e57",
+   "idx": [
+    1,
+    10,
+    13,
+    16,
+    19
+   ],
+   "solver": "SCS",
+   "max_lambda_min": 0.33333333065430587,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 3.969824487656588e-07,
+   "statuses": [
+    "optimal"
+   ]
+  }
+ },
+ "covers_at_I_round_one_code_numerical": [
+  {
+   "lib": "e57",
+   "idx": [
+    1,
+    10,
+    13,
+    16,
+    19
+   ],
+   "round_one_cg_value": 23.0,
+   "complete": true,
+   "time": 17.6
+  }
+ ],
+ "covers_at_I_round_one_code_failed": [
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   "claimed": 12,
+   "result": "round one's column_generation raised RuntimeError('node limit') (2,000,000 nodes) in its first pricing round; not reproduced here",
+   "log": "cg_round_one_0-1-10-12-14_nodelimit.log"
+  }
+ ],
+ "cg_round_one_code_at_points_of_W_0-10-11-12-16_sampled": {
+  "lib": "e57",
+  "idx": [
+   0,
+   10,
+   11,
+   12,
+   16
+  ],
+  "points": [
+   {
+    "point": "I",
+    "eig": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "cg_value": 21.0,
+    "complete": true,
+    "time": 5.6
+   },
+   {
+    "point": "gm6:+1 (support -0.0000), 0.9*ext+0.1*I/3",
+    "eig": [
+     0.3333333213372419,
+     0.33333333856959135,
+     0.3333333400931666
+    ],
+    "cg_value": 21.0,
+    "complete": true,
+    "time": 5.8
+   },
+   {
+    "point": "gm6:-1 (support 0.0627), 0.9*ext+0.1*I/3",
+    "eig": [
+     0.29568569659384863,
+     0.35215715148119886,
+     0.3521571519249524
+    ],
+    "cg_value": 21.0,
+    "complete": true,
+    "time": 5.2
+   },
+   {
+    "point": "gm7:+1 (support -0.0000), 0.9*ext+0.1*I/3",
+    "eig": [
+     0.33333333013273864,
+     0.3333333347753134,
+     0.3333333350919479
+    ],
+    "cg_value": 21.0,
+    "complete": true,
+    "time": 6.2
+   },
+   {
+    "point": "gm7:-1 (support 0.0362), 0.9*ext+0.1*I/3",
+    "eig": [
+     0.29568570793958154,
+     0.35215714507005624,
+     0.35215714699036255
+    ],
+    "cg_value": 21.0,
+    "complete": true,
+    "time": 5.2
+   },
+   {
+    "point": "gm0:+1 (support 0.0000), 0.9*ext+0.1*I/3",
+    "eig": [
+     0.3154249485607821,
+     0.3422875251815971,
+     0.34228752625762043
+    ],
+    "cg_value": 21.0,
+    "complete": true,
+    "time": 5.3
+   }
+  ]
+ },
+ "gauss2_1-9-23-37-39_numerical": {
+  "lib": "gauss2",
+  "idx": [
+   1,
+   9,
+   23,
+   37,
+   39
+  ],
+  "solver": "CLARABEL",
+  "nwords": 243,
+  "points": [
+   {
+    "diag": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "status": "optimal_inaccurate",
+    "max_resid": 0.1725638811363023
+   }
+  ],
+  "max_lambda_min": {
+   "status": "infeasible",
+   "value": null,
+   "G": null
+  },
+  "time_s": 13.889157056808472
+ },
+ "robust_bound_0-10-11-12-16_pairwise_numerical": {
+  "lib": "e57",
+  "idx": [
+   0,
+   10,
+   11,
+   12,
+   16
+  ],
+  "n_words": 243,
+  "n_special_lines": 63,
+  "round_one_cg_at_I": [
+   21.0,
+   true,
+   25
+  ],
+  "candidate_set_size": 21,
+  "pair_sdps": 545,
+  "lazy_rounds": [
+   [
+    21,
+    1
+   ],
+   [
+    21,
+    3
+   ],
+   [
+    21,
+    3
+   ],
+   [
+    21,
+    3
+   ],
+   [
+    21,
+    3
+   ],
+   [
+    21,
+    0
+   ]
+  ],
+  "sdp_status_counts": {
+   "infeasible": 532,
+   "optimal": 13
+  },
+  "co_excludable_pairs_on_box": [],
+  "final_pairwise_non_co_excludable_set_size": 21,
+  "words": [
+   [
+    0,
+    0,
+    2,
+    2,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    2,
+    2,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    0,
+    2
+   ],
+   [
+    1,
+    2,
+    2,
+    0,
+    2
+   ],
+   [
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   [
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    2,
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    2,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    1,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    2,
+    0,
+    0,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    0,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "time_s": 15.899189949035645,
+  "meaning": "numerical: every Bob setting at every G in the outer box of W (hence in W) excludes at most one of these words, so the fractional cover is >= their number at every state"
+ },
+ "nonempty_W_for_the_35_uncertified_of_314_numerical": [
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    14
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333334516258,
+   "time": 24.2
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    10,
+    12,
+    14
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333341179155,
+   "time": 24.4
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    14
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333331453515,
+   "time": 23.8
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    13
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333332522297,
+   "time": 23.7
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    16,
+    21
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333286497685,
+   "time": 23.7
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    16
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333114249336,
+   "time": 23.8
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14,
+    16
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333320364594,
+   "time": 24.8
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    16,
+    18
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333312185569,
+   "time": 24.9
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    13,
+    16,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333307439378,
+   "time": 24.0
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    16,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333332689075224,
+   "time": 24.2
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    13,
+    18,
+    21
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333291549255,
+   "time": 24.7
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333245483837,
+   "time": 25.1
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13,
+    16
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333333008639,
+   "time": 24.6
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13,
+    18
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.333333332963052,
+   "time": 24.3
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14,
+    16
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333332889235295,
+   "time": 24.8
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14,
+    17
+   ],
+   "status": "optimal_inaccurate",
+   "max_lambda_min": 0.33333333323370445,
+   "time": 25.1
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16,
+    17
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333314601484,
+   "time": 22.1
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333332662733,
+   "time": 22.0
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    13,
+    16,
+    19
+   ],
+   "status": "optimal_inaccurate",
+   "max_lambda_min": 0.3333333304389608,
+   "time": 24.1
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    13,
+    18,
+    21
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333331590151,
+   "time": 24.0
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    12,
+    14
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333336603914,
+   "time": 23.9
+  },
+  {
+   "idx": [
+    1,
+    2,
+    10,
+    13,
+    16,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333330568705,
+   "time": 24.2
+  },
+  {
+   "idx": [
+    1,
+    4,
+    8,
+    10,
+    12,
+    14
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333338137472,
+   "time": 21.9
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333308497296,
+   "time": 22.1
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    18,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333215493716,
+   "time": 24.0
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    15,
+    18
+   ],
+   "status": "optimal_inaccurate",
+   "max_lambda_min": 0.33333332770867746,
+   "time": 24.3
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "status": "optimal_inaccurate",
+   "max_lambda_min": 0.33333333439854923,
+   "time": 24.3
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333332995696,
+   "time": 24.0
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    13,
+    18,
+    21
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333333332256365,
+   "time": 21.1
+  },
+  {
+   "idx": [
+    1,
+    4,
+    11,
+    12,
+    16,
+    17
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.24351934907140604,
+   "time": 21.5
+  },
+  {
+   "idx": [
+    1,
+    4,
+    11,
+    12,
+    19,
+    20
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333300121534,
+   "time": 23.4
+  },
+  {
+   "idx": [
+    1,
+    4,
+    11,
+    14,
+    16,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333332576364,
+   "time": 23.3
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    13,
+    16,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333320534163,
+   "time": 24.3
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    13,
+    17,
+    20
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.3333333335710204,
+   "time": 24.5
+  },
+  {
+   "idx": [
+    1,
+    10,
+    12,
+    14,
+    16,
+    19
+   ],
+   "status": "optimal",
+   "max_lambda_min": 0.33333332555338935,
+   "time": 21.7
+  }
+ ],
+ "not_checked": [
+  "covers 19 and 12 for [0,10,11,12,13], [0,10,11,12,14] were not re-run here (already reproduced by round one SCS and by track N with round one code)",
+  "cover 12 for [0,1,10,12,14]: round one code hit its node limit; not reproduced",
+  "no exact certificate of W-nonemptiness for e57 [1,4,11,12,16,17] (numerical only)"
+ ],
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "reason": "first sentence holds for C2 dead lists (1,923 + 27) but not for every configuration round one found dead at G = I: e57 [1,4,11,12,16,17] is dead at I (exact) with nonempty W (numerical)"
+ }
+}

@@ -1,0 +1,369 @@
+{
+  "n_certs": 12,
+  "total_bytes": 10761,
+  "total_single_edge_drops_rejected": 262,
+  "total_single_edge_drops_tested": 262,
+  "pairwise_isomorphic_pairs": [],
+  "n_proofs_scanned": 22,
+  "referenced_core_ids": [
+    "r6_dsos_01_13v_22e",
+    "r6_dsos_02_13v_22e",
+    "r6_dsos_04_13v_22e",
+    "r6_dsos_05_12v_20e"
+  ],
+  "total_lrat_core_refs": 837,
+  "ref_counts_by_core": {
+    "r6_dsos_01_13v_22e": 157,
+    "r6_dsos_02_13v_22e": 374,
+    "r6_dsos_04_13v_22e": 231,
+    "r6_dsos_05_12v_20e": 75
+  },
+  "ref_by_proof": {
+    "onb_k12_R19_D2.lrat.gz": {
+      "r6_dsos_01_13v_22e": 57,
+      "r6_dsos_02_13v_22e": 87,
+      "r6_dsos_04_13v_22e": 56
+    },
+    "onb_k12_R19_D3.lrat.gz": {
+      "r6_dsos_02_13v_22e": 27,
+      "r6_dsos_04_13v_22e": 24,
+      "r6_dsos_05_12v_20e": 35
+    },
+    "onb_k13_R20_D2.lrat.gz": {
+      "r6_dsos_01_13v_22e": 66,
+      "r6_dsos_02_13v_22e": 96,
+      "r6_dsos_04_13v_22e": 78
+    },
+    "onb_k13_R20_D3.lrat.gz": {
+      "r6_dsos_01_13v_22e": 34,
+      "r6_dsos_02_13v_22e": 164,
+      "r6_dsos_04_13v_22e": 73,
+      "r6_dsos_05_12v_20e": 40
+    }
+  },
+  "positive_control_graphs": {
+    "E57": {
+      "vertices": 57,
+      "edges": 174
+    },
+    "Peres_33": {
+      "vertices": 33,
+      "edges": 72
+    },
+    "Conway_Kochen_31": {
+      "vertices": 31,
+      "edges": 71
+    },
+    "real2_49": {
+      "vertices": 49,
+      "edges": 138
+    },
+    "onb_k11_R18": {
+      "vertices": 18,
+      "edges": 33
+    },
+    "onb_k13_R21": {
+      "vertices": 21,
+      "edges": 39
+    }
+  },
+  "r5_pure_dual_regression": [
+    {
+      "file": "round5/proj13/certs/r5_onb_pack_mlp_15v_27e.json",
+      "method": "M_lp",
+      "R": 15,
+      "n_edges": 27,
+      "spd_blocks": 0,
+      "valid_passes": true,
+      "explicit_Z_M_None_raises_CertError": true,
+      "error_msg": "Z_M: explicit None is forbidden (omit key when unused)"
+    },
+    {
+      "file": "round5/proj13/certs/r5_onb_pack_mlp_16v_28e.json",
+      "method": "M_lp",
+      "R": 16,
+      "n_edges": 28,
+      "spd_blocks": 0,
+      "valid_passes": true,
+      "explicit_Z_M_None_raises_CertError": true,
+      "error_msg": "Z_M: explicit None is forbidden (omit key when unused)"
+    },
+    {
+      "file": "round5/proj13/certs/r5_onb_pack_regamma_sdp_17v_33e.json",
+      "method": "regamma_sdp",
+      "R": 17,
+      "n_edges": 33,
+      "spd_blocks": 1,
+      "valid_passes": true,
+      "explicit_Z_M_None_raises_CertError": true,
+      "error_msg": "Z_M: explicit None is forbidden (omit key when unused)"
+    }
+  ],
+  "certs": [
+    {
+      "core_id": "r6_dsos_01_13v_22e",
+      "filename": "r6_dsos_01_13v_22e.json",
+      "bytes": 789,
+      "R": 13,
+      "n_edges": 22,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 3,
+      "edge_drops_rejected": 22,
+      "edge_drops_tested": 22,
+      "lrat_lemma_refs_total": 157,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_02_13v_22e",
+      "filename": "r6_dsos_02_13v_22e.json",
+      "bytes": 809,
+      "R": 13,
+      "n_edges": 22,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 5,
+      "edge_drops_rejected": 22,
+      "edge_drops_tested": 22,
+      "lrat_lemma_refs_total": 374,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_03_13v_22e",
+      "filename": "r6_dsos_03_13v_22e.json",
+      "bytes": 845,
+      "R": 13,
+      "n_edges": 22,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 11,
+      "edge_drops_rejected": 22,
+      "edge_drops_tested": 22,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_04_13v_22e",
+      "filename": "r6_dsos_04_13v_22e.json",
+      "bytes": 824,
+      "R": 13,
+      "n_edges": 22,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 1,
+      "edge_drops_rejected": 22,
+      "edge_drops_tested": 22,
+      "lrat_lemma_refs_total": 231,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_05_12v_20e",
+      "filename": "r6_dsos_05_12v_20e.json",
+      "bytes": 779,
+      "R": 12,
+      "n_edges": 20,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 6,
+      "edge_drops_rejected": 20,
+      "edge_drops_tested": 20,
+      "lrat_lemma_refs_total": 75,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_06_14v_24e",
+      "filename": "r6_dsos_06_14v_24e.json",
+      "bytes": 1064,
+      "R": 14,
+      "n_edges": 24,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 16,
+      "edge_drops_rejected": 24,
+      "edge_drops_tested": 24,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_07_12v_20e",
+      "filename": "r6_dsos_07_12v_20e.json",
+      "bytes": 931,
+      "R": 12,
+      "n_edges": 20,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 10,
+      "edge_drops_rejected": 20,
+      "edge_drops_tested": 20,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_08_12v_20e",
+      "filename": "r6_dsos_08_12v_20e.json",
+      "bytes": 861,
+      "R": 12,
+      "n_edges": 20,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 16,
+      "edge_drops_rejected": 20,
+      "edge_drops_tested": 20,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_09_12v_20e",
+      "filename": "r6_dsos_09_12v_20e.json",
+      "bytes": 976,
+      "R": 12,
+      "n_edges": 20,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 12,
+      "edge_drops_rejected": 20,
+      "edge_drops_tested": 20,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_10_13v_22e",
+      "filename": "r6_dsos_10_13v_22e.json",
+      "bytes": 1018,
+      "R": 13,
+      "n_edges": 22,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 10,
+      "edge_drops_rejected": 22,
+      "edge_drops_tested": 22,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_11_14v_24e",
+      "filename": "r6_dsos_11_14v_24e.json",
+      "bytes": 918,
+      "R": 14,
+      "n_edges": 24,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 9,
+      "edge_drops_rejected": 24,
+      "edge_drops_tested": 24,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    },
+    {
+      "core_id": "r6_dsos_12_14v_24e",
+      "filename": "r6_dsos_12_14v_24e.json",
+      "bytes": 947,
+      "R": 14,
+      "n_edges": 24,
+      "method": "distinct_sos",
+      "n_vars": 2,
+      "n_cons": 1,
+      "rhs_terms": 17,
+      "edge_drops_rejected": 24,
+      "edge_drops_tested": 24,
+      "lrat_lemma_refs_total": 0,
+      "positive_control_embeddings": {
+        "E57": 0,
+        "Peres_33": 0,
+        "Conway_Kochen_31": 0,
+        "real2_49": 0,
+        "onb_k11_R18": 0,
+        "onb_k13_R21": 0
+      }
+    }
+  ],
+  "elapsed_sec": 74.57
+}

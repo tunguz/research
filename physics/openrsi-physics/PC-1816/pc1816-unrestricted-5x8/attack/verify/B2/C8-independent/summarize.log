@@ -1,0 +1,40 @@
+{
+ "lm_S7_64starts": {
+  "cores_tested": 25,
+  "cores_realizable": 0,
+  "least_residual2": 2.011276423565015e-16,
+  "argmin_core": 23
+ },
+ "trf_S7_24starts": {
+  "cores_tested": 25,
+  "cores_realizable": 0,
+  "least_residual2": 1.3029071658589571e-15
+ },
+ "drops": {
+  "total": 225,
+  "unrealized_lm_64starts": 47,
+  "per_core_counts_match_track": true,
+  "trf_rechecked": 47,
+  "trf_realized": [],
+  "unrealized_after_both_methods": 47,
+  "realized_lm_with_cross_overlap_gt_0.999": 122
+ },
+ "lm_scan_16starts": {
+  "S_values": [
+   5.0,
+   7.0,
+   9.0,
+   11.0
+  ],
+  "cores": 25,
+  "monotone_nonincreasing_in_S": 19,
+  "residual_falls_100x_from_first_to_last_S": 24,
+  "realizable_at_some_S": [
+   [
+    23,
+    9.0
+   ]
+  ],
+  "l_at_bound_fraction": 0.76
+ }
+}

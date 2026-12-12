@@ -1,0 +1,3578 @@
+{
+ "summary": {
+  "records_sampled": 12,
+  "tests": 180,
+  "gross_mutants": 132,
+  "gross_mutants_accepted": 2,
+  "inside_twins_and_genuine": 48,
+  "inside_twins_and_genuine_rejected": 0,
+  "mismatches": [
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     14
+    ],
+    "pair": 6,
+    "mutation": "change a multiplier word",
+    "expect_accept": false,
+    "accepted": true,
+    "why": null,
+    "mA": 9.99624999997728e-07,
+    "mB": 1e-06,
+    "lam": 0.0459923405287327
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     12,
+     16,
+     18
+    ],
+    "pair": 9,
+    "mutation": "change a multiplier word",
+    "expect_accept": false,
+    "accepted": true,
+    "why": null,
+    "mA": 1.0005000000978814e-06,
+    "mB": 9.998219031101307e-07,
+    "lam": 0.28139550486814924
+   }
+  ],
+  "reasons": [
+   [
+    "A: H0 - (min+eps) I",
+    "ValueError: H0 negative on a common perpendicular"
+   ],
+   [
+    "A: H0 - (min+eps) I",
+    "ValueError: H0 not PSD on a shared plane"
+   ],
+   [
+    "B: H_w - (min+eps) I",
+    "ValueError: multiplier not PSD on a plane of its word"
+   ],
+   [
+    "C: H0 + lam(1+1e-4) I",
+    "ValueError: -(H0 + sum H_w) not positive definite"
+   ],
+   [
+    "H0 - 10 I",
+    "ValueError: H0 negative on a common perpendicular"
+   ],
+   [
+    "H0 - 10 I",
+    "ValueError: H0 not PSD on a shared plane"
+   ],
+   [
+    "break Hermiticity of H0",
+    "ValueError: not Hermitian"
+   ],
+   [
+    "change a multiplier word",
+    "ValueError: multiplier not PSD on a plane of its word"
+   ],
+   [
+    "drop all multipliers",
+    "ValueError: -(H0 + sum H_w) not positive definite"
+   ],
+   [
+    "duplicate clique word",
+    "ValueError: clique is not 7 distinct valid words"
+   ],
+   [
+    "negate H0",
+    "ValueError: H0 negative on a common perpendicular"
+   ],
+   [
+    "negate H0",
+    "ValueError: H0 not PSD on a shared plane"
+   ],
+   [
+    "other configuration",
+    "ValueError: H0 negative on a common perpendicular"
+   ],
+   [
+    "other configuration",
+    "ValueError: H0 not PSD on a shared plane"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (0, 0, 2, 1, 1, 2, 1) (1, 0, 1, 0, 0, 1, 0)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (0, 1, 1, 0, 0, 1, 0) (2, 1, 1, 0, 0, 2, 0)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (0, 1, 1, 0, 1, 1, 0) (1, 2, 0, 2, 2, 2, 1)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (0, 2, 1, 1, 1, 1, 1) (1, 2, 0, 2, 2, 2, 1)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (1, 0, 1, 0, 1, 2, 0) (0, 0, 1, 0, 1, 1, 0)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (2, 0, 0, 0, 0, 2, 2) (0, 1, 2, 1, 1, 1, 0)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (2, 0, 0, 1, 1, 0, 2) (0, 1, 1, 0, 0, 2, 0)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (2, 0, 1, 1, 0, 0, 0) (1, 0, 0, 0, 0, 0, 0)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (2, 1, 0, 0, 0, 0, 0) (0, 0, 1, 0, 1, 0, 1)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (2, 1, 1, 0, 0, 0, 0) (0, 0, 0, 2, 2, 2, 2)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (2, 1, 1, 0, 0, 0, 0) (2, 2, 1, 1, 2, 1, 1)"
+   ],
+   [
+    "replace a clique word",
+    "ValueError: missing certificate for pair (2, 2, 2, 1, 0, 0, 1) (1, 0, 0, 0, 0, 0, 1)"
+   ]
+  ]
+ },
+ "log": [
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (0, 1, 1, 0, 0, 1, 0) (2, 1, 1, 0, 0, 2, 0)",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    13,
+    15
+   ],
+   "pair": 10,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999999318743e-07,
+   "mB": 9.995884364648459e-07,
+   "lam": 0.06708212409678804
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (2, 1, 1, 0, 0, 0, 0) (0, 0, 0, 2, 2, 2, 2)",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "pair": 17,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994659635411607e-07,
+   "mB": 9.994999999942507e-07,
+   "lam": 0.025926790311661837
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (0, 2, 1, 1, 1, 1, 1) (1, 2, 0, 2, 2, 2, 1)",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 7,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.997907037360155e-07,
+   "mB": 9.99701741233534e-07,
+   "lam": 0.19574449878568012
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (0, 1, 1, 0, 1, 1, 0) (1, 2, 0, 2, 2, 2, 1)",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 6,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99624999997728e-07,
+   "mB": 1e-06,
+   "lam": 0.0459923405287327
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (2, 0, 0, 1, 1, 0, 2) (0, 1, 1, 0, 0, 2, 0)",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    10,
+    11,
+    12,
+    13,
+    16,
+    19
+   ],
+   "pair": 4,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995374943338068e-07,
+   "mB": 9.995027713001227e-07,
+   "lam": 0.06085826234668807
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (2, 0, 0, 0, 0, 2, 2) (0, 1, 2, 1, 1, 1, 0)",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    19,
+    21
+   ],
+   "pair": 7,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99552306000296e-07,
+   "mB": 9.998686234178237e-07,
+   "lam": 0.11509942489956805
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (2, 2, 2, 1, 0, 0, 1) (1, 0, 0, 0, 0, 0, 1)",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "pair": 20,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99499999820852e-07,
+   "mB": 9.995769394363522e-07,
+   "lam": 0.006244035702858465
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (1, 0, 1, 0, 1, 2, 0) (0, 0, 1, 0, 1, 1, 0)",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    19,
+    21
+   ],
+   "pair": 15,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.994999997653409e-07,
+   "mB": 9.996667538032608e-07,
+   "lam": 0.11980571001413226
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (2, 1, 0, 0, 0, 0, 0) (0, 0, 1, 0, 1, 0, 1)",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    10,
+    12,
+    17,
+    19
+   ],
+   "pair": 4,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99666666612331e-07,
+   "mB": 9.999122833124011e-07,
+   "lam": 0.20864228148249725
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": true,
+   "why": null,
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (2, 1, 1, 0, 0, 0, 0) (2, 2, 1, 1, 2, 1, 1)",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    12,
+    16,
+    18
+   ],
+   "pair": 9,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 1.0005000000978814e-06,
+   "mB": 9.998219031101307e-07,
+   "lam": 0.28139550486814924
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 not PSD on a shared plane",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (0, 0, 2, 1, 1, 2, 1) (1, 0, 1, 0, 0, 1, 0)",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    15,
+    19
+   ],
+   "pair": 20,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.99847051791128e-07,
+   "mB": 1.0000157419220722e-06,
+   "lam": 0.12492784145728686
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "genuine",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "negate H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "H0 - 10 I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "drop all multipliers",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "change a multiplier word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "break Hermiticity of H0",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: not Hermitian",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "other configuration",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "duplicate clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: clique is not 7 distinct valid words",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "replace a clique word",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: missing certificate for pair (2, 0, 1, 1, 0, 0, 0) (1, 0, 0, 0, 0, 0, 0)",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "A: H0 - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: H0 negative on a common perpendicular",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "A: H0 - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "B: H_w - (min+eps) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: multiplier not PSD on a plane of its word",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "B: H_w - (min-eps) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "C: H0 + lam(1+1e-4) I",
+   "expect_accept": false,
+   "accepted": false,
+   "why": "ValueError: -(H0 + sum H_w) not positive definite",
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    12,
+    13,
+    19
+   ],
+   "pair": 20,
+   "mutation": "C: H0 + lam(1-1e-4) I [inside]",
+   "expect_accept": true,
+   "accepted": true,
+   "why": null,
+   "mA": 9.995378956879196e-07,
+   "mB": 9.994890168006512e-07,
+   "lam": 0.1274893706385314
+  }
+ ]
+}

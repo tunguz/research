@@ -1,0 +1,714 @@
+{
+ "claim_id": "N5",
+ "auditor_lens": "logic / line-by-line",
+ "labels": "all results NUMERICAL (floating point LP/SOCP/SDP) unless stated",
+ "A_robust_rerun": {
+  "e57_0-10-13-18-21": {
+   "robust_lb_all_W": 9.0,
+   "cover_seed_point": 9.0,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 0,
+   "time": 19.4,
+   "final_iter": {
+    "lp": 9.0,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 9.0,
+    "best_lb": 9.0,
+    "nodes": 9,
+    "nwords_Wpp": 75,
+    "nlincuts": 0,
+    "ncuts": 8,
+    "t": 19.4
+   },
+   "iters": 46,
+   "track_evidence_value": 9.0,
+   "track_evidence_iters": 46
+  },
+  "real2_0-22-23-24-25": {
+   "robust_lb_all_W": 10.5,
+   "cover_seed_point": 10.5,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 0,
+   "time": 10.4,
+   "final_iter": {
+    "lp": 10.5,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 10.5,
+    "best_lb": 10.5,
+    "nodes": 24,
+    "nwords_Wpp": 40,
+    "nlincuts": 0,
+    "ncuts": 0,
+    "t": 10.4
+   },
+   "iters": 34,
+   "track_evidence_value": 10.5,
+   "track_evidence_iters": 34
+  },
+  "e57_0-10-13-18-21_sym": {
+   "robust_lb_all_W": 9.0,
+   "cover_seed_point": 9.0,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 144,
+   "time": 4.6,
+   "final_iter": {
+    "lp": 9.0,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 9.0,
+    "best_lb": 9.0,
+    "nodes": 9,
+    "nwords_Wpp": 72,
+    "nlincuts": 0,
+    "ncuts": 3,
+    "t": 4.6
+   },
+   "iters": 6
+  },
+  "real2_0-22-23-24-25_sym": {
+   "robust_lb_all_W": 10.5,
+   "cover_seed_point": 10.5,
+   "cover_seed_point_complete": true,
+   "n_symmetries": 24,
+   "time": 2.8,
+   "final_iter": {
+    "lp": 10.5,
+    "best": 1.0,
+    "U": 1.0,
+    "exact": true,
+    "lb": 10.5,
+    "best_lb": 10.5,
+    "nodes": 24,
+    "nwords_Wpp": 40,
+    "nlincuts": 0,
+    "ncuts": 0,
+    "t": 2.8
+   },
+   "iters": 3
+  }
+ },
+ "A_independent_exactW_from_scratch_SOC": {
+  "e57_0-10-13-18-21": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   "tag": "e57_0-10-13-18-21",
+   "sum_mu": 9.0,
+   "weights_present": [
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 9,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 36,
+   "statuses": [
+    "PrimalInfeasible"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 9.0,
+   "time": 2.3
+  },
+  "real2_0-22-23-24-25": {
+   "lib": "real2",
+   "idx": [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   "tag": "real2_0-22-23-24-25",
+   "sum_mu": 10.5,
+   "weights_present": [
+    0.5,
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 15,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 153,
+   "statuses": [
+    "PrimalInfeasible",
+    "no generators"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 10.5,
+   "time": 7.0
+  },
+  "e57_0-10-13-18-21_sym": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   "tag": "e57_0-10-13-18-21_sym",
+   "sum_mu": 9.0,
+   "weights_present": [
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 9,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 36,
+   "statuses": [
+    "PrimalInfeasible"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 9.0,
+   "time": 2.2
+  },
+  "real2_0-22-23-24-25_sym": {
+   "lib": "real2",
+   "idx": [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   "tag": "real2_0-22-23-24-25_sym",
+   "sum_mu": 10.5,
+   "weights_present": [
+    0.5,
+    1.0
+   ],
+   "n_lines": 69,
+   "n_distinct_rays": 15,
+   "n_words": 243,
+   "singletons_feasible": 15,
+   "singleton_status": [
+    "Solved"
+   ],
+   "minimal_heavy_sets_tested": 153,
+   "statuses": [
+    "PrimalInfeasible",
+    "no generators"
+   ],
+   "feasible_heavy_sets": [],
+   "max_weight_le_1_confirmed": true,
+   "farley_bound_if_confirmed": 10.5,
+   "time": 6.9
+  }
+ },
+ "A_independent_exactW_round_one_CVXPY": {
+  "e57_0-10-13-18-21": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   "tag": "e57_0-10-13-18-21",
+   "sum_mu": 9.0,
+   "support": [
+    91,
+    60,
+    108,
+    101,
+    131,
+    148,
+    164,
+    201,
+    11
+   ],
+   "weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "n_words": 243,
+   "n_generators": 84,
+   "singletons_feasible": 9,
+   "heavy_pairs_tested": 36,
+   "heavy_pairs_feasible": [],
+   "max_weight": 1.0,
+   "max_T": [
+    91
+   ],
+   "dfs_nodes": 10,
+   "n_cone_solves": 45,
+   "witness_G_eig": [
+    0.3282943697805046,
+    0.3347917269072277,
+    0.3369139033122681
+   ],
+   "farley_bound_exact_W": 9.0,
+   "time": 244.1
+  },
+  "real2_0-22-23-24-25": {
+   "lib": "real2",
+   "idx": [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   "tag": "real2_0-22-23-24-25",
+   "sum_mu": 10.5,
+   "support": [
+    210,
+    48,
+    197,
+    178,
+    98,
+    179,
+    121,
+    153,
+    212,
+    28,
+    162,
+    80,
+    206,
+    105,
+    89
+   ],
+   "weights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "n_words": 243,
+   "n_generators": 84,
+   "singletons_feasible": 15,
+   "heavy_pairs_tested": 69,
+   "heavy_pairs_feasible": [],
+   "max_weight": 1.0,
+   "max_T": [
+    210
+   ],
+   "dfs_nodes": 28,
+   "n_cone_solves": 147,
+   "witness_G_eig": [
+    0.3331967327722166,
+    0.33333182297131825,
+    0.3334714442564651
+   ],
+   "farley_bound_exact_W": 10.5,
+   "time": 756.7
+  }
+ },
+ "A_negative_control": {
+  "e57_0-10-13-18-21": {
+   "columns_tested": [
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 2,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 2,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 2,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 2,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 2,
+     "feasible": true,
+     "status": "Solved"
+    }
+   ],
+   "n_columns_feasible": 12,
+   "n_columns": 12,
+   "random_pairs_feasible": 17,
+   "random_pairs": 20
+  },
+  "real2_0-22-23-24-25": {
+   "columns_tested": [
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 50,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 7,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 5,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 5,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 6,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 3,
+     "feasible": true,
+     "status": "Solved"
+    },
+    {
+     "size": 3,
+     "feasible": true,
+     "status": "Solved"
+    }
+   ],
+   "n_columns_feasible": 12,
+   "n_columns": 12,
+   "random_pairs_feasible": 18,
+   "random_pairs": 20
+  }
+ },
+ "A_identity": {
+  "cabello": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    13,
+    18,
+    21
+   ],
+   "equal_as_ray_sets": true,
+   "equal_after_conjugation": true,
+   "orthonormal": true
+  },
+  "real_analogue": {
+   "lib": "real2",
+   "idx": [
+    0,
+    22,
+    23,
+    24,
+    25
+   ],
+   "equal_as_ray_sets": true,
+   "equal_after_conjugation": true,
+   "orthonormal": true
+  }
+ },
+ "A_support_precision": {
+  "real2_(0, 22, 23, 24, 25)": {
+   "status_tight": [
+    "AlmostSolved",
+    "Solved"
+   ],
+   "max_tight_minus_classify": 2.0505154778999168e-10,
+   "max_scs_minus_tight": 6.071381291987421e-07,
+   "argmax_scs_minus_classify": 6
+  },
+  "e57_(0, 10, 13, 18, 21)": {
+   "status_tight": [
+    "AlmostSolved",
+    "Solved"
+   ],
+   "max_tight_minus_classify": 1.662913529099086e-09,
+   "max_scs_minus_tight": 3.9005361170130204e-08,
+   "argmax_scs_minus_classify": 13
+  }
+ },
+ "B_scs_rerun": {
+  "track": {
+   "n": 97,
+   "agree": 97,
+   "by_class": {
+    "empty": 60,
+    "I3": 14,
+    "larger": 23
+   },
+   "empty_scs_status": [
+    "infeasible"
+   ],
+   "max_abs_diff_vs_clarabel": 7.041021788376481e-07,
+   "agree_at_1e-6_threshold": 37
+  },
+  "fresh": {
+   "n": 30,
+   "agree": 30,
+   "by_class": {
+    "empty": 30,
+    "I3": 0,
+    "larger": 0
+   },
+   "empty_scs_status": [
+    "infeasible"
+   ],
+   "max_abs_diff_vs_clarabel": null,
+   "agree_at_1e-6_threshold": 0
+  },
+  "unresolved": {
+   "n": 1,
+   "agree": 1,
+   "by_class": {
+    "empty": 0,
+    "I3": 1,
+    "larger": 0
+   },
+   "empty_scs_status": [],
+   "max_abs_diff_vs_clarabel": 4.338859935070511e-09,
+   "agree_at_1e-6_threshold": 1
+  }
+ },
+ "C_cg_rerun": [
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   "method": "fastcg",
+   "value": 19.0,
+   "lp_restricted": 19.0,
+   "complete": true,
+   "ncols": 24,
+   "time": 1.7
+  },
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   "method": "round_one_column_generation",
+   "value": 19.0,
+   "complete": true,
+   "time": 53.8
+  },
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   "method": "fastcg",
+   "value": 12.0,
+   "lp_restricted": 12.0,
+   "complete": true,
+   "ncols": 34,
+   "time": 4.1
+  },
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   "method": "round_one_column_generation",
+   "value": 12.0,
+   "complete": true,
+   "time": 148.4
+  },
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   "method": "fastcg",
+   "value": 12.0,
+   "complete": true,
+   "time": 7.9
+  },
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   "method": "round_one_column_generation",
+   "error": "node limit",
+   "time": 104.5
+  }
+ ],
+ "A_box_slack_1e-4": {
+  "e57_0-10-13-18-21": 9.0,
+  "real2_0-22-23-24-25": 10.5
+ },
+ "B_scs_extra_unsampled_nonempty": [
+  {
+   "lib": "e57",
+   "idx": [
+    1,
+    2,
+    10,
+    13,
+    16,
+    19
+   ],
+   "clarabel_W": "I3",
+   "sample": "extra",
+   "n_scs_none": 0,
+   "scs_max_abs_support": 6.280931530542901e-08,
+   "max_diff_vs_clarabel": 6.350746239704186e-08,
+   "max_scs_minus_clarabel": 3.6100646578602905e-08,
+   "agree_1e-3": true,
+   "agree_1e-6": true,
+   "agree": true,
+   "time": 4.1,
+   "clarabel_max_abs_support": 1.5154839538067839e-09
+  },
+  {
+   "lib": "e57",
+   "idx": [
+    1,
+    4,
+    11,
+    12,
+    16,
+    17
+   ],
+   "clarabel_W": "nonempty-without-I",
+   "sample": "extra",
+   "n_scs_none": 0,
+   "scs_max_abs_support": 0.1625000697082368,
+   "max_diff_vs_clarabel": 6.974069932663696e-08,
+   "max_scs_minus_clarabel": 6.974069932663696e-08,
+   "agree_1e-3": true,
+   "agree_1e-6": true,
+   "agree": true,
+   "time": 4.0,
+   "clarabel_max_abs_support": 0.16249999996753747
+  }
+ ],
+ "notes": [
+  "robust_cg evidence JSONs say complete=false although the last pricing round is exact with U=1.0: the stop test best_lb > T+0.05 precedes the completeness test (reporting artifact).",
+  "how-to-check commands with --check write into the track folder (results/check_*.json, logs/); I ran a path-redirected copy (my_robust_cg.py) with the algorithm unchanged.",
+  "evidence files robust_e57_0-10-13-18-21.json / robust_real2_0-22-23-24-25.json come from non-sym runs of an earlier robust_cg.py version; the current code reproduces them exactly (same iteration, cut and word counts).",
+  "SCS cross-check uses the same SOCP data as Clarabel (core.solve_W): it checks the solver, not the formulation; agree criterion threshold 1e-3; solved_inaccurate accepted.",
+  "old-vs-fast CG cross-check shares evaluator.Config, PC.Cone generator masks, seed columns and PC.lp_dual: it checks the cone solver and the pricing, not the generator set.",
+  "consistency with exact answers is one-sided (detects over-estimates only); the robust values equal the exact fractional certificates of the kit (72/8 = 9) and the follow-up (42/4 = 10.5)."
+ ]
+}

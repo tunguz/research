@@ -1,0 +1,395 @@
+configs 224 todo 224
+0 1s real5_1:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+1 6s real7_2:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+2 6s real13_5:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+3 7s real9_3:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 6  
+4 7s real11_4:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 6  
+5 7s real17_8:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+Process SpawnPoolWorker-4:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-1:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-3:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-2:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-f9768r2m', '/mp-a_0r0pkx', '/mp-du82yrko', '/mp-nek0y3r0', '/mp-x5lg8zqa', '/mp-95r6o7m3'}
+  warnings.warn(
+0 6s real15_7:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 9  
+1 6s real13_6:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+2 12s real19_10:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+3 13s real3_0:S5 m 5 tgt 8 projLP 11.0 povmLP 10.5 True up 11 unexc 0  
+4 13s real17_9:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+5 18s real19_11:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 18  
+6 18s real21_12:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+7 18s real21_13:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+8 19s real25_15:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+9 23s real25_16:S5 m 5 tgt 8 projLP 19.0 povmLP None None up None unexc 15  
+10 24s real23_14:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+11 24s real29_19:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+12 25s real27_17:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+13 30s real27_18:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+14 30s real29_20:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+15 31s real31_21:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+16 36s real31_22:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+17 37s real33_23:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+18 37s real33_24:S5 m 5 tgt 8 projLP 22.0 povmLP None None up None unexc 7  
+19 42s real33_25:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+20 42s real37_28:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+21 43s real35_26:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+22 43s real35_27:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+23 48s real37_29:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+24 48s real37_30:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 18  
+25 49s real39_31:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+26 49s real41_34:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+27 54s real39_32:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 13  
+28 54s real39_33:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+29 55s real41_35:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+30 60s real43_37:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+31 61s real41_36:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+32 61s real43_38:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+33 67s real45_40:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 13  
+34 67s real43_39:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+35 67s real45_41:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+36 73s real45_42:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+37 73s real47_43:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+38 73s real47_44:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+39 79s real49_45:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+40 79s real49_46:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 13  
+41 79s real49_47:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+42 85s real51_49:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+43 85s real51_48:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+44 85s real53_52:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+45 85s real51_50:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 13  
+46 91s real51_51:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+47 91s real53_53:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+48 91s real53_54:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 17  
+49 97s real55_55:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+50 97s real55_57:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+51 97s real55_56:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 13  
+52 102s real57_58:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+53 102s real57_59:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+54 102s real57_60:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+55 108s real59_63:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+56 108s real57_61:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+57 108s real57_62:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 6  
+58 108s real61_66:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+59 113s real59_64:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+60 114s real61_67:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+61 114s real59_65:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 6  
+62 118s real61_68:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+63 119s real61_69:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 18  
+64 119s real63_70:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+65 124s real63_71:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 14  
+66 124s real65_74:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+67 124s real65_75:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+68 124s real63_72:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+69 124s real63_73:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+70 129s real65_76:S5 m 5 tgt 8 projLP 19.0 povmLP None None up None unexc 10  
+71 129s real65_77:S5 m 5 tgt 8 projLP 19.0 povmLP None None up None unexc 6  
+72 130s real65_78:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+73 134s real67_79:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+74 135s real67_80:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+75 136s real67_81:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 13  
+76 141s real69_83:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+77 141s real67_82:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+78 142s real69_84:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+79 147s real69_85:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 16  
+80 147s real69_86:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+81 148s real71_87:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+82 148s real73_90:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+83 153s real71_88:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+84 153s real71_89:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+85 154s real73_91:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+86 159s real73_92:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+87 159s real73_93:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+88 160s real73_94:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+89 165s real75_95:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+90 165s real75_96:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+91 166s real75_97:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+92 171s real75_98:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 13  
+93 171s real75_99:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+94 172s real77_100:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+95 177s real77_101:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+96 177s real77_102:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+97 178s real77_103:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 5  
+98 183s real79_104:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+99 183s real79_105:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+100 184s real79_106:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+101 189s real79_107:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+102 189s real81_108:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+103 190s real81_109:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+104 195s real81_110:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+105 195s real81_111:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+106 196s real81_112:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 17  
+107 201s real83_113:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+108 201s real83_114:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+109 201s real85_117:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+110 202s real85_118:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+111 202s real83_115:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+112 207s real85_119:S5 m 5 tgt 8 projLP 19.0 povmLP None None up None unexc 12  
+113 207s real85_120:S5 m 5 tgt 8 projLP 19.0 povmLP None None up None unexc 11  
+114 207s real83_116:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+115 213s real85_121:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+116 213s real85_122:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 9  
+117 213s real87_123:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+118 219s real87_124:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 11  
+119 219s real87_125:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 5  
+120 219s real87_126:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+121 219s real89_128:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+122 224s real87_127:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+123 225s real89_130:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+124 225s real89_129:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+125 230s real89_131:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+126 231s real89_132:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+127 231s real91_133:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+128 236s real91_134:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+129 237s real91_135:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+130 237s real91_136:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+131 242s real91_137:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+132 243s real91_138:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 18  
+133 243s real93_139:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+134 248s real93_140:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+135 249s real93_141:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+136 249s real93_142:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 13  
+137 254s real93_143:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+138 254s real93_144:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+139 255s real95_145:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+140 260s real95_146:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+141 260s real95_147:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+142 261s real97_150:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+143 261s real95_148:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 10  
+144 266s real95_149:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+145 267s real97_151:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+146 267s real97_152:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+147 272s real97_153:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+148 273s real97_154:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+149 273s real97_155:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+150 278s real99_156:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+151 279s real99_157:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+152 279s real99_158:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+153 284s real99_159:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+154 285s real99_160:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+155 285s real101_163:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+156 285s real99_161:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 11  
+157 290s real99_162:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+158 291s real101_164:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 16  
+159 291s real101_165:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+160 296s real101_166:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+161 297s real101_167:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+162 297s real103_168:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+163 302s real103_169:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+164 303s real103_170:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+165 303s real103_171:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+166 308s real103_172:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+167 309s real105_173:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+168 309s real105_174:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+169 314s real105_175:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+170 315s real105_176:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+171 315s real105_177:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+172 320s real105_178:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 10  
+173 321s real105_179:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 5  
+174 321s real105_180:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+175 326s real107_181:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+176 327s real107_182:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+177 327s real107_183:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 7  
+178 328s real109_186:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+179 332s real107_184:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+180 333s real107_185:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+181 334s real109_187:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+182 338s real109_188:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+183 339s real109_189:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+184 340s real109_190:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+185 344s real109_191:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 18  
+186 345s real111_192:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+187 346s real111_193:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 12  
+188 351s real111_194:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+189 352s real111_195:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+190 353s real111_196:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+191 353s real113_199:S5 m 3 tgt 14 projLP None povmLP None None up None unexc 7  
+192 357s real111_197:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 13  
+193 358s real111_198:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+194 359s real113_200:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+195 364s real113_201:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+196 365s real113_202:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+197 366s real113_203:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 8  
+198 371s real113_204:S5 m 5 tgt 8 projLP 20.0 povmLP None None up None unexc 12  
+199 371s real115_205:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+200 372s real115_206:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+201 377s real115_207:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 6  
+202 378s real115_208:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+203 379s real115_209:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+204 384s real115_210:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 16  
+205 384s real117_211:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+206 385s real117_212:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 7  
+207 390s real117_213:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+208 390s real117_214:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+209 392s real117_215:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+210 397s real117_216:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+211 397s real117_217:S5 m 5 tgt 8 projLP 24.0 povmLP None None up None unexc 11  
+212 398s real119_218:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 16  
+213 403s real119_219:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+214 404s real119_220:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+215 405s real119_221:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 9  
+216 410s real119_222:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 15  
+217 410s real119_223:S5 m 5 tgt 8 projLP 27.0 povmLP None None up None unexc 16  

@@ -1,0 +1,928 @@
+{
+ "track": "K (round 2): sharper constant in condition (ii) and new spectral conditions",
+ "labels": {
+  "T1_T6": "exact (proof; algebra checked by symbolic_checks.py)",
+  "sharpness_E_Eprime": "exact (explicit frames, symbolic_checks.py P7)",
+  "meridian_coverings": "exact elementary argument + numerical grid check (test_bounds.py part D)",
+  "bounds_companion": "numerical (test_bounds.py parts A-C)"
+ },
+ "theorems": {
+  "T1": "s1 < m s3  (m=|X|+|Y|; constant 2 -> 1; per-input bound s3/s1 is attained)",
+  "T2": "s1 < 2k s3  (k=|X| or |Y|)",
+  "T3": "2 s1 < m (s1 - s2 + s3)",
+  "T4": "s1 < k (s1 - s2 + s3)",
+  "T5": "s1 (2 s1 + s3) < k (s1 - s2 + s3)(s1 + s2 + s3)   [strongest; with (i): s3/s1 > 2/(4k-1)]",
+  "T6": "s1 (2 s1 + s3) < 2k s3 (s1 + s2 + s3)",
+  "in_G_eigenvalues": "substitute s_i = sqrt(g_i); e.g. 5x8: g3/g1 > 4/361 (round 1: 1/676)"
+ },
+ "proof": [
+  "Setting (A1, verified): pure state, Schmidt amplitudes s1>=s2>=s3>=0, D=diag(s), S=s1+s2, Delta=s1-s2, T=s1+s2+s3. Each input of either party gives (rank-one refinement, u=D^1/2 conj(alpha) for Alice, D^1/2 beta for Bob) a frame {v_i} with sum v_i v_i^dag = D, and p(a,b|x,y) >= |v_b^dag v_a|^2. Picking one refined outcome per input with every Alice-Bob pair of picks non-orthogonal gives a perfect deterministic strategy.",
+  "Step 1 (common ray): for n in S^2 let e(n)=(c(n),0), c(n) the qubit ray with Bloch vector n. For v=(w,gamma): |e^dag v|^2=(p+n.(p h))/2 with p=|w|^2, h the Bloch vector of w, q=|gamma|^2; r(n)=|e^dag v|^2/|v|^2. Since sum_i |e^dag v_i|^2 = e^dag D e = (S+Delta n_z)/2 and sum |v_i|^2 = T, every frame has an outcome with r >= a(n) := (S+Delta n_z)/(2T).",
+  "Step 2 (two-vector lemma): unit x,y with |x.e|^2 >= c and |y.e|^2 > 1-c satisfy |x^dag y| >= |x.e||e.y| - sqrt(1-|x.e|^2) sqrt(1-|e.y|^2) > 0.",
+  "Step 3 (bathtub lemma): if B in S^2 has area A and f(n)=alpha-kappa n.k >= 0 on B (|k|=1, kappa>=0), then int_B f dA >= kappa A^2/(4 pi). Proof: Archimedes gives area{alpha-sigma <= kappa n.k <= alpha} <= 2 pi sigma/kappa, so by the layer-cake formula int_B f = int_0^oo area{n in B: f>sigma} dsigma >= int_0^oo (A-2 pi sigma/kappa)^+ dsigma. Special cases: int_B n_z dA >= A^2/(4pi) for B in H={n_z>=0}, and >= A^2/(4pi)-A for any B. Equality forces B to equal a.e. the band {alpha-kappa A/(2pi) < kappa n.k <= alpha} (the zone {0<=n_z<=A/2pi}, the south cap).",
+  "Step 4 (per-outcome slack, the new ingredient): outcomes with p_i>0 have sum p_i = S, sum p_i h_i = Delta z, sum q_i <= s3 (outcomes with p_i=0 have r=0). For a threshold theta(n) affine in n_z, r_i <= theta iff n.h_i <= tau_i(n) := 2 theta(n)(1+t_i)-1, t_i=q_i/p_i. On the bad set B={n: r_i(n)<=theta(n) for all i} the slacks d_i=tau_i-n.h_i are >= 0 and satisfy the exact identity sum_i p_i d_i(n) = 2 theta(n)(S+sum q_i) - S - Delta n_z <= 2 theta(n) T - S - Delta n_z. (A1 instead bounded sum (p_i n.h_i)^+ <= s3, which loses the factor 2.)",
+  "Step 4a theta=1/2: sum p_i d_i <= s3 - Delta n_z; Step 3 on each d_i: S A^2/(4pi) <= s3 A - Delta int_B n_z. On H: (S+Delta) A/(4pi) <= s3, i.e. mu_H(B)=A/(2pi) <= s3/s1 (sharp: frame E). On S^2: mu_S(B)=A/(4pi) <= (s3+Delta)/(2 s1).",
+  "Step 4b theta=1-S/(2T) on H: budget 2 s3 - Delta n_z, mu_H <= 2 s3/s1. Step 4c theta=1-s2/T on S^2: budget 2 s3 + Delta - Delta n_z, mu_S <= (s1-s2+s3)/s1 (sharp at s1=s2: frame E').",
+  "Step 4d theta(n)=1-a(n): budget exactly 2 s3 - 2 Delta n_z (uses T=S+s3). Now d_i = alpha_i - n.(h_i+beta_i z) with beta_i=Delta(1+t_i)/T>=0; kappa_i=|h_i+beta_i z| >= 1+beta_i h_iz, so sum p_i kappa_i >= S + (Delta/T) sum (p_i+q_i) h_iz >= S - Delta(s3-Delta)/T. Step 3: [S-Delta(s3-Delta)/T] A^2/(4pi) <= 2 s3 A - 2 Delta int_B n_z. On S^2: mu_S <= 2(s3+Delta)/Q, Q = S+2Delta-Delta(s3-Delta)/T = 2 s1(2 s1+s3)/T; on H: mu_H <= 4 s3/Q.",
+  "Step 5 (union bound and selection): rule 4a for all m inputs: if m s3/s1 < 1 some n in H is good for every input (r>1/2), Step 2 with c=1/2. Rules 4b-4d for the k_P inputs of ONE party P, the other party at its automatic threshold a(n) (>= S/(2T) on H, >= s2/T on S^2, exactly a(n) for 4d): if k_P x bound < 1, some n is good for all of P's inputs, the other party picks argmax r >= a(n), Step 2 with c=a(n) gives non-orthogonality. The other party's number of inputs never enters.",
+  "Step 6 (strictness): if k_P x bound = 1 and the bad sets cover, each attains its bound and they are pairwise disjoint a.e. By the equality case of Step 3: hemisphere rules -> every bad set is the same zone {0<=n_z<=b} (for Delta>0 from the n_z bathtub; for Delta=0 the d_i bathtubs force a zone {-tau_- <= n.h <= tau_+} inside H, i.e. h=z and tau_-=0, which for the asymmetric rule is impossible because tau_->0); sphere rules -> every bad set is the same south cap (Delta>0) or, for Delta=0, a zone containing a great circle in its closure (in its interior for the asymmetric rules, where tau_+-  >= s3/T > 0). Identical sets of positive measure overlap; zones with great circles in their interiors overlap pairwise; among three zones with great circles in their closures two overlap. Contradiction for k_P>=2 (asymmetric rules) and m>=3 (theta=1/2); every pseudo-telepathy game has |X|,|Y|>=2.",
+  "Conclusions, for every pseudo-telepathy game (k = |X| or k = |Y|, so also k=min(|X|,|Y|); m=|X|+|Y|): (T1) s1 < m s3 [4a on H]; (T2) s1 < 2k s3 [4b]; (T3) 2 s1 < m(s1-s2+s3) [4a on S^2]; (T4) s1 < k(s1-s2+s3) [4c]; (T5) s1(2s1+s3) < k(s1-s2+s3)(s1+s2+s3) [4d on S^2]; (T6) s1(2s1+s3) < 2k s3 (s1+s2+s3) [4d on H]. T5 => T4 => T3 and T6 => T2 => T1 (2k<=m, T<=2s1+s3, Q>=S+Delta). With (i) s1-s2<s3: T5 gives s3/s1 > 2/(4k-1) (F(Delta)=k(Delta+y)-(2+y)/(2-Delta+y) increases in Delta on [0,y], so the minimum sits at Delta=s3)."
+ ],
+ "sharpness": {
+  "E": "frame {(sqrt(s1/2),0,+-sqrt(s3/2)), (0,sqrt(s2),0)} (filtered frame of an orthonormal basis): bad set in H at threshold 1/2 is exactly {0<=n_z<=s3/s1}, measure s3/s1 = bound of Step 4a (H). So the symmetric-threshold uniform-hemisphere union bound of A1 cannot give a constant below 1.",
+  "Eprime": "frame {(sqrt(s1),0,0), (0,sqrt(s2/2),+-sqrt(s3/2))} at s1=s2: bad set at threshold 1-s2/T has full-sphere measure exactly s3/s1 = bound of Step 4c, so at s1=s2 the union bound of T4/T5 cannot exclude more than s3/s1 <= 1/k.",
+  "meridian_coverings": "at s1=s2, k rotated copies of the symmetric E' (q split equally) have bad sets {|n.u_j|<=s3/s1}, u_j=(cos(j pi/k), sin(j pi/k),0); they cover S^2 iff s3/s1 >= sin(pi/(2k)). For threshold 1/2, m copies of symmetric E cover H iff s3/s1 >= 2 sin(pi/(2m)). So at s1=s2 a common-ray argument with these thresholds can never exclude s3/s1 >= sin(pi/(2k)) (asymmetric) or s3/s1 >= 2 sin(pi/(2m)) (threshold 1/2); proven exclusion stops at 1/k and 2/m. Whether some covering reaches below sin(pi/(2k)) is open (zone shapes only were tested)."
+ },
+ "region_corners": {
+  "5x8": {
+   "k": 5,
+   "m": 13,
+   "s3_over_s1_min_round1": "1/26",
+   "s3_over_s1_min_constant1": "1/13",
+   "s3_over_s1_min_new": "2/19",
+   "s3_over_s1_min_new_float": 0.10526315789473684,
+   "vertex_s2_over_s1": "17/19",
+   "g3_min_round1": "1/1353",
+   "g3_min_round1_float": 0.0007390983000739098,
+   "g3_min_constant1_float": 0.0029498525073746312,
+   "g3_min_new_vertex": "2/327",
+   "g3_min_new_vertex_float": 0.0061162079510703364,
+   "g3_min_new_scan": 0.006116207962513445,
+   "g3_scan_argmin_s2_s3": [
+    0.8947368422235294,
+    0.10526315800000001
+   ],
+   "g3_over_g1_min_new": "4/361",
+   "g3_over_g1_min_round1": "1/676"
+  },
+  "6x7": {
+   "k": 6,
+   "m": 13,
+   "s3_over_s1_min_round1": "1/26",
+   "s3_over_s1_min_constant1": "1/13",
+   "s3_over_s1_min_new": "2/23",
+   "s3_over_s1_min_new_float": 0.08695652173913043,
+   "vertex_s2_over_s1": "21/23",
+   "g3_min_round1": "1/1353",
+   "g3_min_round1_float": 0.0007390983000739098,
+   "g3_min_constant1_float": 0.0029498525073746312,
+   "g3_min_new_vertex": "2/487",
+   "g3_min_new_vertex_float": 0.004106776180698152,
+   "g3_min_new_scan": 0.004106776188488658,
+   "g3_scan_argmin_s2_s3": [
+    0.9130434783564527,
+    0.08695652182608696
+   ],
+   "g3_over_g1_min_new": "4/529",
+   "g3_over_g1_min_round1": "1/676"
+  },
+  "7x6": {
+   "k": 6,
+   "m": 13,
+   "s3_over_s1_min_round1": "1/26",
+   "s3_over_s1_min_constant1": "1/13",
+   "s3_over_s1_min_new": "2/23",
+   "s3_over_s1_min_new_float": 0.08695652173913043,
+   "vertex_s2_over_s1": "21/23",
+   "g3_min_round1": "1/1353",
+   "g3_min_round1_float": 0.0007390983000739098,
+   "g3_min_constant1_float": 0.0029498525073746312,
+   "g3_min_new_vertex": "2/487",
+   "g3_min_new_vertex_float": 0.004106776180698152,
+   "g3_min_new_scan": 0.004106776188488658,
+   "g3_scan_argmin_s2_s3": [
+    0.9130434783564527,
+    0.08695652182608696
+   ],
+   "g3_over_g1_min_new": "4/529",
+   "g3_over_g1_min_round1": "1/676"
+  },
+  "4x11": {
+   "k": 4,
+   "m": 15,
+   "s3_over_s1_min_round1": "1/30",
+   "s3_over_s1_min_constant1": "1/15",
+   "s3_over_s1_min_new": "2/15",
+   "s3_over_s1_min_new_float": 0.13333333333333333,
+   "vertex_s2_over_s1": "13/15",
+   "g3_min_round1": "1/1801",
+   "g3_min_round1_float": 0.000555247084952804,
+   "g3_min_constant1_float": 0.0022172949002217295,
+   "g3_min_new_vertex": "2/199",
+   "g3_min_new_vertex_float": 0.010050251256281407,
+   "g3_min_new_scan": 0.010050251274652158,
+   "g3_scan_argmin_s2_s3": [
+    0.8666666668217948,
+    0.13333333346666668
+   ],
+   "g3_over_g1_min_new": "4/225",
+   "g3_over_g1_min_round1": "1/900"
+  },
+  "4x10": {
+   "k": 4,
+   "m": 14,
+   "s3_over_s1_min_round1": "1/28",
+   "s3_over_s1_min_constant1": "1/14",
+   "s3_over_s1_min_new": "2/15",
+   "s3_over_s1_min_new_float": 0.13333333333333333,
+   "vertex_s2_over_s1": "13/15",
+   "g3_min_round1": "1/1569",
+   "g3_min_round1_float": 0.0006373486297004461,
+   "g3_min_constant1_float": 0.002544529262086514,
+   "g3_min_new_vertex": "2/199",
+   "g3_min_new_vertex_float": 0.010050251256281407,
+   "g3_min_new_scan": 0.010050251274652158,
+   "g3_scan_argmin_s2_s3": [
+    0.8666666668217948,
+    0.13333333346666668
+   ],
+   "g3_over_g1_min_new": "4/225",
+   "g3_over_g1_min_round1": "1/784"
+  },
+  "3x14": {
+   "k": 3,
+   "m": 17,
+   "s3_over_s1_min_round1": "1/34",
+   "s3_over_s1_min_constant1": "1/17",
+   "s3_over_s1_min_new": "2/11",
+   "s3_over_s1_min_new_float": 0.18181818181818182,
+   "vertex_s2_over_s1": "9/11",
+   "g3_min_round1": "1/2313",
+   "g3_min_round1_float": 0.00043233895373973193,
+   "g3_min_constant1_float": 0.0017271157167530224,
+   "g3_min_new_vertex": "2/103",
+   "g3_min_new_vertex_float": 0.019417475728155338,
+   "g3_min_new_scan": 0.01941747576202596,
+   "g3_scan_argmin_s2_s3": [
+    0.8181818184074073,
+    0.18181818200000002
+   ],
+   "g3_over_g1_min_new": "4/121",
+   "g3_over_g1_min_round1": "1/1156"
+  },
+  "5x9 (Cabello, sanity)": {
+   "k": 5,
+   "m": 14,
+   "s3_over_s1_min_round1": "1/28",
+   "s3_over_s1_min_constant1": "1/14",
+   "s3_over_s1_min_new": "2/19",
+   "s3_over_s1_min_new_float": 0.10526315789473684,
+   "vertex_s2_over_s1": "17/19",
+   "g3_min_round1": "1/1569",
+   "g3_min_round1_float": 0.0006373486297004461,
+   "g3_min_constant1_float": 0.002544529262086514,
+   "g3_min_new_vertex": "2/327",
+   "g3_min_new_vertex_float": 0.0061162079510703364,
+   "g3_min_new_scan": 0.006116207962513445,
+   "g3_scan_argmin_s2_s3": [
+    0.8947368422235294,
+    0.10526315800000001
+   ],
+   "g3_over_g1_min_new": "4/361",
+   "g3_over_g1_min_round1": "1/784"
+  }
+ },
+ "symbolic_checks": {
+  "P1_overlap_identity": {
+   "ok": true,
+   "note": "|c(n)^dag w|^2 = (|w|^2 + n.b(w))/2 with b(w) the Bloch vector of w"
+  },
+  "P1_eDe": {
+   "ok": true,
+   "note": "e(n)^dag D e(n) = (S + Delta n_z)/2"
+  },
+  "P2_archimedes": {
+   "ok": true,
+   "note": "area{a<=n.h<=b} = 2 pi (b-a), -1<=a<=b<=1"
+  },
+  "P3_layer_cake": {
+   "ok": true,
+   "note": "int_0^{A kappa/2pi} (A - 2 pi s/kappa) ds = kappa A^2/(4 pi)"
+  },
+  "P3_bottom_hemisphere": {
+   "ok": true,
+   "note": "int over {0<=n_z<=A/2pi} of n_z dA = A^2/(4pi)"
+  },
+  "P3_bottom_sphere": {
+   "ok": true,
+   "note": "int over {n_z<=-1+A/2pi} of n_z dA = A^2/(4pi) - A"
+  },
+  "P4_budget_identity": {
+   "ok": true,
+   "note": "sum p_j d_j = (2c-1) sum p_j + 2c sum q_j - n.(sum p_j h_j)"
+  },
+  "P4_c_half": {
+   "ok": true,
+   "note": "c = 1/2: budget = s3"
+  },
+  "P4_c_asymH": {
+   "ok": true,
+   "note": "c = 1 - S/(2T): budget = 2 s3"
+  },
+  "P4_c_asymF": {
+   "ok": true,
+   "note": "c = 1 - s2/T: budget + Delta = 2(s1-s2+s3)"
+  },
+  "P4_auto_thresholds": {
+   "ok": true,
+   "note": "Alice thresholds S/(2T) (hemisphere) and s2/T (sphere) are exactly 1 - (Bob threshold)"
+  },
+  "P5_two_theta": {
+   "ok": true,
+   "note": "2 theta(n) = (S + 2 s3 - Delta n_z)/T"
+  },
+  "P5_budget_at_s3p_eq_s3": {
+   "ok": true,
+   "note": "budget with s3p = s3 equals 2 s3 - 2 Delta n_z (and is increasing in s3p since 2 theta > 0)"
+  },
+  "P5_alpha_beta_split": {
+   "ok": true,
+   "note": "d_j(n) = alpha_j - n.(h_j + beta_j z), beta_j = Delta (1+t_j)/T >= 0"
+  },
+  "P5_kappa_ineq": {
+   "ok": true,
+   "note": "|h + beta z|^2 - (1 + beta h_z)^2 = beta^2 (1 - h_z^2) >= 0 for |h| = 1"
+  },
+  "P5_Q_simplification": {
+   "ok": true,
+   "note": "Q = S + 2Delta - Delta(s3-Delta)/T = 2 s1 (2 s1 + s3)/T"
+  },
+  "P5_Q_ge_S_plus_Delta": {
+   "ok": true,
+   "note": "Q - (S + Delta) = Delta (S+Delta)/T >= 0"
+  },
+  "P6_bound_symH": {
+   "ok": true,
+   "note": "bad-set measure bound symH = s3/s1"
+  },
+  "P6_bound_asymH": {
+   "ok": true,
+   "note": "bad-set measure bound asymH = 2*s3/s1"
+  },
+  "P6_bound_symF": {
+   "ok": true,
+   "note": "bad-set measure bound symF = (s1 - s2 + s3)/(2*s1)"
+  },
+  "P6_bound_asymF": {
+   "ok": true,
+   "note": "bad-set measure bound asymF = (s1 - s2 + s3)/s1"
+  },
+  "P6_bound_pdF": {
+   "ok": true,
+   "note": "bad-set measure bound pdF = (s1 - s2 + s3)*(s1 + s2 + s3)/(s1*(2*s1 + s3))"
+  },
+  "P6_bound_pdH": {
+   "ok": true,
+   "note": "bad-set measure bound pdH = 2*s3*(s1 + s2 + s3)/(s1*(2*s1 + s3))"
+  },
+  "P6_symH_to_constant1": {
+   "ok": true,
+   "note": "m * s3/s1 < 1  <=>  s1 > m s3 (union over all m inputs)"
+  },
+  "P7_E_resolves_D": {
+   "ok": true,
+   "note": "E = {(sqrt(s1/2),0,+-sqrt(s3/2)), (0,sqrt(s2),0)} resolves D"
+  },
+  "P7_E_good_sets": {
+   "ok": true,
+   "note": "row 1,2 good iff n_z > s3/s1; row 3 good iff n_z < 0 -> bad set in H is {0 <= n_z <= s3/s1}, measure s3/s1 = bound symH"
+  },
+  "P7_Ep_resolves_D": {
+   "ok": true,
+   "note": "E' = {(sqrt(s),0,0), (0,sqrt(s/2),+-sqrt(s3/2))} resolves diag(s,s,s3)"
+  },
+  "P7_Ep_bad_set": {
+   "ok": true,
+   "note": "E' at s1=s2=s: bad set {bot <= n_z <= top}, full-sphere measure s3/s = bound asymF (sharp)"
+  },
+  "P7_Ep_band_inside": {
+   "ok": true,
+   "note": "band lies inside [-1,1] when s3/s <= (sqrt5-1)/2 (checked at s3/s = 1/2)"
+  },
+  "P8_two_vector": {
+   "ok": true,
+   "note": "sqrt(cd) > sqrt((1-c)(1-d))  <=>  c + d > 1; |x^dag y| >= |x.e||e.y| - |x_perp||y_perp|"
+  },
+  "P9_min_iB": {
+   "ok": true,
+   "note": "(i) + (B'): s3/s1 >= 1/(2k)"
+  },
+  "P9_K1_monotone": {
+   "ok": true,
+   "note": "dF/dDelta = k - (2+y)/(2-Delta+y)^2 >= k - 5/8 > 0 for 0 <= Delta <= y <= 1/2"
+  },
+  "P9_min_iK1": {
+   "ok": true,
+   "note": "(i) + (K1): s3/s1 > 2/(4k-1)"
+  }
+ },
+ "numerics": {
+  "A_random": {
+   "symH": {
+    "n": 600,
+    "n_grid_ratio_above_0.97": 0,
+    "max_exact_ratio_of_those": null,
+    "max_ratio_grid": 0.5203497463622493
+   },
+   "symF": {
+    "n": 600,
+    "n_grid_ratio_above_0.97": 19,
+    "max_exact_ratio_of_those": 1.000000000000077,
+    "max_ratio_grid": 1.0519330911672042
+   },
+   "asymH": {
+    "n": 600,
+    "n_grid_ratio_above_0.97": 0,
+    "max_exact_ratio_of_those": null,
+    "max_ratio_grid": 0.5169411925131561
+   },
+   "asymF": {
+    "n": 600,
+    "n_grid_ratio_above_0.97": 22,
+    "max_exact_ratio_of_those": 1.000001497402908,
+    "max_ratio_grid": 1.0151418489280664
+   },
+   "pdF": {
+    "n": 600,
+    "n_grid_ratio_above_0.97": 20,
+    "max_exact_ratio_of_those": 1.000001497402908,
+    "max_ratio_grid": 1.0151418489280664
+   },
+   "pdH": {
+    "n": 600,
+    "n_grid_ratio_above_0.97": 0,
+    "max_exact_ratio_of_those": null,
+    "max_ratio_grid": 0.5054935677190329
+   }
+  },
+  "B_max_exact_ratio_per_rule": {
+   "symH": 1.0000000000001135,
+   "symF": 1.0000000000001132,
+   "asymH": 0.8000094581141168,
+   "asymF": 1.0000000000001132,
+   "pdF": 1.0000000000001132,
+   "pdH": 0.7942112712556835
+  },
+  "B_max_grid_ratio_per_rule": {
+   "symH": 1.0001,
+   "symF": 1.0016999999999998,
+   "asymH": 0.80005,
+   "asymF": 1.0011999999999999,
+   "pdF": 1.0004499999999998,
+   "pdH": 0.7944042857142856
+  },
+  "C_multi_input": {
+   "symH": {
+    "cases": 40,
+    "all_succeeded": true,
+    "min_born": 2.3052873815637305e-06,
+    "min_cross_inner": 0.1558179253715945,
+    "min_slack": 0.001
+   },
+   "asymH": {
+    "cases": 40,
+    "all_succeeded": true,
+    "min_born": 7.520425161082416e-05,
+    "min_cross_inner": 0.12886043626461544,
+    "min_slack": 0.001
+   },
+   "asymF": {
+    "cases": 40,
+    "all_succeeded": true,
+    "min_born": 0.00037017091798212403,
+    "min_cross_inner": 0.13851052517186377,
+    "min_slack": 0.001
+   },
+   "pdF": {
+    "cases": 40,
+    "all_succeeded": true,
+    "min_born": 0.0005221855299220996,
+    "min_cross_inner": 0.09090461596869946,
+    "min_slack": 0.001
+   }
+  },
+  "D_meridian_coverings": [
+   {
+    "rule": "symH",
+    "inputs": 4,
+    "s3_over_s1": 0.7661322315949096,
+    "threshold": 0.7653668647301796,
+    "proven_exclusion_below": 0.25,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "symH",
+    "inputs": 4,
+    "s3_over_s1": 0.7270985214936706,
+    "threshold": 0.7653668647301796,
+    "proven_exclusion_below": 0.25,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 2227
+   },
+   {
+    "rule": "symH",
+    "inputs": 8,
+    "s3_over_s1": 0.39057082467628873,
+    "threshold": 0.3901806440322565,
+    "proven_exclusion_below": 0.125,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "symH",
+    "inputs": 8,
+    "s3_over_s1": 0.3706716118306437,
+    "threshold": 0.3901806440322565,
+    "proven_exclusion_below": 0.125,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 2138
+   },
+   {
+    "rule": "symH",
+    "inputs": 13,
+    "s3_over_s1": 0.24131443387115672,
+    "threshold": 0.2410733605106461,
+    "proven_exclusion_below": 0.07692307692307693,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "symH",
+    "inputs": 13,
+    "s3_over_s1": 0.22901969248511378,
+    "threshold": 0.2410733605106461,
+    "proven_exclusion_below": 0.07692307692307693,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 2118
+   },
+   {
+    "rule": "symH",
+    "inputs": 15,
+    "s3_over_s1": 0.2092659834618422,
+    "threshold": 0.20905692653530691,
+    "proven_exclusion_below": 0.06666666666666667,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "symH",
+    "inputs": 15,
+    "s3_over_s1": 0.19860408020854156,
+    "threshold": 0.20905692653530691,
+    "proven_exclusion_below": 0.06666666666666667,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 2109
+   },
+   {
+    "rule": "asymF",
+    "inputs": 3,
+    "s3_over_s1": 0.5004999999999998,
+    "threshold": 0.49999999999999994,
+    "proven_exclusion_below": 0.3333333333333333,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "asymF",
+    "inputs": 3,
+    "s3_over_s1": 0.4749999999999999,
+    "threshold": 0.49999999999999994,
+    "proven_exclusion_below": 0.3333333333333333,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 4633
+   },
+   {
+    "rule": "asymF",
+    "inputs": 4,
+    "s3_over_s1": 0.3830661157974548,
+    "threshold": 0.3826834323650898,
+    "proven_exclusion_below": 0.25,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "asymF",
+    "inputs": 4,
+    "s3_over_s1": 0.3635492607468353,
+    "threshold": 0.3826834323650898,
+    "proven_exclusion_below": 0.25,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 4432
+   },
+   {
+    "rule": "asymF",
+    "inputs": 5,
+    "s3_over_s1": 0.3093260113693223,
+    "threshold": 0.3090169943749474,
+    "proven_exclusion_below": 0.2,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "asymF",
+    "inputs": 5,
+    "s3_over_s1": 0.2935661446562,
+    "threshold": 0.3090169943749474,
+    "proven_exclusion_below": 0.2,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 4352
+   },
+   {
+    "rule": "asymF",
+    "inputs": 6,
+    "s3_over_s1": 0.25907786414762324,
+    "threshold": 0.25881904510252074,
+    "proven_exclusion_below": 0.16666666666666666,
+    "covered_on_grid": true,
+    "explicit_point_good": false,
+    "n_good_grid_points": 0
+   },
+   {
+    "rule": "asymF",
+    "inputs": 6,
+    "s3_over_s1": 0.2458780928473947,
+    "threshold": 0.25881904510252074,
+    "proven_exclusion_below": 0.16666666666666666,
+    "covered_on_grid": false,
+    "explicit_point_good": true,
+    "n_good_grid_points": 4325
+   }
+  ],
+  "B_adversarial_records": [
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "rule": "symH",
+    "bound": 0.05,
+    "best_exact_ratio": 1.0000000000001135,
+    "best_exact_from": "optimised K=5 seeded-E"
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "rule": "symF",
+    "bound": 0.025,
+    "best_exact_ratio": 1.0000000000001132,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "rule": "asymH",
+    "bound": 0.1,
+    "best_exact_ratio": 0.7560975609756119,
+    "best_exact_from": "optimised K=2 random"
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "rule": "asymF",
+    "bound": 0.05,
+    "best_exact_ratio": 1.0000000000001132,
+    "best_exact_from": "extremal E"
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "rule": "pdF",
+    "bound": 0.05,
+    "best_exact_ratio": 1.0000000000001132,
+    "best_exact_from": "extremal E"
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "rule": "pdH",
+    "bound": 0.1,
+    "best_exact_ratio": 0.7560975609756126,
+    "best_exact_from": "optimised K=2 random"
+   },
+   {
+    "s": [
+     1.0,
+     0.96,
+     0.05
+    ],
+    "rule": "symH",
+    "bound": 0.05,
+    "best_exact_ratio": 1.000000000000113,
+    "best_exact_from": "extremal E"
+   },
+   {
+    "s": [
+     1.0,
+     0.96,
+     0.05
+    ],
+    "rule": "symF",
+    "bound": 0.04500000000000002,
+    "best_exact_ratio": 0.5787037037036998,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.96,
+     0.05
+    ],
+    "rule": "asymH",
+    "bound": 0.1,
+    "best_exact_ratio": 0.7611950104222189,
+    "best_exact_from": "optimised K=2 seeded-Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.96,
+     0.05
+    ],
+    "rule": "asymF",
+    "bound": 0.09000000000000004,
+    "best_exact_ratio": 0.799820342730879,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.96,
+     0.05
+    ],
+    "rule": "pdF",
+    "bound": 0.08824390243902444,
+    "best_exact_ratio": 0.5910791163808047,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.96,
+     0.05
+    ],
+    "rule": "pdH",
+    "bound": 0.0980487804878049,
+    "best_exact_ratio": 0.7604525454178341,
+    "best_exact_from": "optimised K=2 seeded-Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.895,
+     0.105
+    ],
+    "rule": "symH",
+    "bound": 0.105,
+    "best_exact_ratio": 1.0000000000000857,
+    "best_exact_from": "extremal E"
+   },
+   {
+    "s": [
+     1.0,
+     0.895,
+     0.105
+    ],
+    "rule": "symF",
+    "bound": 0.10499999999999998,
+    "best_exact_ratio": 0.5586592178771631,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.895,
+     0.105
+    ],
+    "rule": "asymH",
+    "bound": 0.21,
+    "best_exact_ratio": 0.7762691771368119,
+    "best_exact_from": "optimised K=3 random"
+   },
+   {
+    "s": [
+     1.0,
+     0.895,
+     0.105
+    ],
+    "rule": "asymF",
+    "bound": 0.20999999999999996,
+    "best_exact_ratio": 0.8086592178771496,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.895,
+     0.105
+    ],
+    "rule": "pdF",
+    "bound": 0.19952494061757717,
+    "best_exact_ratio": 0.5934718100890848,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.895,
+     0.105
+    ],
+    "rule": "pdH",
+    "bound": 0.1995249406175772,
+    "best_exact_ratio": 0.7722545103445756,
+    "best_exact_from": "optimised K=2 random"
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "rule": "symH",
+    "bound": 0.05,
+    "best_exact_ratio": 1.000000000000113,
+    "best_exact_from": "extremal E"
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "rule": "symF",
+    "bound": 0.17500000000000002,
+    "best_exact_ratio": 0.41140221448944037,
+    "best_exact_from": "optimised K=5 random"
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "rule": "asymH",
+    "bound": 0.1,
+    "best_exact_ratio": 0.8000094581141168,
+    "best_exact_from": "optimised K=3 random"
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "rule": "asymF",
+    "bound": 0.35000000000000003,
+    "best_exact_ratio": 0.6938775510204798,
+    "best_exact_from": "extremal Ep"
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "rule": "pdF",
+    "bound": 0.2987804878048781,
+    "best_exact_ratio": 0.4661493666649023,
+    "best_exact_from": "optimised K=2 random"
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "rule": "pdH",
+    "bound": 0.0853658536585366,
+    "best_exact_ratio": 0.7942112712556835,
+    "best_exact_from": "optimised K=3 random"
+   }
+  ],
+  "seconds": 777.3985297679901
+ },
+ "vertex_search_numerical_conjecture": {
+  "spectra": [
+   {
+    "s": [
+     1.0,
+     0.8947368421052632,
+     0.10526315789473684
+    ],
+    "bound": 0.19999999999999996,
+    "band_max": 0.11875000000000022,
+    "band_lambda": 0.0,
+    "band_frame_exact": 0.11874999999998687,
+    "band_over_bound": 0.5937500000000012,
+    "best_optimised_exact": 0.11874999999999976,
+    "best_from": "K=2 random",
+    "best_over_band": 0.9999999999999961,
+    "best_over_bound": 0.5937499999999989,
+    "runs": 20
+   },
+   {
+    "s": [
+     1.0,
+     0.8666666666666667,
+     0.13333333333333333
+    ],
+    "bound": 0.24999999999999994,
+    "band_max": 0.15624999999999992,
+    "band_lambda": 0.0,
+    "band_frame_exact": 0.15625000000000003,
+    "band_over_bound": 0.6249999999999998,
+    "best_optimised_exact": 0.156249999980727,
+    "best_from": "K=3 random",
+    "best_over_band": 0.9999999998766533,
+    "best_over_bound": 0.6249999999229081,
+    "runs": 20
+   }
+  ],
+  "note": "spectra list may be partial (run interrupted at the wall-time cap); conjectural vertex recomputed",
+  "conjectural_vertex": {
+   "4": {
+    "min_s3_over_s1": 0.19443375393486645,
+    "at_Delta": 0.194,
+    "proven": 0.13333333333333333
+   },
+   "5": {
+    "min_s3_over_s1": 0.16340853490379498,
+    "at_Delta": 0.163,
+    "proven": 0.10526315789473684
+   },
+   "6": {
+    "min_s3_over_s1": 0.1408738562892216,
+    "at_Delta": 0.14,
+    "proven": 0.08695652173913043
+   }
+  },
+  "seconds_conj": 11.352315902709961
+ },
+ "recheck_A_quadrature": {
+  "n": 61,
+  "max_exact_4000": 1.000001497402908,
+  "max_exact_64000": 1.0000002723351913
+ },
+ "notes": [
+  "recheck_A: the only frames printing above 1+1e-13 are two-outcome frames at s1=s2 (s3/s1=0.218); their bad set is analytically a zone of measure (2c-1)+c s3/s1 = s3/s1, i.e. exactly the bound, so the printed 1.5e-6 (2.7e-7 at 64000 meridians) is integration error of the meridian quadrature near tangency.",
+  "vertex_search was stopped by the wall-time safeguard during spectrum 3 of 4; spectra (1,17/19,2/19) and (1,13/15,2/15) completed (20 optimised frames each); the conjectural vertex was recomputed with 'vertex_search.py conj-only'. Along s1-s2=s3 the band (E') value gives the closed form s3/s1 = (2/3)(sqrt((k+1)^2+3)-(k+1)): k=4 0.1943, k=5 0.1633, k=6 0.1407 (CONJECTURE, not proven).",
+  "test_bounds part B also found E' optimal for rule pdF at (1,0.96,0.05) (0.591 of bound) and (1,0.895,0.105) (0.593); outside condition (i), at (1,0.7,0.05), a non-band frame is better (0.466 vs 0.25), so the band conjecture is restricted to the admissible region."
+ ],
+ "open_issues": [
+  "T5 is attained only at s1=s2; for s1-s2>0 the n_z bathtub (south cap) is never realised, leaving about 40% slack at the vertex. A sharp analysis would move the 5x8 vertex from 2/19 toward the conjectural 0.163.",
+  "The union bound is lossy (extremal bad sets coincide). At s1=s2 the common-ray method limit lies in [1/k, sin(pi/2k)]; only zone-shaped coverings were tested.",
+  "Not attempted: common rays outside the top block (CP^2), non-uniform test measures beyond caps and hemisphere/sphere mixtures, input-dependent thresholds, dimension d>3.",
+  "Numerical caps: structured family with <= 5 (test_bounds) / <= 6 (vertex_search) base outcomes, 4 + 2 spectra searched adversarially, Powell local search with 3-5 starts per K, exact meridian integration with error ~1e-6.",
+  "Downstream not re-run: A2 region_real.py, A3/B1 5x8 loops and C-track state scans can be restricted to (i) + T5; A2 minimizers at s3 = s1/(2m) are now outside the region.",
+  "All conditions are necessary only; no pseudo-telepathy game at a non-maximally entangled two-qutrit state is known."
+ ],
+ "files": [
+  "core.py",
+  "symbolic_checks.py",
+  "test_bounds.py",
+  "vertex_search.py",
+  "recheck_A.py",
+  "make_results.py",
+  "results/symbolic_checks.json",
+  "results/bounds.json",
+  "results/vertex_search.json",
+  "results/recheck_A.json",
+  "results.json",
+  "logs/recheck_A.log",
+  "logs/symbolic_checks.log",
+  "logs/bounds_full.log",
+  "logs/bounds_quick.log",
+  "logs/vertex_search.log",
+  "logs/make_results.log"
+ ]
+}

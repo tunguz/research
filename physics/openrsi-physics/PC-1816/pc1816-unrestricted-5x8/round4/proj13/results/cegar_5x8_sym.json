@@ -1,0 +1,200 @@
+{
+  "tag": "5x8_sym",
+  "m": 5,
+  "n": 8,
+  "product": 40,
+  "status": "TIME_LIMIT",
+  "exact_only": false,
+  "all_blocks_exact": true,
+  "constraints": {
+    "use_symbreak": true,
+    "include_star": false,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "max_rays": null,
+    "exact_rays": null,
+    "exact_ab_shared_eq": null,
+    "max_ab_shared_eq": null,
+    "min_ab_shared_pairs": null
+  },
+  "sat_meta": {
+    "m": 5,
+    "n": 8,
+    "S": 39,
+    "vars": 7428,
+    "clauses": 371791,
+    "sym_clauses": 12274,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "use_symbreak": true
+  },
+  "build_sec": 0.327,
+  "elapsed_sec": 243.03,
+  "stats": {
+    "models": 47,
+    "blocked_exact_4b_slot": 28,
+    "blocked_exact_4b_quot": 0,
+    "blocked_exact_embed": 5,
+    "blocked_exact_mlp": 14,
+    "blocked_exact_extracted": 0,
+    "blocked_numerical_lm": 0,
+    "clauses_exact": 195,
+    "clauses_numerical": 0,
+    "lm_tested": 0,
+    "lm_deep_escalations": 0,
+    "lm_cores_extracted": 0,
+    "lm_cores_certified": 0,
+    "embed_hits_by_core": {
+      "r4_5x8_sym_mlp_m7": 4,
+      "r4_5x8_sym_mlp_m32": 1
+    },
+    "sat_time_sec": 240.059,
+    "embed_time_sec": 0.017,
+    "mlp_time_sec": 2.456,
+    "lm_time_sec": 0.0,
+    "cert_time_sec": 0.0
+  },
+  "min_lm_cost": null,
+  "R_histogram": {
+    "22": 2,
+    "23": 5,
+    "24": 7,
+    "25": 10,
+    "26": 8,
+    "27": 10,
+    "28": 2,
+    "29": 3
+  },
+  "ab_shared_eq_histogram": {
+    "7": 1,
+    "9": 5,
+    "10": 6,
+    "11": 8,
+    "12": 5,
+    "13": 12,
+    "14": 5,
+    "15": 2,
+    "16": 2,
+    "17": 1
+  },
+  "library_size_final": 21,
+  "new_certs": [
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m7.json",
+      "R": 15,
+      "edges": 26,
+      "method": "M_lp",
+      "rhs": -331,
+      "size_kb": 1.5
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m8.json",
+      "R": 18,
+      "edges": 34,
+      "method": "M_lp",
+      "rhs": -139,
+      "size_kb": 1.9
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m15.json",
+      "R": 20,
+      "edges": 38,
+      "method": "M_lp",
+      "rhs": -733,
+      "size_kb": 2.3
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m17.json",
+      "R": 16,
+      "edges": 29,
+      "method": "M_lp",
+      "rhs": -1666,
+      "size_kb": 1.4
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m20.json",
+      "R": 19,
+      "edges": 35,
+      "method": "M_lp",
+      "rhs": -454,
+      "size_kb": 1.9
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m22.json",
+      "R": 18,
+      "edges": 32,
+      "method": "M_lp",
+      "rhs": -526,
+      "size_kb": 1.7
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m23.json",
+      "R": 18,
+      "edges": 33,
+      "method": "M_lp",
+      "rhs": -666,
+      "size_kb": 1.9
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m32.json",
+      "R": 18,
+      "edges": 33,
+      "method": "M_lp",
+      "rhs": -128,
+      "size_kb": 1.8
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m34.json",
+      "R": 19,
+      "edges": 35,
+      "method": "M_lp",
+      "rhs": -298,
+      "size_kb": 2.0
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m35.json",
+      "R": 17,
+      "edges": 32,
+      "method": "M_lp",
+      "rhs": -400,
+      "size_kb": 1.5
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m36.json",
+      "R": 19,
+      "edges": 34,
+      "method": "M_lp",
+      "rhs": -312,
+      "size_kb": 1.7
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m38.json",
+      "R": 22,
+      "edges": 43,
+      "method": "M_lp",
+      "rhs": -194,
+      "size_kb": 2.7
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m39.json",
+      "R": 22,
+      "edges": 42,
+      "method": "M_lp",
+      "rhs": -261,
+      "size_kb": 2.1
+    },
+    {
+      "file": "_stage_58/r4_5x8_sym_mlp_m47.json",
+      "R": 19,
+      "edges": 36,
+      "method": "M_lp",
+      "rhs": -832,
+      "size_kb": 1.7
+    }
+  ],
+  "uncertified_cores": [],
+  "unresolved_count": 0,
+  "unresolved": [],
+  "found_count": 0,
+  "found": []
+}

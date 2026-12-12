@@ -1,0 +1,292 @@
+{
+ "closure_clauses": 325998,
+ "distinct": 325998,
+ "own_invariance_original": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "own_invariance_after_deletion": {
+  "perp_plus17_track_choice": {
+   "clause": [
+    [
+     -1,
+     [
+      "H",
+      [
+       0,
+       2
+      ],
+      0,
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      -2
+     ]
+    ],
+    [
+     -1,
+     [
+      "H",
+      [
+       2,
+       2
+      ],
+      0,
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      -2
+     ]
+    ],
+    [
+     1,
+     [
+      "P",
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      0
+     ]
+    ]
+   ],
+   "generators_preserving": 5,
+   "of": 11,
+   "invariant": false
+  },
+  "trans_random": {
+   "clause": [
+    [
+     -1,
+     [
+      "P",
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      0
+     ]
+    ],
+    [
+     -1,
+     [
+      "R",
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       0
+      ],
+      2
+     ]
+    ],
+    [
+     1,
+     [
+      "R",
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      2
+     ]
+    ]
+   ],
+   "generators_preserving": 5,
+   "of": 11,
+   "invariant": false
+  },
+  "pole_random": {
+   "clause": [
+    [
+     -1,
+     [
+      "e",
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    ],
+    [
+     -1,
+     [
+      "e",
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ]
+    ],
+    [
+     1,
+     [
+      "P",
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       0
+      ],
+      -1
+     ]
+    ]
+   ],
+   "generators_preserving": 6,
+   "of": 11,
+   "invariant": false
+  },
+  "eigP_random": {
+   "clause": [
+    [
+     -1,
+     [
+      "E",
+      [
+       2,
+       1
+      ]
+     ]
+    ],
+    [
+     -1,
+     [
+      "P",
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      2
+     ]
+    ],
+    [
+     1,
+     [
+      "P",
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      0
+     ]
+    ]
+   ],
+   "generators_preserving": 5,
+   "of": 11,
+   "invariant": false
+  }
+ },
+ "lex_premise_runs": {
+  "unmodified": {
+   "rc": 0,
+   "last_line": "LEX-LEADER PREMISES HOLD",
+   "invariance_line": [
+    "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: True | distinct clauses 338622"
+   ],
+   "lazy_line": [
+    "3. lazy clauses that are certified-core images: 0/0 True"
+   ],
+   "stderr_tail": [],
+   "seconds": 13.6
+  },
+  "drop_trans_random": {
+   "rc": 0,
+   "last_line": "LEX-LEADER PREMISES FAIL",
+   "invariance_line": [
+    "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: False | distinct clauses 338621"
+   ],
+   "lazy_line": [
+    "3. lazy clauses that are certified-core images: 0/0 True"
+   ],
+   "stderr_tail": [],
+   "seconds": 14.1
+  },
+  "drop_pole_random": {
+   "rc": 0,
+   "last_line": "LEX-LEADER PREMISES FAIL",
+   "invariance_line": [
+    "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: False | distinct clauses 338621"
+   ],
+   "lazy_line": [
+    "3. lazy clauses that are certified-core images: 0/0 True"
+   ],
+   "stderr_tail": [],
+   "seconds": 14.2
+  },
+  "drop_perp_plus17_track_choice": {
+   "rc": 0,
+   "last_line": "LEX-LEADER PREMISES FAIL",
+   "invariance_line": [
+    "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: False | distinct clauses 338621"
+   ],
+   "lazy_line": [
+    "3. lazy clauses that are certified-core images: 0/0 True"
+   ],
+   "stderr_tail": [],
+   "seconds": 14.0
+  },
+  "forged_lazy_3edge": {
+   "rc": 0,
+   "last_line": "LEX-LEADER PREMISES FAIL",
+   "invariance_line": [
+    "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: True | distinct clauses 338622"
+   ],
+   "lazy_line": [
+    "3. lazy clauses that are certified-core images: 1/1 False"
+   ],
+   "stderr_tail": [],
+   "seconds": 14.8
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "claim": "C1 (track M2, round 2): coincident-ray steered-basis model, no 4xB game for B <= 11",
+ "verifier_folder": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M2/C1-independent",
+ "independent_encoding": {
+  "code": "indep_encode.py (written from the model definition; literal class-level semantics; own rule clauses, own orbit computation, own lex-leader on own variable order, totalizer cardinality)",
+  "runs": {
+   "A_b2_lex_cadical": {
+    "cores": "b2",
+    "n_cores": 25,
+    "core_images": 250884,
+    "lex": true,
+    "card": "totalizer",
+    "vars": 32088,
+    "clauses": 404112,
+    "solver": "cadical195",
+    "result": "UNSAT",
+    "solve_s": 268.7,
+    "proof_lines": null
+   },
+   "A_b2_lex_cadical_proof": {
+    "cores": "b2",
+    "n_cores": 25,
+    "core_images": 250884,
+    "lex": true,
+    "card": "totalizer",
+    "vars": 32088,
+    "clauses": 404112,
+    "solver": "cadical195",
+    "result": "UNSAT",
+    "solve_s": 306.4,
+    "proof_lines": 6024201
+   },
+   "A_b2_lex_kissat": {
+    "cores": "b2",
+    "n_cores": 25,
+    "core_images": 250884,
+    "lex": true,
+    "card": "totalizer",
+    "vars": 32088,
+    "clauses": 404112,
+    "solver": "kissat404",
+    "result": "UNSAT",
+    "solve_s": 386.6,
+    "proof_lines": null
+   },
+   "B_fresh_lex_cadical": {
+    "cores": "fresh",
+    "n_cores": 27,
+    "core_images": 205308,
+    "lex": true,
+    "card": "totalizer",
+    "vars": 32088,
+    "clauses": 358536,
+    "solver": "cadical195",
+    "result": "UNSAT",
+    "solve_s": 129.3,
+    "proof_lines": null
+   },
+   "B_fresh_lex_cadical_proof": {
+    "cores": "fresh",
+    "n_cores": 27,
+    "core_images": 205308,
+    "lex": true,
+    "card": "totalizer",
+    "vars": 32088,
+    "clauses": 358536,
+    "solver": "cadical195",
+    "result": "UNSAT",
+    "solve_s": 165.8,
+    "proof_lines": 2922267
+   },
+   "B_fresh_lex_kissat": {
+    "cores": "fresh",
+    "n_cores": 27,
+    "core_images": 205308,
+    "lex": true,
+    "card": "totalizer",
+    "vars": 32088,
+    "clauses": 358536,
+    "solver": "kissat404",
+    "result": "UNSAT",
+    "solve_s": 224.7,
+    "proof_lines": null
+   }
+  },
+  "label": "exact modulo SAT-solver correctness (UNSAT answers; see vrup checks for proof-checked runs)"
+ },
+ "encoding_tests": {
+  "P3": {
+   "trials": 300,
+   "agree_cnf": 300,
+   "disagree_cnf": 0,
+   "agree_track": 300,
+   "disagree_track": 0,
+   "oracle_true": 94,
+   "with_C": 221
+  },
+  "P4": {
+   "trials": 120,
+   "agree_cnf": 120,
+   "disagree_cnf": 0,
+   "agree_track": 120,
+   "disagree_track": 0,
+   "oracle_true": 38,
+   "with_C": 90
+  }
+ },
+ "certificate_check": {
+  "routeA_B2": {
+   "checked": 25,
+   "ok": 25
+  },
+  "routeB_fresh": {
+   "checked": 27,
+   "ok": 27
+  },
+  "negative_controls": {
+   "tried": 300,
+   "rejected": 300
+  }
+ },
+ "rules_numeric": {
+  "configs": 4000,
+  "violations": 0,
+  "E_total": 18787,
+  "C_total": 9126,
+  "premise_hits": {
+   "Q4": 11084,
+   "Q5": 26400,
+   "Q3": 8418,
+   "R1": 1779,
+   "R3": 489
+  }
+ },
+ "vrup_logs": {
+  "vrup_myB.log": [
+   "s VERIFIED: top-level conflict after lemma 1337512 (deletions ignored 1570800)",
+   "exit 0",
+   "Mon Dec  7 10:31:58 EST 2026"
+  ],
+  "vrup_trackA.log": [
+   "s VERIFIED: top-level conflict after lemma 880692 (deletions ignored 1130545)",
+   "exit 0",
+   "Mon Dec  7 10:17:19 EST 2026"
+  ],
+  "vrup_trackB.log": [
+   "s VERIFIED: top-level conflict after lemma 636385 (deletions ignored 817916)",
+   "exit 0",
+   "Mon Dec  7 10:11:42 EST 2026"
+  ]
+ },
+ "extra": {
+  "sha256_track_files_match_results_json": {
+   "proof/P4B11_coinc_B2.cnf.gz": true,
+   "proof/P4B11_coinc_B2.drat.gz": true,
+   "proof/P4B11_coinc_fresh.cnf.gz": true,
+   "proof/P4B11_coinc_fresh.drat.gz": true
+  },
+  "orbit_counts": {
+   "routeA_B2_images_mine": 250884,
+   "routeA_track_image_clauses": 250884,
+   "routeB_fresh_images_mine": 205308,
+   "routeB_track_image_clauses": 205308
+  },
+  "no_lex_run": "indep_encode.py --cores b2 without any symmetry breaking: stopped by me after ~16 min CPU without a result (time budget); NOT a result",
+  "my_routeA_proof": "CaDiCaL proof of my route-A CNF: 6,024,201 lines (310 MB gz); not checked (too large for the time budget); moved to scratchpad",
+  "rup_checker": "vrup.c, my own forward RUP checker (deletions ignored, no extension variables); validated on the track's P3B200 proof (conflict after lemma 3499, as the track reports) and on two corrupted proofs (both rejected)",
+  "my_routeB_proof": "CaDiCaL proof of my route-B CNF (2,922,267 lines) checked by my vrup: top-level conflict after lemma 1,337,512, 0 failures (vrup_myB.log)",
+  "track_proofs_with_my_checker": {
+   "routeA": "VERIFIED, conflict after lemma 880692, deletions ignored 1130545 (vrup_trackA.log, ~10 min)",
+   "routeB": "VERIFIED, conflict after lemma 636385, deletions ignored 817916 (vrup_trackB.log, ~4.3 min)"
+  },
+  "verdict": "not refuted; not overstated (claim is explicitly within the restricted coincident-ray steered-basis model)"
+ }
+}

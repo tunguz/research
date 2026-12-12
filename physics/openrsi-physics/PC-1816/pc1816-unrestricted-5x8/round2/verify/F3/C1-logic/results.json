@@ -1,0 +1,34 @@
+{
+ "claim_id": "C1",
+ "track": "F3",
+ "claim": "mubF6_s5:000|001|002|004|010 (std + diag(z^e)F, e in 000,001,002,004,010, z = e^{i pi/3}) needs >= 12 Bob settings at G = I with arbitrary Bob POVMs; 12 > T(6) = 7",
+ "verdict": "not refuted, not overstated",
+ "label": "exact (dual certificate re-verified by an independent stdlib script in exact Q(sqrt3,i) arithmetic)",
+ "checks": {
+  "track_verifier_rerun": {"log": "rerun_verify_t1_exact.log", "result": "lines 78, planes 18, support 30, mu total 12, heavy closed 95815 (minimal 1356), separators 1356 verified", "time_s": 6.6},
+  "track_negative_rerun": {"log": "rerun_verify_t1_exact_negative.log", "result": "3 of 3 rejected"},
+  "independent_exact_verifier": {"script": "indep_verify_c1.py", "log": "indep_verify_c1.log",
+    "what": "rays rebuilt from the definition (mub_family.py naming), exact ray-by-ray match with cert; mu keys distinct in [0,729), positive, sum 216/18 = 12; generators and masks recomputed; heavy closed sets by BFS; EVERY heavy closed set checked directly to contain a certified set; separators checked with a different a^perp basis",
+    "result": {"lines": 78, "planes": 18, "support": 30, "heavy_closed": 95815, "minimal": 1356, "cert_sets_all_heavy_closed": true, "minimal_not_certified": 0, "separators_verified": 1356}},
+  "steered_convention": {"script": "conj_check_c1.py", "log": "conj_check_c1.log", "result": "passes with a = conj(u) and Z -> conj(Z); unconjugated Z rejected against conjugated rays (checks are not vacuous)"},
+  "negative_controls_independent": {"log": "extra_checks_c1.log", "result": "9 of 9 rejected (drop separator, move 1/18, Z00+10, non-Hermitian Z, swapped separators, conjugated 6th basis, three mu inflations of integer-cover columns)"},
+  "cg_consistency": {"result": "408 stored CG columns: max mu = 1 exactly (42 with mu = 1, none above); 12-column integer cover covers all 729 words, every column has mu = 1, columns disjoint on supp(mu)"},
+  "numerical_sdp": {"result": "all 12 integer-cover columns excludable at I (Clarabel, t = 1.0, 4 lines each); 60 random certified minimal heavy sets infeasible (max t 2.5e-7)",
+    "note": "first run (extra_checks_c1_run1_planebug.*) used a^T instead of a^dag for a^perp in MY SDP and gave 9 spurious feasibles, all with planes; fixed, rerun clean"}
+ },
+ "logic_audit": [
+  "Exclusion: setting y excludes w iff every nonzero F(y,b) annihilates a ray of w; support predicate gives no classical perfect strategy iff exclusions cover all 729 words (correct).",
+  "Rank-one refinement: every eigenvector of F(y,b) lies in ker(F)^perp, hence hits every excluded word; so I in cone(E(T)) (correct).",
+  "Generator completeness: v orthogonal to two non-parallel rays is parallel to conj(a x b) (a line); otherwise all rays orthogonal to v are one ray class a, v in a^perp, and every word of T contains a (plane mask) (correct; same-basis pairs add valid extra lines, harmless).",
+  "Closure: K = intersection of masks of E(T cap supp) has E(K) = E(T cap supp), mu(K) >= mu(T); full set included for empty E (correct).",
+  "Monotonicity K0 subset K => E(K) subset E(K0): separating minimal heavy closed sets suffices; single-mask minimality criterion proven; also bypassed by the direct check (correct).",
+  "Separator: tr(ZX) >= 0 on cone(E(K)) and tr Z < 0 => I not in cone; 2x2 PSD test via diagonals and determinant in any basis of a^perp (correct).",
+  "Union bound: B settings with mu(T_y) <= 1 cover mu-mass 12 => B >= 12 (correct).",
+  "Normalization: cone membership is scale invariant, trace 1 vs 3 irrelevant; conjugation invariance at real G = I makes u vs conj(u) irrelevant (checked)."
+ ],
+ "minor_notes": [
+  "Track verifier does not range-check mu keys (negative indices would alias words); actual keys are 3..713, so no effect.",
+  "The upper bound 12 (exactly 12) is numerical and not part of C1; consistent with my SDP check of the 12 cover columns.",
+  "The summary sentence 'any such set lies inside a heavy closed set' is loose wording; the verifier docstring states the correct reduction."
+ ]
+}

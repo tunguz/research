@@ -1,0 +1,13 @@
+{
+ "source": "file mtimes (stat) and log lines of attack/exact/certify, read 2026-12-06 23:3x",
+ "X5_run": {"log": "logs/exact_cegar_X5.log", "t0_est": "20:13:24 (X5_core000 mtime 20:14:28 at t=64s)", "end": "20:34:03 (log mtime; 'time limit; stop' at 1240s)",
+            "iterations_examined": "0..88 = 89", "new_sets": 17, "ended_by": "--time-limit (message in log)"},
+ "X5b_run": {"log": "logs/exact_cegar_X5b.log", "t0_est": "20:34:36 (X5_core017 mtime 20:35:16 at t=40s; exact_cegar.py edited 20:34:35)",
+             "last_logged": "it 240 at 1900s (X5_core048 mtime 21:06:17)", "end": "21:06:36 (log mtime; leaked-semaphore warning = external termination, no time-limit message)",
+             "iterations_examined": ">= 241 (0..240)", "new_sets": 32, "ended_by": "external kill; state 'result' text written by hand afterwards (state mtime 21:06:48)"},
+ "totals": {"loop_time_s": "about 1240 + 1920 = 3160 (about 53 min)", "sat_models_examined": ">= 330", "claimed": "about 61 min, about 310 models, X5b '221+' iterations"},
+ "lazy_count_check": "lazy_above=40000 gives 69 lazy among 82 preloaded/saved certified sets (P5 48 + P4 19 + X4 2), matching the logged header",
+ "distinct_ray_cores_blocked_in_5x8": ["P5:4", "P5:33", "P5:132", "P5:135", "P5:136"],
+ "audit_resume_run": {"log": "logs/resume_X5_audit.log", "workers": 1, "duration_s": 527, "iterations": 51, "lazy_hits": 47, "lazy_hits_validated": 47,
+                      "new_certified_sets": 4, "checker": "135/135 OK incl. new X5_core049-052 (copy in resume/certificates)", "stuck": false, "realizable": false, "unsat": false}
+}

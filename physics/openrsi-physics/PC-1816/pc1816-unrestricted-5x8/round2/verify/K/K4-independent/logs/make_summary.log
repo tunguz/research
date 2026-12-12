@@ -1,0 +1,315 @@
+{
+ "claim": "K4",
+ "verifier": "K4-independent",
+ "labels": {
+  "all": "numerical (floating point); independent code written from the proof text",
+  "method": "latitude integration with exact arc unions, all combinatorial breakpoints, cosine substitution + Gauss-Legendre; near-bound frames re-checked with scipy.quad on the breakpoint partition; Monte Carlo from the raw definition for validation"
+ },
+ "validation": {
+  "extremal": [
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "E_symH": 0.9999999999999968,
+    "Ep_asymF": 0.999999999999997,
+    "Ep_pdF": 0.999999999999997,
+    "E_resolves": true,
+    "Ep_resolves": true
+   },
+   {
+    "s": [
+     1.0,
+     0.9,
+     0.1
+    ],
+    "E_symH": 0.9999999999999953,
+    "Ep_asymF": 0.8055555555555525,
+    "Ep_pdF": 0.588235294117645,
+    "E_resolves": true,
+    "Ep_resolves": true
+   },
+   {
+    "s": [
+     1.0,
+     0.7,
+     0.05
+    ],
+    "E_symH": 0.9999999999999968,
+    "Ep_asymF": 0.6938775510204057,
+    "Ep_pdF": 0.24999999999999903,
+    "E_resolves": true,
+    "Ep_resolves": true
+   },
+   {
+    "s": [
+     1.0,
+     0.8947368421052632,
+     0.10526315789473684
+    ],
+    "E_symH": 0.9999999999999968,
+    "Ep_asymF": 0.8088235294117609,
+    "Ep_pdF": 0.5937499999999972,
+    "E_resolves": true,
+    "Ep_resolves": true
+   },
+   {
+    "s": [
+     1.0,
+     1.0,
+     0.3
+    ],
+    "E_symH": 0.9999999999999961,
+    "Ep_asymF": 0.9999999999999953,
+    "Ep_pdF": 0.9999999999999953,
+    "E_resolves": true,
+    "Ep_resolves": true
+   }
+  ],
+  "classification": {
+   "mismatches": 0,
+   "points": 2400000
+  },
+  "max_diff_nG24_vs_nG64": 1.0501415431685146e-08,
+  "max_diff_nG64_vs_quad": 1.2849443731255406e-13,
+  "max_abs_z_monte_carlo": 1.9135078692967775
+ },
+ "A_random": {
+  "frames": 8000,
+  "stats": {
+   "symH": {
+    "n": 8000,
+    "n_positive": 4830,
+    "max_ratio": 0.999839107221243,
+    "argmax": {
+     "s": [
+      1.0,
+      0.9999943768741937,
+      0.9187338139316158
+     ],
+     "kind": "perturbed extremal"
+    }
+   },
+   "symF": {
+    "n": 8000,
+    "n_positive": 6273,
+    "max_ratio": 1.0002574119809786,
+    "argmax": {
+     "s": [
+      1.0,
+      1.0,
+      0.0019967775575083237
+     ],
+     "kind": "relaxed K=2 (zone type)"
+    }
+   },
+   "asymH": {
+    "n": 8000,
+    "n_positive": 5281,
+    "max_ratio": 0.892348614672841,
+    "argmax": {
+     "s": [
+      1.0,
+      0.33292919743521443,
+      0.3275390879256381
+     ],
+     "kind": "perturbed extremal"
+    }
+   },
+   "asymF": {
+    "n": 8000,
+    "n_positive": 6925,
+    "max_ratio": 1.0000999038900877,
+    "argmax": {
+     "s": [
+      1.0,
+      1.0,
+      0.0019967775575083237
+     ],
+     "kind": "relaxed K=2 (zone type)"
+    }
+   },
+   "pdF": {
+    "n": 8000,
+    "n_positive": 6807,
+    "max_ratio": 1.0000999038900877,
+    "argmax": {
+     "s": [
+      1.0,
+      1.0,
+      0.0019967775575083237
+     ],
+     "kind": "relaxed K=2 (zone type)"
+    }
+   },
+   "pdH": {
+    "n": 8000,
+    "n_positive": 5190,
+    "max_ratio": 0.8297130535943344,
+    "argmax": {
+     "s": [
+      1.0,
+      0.36861086791268927,
+      0.12054621832009856
+     ],
+     "kind": "perturbed extremal"
+    }
+   }
+  },
+  "near_bound_count": 1993,
+  "near_bound_max_quad": 1.0000000000001226,
+  "near_bound_max_nG96": 1.0000000097999553,
+  "zones_max_quad": 1.0000000000000313,
+  "zones_min_ratio_symF_asymF_pdF": 0.9999999999999467,
+  "at_bound_frames": {
+   "symF|relaxed K=2 (zone type)|s2=True": 265,
+   "asymF|relaxed K=2 (zone type)|s2=True": 256,
+   "pdF|relaxed K=2 (zone type)|s2=True": 256,
+   "symF|relaxed K=2|s2=True": 141,
+   "asymF|relaxed K=2|s2=True": 138,
+   "pdF|relaxed K=2|s2=True": 138
+  }
+ },
+ "B_adversarial": {
+  "optimised_frames": 1200,
+  "max_ratio_per_rule": {
+   "symH": 1.0000000000000078,
+   "symF": 1.0000000000000078,
+   "asymH": 0.8760372186734323,
+   "asymF": 1.000000000000006,
+   "pdF": 1.0000000000000067,
+   "pdH": 0.80620696698657
+  },
+  "best_per_spectrum_rule": {
+   "0:symH": {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "ratio": 1.000000000000005,
+    "K": 2,
+    "start": "random",
+    "E": 1.0000000000000024,
+    "Ep": 0.0
+   },
+   "0:symF": {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "ratio": 1.0000000000000078,
+    "K": 2,
+    "start": "seedEp",
+    "E": 1.0000000000000024,
+    "Ep": 1.0000000000000024
+   },
+   "0:asymH": {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "ratio": 0.7561164505058426,
+    "K": 3,
+    "start": "seedE",
+    "E": 0.7560975609756123,
+    "Ep": 0.2439024390243912
+   },
+   "0:asymF": {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "ratio": 1.000000000000006,
+    "K": 2,
+    "start": "random",
+    "E": 1.0000000000000027,
+    "Ep": 1.0000000000000027
+   },
+   "0:pdF": {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "ratio": 1.0000000000000067,
+    "K": 2,
+    "start": "seedEp",
+    "E": 1.0000000000000027,
+    "Ep": 1.0000000000000027
+   },
+   "0:pdH": {
+    "s": [
+     1.0,
+     1.0,
+     0.05
+    ],
+    "ratio": 0.7561655778756862,
+    "K": 3,
+    "start": "seedEp",
+    "E": 0.7560975609756123,
+    "Ep": 0.2439024390243912
+   },
+   "1:symH": {
+    "s": [
+     1.0,
+     1.0,
+     0.2
+    ],
+    "ratio": 1.000000000000003,
+    "K": 2,
+    "start": "random",
+    "E": 1.0000000000000007,
+    "Ep": 0.0
+   },
+   "1:symF": {
+    "s": [
+     1.0,
+     1.0,
+     0.2
+    ],
+    "ratio": 1.0000000000000038,
+    "K": 2,
+    "start": "seedE",
+    "E": 1.0000000000000007,
+    "Ep": 1.0000000000000007
+   },
+   "1:asymH": {
+    "s": [
+     1.0,
+     1.0,
+     0.2
+    ],
+    "ratio": 0.7738613725934469,
+    "K": 3,
+    "start": "seedE",
+    "E": 0.7727272727272729,
+    "Ep": 0.2272727272727275
+   },
+   "1:asymF": {
+    "s": [
+     1.0,
+     1.0,
+     0.2
+    ],
+    "ratio": 1.0000000000000024,
+    "K": 2,
+    "start": "random",
+    "E": 1.0000000000000002,
+    "Ep": 1.0000000000000002
+   },
+   "1:pdF": {
+    "s": [
+     1.0,
+     1.0,
+     0.2
+    ],
+    "ratio": 1.0000000000000024,
+    "K": 2,
+    "start": "seedE",
+    

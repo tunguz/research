@@ -1,0 +1,549 @@
+{
+ "claim_id": "E1-GI-bound",
+ "verifier": "independent re-implementation (zgeom.py, check_bound.py); only numeric inputs of the track files (bases, test sets, weights, integer matrices) were used",
+ "model_rederived": "If a nonzero Bob outcome F annihilates a ray of every word of T, let K be the rays it annihilates: two non-parallel rays in K force range(F) = their common perpendicular line (generator: one of the common perpendiculars of the C(18,2) ray pairs, same-basis pairs included, i.e. the 18 Alice rays themselves), otherwise F is PSD on a^perp for a ray a in every word. So G in cone(E(T)); at G = I, F = Bob POVM element and the steered rays are conj(u); global conjugation maps the problem to itself.",
+ "exact": {
+  "library": {
+   "n_rays": 57,
+   "n_bases": 22,
+   "listed_equals_library_bases": true,
+   "listed_conj_equals_library_bases": false,
+   "listed_library_indices": [
+    10,
+    11,
+    12,
+    14,
+    16,
+    19
+   ],
+   "listed_conj_library_indices": [
+    10,
+    15,
+    14,
+    12,
+    20,
+    17
+   ]
+  },
+  "geometry": {
+   "lines": 108,
+   "planes": 18,
+   "line_incidence_histogram": {
+    "2": 99,
+    "4": 9
+   },
+   "parallel_ray_pairs": 0,
+   "cross_basis_orthogonal_pairs": 0
+  },
+  "P435": {
+   "test_set": {
+    "n_words": 126,
+    "total_weight": 1044,
+    "U_claimed": 24,
+    "weight_histogram": {
+     "1": 36,
+     "4": 54,
+     "20": 18,
+     "24": 18
+    }
+   },
+   "certificates": {
+    "n": 3525,
+    "trace_nonnegative_rejected": 0,
+    "time_s": 1.3
+   },
+   "singletons_refuted": 0,
+   "pairs": {
+    "total": 7875,
+    "refuted": 7182,
+    "unrefuted": 693
+   },
+   "listed_incompatible_pairs": {
+    "n": 7182,
+    "not_refuted_here": 0
+   },
+   "dfs": {
+    "nodes": 1918,
+    "capped": false,
+    "unrefuted_subset_size_histogram": {
+     "0": 1,
+     "1": 126,
+     "2": 693,
+     "3": 720,
+     "4": 297,
+     "5": 72,
+     "6": 9
+    },
+    "max_unrefuted_weight": 24,
+    "argmax": [
+     0,
+     18,
+     46,
+     78,
+     106,
+     122
+    ],
+    "argmax_words": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      2,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      2,
+      1,
+      0
+     ],
+     [
+      1,
+      2,
+      2,
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      2,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+     ]
+    ],
+    "memo_size": 9318,
+    "time_s": 0.0,
+    "rank_refutations": 0,
+    "cert_refutations": 7491
+   },
+   "verdict": {
+    "max_weight_excluded_by_one_setting_at_G_I": 24,
+    "matches_claimed_U": true,
+    "fractional_cover_lower_bound": "87/2",
+    "integer_settings_lower_bound": 44
+   }
+  },
+  "I36": {
+   "test_set": {
+    "n_words": 36,
+    "total_weight": 36,
+    "U_claimed": 1,
+    "weight_histogram": {
+     "1": 36
+    }
+   },
+   "certificates": {
+    "n": 614,
+    "trace_nonnegative_rejected": 0,
+    "time_s": 0.2
+   },
+   "pairs": {
+    "total": 630,
+    "refuted": 630,
+    "unrefuted": 0
+   },
+   "dfs": {
+    "nodes": 37,
+    "capped": false,
+    "unrefuted_subset_size_histogram": {
+     "0": 1,
+     "1": 36
+    },
+    "max_unrefuted_weight": 1,
+    "argmax": [
+     0
+    ],
+    "argmax_words": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "memo_size": 666,
+    "time_s": 0.0,
+    "rank_refutations": 0,
+    "cert_refutations": 630
+   },
+   "verdict": {
+    "max_weight_excluded_by_one_setting_at_G_I": 1,
+    "matches_claimed_U": true,
+    "fractional_cover_lower_bound": "36",
+    "integer_settings_lower_bound": 36
+   }
+  },
+  "I41": {
+   "test_set": {
+    "n_words": 41,
+    "total_weight": 41,
+    "U_claimed": 1,
+    "weight_histogram": {
+     "1": 41
+    }
+   },
+   "certificates": {
+    "n": 584,
+    "trace_nonnegative_rejected": 0,
+    "time_s": 0.2
+   },
+   "pairs": {
+    "total": 820,
+    "refuted": 820,
+    "unrefuted": 0
+   },
+   "dfs": {
+    "nodes": 42,
+    "capped": false,
+    "unrefuted_subset_size_histogram": {
+     "0": 1,
+     "1": 41
+    },
+    "max_unrefuted_weight": 1,
+    "argmax": [
+     0
+    ],
+    "argmax_words": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "memo_size": 861,
+    "time_s": 0.0,
+    "rank_refutations": 0,
+    "cert_refutations": 820
+   },
+   "verdict": {
+    "max_weight_excluded_by_one_setting_at_G_I": 1,
+    "matches_claimed_U": true,
+    "fractional_cover_lower_bound": "41",
+    "integer_settings_lower_bound": 41
+   }
+  },
+  "I72": {
+   "test_set": {
+    "n_words": 72,
+    "total_weight": 72,
+    "U_claimed": 5,
+    "weight_histogram": {
+     "1": 72
+    }
+   },
+   "certificates": {
+    "n": 807,
+    "trace_nonnegative_rejected": 0,
+    "time_s": 0.3
+   },
+   "pairs": {
+    "total": 2556,
+    "refuted": 411,
+    "unrefuted": 2145
+   },
+   "dfs": {
+    "nodes": 19998,
+    "capped": false,
+    "unrefuted_subset_size_histogram": {
+     "0": 1,
+     "1": 72,
+     "2": 2145,
+     "3": 9337,
+     "4": 7134,
+     "5": 1309
+    },
+    "max_unrefuted_weight": 5,
+    "argmax": [
+     0,
+     2,
+     3,
+     5,
+     14
+    ],
+    "argmax_words": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      2,
+      2,
+      0,
+      2
+     ]
+    ],
+    "memo_size": 136786,
+    "time_s": 0.4,
+    "rank_refutations": 0,
+    "cert_refutations": 120487
+   },
+   "verdict": {
+    "max_weight_excluded_by_one_setting_at_G_I": 5,
+    "matches_claimed_U": true,
+    "fractional_cover_lower_bound": "72/5",
+    "integer_settings_lower_bound": 15
+   }
+  },
+  "orbits_and_test_sets": {
+   "stabilizer_size_ray_perms": 36,
+   "n_orbits": 28,
+   "orbit_size_histogram": {
+    "18": 14,
+    "36": 13,
+    "9": 1
+   },
+   "rep_orbit_sizes": {
+    "0": 18,
+    "2": 18,
+    "4": 18,
+    "5": 36,
+    "6": 36
+   },
+   "cert_P435.json": {
+    "n": 126,
+    "equals_claimed_orbit_union_with_weights": true,
+    "total_weight": 1044
+   },
+   "cert_I36.json": {
+    "n": 36,
+    "equals_claimed_orbit_union_with_weights": true,
+    "total_weight": 36
+   },
+   "cert_I.json": {
+    "n": 72,
+    "equals_claimed_orbit_union_with_weights": true,
+    "total_weight": 72
+   },
+   "cert_P42.json": {
+    "n": 90,
+    "equals_claimed_orbit_union_with_weights": true,
+    "total_weight": 252
+   },
+   "cert_I41.json": {
+    "n": 41,
+    "orbit_counts": {
+     "0": 3,
+     "2": 16,
+     "4": 18,
+     "5": 4
+    }
+   }
+  },
+  "tight_frame_povms": {
+   "n_exact_tight_frame_povms": 3,
+   "max_weight_on_P435_set": 24,
+   "all_excluded_144": true,
+   "examples": [
+    {
+     "bases": [
+      1,
+      3,
+      4,
+      5
+     ],
+     "outcomes": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "c": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+     ],
+     "n_excluded": 144,
+     "weight_on_P435_set": 24
+    },
+    {
+     "bases": [
+      1,
+      3,
+      4,
+      5
+     ],
+     "outcomes": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "c": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+     ],
+     "n_excluded": 144,
+     "weight_on_P435_set": 24
+    },
+    {
+     "bases": [
+      1,
+      3,
+      4,
+      5
+     ],
+     "outcomes": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "c": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+     ],
+     "n_excluded": 144,
+     "weight_on_P435_set": 24
+    }
+   ]
+  }
+ },
+ "controls": {
+  "mutations": {
+   "cert_P435.json": {
+    "U": 24,
+    "original": 24,
+    "M1_conj_rays_only": "exceeds U=24 (found unrefuted weight 25): bound fails",
+    "M1b_conj_rays_and_certs": 24,
+    "M2_offdiag_x01_plus1": 24,
+    "M3_diag_h00_minus1": 24,
+    "M4_random_half": "exceeds U=24 (found unrefuted weight 28): bound fails",
+    "M5_trace_made_nonneg": "exceeds U=24 (found unrefuted weight 44): bound fails",
+    "minimal_heavy_cliques": {
+     "n_minimal_heavy_cliques": 144,
+     "size_histogram": {
+      "3": 144
+     },
+     "unrefuted": 0
+    }
+   },
+   "cert_I36.json": {
+    "U": 1,
+    "original": 1,
+    "M1_conj_rays_only": "exceeds U=1 (found unrefuted weight 2): bound fails",
+    "M1b_conj_rays_and_certs": 1,
+    "M2_offdiag_x01_plus1": 1,
+    "M3_diag_h00_minus1": 1,
+    "M4_random_half": "exceeds U=1 (found unrefuted weight 2): bound fails",
+    "M5_trace_made_nonneg": "exceeds U=1 (found unrefuted weight 2): bound fails"
+   }
+  },
+  "note": "M2/M3 (+1 on one integer entry of every matrix) do not break the bound: the matrices have slack (entries ~1e9); M1 (conjugated rays, matrices not conjugated), M4 (random half of the matrices) and M5 (trace made >= 0) all break it; M1b (rays and matrices conjugated) reproduces it."
+ },
+ "numerical": {
+  "float_sign_check_P435": {
+   "file": "cert_P435.json",
+   "certs": 3525,
+   "dangerous_exactOK_floatNegative": 0,
+   "exactNotOK_floatPositive": 0,
+   "time_s": 1.6
+  },
+  "float_sign_check_I41": {
+   "file": "cert_I41.json",
+   "certs": 584,
+   "dangerous_exactOK_floatNegative": 0,
+   "exactNotOK_floatPositive": 0,
+   "time_s": 0.3
+  },
+  "float_sign_check_I36": {
+   "file": "cert_I36.json",
+   "certs": 614,
+   "dangerous_exactOK_floatNegative": 0,
+   "exactNotOK_floatPositive": 0,
+   "time_s": 0.3
+  },
+  "float_sign_check_I72": {
+   "file": "cert_I.json",
+   "certs": 807,
+   "dangerous_exactOK_floatNegative": 0,
+   "exactNotOK_floatPositive": 0,
+   "time_s": 0.4
+  },
+  "sdp_distance_checks": {
+   "unrefuted_pairs": 693,
+   "unrefuted_pairs_max_dist": 5.806062593002614e-09,
+   "unrefuted_pairs_n_dist_gt_1e-6": 0,
+   "refuted_pairs_sampled": 300,
+   "refuted_pairs_min_dist": 0.033616537114283376,
+   "time_s": 19.5,
+   "argmax_set_dist_cert_P435": 5.989182664502793e-11,
+   "argmax_set_dist_cert_I": 0.42921192262489666
+  },
+  "sdp_all_refuted_sets": {
+   "refuted_pairs": 7182,
+   "refuted_pairs_min_dist": 0.023066367934455545,
+   "refuted_pairs_n_dist_lt_1e-4": 0,
+   "heavy_triples": 144,
+   "heavy_triples_min_dist": 0.06723047453807147,
+   "heavy_triples_n_dist_lt_1e-4": 0,
+   "time_s": 136.2
+  }
+ },
+ "not_reproduced": [
+  "the track verifier closed-set enumeration statistics (565,175 / 355,255 / 3,127,627 closed sets; 815 / 630 / 269,316 minimal targets): a different (bottom-up) enumeration was used here, which reaches the same conclusions; these counts are process statistics, not part of the claim",
+  "column generation value 43.5 on the 126 words and the 49.5 upper value (numerical context, not part of this claim)",
+  "maximality of the 41-clique (only the >= 41 bound from the listed 41 words was checked)"
+ ]
+}

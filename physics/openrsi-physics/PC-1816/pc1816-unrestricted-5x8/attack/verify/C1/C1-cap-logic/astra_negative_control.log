@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import verify_real_analogue as V; V.verify(V.SEEDS[:6])
+                                      ~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup/verify_real_analogue.py", line 154, in verify
+    assert cap <= 4, f"Unseparated eligible set permits weight {cap}"
+           ^^^^^^^^
+AssertionError: Unseparated eligible set permits weight 5
+exit=1

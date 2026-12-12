@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A3/C7-logic/criterion_core12.py", line 221, in <module>
+    out[key] = fn()
+               ~~^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A3/C7-logic/criterion_core12.py", line 217, in <lambda>
+    'C': ('C_free_G_phi_model_realizer', lambda: check_C(rng)),
+                                                 ~~~~~~~^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A3/C7-logic/criterion_core12.py", line 160, in check_C
+    r = least_squares(resid_free, z0, method='lm', xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=6000)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/_lib/_util.py", line 662, in inner
+    return func(*args, **kwargs)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/optimize/_lsq/least_squares.py", line 952, in least_squares
+    raise ValueError("Method 'lm' doesn't work when the number of "
+                     "residuals is less than the number of variables.")
+ValueError: Method 'lm' doesn't work when the number of residuals is less than the number of variables.

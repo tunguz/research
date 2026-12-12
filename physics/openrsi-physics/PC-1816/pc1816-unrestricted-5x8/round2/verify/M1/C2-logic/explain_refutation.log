@@ -1,0 +1,154 @@
+base closure contradiction: None facts 103
+t1a ((2, 0), (1, 1), 3) holds
+t1b ((1, 1), (4, 2), -2) not derived
+t2a ((2, 0), (1, 2), 3) not derived
+t2b ((1, 2), (4, 2), -2) holds
+t0a ((2, 0), (1, 0), 3) not derived
+t0b ((1, 0), (4, 2), -2) not derived
+--- derivations of the vanishing factors
+  [0] REL (0, 0) (0, 1) m=1                    by setting from []
+  [1] REL (0, 0) (0, 2) m=1                    by setting from []
+  [2] REL (0, 1) (0, 2) m=1                    by setting from []
+  [3] REL (1, 0) (1, 1) m=1                    by setting from []
+  [4] REL (1, 0) (1, 2) m=1                    by setting from []
+  [5] REL (1, 1) (1, 2) m=1                    by setting from []
+  [6] REL (2, 0) (2, 1) m=1                    by setting from []
+  [9] REL (3, 0) (3, 1) m=1                    by setting from []
+  [10] REL (3, 0) (3, 2) m=1                    by setting from []
+  [11] REL (3, 1) (3, 2) m=1                    by setting from []
+  [12] REL (4, 0) (4, 1) m=1                    by setting from []
+  [13] REL (4, 0) (4, 2) m=1                    by setting from []
+  [14] REL (4, 1) (4, 2) m=1                    by setting from []
+  [15] REL (0, 0) (4, 1) m=0                    by edge from []
+  [16] REL (0, 0) (4, 2) m=0                    by edge from []
+  [18] REL (0, 1) (3, 2) m=0                    by edge from []
+  [19] REL (0, 2) (1, 1) m=0                    by edge from []
+  [20] REL (0, 2) (1, 2) m=0                    by edge from []
+  [22] REL (1, 0) (3, 0) m=0                    by edge from []
+  [23] REL (1, 0) (4, 0) m=0                    by edge from []
+  [24] REL (1, 0) (4, 2) m=0                    by edge from []
+  [25] REL (1, 2) (3, 1) m=0                    by edge from []
+  [26] REL (1, 2) (3, 2) m=0                    by edge from []
+  [30] REL (2, 1) (3, 0) m=0                    by edge from []
+  [31] REL (2, 1) (4, 1) m=0                    by edge from []
+  [32] REL (3, 0) (4, 0) m=0                    by edge from []
+  [33] REL (3, 2) (4, 0) m=0                    by edge from []
+  [34] REL (3, 2) (4, 1) m=0                    by edge from []
+  [35] PROP (0, 2) = c K^1 (1, 0)               by perp from [19, 20, 3, 4] pair=[(1, 1), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 5}
+  [36] PROP (3, 1) = c K^-1 (4, 0)              by perp from [9, 11, 32, 33] pair=[(3, 0), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 10}
+  [37] PROP (1, 2) = c K^1 (3, 0)               by perp from [25, 26, 9, 10] pair=[(3, 1), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 11}
+  [38] PROP (3, 2) = c K^1 (4, 2)               by perp from [33, 34, 13, 14] pair=[(4, 0), (4, 1)] j=0 indep={'kind': 'rel', 'fact': 12}
+  [39] PROP (1, 0) = c K^1 (4, 1)               by perp from [23, 24, 12, 14] pair=[(4, 0), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 13}
+  [40] PROP (0, 0) = c K^1 (4, 0)               by perp from [15, 16, 12, 13] pair=[(4, 1), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 14}
+  [41] REL (0, 2) (3, 0) m=-1                   by transfer from [35, 22]
+  [51] REL (4, 0) (1, 2) m=-1                   by transfer from [36, 25]
+  [54] REL (1, 2) (2, 1) m=-1                   by transfer from [37, 30]
+  [55] REL (1, 2) (0, 2) m=-2                   by transfer from [37, 41]
+  [65] REL (4, 2) (0, 1) m=1                    by transfer from [38, 18]
+  [68] REL (1, 0) (2, 1) m=-1                   by transfer from [39, 31]
+  [76] REL (0, 0) (1, 2) m=-2                   by transfer from [40, 51]
+  [82] PROP (0, 1) = c K^-3 (1, 2)              by perp from [0, 2, 76, 55] pair=[(0, 0), (0, 2)] j=0 indep={'kind': 'rel', 'fact': 1}
+  [84] PROP (1, 1) = c K^-2 (2, 1)              by perp from [3, 5, 68, 54] pair=[(1, 0), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 4}
+  [97] REL (1, 2) (4, 2) m=-2                   by transfer from [82, 65]
+  [101] REL (1, 1) (2, 0) m=3                    by transfer from [84, 6]
+branch t0a ((2, 0), (1, 0), 3) -> {'rule': 'positivity', 'prop': 286, 'rel': 65}
+--- branch t0a contradiction derivation
+  [0] REL (0, 0) (0, 1) m=1                    by setting from []
+  [1] REL (0, 0) (0, 2) m=1                    by setting from []
+  [2] REL (0, 1) (0, 2) m=1                    by setting from []
+  [3] REL (1, 0) (1, 1) m=1                    by setting from []
+  [4] REL (1, 0) (1, 2) m=1                    by setting from []
+  [5] REL (1, 1) (1, 2) m=1                    by setting from []
+  [6] REL (2, 0) (2, 1) m=1                    by setting from []
+  [9] REL (3, 0) (3, 1) m=1                    by setting from []
+  [10] REL (3, 0) (3, 2) m=1                    by setting from []
+  [11] REL (3, 1) (3, 2) m=1                    by setting from []
+  [12] REL (4, 0) (4, 1) m=1                    by setting from []
+  [13] REL (4, 0) (4, 2) m=1                    by setting from []
+  [14] REL (4, 1) (4, 2) m=1                    by setting from []
+  [15] REL (0, 0) (4, 1) m=0                    by edge from []
+  [16] REL (0, 0) (4, 2) m=0                    by edge from []
+  [19] REL (0, 2) (1, 1) m=0                    by edge from []
+  [20] REL (0, 2) (1, 2) m=0                    by edge from []
+  [22] REL (1, 0) (3, 0) m=0                    by edge from []
+  [23] REL (1, 0) (4, 0) m=0                    by edge from []
+  [24] REL (1, 0) (4, 2) m=0                    by edge from []
+  [25] REL (1, 2) (3, 1) m=0                    by edge from []
+  [26] REL (1, 2) (3, 2) m=0                    by edge from []
+  [28] REL (2, 0) (3, 1) m=0                    by edge from []
+  [29] REL (2, 0) (4, 2) m=0                    by edge from []
+  [30] REL (2, 1) (3, 0) m=0                    by edge from []
+  [31] REL (2, 1) (4, 1) m=0                    by edge from []
+  [32] REL (3, 0) (4, 0) m=0                    by edge from []
+  [33] REL (3, 2) (4, 0) m=0                    by edge from []
+  [34] REL (3, 2) (4, 1) m=0                    by edge from []
+  [35] REL (2, 0) (1, 0) m=3                    by case from []
+  [36] PROP (0, 2) = c K^1 (1, 0)               by perp from [19, 20, 3, 4] pair=[(1, 1), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 5}
+  [37] PROP (3, 1) = c K^-1 (4, 0)              by perp from [9, 11, 32, 33] pair=[(3, 0), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 10}
+  [38] PROP (1, 2) = c K^1 (3, 0)               by perp from [25, 26, 9, 10] pair=[(3, 1), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 11}
+  [39] PROP (3, 2) = c K^1 (4, 2)               by perp from [33, 34, 13, 14] pair=[(4, 0), (4, 1)] j=0 indep={'kind': 'rel', 'fact': 12}
+  [40] PROP (1, 0) = c K^1 (4, 1)               by perp from [23, 24, 12, 14] pair=[(4, 0), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 13}
+  [41] PROP (0, 0) = c K^1 (4, 0)               by perp from [15, 16, 12, 13] pair=[(4, 1), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 14}
+  [42] REL (0, 2) (3, 0) m=-1                   by transfer from [36, 22]
+  [43] REL (0, 2) (4, 0) m=-1                   by transfer from [36, 23]
+  [44] REL (0, 2) (4, 2) m=-1                   by transfer from [36, 24]
+  [53] REL (4, 0) (1, 2) m=-1                   by transfer from [37, 25]
+  [54] REL (4, 0) (2, 0) m=-1                   by transfer from [37, 28]
+  [56] REL (1, 2) (2, 1) m=-1                   by transfer from [38, 30]
+  [57] REL (1, 2) (0, 2) m=-2                   by transfer from [38, 42]
+  [62] REL (3, 2) (0, 0) m=-1                   by transfer from [39, 16]
+  [64] REL (3, 2) (2, 0) m=-1                   by transfer from [39, 29]
+  [65] REL (3, 2) (0, 2) m=-2                   by transfer from [39, 44]
+  [70] REL (1, 0) (2, 1) m=-1                   by transfer from [40, 31]
+  [78] REL (0, 0) (0, 2) m=-2                   by transfer from [41, 43]
+  [79] REL (0, 0) (1, 2) m=-2                   by transfer from [41, 53]
+  [80] REL (0, 0) (2, 0) m=-2                   by transfer from [41, 54]
+  [85] PROP (0, 1) = c K^-3 (1, 2)              by perp from [0, 2, 79, 57] pair=[(0, 0), (0, 2)] j=0 indep={'kind': 'rel', 'fact': 1}
+  [88] PROP (1, 2) = c K^2 (2, 0)               by perp from [4, 56, 35, 6] pair=[(1, 0), (2, 1)] j=-2 indep={'kind': 'rel', 'fact': 70}
+  [96] REL (0, 1) (0, 2) m=3                    by transfer from [85, 20]
+  [118] REL (2, 0) (0, 2) m=0                    by transfer from [88, 57]
+  [126] PROP (0, 1) = c K^-3 (2, 0)              by perp from [0, 96, 80, 118] pair=[(0, 0), (0, 2)] j=2 indep={'kind': 'rel', 'fact': 1}
+  [148] REL (0, 1) (3, 2) m=2                    by transfer from [126, 64]
+  [286] PROP (0, 2) = c K^1 (3, 2)               by perp from [78, 2, 62, 148] pair=[(0, 0), (0, 1)] j=3 indep={'kind': 'rel', 'fact': 0}
+branch t0b ((1, 0), (4, 2), -2) -> {'rule': 'positivity', 'prop': 258, 'rel': 66}
+--- branch t0b contradiction derivation
+  [0] REL (0, 0) (0, 1) m=1                    by setting from []
+  [2] REL (0, 1) (0, 2) m=1                    by setting from []
+  [3] REL (1, 0) (1, 1) m=1                    by setting from []
+  [4] REL (1, 0) (1, 2) m=1                    by setting from []
+  [5] REL (1, 1) (1, 2) m=1                    by setting from []
+  [9] REL (3, 0) (3, 1) m=1                    by setting from []
+  [10] REL (3, 0) (3, 2) m=1                    by setting from []
+  [11] REL (3, 1) (3, 2) m=1                    by setting from []
+  [12] REL (4, 0) (4, 1) m=1                    by setting from []
+  [13] REL (4, 0) (4, 2) m=1                    by setting from []
+  [14] REL (4, 1) (4, 2) m=1                    by setting from []
+  [15] REL (0, 0) (4, 1) m=0                    by edge from []
+  [16] REL (0, 0) (4, 2) m=0                    by edge from []
+  [18] REL (0, 1) (3, 2) m=0                    by edge from []
+  [19] REL (0, 2) (1, 1) m=0                    by edge from []
+  [20] REL (0, 2) (1, 2) m=0                    by edge from []
+  [22] REL (1, 0) (3, 0) m=0                    by edge from []
+  [23] REL (1, 0) (4, 0) m=0                    by edge from []
+  [24] REL (1, 0) (4, 2) m=0                    by edge from []
+  [25] REL (1, 2) (3, 1) m=0                    by edge from []
+  [26] REL (1, 2) (3, 2) m=0                    by edge from []
+  [33] REL (3, 2) (4, 0) m=0                    by edge from []
+  [34] REL (3, 2) (4, 1) m=0                    by edge from []
+  [35] REL (1, 0) (4, 2) m=-2                   by case from []
+  [36] PROP (0, 2) = c K^1 (1, 0)               by perp from [19, 20, 3, 4] pair=[(1, 1), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 5}
+  [38] PROP (1, 2) = c K^1 (3, 0)               by perp from [25, 26, 9, 10] pair=[(3, 1), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 11}
+  [39] PROP (3, 2) = c K^1 (4, 2)               by perp from [33, 34, 13, 14] pair=[(4, 0), (4, 1)] j=0 indep={'kind': 'rel', 'fact': 12}
+  [41] PROP (0, 0) = c K^1 (4, 0)               by perp from [15, 16, 12, 13] pair=[(4, 1), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 14}
+  [42] REL (0, 2) (3, 0) m=-1                   by transfer from [36, 22]
+  [43] REL (0, 2) (4, 0) m=-1                   by transfer from [36, 23]
+  [44] REL (0, 2) (4, 2) m=-1                   by transfer from [36, 24]
+  [45] REL (0, 2) (4, 2) m=-3                   by transfer from [36, 35]
+  [57] REL (1, 2) (0, 2) m=-2                   by transfer from [38, 42]
+  [62] REL (3, 2) (0, 0) m=-1                   by transfer from [39, 16]
+  [66] REL (3, 2) (0, 2) m=-2                   by transfer from [39, 44]
+  [67] REL (3, 2) (0, 2) m=-4                   by transfer from [39, 45]
+  [81] REL (0, 0) (0, 2) m=-2                   by transfer from [41, 43]
+  [91] PROP (0, 2) = c K^-2 (0, 2)              by perp from [20, 66, 57, 67] pair=[(1, 2), (3, 2)] j=-2 indep={'kind': 'rel', 'fact': 26}
+  [134] REL (0, 2) (0, 1) m=-1                   by transfer from [91, 2]
+  [258] PROP (0, 2) = c K^1 (3, 2)               by perp from [81, 134, 62, 18] pair=[(0, 0), (0, 1)] j=1 indep={'kind': 'rel', 'fact': 0}

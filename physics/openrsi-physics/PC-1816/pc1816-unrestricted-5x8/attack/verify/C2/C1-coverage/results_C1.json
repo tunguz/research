@@ -1,0 +1,471 @@
+{
+ "orbit_check": {
+  "rays": 57,
+  "bases": 22,
+  "ray_maps": 432,
+  "basis_perms": 432,
+  "subsets": 74613,
+  "orbits_union_find": 331,
+  "listed_reps": 331,
+  "reps_distinct_orbits": 331,
+  "every_orbit_has_a_rep": true,
+  "partition": {
+   "lb_gt_7": 314,
+   "lb_ge_9": 246,
+   "min_lb": 8.000000000000002,
+   "dead_numerical": 16,
+   "unresolved": 1,
+   "overlap_lb_dead": 0,
+   "covered": 331,
+   "reps_not_covered": [],
+   "covered_not_reps": []
+  }
+ },
+ "dead_orbits_exact_recheck": {
+  "valid": 16,
+  "of": 16
+ },
+ "positive_controls": [
+  {
+   "kind": "real_analogue",
+   "lb": 10.5,
+   "status": "converged",
+   "iters": 7,
+   "sdps": 662,
+   "rescues": 0
+  },
+  {
+   "kind": "cabello",
+   "lb": 9.0,
+   "status": "converged",
+   "iters": 1,
+   "sdps": 45,
+   "rescues": 0
+  }
+ ],
+ "robust_recheck_e57": {
+  "n": 24,
+  "all_above_7": true,
+  "min_recheck_lb": 7.25,
+  "total_rescues": 0,
+  "total_solver_fails": 0,
+  "max_abs_diff_vs_recorded_when_both_stop_early": null,
+  "records": [
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     12,
+     17,
+     21
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 157,
+    "time": 4.6
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     16
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 320,
+    "time": 8.9
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     16,
+     18
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 348,
+    "time": 8.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     12,
+     17,
+     21
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 418,
+    "time": 8.9
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     4,
+     10,
+     17
+    ],
+    "recorded_lb": 8.166666666666666,
+    "recheck_lb": 8.166666666666668,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 572,
+    "time": 13.4
+   },
+   {
+    "idx": [
+     1,
+     4,
+     11,
+     15,
+     16,
+     20
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 577,
+    "time": 12.9
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     13,
+     18,
+     21
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 975,
+    "time": 24.0
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     13,
+     16,
+     19
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 1306,
+    "time": 33.8
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     8,
+     10,
+     18
+    ],
+    "recorded_lb": 8.25,
+    "recheck_lb": 8.25,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 1420,
+    "time": 27.9
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     12,
+     16,
+     17
+    ],
+    "recorded_lb": 8.2,
+    "recheck_lb": 8.2,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 1900,
+    "time": 57.4
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     15,
+     18
+    ],
+    "recorded_lb": 14.0,
+    "recheck_lb": 14.0,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 552,
+    "time": 16.1
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     15,
+     21
+    ],
+    "recorded_lb": 8.5,
+    "recheck_lb": 8.5,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 724,
+    "time": 20.3
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     12,
+     17
+    ],
+    "recorded_lb": 9.0,
+    "recheck_lb": 9.0,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 949,
+    "time": 21.6
+   },
+   {
+    "idx": [
+     1,
+     4,
+     11,
+     12,
+     19,
+     20
+    ],
+    "recorded_lb": 10.0,
+    "recheck_lb": 7.5,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 122,
+    "time": 4.9
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     18
+    ],
+    "recorded_lb": 9.333333333333334,
+    "recheck_lb": 7.25,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 1312,
+    "time": 29.2
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     11,
+     13,
+     18
+    ],
+    "recorded_lb": 8.75,
+    "recheck_lb": 8.0,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 2091,
+    "time": 51.1
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     12,
+     14,
+     21
+    ],
+    "recorded_lb": 9.0,
+    "recheck_lb": 9.0,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 5139,
+    "time": 96.6
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     12,
+     13
+    ],
+    "recorded_lb": 17.5,
+    "recheck_lb": 17.5,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 6112,
+    "time": 113.1
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     12,
+     14,
+     16
+    ],
+    "recorded_lb": 8.000000000000002,
+    "recheck_lb": 8.0,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 4301,
+    "time": 60.9
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     12,
+     14,
+     17
+    ],
+    "recorded_lb": 8.125,
+    "recheck_lb": 8.125,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 19284,
+    "time": 365.6
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     14,
+     17
+    ],
+    "recorded_lb": 8.125,
+    "recheck_lb": 8.125,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 20807,
+    "time": 392.3
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     17,
+     20
+    ],
+    "recorded_lb": 8.25,
+    "recheck_lb": 8.25,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 3338,
+    "time": 99.0
+   },
+   {
+    "idx": [
+     1,
+     10,
+     12,
+     14,
+     16,
+     19
+    ],
+    "recorded_lb": 8.333333333333334,
+    "recheck_lb": 8.333333333333334,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 4788,
+    "time": 116.7
+   },
+   {
+    "idx": [
+     1,
+     10,
+     11,
+     13,
+     16,
+     19
+    ],
+    "recorded_lb": 8.25,
+    "recheck_lb": 8.25,
+    "recheck_status": "stopped-lb>7",
+    "rescues": 0,
+    "solver_fails": 0,
+    "sdps": 5200,
+    "time": 129.5
+   }
+  ]
+ },
+ "projective_vs_povm_consistency": {
+  "n": 39,
+  "inconsistent": 0,
+  "finite_lp_real": 4,
+  "realizable_free_bases_tested": 1194,
+  "oracle_false_negatives_on_them": 0
+ }
+}
