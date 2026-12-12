@@ -1,0 +1,14 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/E2/C3-independent/dead_indep.py:85: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+[1, 9, 23, 37, 39] dead(scs) 15 exact 4 border 0 bad 0 9s
+[1, 39, 45, 63, 68] dead(scs) 11 exact 11 border 0 bad 0 17s
+[3, 9, 17, 19, 23] dead(scs) 16 exact 2 border 0 bad 0 26s
+[3, 9, 17, 19, 24] dead(scs) 15 exact 5 border 0 bad 0 35s
+[3, 15, 35, 38, 62] dead(scs) 14 exact 7 border 0 bad 0 44s
+[3, 15, 36, 37, 62] dead(scs) 11 exact 8 border 0 bad 0 53s
+track cert [1, 9, 23, 37, 39] [0, 1, 0, 0, 1] True True {'trace': '-270133/500000', 'min_restriction_entry_or_det': 0.001175976939}
+track cert [1, 39, 45, 63, 68] [2, 0, 2, 0, 1] True True {'trace': '-240989/500000', 'min_restriction_entry_or_det': 0.001102114743}
+track cert [3, 9, 17, 19, 23] [2, 2, 2, 1, 2] True True {'trace': '-270133/500000', 'min_restriction_entry_or_det': 0.001176098915}
+track cert [3, 9, 17, 19, 24] [2, 2, 2, 1, 2] True True {'trace': '-270133/500000', 'min_restriction_entry_or_det': 0.001176098915}
+track cert [3, 15, 35, 38, 62] [1, 1, 0, 1, 2] True True {'trace': '-93541/200000', 'min_restriction_entry_or_det': 0.002051989029}
+track cert [3, 15, 36, 37, 62] [2, 2, 2, 2, 1] True True {'trace': '-226637/500000', 'min_restriction_entry_or_det': 0.002567729068}

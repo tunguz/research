@@ -1,0 +1,228 @@
+{
+ "claim": "N1",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "label": "exact",
+ "wcerts_sha256": "a379812aba0446fddc78d2f1450c71d03dc6587f1214e434ea3080f75f36b59a",
+ "rerun_verify_wempty": {
+  "log": "rerun_verify_wempty.log",
+  "result": "verified W-emptiness certificates: 4870",
+  "time_s": 82.8
+ },
+ "independent_exact_checker": {
+  "script": "indep_check.py",
+  "n_checked": 4870,
+  "n_ok": 4870,
+  "n_bad": 0,
+  "by_lib_m": {
+   "e57_5": 143,
+   "e57_6": 295,
+   "gauss2_5": 475,
+   "gauss2_6": 123,
+   "real2_5": 2927,
+   "real2_6": 510,
+   "u12_5": 15,
+   "u12_6": 382
+  },
+  "method": "Q(i,sqrt3) integer arithmetic; M H M >= 0 with M=(a^dag a)I - a a^dag via all 7 principal minors; -(sum H) > 0 via all 7 principal minors",
+  "library_vs_library_sweep_float": [
+   {
+    "lib": "e57",
+    "rays_exact": 57,
+    "rays_float": 57,
+    "bases_exact": 22,
+    "bases_float": 22,
+    "bases_equal": true,
+    "worst_overlap_dev": 2.220446049250313e-16,
+    "ok": true
+   },
+   {
+    "lib": "gauss2",
+    "rays_exact": 151,
+    "rays_float": 151,
+    "bases_exact": 75,
+    "bases_float": 75,
+    "bases_equal": true,
+    "worst_overlap_dev": 2.220446049250313e-16,
+    "ok": true
+   },
+   {
+    "lib": "real2",
+    "rays_exact": 49,
+    "rays_float": 49,
+    "bases_exact": 26,
+    "bases_float": 26,
+    "bases_equal": true,
+    "worst_overlap_dev": 2.220446049250313e-16,
+    "ok": true
+   },
+   {
+    "lib": "u12",
+    "rays_exact": 183,
+    "rays_float": 183,
+    "bases_exact": 67,
+    "bases_float": 67,
+    "bases_equal": true,
+    "worst_overlap_dev": 2.220446049250313e-16,
+    "ok": true
+   }
+  ]
+ },
+ "library_verify_wempty_vs_independent": {
+  "e57": {
+   "rays": 57,
+   "bases": 22,
+   "equal_to_independent_build": true
+  },
+  "gauss2": {
+   "rays": 151,
+   "bases": 75,
+   "equal_to_independent_build": true
+  },
+  "real2": {
+   "rays": 49,
+   "bases": 26,
+   "equal_to_independent_build": true
+  },
+  "u12": {
+   "rays": 183,
+   "bases": 67,
+   "equal_to_independent_build": true
+  }
+ },
+ "bookkeeping": {
+  "n_certs": 4870,
+  "dup_ordered": 0,
+  "dup_as_sets": 0,
+  "n_certs_not_in_jobs": 0,
+  "certs_by_lib_m": {
+   "e57_5": 143,
+   "e57_6": 295,
+   "gauss2_5": 475,
+   "gauss2_6": 123,
+   "real2_5": 2927,
+   "real2_6": 510,
+   "u12_5": 15,
+   "u12_6": 382
+  },
+  "certs_by_source": {
+   "five_untested": 1923,
+   "near5": 1637,
+   "e57_six": 295,
+   "ext6_gauss2": 123,
+   "ext6_real2": 510,
+   "ext6_u12": 382
+  },
+  "classify_label_of_certified": {
+   "empty": 4870
+  },
+  "uncertified_classify_labels": {
+   "I3": 16,
+   "larger": 55,
+   "nonempty-without-I": 1
+  },
+  "nwords_hist": {
+   "3": 2181,
+   "4": 1329,
+   "6": 943,
+   "8": 237,
+   "12": 152,
+   "16": 20,
+   "24": 6,
+   "729": 2
+  },
+  "maxden_hist": {
+   "100": 4868,
+   "1000": 2
+  },
+  "max_abs_component": 1214.335
+ },
+ "scope_jobs_equal_round_one_sources": true,
+ "source_sizes": {
+  "e57_six": 331,
+  "five_untested": 1928,
+  "near5": 1642,
+  "ext6_u12": 404,
+  "ext6_real2": 513,
+  "ext6_gauss2": 124
+ },
+ "float_margins_informational": {
+  "min_eig_minus_sumH": 0.9439444872453364,
+  "min_plane_eig": 0.0024648162415120043
+ },
+ "negative_controls": {
+  "original": [
+   122,
+   122,
+   122
+  ],
+  "v1_sumH_plus_2I": {
+   "n": 122,
+   "A_accepts": 0,
+   "B_accepts": 0,
+   "A_B_disagree": 0,
+   "errors": 0
+  },
+  "v2_flip_sign_Hj": {
+   "n": 122,
+   "A_accepts": 0,
+   "B_accepts": 0,
+   "A_B_disagree": 0,
+   "errors": 0
+  },
+  "v3_relabel_word": {
+   "n": 122,
+   "A_accepts": 0,
+   "B_accepts": 0,
+   "A_B_disagree": 0,
+   "errors": 0
+  },
+  "v4_other_basis": {
+   "n": 122,
+   "A_accepts": 3,
+   "B_accepts": 3,
+   "A_B_disagree": 0,
+   "errors": 0
+  },
+  "v5_drop_word": {
+   "n": 122,
+   "A_accepts": 0,
+   "B_accepts": 0,
+   "A_B_disagree": 0,
+   "errors": 0
+  }
+ },
+ "primal_sanity_numerical": {
+  "n_certs": 40,
+  "n_states": 160,
+  "states_with_all_cert_words_excludable": 0,
+  "known_game_configs_certified": {
+   "e57 (0, 10, 13, 18, 21)": false,
+   "u12 (0, 19, 25, 47, 53)": false,
+   "real2 (0, 22, 23, 24, 25)": false
+  },
+  "positive_control_cabello_I3": {
+   "config": [
+    "e57",
+    [
+     0,
+     10,
+     13,
+     18,
+     21
+    ]
+   ],
+   "n_words": 243,
+   "min_t": 0.011732704353459487,
+   "max_t": 0.08333333342791856,
+   "n_negative_below_1e-7": 0
+  }
+ },
+ "notes": [
+  "Proof logic audited: H_j in K(w_j)* and -(sum H_j) > 0 exclude every G >= 0, G != 0 from the intersection of K(w_j); conic duality, homogeneous so trace 1 vs 3 is irrelevant.",
+  "Steered convention irrelevant: W-emptiness is invariant under complex conjugation of all rays (certificate H_j -> conj(H_j)) and under the monomial/conjugation library group used for E57 orbits.",
+  "Mixed states: support of a mixture is the union of the components supports, so a classical strategy inside one pure component support wins; Bob dimension never enters.",
+  "Minor wording: the two 729-word E57 orbits are called weakly infeasible; an exact strictly separating certificate exists, so they are strongly infeasible with a small margin. No effect on N1.",
+  "The original 60-word certificate file behind logs/verify_wempty_final.log was overwritten by the sparse set; only the current file could be re-verified (it verifies).",
+  "Round one near-miss finite values are not in conflict: library_sweep projective covers used the conservative free family (lower bounds), and the povm CG values included singleton columns."
+ ]
+}

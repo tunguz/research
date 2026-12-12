@@ -1,0 +1,113 @@
+rays 18 distinct; lines 78; planes 18; support 30; mu total 12
+heavy closed sets: 95815 (0.7s)
+minimal heavy closed sets: 1356 (0.9s)
+{
+ "unit_tests": [
+  {
+   "test": "diag(-5,1,1) on e0^perp is PSD",
+   "got": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "test": "diag(1,-1,1) on e0^perp not PSD",
+   "got": false,
+   "expected": false,
+   "ok": true
+  },
+  {
+   "test": "diag(1,1,-1) on e0^perp not PSD",
+   "got": false,
+   "expected": false,
+   "ok": true
+  },
+  {
+   "test": "diag(9,0,0) on e0^perp is PSD (zero block)",
+   "got": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "test": "rank-one along f is PSD on f^perp",
+   "got": true,
+   "expected": true,
+   "ok": true
+  },
+  {
+   "test": "J - 2I is not PSD on f^perp",
+   "got": false,
+   "expected": false,
+   "ok": true
+  }
+ ],
+ "plane_mutations": [
+  {
+   "certificate": 0,
+   "set": [
+    3,
+    18
+   ],
+   "plane": 0,
+   "lambda_min_block": 1.0600966616294791,
+   "rejected": true,
+   "first_failure_reason": "plane not PSD"
+  },
+  {
+   "certificate": 1,
+   "set": [
+    3,
+    79
+   ],
+   "plane": 0,
+   "lambda_min_block": 6.914773800366746,
+   "rejected": true,
+   "first_failure_reason": "plane not PSD"
+  },
+  {
+   "certificate": 2,
+   "set": [
+    3,
+    113
+   ],
+   "plane": 0,
+   "lambda_min_block": 8.610024843258216,
+   "rejected": true,
+   "first_failure_reason": "plane not PSD"
+  },
+  {
+   "certificate": 3,
+   "set": [
+    3,
+    157
+   ],
+   "plane": 0,
+   "lambda_min_block": 1.6715728752538088,
+   "rejected": true,
+   "first_failure_reason": "line negative"
+  },
+  {
+   "certificate": 4,
+   "set": [
+    18,
+    157
+   ],
+   "plane": 0,
+   "lambda_min_block": 6.156764242648671,
+   "rejected": true,
+   "first_failure_reason": "plane not PSD"
+  },
+  {
+   "certificate": 5,
+   "set": [
+    79,
+    157
+   ],
+   "plane": 0,
+   "lambda_min_block": 10.814975783312423,
+   "rejected": true,
+   "first_failure_reason": "plane not PSD"
+  }
+ ],
+ "all_ok": true,
+ "n_plane_specific_rejections": 5
+}

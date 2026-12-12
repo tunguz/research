@@ -1,0 +1,116 @@
+todo 322
+0 20s {'idx': [1, 2, 3, 4, 7, 11], 'milp_surv6': 14, 'sat_leave_le9': False, 'time': 20.390403032302856}
+1 20s {'idx': [0, 1, 2, 4, 5, 7], 'milp_surv6': 14, 'sat_leave_le9': False, 'time': 0.5839769840240479}
+2 20s {'idx': [0, 1, 2, 4, 5, 8], 'milp_surv6': 14, 'sat_leave_le9': False, 'time': 0.5364248752593994}
+3 20s {'idx': [0, 1, 2, 4, 8, 12], 'milp_surv6': 15, 'sat_leave_le9': False, 'time': 3.03588604927063}
+4 20s {'idx': [0, 1, 2, 4, 5, 11], 'milp_surv6': 15, 'sat_leave_le9': False, 'time': 1.630444049835205}
+5 20s {'idx': [0, 1, 2, 3, 10, 16], 'milp_surv6': 15, 'sat_leave_le9': False, 'time': 3.498868942260742}
+6 20s {'idx': [0, 1, 2, 3, 10, 18], 'milp_surv6': 15, 'sat_leave_le9': False, 'time': 5.984283924102783}
+7 22s {'idx': [1, 2, 3, 4, 10, 17], 'milp_surv6': 16, 'sat_leave_le9': False, 'time': 6.702139139175415}
+8 24s {'idx': [0, 1, 2, 4, 7, 11], 'milp_surv6': 16, 'sat_leave_le9': False, 'time': 3.1130261421203613}
+9 68s {'idx': [1, 2, 4, 5, 10, 17], 'milp_surv6': 17, 'sat_leave_le9': False, 'time': 45.785789012908936}
+10 68s {'idx': [1, 2, 3, 4, 10, 21], 'milp_surv6': 18, 'sat_leave_le9': False, 'time': 6.906898736953735}
+11 68s {'idx': [0, 1, 2, 4, 10, 17], 'milp_surv6': 18, 'sat_leave_le9': False, 'time': 1.8393158912658691}
+12 76s {'idx': [1, 2, 4, 5, 10, 19], 'milp_surv6': 18, 'sat_leave_le9': False, 'time': 43.72463917732239}
+13 76s {'idx': [0, 1, 2, 4, 8, 10], 'milp_surv6': 18, 'sat_leave_le9': False, 'time': 4.319502830505371}
+14 76s {'idx': [0, 1, 2, 4, 10, 19], 'milp_surv6': 19, 'sat_leave_le9': False, 'time': 1.9295401573181152}
+15 81s {'idx': [1, 2, 3, 4, 10, 16], 'milp_surv6': 19, 'sat_leave_le9': False, 'time': 6.756031036376953}
+16 83s {'idx': [1, 2, 3, 4, 10, 18], 'milp_surv6': 19, 'sat_leave_le9': False, 'time': 6.502037048339844}
+17 83s {'idx': [0, 1, 2, 4, 7, 10], 'milp_surv6': 19, 'sat_leave_le9': False, 'time': 2.3373570442199707}
+18 110s {'idx': [1, 2, 4, 5, 8, 10], 'milp_surv6': 20, 'sat_leave_le9': False, 'time': 27.346551179885864}
+19 110s {'idx': [1, 2, 4, 5, 7, 8], 'milp_surv6': 20, 'sat_leave_le9': False, 'time': 13.074903964996338}
+20 124s {'idx': [1, 2, 4, 5, 7, 11], 'milp_surv6': 21, 'sat_leave_le9': False, 'time': 27.60112714767456}
+21 124s {'idx': [0, 1, 2, 3, 10, 11], 'milp_surv6': 21, 'sat_leave_le9': False, 'time': 3.9939188957214355}
+22 124s {'idx': [0, 1, 2, 3, 10, 12], 'milp_surv6': 21, 'sat_leave_le9': False, 'time': 4.294097185134888}
+23 124s {'idx': [0, 1, 2, 3, 10, 13], 'milp_surv6': 21, 'sat_leave_le9': False, 'time': 3.596101760864258}
+24 124s {'idx': [0, 1, 2, 4, 10, 21], 'milp_surv6': 22, 'sat_leave_le9': False, 'time': 1.334946870803833}
+25 124s {'idx': [0, 1, 2, 4, 12, 17], 'milp_surv6': 22, 'sat_leave_le9': False, 'time': 1.3780572414398193}
+26 153s {'idx': [1, 2, 4, 5, 7, 10], 'milp_surv6': 22, 'sat_leave_le9': False, 'time': 28.67428207397461}
+27 153s {'idx': [1, 2, 4, 5, 8, 11], 'milp_surv6': 23, 'sat_leave_le9': False, 'time': 22.43633008003235}
+28 235s {'idx': [0, 1, 10, 13, 18, 21], 'milp_surv6': 24, 'sat_leave_le9': False, 'time': 87.99384379386902}
+Process SpawnPoolWorker-2:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-1:
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-labfyi2j', '/mp-0_vxji4f', '/mp-s0mkpz66', '/mp-9k94q9h8', '/mp-7t8e1z5d', '/mp-_hu0_2ys'}
+  warnings.warn(

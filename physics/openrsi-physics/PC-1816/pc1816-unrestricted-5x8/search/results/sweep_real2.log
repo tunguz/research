@@ -1,0 +1,15 @@
+library real2 rays 49 bases 26
+0 1s {'None': 1}
+FOUND 9 (0, 8, 10, 15, 17) 8.5
+FOUND 9 (0, 8, 11, 18, 20) 8.5
+FOUND 9 (0, 9, 10, 19, 21) 8.5
+FOUND 9 (0, 9, 11, 14, 16) 8.5
+FOUND 9 (0, 15, 16, 18, 21) 8.5
+FOUND 9 (0, 14, 17, 19, 20) 8.5
+20000 16s {'None': 19903, '10': 92, '9': 6}
+40000 33s {'None': 39887, '10': 108, '9': 6}
+60000 50s {'None': 59881, '10': 114, '9': 6}
+done 55s
+min projective Bob settings histogram (None = LP bound > 9.5 or maxmask too small): {'None': 65660, '10': 114, '9': 6}
+smallest LP bounds: [(8.5, 6), (9.25, 24), (9.444, 24), (9.5, 66), (9.667, 30), (9.7, 24), (9.735, 24), (9.833, 24), (9.857, 24), (9.875, 24), (9.889, 24), (9.909, 24), (9.944, 24), (10.0, 1314), (10.077, 24)]
+$V library_sweep.py $L --out results/sweep_$L.json  1827.97s user 9.83s system 3321% cpu 55.338 total

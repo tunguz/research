@@ -1,0 +1,60 @@
+{
+ "e57_rays": 57,
+ "e57_bases": 22,
+ "bases_match_library_sets": true,
+ "bases_match_library_order": true,
+ "bases_orthogonal": true,
+ "a_traceless": true,
+ "a_psd_convention_u": true,
+ "a_psd_convention_conj_u": false,
+ "a_psd_detail": {
+  "u": {
+   "min_entry_or_det": "0",
+   "n_planes_with_det0": 108
+  },
+  "conj_u": {
+   "min_entry_or_det": "-24",
+   "n_planes_with_det0": 36
+  }
+ },
+ "a_weights_positive": true,
+ "a_weighted_sum_zero": true,
+ "a_rank": 8,
+ "part_a_pass": true,
+ "group_size": 432,
+ "stabilizer_size": 36,
+ "n_word_orbits": 28,
+ "orbit0_size": 18,
+ "orbit0_equals_cert_words": true,
+ "orbit_000100_size": 18,
+ "b_all_words_once": true,
+ "b_fail": 0,
+ "b_terms": 4236,
+ "b_convention_counts": {
+  "u": 729,
+  "conj_u": 0,
+  "both": 0
+ },
+ "part_b_pass": true,
+ "claim_W_equals_I3_exact": true,
+ "seconds": 1.2014861106872559,
+ "log": [
+  "E57 rebuilt: rays 57 bases 22",
+  "cert bases == library bases [10,11,12,14,16,19] as ray sets: True ; same ray order within each basis: True",
+  "each certificate basis orthogonal (exact): True",
+  "coincident ray pairs among the 18 Alice rays: 0",
+  "all 18 duals traceless: True",
+  "PSD on all 108 planes, convention u : True {'min_entry_or_det': '0', 'n_planes_with_det0': 108}",
+  "PSD on all 108 planes, convention conj_u : False {'min_entry_or_det': '-24', 'n_planes_with_det0': 36}",
+  "weights positive: True weights: ['1', '2'] ; weighted sum == 0 exactly: True",
+  "rank over Q of the 18 dual coordinate vectors (in R^9, traceless => <= 8): 8",
+  "PART (a) PASS: True",
+  "group size (distinct ray permutations): 432 ; stabilizer of the 6-set: 36",
+  "word orbits under stabilizer: 28 ; orbit sizes: [9, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36]",
+  "orbit of (0,...,0) has 18 words; equals the 18 cert words: True",
+  "membership cert covers all 729 words exactly once: True",
+  "part (b): words failing: 0 ; terms checked: 4236 ; orthogonality convention per word (u only / conj only / both): {'u': 729, 'conj_u': 0, 'both': 0}",
+  "PART (b) PASS: True",
+  "CLAIM W = {I/3} certified exactly: True (1.2s)"
+ ]
+}

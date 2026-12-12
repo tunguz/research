@@ -1,0 +1,845 @@
+{
+ "claim": "F2-5",
+ "lens": "stress",
+ "label": "numerical (floating-point SOCP oracles, HiGHS LP)",
+ "reproduction_with_track_code_copy": {
+  "chk008": {
+   "lp": 7.0,
+   "complete": true,
+   "best_lb": 7.0,
+   "iters": 10,
+   "ncols": 1618,
+   "best_cap": 1.0,
+   "tag": "chk008",
+   "radius": 0.08,
+   "cuts_used": 0,
+   "symmetries": 72,
+   "oracle_stats": {
+    "quick": 4256,
+    "full": 18095
+   },
+   "time": 52.6
+  },
+  "price_mu_r021": {
+   "radius": 0.21,
+   "cuts": 408,
+   "mu_sum": 6.890000000000001,
+   "max_weight": 1.1799999999999997,
+   "upper": 1.1799999999999997,
+   "exact": true,
+   "bound": 5.838983050847459,
+   "nodes": 2723,
+   "argmax_words": [
+    4,
+    13,
+    510,
+    512,
+    742,
+    1379,
+    1383
+   ],
+   "time": 229.7
+  },
+  "whole_multi_rerun_iterations": [
+   {
+    "tag": "whole_multi",
+    "cuts": 552,
+    "extra": [],
+    "ball": null,
+    "symmetries": 72,
+    "witnesses": 3,
+    "init_cols": 4908,
+    "init_time": 0.6
+   },
+   {
+    "iter": 0,
+    "restricted_lp": 7.0,
+    "price_best": 1.75,
+    "price_upper": 1.75,
+    "exact": true,
+    "farley_lb": 4.0,
+    "best_lb": 4.0,
+    "ncols": 1420,
+    "new": 30,
+    "nodes": 219,
+    "oracle_calls": 3711,
+    "time": 6.4
+   },
+   {
+    "iter": 1,
+    "restricted_lp": 7.0,
+    "price_best": 1.5574387947269301,
+    "price_upper": 1.5574387947269301,
+    "exact": true,
+    "farley_lb": 4.494558645707377,
+    "best_lb": 4.494558645707377,
+    "ncols": 2572,
+    "new": 30,
+    "nodes": 1226,
+    "oracle_calls": 22312,
+    "time": 80.3
+   },
+   {
+    "iter": 2,
+    "restricted_lp": 7.0,
+    "price_best": 1.3798449612403068,
+    "price_upper": 1.3798449612403068,
+    "exact": true,
+    "farley_lb": 5.073033707865179,
+    "best_lb": 5.073033707865179,
+    "ncols": 3364,
+    "new": 30,
+    "nodes": 1789,
+    "oracle_calls": 54800,
+    "time": 212.3
+   },
+   {
+    "iter": 3,
+    "restricted_lp": 7.0,
+    "price_best": 1.3184667624395994,
+    "price_upper": 1.3184667624395994,
+    "exact": true,
+    "farley_lb": 5.309197167054623,
+    "best_lb": 5.309197167054623,
+    "ncols": 3976,
+    "new": 30,
+    "nodes": 3022,
+    "oracle_calls": 111418,
+    "time": 438.3
+   }
+  ]
+ },
+ "independent_pricing_of_stored_duals": {
+  "ball008": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F2/F2-5-stress/../../../fourier/uniform/data/region_ball0.08.json",
+   "radius": "0.08",
+   "cuts": 0,
+   "mu_sum": 7.0,
+   "support": 31,
+   "max_weight": 1.0,
+   "claimed_U": 1.0,
+   "farley_bound": 7.0,
+   "argmax_words": [
+    24,
+    1201,
+    406
+   ],
+   "nodes": 138,
+   "oracle_calls": 1452,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": -1.5395114350530406e-11,
+    "status": "Solved",
+    "eig": [
+     0.3333333333275134,
+     0.33333333333233145,
+     0.33333333334015525
+    ],
+    "dist": 2.7069212831285956e-11,
+    "min_cut": null,
+    "closure_size": 18
+   },
+   "near_threshold_count_1e-4": 0,
+   "near_threshold_count_1e-6": 0,
+   "time": 0.6
+  },
+  "ball010_piece": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_ball010.json",
+   "radius": "0.1",
+   "cuts": 0,
+   "mu_sum": 6.999999999999999,
+   "support": 33,
+   "max_weight": 1.0588235294117645,
+   "claimed_U": 1.0588235294117647,
+   "farley_bound": 6.611111111111112,
+   "argmax_words": [
+    24,
+    400,
+    1348,
+    1383
+   ],
+   "nodes": 229,
+   "oracle_calls": 2582,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.06731806632949178,
+    "status": "AlmostSolved",
+    "eig": [
+     0.3179786664740986,
+     0.3323539935806829,
+     0.3496673399452186
+    ],
+    "dist": 0.06731806632960284,
+    "min_cut": null,
+    "closure_size": 57
+   },
+   "near_threshold_count_1e-4": 0,
+   "near_threshold_count_1e-6": 0,
+   "time": 0.8
+  },
+  "ball010_region": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/region_ball0.1.json",
+   "radius": "0.1",
+   "cuts": 0,
+   "mu_sum": 7.0,
+   "support": 29,
+   "max_weight": 1.4285714285714282,
+   "claimed_U": 1.1,
+   "farley_bound": 4.900000000000001,
+   "argmax_words": [
+    244,
+    325,
+    473
+   ],
+   "nodes": 98,
+   "oracle_calls": 1234,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.08968493206285669,
+    "status": "AlmostSolved",
+    "eig": [
+     0.3093595754728294,
+     0.3413454121376179,
+     0.34929501238955296
+    ],
+    "dist": 0.08968493206288941,
+    "min_cut": null,
+    "closure_size": 4
+   },
+   "near_threshold_count_1e-4": 0,
+   "near_threshold_count_1e-6": 0,
+   "time": 0.5
+  },
+  "bc015": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_bc015.json",
+   "radius": "0.15",
+   "cuts": 552,
+   "mu_sum": 7.0,
+   "support": 41,
+   "max_weight": 1.1428571428571432,
+   "claimed_U": 1.1428571428571432,
+   "farley_bound": 6.124999999999998,
+   "argmax_words": [
+    997,
+    80,
+    256,
+    809,
+    755,
+    253
+   ],
+   "nodes": 185,
+   "oracle_calls": 3017,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.1462031995646722,
+    "status": "AlmostSolved",
+    "eig": [
+     0.29703609699063926,
+     0.3373609090465645,
+     0.36560299396279167
+    ],
+    "dist": 0.14620319956981967,
+    "min_cut": -1.2106704527781176e-12,
+    "closure_size": 11
+   },
+   "near_threshold_count_1e-4": 0,
+   "near_threshold_count_1e-6": 0,
+   "time": 40.6
+  },
+  "bcs02": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_bcs0.2.json",
+   "radius": "0.2",
+   "cuts": 552,
+   "mu_sum": 7.0,
+   "support": 61,
+   "max_weight": 1.0683333333333334,
+   "claimed_U": 1.0683333333333334,
+   "farley_bound": 6.5522620904836195,
+   "argmax_words": [
+    117,
+    1383,
+    846,
+    1332,
+    1440,
+    1062
+   ],
+   "nodes": 794,
+   "oracle_calls": 19460,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.1896575788899329,
+    "status": "Solved",
+    "eig": [
+     0.28660412239997163,
+     0.3377079726694639,
+     0.3756879049305648
+    ],
+    "dist": 0.18965757889060866,
+    "min_cut": -1.5293322164211534e-13,
+    "closure_size": 23
+   },
+   "near_threshold_count_1e-4": 2,
+   "near_threshold_count_1e-6": 0,
+   "time": 186.8
+  },
+  "bcs02_orig_r021": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_bcs0.2.json",
+   "radius": "0.21",
+   "cuts": 552,
+   "mu_sum": 7.0,
+   "support": 61,
+   "max_weight": 1.1800000000000002,
+   "claimed_U": null,
+   "farley_bound": 5.932203389830508,
+   "argmax_words": [
+    4,
+    1383,
+    512,
+    13,
+    742,
+    1379,
+    510
+   ],
+   "nodes": 714,
+   "oracle_calls": 19100,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.20840327802869088,
+    "status": "Solved",
+    "eig": [
+     0.28257969213219014,
+     0.3367799071801401,
+     0.38064040068767
+    ],
+    "dist": 0.2084032780287118,
+    "min_cut": -1.154687456761394e-12,
+    "closure_size": 68
+   },
+   "near_threshold_count_1e-4": 8,
+   "near_threshold_count_1e-6": 0,
+   "time": 157.8
+  },
+  "mu200_r020": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/mu_bcs02_200.json",
+   "radius": "0.2",
+   "cuts": 552,
+   "mu_sum": 6.890000000000001,
+   "support": 61,
+   "max_weight": 1.0599999999999998,
+   "claimed_U": null,
+   "farley_bound": 6.500000000000002,
+   "argmax_words": [
+    117,
+    1383,
+    846,
+    1332,
+    1062,
+    1440
+   ],
+   "nodes": 767,
+   "oracle_calls": 19074,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.18965757888994642,
+    "status": "Solved",
+    "eig": [
+     0.2866041224012346,
+     0.33770797266649494,
+     0.3756879049322707
+    ],
+    "dist": 0.1896575788906206,
+    "min_cut": -1.526001547347278e-13,
+    "closure_size": 23
+   },
+   "near_threshold_count_1e-4": 2,
+   "near_threshold_count_1e-6": 0,
+   "time": 155.8
+  },
+  "mu200_r021": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/mu_bcs02_200.json",
+   "radius": "0.21",
+   "cuts": 552,
+   "mu_sum": 6.890000000000001,
+   "support": 61,
+   "max_weight": 1.1799999999999997,
+   "claimed_U": 1.18,
+   "farley_bound": 5.838983050847459,
+   "argmax_words": [
+    4,
+    1383,
+    512,
+    13,
+    742,
+    1379,
+    510
+   ],
+   "nodes": 685,
+   "oracle_calls": 18636,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.20840327801745911,
+    "status": "AlmostSolved",
+    "eig": [
+     0.282579690462111,
+     0.3367799109193684,
+     0.3806403986185267
+    ],
+    "dist": 0.20840327801856484,
+    "min_cut": -1.5204032477456053e-11,
+    "closure_size": 68
+   },
+   "near_threshold_count_1e-4": 8,
+   "near_threshold_count_1e-6": 0,
+   "time": 172.1
+  },
+  "whole_multi_iter3": {
+   "mu_file": "results/ckpt_whole_multi_iter3.json",
+   "radius": "none",
+   "cuts": 552,
+   "mu_sum": 7.000000000000001,
+   "support": 55,
+   "max_weight": 1.3184667624395994,
+   "claimed_U": 1.3184667624395994,
+   "farley_bound": 5.309197167054623,
+   "argmax_words": [
+    997,
+    984,
+    809,
+    1241,
+    755,
+    279,
+    1062
+   ],
+   "nodes": 837,
+   "oracle_calls": 18391,
+   "solver_failures": 0,
+   "argmax_witness": {
+    "rho": 0.22741971306517203,
+    "status": "AlmostSolved",
+    "eig": [
+     0.278819551982886,
+     0.33520314388501693,
+     0.3859773041320974
+    ],
+    "dist": 0.2274197130654295,
+    "min_cut": -3.912703494535208e-13,
+    "closure_size": 70
+   },
+   "near_threshold_count_1e-4": null,
+   "near_threshold_count_1e-6": null,
+   "time": 133.3
+  }
+ },
+ "pairs": {
+  "pairs_listed": 7686,
+  "words_in_pairs": 180,
+  "track_incompatible_at_1e-7": 1458,
+  "track_threshold_sensitivity": {
+   "1e-09": {
+    "edges": 1458,
+    "max_clique": 3,
+    "clique": [
+     512,
+     78,
+     1298
+    ]
+   },
+   "1e-08": {
+    "edges": 1458,
+    "max_clique": 3,
+    "clique": [
+     512,
+     78,
+     1298
+    ]
+   },
+   "1e-07": {
+    "edges": 1458,
+    "max_clique": 3,
+    "clique": [
+     512,
+     78,
+     1298
+    ]
+   },
+   "1e-06": {
+    "edges": 1458,
+    "max_clique": 3,
+    "clique": [
+     512,
+     78,
+     1298
+    ]
+   },
+   "1e-05": {
+    "edges": 1458,
+    "max_clique": 3,
+    "clique": [
+     512,
+     78,
+     1298
+    ]
+   },
+   "0.0001": {
+    "edges": 1458,
+    "max_clique": 3,
+    "clique": [
+     512,
+     78,
+     1298
+    ]
+   },
+   "0.001": {
+    "edges": 1458,
+    "max_clique": 3,
+    "clique": [
+     512,
+     78,
+     1298
+    ]
+   }
+  },
+  "track_margins_in_(-1e-4,-1e-9)": 0,
+  "indep_all_listed_incompatible_at_I": true,
+  "indep_min_rho_I_over_listed": 0.008336864638491318,
+  "indep_incompatible_over_Wprime": 1458,
+  "indep_failures": 0,
+  "disagreements_with_track": [],
+  "n_disagreements": 0,
+  "indep_max_clique": 3,
+  "indep_clique": [
+   512,
+   78,
+   1298
+  ],
+  "unlisted_support_pairs": 8424,
+  "unlisted_pairs_not_compatible_at_I": 0,
+  "unlisted_bad_examples": [],
+  "time": 128.3
+ },
+ "controls": {
+  "a_track_I_columns": 1096,
+  "a_feasible_at_I_by_indep_oracle": 1096,
+  "a_words_covered": 2187,
+  "a_LP_over_these_columns": 7.0,
+  "b_mu_sym_I_sum": 6.999999999999999,
+  "b_max_weight_at_I": 0.9999999999999998,
+  "b_farley": 6.999999999999999,
+  "c_mu008_at_r010_max_weight": 1.1875,
+  "c_argmax": [
+   24,
+   1241
+  ],
+  "d_scaled_mu008_max_weight": 1.1,
+  "e_mu008_radius_scan_max_weight": {
+   "0.0801": 1.0,
+   "0.081": 1.0,
+   "0.082": 1.0,
+   "0.083": 1.0,
+   "0.085": 1.1875,
+   "0.0875": 1.1875,
+   "0.09": 1.1875
+  },
+  "f_mu010piece_radius_scan_max_weight": {
+   "0.0999": 1.0588235294117645,
+   "0.1": 1.0588235294117645,
+   "0.1001": 1.0588235294117645,
+   "0.101": 1.0588235294117645,
+   "0.102": 1.0588235294117645,
+   "0.105": 1.1176470588235294
+  },
+  "solver_failures": 0,
+  "time": 30.8
+ },
+ "control_cabello": {
+  "config": "Cabello 5 bases",
+  "words": 243,
+  "lines": 69,
+  "final": {
+   "iter": 11,
+   "lp": 9.0,
+   "price": 1.0,
+   "farley": 9.0
+  },
+  "iters": 12,
+  "solver_failures": 1,
+  "time": 470.7
+ },
+ "near_bcs02": {
+  "tag": "bcs02",
+  "radius": 0.2,
+  "claimed_U": 1.0683333333333334,
+  "indep_max_weight": 1.0683333333333334,
+  "near_miss_heavy_sets": 0,
+  "checked": [],
+  "time": 155.9
+ },
+ "near_ball008": {
+  "tag": "ball008",
+  "radius": 0.08,
+  "claimed_U": 1.0,
+  "indep_max_weight": 1.0,
+  "near_miss_heavy_sets": 0,
+  "checked": [],
+  "time": 0.5
+ },
+ "heavy_infeasible_whole": {
+  "indep_max_weight": 1.3184667624395994,
+  "claimed_U": 1.3184667624395994,
+  "heavy_infeasible_sets": 347,
+  "checked": [
+   {
+    "closure_weight": 3.1916546950502798,
+    "scs_min_violation": 0.07136153149940525,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.9493274128248688,
+    "scs_min_violation": 0.07242051774386918,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.7243045579208545,
+    "scs_min_violation": 0.06987774007328751,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.3434112576727166,
+    "scs_min_violation": 0.07136153130258081,
+    "status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 2.2845109050541996,
+    "scs_min_violation": 0.06236685556546052,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.119106699751862,
+    "scs_min_violation": 0.04745828799301502,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.078751469243831,
+    "scs_min_violation": 0.05490343171895429,
+    "status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 2.065822123547082,
+    "scs_min_violation": 0.028573202582455118,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.0511949849810667,
+    "scs_min_violation": 0.07123328543650484,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.0205041138827236,
+    "scs_min_violation": 0.10667244669938944,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 2.005158678333555,
+    "scs_min_violation": 0.038926087401692545,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.997192111793126,
+    "scs_min_violation": 0.057111556969241195,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.991315136476427,
+    "scs_min_violation": 0.07698112600746954,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.9560532845762035,
+    "scs_min_violation": 0.059291661703711265,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.9478255191328209,
+    "scs_min_violation": 0.050094453601736894,
+    "status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 1.9335901789212486,
+    "scs_min_violation": 0.057987075079368434,
+    "status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 1.9290191981193634,
+    "scs_min_violation": 0.07242051774386914,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.9241870184145222,
+    "scs_min_violation": 0.07982184160151697,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.9227504244482172,
+    "scs_min_violation": 0.042689401109608414,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.9196813373383763,
+    "scs_min_violation": 0.0659751069894191,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.9194854381611612,
+    "scs_min_violation": 0.09047792198427586,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.916024552696878,
+    "scs_min_violation": 0.06476121709754848,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.8902964607548607,
+    "scs_min_violation": 0.10332268430782005,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.8878803709024432,
+    "scs_min_violation": 0.07133689612656106,
+    "status": "optimal"
+   },
+   {
+    "closure_weight": 1.886770275564842,
+    "scs_min_violation": 0.047458288001971986,
+    "status": "optimal"
+   }
+  ],
+  "min_violation_over_checked": 0.028573202582455118,
+  "time": 172.2
+ },
+ "heavy_infeasible_all": {
+  "indep_max_weight": 1.3184667624395994,
+  "claimed_U": 1.3184667624395994,
+  "heavy_infeasible_sets": 347,
+  "clarabel_min_violation": 0.0029070895484284,
+  "clarabel_none": 0,
+  "clarabel_statuses": [
+   "optimal",
+   "optimal_inaccurate"
+  ],
+  "smallest15_scs": [
+   {
+    "closure_weight": 1.3590831918505961,
+    "clarabel_violation": 0.0029070895484284,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.0029070895506205993,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.3761917199947795,
+    "clarabel_violation": 0.004961188293301362,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.004961188281641543,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.3245396369335247,
+    "clarabel_violation": 0.004961188328604786,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.004961188280901271,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.3584301945931825,
+    "clarabel_violation": 0.010487931855229315,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.010487925702205966,
+    "scs_status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 1.4008750163249322,
+    "clarabel_violation": 0.011464037265741706,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.011464027228321643,
+    "scs_status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 1.3935614470419198,
+    "clarabel_violation": 0.012104475515131902,
+    "clarabel_status": "optimal_inaccurate",
+    "scs_violation": 0.012104475530201716,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.3276087240433603,
+    "clarabel_violation": 0.01276820138502119,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.012768201379298608,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.3355752905837843,
+    "clarabel_violation": 0.012878239018705436,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.01287823901647851,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.4554655870445385,
+    "clarabel_violation": 0.012878239021314452,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.012878239017861573,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.3246702363850054,
+    "clarabel_violation": 0.013771230451194813,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.013771228846326488,
+    "scs_status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 1.438161159723129,
+    "clarabel_violation": 0.014024726655648162,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.014024726657941562,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.4224892255452537,
+    "clarabel_violation": 0.014024728192448403,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.014024726657488466,
+    "scs_status": "optimal_inaccurate"
+   },
+   {
+    "closure_weight": 1.3873579730965109,
+    "clarabel_violation": 0.014108329909942777,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.014108329911237491,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.3332898001828417,
+    "clarabel_violation": 0.014188608782006546,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.014188608741465216,
+    "scs_status": "optimal"
+   },
+   {
+    "closure_weight": 1.325323233642419,
+    "clarabel_violation": 0.014619553848241427,
+    "clarabel_status": "optimal",
+    "scs_violation": 0.014619553856374163,
+    "scs_status": "optimal"
+   }
+  ],
+  "time": 143.6
+ },
+ "notes": [
+  "ball010_region: the dual stored in fourier/uniform/data/region_ball0.1.json is the FINAL iterate (iteration 52, Farley 4.9; the file has no best_cap key, i.e. it was written by an older cg.py that returned the last dual), not the iteration-11 dual behind the logged 6.36. 6.36 is therefore log-only; it is implied by the stored and independently re-priced piece_ball010 dual (6.611 at r = 0.1).",
+  "mu200: the weights priced at r = 0.21 are the r = 0.2 dual floored to multiples of 1/200 (sum 6.89): cap 1.06 at r = 0.2 (bound 6.5), cap 1.18 at r = 0.21 (5.839). The unfloored r = 0.2 dual (sum 7) gives cap 1.18 at r = 0.21, i.e. 5.932.",
+  "whole_multi: the track saved no dual for the 5.31 Farley bound; the run was re-executed here with a copy of the track code (init fixed_I + fixed_D04 + fixed_Q3 = 4908 columns, 552 exact cuts, multi 30); iterations 0-3 reproduce the original log exactly and the captured iteration-3 dual (results/ckpt_whole_multi_iter3.json) was re-priced with the independent oracle: cap 1.3184668, bound 5.3092.",
+  "CPU note: between about 10:17 and 10:25 the independent checks used Clarabel default direct_solve_method=auto, which picked a multithreaded backend for some solves (check bcs02 averaged about 1.7 cores; check mu200_r020 used about 9 cores for about 11 s before it was killed and re-run). Fixed by direct_solve_method=qdldl, max_threads=1; results are unaffected."
+ ]
+}

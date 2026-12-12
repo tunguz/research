@@ -1,0 +1,28 @@
+OK   S1_Q_identity Q = 2 s1 (2 s1 + s3)/T
+OK   S2_bound_formula a = (s1-s2+s3)T/(s1(2s1+s3))
+OK   S3_chain_rearrangement K0 x A <= 2(s3+Delta)A - 2 Delta x A  <=>  (K0 + 2Delta) x <= 2(s3+Delta)
+OK   S3_K0_lower_gives_Q K0 lower bound + 2Delta = Q; Q > 0 so x <= 2(s3+Delta)/Q
+OK   S4_budget 2 theta T - S - Delta n_z = 2 s3 - 2 Delta n_z
+OK   S4_theta_nonneg theta = 1 - a(n) >= 1 - s1/T >= 0 since a(n) <= (S+Delta)/(2T) = s1/T (by hand)
+OK   S5_split d_i = alpha_i - n.(h_i + beta_i z), alpha_i = (1+t_i)(2 - S/T) - 1, beta_i = Delta(1+t_i)/T
+OK   S5_kappa |h+beta z|^2 - (1+beta h_z)^2 = beta^2(1-h_z^2) >= 0
+OK   S5_weighted_sum sum p_i beta_i h_iz = (Delta/T) sum (p_i+q_i) h_iz; sum p_i h_iz = Delta, sum q_i h_iz >= -s3 (by hand)
+OK   S6_T_le 2 s1 + s3 - T = s1 - s2 >= 0
+OK   S6_T5_equiv_union k*bound - 1 = [k(s1-s2+s3)T - s1(2s1+s3)] / (s1(2s1+s3))
+OK   S6_implications_sampled violations over 20000 exact samples: {'T5_T4': 0, 'T4_i_T2': 0, 'T4_T3': 0, 'T5_i_T6': 0}
+OK   S7_F_matches_T5 F*(T) = k(Dv+y)T - (2+y), T = 2 - Dv + y > 0
+OK   S7_dF dF/dDelta = k - (2+y)/(2-Delta+y)^2
+OK   S7_monotone_bound (2-Dv+y) >= 2 for Dv <= y, so (2+y)/(2-Dv+y)^2 <= (2+y)/4 <= 3/4 < k for y <= 1 (by hand)
+OK   S7_F_at_vertex F(y,y) = 2ky - (2+y)/2
+OK   S7_root root y = 2/(4k-1); F(y,y) > 0 iff y > 2/(4k-1)
+OK   S7_vertex_s2_ge_s3 vertex s2 = 1 - 2/(4k-1) >= s3 = 2/(4k-1) for all k >= 2
+OK   S7_exact_spot_checks k=2..8: F(y*,y*)=0, F(Dv,y*)<0 for Dv in [0,y*), and admissible points just above y*
+{'k': 5, 'm': 13, 's3_over_s1_inf': '2/19', 's3_over_s1_inf_float': 0.10526315789473684, 'g3_over_g1_inf': '4/361', 'g3_vertex_trace1': '2/327', 'g3_vertex_trace1_float': 0.0061162079510703364, 'g3_scan_min': 0.0061262984328585846, 'g3_scan_argmin_s2_s3': (0.8948290560131579, 0.10535531578947369), 'g3_round1': '1/1353', 'g3_round1_float': 0.0007390983000739098}
+{'k': 6, 'm': 13, 's3_over_s1_inf': '2/23', 's3_over_s1_inf_float': 0.08695652173913043, 'g3_over_g1_inf': '4/529', 'g3_vertex_trace1': '2/487', 'g3_vertex_trace1_float': 0.004106776180698152, 'g3_scan_min': 0.0041082900115597286, 'g3_scan_argmin_s2_s3': (0.9130488953858695, 0.08697284782608694), 'g3_round1': '1/1353', 'g3_round1_float': 0.0007390983000739098}
+{'k': 6, 'm': 13, 's3_over_s1_inf': '2/23', 's3_over_s1_inf_float': 0.08695652173913043, 'g3_over_g1_inf': '4/529', 'g3_vertex_trace1': '2/487', 'g3_vertex_trace1_float': 0.004106776180698152, 'g3_scan_min': 0.0041082900115597286, 'g3_scan_argmin_s2_s3': (0.9130488953858695, 0.08697284782608694), 'g3_round1': '1/1353', 'g3_round1_float': 0.0007390983000739098}
+{'k': 4, 'm': 15, 's3_over_s1_inf': '2/15', 's3_over_s1_inf_float': 0.13333333333333333, 'g3_over_g1_inf': '4/225', 'g3_vertex_trace1': '2/199', 'g3_vertex_trace1_float': 0.010050251256281407, 'g3_scan_min': 0.010057232007371629, 'g3_scan_argmin_s2_s3': (0.86671663755, 0.13338339999999999), 'g3_round1': '1/1801', 'g3_round1_float': 0.000555247084952804}
+{'k': 4, 'm': 14, 's3_over_s1_inf': '2/15', 's3_over_s1_inf_float': 0.13333333333333333, 'g3_over_g1_inf': '4/225', 'g3_vertex_trace1': '2/199', 'g3_vertex_trace1_float': 0.010050251256281407, 'g3_scan_min': 0.010057232007371629, 'g3_scan_argmin_s2_s3': (0.86671663755, 0.13338339999999999), 'g3_round1': '1/1569', 'g3_round1_float': 0.0006373486297004461}
+{'k': 5, 'm': 14, 's3_over_s1_inf': '2/19', 's3_over_s1_inf_float': 0.10526315789473684, 'g3_over_g1_inf': '4/361', 'g3_vertex_trace1': '2/327', 'g3_vertex_trace1_float': 0.0061162079510703364, 'g3_scan_min': 0.0061262984328585846, 'g3_scan_argmin_s2_s3': (0.8948290560131579, 0.10535531578947369), 'g3_round1': '1/1569', 'g3_round1_float': 0.0006373486297004461}
+OK   S8_5x8_values 5x8: 2/19, g3 vertex 6.1162e-03 (scan 6.1263e-03), round one 7.3910e-04
+OK   S8_other_shapes 6x7,7x6: 2/23; 4x11,4x10: 2/15
+checks: 21 failures: 0

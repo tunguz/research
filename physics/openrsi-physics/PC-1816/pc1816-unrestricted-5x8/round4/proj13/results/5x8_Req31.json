@@ -1,0 +1,88 @@
+{
+  "tag": "5x8_Req31",
+  "m": 5,
+  "n": 8,
+  "product": 40,
+  "status": "TIME_LIMIT",
+  "exact_only": false,
+  "all_blocks_exact": true,
+  "constraints": {
+    "use_symbreak": true,
+    "include_star": false,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "max_rays": null,
+    "exact_rays": 31,
+    "exact_ab_shared_eq": null,
+    "max_ab_shared_eq": null,
+    "min_ab_shared_pairs": null
+  },
+  "sat_meta": {
+    "m": 5,
+    "n": 8,
+    "S": 39,
+    "vars": 7960,
+    "clauses": 373521,
+    "sym_clauses": 12274,
+    "force_shared_ab": true,
+    "min_shared_ab_eq": 2,
+    "use_symbreak": true
+  },
+  "build_sec": 0.326,
+  "elapsed_sec": 23.57,
+  "stats": {
+    "models": 4,
+    "blocked_exact_4b_slot": 0,
+    "blocked_exact_4b_quot": 0,
+    "blocked_exact_embed": 2,
+    "blocked_exact_mlp": 2,
+    "blocked_exact_extracted": 0,
+    "blocked_numerical_lm": 0,
+    "clauses_exact": 4,
+    "clauses_numerical": 0,
+    "lm_tested": 0,
+    "lm_deep_escalations": 0,
+    "lm_cores_extracted": 0,
+    "lm_cores_certified": 0,
+    "embed_hits_by_core": {
+      "r4_5x8_Rle28_mlp_m5": 2
+    },
+    "sat_time_sec": 22.653,
+    "embed_time_sec": 0.002,
+    "mlp_time_sec": 0.476,
+    "lm_time_sec": 0.0,
+    "cert_time_sec": 0.0
+  },
+  "min_lm_cost": null,
+  "R_histogram": {
+    "31": 4
+  },
+  "ab_shared_eq_histogram": {
+    "7": 3,
+    "8": 1
+  },
+  "library_size_final": 13,
+  "new_certs": [
+    {
+      "file": "_stage_sub58/r4_5x8_Req31_mlp_m1.json",
+      "R": 18,
+      "edges": 33,
+      "method": "M_lp",
+      "rhs": -712,
+      "size_kb": 2.0
+    },
+    {
+      "file": "_stage_sub58/r4_5x8_Req31_mlp_m2.json",
+      "R": 21,
+      "edges": 40,
+      "method": "M_lp",
+      "rhs": -949,
+      "size_kb": 2.3
+    }
+  ],
+  "uncertified_cores": [],
+  "unresolved_count": 0,
+  "unresolved": [],
+  "found_count": 0,
+  "found": []
+}

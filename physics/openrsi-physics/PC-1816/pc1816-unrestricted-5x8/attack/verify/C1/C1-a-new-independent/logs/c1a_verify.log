@@ -1,0 +1,79 @@
+unblocked 5-subsets: [[0, 10, 13, 18, 21], [0, 11, 14, 16, 19], [0, 12, 15, 17, 20]] 0.4
+6-subsets: 74613 unblocked: 144 2.1
+{
+ "n_rays": 57,
+ "n_bases": 22,
+ "unblocked_5subsets": [
+  [
+   0,
+   10,
+   13,
+   18,
+   21
+  ],
+  [
+   0,
+   11,
+   14,
+   16,
+   19
+  ],
+  [
+   0,
+   12,
+   15,
+   17,
+   20
+  ]
+ ],
+ "n_6subsets": 74613,
+ "n_unblocked_6": 144,
+ "n_contains_cabello": 51,
+ "n_noncabello": 93,
+ "example_0_10_11_12_16_19": {
+  "alice": [
+   0,
+   10,
+   11,
+   12,
+   16,
+   19
+  ],
+  "contains_cabello": false,
+  "cover9": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "dual_value_exact": "9",
+  "lp_float": 9.0,
+  "n_distinct_clauses": 108,
+  "n_minimal_clauses": 9,
+  "dual_support_size": 9,
+  "dual_denominators": [
+   1
+  ],
+  "greedy_disjoint_packing_size": 9,
+  "clause_size_hist": {
+   "1": 108,
+   "2": 297,
+   "3": 288,
+   "4": 36
+  }
+ },
+ "all_dual_values": [
+  "9"
+ ],
+ "all_cover_sizes": [
+  9
+ ],
+ "packing9_count": 144,
+ "seconds": 2.4
+}
+/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python -B     2.49s user 0.14s system 104% cpu 2.506 total

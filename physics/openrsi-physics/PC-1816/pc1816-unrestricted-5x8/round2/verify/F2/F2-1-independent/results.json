@@ -1,0 +1,390 @@
+{
+ "claim": "F2-1",
+ "verdict": "not refuted; exact certificate independently re-verified",
+ "exact_recheck_r_1_5": {
+  "label": "exact (independent standalone checker indep_check.py, own arithmetic in (p + q sqrt(-3))/2 basis, own configuration/lines/planes construction, PSD on planes via all principal minors of P K P, cap by depth-first branch and bound with per-generator separator bitsets)",
+  "result": {
+   "rays": 21,
+   "special_lines": 90,
+   "line_incidence_hist": {
+    "2": 75,
+    "4": 12,
+    "7": 3
+   },
+   "rays_among_lines": 21,
+   "cuts": 430,
+   "invalid_cuts": 0,
+   "separators_used": 3362,
+   "margin_failures": 0,
+   "min_margin_ratio_tr2_over_r2k0sq": 1.0000062540333339,
+   "weighted_words": 61,
+   "total_weight": 1378,
+   "cap": 212,
+   "bnb_nodes": 3134,
+   "bob_times_cap": 1272,
+   "verdict": "OK",
+   "argmax_words": [
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     2,
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "negative_controls_exact": {
+  "dropcuts": {
+   "cap": 694,
+   "bob_times_cap": 4164,
+   "margin_failures": 0,
+   "verdict": "FAIL"
+  },
+  "dropsep3": {
+   "cap": 263,
+   "bob_times_cap": 1578,
+   "margin_failures": 0,
+   "verdict": "FAIL"
+  },
+  "r1_4": {
+   "cap": null,
+   "bob_times_cap": null,
+   "margin_failures": 3313,
+   "verdict": "FAIL (margin)"
+  },
+  "bob7": {
+   "cap": 212,
+   "bob_times_cap": 1484,
+   "margin_failures": 0,
+   "verdict": "FAIL"
+  }
+ },
+ "other_certificates_exact": {
+  "ball_r006": {
+   "radius_squared": "9/2500",
+   "cuts": 0,
+   "separators_used": 205,
+   "total_weight": 49,
+   "cap": 8,
+   "bob_times_cap": 48,
+   "verdict": "OK"
+  },
+  "ball_r008": {
+   "radius_squared": "4/625",
+   "cuts": 0,
+   "separators_used": 480,
+   "total_weight": 336,
+   "cap": 48,
+   "bob_times_cap": 288,
+   "verdict": "OK"
+  },
+  "ball_r010": {
+   "radius_squared": "1/100",
+   "cuts": 0,
+   "separators_used": 590,
+   "total_weight": 119,
+   "cap": 18,
+   "bob_times_cap": 108,
+   "verdict": "OK"
+  },
+  "bp_r015": {
+   "radius_squared": "9/400",
+   "cuts": 454,
+   "separators_used": 942,
+   "total_weight": 196,
+   "cap": 32,
+   "bob_times_cap": 192,
+   "verdict": "OK"
+  }
+ },
+ "ilp_cross_check_numerical": {
+  "label": "numerical (HiGHS MILP, integer data), different algorithm for the cap",
+  "opt_value": 212,
+  "mip_gap": 0.0,
+  "argmax_weight": 212,
+  "argmax_unseparated_exact": true,
+  "source": "semantic_run1.log"
+ },
+ "orthonormal_triples_exact": {
+  "triples": 13,
+  "max_weight": 199,
+  "best_triple_incidences": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    5,
+    9,
+    16
+   ],
+   [
+    1,
+    7,
+    14,
+    18
+   ]
+  ]
+ },
+ "genuine_strategies_fixed_states_numerical": [
+  {
+   "G": "I/3",
+   "radius": 0.0,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 199,
+   "nodes": 1697
+  },
+  {
+   "G": "diag_r0.2_up3",
+   "radius": 0.20000000000000004,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 199,
+   "nodes": 1855
+  },
+  {
+   "G": "diag_r0.1_up3",
+   "radius": 0.09999999999999998,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 199,
+   "nodes": 1792
+  },
+  {
+   "G": "diag_r0.05_up3",
+   "radius": 0.04999999999999995,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 199,
+   "nodes": 1722
+  },
+  {
+   "G": "offdiag13_0.02",
+   "radius": 0.03162277660168388,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 198,
+   "nodes": 912
+  },
+  {
+   "G": "offdiag13_0.05",
+   "radius": 0.05567764362830026,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 198,
+   "nodes": 800
+  },
+  {
+   "G": "rand0_r0.06",
+   "radius": 0.060000000000000026,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 187,
+   "nodes": 656
+  },
+  {
+   "G": "rand1_r0.12",
+   "radius": 0.12000000000000002,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 187,
+   "nodes": 643
+  },
+  {
+   "G": "rand2_r0.2",
+   "radius": 0.20000000000000004,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 186,
+   "nodes": 894
+  },
+  {
+   "G": "rand3_r0.06",
+   "radius": 0.06000000000000007,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 186,
+   "nodes": 725
+  },
+  {
+   "G": "rand4_r0.12",
+   "radius": 0.12000000000000008,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 186,
+   "nodes": 902
+  },
+  {
+   "G": "rand5_r0.2",
+   "radius": 0.19999999999999998,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 191,
+   "nodes": 852
+  },
+  {
+   "G": "rand6_r0.06",
+   "radius": 0.05999999999999998,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 198,
+   "nodes": 664
+  },
+  {
+   "G": "rand7_r0.12",
+   "radius": 0.12000000000000005,
+   "satisfies_cert_cuts": true,
+   "max_excludable_weight_lp_inner": 185,
+   "nodes": 716
+  }
+ ],
+ "region_search_numerical": {
+  "method": "B&B over weighted words, SOCP feasibility over ball(1/5) n cert cuts, inner approx of C(T)",
+  "max_weight_found": 197,
+  "witness_words": [
+   [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    2,
+    2,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    2,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   [
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    2,
+    2,
+    2,
+    1,
+    0,
+    0
+   ]
+  ],
+  "witness_G_hvec": [
+   0.3144104711240874,
+   0.3161916221649379,
+   0.3693979067109748,
+   -0.0031784516656782674,
+   0.0006276111566313129,
+   0.00244313898914046,
+   -0.001995145419109222,
+   -0.01252948493084152,
+   -0.0006156512070605546
+  ],
+  "nodes": 808,
+  "socp_solves": 8839,
+  "complete": true,
+  "time_cap_s": 1200.0,
+  "secs": 982.0,
+  "cert_cap": 212
+ },
+ "notes": [
+  "The 21 rays themselves are among the 90 special lines (perpendicular of the two other rays of a basis); without them C(T) would be incomplete. They are included by the track and by this check.",
+  "No cross-basis orthogonality: line incidences are 75 x 2 (21 rays + 54), 12 x 4, 3 x 7 (sum of pairs 210).",
+  "The ball margin is tight (min (TrK)^2 / (r^2 ||K_0||^2) = 1.0000063) but exact.",
+  "All genuine excludable weighted-word sets found at states of ball n W' weigh 185..199 <= cap 212.",
+  "Logical chain re-derived: support predicate, deterministic classical strategies = words, rank-one refinement, completeness of generators, cut validity on W, Cauchy-Schwarz margin, mixed states via a pure component.",
+  "Region search (S4) is an inner approximation (sampled plane terms, Clarabel status optimal only, cuts imposed with a 1e-9 margin), so its 197 is below the 199 found at the boundary point I/3 by S2; it is a consistency check, not a bound."
+ ]
+}

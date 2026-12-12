@@ -1,0 +1,21 @@
+{
+ "description": "C7 stress test, part 3: the two ingredients of the proof of mu_H(B) <= s3/s1.\n\n(a) exact (sympy): for w in C^2 with p = |w|^2 and Bloch vector h,\n      w w^dag = (p/2)(I + h.sigma)   and   |c(n)^dag w|^2 = (p/2)(1 + n.h)  for the qubit ray c(n);\n    hence for a frame resolving diag(s1,s2): sum p_i = s1+s2, sum p_i h_i = (s1-s2) z.\n    Explicit frame: resolves diag(s1,s2,s3) and its bad set is {0 <= n_z <= s3/s1} (measure s3/s1, Archimedes).\n(b) numerical sanity check of the bathtub lemma on non-frame sets: for any measurable B on S^2 and unit u,\n      max_B n.u - mean_B n.u >= sigma(B)      (sigma = normalised sphere measure),\n    on random unions/intersections of caps, bands and wedges, on a 10^6-point equal-area sphere grid.\nWrites results/lemma_check.json.\n",
+ "a_exact_identities": {
+  "w_wdag_identity": true,
+  "overlap_identity": true,
+  "explicit_frame_resolves_D": true,
+  "explicit_rows_good_condition": [
+   "n_z*s1/2 - s3/2 > 0",
+   "-n_z*s2 > 0"
+  ],
+  "archimedes_band_measure": "t"
+ },
+ "b_bathtub_numeric": {
+  "n_sets": 300,
+  "n_dirs": 200,
+  "grid": 1000000,
+  "min_slack": -7.202074071566145e-07,
+  "min_slack_over_sigma": -7.826189180112583e-07,
+  "note": "grid sup underestimates the true sup, so tiny negative slack (O(grid spacing ~ 3.5e-3)) is discretisation"
+ }
+}

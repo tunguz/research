@@ -1,0 +1,508 @@
+{
+ "rows": [
+  {
+   "check": "P1_overlap_identity",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P1_overlap_identity",
+   "variant": "b_y sign flipped",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P1_overlap_identity",
+   "variant": "b_z sign flipped",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P1_overlap_identity",
+   "variant": "c(n) with exp(-i phi)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P1_overlap_identity",
+   "variant": "factor 1/2 -> 1/3",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P1_eDe",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P1_eDe",
+   "variant": "(S - Delta n_z)/2",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P2_archimedes",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P2_archimedes",
+   "variant": "target pi(b-a)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P3_layer_cake",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P3_layer_cake",
+   "variant": "target kappa A^2/(2pi)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P3_bottom_hemisphere",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P3_bottom_hemisphere",
+   "variant": "target A^2/(2pi)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P3_bottom_sphere",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P3_bottom_sphere",
+   "variant": "target A^2/(4pi) + A",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_budget_identity",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_budget_identity",
+   "variant": "tau_j with c q/p instead of 2c q/p",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_c_half",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_c_half",
+   "variant": "c = 1/2 claimed budget 2 s3",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_c_asymH",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_c_asymH",
+   "variant": "c = 1 - S/(3T)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_c_asymF",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_c_asymF",
+   "variant": "c = 1 - s1/T",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_auto_thresholds",
+   "variant": "original (x = S/(2T), s2/T)",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P4_auto_thresholds",
+   "variant": "WRONG Alice thresholds x = S/T, s1/T (defined as 1-c)",
+   "predicate_passes": true,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": false
+  },
+  {
+   "check": "needed:min_a_on_H",
+   "variant": "a(0) = S/(2T) (added check)",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "needed:min_a_on_S2",
+   "variant": "a(-1) = s2/T (added check)",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "needed:min_a_on_S2",
+   "variant": "mutant a(-1) = s1/T must fail",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_two_theta",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_two_theta",
+   "variant": "2theta with +Delta n_z",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_budget_at_s3p_eq_s3",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_budget_at_s3p_eq_s3",
+   "variant": "target 2 s3 - Delta n_z",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_alpha_beta_split",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_alpha_beta_split",
+   "variant": "beta = Delta/T (no 1+t)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_kappa_ineq",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_kappa_ineq",
+   "variant": "target beta^2(1+h_z^2)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_Q_simplification",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_Q_simplification",
+   "variant": "target 2 s1 (2 s1 + s2)/T",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_Q_ge_S_plus_Delta",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P5_Q_ge_S_plus_Delta",
+   "variant": "target Delta S/T",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_symH",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_symH",
+   "variant": "wrong target 2*s3/s1",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_asymH",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_asymH",
+   "variant": "wrong target s3/s1",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_symF",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_symF",
+   "variant": "wrong target (s1 - s2 + s3)/s1",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_asymF",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_asymF",
+   "variant": "wrong target (s1 - s2 + s3)/(2*s1)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_pdF",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_pdF",
+   "variant": "wrong target (s1 - s2 + s3)/s1",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_pdH",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_bound_pdH",
+   "variant": "wrong target s3*(s1 + s2 + s3)/(s1*(2*s1 + s3))",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P6_symH_to_constant1",
+   "variant": "literal True in the source (cannot fail)",
+   "predicate_passes": true,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": false
+  },
+  {
+   "check": "P7_E_resolves_D",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P7_E_resolves_D",
+   "variant": "both third components +sqrt(s3/2)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P7_E_good_sets",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P7_E_good_sets",
+   "variant": "q of rows 1,2 dropped",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P7_Ep_resolves_D",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P7_Ep_bad_set",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P7_Ep_bad_set",
+   "variant": "threshold 1/2 instead of 1 - s/T",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P7_Ep_band_inside",
+   "variant": "original (one sample point s3/s = 1/2)",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "needed:Ep_band_general",
+   "variant": "bot+1 = -2*(u**2 + u - 1)/(u + 2) ; numerator zero at u=(sqrt5-1)/2",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P8_two_vector",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P8_two_vector",
+   "variant": "target c + d - 2",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P9_min_iB",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P9_min_iB",
+   "variant": "target 1/k",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P9_K1_monotone",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P9_K1_monotone",
+   "variant": "target k + (2+y)/(2-Delta+y)^2",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P9_min_iK1",
+   "variant": "original",
+   "predicate_passes": true,
+   "expected_to_pass": true,
+   "behaves_as_sound_check": true
+  },
+  {
+   "check": "P9_min_iK1",
+   "variant": "target 2/(4k+1)",
+   "predicate_passes": false,
+   "expected_to_pass": false,
+   "behaves_as_sound_check": true
+  }
+ ],
+ "summary": {
+  "n_rows": 70,
+  "n_undetected": 2,
+  "undetected": [
+   [
+    "P4_auto_thresholds",
+    "WRONG Alice thresholds x = S/T, s1/T (defined as 1-c)"
+   ],
+   [
+    "P6_symH_to_constant1",
+    "literal True in the source (cannot fail)"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,400 @@
+{
+ "python": "3.13.11",
+ "statements": {
+  "nonmax_lemma_text_found": true,
+  "nonmax_lemma_excerpt": "A lemma on unbalanced states (exact, any Alice POVMs, any number of Bob settings).** Suppose a word's normalized steered",
+  "nonmax_lemma_threshold_text_found": true,
+  "followup_amplitudes_text_found": true,
+  "followup_inequalities_text_found": true,
+  "followup_m_definition_found": true
+ },
+ "exact_areas": {
+  "m13": {
+   "clipping": {
+    "L": "1/4",
+    "I": "1/2",
+    "II": "51/676",
+    "II_minus_I": "1/676",
+    "L_minus_I": "0",
+    "I_minus_L": "1/4",
+    "L_minus_II": "36/169",
+    "II_minus_L": "1/26",
+    "I_minus_II": "72/169",
+    "L_and_II": "25/676",
+    "I_and_II": "25/338"
+   },
+   "slicing": {
+    "L": "1/4",
+    "I": "1/2",
+    "II": "51/676",
+    "II_minus_I": "1/676",
+    "L_minus_I": "0",
+    "I_minus_L": "1/4",
+    "L_minus_II": "36/169",
+    "II_minus_L": "1/26",
+    "I_minus_II": "72/169",
+    "L_and_II": "25/676",
+    "I_and_II": "25/338"
+   },
+   "clipping_eq_slicing": true,
+   "formulas_hold": true,
+   "percent": {
+    "L": 25.0,
+    "I": 50.0,
+    "II": 7.544379,
+    "II_minus_I": 0.147929,
+    "L_minus_I": 0.0,
+    "I_minus_L": 25.0,
+    "L_minus_II": 21.301775,
+    "II_minus_L": 3.846154,
+    "I_minus_II": 42.60355,
+    "L_and_II": 3.698225,
+    "I_and_II": 7.39645
+   }
+  },
+  "m15": {
+   "clipping": {
+    "L": "1/4",
+    "I": "1/2",
+    "II": "59/900",
+    "II_minus_I": "1/900",
+    "L_minus_I": "0",
+    "I_minus_L": "1/4",
+    "L_minus_II": "49/225",
+    "II_minus_L": "1/30",
+    "I_minus_II": "98/225",
+    "L_and_II": "29/900",
+    "I_and_II": "29/450"
+   },
+   "slicing": {
+    "L": "1/4",
+    "I": "1/2",
+    "II": "59/900",
+    "II_minus_I": "1/900",
+    "L_minus_I": "0",
+    "I_minus_L": "1/4",
+    "L_minus_II": "49/225",
+    "II_minus_L": "1/30",
+    "I_minus_II": "98/225",
+    "L_and_II": "29/900",
+    "I_and_II": "29/450"
+   },
+   "clipping_eq_slicing": true,
+   "formulas_hold": true,
+   "percent": {
+    "L": 25.0,
+    "I": 50.0,
+    "II": 6.555556,
+    "II_minus_I": 0.111111,
+    "L_minus_I": 0.0,
+    "I_minus_L": 25.0,
+    "L_minus_II": 21.777778,
+    "II_minus_L": 3.333333,
+    "I_minus_II": 43.555556,
+    "L_and_II": 3.222222,
+    "I_and_II": 6.444444
+   }
+  },
+  "m2_to_m40_all_agree": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40
+  ]
+ },
+ "rounding_vs_claim": {
+  "m13": {
+   "L": [
+    25.0,
+    25.0,
+    true
+   ],
+   "I": [
+    50.0,
+    50.0,
+    true
+   ],
+   "II": [
+    7.544379,
+    7.54,
+    true
+   ],
+   "II_minus_I": [
+    0.147929,
+    0.148,
+    true
+   ]
+  },
+  "m15": {
+   "L": [
+    25.0,
+    25.0,
+    true
+   ],
+   "I": [
+    50.0,
+    50.0,
+    true
+   ],
+   "II": [
+    6.555556,
+    6.56,
+    true
+   ],
+   "II_minus_I": [
+    0.111111,
+    0.111,
+    true
+   ]
+  }
+ },
+ "lattice": {
+  "N": 1560,
+  "points": 1219141,
+  "lemma_literal_equals_s1_gt_2s2": true,
+  "L_subset_I": true,
+  "L_points_with_I_strict": true,
+  "diag_points_where_L_ne_I": [
+   [
+    1560,
+    780,
+    780
+   ]
+  ],
+  "offdiag_I_minus_L_count": 305370,
+  "m13": {
+   "II_minus_I_equals_corner_pointwise": true,
+   "corner_has_s3_lt_s2_everywhere": true,
+   "count_II_minus_I": 1770,
+   "count_I_minus_II": 519841,
+   "count_L_minus_II": 259560,
+   "count_II_minus_L": 46860,
+   "frac_L": 0.2498398462524023,
+   "frac_I": 0.5003203074951954,
+   "frac_II": 0.07537274195519632,
+   "frac_II_minus_I": 0.0014518419116410653,
+   "frac_L_minus_I": 0.0
+  },
+  "m15": {
+   "II_minus_I_equals_corner_pointwise": true,
+   "corner_has_s3_lt_s2_everywhere": true,
+   "count_II_minus_I": 1326,
+   "count_I_minus_II": 531441,
+   "count_L_minus_II": 265356,
+   "count_II_minus_L": 40612,
+   "frac_L": 0.2498398462524023,
+   "frac_I": 0.5003203074951954,
+   "frac_II": 0.06549365495869633,
+   "frac_II_minus_I": 0.0010876510592294083,
+   "frac_L_minus_I": 0.0
+  }
+ },
+ "triples": {
+  "R": 64,
+  "triples": 274624,
+  "lemma_literal_equals_sorted_s1_gt_2s2": true,
+  "L_subset_I": true,
+  "count_L": 68640,
+  "count_I": 143520,
+  "count_I_minus_L": 74880,
+  "count_I_minus_L_with_s3_eq_s2": 96,
+  "count_I_minus_L_with_s3_eq_s2_not_on_s1_eq_2s2": 0,
+  "m13": {
+   "II_minus_I": 222,
+   "I_minus_II": 117048,
+   "L_minus_II": 55650,
+   "II_minus_L": 13704,
+   "II_minus_I_equals_corner": true
+  },
+  "m15": {
+   "II_minus_I": 138,
+   "I_minus_II": 120240,
+   "L_minus_II": 57210,
+   "II_minus_L": 11988,
+   "II_minus_I_equals_corner": true
+  }
+ },
+ "qmc": {
+  "101": {
+   "n": 1048576,
+   "L": 0.25,
+   "I": 0.5000019073486328,
+   "L_minus_I": 0.0,
+   "II_m13": 0.07544422149658203,
+   "II_minus_I_m13": 0.0014772415161132812,
+   "II_m15": 0.06555652618408203,
+   "II_minus_I_m15": 0.0011110305786132812
+  },
+  "202": {
+   "n": 1048576,
+   "L": 0.25,
+   "I": 0.5000057220458984,
+   "L_minus_I": 0.0,
+   "II_m13": 0.07544326782226562,
+   "II_minus_I_m13": 0.0014791488647460938,
+   "II_m15": 0.0655527114868164,
+   "II_minus_I_m15": 0.0011110305786132812
+  },
+  "303": {
+   "n": 1048576,
+   "L": 0.25,
+   "I": 0.5,
+   "L_minus_I": 0.0,
+   "II_m13": 0.07544326782226562,
+   "II_minus_I_m13": 0.0014696121215820312,
+   "II_m15": 0.06555557250976562,
+   "II_minus_I_m15": 0.0011034011840820312
+  }
+ },
+ "witnesses": {
+  "m13": {
+   "(1,1,1/30)": {
+    "L": false,
+    "I": false,
+    "II": true
+   },
+   "(1,1,1/31)": {
+    "L": false,
+    "I": false,
+    "II": true
+   },
+   "(1,3/10,3/10)": {
+    "L": true,
+    "I": true,
+    "II": false
+   },
+   "(1,3/5,3/10)": {
+    "L": false,
+    "I": true,
+    "II": false
+   },
+   "(2,1,1) boundary": {
+    "L": false,
+    "I": true,
+    "II": false
+   },
+   "(1,1,0) rank 2": {
+    "L": false,
+    "I": true,
+    "II": true
+   },
+   "(1,1/2,1/4)": {
+    "L": false,
+    "I": true,
+    "II": false
+   }
+  },
+  "m15": {
+   "(1,1,1/30)": {
+    "L": false,
+    "I": false,
+    "II": false
+   },
+   "(1,1,1/31)": {
+    "L": false,
+    "I": false,
+    "II": true
+   },
+   "(1,3/10,3/10)": {
+    "L": true,
+    "I": true,
+    "II": false
+   },
+   "(1,3/5,3/10)": {
+    "L": false,
+    "I": true,
+    "II": false
+   },
+   "(2,1,1) boundary": {
+    "L": false,
+    "I": true,
+    "II": false
+   },
+   "(1,1,0) rank 2": {
+    "L": false,
+    "I": true,
+    "II": true
+   },
+   "(1,1/2,1/4)": {
+    "L": false,
+    "I": true,
+    "II": false
+   }
+  }
+ },
+ "symbolic": {
+  "identity_L_implies_I": true,
+  "raywise": {
+   "0": {
+    "I_set": "Interval(1, oo)",
+    "L_set": "Interval.open(2, oo)",
+    "L_subset_I": true,
+    "I_minus_L": "Interval(1, 2)"
+   },
+   "1/7": {
+    "I_set": "Interval(8/7, oo)",
+    "L_set": "Interval.open(2, oo)",
+    "L_subset_I": true,
+    "I_minus_L": "Interval(8/7, 2)"
+   },
+   "1/2": {
+    "I_set": "Interval(3/2, oo)",
+    "L_set": "Interval.open(2, oo)",
+    "L_subset_I": true,
+    "I_minus_L": "Interval(3/2, 2)"
+   },
+   "99/100": {
+    "I_set": "Interval(199/100, oo)",
+    "L_set": "Interval.open(2, oo)",
+    "L_subset_I": true,
+    "I_minus_L": "Interval(199/100, 2)"
+   },
+   "1": {
+    "I_set": "Interval(2, oo)",
+    "L_set": "Interval.open(2, oo)",
+    "L_subset_I": true,
+    "I_minus_L": "{2}"
+   }
+  },
+  "formula_II_frac": "a*(2 - a)",
+  "formula_II_minus_I_frac": "a**2",
+  "II_frac_m13": "51/676",
+  "II_minus_I_frac_m13": "1/676",
+  "II_frac_m15": "59/900",
+  "II_minus_I_frac_m15": "1/900"
+ },
+ "elapsed_s": 0.16666507720947266
+}

@@ -1,0 +1,395 @@
+{
+ "claim": "C6 (track E2): early-stopped Farley CG bounds > 6 for 110 of the 112 alive E57 7-orbits never run in round one (min 6.0147); the two all-unimodular orbits defeat CG (1.16 to 3.22) and are settled only by the C1 cliques",
+ "label": "numerical (independent code: exact Z[zeta6] incidence, HiGHS-LP cutting-plane cone oracle, closed-set B&B pricing)",
+ "archive_consistency": {
+  "pass1_records": 112,
+  "pass1_above_6": 110,
+  "pass1_min_above_6": 6.01470588235294,
+  "pass1_unresolved": [
+   [
+    [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    1.4666666666666666
+   ],
+   [
+    [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    1.1550387596899225
+   ]
+  ],
+  "pass2": [
+   [
+    [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    3.130434782608696
+   ],
+   [
+    [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    3.2238805970149254
+   ]
+  ]
+ },
+ "stored_dual_recheck": {
+  "records_checked": 110,
+  "all_U_match_within_1e-7": true,
+  "discrepancies": [],
+  "records_with_lb_mine_gt_6": 110,
+  "min_lb_mine": 6.014705882352941,
+  "argmin": [
+   1,
+   4,
+   7,
+   10,
+   11,
+   13,
+   15
+  ],
+  "max_abs_U_diff": 4.440892098500626e-16,
+  "oracle_ambiguous_declared_feasible_total": 851,
+  "oracle_odd_status_total": 1,
+  "oracle_calls_total": 1521540,
+  "nodes_total": 1521540,
+  "time_total_s": 1170.8535284996033
+ },
+ "independent_cg": [
+  {
+   "idx": [
+    1,
+    4,
+    7,
+    10,
+    11,
+    13,
+    15
+   ],
+   "seed": 777,
+   "lb": 6.2222222222222205,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.2222222222222205,
+     "lp": 8.842105263157896,
+     "status": "lb>thr",
+     "iters": 9
+    }
+   ],
+   "archived_pass1_lb": 6.01470588235294,
+   "time_s": 38.81952905654907,
+   "oracle": {
+    "lp": 69562,
+    "odd": 0,
+    "cut_cap": 14,
+    "calls": 56753
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    14,
+    16
+   ],
+   "seed": 777,
+   "lb": 6.874999999999999,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.874999999999999,
+     "lp": 9.705882352941174,
+     "status": "lb>thr",
+     "iters": 11
+    }
+   ],
+   "archived_pass1_lb": 6.01782531194296,
+   "time_s": 39.446934938430786,
+   "oracle": {
+    "lp": 68698,
+    "odd": 0,
+    "cut_cap": 25,
+    "calls": 55870
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    8,
+    10,
+    12,
+    14,
+    15
+   ],
+   "seed": 777,
+   "lb": 3.5,
+   "verdict": "unresolved",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 3.5,
+     "lp": 9.0,
+     "status": "time-limit",
+     "iters": 22
+    }
+   ],
+   "archived_pass1_lb": 6.016666666666667,
+   "time_s": 151.40456581115723,
+   "oracle": {
+    "lp": 289342,
+    "odd": 0,
+    "cut_cap": 34,
+    "calls": 260208
+   }
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17
+   ],
+   "seed": 777,
+   "lb": 6.3,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.3,
+     "lp": 7.0,
+     "status": "lb>thr",
+     "iters": 53
+    }
+   ],
+   "archived_pass1_lb": 6.020134228187919,
+   "time_s": 125.90726208686829,
+   "oracle": {
+    "lp": 215542,
+    "odd": 0,
+    "cut_cap": 57,
+    "calls": 182607
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    13,
+    16,
+    21
+   ],
+   "seed": 777,
+   "lb": 6.1,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.1,
+     "lp": 7.625,
+     "status": "lb>thr",
+     "iters": 8
+    }
+   ],
+   "archived_pass1_lb": 6.030874785591767,
+   "time_s": 9.71260690689087,
+   "oracle": {
+    "lp": 13539,
+    "odd": 0,
+    "cut_cap": 9,
+    "calls": 9179
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    13,
+    18,
+    19
+   ],
+   "seed": 777,
+   "lb": 8.0,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 8.0,
+     "lp": 8.0,
+     "status": "lb>thr",
+     "iters": 5
+    }
+   ],
+   "archived_pass1_lb": 6.0322580645161334,
+   "time_s": 2.5876779556274414,
+   "oracle": {
+    "lp": 2144,
+    "odd": 0,
+    "cut_cap": 6,
+    "calls": 720
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    11,
+    14,
+    17,
+    19
+   ],
+   "seed": 777,
+   "lb": 6.271428571428571,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.271428571428571,
+     "lp": 8.283018867924527,
+     "status": "lb>thr",
+     "iters": 14
+    }
+   ],
+   "archived_pass1_lb": 6.035995500562429,
+   "time_s": 43.56901288032532,
+   "oracle": {
+    "lp": 66497,
+    "odd": 0,
+    "cut_cap": 28,
+    "calls": 50649
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    12,
+    14,
+    17,
+    21
+   ],
+   "seed": 777,
+   "lb": 6.394736842105263,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.394736842105263,
+     "lp": 8.678571428571429,
+     "status": "lb>thr",
+     "iters": 9
+    }
+   ],
+   "archived_pass1_lb": 6.050420168067228,
+   "time_s": 10.558221101760864,
+   "oracle": {
+    "lp": 12074,
+    "odd": 0,
+    "cut_cap": 22,
+    "calls": 6615
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    13,
+    18,
+    21
+   ],
+   "seed": 777,
+   "lb": 6.4999999999999964,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 6.4999999999999964,
+     "lp": 6.499999999999999,
+     "status": "lb>thr",
+     "iters": 28
+    }
+   ],
+   "archived_pass1_lb": 6.052631578947369,
+   "time_s": 15.287913084030151,
+   "oracle": {
+    "lp": 18251,
+    "odd": 0,
+    "cut_cap": 16,
+    "calls": 10790
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    14,
+    17
+   ],
+   "seed": 777,
+   "lb": 6.151515151515151,
+   "verdict": "lb>thr",
+   "tries": [
+    {
+     "usize": 300,
+     "lb": 5.5,
+     "lp": 8.600456621004566,
+     "status": "no-column",
+     "iters": 24
+    },
+    {
+     "usize": 700,
+     "lb": 6.151515151515151,
+     "lp": 11.277777777777777,
+     "status": "lb>thr",
+     "iters": 14
+    }
+   ],
+   "archived_pass1_lb": 6.02770083102493,
+   "time_s": 144.82693696022034,
+   "oracle": {
+    "lp": 

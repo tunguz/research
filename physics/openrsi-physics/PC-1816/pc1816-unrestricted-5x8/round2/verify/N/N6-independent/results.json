@@ -1,0 +1,679 @@
+{
+ "claim": "N6",
+ "labels": {},
+ "exact": {
+  "n_rays": 57,
+  "n_bases": 22,
+  "group_order_on_bases": 432,
+  "burnside_7subset_orbits": 644,
+  "n_reps": 644,
+  "reps_pairwise_inequivalent": true,
+  "classify_counts": {
+   "empty": 470,
+   "I3": 10,
+   "larger": 133,
+   "nonempty-without-I": 31
+  },
+  "classify_n": 644,
+  "classify_set_equals_reps": true,
+  "n_certs": 470,
+  "cert_idx_distinct": true,
+  "cert_idx_subset_of_reps": true,
+  "cert_set_equals_classified_empty": true,
+  "n_classified_empty": 470,
+  "certs_verified": 470,
+  "cert_failures": [],
+  "words_per_cert_min_max": [
+   60,
+   60
+  ],
+  "time_s": 13.3,
+  "label": "exact (independent integer arithmetic in Z[sqrt(-3)], Burnside count)"
+ },
+ "negative_controls": {
+  "neg_sign_flip_rejected": 40,
+  "word_shift_rejected": 40,
+  "swapped_config_rejected": 40,
+  "n": 40
+ },
+ "library_order": {
+  "n_rays_equal": true,
+  "rays_same_order": true,
+  "bases_same_order": true
+ },
+ "W_I3_check": {
+  "label": "numerical (own SOC formulation, cvxpy; Clarabel and SCS)",
+  "per_orbit": {
+   "0,1,4,10,12,14,17": {
+    "clarabel": {
+     "max_abs_support": 4.4445024568630224e-08,
+     "max_lmin_trace1": 0.3333333339269068,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 8.859386465023072e-09,
+     "max_lmin_trace1": 0.3333333333306465,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "0,1,2,3,10,12,14": {
+    "clarabel": {
+     "max_abs_support": 1.0455860080585164e-08,
+     "max_lmin_trace1": 0.3333333335004268,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 1.4110102530828783e-09,
+     "max_lmin_trace1": 0.33333333267034276,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "0,1,2,4,10,12,14": {
+    "clarabel": {
+     "max_abs_support": 2.364505187104117e-08,
+     "max_lmin_trace1": 0.3333333335345593,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 4.393542248221057e-09,
+     "max_lmin_trace1": 0.3333333333310676,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "0,1,2,10,11,12,13": {
+    "clarabel": {
+     "max_abs_support": 1.0650174520066003e-08,
+     "max_lmin_trace1": 0.3333333335670052,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 3.979701013179238e-09,
+     "max_lmin_trace1": 0.3333333332354721,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "0,1,2,10,11,12,14": {
+    "clarabel": {
+     "max_abs_support": 7.035748693037987e-08,
+     "max_lmin_trace1": 0.33333333381681235,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 1.0073725921791233e-09,
+     "max_lmin_trace1": 0.3333333332774136,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "0,1,4,7,10,12,14": {
+    "clarabel": {
+     "max_abs_support": 7.208544509822644e-09,
+     "max_lmin_trace1": 0.33333333365898327,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 6.152282683302701e-09,
+     "max_lmin_trace1": 0.333333333277046,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "0,1,4,8,10,12,14": {
+    "clarabel": {
+     "max_abs_support": 9.608346424050396e-09,
+     "max_lmin_trace1": 0.33333333365548723,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 3.4952997718384893e-09,
+     "max_lmin_trace1": 0.33333333277645266,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "0,10,11,12,14,17,18": {
+    "clarabel": {
+     "max_abs_support": 4.438946982015413e-08,
+     "max_lmin_trace1": 0.3333333333341374,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 3.5273581431854585e-10,
+     "max_lmin_trace1": 0.3333333333332397,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "10,11,12,13,14,16,19": {
+    "clarabel": {
+     "max_abs_support": 8.97490699714545e-09,
+     "max_lmin_trace1": 0.3333333334739875,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 2.9177370370485507e-10,
+     "max_lmin_trace1": 0.33333333325160414,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   },
+   "10,11,13,14,16,18,19": {
+    "clarabel": {
+     "max_abs_support": 1.0381094558147289e-08,
+     "max_lmin_trace1": 0.3333333336342162,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    },
+    "scs": {
+     "max_abs_support": 5.367059108186455e-10,
+     "max_lmin_trace1": 0.33333333207854443,
+     "statuses": [
+      "optimal"
+     ],
+     "lmin_status": "optimal"
+    }
+   }
+  }
+ },
+ "W_controls": [
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    10,
+    11,
+    12,
+    16
+   ],
+   "solver": "CLARABEL",
+   "supports": [
+    5.620314647026825e-05,
+    7.305892729641938e-05,
+    0.00011282722553964692,
+    0.00010817188633842711,
+    6.557870933971105e-09,
+    1.6547189300281633e-08,
+    1.3502028215611573e-08,
+    1.3650267668527325e-08,
+    6.020587929728108e-09,
+    2.1267107321385098e-08,
+    3.1907343013397695e-08,
+    3.214680728459904e-08,
+    2.6889189763679155e-09,
+    0.06274607092145384,
+    2.641831617355983e-08,
+    0.0362264601527304
+   ],
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "lmin_status": "optimal",
+   "max_lmin": 0.33333333335728155,
+   "max_abs_support": 0.06274607092145384,
+   "time": 12.2
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    10,
+    13,
+    18,
+    21
+   ],
+   "solver": "CLARABEL",
+   "supports": [
+    0.012581979341453612,
+    0.01258197934135937,
+    0.01377183412510644,
+    0.01377183412498428,
+    0.016169148950107907,
+    0.01616914895000596,
+    0.015741268335802836,
+    0.015741268335956862,
+    0.01616914895003072,
+    0.016169148950083874,
+    0.015741268335930515,
+    0.015741268335889763,
+    0.04149535088978512,
+    0.04149535088946943,
+    -0.04123930732504685,
+    0.06551810698920493
+   ],
+   "status": [
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal",
+    "optimal"
+   ],
+   "lmin_status": "optimal",
+   "max_lmin": 0.321428571353752,
+   "max_abs_support": 0.06551810698920493,
+   "time": 7.1
+  }
+ ],
+ "cover_at_I": {
+  "label": "numerical (own column generation; pricing exact over an outer relaxation of the excludable family, so every Farley value is a valid lower bound)",
+  "per_orbit": {
+   "0,1,4,10,12,14,17": {
+    "best_farley_lb": 6.166666666666667,
+    "converged": false,
+    "target_reached": false,
+    "lp_last": 16.0,
+    "iters": 9,
+    "time_s": 186.8,
+    "file": "cover_0-1-4-10-12-14-17.json"
+   },
+   "0,1,2,10,11,12,14": {
+    "best_farley_lb": 7.2,
+    "converged": false,
+    "target_reached": true,
+    "lp_last": 18.0,
+    "iters": 10,
+    "time_s": 296.2,
+    "file": "covt_A_0-1-2-10-11-12-14.json"
+   },
+   "0,1,4,7,10,12,14": {
+    "best_farley_lb": 6.5,
+    "converged": false,
+    "target_reached": true,
+    "lp_last": 13.0,
+    "iters": 2,
+    "time_s": 9.4,
+    "file": "covt_E_0-1-4-7-10-12-14.json"
+   },
+   "0,1,2,10,11,12,13": {
+    "best_farley_lb": 6.75,
+    "converged": false,
+    "target_reached": true,
+    "lp_last": 27.0,
+    "iters": 2,
+    "time_s": 95.8,
+    "file": "covt_C_0-1-2-10-11-12-13.json"
+   },
+   "0,1,2,3,10,12,14": {
+    "best_farley_lb": 7.333333333333333,
+    "converged": false,
+    "target_reached": true,
+    "lp_last": 22.0,
+    "iters": 3,
+    "time_s": 39.6,
+    "file": "covt_F_0-1-2-3-10-12-14.json"
+   },
+   "0,10,11,12,14,17,18": {
+    "best_farley_lb": 6.75,
+    "converged": false,
+    "target_reached": true,
+    "lp_last": 27.0,
+    "iters": 1,
+    "time_s": 19.8,
+    "file": "covt_C_0-10-11-12-14-17-18.json"
+   },
+   "0,1,2,4,10,12,14": {
+    "best_farley_lb": 6.5,
+    "converged": false,
+    "target_reached": true,
+    "lp_last": 13.0,
+    "iters": 3,
+    "time_s": 22.7,
+    "file": "covt_E_0-1-2-4-10-12-14.json"
+   },
+   "0,1,4,8,10,12,14": {
+    "best_farley_lb": 7.0,
+    "converged": false,
+    "target_reached": true,
+    "lp_last": 14.0,
+    "iters": 4,
+    "time_s": 18.9,
+    "file": "covt_F_0-1-4-8-10-12-14.json"
+   },
+   "10,11,13,14,16,18,19": {
+    "best_farley_lb": 28.55960062637391,
+    "converged": false,
+    "target_reached": true,
+    "file": "bottomup_*_10-11-13-14-16-18-19.json"
+   },
+   "10,11,12,13,14,16,19": {
+    "best_farley_lb": 16.7,
+    "converged": false,
+    "target_reached": true,
+    "file": "bottomup_*_10-11-12-13-14-16-19.json"
+   }
+  },
+  "n_above_6": 10
+ },
+ "reprice_track_duals_10-11-13-14-16-18-19": {
+  "idx": [
+   10,
+   11,
+   13,
+   14,
+   16,
+   18,
+   19
+  ],
+  "sum_mu": 37.19999956932482,
+  "n_support": 108,
+  "runs": [
+   {
+    "target": 6.0,
+    "tau": 6.1999999282208025,
+    "U": 12.023552683661393,
+    "found_heavier": false,
+    "nodes": 155613,
+    "search_complete": false,
+    "farley_lb": null,
+    "time": 200.5
+   }
+  ],
+  "note": "track final_mu (entries < 1e-6 zeroed) re-priced with our search; target 6 not completed in 200 s; heap-top bound only gives Farley 37.2/12.02 = 3.09 (inconclusive, not a contradiction)"
+ },
+ "rank_relaxation_test": [
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    14,
+    17
+   ],
+   "n_relaxed_columns": 62584,
+   "lp_status": 0,
+   "relaxed_lp": 2.2010554780912175,
+   "dual_sum": 2.2010554780912157,
+   "dual_max_column": 1.0000000000000044,
+   "farley_from_dual": 2.201055478091206,
+   "time": 38.6,
+   "label": "numerical (LP over rank-relaxed columns; valid lower bound)"
+  }
+ ],
+ "not_reproduced_within_cap": [],
+ "hard_orbits_bottomup": {
+  "10,11,12,13,14,16,19": {
+   "own_duals_bottomup": {
+    "idx": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     19
+    ],
+    "sum_mu": 50.099999999999994,
+    "n_support": 72,
+    "max_mu_T_relaxed": 3.0,
+    "complete": true,
+    "nodes": 236,
+    "feasibility_tests": 4227,
+    "best_set_words": [
+     [
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+     ]
+    ],
+    "farley_lb": 16.7,
+    "time": 3.1,
+    "label": "numerical (OWN master-LP duals after greedy warm start, re-priced by own exact bottom-up search over the outer-relaxed family; valid Farley lower bound)"
+   }
+  },
+  "10,11,13,14,16,18,19": {
+   "own_duals_bottomup": {
+    "idx": [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    "sum_mu": 46.74962736330117,
+    "n_support": 108,
+    "max_mu_T_relaxed": 2.6767082450772732,
+    "complete": true,
+    "nodes": 1261,
+    "feasibility_tests": 24193,
+    "best_set_words": [
+     [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1
+     ]
+    ],
+    "farley_lb": 17.465342907385697,
+    "time": 15.4,
+    "label": "numerical (OWN master-LP duals after greedy warm start, re-priced by own exact bottom-up search over the outer-relaxed family; valid Farley lower bound)"
+   },
+   "track_duals_bottomup": {
+    "idx": [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    "sum_mu": 37.19999956932482,
+    "n_support": 108,
+    "max_mu_T_relaxed": 1.3025392076026359,
+    "complete": true,
+    "nodes": 1156,
+    "feasibility_tests": 33686,
+    "best_set_words": [
+     [
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2
+     ]
+    ],
+    "farley_lb": 28.55960062637391,
+    "time": 21.7,
+    "label": "numerical (track duals re-priced by our own exact bottom-up search over the relaxed family)"
+   },
+   "heaviest_relaxed_set_exact_cone_check": {
+    "idx": [
+     10,
+     11,
+     13,
+     14,
+     16,
+     18,
+     19
+    ],
+    "T_words": [
+     [
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2
+     ]
+    ],
+    "n_lines": 79,
+    "n_planes": 6,
+    "relaxed_lp_feasible": true,
+    "exact_cone_distance_CLARABEL": 0.03361653715648167,
+    "exact_cone_distance_SCS": 0.033616544831428924
+   }
+  }
+ },
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "exact_part": "470 W-emptiness certificates re-verified with independent exact code (Z[sqrt(-3)] integer arithmetic, compressed-matrix principal minors, char-poly PD test); 644 orbits confirmed by Burnside count under the 432-element monomial group; certificate set equals the 470 orbits classified empty; negative controls rejected (40/40 each).",
+  "W_I3_part": "numerical: own SOC formulation; Clarabel (10/10) and SCS (10/10): max |support| <= 7.0e-8, max lambda_min = 1/3; controls reproduce track values for one larger-W orbit (0.0627) and one W-without-I/3 orbit (lambda_min 0.3214).",
+  "cover_part": "numerical: own column generation / bottom-up pricing, exact over an outer relaxation of the excludable family (valid lower bounds): all 10 W={I/3} orbits have Farley bounds > 6 at I: 0,1,2,10,11,12,13: 6.75, 0,1,2,10,11,12,14: 7.20, 0,1,2,3,10,12,14: 7.33, 0,1,2,4,10,12,14: 6.50, 0,1,4,10,12,14,17: 6.17, 0,1,4,7,10,12,14: 6.50, 0,1,4,8,10,12,14: 7.00, 0,10,11,12,14,17,18: 6.75, 10,11,12,13,14,16,19: 16.70, 10,11,13,14,16,18,19: 28.56. The heaviest relaxed set for the track duals of [10,11,13,14,16,18,19] (weight 1.30) fails the exact SDP cone test (distance 0.034), consistent with the track U = 1.0.",
+  "caps": "wall time 60 min, 2 processes; per-orbit CG caps 270-600 s; pricing deadline 240 s/iteration; early top-down runs that timed out are superseded by warm-start / bottom-up runs."
+ }
+}

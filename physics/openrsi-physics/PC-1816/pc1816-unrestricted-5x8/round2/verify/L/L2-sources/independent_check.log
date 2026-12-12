@@ -1,0 +1,24 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/L/L2-sources/independent_check.py:111: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  dprob.solve(solver=cp.CLARABEL)
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/L/L2-sources/independent_check.py:107: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+{
+ "A_det_identity_exact": true,
+ "B_all_ok": true,
+ "C_sdp_summary": {
+  "trials": 900,
+  "n_d_pos": 666,
+  "n_d_neg_S_lt_1": 233,
+  "qualitative_d_pos_implies_eps_pos": true,
+  "min_eps_lb_over_d_pos": 9.822437704919149e-08,
+  "titov_eq2_holds_all": true,
+  "min_ratio_eps_over_titov_bound": 5.567995159775916,
+  "max_eps_when_d_neg_S_lt_1": 2.3515263139484155e-08,
+  "max_primal_dual_gap": 3.233789896417427e-07
+ },
+ "D_all_ok": true,
+ "seconds": 16.700803995132446
+}
+B entries: 6  D entries: 40
+QUALITATIVE CHAIN CHECKS PASSED
+TITOV EQ2 CONSTANT CHECK PASSED

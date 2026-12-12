@@ -1,0 +1,186 @@
+{
+ "claim": "C5",
+ "repro_track_checker": {
+  "checked": 131,
+  "ok": 131,
+  "log": "repro_check_all.log"
+ },
+ "repro_track_negative": {
+  "mutations": 723,
+  "wrongly_accepted": 0,
+  "log": "repro_negative.log"
+ },
+ "independent_checker": {
+  "checked": 131,
+  "ok": 131,
+  "file": "indep_check_all.jsonl"
+ },
+ "independent_checker_on_track_mutations": {
+  "mutations": 723,
+  "accepted": 0
+ },
+ "independent_mutation_suite": {
+  "mutations": 1746,
+  "accepted_by_indep": 23,
+  "accepted_by_track": 23,
+  "note": "all accepted ones are fact-order moves of a fact used by no other fact (still valid proofs)"
+ },
+ "edge_usage": {
+  "certs_needing_all_core_edges": 115,
+  "short": [
+   [
+    "P5_core004.json",
+    13,
+    7
+   ],
+   [
+    "P5_core033.json",
+    13,
+    9
+   ],
+   [
+    "P5_core132.json",
+    13,
+    4
+   ],
+   [
+    "P5_core135.json",
+    13,
+    4
+   ],
+   [
+    "P5_core136.json",
+    13,
+    4
+   ],
+   [
+    "X4_core001.json",
+    17,
+    7
+   ],
+   [
+    "X5_core000.json",
+    20,
+    11
+   ],
+   [
+    "X5_core003.json",
+    21,
+    9
+   ],
+   [
+    "X5_core005.json",
+    21,
+    7
+   ],
+   [
+    "X5_core008.json",
+    24,
+    7
+   ],
+   [
+    "X5_core009.json",
+    22,
+    11
+   ],
+   [
+    "X5_core010.json",
+    23,
+    9
+   ],
+   [
+    "X5_core011.json",
+    22,
+    10
+   ],
+   [
+    "X5_core012.json",
+    21,
+    12
+   ],
+   [
+    "X5_core013.json",
+    21,
+    7
+   ],
+   [
+    "X5_core016.json",
+    22,
+    7
+   ]
+  ]
+ },
+ "semantic_test": {
+  "subgraphs": 48,
+  "max_res2": 7.623433803186447e-27,
+  "max_condD": 2980.953253540612,
+  "facts_tested": 1079,
+  "worst_rel_cos": 1.4900913526907425e-11,
+  "worst_prop_sine": 2.1073424255447017e-08,
+  "expressions_tested": 169,
+  "worst_expr_sine": 2.356080457693621e-08,
+  "residuals_tested": 38,
+  "worst_residual_rel": 6.781123961423236e-15
+ },
+ "indep_realizer_sb6": {
+  "subgraphs_res2_lt_1e-26": 48,
+  "full_cores": [
+   [
+    "P4",
+    1,
+    3.3490338008619126e-20,
+    88333.72457106685
+   ],
+   [
+    "P4",
+    8,
+    4.692535989141334e-16,
+    162753.57822838792
+   ],
+   [
+    "P4",
+    19,
+    2.517024207636592e-18,
+    45835.28077774441
+   ],
+   [
+    "P4",
+    13,
+    4.639172571495561e-16,
+    162754.79139694307
+   ],
+   [
+    "X4",
+    0,
+    7.485589829385711e-16,
+    162415.3913948476
+   ]
+  ]
+ },
+ "refine_P4_13_drop6": {
+  "tag": "P4",
+  "core": 13,
+  "dropped_edge": 6,
+  "double_residual2": 6.10157780371382e-30,
+  "condD_double": 54.5928764306128,
+  "log10_residual_norm_by_iteration": [
+   -14.545044402242294,
+   -23.277912322066864,
+   -44.63634074328575,
+   -60.397958164325345
+  ],
+  "k1": 54.59287643061285,
+  "k2": 3.5974062520861207,
+  "condK": 54.59287643061285,
+  "jac_shape": [
+   52,
+   74
+  ],
+  "jac_sigma_min": 0.0010057364499101878
+ },
+ "repro_subcores_maxD8_budget25": {
+  "subgraphs": 48,
+  "certified": 0,
+  "realizable_real3": 47
+ }
+}

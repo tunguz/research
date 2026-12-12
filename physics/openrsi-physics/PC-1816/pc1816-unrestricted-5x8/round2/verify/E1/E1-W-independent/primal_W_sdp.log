@@ -1,0 +1,31 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/E1/E1-W-independent/primal_W_sdp.py:61: DeprecationWarning: `block_diag` is switching to the sparse array interface.
+
+        For the case where input arrays are numpy arrays, this function is
+        switching to returning a sparse array instead of sparse matrix.
+        Recover the sparse matrix return value by making one input a sparse matrix.
+        For example, block_diag([coo_matrix(A), B]).
+        Avoid this message for sparse array output using block_diag([coo_array(A), B]).
+        For more information, see the spmatrix to sparray migration guide
+        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+
+        This function will be changed no earlier than v1.20.
+        
+  A = sp.block_diag(blocks).tocsr()  # 9n x 24n
+{"label": "control_single_word", "solver": "CLARABEL", "R": 0, "max": ["optimal", 1.293192668041458], "min": ["optimal", -0.12652014829227742], "pred_TrR_over_3": 0.5385041516413266, "spread": 1.4197128163337354, "max_minus_pred": 0.7546885164001315}
+{"label": "control_single_word", "solver": "CLARABEL", "R": 1, "max": ["optimal", 1.9808159136634762], "min": ["optimal", -2.0043028098742477], "pred_TrR_over_3": 0.11246108666206774, "spread": 3.985118723537724, "max_minus_pred": 1.8683548270014085}
+{"label": "control_single_word", "solver": "CLARABEL", "R": 2, "max": ["optimal", 0.4958607714867981], "min": ["optimal", -1.4255758759298685], "pred_TrR_over_3": -0.6132094645947515, "spread": 1.9214366474166664, "max_minus_pred": 1.1090702360815494}
+{"label": "orbit18_steered", "solver": "CLARABEL", "R": 0, "max": ["optimal", 0.756657151602611], "min": ["optimal", 0.7566571398650416], "pred_TrR_over_3": 0.7566571447706948, "spread": 1.1737569471925724e-08, "max_minus_pred": 6.831916254945725e-09}
+{"label": "orbit18_steered", "solver": "CLARABEL", "R": 1, "max": ["optimal", 0.8380338922542705], "min": ["optimal", 0.8380338872166412], "pred_TrR_over_3": 0.8380338911965216, "spread": 5.037629313697778e-09, "max_minus_pred": 1.0577488884777608e-09}
+{"label": "orbit18_steered", "solver": "CLARABEL", "R": 2, "max": ["optimal", -0.16336960184419685], "min": ["optimal", -0.16336961504696051], "pred_TrR_over_3": -0.16336961437614603, "spread": 1.3202763660125072e-08, "max_minus_pred": 1.2531949172833734e-08}
+{"label": "orbit18_steered", "solver": "CLARABEL", "R": 3, "max": ["optimal", -0.12373654276883521], "min": ["optimal", -0.12373655234962616], "pred_TrR_over_3": -0.12373654747582778, "spread": 9.580790952257168e-09, "max_minus_pred": 4.706992573488833e-09}
+{"label": "orbit18_steered", "solver": "CLARABEL", "R": 4, "max": ["optimal", -0.6345912500005048], "min": ["optimal", -0.6345912526826136], "pred_TrR_over_3": -0.6345912516569869, "spread": 2.682108868334865e-09, "max_minus_pred": 1.6564821736508861e-09}
+{"label": "orbit18_unconj", "solver": "CLARABEL", "R": 0, "max": ["optimal", 0.24101892697072166], "min": ["optimal", 0.24101891528898223], "pred_TrR_over_3": 0.2410189176665983, "spread": 1.1681739436886218e-08, "max_minus_pred": 9.304123360642791e-09}
+{"label": "orbit18_unconj", "solver": "CLARABEL", "R": 1, "max": ["optimal", 1.1459840905892529], "min": ["optimal", 1.1459840850397156], "pred_TrR_over_3": 1.145984086582087, "spread": 5.5495372741631854e-09, "max_minus_pred": 4.00716593240702e-09}
+{"label": "orbit18_unconj", "solver": "CLARABEL", "R": 2, "max": ["optimal", -0.8418638948828943], "min": ["optimal", -0.8418639056613936], "pred_TrR_over_3": -0.8418639045962432, "spread": 1.0778499315300394e-08, "max_minus_pred": 9.713348902984364e-09}
+{"label": "all729_steered", "solver": "CLARABEL", "R": 0, "max": ["optimal", -1.3004587435106953], "min": ["optimal", -1.3004587439848083], "pred_TrR_over_3": -1.3004587437942419, "spread": 4.741129711050007e-10, "max_minus_pred": 2.835465195971665e-10}
+{"label": "all729_steered", "solver": "CLARABEL", "R": 1, "max": ["optimal", 0.015734685114686453], "min": ["optimal", 0.015734683773867678], "pred_TrR_over_3": 0.015734684569763693, "spread": 1.340818775452668e-09, "max_minus_pred": 5.449227596932005e-10}
+{"label": "all729_steered", "solver": "CLARABEL", "R": 2, "max": ["optimal", 0.3031072233757076], "min": ["optimal", 0.3031072230131777], "pred_TrR_over_3": 0.3031072231570391, "spread": 3.625298949927469e-10, "max_minus_pred": 2.1866852772944867e-10}
+{"label": "all729_steered", "solver": "CLARABEL", "R": 3, "max": ["optimal", 0.24003100224627522], "min": ["optimal", 0.2400309986852098], "pred_TrR_over_3": 0.24003100047830206, "spread": 3.5610654147699705e-09, "max_minus_pred": 1.7679731567632473e-09}
+{"label": "all729_steered", "solver": "SCS", "R": 0, "max": ["optimal", 0.36095363514549733], "min": ["optimal", 0.3609535705055617], "pred_TrR_over_3": 0.36095362599026215, "spread": 6.463993562633163e-08, "max_minus_pred": 9.155235181079746e-09}
+{"label": "all729_steered", "solver": "SCS", "R": 1, "max": ["optimal", -0.7784610560514306], "min": ["optimal", -0.7784658464720441], "pred_TrR_over_3": -0.7784658124641736, "spread": 4.790420613520752e-06, "max_minus_pred": 4.756412743001093e-06}
+done 3.0s

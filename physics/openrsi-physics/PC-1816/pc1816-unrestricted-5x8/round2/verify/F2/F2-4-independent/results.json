@@ -1,0 +1,163 @@
+{
+ "verifier": "F2-4-independent",
+ "claim": "F2-4 (numerical landscape)",
+ "method": "independent model (rays rebuilt from definition, ordering from cfg; 90 special lines incl. same-basis perps), HiGHS LP L1-residual cone oracle with cutting planes for plane blocks (track used Clarabel SOCP), own DFS branch-and-bound",
+ "I3_dual_check": {
+  "sum_mu": 7.0,
+  "max_mu_T_feasible": 1.0,
+  "farley_lb": 7.0,
+  "complete": true,
+  "label": "numerical"
+ },
+ "fixed_dual_checks": {
+  "Q3": {
+   "claimed_lp": 34.00000000000002,
+   "sum_mu": 34.0,
+   "support": 65,
+   "max_mu_T": 1.0,
+   "argmax_T": [
+    1590
+   ],
+   "nodes": 378,
+   "complete": true,
+   "farley_lb": 34.0,
+   "time_s": 184.77727890014648,
+   "G_hvec": [
+    0.30833083308330833,
+    0.30833083308330833,
+    0.3833383338333833,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "fixed_dual_checks_not_done": [
+  "D04 (stopped by wall-time cap)",
+  "F2",
+  "F3",
+  "F4",
+  "F6"
+ ],
+ "not_checked": [
+  "integer-cover upper bounds",
+  "Q1 Farley >= 14 and centre Farley >= 17.7 (mu not stored; clique run not finished)",
+  "full W membership of the 180 points"
+ ],
+ "sample_cliques": {
+  "points": 180,
+  "stored_cliques_all_pairs_incompatible": true,
+  "final_verified_clique_hist": [
+   [
+    7,
+    36
+   ],
+   [
+    8,
+    53
+   ],
+   [
+    9,
+    47
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    14,
+    2
+   ],
+   [
+    16,
+    1
+   ]
+  ],
+  "min_final": 7,
+  "recheck_15": [
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    6,
+    14
+   ]
+  ],
+  "threshold_sensitivity_min_clique": {
+   "clique_thr_1e-07": 7,
+   "clique_thr_1e-06": 6,
+   "clique_thr_1e-05": 6,
+   "clique_thr_0.0001": 6,
+   "clique_thr_0.001": 4
+  }
+ },
+ "tooling_note": "scipy 1.18.1 optimize.nnls returned rnorm=0.0 for an infeasible system here; first runs using it were discarded (buggy_nnls_runs/); track code does not use nnls"
+}

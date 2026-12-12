@@ -1,0 +1,1460 @@
+{
+ "claim": "M1/C2",
+ "lens": "independent re-implementation",
+ "labels": {
+  "witness_validity": "exact (combinatorial check by own standard-library code)",
+  "closure_consistency": "exact (own power-unbounded closure; fixpoint computation)",
+  "expansion_refutation_of_P5B8_d_witness1": "exact (hand-checked derivation; two independent closures agree)",
+  "realize_probe": "numerical context only"
+ },
+ "calibration": {
+  "closure": {
+   "soundness": {
+    "closure_runs": 13808,
+    "runs_distinct": 5808,
+    "runs_no_distinct": 8000,
+    "false_contradictions": 0,
+    "runs_with_false_derived_fact": 0,
+    "total_merges": 27266,
+    "total_eigen_flags": 916,
+    "total_edges": 108824,
+    "examples_bad": []
+   },
+   "b1_certificates": {
+    "combinatorial_refuted": 55,
+    "combinatorial_total": 55,
+    "combinatorial_missed": [],
+    "algebraic_total": 76,
+    "algebraic_refuted_by_unbounded_closure": [],
+    "algebraic_refuted_extended": []
+   }
+  },
+  "expansion": {
+   "W": 3,
+   "realized": {
+    "runs": 69929,
+    "false_refutations": 0,
+    "false_adopted_facts": 0,
+    "adopted_total": 3
+   },
+   "b1_algebraic": {
+    "total": 76,
+    "refuted": [
+     "P4_core019.json",
+     "P5_core006.json"
+    ],
+    "time": 0.4
+   }
+  },
+  "rule_strength_on_B1_algebraic_cores": {
+   "depth1": {
+    "closure": [],
+    "expansion": [
+     "P4_core019.json",
+     "P5_core006.json"
+    ],
+    "expansion+cofactor": [
+     "P4_core019.json",
+     "P5_core006.json"
+    ],
+    "seconds": 1.2
+   },
+   "depth2": {
+    "closure": [],
+    "expansion": [
+     "P4_core019.json",
+     "P5_core006.json"
+    ],
+    "expansion+cofactor": [
+     "P4_core019.json",
+     "P5_core006.json"
+    ],
+    "seconds": 1.4
+   }
+  }
+ },
+ "witness_checks": [
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "P": 5,
+   "B": 3,
+   "groups": 3,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": null,
+    "cover_distinct_ext": null,
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": null,
+    "model_distinct_ext": null,
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "P": 5,
+   "B": 3,
+   "groups": 3,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": null,
+    "cover_distinct_ext": null,
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": null,
+    "model_distinct_ext": null,
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "P": 5,
+   "B": 8,
+   "groups": 7,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": null,
+    "cover_distinct_ext": null,
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": null,
+    "model_distinct_ext": null,
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "P": 5,
+   "B": 8,
+   "groups": 8,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": null,
+    "cover_distinct_ext": null,
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": null,
+    "model_distinct_ext": null,
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "P": 6,
+   "B": 7,
+   "groups": 7,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": null,
+    "cover_distinct_ext": null,
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": null,
+    "model_distinct_ext": null,
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "P": 7,
+   "B": 6,
+   "groups": 6,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": null,
+    "cover_distinct_ext": null,
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": null,
+    "model_distinct_ext": null,
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  },
+  {
+   "file": "sat_witness_P5B8.json",
+   "witness": 0,
+   "P": 5,
+   "B": 8,
+   "groups": 8,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": "distinct_rays",
+    "cover_distinct_ext": "distinct_rays",
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": "distinct_rays",
+    "model_distinct_ext": "distinct_rays",
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  },
+  {
+   "file": "sat_witness_P5B8.json",
+   "witness": 1,
+   "P": 5,
+   "B": 8,
+   "groups": 8,
+   "groups_le_B": true,
+   "rules123_violations": 0,
+   "uncovered_words_cover_edges": 0,
+   "uncovered_words_model_edges": 0,
+   "lex_generators_violated": [],
+   "own_unbounded_closure_contradiction": {
+    "cover_distinct_core": "positivity",
+    "cover_distinct_ext": "positivity",
+    "cover_nodistinct_core": null,
+    "cover_nodistinct_ext": null,
+    "model_distinct_core": "positivity",
+    "model_distinct_ext": "positivity",
+    "model_nodistinct_core": null,
+    "model_nodistinct_ext": null
+   }
+  }
+ ],
+ "b1_closure_reproduction": [
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": false,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": false
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": false,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": false,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": false,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": false,
+   "PL4_matches_track": true
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": false,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": false
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": false,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": false,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": false,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": false,
+   "PL4_matches_track": true
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": false,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": false
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": false,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": false,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": false,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": false,
+   "PL4_matches_track": true
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": false,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": false
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": false,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": false,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": false,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": false,
+   "PL4_matches_track": true
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": false,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": false
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": false,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": false,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": false,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": false,
+   "PL4_matches_track": true
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": false,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": false
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": false,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": false,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": false,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": false,
+   "PL4_matches_track": true
+  },
+  {
+   "file": "sat_witness_P5B8.json",
+   "witness": 0,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": true,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": true
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": true,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": true,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": true,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": true,
+   "PL4_matches_track": true
+  },
+  {
+   "file": "sat_witness_P5B8.json",
+   "witness": 1,
+   "track": {
+    "cover_no_distinct": false,
+    "cover_distinct": true,
+    "model_graph_no_distinct": false,
+    "model_graph_distinct": true
+   },
+   "PL4_cover_no_distinct": false,
+   "PL4_cover_distinct": true,
+   "PL4_model_graph_no_distinct": false,
+   "PL4_model_graph_distinct": true,
+   "PL8_cover_no_distinct": false,
+   "PL8_cover_distinct": true,
+   "PL8_model_graph_no_distinct": false,
+   "PL8_model_graph_distinct": true,
+   "PL4_matches_track": true
+  }
+ ],
+ "expansion_probe_W4_depth1": [
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  }
+ ],
+ "expansion_probe_W6_depth2": [
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  }
+ ],
+ "expansion_plus_cofactor_probe_W4_depth1": [
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "cover_edges",
+   "distinct": false,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "graph": "model_edges",
+   "distinct": false,
+   "refuted": true,
+   "open_disjunctions_at_fixpoint": null,
+   "reason": {
+    "both_disjuncts_contradictory": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "cover_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": true,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "graph": "model_edges",
+   "distinct": false,
+   "refuted": false,
+   "open_disjunctions_at_fixpoint": 0,
+   "reason": null
+  }
+ ],
+ "expansion_refutation_trace": {
+  "base_contradiction": null,
+  "terms": {
+   "(2, 0)": {
+    "(0,1)^*K^2 X": null,
+    "X^*K^-1 (3,2)": 62
+   },
+   "(2, 1)": {
+    "(0,1)^*K^2 X": 94,
+    "X^*K^-1 (3,2)": null
+   },
+   "(2, 2)": {
+    "(0,1)^*K^2 X": null,
+    "X^*K^-1 (3,2)": null
+   }
+  },
+  "term_derivations": [
+   "#0 REL (0, 0)^* K^1 (0, 1) = 0   [setting []]",
+   "#1 REL (0, 0)^* K^1 (0, 2) = 0   [setting []]",
+   "#2 REL (0, 1)^* K^1 (0, 2) = 0   [setting []]",
+   "#3 REL (1, 0)^* K^1 (1, 1) = 0   [setting []]",
+   "#4 REL (1, 0)^* K^1 (1, 2) = 0   [setting []]",
+   "#5 REL (1, 1)^* K^1 (1, 2) = 0   [setting []]",
+   "#9 REL (3, 0)^* K^1 (3, 1) = 0   [setting []]",
+   "#10 REL (3, 0)^* K^1 (3, 2) = 0   [setting []]",
+   "#11 REL (3, 1)^* K^1 (3, 2) = 0   [setting []]",
+   "#12 REL (4, 0)^* K^1 (4, 1) = 0   [setting []]",
+   "#13 REL (4, 0)^* K^1 (4, 2) = 0   [setting []]",
+   "#14 REL (4, 1)^* K^1 (4, 2) = 0   [setting []]",
+   "#15 REL (0, 0)^* K^0 (4, 1) = 0   [edge []]",
+   "#16 REL (0, 0)^* K^0 (4, 2) = 0   [edge []]",
+   "#19 REL (0, 2)^* K^0 (1, 1) = 0   [edge []]",
+   "#20 REL (0, 2)^* K^0 (1, 2) = 0   [edge []]",
+   "#22 REL (1, 0)^* K^0 (3, 0) = 0   [edge []]",
+   "#25 REL (1, 2)^* K^0 (3, 1) = 0   [edge []]",
+   "#26 REL (1, 2)^* K^0 (3, 2) = 0   [edge []]",
+   "#29 REL (2, 0)^* K^0 (4, 2) = 0   [edge []]",
+   "#30 REL (2, 1)^* K^0 (3, 0) = 0   [edge []]",
+   "#32 REL (3, 0)^* K^0 (4, 0) = 0   [edge []]",
+   "#33 REL (3, 2)^* K^0 (4, 0) = 0   [edge []]",
+   "#34 REL (3, 2)^* K^0 (4, 1) = 0   [edge []]",
+   "#35 PROP (0, 2) ~ K^1 (1, 0)   [perp [19, 20, 3, 4]]  perp of [(1, 1), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 5}",
+   "#36 PROP (3, 1) ~ K^-1 (4, 0)   [perp [9, 11, 32, 33]]  perp of [(3, 0), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 10}",
+   "#37 PROP (1, 2) ~ K^1 (3, 0)   [perp [25, 26, 9, 10]]  perp of [(3, 1), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 11}",
+   "#38 PROP (3, 2) ~ K^1 (4, 2)   [perp [33, 34, 13, 14]]  perp of [(4, 0), (4, 1)] j=0 indep={'kind': 'rel', 'fact': 12}",
+   "#40 PROP (0, 0) ~ K^1 (4, 0)   [perp [15, 16, 12, 13]]  perp of [(4, 1), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 14}",
+   "#41 REL (0, 2)^* K^-1 (3, 0) = 0   [transfer [35, 22]]",
+   "#51 REL (4, 0)^* K^-1 (1, 2) = 0   [transfer [36, 25]]",
+   "#54 REL (1, 2)^* K^-1 (2, 1) = 0   [transfer [37, 30]]",
+   "#55 REL (1, 2)^* K^-2 (0, 2) = 0   [transfer [37, 41]]",
+   "#62 REL (3, 2)^* K^-1 (2, 0) = 0   [transfer [38, 29]]",
+   "#76 REL (0, 0)^* K^-2 (1, 2) = 0   [transfer [40, 51]]",
+   "#82 PROP (0, 1) ~ K^-3 (1, 2)   [perp [0, 2, 76, 55]]  perp of [(0, 0), (0, 2)] j=0 indep={'kind': 'rel', 'fact': 1}",
+   "#94 REL (0, 1)^* K^2 (2, 1) = 0   [transfer [82, 54]]"
+  ],
+  "edge_(0,1)(3,2)_present": true,
+  "branch1": {
+   "contradiction": {
+    "rule": "distinct_rays",
+    "fact": 157
+   },
+   "derivation": [
+    "#0 REL (0, 0)^* K^1 (0, 1) = 0   [setting []]",
+    "#1 REL (0, 0)^* K^1 (0, 2) = 0   [setting []]",
+    "#2 REL (0, 1)^* K^1 (0, 2) = 0   [setting []]",
+    "#3 REL (1, 0)^* K^1 (1, 1) = 0   [setting []]",
+    "#4 REL (1, 0)^* K^1 (1, 2) = 0   [setting []]",
+    "#5 REL (1, 1)^* K^1 (1, 2) = 0   [setting []]",
+    "#6 REL (2, 0)^* K^1 (2, 1) = 0   [setting []]",
+    "#7 REL (2, 0)^* K^1 (2, 2) = 0   [setting []]",
+    "#8 REL (2, 1)^* K^1 (2, 2) = 0   [setting []]",
+    "#9 REL (3, 0)^* K^1 (3, 1) = 0   [setting []]",
+    "#10 REL (3, 0)^* K^1 (3, 2) = 0   [setting []]",
+    "#11 REL (3, 1)^* K^1 (3, 2) = 0   [setting []]",
+    "#12 REL (4, 0)^* K^1 (4, 1) = 0   [setting []]",
+    "#13 REL (4, 0)^* K^1 (4, 2) = 0   [setting []]",
+    "#14 REL (4, 1)^* K^1 (4, 2) = 0   [setting []]",
+    "#15 REL (0, 0)^* K^0 (4, 1) = 0   [edge []]",
+    "#16 REL (0, 0)^* K^0 (4, 2) = 0   [edge []]",
+    "#19 REL (0, 2)^* K^0 (1, 1) = 0   [edge []]",
+    "#20 REL (0, 2)^* K^0 (1, 2) = 0   [edge []]",
+    "#22 REL (1, 0)^* K^0 (3, 0) = 0   [edge []]",
+    "#23 REL (1, 0)^* K^0 (4, 0) = 0   [edge []]",
+    "#24 REL (1, 0)^* K^0 (4, 2) = 0   [edge []]",
+    "#25 REL (1, 2)^* K^0 (3, 1) = 0   [edge []]",
+    "#26 REL (1, 2)^* K^0 (3, 2) = 0   [edge []]",
+    "#28 REL (2, 0)^* K^0 (3, 1) = 0   [edge []]",
+    "#30 REL (2, 1)^* K^0 (3, 0) = 0   [edge []]",
+    "#31 REL (2, 1)^* K^0 (4, 1) = 0   [edge []]",
+    "#32 REL (3, 0)^* K^0 (4, 0) = 0   [edge []]",
+    "#33 REL (3, 2)^* K^0 (4, 0) = 0   [edge []]",
+    "#35 REL (0, 1)^* K^2 (2, 2) = 0   [branch_assumption []]",
+    "#36 PROP (0, 2) ~ K^1 (1, 0)   [perp [19, 20, 3, 4]]  perp of [(1, 1), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 5}",
+    "#37 PROP (3, 1) ~ K^-1 (4, 0)   [perp [9, 11, 32, 33]]  perp of [(3, 0), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 10}",
+    "#38 PROP (1, 2) ~ K^1 (3, 0)   [perp [25, 26, 9, 10]]  perp of [(3, 1), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 11}",
+    "#40 PROP (1, 0) ~ K^1 (4, 1)   [perp [23, 24, 12, 14]]  perp of [(4, 0), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 13}",
+    "#41 PROP (0, 0) ~ K^1 (4, 0)   [perp [15, 16, 12, 13]]  perp of [(4, 1), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 14}",
+    "#42 REL (0, 2)^* K^-1 (3, 0) = 0   [transfer [36, 22]]",
+    "#52 REL (4, 0)^* K^-1 (1, 2) = 0   [transfer [37, 25]]",
+    "#53 REL (4, 0)^* K^-1 (2, 0) = 0   [transfer [37, 28]]",
+    "#55 REL (1, 2)^* K^-1 (2, 1) = 0   [transfer [38, 30]]",
+    "#56 REL (1, 2)^* K^-2 (0, 2) = 0   [transfer [38, 42]]",
+    "#59 REL (3, 0)^* K^1 (0, 2) = 0   [transfer [38, 20]]",
+    "#69 REL (1, 0)^* K^-1 (2, 1) = 0   [transfer [40, 31]]",
+    "#75 REL (0, 0)^* K^-1 (3, 0) = 0   [transfer [41, 32]]",
+    "#77 REL (0, 0)^* K^-2 (1, 2) = 0   [transfer [41, 52]]",
+    "#78 REL (0, 0)^* K^-2 (2, 0) = 0   [transfer [41, 53]]",
+    "#83 PROP (0, 1) ~ K^-3 (1, 2)   [perp [0, 2, 77, 56]]  perp of [(0, 0), (0, 2)] j=0 indep={'kind': 'rel', 'fact': 1}",
+    "#85 PROP (1, 1) ~ K^-2 (2, 1)   [perp [3, 5, 69, 55]]  perp of [(1, 0), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 4}",
+    "#92 REL (0, 1)^* K^4 (1, 1) = 0   [transfer [83, 5]]",
+    "#106 REL (1, 1)^* K^3 (2, 0) = 0   [transfer [85, 6]]",
+    "#107 REL (1, 1)^* K^3 (2, 2) = 0   [transfer [85, 8]]",
+    "#111 PROP (0, 1) ~ K^-1 (2, 0)   [perp [92, 35, 106, 7]]  perp of [(1, 1), (2, 2)] j=-2 indep={'kind': 'rel', 'fact': 107}",
+    "#135 REL (0, 1)^* K^-1 (0, 0) = 0   [transfer [111, 78]]",
+    "#157 PROP (0, 1) ~ K^0 (3, 0)   [perp [135, 2, 75, 59]]  perp of [(0, 0), (0, 2)] j=2 indep={'kind': 'rel', 'fact': 1}"
+   ],
+   "contradiction_without_distinct": {
+    "rule": "positivity",
+    "prop": 468,
+    "rel": 64
+   }
+  },
+  "branch2": {
+   "contradiction": {
+    "rule": "distinct_rays",
+    "fact": 130
+   },
+   "derivation": [
+    "#0 REL (0, 0)^* K^1 (0, 1) = 0   [setting []]",
+    "#1 REL (0, 0)^* K^1 (0, 2) = 0   [setting []]",
+    "#2 REL (0, 1)^* K^1 (0, 2) = 0   [setting []]",
+    "#3 REL (1, 0)^* K^1 (1, 1) = 0   [setting []]",
+    "#4 REL (1, 0)^* K^1 (1, 2) = 0   [setting []]",
+    "#5 REL (1, 1)^* K^1 (1, 2) = 0   [setting []]",
+    "#6 REL (2, 0)^* K^1 (2, 1) = 0   [setting []]",
+    "#7 REL (2, 0)^* K^1 (2, 2) = 0   [setting []]",
+    "#8 REL (2, 1)^* K^1 (2, 2) = 0   [setting []]",
+    "#9 REL (3, 0)^* K^1 (3, 1) = 0   [setting []]",
+    "#10 REL (3, 0)^* K^1 (3, 2) = 0   [setting []]",
+    "#11 REL (3, 1)^* K^1 (3, 2) = 0   [setting []]",
+    "#12 REL (4, 0)^* K^1 (4, 1) = 0   [setting []]",
+    "#13 REL (4, 0)^* K^1 (4, 2) = 0   [setting []]",
+    "#14 REL (4, 1)^* K^1 (4, 2) = 0   [setting []]",
+    "#15 REL (0, 0)^* K^0 (4, 1) = 0   [edge []]",
+    "#16 REL (0, 0)^* K^0 (4, 2) = 0   [edge []]",
+    "#19 REL (0, 2)^* K^0 (1, 1) = 0   [edge []]",
+    "#20 REL (0, 2)^* K^0 (1, 2) = 0   [edge []]",
+    "#22 REL (1, 0)^* K^0 (3, 0) = 0   [edge []]",
+    "#23 REL (1, 0)^* K^0 (4, 0) = 0   [edge []]",
+    "#24 REL (1, 0)^* K^0 (4, 2) = 0   [edge []]",
+    "#25 REL (1, 2)^* K^0 (3, 1) = 0   [edge []]",
+    "#26 REL (1, 2)^* K^0 (3, 2) = 0   [edge []]",
+    "#29 REL (2, 0)^* K^0 (4, 2) = 0   [edge []]",
+    "#30 REL (2, 1)^* K^0 (3, 0) = 0   [edge []]",
+    "#31 REL (2, 1)^* K^0 (4, 1) = 0   [edge []]",
+    "#32 REL (3, 0)^* K^0 (4, 0) = 0   [edge []]",
+    "#33 REL (3, 2)^* K^0 (4, 0) = 0   [edge []]",
+    "#34 REL (3, 2)^* K^0 (4, 1) = 0   [edge []]",
+    "#35 REL (2, 2)^* K^-1 (3, 2) = 0   [branch_assumption []]",
+    "#36 PROP (0, 2) ~ K^1 (1, 0)   [perp [19, 20, 3, 4]]  perp of [(1, 1), (1, 2)] j=0 indep={'kind': 'rel', 'fact': 5}",
+    "#37 PROP (3, 1) ~ K^-1 (4, 0)   [perp [9, 11, 32, 33]]  perp of [(3, 0), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 10}",
+    "#38 PROP (1, 2) ~ K^1 (3, 0)   [perp [25, 26, 9, 10]]  perp of [(3, 1), (3, 2)] j=0 indep={'kind': 'rel', 'fact': 11}",
+    "#39 PROP (3, 2) ~ K^1 (4, 2)   [perp [33, 34, 13, 14]]  perp of [(4, 0), (4, 1)] j=0 indep={'kind': 'rel', 'fact': 12}",
+    "#40 PROP (1, 0) ~ K^1 (4, 1)   [perp [23, 24, 12, 14]]  perp of [(4, 0), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 13}",
+    "#41 PROP (0, 0) ~ K^1 (4, 0)   [perp [15, 16, 12, 13]]  perp of [(4, 1), (4, 2)] j=0 indep={'kind': 'rel', 'fact': 14}",
+    "#42 REL (0, 2)^* K^-1 (3, 0) = 0   [transfer [36, 22]]",
+    "#44 REL (0, 2)^* K^-1 (4, 2) = 0   [transfer [36, 24]]",
+    "#47 REL (1, 0)^* K^2 (0, 1) = 0   [transfer [36, 2]]",
+    "#52 REL (4, 0)^* K^-1 (1, 2) = 0   [transfer [37, 25]]",
+    "#55 REL (1, 2)^* K^-1 (2, 1) = 0   [transfer [38, 30]]",
+    "#56 REL (1, 2)^* K^-2 (0, 2) = 0   [transfer [38, 42]]",
+    "#63 REL (3, 2)^* K^-1 (2, 0) = 0   [transfer [39, 29]]",
+    "#64 REL (3, 2)^* K^-2 (0, 2) = 0   [transfer [39, 44]]",
+    "#74 REL (4, 1)^* K^3 (0, 1) = 0   [transfer [40, 47]]",
+    "#78 REL (0, 0)^* K^-2 (1, 2) = 0   [transfer [41, 52]]",
+    "#84 PROP (0, 1) ~ K^-3 (1, 2)   [perp [0, 2, 78, 56]]  perp of [(0, 0), (0, 2)] j=0 indep={'kind': 'rel', 'fact': 1}",
+    "#87 PROP (2, 1) ~ K^-2 (3, 2)   [perp [6, 8, 63, 35]]  perp of [(2, 0), (2, 2)] j=0 indep={'kind': 'rel', 'fact': 7}",
+    "#96 REL (0, 1)^* K^3 (0, 2) = 0   [transfer [84, 20]]",
+    "#98 REL (0, 1)^* K^2 (2, 1) = 0   [transfer [84, 55]]",
+    "#118 REL (2, 1)^* K^0 (0, 2) = 0   [transfer [87, 64]]",
+    "#130 PROP (0, 2) ~ K^0 (4, 1)   [perp [96, 118, 74, 31]]  perp of [(0, 1), (2, 1)] j=-3 indep={'kind': 'rel', 'fact': 98}"
+   ],
+   "contradiction_without_distinct": {
+    "rule": "positivity",
+    "prop": 356,
+    "rel": 89
+   }
+  }
+ },
+ "realize_probe": [
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 0,
+   "n_edges": 16,
+   "S2": {
+    "best_sq_residual": 0.744469580324084,
+    "starts": 6,
+    "s": [
+     1.9999999999999998,
+     -1.9999999999999998
+    ],
+    "gmax_over_gmin": 54.598150033144215,
+    "s_at_bound": true
+   },
+   "S4": {
+    "best_sq_residual": 0.6955611458002771,
+    "starts": 7,
+    "s": [
+     -3.320572991747629,
+     -3.9999999999999996
+    ],
+    "gmax_over_gmin": 54.598150033144215,
+    "s_at_bound": true
+   },
+   "S7": {
+    "best_sq_residual": 0.6675994815574071,
+    "starts": 7,
+    "s": [
+     -5.750545361841792,
+     -6.999999999999817
+    ],
+    "gmax_over_gmin": 1096.633158428258,
+    "s_at_bound": true
+   }
+  },
+  {
+   "file": "sat_witness_P5B3_d.json",
+   "witness": 1,
+   "n_edges": 16,
+   "S2": {
+    "best_sq_residual": 0.86689441194583,
+    "starts": 7,
+    "s": [
+     -1.7061956811191983,
+     -1.9999999999999998
+    ],
+    "gmax_over_gmin": 7.389056098930648,
+    "s_at_bound": true
+   },
+   "S4": {
+    "best_sq_residual": 0.6702967038478672,
+    "starts": 6,
+    "s": [
+     3.9999999999999996,
+     -3.999960738847503
+    ],
+    "gmax_over_gmin": 2980.840953493061,
+    "s_at_bound": true
+   },
+   "S7": {
+    "best_sq_residual": 0.6667793358743486,
+    "starts": 6,
+    "s": [
+     6.999999580581141,
+     -4.361923349669195
+    ],
+    "gmax_over_gmin": 85984.55191889015,
+    "s_at_bound": true
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 0,
+   "n_edges": 21,
+   "S2": {
+    "best_sq_residual": 1.1689992243597709,
+    "starts": 8,
+    "s": [
+     1.9999999999999998,
+     -0.02720193937381048
+    ],
+    "gmax_over_gmin": 7.592811461641419,
+    "s_at_bound": true
+   },
+   "S4": {
+    "best_sq_residual": 0.9642521173951488,
+    "starts": 10,
+    "s": [
+     -3.9999999999999996,
+     -1.5975596481767407
+    ],
+    "gmax_over_gmin": 54.598150033144215,
+    "s_at_bound": true
+   },
+   "S7": {
+    "best_sq_residual": 1.0028008173135152,
+    "starts": 7,
+    "s": [
+     6.999999999999999,
+     -6.997652297794808
+    ],
+    "gmax_over_gmin": 1199784.2390432153,
+    "s_at_bound": true
+   }
+  },
+  {
+   "file": "sat_witness_P5B8_d.json",
+   "witness": 1,
+   "n_edges": 20,
+   "S2": {
+    "best_sq_residual": 0.75983912914383,
+    "starts": 12,
+    "s": [
+     -1.9999999999999993,
+     1.9999999999999998
+    ],
+    "gmax_over_gmin": 54.59815003314419,
+    "s_at_bound": true
+   },
+   "S4": {
+    "best_sq_residual": 0.7152726026735926,
+    "starts": 7,
+    "s": [
+     3.9999999999999996,
+     -1.154978525460919
+    ],
+    "gmax_over_gmin": 173.29208535126816,
+    "s_at_bound": true
+   },
+   "S7": {
+    "best_sq_residual": 0.6937962001754354,
+    "starts": 7,
+    "s": [
+     6.999999999988015,
+     -1.314912891273291
+    ],
+    "gmax_over_gmin": 4084.329641015856,
+    "s_at_bound": true
+   }
+  },
+  {
+   "file": "sat_witness_P6B7_d.json",
+   "witness": 0,
+   "n_edges": 25,
+   "S2": {
+    "best_sq_residual": 0.8054903687125429,
+    "starts": 6,
+    "s": [
+     1.999999999998904,
+     1.9999999999999998
+    ],
+    "gmax_over_gmin": 7.389056098930649,
+    "s_at_bound": true
+   },
+   "S4": {
+    "best_sq_residual": 0.6972392543098538,
+    "starts": 4,
+    "s": [
+     -3.9999999999999996,
+     0.20826029858240194
+    ],
+    "gmax_over_gmin": 67.23946141258021,
+    "s_at_bound": true
+   },
+   "S7": {
+    "best_sq_residual": 0.6688407152090975,
+    "starts": 5,
+    "s": [
+     -6.999999999999999,
+     -0.16818816026898253
+    ],
+    "gmax_over_gmin": 1096.6331584284576,
+    "s_at_bound": true
+   }
+  },
+  {
+   "file": "sat_witness_P7B6_d.json",
+   "witness": 0,
+   "n_edges": 31,
+   "S2": {
+    "best_sq_residual": 1.025439518731258,
+    "starts": 3,
+    "s": [
+     -1.9999999999999998,
+     1.9999999999999998
+    ],
+    "gmax_over_gmin": 54.598150033144215,
+    "s_at_bound": true
+   },
+   "S4": {
+    "best_sq_residual": 0.7514498771160537,
+    "starts": 3,
+    "s": [
+     -3.9999999999999996,
+     3.9999999999999996
+    ],
+    "gmax_over_gmin": 2980.9579870417256,
+    "s_at_bound": true
+   },
+   "S7": {
+    "best_sq_residual": 0.7770001651224023,
+    "starts": 3,
+    "s": [
+     -6.999999999999999,
+     -3.3803692420517537
+    ],
+    "gmax_over_gmin": 1096.6331584284576,
+    "s_at_bound": true
+   }
+  }
+ ],
+ "verdict": {
+  "refuted": false,
+  "overstated": [
+   "Every remaining obstruction is NOT non-combinatorial in the zero-pattern sense: witness 1 of sat_witness_P5B8_d.json is refuted by one application of the expansion identity (0,1)^*(3,2) = sum_i [(0,1)^*K^2(2,i)][(2,i)^*K^-1(3,2)] plus a two-way case split, every step within power 4 (the optional expand schema of closure_enc.py, unused by sat_witness.py); the same rule also refutes B1 algebraic cores P4_core019 and P5_core006",
+   "the 5x3 witnesses, 5x8 witness 0, 6x7 and 7x6 witnesses satisfy closure + expansion (|exp| <= 6) + cofactor rules (|exp| <= 4): no open disjunction at the closure fixpoint, so these zero-pattern rules cannot settle 5xB (B >= 3), 6x7, 7x6 either"
+  ],
+  "confirmed": [
+   "all 7 distinct-ray witnesses (5x3 x2, 5x8 x2, 6x7, 7x6) are valid: <= B steered-basis Bob settings, rules 1-3 hold, every word covered (Bob-vector semantics), lex-leader conditions hold",
+   "the metric-power closure finds no contradiction on any witness cover or model graph, with or without distinct rays, at ANY power (own unbounded closure) and at power limits 4 and 8 (B1 engine)",
+   "5x3 SAT implies 5xB SAT for all B >= 3 (closure and lex do not depend on B)",
+   "sat_witness_P5B8.json covers are refuted by the closure only with distinct rays"
+  ]
+ }
+}

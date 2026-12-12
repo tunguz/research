@@ -1,0 +1,224 @@
+{
+ "cores_total": 137,
+ "cores_by_settings": {
+  "3": 7,
+  "4": 45,
+  "5": 85
+ },
+ "certificates_checked": 55,
+ "certificates_ok_independent": 55,
+ "certified_by_settings": {
+  "3": 7,
+  "4": 25,
+  "5": 23
+ },
+ "certified_indices": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  18,
+  19,
+  21,
+  23,
+  28,
+  31,
+  33,
+  35,
+  45,
+  46,
+  50,
+  52,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  65,
+  66,
+  67,
+  71,
+  73,
+  75,
+  76,
+  77,
+  80,
+  94,
+  98,
+  104,
+  107,
+  111,
+  117,
+  121,
+  122,
+  123,
+  126,
+  130,
+  132,
+  135,
+  136
+ ],
+ "distinct_flagged": [
+  4,
+  33,
+  132,
+  135,
+  136
+ ],
+ "distinct_used": [
+  4,
+  33,
+  132,
+  135,
+  136
+ ],
+ "unflagged_count": 50,
+ "astra_distinct": [
+  2,
+  3,
+  4,
+  6,
+  7,
+  10,
+  11,
+  12,
+  18,
+  33,
+  59,
+  60,
+  62,
+  71,
+  77,
+  94,
+  107,
+  111,
+  121,
+  122,
+  123,
+  130,
+  132,
+  135,
+  136
+ ],
+ "astra_coincident": [
+  2,
+  3,
+  7,
+  10,
+  11,
+  12,
+  18,
+  59,
+  60,
+  71,
+  77,
+  107,
+  111,
+  122,
+  123
+ ],
+ "astra_distinct_only": [
+  4,
+  6,
+  33,
+  62,
+  94,
+  121,
+  130,
+  132,
+  135,
+  136
+ ],
+ "astra_distinct_subset_of_certified": true,
+ "astra_coincident_subset_of_unflagged": true,
+ "astra_distinct_only_certified_without_assumption_here": [
+  6,
+  62,
+  94,
+  121,
+  130
+ ],
+ "mutation_test": {
+  "mutants": 388,
+  "rejected": 388,
+  "accepted": []
+ },
+ "coincident_probe_numerical": {
+  "tmax5": {
+   "4": {
+    "best_cost": 3.1280041046691906e-08,
+    "g_ratio": 148.3998798698986,
+    "forced_pair_overlap": 0.9723592336772519,
+    "starts": 12
+   },
+   "33": {
+    "best_cost": 1.1058816514899603e-10,
+    "g_ratio": 148.3870993045476,
+    "forced_pair_overlap": 0.001133395484781772,
+    "starts": 12
+   },
+   "132": {
+    "best_cost": 4.0664972667714023e-10,
+    "g_ratio": 17900.48884228758,
+    "forced_pair_overlap": 0.9999999998904474,
+    "starts": 12
+   },
+   "135": {
+    "best_cost": 4.122678897073495e-09,
+    "g_ratio": 148.40578104423088,
+    "forced_pair_overlap": 0.9999999989695171,
+    "starts": 12
+   },
+   "136": {
+    "best_cost": 2.7810878855844422e-11,
+    "g_ratio": 148.39207234653517,
+    "forced_pair_overlap": 0.9999999999953834,
+    "starts": 12
+   }
+  },
+  "tmax9": {
+   "4": {
+    "best_cost": 5.522360459747567e-13,
+    "g_ratio": 7921.909733488771,
+    "forced_pair_overlap": 0.9997161180600003,
+    "starts": 8
+   },
+   "33": {
+    "best_cost": 2.7945940070237465e-16,
+    "g_ratio": 7800.719935004549,
+    "forced_pair_overlap": 0.0010246233534317666,
+    "starts": 8
+   },
+   "132": {
+    "best_cost": 2.436352623946943e-15,
+    "g_ratio": 8103.078447353817,
+    "forced_pair_overlap": 0.9999999999999994,
+    "starts": 8
+   },
+   "135": {
+    "best_cost": 2.0052040041586822e-15,
+    "g_ratio": 7528.613472438821,
+    "forced_pair_overlap": 0.9999999999999994,
+    "starts": 8
+   },
+   "136": {
+    "best_cost": 4.620170185478297e-18,
+    "g_ratio": 8072.736560882642,
+    "forced_pair_overlap": 0.9999999999707648,
+    "starts": 8
+   }
+  }
+ },
+ "coincident_probe_note": "numerical only: LM least squares (scipy, 2-point Jacobian), G=diag(1,e^t1,e^t2), |t|<=TMAX, no distinctness constraint; 12 starts (TMAX=5) / 8 starts (TMAX=9) per core"
+}

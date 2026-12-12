@@ -1,0 +1,577 @@
+{
+ "claim": "C6 (track F3, negative-search): no game with product < 45 found at G = I and the 353 tested points of W; no orbit has a tested minimum <= T(m); the only integer cover away from I/3 (flagged point) needed 21 settings.",
+ "checks": {
+  "resummarize": "summarize.py copied (summarize_copy.py) and re-run on F3 data; table and counts identical to F3 results.json; flag_min_le_T false for all 24 larger-W orbits (logs/summarize_copy.log, results_resummarized.json).",
+  "records": "365 raw point records, 353 distinct (orbit, point, near) keys (12 exact duplicates), none with an error or outside W by F3 SOCP status (logs/data_checks.log, point_margins.json).",
+  "orbit_enumeration": {
+   "result": {
+    "N6_s2": {
+     "orbits": 3,
+     "names": 3,
+     "covered": 3,
+     "dups": 0,
+     "unmatched": 0
+    },
+    "N6_s3": {
+     "orbits": 6,
+     "names": 6,
+     "covered": 6,
+     "dups": 0,
+     "unmatched": 0
+    },
+    "N6_s4": {
+     "orbits": 11,
+     "names": 11,
+     "covered": 11,
+     "dups": 0,
+     "unmatched": 0
+    },
+    "N6_s5": {
+     "orbits": 13,
+     "names": 13,
+     "covered": 13,
+     "dups": 0,
+     "unmatched": 0
+    },
+    "N6_s6": {
+     "orbits": 17,
+     "names": 17,
+     "covered": 17,
+     "dups": 0,
+     "unmatched": 0
+    },
+    "N12_s3": {
+     "orbits": 50,
+     "names": 50,
+     "covered": 50,
+     "dups": 0,
+     "unmatched": 0
+    }
+   },
+   "note": "independent brute-force orbit count (rays compared numerically): N=6 sizes 2-6: 3/6/11/13/17 orbits, N=12 size 3: 50 orbits; every orbit has exactly one F3 name (incl. the skipped F1/F2 orbit). Label: exact combinatorics with float ray identification."
+  },
+  "pair_reverification": {
+   "method": "pairverify.py: rays rebuilt from orbit names (agree with F3 cfg for 24/24 orbits); per pair, cutting-plane LP (HiGHS) for a dual separator Z, then Z + delta I checked directly against every line and shared plane; certified iff tr(Z'G) < -1e-9. Label: numerical (float-checked certificates).",
+   "records": 329,
+   "pairs": 133788,
+   "certified": 133781,
+   "excludable_found": 0,
+   "unclear": 7,
+   "points_with_unclear_pairs": [
+    [
+     "mubF6_s5:000|001|002|003|004",
+     "offdiag_7-1_t0.10",
+     24,
+     23,
+     7
+    ],
+    [
+     "mubF6_s5:000|001|002|003|004",
+     "offdiag_7-1_t0.20",
+     27,
+     26,
+     7
+    ],
+    [
+     "mubF6_s6:000|001|002|003|010|011",
+     "offdiag_7+1_t0.98",
+     28,
+     26,
+     6
+    ],
+    [
+     "mubF6_s6:000|001|002|003|010|011",
+     "offdiag_8-1_t0.98",
+     30,
+     29,
+     6
+    ],
+    [
+     "mubF6_s6:000|001|002|003|010|011",
+     "offdiag_8+1_t0.98",
+     32,
+     31,
+     6
+    ]
+   ],
+   "min_margin_after": 0,
+   "points_with_margin_after_le_0": [
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "D210_t0.10",
+     6,
+     6
+    ]
+   ],
+   "tight_points (margin<=3)": [
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "D210_t0.10",
+     6,
+     15,
+     15,
+     6,
+     -0.00019429427718701403
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "D150_t0.10",
+     7,
+     21,
+     21,
+     6,
+     -0.00025845842199243886
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "D210_t0.20",
+     7,
+     21,
+     21,
+     6,
+     -0.0036363580975034906
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "D270_t0.10",
+     8,
+     28,
+     28,
+     6,
+     -0.00031144437142428024
+    ],
+    [
+     "mubF6_s6:000|001|002|003|010|011",
+     "D210_t0.10",
+     8,
+     28,
+     28,
+     6,
+     -0.003733774045956886
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "D150_t0.20",
+     8,
+     28,
+     28,
+     6,
+     -0.0008636223576820906
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "D210_t0.10",
+     8,
+     28,
+     28,
+     6,
+     -0.004549279381594811
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "D210_t0.50",
+     9,
+     36,
+     36,
+     6,
+     -0.003052745212984243
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "D210_t0.20",
+     9,
+     36,
+     36,
+     6,
+     -6.572974376413093e-05
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "offdiag_3+1_t0.10",
+     9,
+     36,
+     36,
+     6,
+     -0.0006352452160133804
+    ],
+    [
+     "mubF6_s5:000|001|002|004|010",
+     "D210_t0.10",
+     10,
+     45,
+     45,
+     7,
+     -7.4448118856616785e-06
+    ],
+    [
+     "mubF6_s5:000|001|002|004|010",
+     "D210_t0.20",
+     10,
+     45,
+     45,
+     7,
+     -0.000559161912264558
+    ]
+   ]
+  },
+  "flagged_point": {
+   "name": "mubF6_s6:000|001|002|004|010|011",
+   "point": "D210_t0.10",
+   "f3_9_word_set_pairs_certified": "36/36",
+   "independent_greedy_certified_set_size": 15,
+   "crosscheck_of_that_set_with_F3_Cone": {
+    "pairs": 105,
+    "my_certified": 105,
+    "F3_Cone_feasible": 0,
+    "min_primal_residual_my_cone": 0.003300902712165404,
+    "min_primal_residual_F3_generators": 0.003300902684656251
+   },
+   "f3_cg_runs": "flag_*_D210_t0.10.json: Farley 9.82 (iteration 8, exact pricing), CG incomplete, integer cover 24; flag_*_seedI.json: Farley 9.33, CG incomplete, integer cover 21. So two integer covers were computed; 21 is an upper bound over generated columns, not a proven minimum. results.json method note still says \"Farley bound 8.0\" (stale)."
+  },
+  "positive_controls_G_eq_I": {
+   "cabello_true_9": [
+    {
+     "mode": "mine",
+     "name": "mubF6_s4:000|003|012|015",
+     "G": "I",
+     "best": 9,
+     "pair_tests": 26957,
+     "time": 91.7
+    },
+    {
+     "mode": "f3",
+     "name": "mubF6_s4:000|003|012|015",
+     "G": "I",
+     "best": 8,
+     "tries": 27,
+     "sdps": 10172,
+     "time": 120.2
+    }
+   ],
+   "seven_basis_true_7": [
+    {
+     "mode": "f3",
+     "name": "mubF6_s6:000|001|002|003|004|005",
+     "G": "I",
+     "best": 5,
+     "tries": 5,
+     "sdps": 11400,
+     "time": 196.4
+    },
+    {
+     "mode": "mine",
+     "name": "mubF6_s6:000|001|002|003|004|005",
+     "G": "I",
+     "best": 6,
+     "pair_tests": 113858,
+     "time": 294.9
+    }
+   ],
+   "note": "pairwise-incompatible sets never exceed the known cover number (mine: max 9 for Cabello, 6 for the seven-basis; F3 code: 8 and 5)."
+  },
+  "f3_verifiers_rerun": {
+   "verify_t1_exact.py": "separators 1356 verified, >= 12 settings at G = I (logs/verify_t1_exact_rerun.log)",
+   "verify_wcert_fourier.py": "69 verified, 0 failed, 69 negative controls rejected (logs/verify_wcert_fourier_rerun.log)"
+  },
+  "tight_points_stronger_greedy": {
+   "note": "independent certified greedy, 25 s per point, at the 7 tested points with F3 margin <= 2",
+   "per_point": [
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "D210_t0.10",
+     6,
+     11
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "D150_t0.10",
+     7,
+     11
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "D210_t0.20",
+     7,
+     11
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "D270_t0.10",
+     8,
+     12
+    ],
+    [
+     "mubF6_s6:000|001|002|003|010|011",
+     "D210_t0.10",
+     8,
+     12
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "D150_t0.20",
+     8,
+     12
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "D210_t0.10",
+     8,
+     11
+    ]
+   ]
+  },
+  "untested_state_probe": {
+   "note": "random convex combinations of 2-3 W extreme points (2% inward) of the four tightest m=7 orbits, scale s in {0.15,0.4,0.8}; greedy certified pairwise-incompatible sets, 25 s per point. Outside the claim scope (claim is about tested points).",
+   "points": 24,
+   "min_bound": 13,
+   "points_with_bound_le_6": [],
+   "per_point": [
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "rand0_s0.15_10-2-0",
+     [
+      0.338,
+      0.3349,
+      0.3271
+     ],
+     14
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "rand1_s0.40_12-10-2",
+     [
+      0.3455,
+      0.3391,
+      0.3154
+     ],
+     21
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "rand2_s0.80_9-15",
+     [
+      0.3691,
+      0.3223,
+      0.3086
+     ],
+     25
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "rand3_s0.15_14-5-6",
+     [
+      0.3397,
+      0.3354,
+      0.3249
+     ],
+     19
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "rand5_s0.80_2-7",
+     [
+      0.3717,
+      0.3513,
+      0.277
+     ],
+     31
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|011",
+     "rand4_s0.40_13-9",
+     [
+      0.35,
+      0.3309,
+      0.3191
+     ],
+     15
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "rand1_s0.40_7-6-8",
+     [
+      0.3487,
+      0.3387,
+      0.3126
+     ],
+     16
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "rand0_s0.15_2-14-13",
+     [
+      0.34,
+      0.332,
+      0.328
+     ],
+     13
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "rand3_s0.15_10-8",
+     [
+      0.3408,
+      0.3382,
+      0.321
+     ],
+     16
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "rand2_s0.80_3-1",
+     [
+      0.369,
+      0.3668,
+      0.2642
+     ],
+     30
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "rand4_s0.40_0-9",
+     [
+      0.3536,
+      0.3414,
+      0.3051
+     ],
+     17
+    ],
+    [
+     "mubF6_s6:000|001|002|004|010|013",
+     "rand5_s0.80_6-0-10",
+     [
+      0.3794,
+      0.365,
+      0.2556
+     ],
+     36
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "rand1_s0.40_5-11",
+     [
+      0.3559,
+      0.333,
+      0.3111
+     ],
+     23
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "rand0_s0.15_11-7-5",
+     [
+      0.3395,
+      0.3357,
+      0.3248
+     ],
+     17
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "rand2_s0.80_5-12-2",
+     [
+      0.3667,
+      0.333,
+      0.3004
+     ],
+     29
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "rand3_s0.15_4-14",
+     [
+      0.3399,
+      0.3351,
+      0.3251
+     ],
+     22
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "rand4_s0.40_0-10",
+     [
+      0.3574,
+      0.335,
+      0.3076
+     ],
+     24
+    ],
+    [
+     "mubF6_s6:000|001|002|010|011|015",
+     "rand5_s0.80_8-7-14",
+     [
+      0.3685,
+      0.3534,
+      0.2781
+     ],
+     29
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "rand0_s0.15_14-3",
+     [
+      0.3368,
+      0.3339,
+      0.3293
+     ],
+     18
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "rand1_s0.40_8-12",
+     [
+      0.3465,
+      0.3375,
+      0.316
+     ],
+     22
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "rand2_s0.80_11-7-2",
+     [
+      0.3641,
+      0.3367,
+      0.2991
+     ],
+     22
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "rand3_s0.15_9-15",
+     [
+      0.341,
+      0.3368,
+      0.3222
+     ],
+     17
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "rand4_s0.40_15-9",
+     [
+      0.3543,
+      0.3238,
+      0.3219
+     ],
+     19
+    ],
+    [
+     "mubF6_s6:000|001|002|003|004|011",
+     "rand5_s0.80_5-4",
+     [
+      0.3533,
+      0.3492,
+      0.2976
+     ],
+     24
+    ]
+   ]
+  }
+ },
+ "not_checked": [
+  "round-one I/3 lower bounds (Farley bounds of incomplete CG, e.g. 6.43, 6.95, 7.33, 8.25 for m = 7) were taken as given",
+  "W membership of the tested points (F3 SOCP) was not re-derived",
+  "the W = {I/3} classification of 6 orbits (numerical) was not re-derived"
+ ]
+}

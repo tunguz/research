@@ -1,0 +1,4 @@
+pool base 1087 closed under symmetry 4651 max size 1080 7s
+{"pool": 4651, "uncoverable_words_by_pool": 0, "geometry_free_lp": 6.999999999999654, "geometry_free_milp": 7, "geometry_free_milp_dual": 7.0}
+no 6-cover even ignoring the common G
+$PY $L/cegar.py --pool $L/pool_big600.npz $L/cols/cols_*.npz --min-size 300    39.06s user 0.23s system 100% cpu 39.061 total

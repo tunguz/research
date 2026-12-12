@@ -1,0 +1,5 @@
+PART III VERIFIED: 126 test words, total weight 1044; 7182 pairs certified not jointly excludable; max clique weight of the remaining pairs 27; 144 inclusion-minimal cliques of weight > U certified (3525 certificates)  =>  every Bob POVM at G = I excludes weight <= 24; >= 44 settings, fractional cover >= 87/2  (3.3s)
+PART II VERIFIED: 18 tight word duals (Tr = 0, PSD on all planes of their word), sum c_w H_w = 0 with c_w > 0, rank 8  =>  W is contained in {I/3}  (0.0s)
+PART IV VERIFIED: each of the 729 words has an exact Bob POVM at G = I excluding it  =>  I/3 is in W (with Part II: W = {I/3})  (0.2s)
+ALL VERIFIED: for Alice bases E57 [10,11,12,14,16,19], any shared state and any Bob POVMs, a perfect game needs at least 44 Bob settings (so 6x7 is impossible for this orbit).
+timeout 500 python3 -B verify_e1.py cert_P435.json cert_W.json   3.52s user 0.02s system 99% cpu 3.543 total

@@ -1,0 +1,119 @@
+{
+ "hint": {
+  "records": 1950,
+  "exact_ok": 1950,
+  "six_basis_ok": 27,
+  "six_basis_covers_claimed27": true,
+  "five_basis_ok": 1923,
+  "five_basis_ok_by_lib": {
+   "e57": 133,
+   "gauss2": 402,
+   "real2": 1388
+  },
+  "five_basis_all_in_claim_list": true,
+  "five_basis_covers_claimed1923": true,
+  "word_equal_to_track_word": 1950,
+  "word_differs_from_track_word": 0,
+  "failures": [],
+  "max_words_tried": 1,
+  "min_abs_trace_ratio": 0.011917,
+  "min_sdp_t": -0.023832803364054467
+ },
+ "nohint": {
+  "records": 327,
+  "exact_ok": 327,
+  "six_basis_ok": 27,
+  "six_basis_covers_claimed27": true,
+  "five_basis_ok": 300,
+  "five_basis_ok_by_lib": {
+   "e57": 22,
+   "gauss2": 75,
+   "real2": 203
+  },
+  "five_basis_all_in_claim_list": true,
+  "five_basis_covers_claimed1923": false,
+  "word_equal_to_track_word": 28,
+  "word_differs_from_track_word": 299,
+  "failures": [],
+  "max_words_tried": 122,
+  "min_abs_trace_ratio": 0.004596,
+  "min_sdp_t": -0.009192225540253812
+ },
+ "track_certificates_rechecked": {
+  "libraries": {
+   "e57": {
+    "rays": 57,
+    "bases": 22,
+    "match_float_library": true
+   },
+   "gauss2": {
+    "rays": 151,
+    "bases": 75,
+    "match_float_library": true
+   },
+   "real2": {
+    "rays": 49,
+    "bases": 26,
+    "match_float_library": true
+   }
+  },
+  "six_basis": {
+   "dead_list_len": 27,
+   "records": 27,
+   "dead_list_equals_records": true,
+   "certified_ok": 27
+  },
+  "five_basis": {
+   "jobs": 1923,
+   "records": 1923,
+   "jobs_equal_records": true,
+   "distinct_records": 1923,
+   "by_lib": {
+    "e57": 133,
+    "gauss2": 402,
+    "real2": 1388
+   },
+   "certified_ok": 1923,
+   "certified_ok_by_lib": {
+    "e57": 133,
+    "gauss2": 402,
+    "real2": 1388
+   }
+  },
+  "orbits": {
+   "e57": {
+    "group_size": 432,
+    "six_basis_dead": {
+     "n": 27,
+     "distinct_configs": 27,
+     "distinct_orbits": 27,
+     "n_that_are_lex_min_rep": 27
+    },
+    "five_basis_jobs": {
+     "n": 133,
+     "distinct_configs": 133,
+     "distinct_orbits": 133,
+     "n_that_are_lex_min_rep": 133
+    }
+   },
+   "gauss2": {
+    "group_size": 192,
+    "five_basis_jobs": {
+     "n": 402,
+     "distinct_configs": 402,
+     "distinct_orbits": 402,
+     "n_that_are_lex_min_rep": 402
+    }
+   },
+   "real2": {
+    "group_size": 24,
+    "five_basis_jobs": {
+     "n": 1388,
+     "distinct_configs": 1388,
+     "distinct_orbits": 1388,
+     "n_that_are_lex_min_rep": 1388
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{"run": "rep_cadical195_s1", "cores": 26, "images_per_core": [3888, 324, 648, 15552, 2592, 3888, 3888, 2592, 15552, 1944, 15552, 1944, 7776, 2592, 7776, 15552, 3888, 7776, 1944, 31104, 1728, 7776, 15552, 31104, 15552, 15552], "image_clauses": 234036, "base_clauses": 16362, "lex_clauses": 1145, "mine_total": 251543, "archived_total": 251543, "archived_header": ["p", "cnf", "5554", "251543"], "multiset_equal": true, "only_in_archived": 0, "only_in_mine": 0, "max_var_mine": 5554, "build_seconds": 2.3}
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/B2/C5-independent/c5_cnf_rebuild.py", line 115, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/B2/C5-independent/c5_cnf_rebuild.py", line 104, in main
+    ok = s.solve_limited(expect_interrupt=True)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/pysat/solvers.py", line 1083, in solve_limited
+    return self.solver.solve_limited(assumptions, expect_interrupt)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/pysat/solvers.py", line 6278, in solve_limited
+    raise NotImplementedError('Limited solve is currently unsupported by Lingeling.')
+NotImplementedError: Limited solve is currently unsupported by Lingeling.

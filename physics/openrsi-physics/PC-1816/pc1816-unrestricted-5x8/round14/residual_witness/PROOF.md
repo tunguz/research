@@ -1,0 +1,28 @@
+# Two new viable points in the complex chart
+
+Both positively signed CKM half-angle tuples below admit an individual Bob measurement for each of the 729 Alice words at $G=I/3$. They illustrate two different outcomes of the all-state partition.
+
+| Half-angle tuple | Viability at $I/3$ | Final all-state result |
+|---|---|---|
+| $(2/7,3/10,1/3,1/16)$ | All 729 words remain individually viable throughout the closed coordinate box of half-width $1/50000$. | An all-state eight-word clique excludes seven settings throughout the larger concentric box of half-width $1/400$. |
+| $(9/25,11/50,8/25,1/32)$ | All 729 words are individually viable at the specified point. | The point lies in the surviving region and outside all 1,503 local all-state rectangles. |
+
+A viable word can have its own Bob measurement. A perfect game needs one collection of seven measurements that covers all words. At the first box all single-word viability conditions hold simultaneously for $I/3$, while the separate eight-word obstruction excludes a seven-setting cover for every shared state. [All-state clique at the first box](../anchor_clique/PROOF.md) · [Round 14 residual inventory](../residual.json.gz)
+
+## Positive word proofs
+
+For each centre the verifier reconstructs the 18 rays and runs the round-thirteen exact positive-decomposition check. For a self-pair the permitted rank-one effects lie in the perpendicular planes of its six selected rays. The finite generating list consists of the 15 pair-perpendicular lines and 50 explicit sample directions in each of the six planes. Every accepted decomposition uses positive operators from these permitted supports and sums to $I/3$. The cyclic group of order five preserves the marginal. Its 153 word orbits exhaust all 729 words. [Round-thirteen primal verifier](../../round13/order5_h51/grid/positive.cpp)
+
+For the full $1/50000$ box, the checker evaluates sine and cosine of each half-angle with outward rational endpoints and carries the complex coordinates through interval arithmetic with denominator $2^{100}$. A line generator uses the normalized projector of a conjugated cross product. For a sample $dv+(a+ib)w$ in a perpendicular plane the two columns $v,w$ are orthonormal throughout. Its squared norm is exactly $d^2+a^2+b^2$, providing a fixed denominator for its projector. These enclosures are rounded outwards onto the $2^{40}$ grid used by the residual test. [Box geometry](geometry.py)
+
+Each positive witness reserves nine eligible projector columns $B$ and assigns a positive coefficient to each. Other permitted projectors receive nonnegative coefficients. The checker uses the supplied quantized left inverse $Y$ to establish $\|I-YB\|_\infty<1/2$ uniformly. If $e$ is the residual of the proposed decomposition, adding $B^{-1}e$ to the reserve weights corrects all nine real Hermitian coordinates exactly. The test $2\|Y\|_\infty\|e\|_\infty < \min_j w_j$ ensures every corrected reserve weight stays positive. Discovery chose reserve bases with pivoted QR and optimized the common reserve weight by linear programming. Verification uses integer arithmetic on the interval enclosures. [Positive certificates](positive_simplices.json.gz) · [Integer residual test](../../round13/order5_h51/grid/pair_certificates.py)
+
+Of the 153 cyclic word representatives, 152 pass directly throughout the first box. For representative 268 the 16 children obtained by bisecting all four coordinates have separate witnesses. At the same $I/3$, the eight words **711, 584, 207, 353, 306, 432, 135 and 48** are pairwise incompatible throughout the box. For each of the 28 pairs, a rational Hermitian form has negative trace on $I/3$, is nonnegative on all common perpendicular lines and has positive semidefinite compression to every shared perpendicular plane. This proves the fixed-marginal eight-setting lower bound. The all-state eight-word clique in the larger $1/400$ box is a separate certificate. [Fixed-marginal separators](clique.json)
+
+## Chart placement and replay
+
+The two tuples are new relative to round eleven’s 829-row grid. Its complex structured rows use fourth half-angle $1/4,13/20$ or $19/20$, and its real rows use zero. The pseudorandom parameters are binary rationals in the exact specifications. The first tuple has non-dyadic first half-angle $2/7$ and the second has non-dyadic second half-angle $11/50$. The Fourier slices and named seed matrices are separated by coordinate or entry-modulus gaps. As a numerical cross-check, regenerating the complete labelled scan gives nearest maximum entry-modulus distances $0.0279606795$ and $0.0017666199$ at rows 577 and 609 respectively. These comparisons use the recorded ordering of the bases and outcomes. [Original scan generator](../../round11/order5_m6/phaseA_order5_scan_r11.py)
+
+The verifier compares both witnesses against the 111 earlier small neighbourhoods, 52 wider marginal tubes and the $1/1100$ Fourier box. For the eight algebraic unit-column balls it uses the complete alphabet of reference entry moduli and compares it to $2t_2/(1+t_2^2)$. For all other cases it compares exact chart coordinates. For the final round-fourteen partition it checks all dyadic cells with closed boundaries incident on either witness. Both the full first box and the second point intersect exactly two global residual cells each. It checks the local rectangles separately, requiring containment of the entire first box in the new all-state anchor and disjointness of the second point from every rectangle.
+
+From this directory run `python3 -B verify.py` with Python 3.9 or later and a C++17 compiler. The complete replay takes a few seconds. [Verifier](verify.py)

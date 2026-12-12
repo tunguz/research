@@ -1,0 +1,39 @@
+{
+ "born_rule_uBdag_uA_equals_amplitude": true,
+ "frame_identity_entrywise": true,
+ "bloch_vector_of_c_is_n": true,
+ "bloch_overlap_identity |c^dag w|^2 = (p + n.(p h))/2": true,
+ "majority_equivalence 2|e^dag v|^2-|v|^2 = p n.h - q": true,
+ "w_wdag_equals_half(pI+P.sigma)": true,
+ "diag(s1,s2) = ((s1+s2) I + (s1-s2) sz)/2": true,
+ "pauli_basis_gram_is_2I": true,
+ "positive_part (|x|+x)/2 = max(x,0)": true,
+ "sphere_area_element_is_sin(theta)": true,
+ "P_H(n_z<=t) = t": true,
+ "P_S(|n.h|<=t) = t (rotated Archimedes)": true,
+ "note_abs_nh_hemisphere": "P_H(|n.h|<=t) = 2*P_S(|n.h|<=t, n in H) = P_S(|n.h|<=t) = t by the antipodal symmetry n->-n (H -> -H); checked numerically by quadrature in hemisphere_and_badset.py",
+ "bathtub int_0^b (b-u) du = b^2/2": true,
+ "bathtub attained by {X<=b}": true,
+ "(s1+s2)b^2/2 + (s1-s2)b^2/2 = s1 b^2": true,
+ "roots of s1 b^2 = 2 r b": [
+  "2*s3/s1"
+ ],
+ "thresholds 1/(2m)": {
+  "5x8 (m=13)": "1/26",
+  "6x7 (m=13)": "1/26",
+  "4x11 (m=15)": "1/30",
+  "4x10 (m=14)": "1/28",
+  "5x9 record (m=14)": "1/28"
+ },
+ "cd-(1-c)(1-d) = c+d-1": true,
+ "negative_controls_all_rejected": true,
+ "negative_controls": {
+  "wrong_sign_bloch (p - n.P)/2": false,
+  "wrong_majority 2|e^dag v|^2-|v|^2 = p n.h + q": false,
+  "wrong_moment w w^dag = (pI - P.sigma)/2": false,
+  "wrong_born (no conj on beta)": false,
+  "wrong_bathtub b^2": false
+ },
+ "all_boolean_checks_pass": true,
+ "n_boolean_checks": 17
+}

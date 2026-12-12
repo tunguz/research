@@ -1,0 +1,229 @@
+{
+ "partA_exact_counterexamples": {
+  "mutate_trans": {
+   "clause": "-P((0,2),(1,2),1) | -R((0,2),(1,1),3) | +R((1,1),(1,2),3)",
+   "premises_true": [
+    true,
+    true
+   ],
+   "conclusions_true": [
+    false
+   ],
+   "violated": true,
+   "witness": {
+    "K": "diag(1,2,3)",
+    "X0": [
+     [
+      "-287/1860",
+      "539/930",
+      "2929/1860"
+     ],
+     [
+      "-135",
+      "-93/2",
+      "7"
+     ],
+     [
+      "57",
+      "-78",
+      "21"
+     ]
+    ],
+    "X1": [
+     [
+      "46",
+      "25",
+      "-32"
+     ],
+     [
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "57",
+      "-39",
+      "7"
+     ]
+    ]
+   }
+  },
+  "mutate_pole": {
+   "clause": "-R((0,0),(2,1),3) | -R((0,1),(2,1),2) | +P((0,2),(2,1),1)",
+   "premises_true": [
+    true,
+    true
+   ],
+   "conclusions_true": [
+    false
+   ],
+   "violated": true,
+   "witness": {
+    "K": "diag(1,2,3)",
+    "X0": [
+     [
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "3",
+      "-3",
+      "1"
+     ],
+     [
+      "4",
+      "1",
+      "-2"
+     ]
+    ],
+    "X2": [
+     [
+      "11/12",
+      "-67/66",
+      "265/132"
+     ],
+     [
+      "396",
+      "72",
+      "-36"
+     ],
+     [
+      "108",
+      "-414",
+      "-156"
+     ]
+    ]
+   }
+  },
+  "perp_without_independence": {
+   "clause": "-H((0,1),0,(0,0),(1,0),-2) | -H((0,1),1,(0,0),(1,0),-2) | +E((0,1))",
+   "premises_true": [
+    true,
+    true
+   ],
+   "conclusions_true": [
+    false
+   ],
+   "violated": true,
+   "witness_rays_pairwise_distinct": true,
+   "witness": {
+    "K": "diag(1,2,3)",
+    "X0": [
+     [
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "1",
+      "-2",
+      "1"
+     ],
+     [
+      "3",
+      "0",
+      "-1"
+     ]
+    ],
+    "X1": [
+     [
+      "1",
+      "4",
+      "9"
+     ],
+     [
+      "229/276",
+      "-116/69",
+      "43/92"
+     ],
+     [
+      "17",
+      "7/2",
+      "-5/3"
+     ]
+    ]
+   }
+  },
+  "eigR_without_E": {
+   "clause": "-R((0,0),(0,1),-3) | +R((0,0),(0,1),-2)",
+   "premises_true": [
+    true
+   ],
+   "conclusions_true": [
+    false
+   ],
+   "violated": true,
+   "witness": {
+    "K": "diag(1,2,3)",
+    "X0": [
+     [
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "13",
+      "-128",
+      "81"
+     ],
+     [
+      "209",
+      "-34",
+      "-47"
+     ]
+    ]
+   }
+  }
+ },
+ "partB_rup_implied_by_valid_closure": {
+  "mutate_perp": {
+   "RUP_wrt_unmutated_closure_clauses": true,
+   "propagated": 34
+  },
+  "mutate_chain": {
+   "RUP_wrt_unmutated_closure_clauses": true,
+   "propagated": 77
+  },
+  "mutate_eigR_wrong_eigenvector": {
+   "RUP_wrt_unmutated_closure_clauses": true,
+   "propagated": 63
+  },
+  "mutate_trans": {
+   "RUP_wrt_unmutated_closure_clauses": false,
+   "propagated": 105
+  },
+  "mutate_pole": {
+   "RUP_wrt_unmutated_closure_clauses": false,
+   "propagated": 38
+  },
+  "perp_without_independence": {
+   "RUP_wrt_unmutated_closure_clauses": false,
+   "propagated": 35
+  },
+  "eigR_without_E": {
+   "RUP_wrt_unmutated_closure_clauses": false,
+   "propagated": 7
+  },
+  "closure_clauses_used": 325998
+ },
+ "proofs_of_validity": {
+  "mutate_perp": "P((2,1),(2,2),k) is false in every realization for every k: (2,1),(2,2) are distinct members of one K-orthonormal basis, and (2,1) = lam K^k (2,2) would give (2,1)^*K(2,2) = conj(lam) (2,2)^*K^(k+1)(2,2) != 0.  The ORIGINAL clause (conclusion P((2,1),(2,2),-2)) is a valid perp instance, so its premises H,H,I are jointly unsatisfiable; hence the mutated clause (conclusion P(..,-1)) is valid too.",
+  "mutate_chain": "the premise P((0,1),(0,2),-3) is false in every realization (same-setting pair, as above), so the clause is satisfied in every realization.",
+  "mutate_eigR_wrong_eigenvector": "if X_02 is an eigenvector of K then X_00, X_01 lie in the K-invariant plane X_02^perp; with K = diag(k1,k2) there and s_i = conj(alpha_i)beta_i, K-orthogonality gives k1 s1 + k2 s2 = 0, so X_00^*K^n X_01 = k1 s1 (k1^(n-1) - k2^(n-1)), which vanishes for one n != 1 iff it vanishes for all n != 1.  Equivalently: eigR + set give R(X_00,X_02,-3), pole gives E(X_00), eigR gives R(X_00,X_01,-2)."
+ },
+ "summary": {
+  "unsound_mutations_with_exact_counterexample": [
+   "mutate_trans",
+   "mutate_pole",
+   "perp_without_independence",
+   "eigR_without_E"
+  ],
+  "mutations_that_are_valid_clauses(RUP from valid closure clauses)": [
+   "mutate_perp",
+   "mutate_chain",
+   "mutate_eigR_wrong_eigenvector"
+  ],
+  "rup_fails_on_unsound_ones": true
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "triangle_slack": "-v*(2*m*u - 2*m - u)/(2*m)",
+ "bound_slack_2m": "-(u - 1)*(m*v + m - 1)/(2*m)",
+ "one_minus_s2": "(v - 1)*(m*u - m - u)/(2*m)",
+ "s2_minus_s3": "u*(2*m + v - 2)/(2*m)",
+ "detJ": "-(2*m**2*u - 2*m**2 - 3*m*u - m*v + 2*m + u)/(4*m**2)",
+ "detJ_corners": {
+  "(0, 0)": "(m - 1)/(2*m)",
+  "(1, 0)": "(m - 1)/(4*m**2)",
+  "(1, 1)": "(2*m - 1)/(4*m**2)",
+  "(0, 1)": "(2*m - 1)/(4*m)"
+ },
+ "detJ_positive_on_square_for_all_m_gt_1": true,
+ "closure_vertices_m2": [
+  [
+   "1/2",
+   "1/2"
+  ],
+  [
+   "3/4",
+   "1/4"
+  ],
+  [
+   "1",
+   "1/4"
+  ],
+  [
+   "1",
+   "1"
+  ]
+ ],
+ "closure_vertices_m13": [
+  [
+   "1/2",
+   "1/2"
+  ],
+  [
+   "25/26",
+   "1/26"
+  ],
+  [
+   "1",
+   "1/26"
+  ],
+  [
+   "1",
+   "1"
+  ]
+ ],
+ "closure_vertices_m15": [
+  [
+   "1/2",
+   "1/2"
+  ],
+  [
+   "29/30",
+   "1/30"
+  ],
+  [
+   "1",
+   "1/30"
+  ],
+  [
+   "1",
+   "1"
+  ]
+ ],
+ "u_map": "u = sin^2 a: u=0 at a=0, u=1 at a=pi/2 (finite); onto [0,1]",
+ "v_map_closed": "v = sin^2 b: onto [0,1] (v=0 at b=0)",
+ "v_map_open": "v = exp(-b^2): onto (0,1]; v=0 never attained, triangle slack = v(1-u+uh) >= v h > 0",
+ "ineq_8edge": "(y+z) - (1-y)(1-z)(y+z+yz) = S^2 - P - P^2 with S=y+z, P=yz <= S^2/4: >= 3S^2/4 - S^4/16 > 0 for 0<S<2",
+ "ineq_8edge_grid_min_relative": 0.0001000199009899355
+}

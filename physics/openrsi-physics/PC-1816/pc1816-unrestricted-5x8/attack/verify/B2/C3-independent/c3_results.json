@@ -1,0 +1,349 @@
+{
+ "claim": "C3",
+ "track": "B2",
+ "reproduced_B1_checker": {
+  "checked": 25,
+  "ok": 25,
+  "failed": 0,
+  "cores_by_tag": {
+   "B2": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  }
+ },
+ "reproduced_B2_checker": {
+  "checked": 25,
+  "ok": 25
+ },
+ "reproduced_track_600_mutations": {
+  "stats": {
+   "edge": {
+    "trials": 160,
+    "B1_rejected": 160,
+    "B2_rejected": 160
+   },
+   "exponent": {
+    "trials": 144,
+    "B1_rejected": 144,
+    "B2_rejected": 144
+   },
+   "contradiction": {
+    "trials": 152,
+    "B1_rejected": 152,
+    "B2_rejected": 152
+   },
+   "vertex": {
+    "trials": 144,
+    "B1_rejected": 144,
+    "B2_rejected": 144
+   }
+  },
+  "accepted_mutants": []
+ },
+ "own_checker_c3_check": {
+  "cores": 25,
+  "certificate_files": 25,
+  "ok": 25,
+  "extra_certificates": []
+ },
+ "own_closure_certificate_free": {
+  "cores": 25,
+  "refuted_by_closure": 25,
+  "Lmax": 6
+ },
+ "own_closure_min_L": {
+  "0": 1,
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 1,
+  "5": 1,
+  "6": 1,
+  "7": 1,
+  "8": 1,
+  "9": 1,
+  "10": 1,
+  "11": 1,
+  "12": 1,
+  "13": 1,
+  "14": 1,
+  "15": 2,
+  "16": 1,
+  "17": 1,
+  "18": 2,
+  "19": 1,
+  "20": 2,
+  "21": 2,
+  "22": 2,
+  "23": 1,
+  "24": 1
+ },
+ "numeric_soundness_closure": {
+  "trials": 3998,
+  "contradictions": 0,
+  "rel_checked": 545794,
+  "prop_checked": 272068,
+  "rel_fail": 0,
+  "prop_fail": 0,
+  "edges_total": 59480,
+  "nontrivial_prop": 187426,
+  "prop_cross_exponent_nonzero": 172765,
+  "self_prop": 84642,
+  "skipped_ill_conditioned": 2,
+  "worst_rel_resid": 1.5430676796809363e-08,
+  "worst_prop_resid": 1.362243651215067e-13,
+  "seconds": 74.4,
+  "L": 3,
+  "seed": 7
+ },
+ "numeric_soundness_derive_L2": {
+  "configs": 400,
+  "calls": 5178711,
+  "conclusions_checked": 3556953,
+  "false_conclusions": 0,
+  "perp_calls": 1819894,
+  "perp_conclusions": 1819894,
+  "premise_facts_false": 0,
+  "bad": 0
+ },
+ "numeric_soundness_derive_L3": {
+  "configs": 120,
+  "calls": 3453074,
+  "conclusions_checked": 2526898,
+  "false_conclusions": 0,
+  "perp_calls": 1488538,
+  "perp_conclusions": 1488538,
+  "premise_facts_false": 0,
+  "bad": 0
+ },
+ "positive_controls_unsound_variants": {
+  "perp_sign": {
+   "false_conclusions": 536,
+   "conclusions_checked": 96338
+  },
+  "transfer_sign": {
+   "false_conclusions": 76,
+   "conclusions_checked": 96338
+  },
+  "no_indep": {
+   "false_conclusions": 32500,
+   "conclusions_checked": 128846
+  }
+ },
+ "mutation_campaign": {
+  "seed": 99,
+  "trials": 4200,
+  "stats": {
+   "exp_derived": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 1
+   },
+   "exp_base": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "vertex_any": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "edge_nonedge": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "contra_repoint": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "premise_repoint": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "indep_repoint": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 1,
+    "B2_accept": 1,
+    "C3_accept": 1
+   },
+   "pair_or_j": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 200
+   },
+   "orient_flip": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 17
+   },
+   "sign_flip": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 4,
+    "C3_accept": 12
+   },
+   "type_flip": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "delete_fact": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "swap_adjacent": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 189,
+    "B2_accept": 189,
+    "C3_accept": 189
+   },
+   "drop_edge": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "add_edge": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "distinct_flag": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 200,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "contra_rule_swap": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 3,
+    "B2_accept": 0,
+    "C3_accept": 3
+   },
+   "P_change": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 103,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "dup_id": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "premise_forward": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 0
+   },
+   "rule_relabel": {
+    "trials": 200,
+    "skipped": 0,
+    "identical": 0,
+    "B1_accept": 0,
+    "B2_accept": 0,
+    "C3_accept": 200
+   }
+  },
+  "n_mutants_accepted_by_someone": 926,
+  "n_alerts": 303
+ },
+ "reject_reasons": {
+  "B1": {
+   "reject:Fail": 3635,
+   "accept": 496,
+   "reject:ValueError": 59,
+   "reject:KeyError": 10
+  },
+  "B2": {
+   "reject:Bad": 4006,
+   "accept": 194
+  },
+  "C3": {
+   "reject:Reject": 3577,
+   "accept": 623
+  }
+ }
+}

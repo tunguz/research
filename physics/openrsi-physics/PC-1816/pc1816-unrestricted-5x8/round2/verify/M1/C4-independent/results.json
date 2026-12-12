@@ -1,0 +1,346 @@
+{
+ "claim": "C4 (track M1): 29 of 82 attempted numerical cores of the 5x8 loop have exact Positivstellensatz certificates (24/46 four-setting, 4/35 five-setting, 1/1 three-setting); all algebraic, degree 3-9, 6 phase-fixed, no distinct-ray assumption; blocked exactly (full orbit for the 3-setting core, 579 recorded relabelled images otherwise); scope K positive definite.",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "reason": "All 29 certificates verify exactly with independent code under both tags and match the saved cores; but the 29 include one literal duplicate (cores 12 and 13 = provisional 53 and 54, identical edge sets and certificates), so 28 distinct cores are certified (23 four-setting); the 82 attempts cover 78 distinct cores (45 four-setting, 32 five-setting, 1 three-setting); the 579 lazy-image records are 569 distinct clauses."
+ },
+ "labels": {
+  "certificate_validity": "exact (independent sympy-based exact-rational checker, own derivation)",
+  "counts": "exact (recount from JSON)",
+  "full_orbit_blocking_of_core17": "code inspection only (no saved final CNF); orbit size 12,960 recomputed"
+ },
+ "independent_checker": {
+  "M1": {
+   "checked": 29,
+   "ok": 29,
+   "failed": 0
+  },
+  "MP": {
+   "checked": 29,
+   "ok": 29,
+   "failed": 0
+  },
+  "all_degrees_equal_recorded": true,
+  "rhs_homogeneous_all": true,
+  "phase_fixed": 6,
+  "rules_used": [
+   "setting",
+   "edge",
+   "transfer",
+   "perp"
+  ],
+  "distinct_ray_independence_accepted": false
+ },
+ "mutation_test": {
+  "genuine_accepted": 29,
+  "mutants": 441,
+  "rejected": 441
+ },
+ "track_checker_reproduction": "29/29 OK under M1 and 29/29 OK under MP (track_checker_repro.log)",
+ "counts_recomputed": {
+  "attempted_entries_by_settings": {
+   "3": 1,
+   "4": 46,
+   "5": 35
+  },
+  "certified_entries_by_settings": {
+   "3": 1,
+   "4": 24,
+   "5": 4
+  },
+  "distinct_attempted_by_settings": {
+   "3": 1,
+   "4": 45,
+   "5": 32
+  },
+  "distinct_certified_by_settings": {
+   "3": 1,
+   "4": 23,
+   "5": 4
+  },
+  "literal_duplicate_provisional_pairs": [
+   [
+    53,
+    54
+   ],
+   [
+    101,
+    102
+   ],
+   [
+    113,
+    114
+   ],
+   [
+    119,
+    120
+   ]
+  ],
+  "distinct_provisional_classes_170": 166,
+  "uncertified_distinct_classes": 138,
+  "methods": {
+   "algebraic": 29
+  },
+  "degree_range": [
+   3,
+   9
+  ],
+  "phase_fix": 6,
+  "distinct_rays": 0
+ },
+ "blocking": {
+  "lazy_image_records": 579,
+  "lazy_images_valid_relabellings": 579,
+  "lazy_images_distinct": 569,
+  "duplicate_records_cross_core_12_13": 10,
+  "full_core": [
+   17
+  ],
+  "full_core_orbit_size_P5": {
+   "17": 12960
+  },
+  "every_lazy_core_has_identity_image": true
+ },
+ "m1_mp_consistency": {
+  "identical_except_source": true,
+  "prov_set_equals_certified": true
+ },
+ "semantics_check": "nonmax/README.md and nonmax/real3.py: steered vectors K-orthonormal within a setting (K=G^-1), edges = phi_u^* G phi_v = 0, matching the certificate statement with X = G^{1/2} phi.",
+ "files": [
+  "indep_check.py",
+  "indep_M1.json",
+  "indep_MP.json",
+  "indep_M1.log",
+  "indep_MP.log",
+  "mutation_test.py",
+  "mutation_test.json",
+  "mutation_test.log",
+  "bookkeeping.py",
+  "bookkeeping.json",
+  "bookkeeping.log",
+  "iso_check.py",
+  "iso_check.json",
+  "dup_prov.py",
+  "dup_prov.json",
+  "track_checker_repro.log",
+  "pointwise_check.py",
+  "pointwise_check.json",
+  "pointwise_check.log",
+  "numeric_realize.py",
+  "numeric_realize_r676_s0.json",
+  "numeric_realize_r676_s1.json",
+  "numeric_realize_r676_s0.log",
+  "numeric_realize_r676_s1.log"
+ ],
+ "pointwise_check": {
+  "label": "exact pointwise evaluation (Gaussian rationals, no sympy) at 4 random rational PD points per certificate; cross-check of the symbolic run, not a proof by itself",
+  "checked": 58,
+  "ok": 58
+ },
+ "numeric_realize": {
+  "label": "numerical (own parametrisation, scipy trf, 10 starts per core, G eigenvalue ratio <= 676); sanity check of semantics only",
+  "cores_tested": 28,
+  "skipped": "core 13 (identical to core 12)",
+  "min_over_cores_of_min_sum_sq_cos": 6.338087666937109e-09,
+  "all_minimisers_at_ratio_bound": true,
+  "per_core": [
+   {
+    "core": 0,
+    "edges": 9,
+    "min_sum_sq_cos": 6.476617204283468e-09,
+    "G_ratio_at_min": 675.9493560529206,
+    "seconds": 56.0
+   },
+   {
+    "core": 1,
+    "edges": 10,
+    "min_sum_sq_cos": 4.3863064501125175e-06,
+    "G_ratio_at_min": 675.2491518669085,
+    "seconds": 56.3
+   },
+   {
+    "core": 2,
+    "edges": 9,
+    "min_sum_sq_cos": 4.377101951302255e-06,
+    "G_ratio_at_min": 675.9546983389549,
+    "seconds": 51.0
+   },
+   {
+    "core": 3,
+    "edges": 11,
+    "min_sum_sq_cos": 7.548447900802191e-07,
+    "G_ratio_at_min": 675.5239640782294,
+    "seconds": 58.3
+   },
+   {
+    "core": 4,
+    "edges": 11,
+    "min_sum_sq_cos": 4.397360659976234e-06,
+    "G_ratio_at_min": 675.5112173944817,
+    "seconds": 59.0
+   },
+   {
+    "core": 5,
+    "edges": 8,
+    "min_sum_sq_cos": 2.5016039905830835e-07,
+    "G_ratio_at_min": 675.3666161763199,
+    "seconds": 50.1
+   },
+   {
+    "core": 6,
+    "edges": 13,
+    "min_sum_sq_cos": 6.526754622301675e-09,
+    "G_ratio_at_min": 675.4041178898273,
+    "seconds": 86.8
+   },
+   {
+    "core": 7,
+    "edges": 17,
+    "min_sum_sq_cos": 0.673866359697109,
+    "G_ratio_at_min": 674.156330033939,
+    "seconds": 98.9
+   },
+   {
+    "core": 8,
+    "edges": 13,
+    "min_sum_sq_cos": 1.058484247327865e-06,
+    "G_ratio_at_min": 675.573333635515,
+    "seconds": 85.3
+   },
+   {
+    "core": 9,
+    "edges": 10,
+    "min_sum_sq_cos": 4.407891796492897e-06,
+    "G_ratio_at_min": 673.5939139758875,
+    "seconds": 55.6
+   },
+   {
+    "core": 10,
+    "edges": 10,
+    "min_sum_sq_cos": 4.406659774724533e-06,
+    "G_ratio_at_min": 673.7924783293945,
+    "seconds": 55.7
+   },
+   {
+    "core": 11,
+    "edges": 9,
+    "min_sum_sq_cos": 4.3944325911595835e-06,
+    "G_ratio_at_min": 674.645655516237,
+    "seconds": 50.5
+   },
+   {
+    "core": 12,
+    "edges": 10,
+    "min_sum_sq_cos": 4.387395653376496e-06,
+    "G_ratio_at_min": 675.5353035165778,
+    "seconds": 54.2
+   },
+   {
+    "core": 14,
+    "edges": 10,
+    "min_sum_sq_cos": 4.355799201025436e-06,
+    "G_ratio_at_min": 671.2065940163685,
+    "seconds": 51.6
+   },
+   {
+    "core": 15,
+    "edges": 9,
+    "min_sum_sq_cos": 4.401585446813449e-06,
+    "G_ratio_at_min": 674.0763367787338,
+    "seconds": 49.9
+   },
+   {
+    "core": 16,
+    "edges": 10,
+    "min_sum_sq_cos": 4.397264570026029e-06,
+    "G_ratio_at_min": 675.2467672875337,
+    "seconds": 51.4
+   },
+   {
+    "core": 17,
+    "edges": 8,
+    "min_sum_sq_cos": 4.383242637186939e-06,
+    "G_ratio_at_min": 675.4852619208087,
+    "seconds": 32.1
+   },
+   {
+    "core": 18,
+    "edges": 11,
+    "min_sum_sq_cos": 4.437198164994733e-06,
+    "G_ratio_at_min": 671.3725416729302,
+    "seconds": 60.1
+   },
+   {
+    "core": 19,
+    "edges": 10,
+    "min_sum_sq_cos": 4.441746538762374e-06,
+    "G_ratio_at_min": 671.5539039504304,
+    "seconds": 54.2
+   },
+   {
+    "core": 20,
+    "edges": 11,
+    "min_sum_sq_cos": 2.473902867202515e-07,
+    "G_ratio_at_min": 675.9551438096867,
+    "seconds": 74.7
+   },
+   {
+    "core": 21,
+    "edges": 10,
+    "min_sum_sq_cos": 1.2173850782934417e-05,
+    "G_ratio_at_min": 675.8042955965383,
+    "seconds": 53.9
+   },
+   {
+    "core": 22,
+    "edges": 10,
+    "min_sum_sq_cos": 2.780318906132134e-06,
+    "G_ratio_at_min": 673.8642447072092,
+    "seconds": 67.3
+   },
+   {
+    "core": 23,
+    "edges": 10,
+    "min_sum_sq_cos": 4.391404700505072e-06,
+    "G_ratio_at_min": 674.8886663548788,
+    "seconds": 56.2
+   },
+   {
+    "core": 24,
+    "edges": 10,
+    "min_sum_sq_cos": 6.338087666937109e-09,
+    "G_ratio_at_min": 675.9393046055905,
+    "seconds": 66.1
+   },
+   {
+    "core": 25,
+    "edges": 11,
+    "min_sum_sq_cos": 4.382388553415682e-06,
+    "G_ratio_at_min": 675.5510047691885,
+    "seconds": 49.6
+   },
+   {
+    "core": 26,
+    "edges": 8,
+    "min_sum_sq_cos": 4.390622601202872e-06,
+    "G_ratio_at_min": 674.9084066156436,
+    "seconds": 50.6
+   },
+   {
+    "core": 27,
+    "edges": 10,
+    "min_sum_sq_cos": 0.002119982798642597,
+    "G_ratio_at_min": 675.4215816335216,
+    "seconds": 66.4
+   },
+   {
+    "core": 28,
+    "edges": 10,
+    "min_sum_sq_cos": 0.002140734216574325,
+    "G_ratio_at_min": 675.773784902313,
+    "seconds": 52.8
+   }
+  ]
+ }
+}

@@ -1,0 +1,389 @@
+{
+ "claim": "C8 (track C2): methodological caution on weak/early bounds",
+ "conservative_projective_LP_recomputed": {
+  "e57 [1, 4, 11, 12, 16, 17]": {
+   "lp_conservative": 10.75,
+   "lp_realizable": "inf"
+  },
+  "real2 [0, 2, 8, 10, 15, 17]": {
+   "lp_conservative": 8.2,
+   "lp_realizable": "inf"
+  },
+  "real2 [0, 1, 8, 10, 15, 17]": {
+   "lp_conservative": 8.25,
+   "lp_realizable": "inf"
+  },
+  "real2 [0, 2, 8, 11, 18, 20]": {
+   "lp_conservative": 8.456521739130435,
+   "lp_realizable": "inf"
+  },
+  "real2 [0, 8, 10, 15, 17, 18]": {
+   "lp_conservative": 8.333333333333332,
+   "lp_realizable": "inf"
+  },
+  "real2 [0, 1, 8, 11, 18, 20]": {
+   "lp_conservative": 8.5,
+   "lp_realizable": "inf"
+  },
+  "real2 [1, 5, 14, 16, 20, 21]": {
+   "lp_conservative": 9.5,
+   "lp_realizable": "inf"
+  },
+  "real2 [1, 2, 5, 8, 10, 22]": {
+   "lp_conservative": 9.87499999999999,
+   "lp_realizable": "inf"
+  },
+  "real2 [0, 8, 22, 23, 24, 25]": {
+   "lp_conservative": 10.982456140350882,
+   "lp_realizable": "12.0"
+  }
+ },
+ "plain_CG_reruns_to_convergence": {
+  "e57 [1, 4, 11, 12, 16, 17]": {
+   "lb": 25.0,
+   "lp_upper": 25.0,
+   "status": "converged",
+   "iters": 186
+  },
+  "real2 [0, 1, 8, 10, 15, 17]": {
+   "lb": 13.0,
+   "lp_upper": 13.0,
+   "status": "converged",
+   "iters": 38
+  },
+  "real2 [0, 1, 8, 11, 18, 20]": {
+   "lb": 13.0,
+   "lp_upper": 13.0,
+   "status": "converged",
+   "iters": 21
+  },
+  "real2 [0, 2, 8, 10, 15, 17]": {
+   "lb": 13.0,
+   "lp_upper": 13.0,
+   "status": "converged",
+   "iters": 4
+  },
+  "real2 [0, 2, 8, 11, 18, 20]": {
+   "lb": 13.0,
+   "lp_upper": 13.0,
+   "status": "converged",
+   "iters": 7
+  },
+  "real2 [0, 8, 10, 15, 17, 18]": {
+   "lb": 12.0,
+   "lp_upper": 12.0,
+   "status": "converged",
+   "iters": 10
+  },
+  "real2 [0, 8, 22, 23, 24, 25]": {
+   "lb": 10.5,
+   "lp_upper": 10.5,
+   "status": "converged",
+   "iters": 78
+  },
+  "real2 [1, 2, 5, 8, 10, 22]": {
+   "lb": 15.666666666666668,
+   "lp_upper": 15.666666666666668,
+   "status": "converged",
+   "iters": 67
+  },
+  "real2 [1, 5, 14, 16, 20, 21]": {
+   "lb": 14.0,
+   "lp_upper": 14.0,
+   "status": "converged",
+   "iters": 54
+  }
+ },
+ "conservative_seed_CG_rerun_to_convergence": {
+  "real2 [0,2,8,11,18,20]": {
+   "lb": 8.0,
+   "lp_upper": 8.0,
+   "status": "converged",
+   "iters": 100,
+   "time_s": 487
+  }
+ },
+ "dead_word_certificates": {
+  "real2 [0, 1, 8, 10, 15, 17]": {
+   "dead_words_numerical": 8,
+   "exact_rational_certified": 8
+  },
+  "real2 [0, 1, 8, 11, 18, 20]": {
+   "dead_words_numerical": 8,
+   "exact_rational_certified": 8
+  },
+  "real2 [0, 2, 8, 10, 15, 17]": {
+   "dead_words_numerical": 8,
+   "exact_rational_certified": 8
+  },
+  "real2 [0, 2, 8, 11, 18, 20]": {
+   "dead_words_numerical": 5,
+   "exact_rational_certified": 5
+  },
+  "real2 [0, 8, 10, 15, 17, 18]": {
+   "dead_words_numerical": 5,
+   "exact_rational_certified": 5
+  },
+  "real2 [0, 8, 22, 23, 24, 25]": {
+   "dead_words_numerical": 0,
+   "exact_rational_certified": 0
+  },
+  "real2 [1, 2, 5, 8, 10, 22]": {
+   "dead_words_numerical": 6,
+   "exact_rational_certified": 6
+  },
+  "real2 [1, 5, 14, 16, 20, 21]": {
+   "dead_words_numerical": 7,
+   "exact_rational_certified": 7
+  },
+  "e57 [1, 4, 11, 12, 16, 17]": {
+   "dead_words_numerical": 8,
+   "exact_Qomega_certified": 8
+  }
+ },
+ "converged_LP_uses_fake_singletons": [
+  {
+   "cfg": "e57 [1, 4, 11, 12, 16, 17]",
+   "converged_lp": 25.0,
+   "n_dead_words": 8,
+   "n_used_dead_singletons": 8,
+   "n_used_singletons_total": 11,
+   "used_singleton_weight_total": 11.0
+  },
+  {
+   "cfg": "real2 [0, 2, 8, 11, 18, 20]",
+   "converged_lp": 13.0,
+   "n_dead_words": 5,
+   "n_used_dead_singletons": 5,
+   "n_used_singletons_total": 5,
+   "used_singleton_weight_total": 5.0
+  },
+  {
+   "cfg": "real2 [0, 1, 8, 10, 15, 17]",
+   "converged_lp": 13.0,
+   "n_dead_words": 8,
+   "n_used_dead_singletons": 8,
+   "n_used_singletons_total": 8,
+   "used_singleton_weight_total": 8.0
+  },
+  {
+   "cfg": "real2 [1, 5, 14, 16, 20, 21]",
+   "converged_lp": 14.0,
+   "n_dead_words": 7,
+   "n_used_dead_singletons": 7,
+   "n_used_singletons_total": 7,
+   "used_singleton_weight_total": 7.0
+  },
+  {
+   "cfg": "real2 [1, 2, 5, 8, 10, 22]",
+   "converged_lp": 15.666666666666668,
+   "n_dead_words": 6,
+   "n_used_dead_singletons": 6,
+   "n_used_singletons_total": 6,
+   "used_singleton_weight_total": 6.0
+  },
+  {
+   "cfg": "real2 [0, 8, 22, 23, 24, 25]",
+   "converged_lp": 10.5,
+   "n_dead_words": 0,
+   "n_used_dead_singletons": 0,
+   "n_used_singletons_total": 0,
+   "used_singleton_weight_total": 0.0
+  }
+ ],
+ "original_conservative_seed_records": [
+  {
+   "idx": [
+    0,
+    2,
+    8,
+    10,
+    15,
+    17
+   ],
+   "lb": 7.225806451612903,
+   "lp_upper": 8.0,
+   "status": "stopped-lb>7"
+  },
+  {
+   "idx": [
+    0,
+    1,
+    8,
+    10,
+    15,
+    17
+   ],
+   "lb": 7.0588235294117645,
+   "lp_upper": 8.0,
+   "status": "stopped-lb>7"
+  },
+  {
+   "idx": [
+    0,
+    8,
+    10,
+    15,
+    17,
+    18
+   ],
+   "lb": 7.255813953488372,
+   "lp_upper": 8.0,
+   "status": "stopped-lb>7"
+  },
+  {
+   "idx": [
+    0,
+    2,
+    8,
+    11,
+    18,
+    20
+   ],
+   "lb": 7.058823529411777,
+   "lp_upper": 8.0,
+   "status": "stopped-lb>7"
+  },
+  {
+   "idx": [
+    0,
+    1,
+    8,
+    11,
+    18,
+    20
+   ],
+   "lb": 8.0,
+   "lp_upper": 8.0,
+   "status": "stopped-lb>7"
+  }
+ ],
+ "original_tie_records": [
+  {
+   "idx": [
+    1,
+    5,
+    14,
+    16,
+    20,
+    21
+   ],
+   "lb": 7.000000000000001,
+   "lp_upper": 14.0,
+   "status": "stopped-lb>7",
+   "last_hist": [
+    8,
+    14.0,
+    2.0,
+    true,
+    44
+   ]
+  },
+  {
+   "idx": [
+    1,
+    2,
+    5,
+    8,
+    10,
+    22
+   ],
+   "lb": 7.000000000000001,
+   "lp_upper": 16.333333333333336,
+   "status": "stopped-lb>7",
+   "last_hist": [
+    7,
+    16.333333,
+    2.333333,
+    true,
+    46
+   ]
+  },
+  {
+   "idx": [
+    0,
+    8,
+    22,
+    23,
+    24,
+    25
+   ],
+   "lb": 7.000000000000001,
+   "lp_upper": 10.5,
+   "status": "stopped-lb>7",
+   "last_hist": [
+    48,
+    10.5,
+    1.5,
+    true,
+    89
+   ]
+  }
+ ],
+ "negative_control": {
+  "real2 [0, 2, 8, 11, 18, 20]": [
+   [
+    720,
+    -0.33333333346560967,
+    false
+   ],
+   [
+    191,
+    -0.33333333349669125,
+    false
+   ],
+   [
+    277,
+    -0.33333333370876095,
+    false
+   ],
+   [
+    324,
+    -0.33333333393420594,
+    false
+   ],
+   [
+    89,
+    -0.3333333335152558,
+    false
+   ],
+   [
+    296,
+    -0.33333333343886634,
+    false
+   ]
+  ],
+  "e57 [1, 4, 11, 12, 16, 17]": [
+   [
+    720,
+    -0.33333333334471493,
+    false
+   ],
+   [
+    191,
+    -0.3333333333385292,
+    false
+   ],
+   [
+    277,
+    -0.3333333333391793,
+    false
+   ],
+   [
+    89,
+    -0.33333333336260135,
+    false
+   ],
+   [
+    296,
+    -0.3333333333383174,
+    false
+   ],
+   [
+    728,
+    -0.3333333333461522,
+    false
+   ]
+  ]
+ }
+}

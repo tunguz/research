@@ -1,0 +1,89 @@
+{
+ "claim": "C8 (track B1): exact CEGAR on 5x8 steered-basis model did not converge",
+ "checker_rerun": {
+  "cmd": "check_certificates.py certificates --cores P4=.. P5=.. X4=.. X5=..",
+  "checked": 131,
+  "ok": 131,
+  "X5_ok": 49,
+  "distinct_ray_flagged": [
+   "P5_core004",
+   "P5_core033",
+   "P5_core132",
+   "P5_core135",
+   "P5_core136"
+  ],
+  "log": "check_all.log"
+ },
+ "timeline_from_file_times": {
+  "X5_run": {
+   "log_birth": "20:13:22",
+   "log_last_write": "20:34:03",
+   "secs": 1241,
+   "sat_models_examined": 89,
+   "new_sets": 17,
+   "ended_by": "--time-limit message at 1240 s"
+  },
+  "X5b_run": {
+   "log_birth": "20:34:35",
+   "log_last_write": "21:06:36",
+   "secs": 1921,
+   "last_logged_iteration": 240,
+   "sat_models_examined": ">= 241",
+   "new_sets": 32,
+   "ended_by": "external termination ~19 s after X5_core048 (21:06:17); leaked-semaphore warning, no time-limit message; state 'result' text written afterwards (state mtime 21:06:48)"
+  },
+  "totals": {
+   "secs": 3162,
+   "minutes": 52.7,
+   "sat_models_examined": ">= 330"
+  },
+  "claimed": {
+   "minutes": "about 61",
+   "sat_models": "about 310",
+   "X5b_iterations": "221+"
+  }
+ },
+ "novelty_check": "novelty_check.json: no X5 set contains a relabelled image of any earlier blocked set (82 preloaded + earlier X5); independent brute-force embedder",
+ "independent_realizer": {
+  "script": "indep_realize.py",
+  "sets": "49 X5 + 5 distinct-ray P5 + 2 X4",
+  "starts": {
+   "cond<=676": 6,
+   "cond<=e^10": 3
+  },
+  "realized": 0,
+  "min_resid_cond_le_676": {
+   "X5[47]": 3.23e-06,
+   "X5[18]": 3.81e-06,
+   "P5[132]": 3.86e-06
+  },
+  "positive_controls": "one-edge-deleted subgraphs of X5[6],[17],[30],[40],[48] realized to <= 2.5e-14 at both bounds; X5[0]-e0 (from the non-minimal 20-edge set) not realized, as expected for a non-minimal set",
+  "deep_polish": {
+   "X5[18]@676": "cond pinned at 676, cross-setting raysep 1.6e-9, residual stalls at 4.7e-7",
+   "X5[35]@e^10": "cond pinned at 2.2e4, raysep 2.5e-11, residual stalls at 3.4e-8"
+  },
+  "label": "negative search (numerical), consistent with the exact certificates"
+ },
+ "hand_check": "X5_core018 combinatorial certificate re-derived by hand: valid for any positive definite K, no distinct-ray assumption (independence witnesses come from orthogonality facts)",
+ "not_rerun_here": "resume runs by other audits: C8-coverage resume 527 s (4 new sets, 47 lazy hits validated); earlier C8-stress X5r 600 s (5 new sets); neither reached UNSAT, stuck or realizable",
+ "fresh_replay_of_first_run": {
+  "script": "exact_cegar_replay.py (copy of the current exact_cegar.py; only output paths changed)",
+  "args": "cegar_B8_state.json 5 8 --tag X5replay --cert-tag P5 --lazy-above 40000 --workers 1 --time-limit 330 --preload P4,X4",
+  "header": "preloaded 27 certified cores from other files; 69 lazy / blocked 55 certified saved cores + 0 new certified sets (identical to logs/exact_cegar_X5.log)",
+  "certified_at_iterations": [
+   21,
+   22,
+   25,
+   30
+  ],
+  "original_log_iterations": [
+   21,
+   22,
+   25,
+   30
+  ],
+  "match": "it 22 and it 25 sets are labelled-identical to X5_core001 and X5_core002; it 21 and it 30 give 12- and 9-edge shrunk subsets of the original whole candidates X5_core000 (20 edges) and X5_core003 (21 edges), because the deletion filter was added to exact_cegar.py (mtime 20:34) after the first run; replay it-30 set is a relabelling of X5_core020",
+  "checker": "4/4 OK (check_replay.log)",
+  "result": "time limit, no UNSAT/stuck/realizable"
+ }
+}

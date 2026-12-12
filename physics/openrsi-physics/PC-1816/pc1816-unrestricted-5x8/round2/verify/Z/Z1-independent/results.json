@@ -1,0 +1,213 @@
+{
+ "claim": "Z1",
+ "target": "eis21_24:Z6c_13_o6 (class 161)",
+ "exact_independent": {
+  "config": {
+   "seed": 24,
+   "gen": [
+    1,
+    3
+   ],
+   "elements": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "n_bases": 7,
+   "n_distinct": 7,
+   "orthogonal": true,
+   "sq_norms": [
+    "1",
+    "21"
+   ],
+   "seed_float_match": true,
+   "cfg_eis_match": true,
+   "coincident_rays": []
+  },
+  "pairsW_every_state": {
+   "n_words": 8,
+   "distinct": true,
+   "all_28_pairs_ok": true,
+   "bound": ">= 8 Bob settings at every state"
+  },
+  "pairsI_at_I3": {
+   "n_words": 10,
+   "ok": true,
+   "bound": ">= 10 at G=I/3"
+  },
+  "pointsG": {
+   "n_points": 35,
+   "n_certified_entries": 34,
+   "n_distinct_certified_matrices": 29,
+   "certified_entries_equal_I3": 2,
+   "exact_duplicates": {
+    "dir5-": "dir4-",
+    "dir7-": "dir6-",
+    "mid(lmin,dir5-)": "mid(lmin,dir4-)",
+    "mid(lmin,dir7-)": "mid(lmin,dir6-)",
+    "I/3": "lmin"
+   },
+   "min_bound": 10,
+   "eig_range_certified_points": [
+    0.2799074208013887,
+    0.36298334067518706
+   ]
+  },
+  "class161_members_exactly_monomially_equivalent": {
+   "eis21_24:Z6c_13_o6": true,
+   "eis21_24:Z6c_14_o6": true,
+   "eis21_24:Z6c_23_o6": true,
+   "eis21_24:Z6c_25_o6": true,
+   "eis21_24:Z6c_31_o6": true,
+   "eis21_24:Z6c_32_o6": true
+  },
+  "W_membership_exact": {
+   "lmin": true,
+   "dir0+": true,
+   "dir0-": true,
+   "dir1+": true,
+   "dir1-": true,
+   "dir2+": true,
+   "dir2-": true,
+   "dir3+": true,
+   "dir3-": true,
+   "dir4+": true,
+   "dir4-": true,
+   "dir5+": true,
+   "dir6+": true,
+   "dir6-": true,
+   "dir7+": true,
+   "centroid": true,
+   "mid(lmin,dir0+)": true,
+   "mid(lmin,dir0-)": true,
+   "mid(lmin,dir1+)": true,
+   "mid(lmin,dir1-)": true,
+   "mid(lmin,dir2+)": true,
+   "mid(lmin,dir2-)": true,
+   "mid(lmin,dir3+)": true,
+   "mid(lmin,dir3-)": true,
+   "mid(lmin,dir4+)": true,
+   "mid(lmin,dir4-)": true,
+   "mid(lmin,dir5+)": true,
+   "mid(lmin,dir6+)": true,
+   "mid(lmin,dir6-)": true,
+   "mid(lmin,dir7+)": true
+  },
+  "W_membership_note": "duplicates dir5-,dir7-,mid(lmin,dir5-),mid(lmin,dir7-),I/3 are exactly equal to dir4-,dir6-,mid(lmin,dir4-),mid(lmin,dir6-),lmin; rounding certificates (wexact.py) + explicit singular face decompositions (i3_boundary.py, face_check.py) for the alternating words 0202020,0020202,2202020,2020202",
+  "I3_boundary_words": {
+   "0202020": {
+    "rays_used": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "perp_ok": true,
+    "sum_equals_I3": true,
+    "ok": true
+   },
+   "0020202": {
+    "rays_used": [
+     0,
+     1,
+     3,
+     5
+    ],
+    "perp_ok": true,
+    "sum_equals_I3": true,
+    "ok": true
+   },
+   "2202020": {
+    "rays_used": [
+     0,
+     1,
+     3,
+     5
+    ],
+    "perp_ok": true,
+    "sum_equals_I3": true,
+    "ok": true
+   },
+   "2020202": {
+    "rays_used": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "perp_ok": true,
+    "sum_equals_I3": true,
+    "ok": true
+   }
+  }
+ },
+ "numerical": {
+  "wcheck_min_margin_per_point": {
+   "dir7+": -4.4407128496272275e-12,
+   "lmin": -2.418087359130261e-13,
+   "dir0+": 3.4568510475575545e-07,
+   "dir0-": 3.478880843238627e-07,
+   "dir1+": 1.2088445630550488e-06,
+   "dir1-": 1.2088445629465003e-06,
+   "dir2+": 1.2024707853444439e-05,
+   "dir2-": 1.2024707853104025e-05,
+   "dir3+": 3.2742458332106574e-05,
+   "dir3-": 3.274245833571302e-05,
+   "dir4+": -1.7078798832498154e-11,
+   "dir4-": -1.7077437347424686e-11,
+   "dir5+": -1.708484984148684e-11,
+   "dir5-": -1.7077437347424686e-11,
+   "dir6+": -1.9613101556264518e-12,
+   "dir6-": 2.804239092767169e-09,
+   "dir7-": 2.804239092767169e-09,
+   "centroid": 0.0015029523582761834,
+   "mid(lmin,dir0+)": 2.9730710502890608e-06,
+   "mid(lmin,dir0-)": 2.9727846653057703e-06,
+   "mid(lmin,dir1+)": 1.035445996946063e-05,
+   "mid(lmin,dir1-)": 1.035445996768341e-05,
+   "mid(lmin,dir2+)": 0.00010639247374950388,
+   "mid(lmin,dir2-)": 0.00010639247374948165,
+   "mid(lmin,dir3+)": 0.00028119575731052086,
+   "mid(lmin,dir3-)": 0.00028119575731052,
+   "mid(lmin,dir4+)": -9.642472149976741e-12,
+   "mid(lmin,dir4-)": -9.64232684274588e-12,
+   "mid(lmin,dir5+)": -9.642341506012863e-12,
+   "mid(lmin,dir5-)": -9.64232684274588e-12,
+   "mid(lmin,dir6+)": -1.949544666557445e-12,
+   "mid(lmin,dir6-)": -2.4777095773378355e-12,
+   "mid(lmin,dir7+)": -2.5635023649764914e-12,
+   "mid(lmin,dir7-)": -2.4777095773378355e-12,
+   "I/3": -2.418087359130261e-13
+  },
+  "note": "max-margin SOCP (own Clarabel formulation), SCS cross-check on 5 lowest words per point; 12 distinct points (incl. I/3) have |s*|<=2e-11 (boundary of W), the rest s*>=2.8e-9"
+ },
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "issues": [
+   "34 certified point entries are only 29 distinct matrices (5 exact duplicates incl. I/3 listed twice as lmin and I/3)",
+   "eigenvalue range of the certified points is 0.2799-0.3630, not 0.278-0.361"
+  ]
+ }
+}

@@ -1,0 +1,1380 @@
+{
+ "claim": "M1/C1: steered-basis model without distinct-ray assumption: no 3- or 4-setting pseudo-telepathy game for any number of Bob settings",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "independent_encoding": {
+  "script": "my_enc.py (written from scratch; own derivation of every rule; B = infinity coverage: word excluded iff it contains a cross edge or is T3-excluded by a disjoint triangle)",
+  "P3_no_symmetry_breaking": {
+   "P": 3,
+   "nrand": -1,
+   "solver": "cadical195",
+   "sections": {
+    "rule2": 18,
+    "c4": 108,
+    "set": 9,
+    "pos": 1764,
+    "trans": 18648,
+    "chain": 9324,
+    "chaineig": 1512,
+    "eigR": 3024,
+    "eigP": 3528,
+    "pole": 378,
+    "perp": 36153,
+    "tdef": 1296,
+    "cover": 27
+   },
+   "semantic_clauses": 75708,
+   "generators": [
+    [
+     [
+      1,
+      0,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ]
+    ]
+   ],
+   "group_elements": 0,
+   "invariance_failures": 0,
+   "lex_clauses": 0,
+   "vars": 729,
+   "result": "UNSAT",
+   "solve_seconds": 0.14
+  },
+  "P3_lex": {
+   "P": 3,
+   "nrand": 100,
+   "solver": "cadical195",
+   "sections": {
+    "rule2": 18,
+    "c4": 108,
+    "set": 9,
+    "pos": 1764,
+    "trans": 18648,
+    "chain": 9324,
+    "chaineig": 1512,
+    "eigR": 3024,
+    "eigP": 3528,
+    "pole": 378,
+    "perp": 36153,
+    "tdef": 1296,
+    "cover": 27
+   },
+   "semantic_clauses": 75708,
+   "group_elements": 120,
+   "invariance_failures": 0,
+   "lex_clauses": 8966,
+   "vars": 3849,
+   "result": "UNSAT",
+   "solve_seconds": 0.03
+  },
+  "P4_lex_343_group_elements": {
+   "P": 4,
+   "nrand": 300,
+   "solver": "cadical195",
+   "sections": {
+    "rule2": 36,
+    "c4": 621,
+    "set": 12,
+    "pos": 3234,
+    "trans": 48840,
+    "chain": 24420,
+    "chaineig": 2772,
+    "eigR": 5544,
+    "eigP": 6468,
+    "pole": 720,
+    "perp": 135135,
+    "tdef": 15552,
+    "cover": 81
+   },
+   "semantic_clauses": 242868,
+   "generators": [
+    [
+     [
+      1,
+      0,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      3,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ]
+    ]
+   ],
+   "group_elements": 343,
+   "invariance_failures": 0,
+   "lex_clauses": 52898,
+   "vars": 21707,
+   "result": "UNSAT",
+   "solve_seconds": 8.35
+  },
+  "P4_no_symmetry_breaking": {
+   "result": "UNSAT",
+   "solve_seconds": 1381.4,
+   "semantic_clauses": 242868,
+   "lex_clauses": 0,
+   "solver": "cadical195"
+  },
+  "P4_no_symmetry_breaking_note": "CaDiCaL 1.9.5 via pysat, UNSAT after 1381 s with NO symmetry breaking; no DRAT proof was logged for this run (time budget); glucose4 and lingeling symmetry-free attempts were stopped unfinished",
+  "P3_sameset_extension_no_symmetry_breaking": {
+   "P": 3,
+   "nrand": -1,
+   "solver": "cadical195",
+   "sections": {
+    "rule2": 18,
+    "c4": 108,
+    "set": 9,
+    "pos": 1764,
+    "trans": 18648,
+    "chain": 9324,
+    "chaineig": 1512,
+    "eigR": 3024,
+    "eigP": 3528,
+    "pole": 378,
+    "perp": 36153,
+    "tdef": 3240,
+    "cover": 27
+   },
+   "semantic_clauses": 77652,
+   "generators": [
+    [
+     [
+      1,
+      0,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ]
+    ]
+   ],
+   "group_elements": 0,
+   "invariance_failures": 0,
+   "lex_clauses": 0,
+   "vars": 1053,
+   "result": "UNSAT",
+   "solve_seconds": 0.47
+  },
+  "P4_sameset_extension_lex": {
+   "P": 4,
+   "nrand": 300,
+   "solver": "cadical195",
+   "sections": {
+    "rule2": 36,
+    "c4": 621,
+    "set": 12,
+    "pos": 3234,
+    "trans": 48840,
+    "chain": 24420,
+    "chaineig": 2772,
+    "eigR": 5544,
+    "eigP": 6468,
+    "pole": 720,
+    "perp": 135135,
+    "tdef": 27216,
+    "cover": 81
+   },
+   "semantic_clauses": 254532,
+   "generators": [
+    [
+     [
+      1,
+      0,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      2,
+      1,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      3,
+      2
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ],
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       2,
+       1
+      ]
+     ]
+    ]
+   ],
+   "group_elements": 343,
+   "invariance_failures": 0,
+   "lex_clauses": 52898,
+   "vars": 23651,
+   "result": "UNSAT",
+   "solve_seconds": 21.94
+  },
+  "other_solvers": {
+   "P3": {
+    "glucose4": {
+     "result": "UNSAT",
+     "seconds": 0.02
+    },
+    "maplechrono": {
+     "result": "UNSAT",
+     "seconds": 0.02
+    },
+    "cadical195": {
+     "result": "UNSAT",
+     "seconds": 0.03,
+     "proof_lines": 1399
+    }
+   },
+   "P4": {
+    "cadical195": {
+     "result": "UNSAT",
+     "seconds": 8.34,
+     "proof_lines": 1653543
+    }
+   }
+  },
+  "lex_encoder_bruteforce_test": "passed (3000 random cases, all assignments)",
+  "invariance": "all non-lex clauses invariant under the 11 (P=4) / 8 (P=3) generators of the relabelling group (0 failures); every lex group element is a product of these"
+ },
+ "proof_checks_own_checker_myrup_c": {
+  "note": "myrup.c: forward RUP checker written from scratch (deletions ignored, sound); negative control (half the CNF dropped) rejected with 501 failing lemmas",
+  "mine_P3_lex": "VERIFIED (770 lemmas)",
+  "mine_P3_nolex": "VERIFIED (40,884 lemmas)",
+  "mine_P3_sameset_nolex": "VERIFIED (44,598 lemmas)",
+  "mine_P4_lex": "VERIFIED (717,934 lemmas, 1,653,543 proof lines)",
+  "mine_P4_sameset_lex": "VERIFIED (760,812 lemmas)",
+  "track_P4Ball_coinc_M1": "VERIFIED: top-level conflict after lemma 653,958 (matches track), 1,416,833 DRAT lines",
+  "track_P3Ball_coinc_M1": "VERIFIED: conflict after lemma 26,945 (matches track)",
+  "track_P4B11_coinc_M1": "VERIFIED: conflict after lemma 640,438"
+ },
+ "track_lex_premise_independent": {
+  "P4": {
+   "cnf": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P4Ball_coinc_M1.cnf.gz",
+   "nonlex_clauses": 338814,
+   "lex_clauses": 1145,
+   "generators": 11,
+   "noninvariant_per_generator": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "missing_image_keys": 0,
+   "lex_section_equals_expected": true,
+   "lex_aux_used_outside_lex": 0
+  },
+  "P3": {
+   "cnf": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_coinc_M1.cnf.gz",
+   "nonlex_clauses": 101673,
+   "lex_clauses": 464,
+   "generators": 8,
+   "noninvariant_per_generator": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "missing_image_keys": 0,
+   "lex_section_equals_expected": true,
+   "lex_aux_used_outside_lex": 0
+  }
+ },
+ "exact_soundness_tests": {
+  "description": "exact rational (real) and Gaussian-rational (complex, Hermitian K) structured realizations; every non-lex, non-coverage clause evaluated on the semantic assignment; a violation would show unsoundness",
+  "real": {
+   "sound_track_P3.json": {
+    "N": 30,
+    "n_failures": 0,
+    "skipped": {
+     "coverage": 810
+    }
+   },
+   "sound_track_P4.json": {
+    "N": 60,
+    "n_failures": 0,
+    "skipped": {
+     "coverage": 4860
+    }
+   },
+   "sound_mine_P3.json": {
+    "N": 40,
+    "n_failures": 0,
+    "skipped": {
+     "coverage": 1080
+    }
+   },
+   "sound_mine_P4.json": {
+    "N": 60,
+    "n_failures": 0,
+    "skipped": {
+     "coverage": 4860
+    }
+   }
+  },
+  "complex": {
+   "soundC_track_P3.json": {
+    "N": 80,
+    "n_failures": 0,
+    "skipped": {
+     "coverage": 2160
+    }
+   },
+   "soundC_track_P4.json": {
+    "N": 120,
+    "n_failures": 0,
+    "skipped": {
+     "coverage": 9720
+    }
+   },
+   "soundC_mine_P4.json": {
+    "N": 120,
+    "n_failures": 0,
+    "skipped": {
+     "coverage": 9720
+    }
+   }
+  }
+ },
+ "sanity": {
+  "P3_no_closure": {
+   "result": "SAT",
+   "n_true_edges_or_R": 17
+  },
+  "P4_no_closure": {
+   "result": "SAT",
+   "n_true_edges_or_R": 35
+  },
+  "coverage_vs_direct_P3_sameset0": {
+   "agree": 150,
+   "total": 150,
+   "covered_instances": 35
+  },
+  "coverage_vs_direct_P4_sameset0": {
+   "agree": 60,
+   "total": 60,
+   "covered_instances": 28
+  },
+  "coverage_vs_direct_P3_sameset1": {
+   "agree": 150,
+   "total": 150,
+   "covered_instances": 58
+  },
+  "coverage_vs_direct_P4_sameset1": {
+   "agree": 60,
+   "total": 60,
+   "covered_instances": 33
+  }
+ },
+ "sanity_note": "without the closure (rule2 + C4prime + coverage only) my formula is SAT for P=3 and P=4, so the metric-power closure does the work; my coverage clauses agree with a direct brute-force T1/T2/T3 exclusion rule on all random edge sets tested",
+ "symmetry_free_P4": "result UNSAT 1381.4",
+ "labels": {
+  "P3 result": "exact (independent encoding, no symmetry breaking, proof checked by own checker)",
+  "P4 result": "exact (independent encoding + own lex-leader with verified invariance, proof checked by own checker; confirmed by glucose4 and maplechrono); additionally UNSAT with no symmetry breaking at all (CaDiCaL, 1381 s, proof not logged); track proofs re-verified by own checker; track lex premises re-verified by own code",
+  "soundness tests": "numerical-style sampling evidence in exact arithmetic (finite sample of realizations); rule soundness itself by hand derivation"
+ },
+ "scope_notes": [
+  "With all Bob settings available (B=174/63) T1(u) is available for every u, so the coincidence-induced extra exclusions add nothing: coverage reduces to \"word contains a cross edge, or is T3-excluded\".",
+  "Extension (own encoding): counting same-setting orthogonality as well (T2/T3 bases with same-setting orthogonal pairs, T3 neighbours in the same setting) the formula stays UNSAT (P3 lex-free, P4 with lex), so that caveat is not needed for steered-basis Bob settings.",
+  "Not covered (as stated in the claim): Bob vectors on special lines, general Bob POVMs, coincidental incidences (rays in span of a T2 pair), Alice POVMs."
+ ]
+}

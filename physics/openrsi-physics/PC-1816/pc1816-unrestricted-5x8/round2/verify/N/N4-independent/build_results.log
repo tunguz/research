@@ -1,0 +1,284 @@
+{
+ "verifier": "N4-independent",
+ "claim": "N4",
+ "labels": "exact = exact arithmetic (Fractions over Q(sqrt3)(i)); numerical = CVXPY SDP (Clarabel/SCS) or LP",
+ "exact_certificate_recheck": {
+  "label": "exact",
+  "checker": "exact_check.py (own code: single field Q(sqrt3)(i), canonicalised rays, PSD-on-a^perp via all principal minors of P H P, P = |a|^2 I - a a^dag)",
+  "library_crosscheck_vs_round_one_float_library": {
+   "e57": [
+    57,
+    22
+   ],
+   "real2": [
+    49,
+    26
+   ],
+   "gauss2": [
+    151,
+    75
+   ],
+   "u12": [
+    183,
+    67
+   ]
+  },
+  "n_checked": 4870,
+  "n_ok": 4870,
+  "time_s": 81.05711197853088
+ },
+ "set_identities_from_round_one_files": "...",
+ "counterexample_dead_at_I_but_W_nonempty": {
+  "config": [
+   "e57",
+   [
+    1,
+    4,
+    11,
+    12,
+    16,
+    17
+   ]
+  ],
+  "round_one_status": "dead at G = I: 8 unexcludable words, exact Q(omega) certificates by round-one skeptic C2/C8-logic (attack/verify/C2/C8-logic/out/dead_cert_qw_e57_1-4-11-12-16-17.json); listed by C2 among the 314 orbits with bound > 7 (cg lb 12.5); not in C2 dead_list.txt",
+  "dead_at_I_exact_recheck_here": {
+   "n_words_tested": 729,
+   "n_dead_words_exact": 8,
+   "words": [
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     2,
+     0,
+     0,
+     2,
+     2
+    ],
+    [
+     1,
+     2,
+     2,
+     0,
+     2,
+     2
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     2,
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     2,
+     2,
+     1,
+     2
+    ]
+   ]
+  },
+  "W_nonempty_numerical_here": {
+   "max_lambda_min_over_W": 0.2435193481335696,
+   "max_lambda_min_status": "optimal",
+   "points": [
+    {
+     "diag": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "status": "optimal_inaccurate",
+     "max_resid": 0.03990333232206977
+    },
+    {
+     "diag": [
+      0.2435243524352435,
+      0.3782378237823782,
+      0.3782378237823782
+     ],
+     "status": "optimal_inaccurate",
+     "max_resid": 2.018277943613896e-06
+    },
+    {
+     "diag": [
+      0.235,
+      0.3825,
+      0.3825
+     ],
+     "status": "optimal",
+     "max_resid": 8.49029586386924e-08
+    },
+    {
+     "diag": [
+      0.225,
+      0.3875,
+      0.3875
+     ],
+     "status": "optimal",
+     "max_resid": 3.7892314056817653e-08
+    },
+    {
+     "diag": [
+      0.2,
+      0.4,
+      0.4
+     ],
+     "status": "optimal_inaccurate",
+     "max_resid": 0.019157286960125926
+    }
+   ]
+  },
+  "in_track_N_wcerts": false
+ },
+ "W_shape_numerical": {
+  "wshape_e57_0-1-10-12-14_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.3333333336537729,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 3.4039610928916807e-09,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-1-10-12-14_SCS_eps1e-6.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    1,
+    10,
+    12,
+    14
+   ],
+   "solver": "SCS",
+   "max_lambda_min": 0.3333332730517709,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 1.6403515918829926e-07,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-10-11-12-13_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.33333333329875675,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 1.0450097332016127e-08,
+   "statuses": [
+    "optimal",
+    "optimal_inaccurate"
+   ]
+  },
+  "wshape_e57_0-10-11-12-13_SCS_eps1e-6.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   "solver": "SCS",
+   "max_lambda_min": 0.3333333333921062,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 3.8892340562235555e-06,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-10-11-12-14_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.33333333257709263,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 2.1992835600521985e-08,
+   "statuses": [
+    "optimal",
+    "optimal_inaccurate"
+   ]
+  },
+  "wshape_e57_0-10-11-12-14_SCS_eps1e-6.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   "solver": "SCS",
+   "max_lambda_min": 0.3333333306600389,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_gellmann_directions": 1.307426745867271e-07,
+   "statuses": [
+    "optimal"
+   ]
+  },
+  "wshape_e57_0-10-11-12-16_CLARABEL.json": {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16
+   ],
+   "solver": "CLARABEL",
+   "max_lambda_min": 0.3333333295616596,
+   "max_lambda_min_status": "optimal",
+   "max_support_over_16_g

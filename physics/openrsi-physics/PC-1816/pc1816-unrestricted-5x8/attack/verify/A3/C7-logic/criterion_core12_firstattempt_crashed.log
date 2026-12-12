@@ -1,0 +1,17 @@
+E {'n_points': 142691, 'max_L_over_R': 0.4999992093316945}
+A {'n_spectra': 150, 'starts_each': 30, 'max_rel_diff_bruteforce_vs_formula': np.float64(5.416907587480342e-15), 'examples': [([0.1251956293656332, 0.007532320437198886, 0.0054098818344700894], np.float64(0.10143734712610196), np.float64(0.10143734712610267)), ([0.4063047669599395, 0.05614023763066577, 0.03718658119364729], np.float64(0.057812754835945133), np.float64(0.05781275483594554)), ([0.05138416076711666, 0.011867245390971611, 0.005934633319390576], np.float64(0.07998618614732213), np.float64(0.07998618614732257))]} 18.371514081954956
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A3/C7-logic/criterion_core12.py", line 216, in <module>
+    out['B_complex_realizability_vs_criterion'] = check_B(rng)
+                                                  ~~~~~~~^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A3/C7-logic/criterion_core12.py", line 124, in check_B
+    c = min_abs_f_minus_1(1 / sig, rng)
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/A3/C7-logic/criterion_core12.py", line 105, in min_abs_f_minus_1
+    r = least_squares(lambda y: (lambda v: np.array([v.real - 1, v.imag]))(f_cplx(y, kap)), y0,
+                      method='lm', xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=3000)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/_lib/_util.py", line 662, in inner
+    return func(*args, **kwargs)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/scipy/optimize/_lsq/least_squares.py", line 952, in least_squares
+    raise ValueError("Method 'lm' doesn't work when the number of "
+                     "residuals is less than the number of variables.")
+ValueError: Method 'lm' doesn't work when the number of residuals is less than the number of variables.

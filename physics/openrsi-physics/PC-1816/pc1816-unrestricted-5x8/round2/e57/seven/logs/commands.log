@@ -1,0 +1,41 @@
+# Track E2 command log (run from this folder; PY = scratchpad venv python; OMP/OPENBLAS/VECLIB threads = 1)
+PY scan_gauss2_boundary.py 3                                   # gauss2 orbits at LP 12.5 left out of the near list (6 found)
+PY dead_scan.py results/jobs_seven_all.json results/dead7.jsonl 2              # dead words, all 644 seven-orbits
+PY exact_certs.py results/dead7.jsonl results/dead7_exact.jsonl 2               # exact Q(w) certificates (501/501)
+PY -B verify_dead_exact_copy.py results/dead7_exact.jsonl                     # independent exact check (copy of round-one skeptic verifier) 501/501
+PY dead_scan.py results/jobs_gauss2_boundary.json results/gauss2_dead.jsonl 1
+PY exact_certs.py results/gauss2_dead.jsonl results/gauss2_exact.jsonl 1        # exact Q(i) certificates (6/6)
+PY -B verify_dead_exact_copy.py results/gauss2_exact.jsonl                    # 6/6 (output renamed verify_dead_exact_copy_out_gauss2.json)
+PY lb7.py results/jobs_alive_new.json results/lb7_pass1.jsonl --thr 6 --procs 2 --tl 300 --usizes 300,700,1400,0 --budget 4000
+PY wset7.py results/jobs_alive_all.json results/wset7.jsonl 2                  # W extents, 143 alive orbits
+PY reexam.py results/jobs_reexam.json results/reexam.jsonl --tl 600 --budget 200000 --procs 1
+PY clique_lb.py results/jobs_alive_all.json results/clique7.jsonl 2 7 300       # exact 7-cliques (130/143)
+PY reexam.py results/jobs_clique_retry.json results/reexam_r1alive.jsonl --tl 600 --budget 200000 --procs 3
+PY clique_lb.py results/jobs_clique_retry.json results/clique7_retry.jsonl 3 7 300   # remaining 13/13
+PY -B verify_cliques.py results/clique7.jsonl 7 ; PY -B verify_cliques.py results/clique7_retry.jsonl 7
+PY -B negctrl_cliques.py                                                      # 70 mutants, 0 accepted
+PY check_orbits.py                                                            # 644 reps = all orbits of 7-subsets (Burnside 644)
+PY wset7_strict.py results/jobs_w_strict.json results/wset7_strict.jsonl       # stricter tolerance for the two 1e-5 cases
+PY clique_anystate.py results/clique7.jsonl,results/clique7_retry.jsonl results/clique_anystate.jsonl 3
+PY clique_anystate2.py results/clique_anystate2_sample.jsonl results/jobs_anystate2_sample.json 4 30 150
+PY -B summarize.py                                                            # results.json, results/orbits7.jsonl, results/gauss2_boundary.jsonl
+# lb_hard.py (killed by me) and lb_hard2.py (ended after 1 iteration: closed-set pricing found no feasible closed set within 200k nodes,
+#   so the loop stopped with status 'no-column'; weak bounds 3.13/3.22 in results/lb7_pass2.jsonl) on the two all-unimodular orbits;
+#   superseded by the exact 7-cliques.
+# probe_points.py was started (4 procs, 60 s cap per point) and stopped by me after ~2 min: without the G = I projective seed columns the first pricing rounds at G* were too slow (bounds ~1.04 after 2 iterations); 2 partial records kept in results/probe_points.jsonl; not used for any claim.
+PY anystate_certs.py results/anystate_certs.jsonl 3                           # exact any-state pair certificates, 27 persisting cliques
+PY -B verify_anystate.py results/anystate_certs.jsonl                         # 27/27
+PY clique_anystate4.py results/clique_anystate4.jsonl results/jobs_anystate2.json 4 16 300          # big G=I clique -> 7-subclique incompatible on W_S (25 hits)
+PY anystate_certs.py results/anystate_certs2.jsonl 4 results/clique_anystate4.jsonl                # exact certificates for the 25
+PY -B verify_anystate.py results/anystate_certs2.jsonl                        # 25/25
+PY -B negctrl_anystate.py                                                     # 60 mutants, 0 accepted
+PY clique_anystate4.py results/clique_anystate4b.jsonl results/jobs_anystate4b.json 4 20 450 97    # second round (new seed, larger pool) on the remaining 91
+PY anystate_certs.py results/anystate_certs3.jsonl 4 results/clique_anystate4b.jsonl ; PY -B verify_anystate.py results/anystate_certs3.jsonl
+PY -B summarize.py
+PY clique_extend.py results/clique_extend.jsonl results/jobs_extend.json 4 60          # extend best W-clique to 7 (38 hits of 86)
+PY anystate_certs.py results/anystate_certs5.jsonl 2 results/clique_extend.jsonl ; PY -B verify_anystate.py results/anystate_certs5.jsonl   # 36/38
+PY anystate_certs_fine.py results/anystate_certs4.jsonl results/clique_anystate4b.jsonl 1,2,10,11,13,16,19   # finer rounding (margin 4.8e-5)
+PY anystate_certs_fine.py results/anystate_certs6.jsonl results/clique_extend.jsonl 1,4,10,12,14,17,21 ; ... 1,10,11,13,16,18,20  # 2/2
+PY clique_greedyW.py results/clique_greedyW.jsonl results/jobs_greedyW.json 3 8 120 150  # STOPPED by me after 15 of 48 (best k_on_W 2-4, no hit)
+PY clique_swap.py results/clique_swap.jsonl results/jobs_swap.json 4 700 150            # one-swap local search on the 48 still open
+PY anystate_certs.py results/anystate_certs7.jsonl 2 results/clique_swap.jsonl ; PY -B verify_anystate.py results/anystate_certs7.jsonl

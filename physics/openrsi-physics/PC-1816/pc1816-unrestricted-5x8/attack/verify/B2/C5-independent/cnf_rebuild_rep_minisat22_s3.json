@@ -1,0 +1,69 @@
+{
+ "run": "rep_minisat22_s3",
+ "cores": 35,
+ "images_per_core": [
+  2592,
+  5184,
+  3888,
+  5184,
+  648,
+  3888,
+  7776,
+  3888,
+  31104,
+  31104,
+  3888,
+  324,
+  31104,
+  7776,
+  7776,
+  3888,
+  15552,
+  1944,
+  15552,
+  1944,
+  31104,
+  15552,
+  31104,
+  15552,
+  15552,
+  15552,
+  15552,
+  15552,
+  31104,
+  31104,
+  31104,
+  31104,
+  15552,
+  15552,
+  7776
+ ],
+ "image_clauses": 503820,
+ "base_clauses": 16362,
+ "lex_clauses": 1145,
+ "mine_total": 521327,
+ "archived_total": 521327,
+ "archived_header": [
+  "p",
+  "cnf",
+  "5554",
+  "521327"
+ ],
+ "multiset_equal": true,
+ "only_in_archived": 0,
+ "only_in_mine": 0,
+ "max_var_mine": 5554,
+ "build_seconds": 4.5,
+ "solves": [
+  {
+   "solver": "glucose3",
+   "result": "UNSAT",
+   "seconds": 4.0
+  },
+  {
+   "solver": "maplecm",
+   "result": "UNSAT",
+   "seconds": 83.6
+  }
+ ]
+}

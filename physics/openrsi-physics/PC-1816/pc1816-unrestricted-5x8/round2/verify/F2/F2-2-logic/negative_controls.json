@@ -1,0 +1,42 @@
+[
+ {
+  "control": "minus_identity",
+  "verify_cuts_rc": 1,
+  "verify_cuts_out": "AssertionError: cut not PSD on a plane of its word",
+  "indep_rc": 0,
+  "indep_failures": 2028,
+  "indep_cuts_ok": 0
+ },
+ {
+  "control": "structured_h33_minus1",
+  "verify_cuts_rc": 1,
+  "verify_cuts_out": "AssertionError: cut not PSD on a plane of its word",
+  "indep_rc": 0,
+  "indep_failures": 6,
+  "indep_cuts_ok": 551
+ },
+ {
+  "control": "drop_structured_minus1",
+  "verify_cuts_rc": 0,
+  "verify_cuts_out": "{\"verdict\": \"OK\", \"cuts_checked\": 551, \"structured_cuts_present\": {\"(-1, 0, 1)\": [\"(0, -1)\", \"(1, 1)\"], \"(0, -1, 1)\": [\"(-1, 0)\", \"(0, -1)\", \"(1, 1)\"]}, \"lemma_G33_minus_Gii_ge_abs_G12\": false}",
+  "indep_rc": 0,
+  "indep_failures": 0,
+  "indep_cuts_ok": 551
+ },
+ {
+  "control": "structured_wrong_word",
+  "verify_cuts_rc": 1,
+  "verify_cuts_out": "AssertionError: cut not PSD on a plane of its word",
+  "indep_rc": 0,
+  "indep_failures": 1,
+  "indep_cuts_ok": 551
+ },
+ {
+  "control": "structured_conj_phase",
+  "verify_cuts_rc": 1,
+  "verify_cuts_out": "AssertionError: cut not PSD on a plane of its word",
+  "indep_rc": 0,
+  "indep_failures": 6,
+  "indep_cuts_ok": 551
+ }
+]

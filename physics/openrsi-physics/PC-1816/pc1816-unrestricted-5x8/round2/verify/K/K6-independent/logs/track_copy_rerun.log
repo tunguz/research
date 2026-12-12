@@ -1,0 +1,42 @@
+OK  P1_overlap_identity |c(n)^dag w|^2 = (|w|^2 + n.b(w))/2 with b(w) the Bloch vector of w
+OK  P1_eDe e(n)^dag D e(n) = (S + Delta n_z)/2
+OK  P2_archimedes area{a<=n.h<=b} = 2 pi (b-a), -1<=a<=b<=1
+OK  P3_layer_cake int_0^{A kappa/2pi} (A - 2 pi s/kappa) ds = kappa A^2/(4 pi)
+OK  P3_bottom_hemisphere int over {0<=n_z<=A/2pi} of n_z dA = A^2/(4pi)
+OK  P3_bottom_sphere int over {n_z<=-1+A/2pi} of n_z dA = A^2/(4pi) - A
+OK  P4_budget_identity sum p_j d_j = (2c-1) sum p_j + 2c sum q_j - n.(sum p_j h_j)
+OK  P4_c_half c = 1/2: budget = s3
+OK  P4_c_asymH c = 1 - S/(2T): budget = 2 s3
+OK  P4_c_asymF c = 1 - s2/T: budget + Delta = 2(s1-s2+s3)
+OK  P4_auto_thresholds Alice thresholds S/(2T) (hemisphere) and s2/T (sphere) are exactly 1 - (Bob threshold)
+OK  P5_two_theta 2 theta(n) = (S + 2 s3 - Delta n_z)/T
+OK  P5_budget_at_s3p_eq_s3 budget with s3p = s3 equals 2 s3 - 2 Delta n_z (and is increasing in s3p since 2 theta > 0)
+OK  P5_alpha_beta_split d_j(n) = alpha_j - n.(h_j + beta_j z), beta_j = Delta (1+t_j)/T >= 0
+OK  P5_kappa_ineq |h + beta z|^2 - (1 + beta h_z)^2 = beta^2 (1 - h_z^2) >= 0 for |h| = 1
+OK  P5_Q_simplification Q = S + 2Delta - Delta(s3-Delta)/T = 2 s1 (2 s1 + s3)/T
+OK  P5_Q_ge_S_plus_Delta Q - (S + Delta) = Delta (S+Delta)/T >= 0
+OK  P6_bound_symH bad-set measure bound symH = s3/s1
+OK  P6_bound_asymH bad-set measure bound asymH = 2*s3/s1
+OK  P6_bound_symF bad-set measure bound symF = (s1 - s2 + s3)/(2*s1)
+OK  P6_bound_asymF bad-set measure bound asymF = (s1 - s2 + s3)/s1
+OK  P6_bound_pdF bad-set measure bound pdF = (s1 - s2 + s3)*(s1 + s2 + s3)/(s1*(2*s1 + s3))
+OK  P6_bound_pdH bad-set measure bound pdH = 2*s3*(s1 + s2 + s3)/(s1*(2*s1 + s3))
+OK  P6_symH_to_constant1 m * s3/s1 < 1  <=>  s1 > m s3 (union over all m inputs)
+OK  P7_E_resolves_D E = {(sqrt(s1/2),0,+-sqrt(s3/2)), (0,sqrt(s2),0)} resolves D
+OK  P7_E_good_sets row 1,2 good iff n_z > s3/s1; row 3 good iff n_z < 0 -> bad set in H is {0 <= n_z <= s3/s1}, measure s3/s1 = bound symH
+OK  P7_Ep_resolves_D E' = {(sqrt(s),0,0), (0,sqrt(s/2),+-sqrt(s3/2))} resolves diag(s,s,s3)
+OK  P7_Ep_bad_set E' at s1=s2=s: bad set {bot <= n_z <= top}, full-sphere measure s3/s = bound asymF (sharp)
+OK  P7_Ep_band_inside band lies inside [-1,1] when s3/s <= (sqrt5-1)/2 (checked at s3/s = 1/2)
+OK  P8_two_vector sqrt(cd) > sqrt((1-c)(1-d))  <=>  c + d > 1; |x^dag y| >= |x.e||e.y| - |x_perp||y_perp|
+OK  P9_min_iB (i) + (B'): s3/s1 >= 1/(2k)
+OK  P9_K1_monotone dF/dDelta = k - (2+y)/(2-Delta+y)^2 >= k - 5/8 > 0 for 0 <= Delta <= y <= 1/2
+OK  P9_min_iK1 (i) + (K1): s3/s1 > 2/(4k-1)
+{'shape': '5x8', 'm': 13, 'k': 5, 'old_2m': '1/26', 'constant1': '1/13', 'i_plus_B': '1/10', 'i_plus_K1': '2/19', 'i_plus_K1_float': 0.10526315789473684, 'g3_over_g1_min': '4/361'}
+{'shape': '6x7', 'm': 13, 'k': 6, 'old_2m': '1/26', 'constant1': '1/13', 'i_plus_B': '1/12', 'i_plus_K1': '2/23', 'i_plus_K1_float': 0.08695652173913043, 'g3_over_g1_min': '4/529'}
+{'shape': '7x6', 'm': 13, 'k': 6, 'old_2m': '1/26', 'constant1': '1/13', 'i_plus_B': '1/12', 'i_plus_K1': '2/23', 'i_plus_K1_float': 0.08695652173913043, 'g3_over_g1_min': '4/529'}
+{'shape': '4x11', 'm': 15, 'k': 4, 'old_2m': '1/30', 'constant1': '1/15', 'i_plus_B': '1/8', 'i_plus_K1': '2/15', 'i_plus_K1_float': 0.13333333333333333, 'g3_over_g1_min': '4/225'}
+{'shape': '4x10', 'm': 14, 'k': 4, 'old_2m': '1/28', 'constant1': '1/14', 'i_plus_B': '1/8', 'i_plus_K1': '2/15', 'i_plus_K1_float': 0.13333333333333333, 'g3_over_g1_min': '4/225'}
+{'shape': '3x14', 'm': 17, 'k': 3, 'old_2m': '1/34', 'constant1': '1/17', 'i_plus_B': '1/6', 'i_plus_K1': '2/11', 'i_plus_K1_float': 0.18181818181818182, 'g3_over_g1_min': '4/121'}
+{'shape': '8x5', 'm': 13, 'k': 5, 'old_2m': '1/26', 'constant1': '1/13', 'i_plus_B': '1/10', 'i_plus_K1': '2/19', 'i_plus_K1_float': 0.10526315789473684, 'g3_over_g1_min': '4/361'}
+{'shape': '5x9', 'm': 14, 'k': 5, 'old_2m': '1/28', 'constant1': '1/14', 'i_plus_B': '1/10', 'i_plus_K1': '2/19', 'i_plus_K1_float': 0.10526315789473684, 'g3_over_g1_min': '4/361'}
+all symbolic checks passed: 33

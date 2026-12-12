@@ -1,0 +1,43 @@
+{
+ "mutate_trans": {
+  "rejected": true,
+  "message": "FAIL: bad trans clause [(-1, ('P', (0, 2), (1, 2), 1)), (-1, ('R', (0, 2), (1, 1), 3)), (1, ('R', (1, 1), (1, 2), 3))]"
+ },
+ "mutate_pole": {
+  "rejected": true,
+  "message": "FAIL: pole exponents differ [(-1, ('R', (0, 0), (2, 1), 3)), (-1, ('R', (0, 1), (2, 1), 2)), (1, ('P', (0, 2), (2, 1), 1))]"
+ },
+ "mutate_perp": {
+  "rejected": true,
+  "message": "FAIL: perp: bad P conclusion [(-1, ('H', (2, 1), 0, (0, 2), (3, 2), 2)), (-1, ('H', (2, 2), -2, (0, 2), (3, 2), 2)), (-1, ('I', (0, 2), (3, 2))), (1, ('P', (2, 1), (2, 2), -1))]"
+ },
+ "mutate_chain": {
+  "rejected": true,
+  "message": "FAIL: bad chain clause [(-1, ('P', (0, 2), (1, 2), 1)), (-1, ('P', (0, 1), (0, 2), -3)), (1, ('P', (0, 1), (1, 2), -3))]"
+ },
+ "perp_without_independence": {
+  "rejected": true,
+  "message": "FAIL: perp: no independence witness [(-1, ('H', (0, 1), 0, (0, 0), (1, 0), -2)), (-1, ('H', (0, 1), 1, (0, 0), (1, 0), -2)), (1, ('E', (0, 1)))]"
+ },
+ "mutate_eigR_wrong_eigenvector": {
+  "rejected": true,
+  "message": "FAIL: bad eigR [(-1, ('E', (0, 2))), (-1, ('R', (0, 0), (0, 1), -3)), (1, ('R', (0, 0), (0, 1), -2))]"
+ },
+ "eigR_without_E": {
+  "rejected": true,
+  "message": "FAIL: unrecognised clause [(-1, ('R', (0, 0), (0, 1), -3)), (1, ('R', (0, 0), (0, 1), -2))]"
+ },
+ "invariance_after_dropping_one_closure_clause": {
+  "premises_reported_hold": false,
+  "last_line": "LEX-LEADER PREMISES FAIL"
+ },
+ "forged_lazy_clause": {
+  "premises_reported_hold": false,
+  "last_line": "LEX-LEADER PREMISES FAIL"
+ },
+ "drat_without_closure": {
+  "verified": false,
+  "last_line": "s NOT VERIFIED"
+ },
+ "all_controls_behave_as_expected": true
+}

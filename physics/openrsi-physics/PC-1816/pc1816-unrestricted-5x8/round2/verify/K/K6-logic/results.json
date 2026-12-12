@@ -1,0 +1,123 @@
+{
+ "claim": "K6: every algebraic identity used in the proofs is verified symbolically (33 sympy checks)",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high"
+ },
+ "reproduction": {
+  "script": "copy of round2/state/constant/symbolic_checks.py run from this folder (writes only here)",
+  "result": "all 33 checks pass, ~0.6 s; identical under PYTHONHASHSEED 0..7 (logs/hashseed_robustness.log)"
+ },
+ "mutation_tests": {
+  "label": "exact (sympy), script mutation_tests.py, log logs/mutation_tests.log",
+  "n_rows": 70,
+  "checks_detecting_a_wrong_variant": 31,
+  "vacuous_checks": {
+   "P6_symH_to_constant1": "source is ok(name, True, note): a literal True, verifies nothing",
+   "P4_auto_thresholds": "S/(2T)+cH-1 and s2/T+cF-1 with cH, cF defined as 1-S/(2T), 1-s2/T: a tautology; passes for any x paired with 1-x; the needed facts min_H a(n)=S/(2T), min_S2 a(n)=s2/T are not checked"
+  },
+  "partial_checks": {
+   "P7_Ep_band_inside": "checked at one sample point s3/s=1/2 only (note says so); general condition s3/s<=(sqrt5-1)/2 verified here (needed:Ep_band_general)",
+   "P9_K1_monotone": "verifies the derivative formula only, not the claimed bound >= k-5/8 > 0 (verified here, G10_5_8_bound)",
+   "P9_min_iB / P9_min_iK1": "solve the equation at the presumed optimum Delta=y; optimality not machine-checked (verified here, G10_*)",
+   "P8_two_vector": "only the polynomial identity cd-(1-c)(1-d)=c+d-1; the inequality |x^+y| >= |x.e||e.y|-|x_perp||y_perp| is a (correct) hand step",
+   "P6_bound_*": "start from the reduced linear endpoint (coef*A/4pi = rhs); the reduction from the bathtub inequalities is not checked (verified here, G6_*)"
+  },
+  "note": "a first unbuffered-less run with a random hash seed stalled >500 s inside sympy.simplify of one of MY mutated (nonzero) expressions and was killed by timeout; reruns with -u and PYTHONHASHSEED=0 finish in 1.6 s. Not related to the track script."
+ },
+ "uncovered_steps_verified_here": {
+  "label": "exact (sympy), script gap_checks.py, log logs/gap_checks.log",
+  "all_pass": true,
+  "n": 34,
+  "checks": {
+   "G1_r_vs_tau": true,
+   "G3_bloch_is_pauli_trace": true,
+   "G3_moment_bloch": true,
+   "G2_bloch_norm": true,
+   "G4_beta_sum": true,
+   "G5_lower_bound_decomp": true,
+   "G6_reduction_symH": true,
+   "G6_reduction_symF": true,
+   "G6_reduction_asymH": true,
+   "G6_reduction_asymF": true,
+   "G6_reduction_pdH": true,
+   "G6_reduction_pdF": true,
+   "G6_Kpd_plus_2Delta_is_Q": true,
+   "G7_union_T1": true,
+   "G7_union_T2": true,
+   "G7_union_T3": true,
+   "G7_union_T4": true,
+   "G7_union_T5": true,
+   "G7_union_T6": true,
+   "G8_T5_implies_T4": true,
+   "G8_T6_implies_T2": true,
+   "G8_T4_T3_T2_T1": true,
+   "G9_tau_floor": true,
+   "G10_g_derivative": true,
+   "G10_T5_at_s1_1": true,
+   "G10_5_8_bound": true,
+   "G10_spot_checks": true,
+   "G11_born_rule": true,
+   "G11_E_from_ONB": true,
+   "G11_Ep_from_ONB": true,
+   "G12_averaging_trace": true,
+   "G13_symmetric_zone_half": true,
+   "G13_symmetric_zone_asym": true,
+   "G13_band_closed_form": true
+  }
+ },
+ "numeric_crosscheck": {
+  "label": "numerical, independent implementation from actual rank-one POVM frames, script numeric_crosscheck.py",
+  "worst_measure_over_bound_random_frames": {
+   "symH": 0.3008518518518518,
+   "symF": 0.5364509803921568,
+   "asymH": 0.5901851851851851,
+   "asymF": 0.8909313725490196,
+   "pdF": 0.66,
+   "pdH": 0.5206305329719965
+  },
+  "averaging_min_margin": 4.8895772157109274e-05,
+  "extremal": {
+   "E_symH_[1.0, 0.9, 0.1]": {
+    "measure": 0.1,
+    "bound": 0.1
+   },
+   "E_symH_[1.0, 0.7, 0.05]": {
+    "measure": 0.05,
+    "bound": 0.05
+   },
+   "E_symH_[1.0, 0.8947368421052632, 0.10526315789473684]": {
+    "measure": 0.10526666666666666,
+    "bound": 0.10526315789473684
+   },
+   "Ep_asymF_[1.0, 1.0, 0.2]": {
+    "measure": 0.2,
+    "bound": 0.2
+   },
+   "Ep_pdF_[1.0, 1.0, 0.2]": {
+    "measure": 0.2,
+    "bound": 0.2
+   },
+   "Ep_asymF_[1.0, 1.0, 0.1]": {
+    "measure": 0.1,
+    "bound": 0.1
+   },
+   "Ep_pdF_[1.0, 1.0, 0.1]": {
+    "measure": 0.1,
+    "bound": 0.1
+   },
+   "Ep_asymF_[1.0, 1.0, 0.5]": {
+    "measure": 0.5,
+    "bound": 0.5
+   },
+   "Ep_pdF_[1.0, 1.0, 0.5]": {
+    "measure": 0.5,
+    "bound": 0.5
+   }
+  },
+  "grid_points": 120000
+ },
+ "errors_found_in_mathematics": "none",
+ "corrected_statement": "The algebraic core of the T1-T6 proofs is machine-verified: 31 of the 33 recorded sympy checks are genuine (each fails on a deliberately wrong variant), and they all reproduce. Two recorded checks verify nothing: P6_symH_to_constant1 is a hard-coded True and P4_auto_thresholds is a tautology. Several steps are not machine-checked by the track: r<=theta <=> n.h<=tau, |h|=1, the moment identities, the sum p_i beta_i h_iz rewrite and the bound sum(p_i+q_i)h_iz >= Delta-s3, the reduction from the bathtub inequalities to the P6 endpoints, min a(n), the union-bound-to-polynomial step and the implications T5=>T4=>T3, T6=>T2=>T1, the optimality parts of P9, the band-inside condition in general, the meridian-covering algebra, and the frame representation inherited from A1. All of them are correct (independent exact checks in K6-logic/gap_checks.py), so the conclusions stand, but \"every identity is verified symbolically by 33 checks\" is too strong."
+}

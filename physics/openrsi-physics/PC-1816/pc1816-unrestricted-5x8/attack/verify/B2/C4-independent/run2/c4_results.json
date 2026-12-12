@@ -1,0 +1,21 @@
+{
+ "claim": "C4 (track B2): 20-core subset {0,1,3,5,6,7,8,9,10,12,13,14,15,17,18,19,20,21,23,24} makes the formula UNSAT and is irredundant",
+ "verdict": "CONFIRMED (exact)",
+ "formula_regeneration": {
+  "how": "graph_sat.build(P=4,B=11,tri_extra=True,symbreak=False) + symbreak.clauses (model definition) + my own S3-wr-S4 orbit code (31104 relabellings) and clause encoding",
+  "base_clauses": 16362, "lex_clauses": 1145, "image_clauses_union": 192564, "image_clauses_sum": 192564,
+  "total": 210071, "vars": 5554, "edges_in_20_cores": 176,
+  "equal_as_clause_set_to_track_P4B11_B2_minimal_cnf": true, "duplicates_in_track_cnf": 0,
+  "orbits_of_all_25_pairwise_disjoint": true, "sum_of_all_25_orbits": 250884,
+  "clauses_of_dropped_cores_2_4_11_16_22_present": 0
+ },
+ "unsat": {
+  "track_proof_with_my_rupcheck": "VERIFIED: 218142 addition lines, 391877 deletions (ignored), top-level conflict at addition #218027, explicit empty clause at #218142",
+  "fresh_glucose4_proof_on_my_regenerated_cnf_with_my_rupcheck": "VERIFIED: 114561 additions, conflict at #114559",
+  "lingeling_verdict_on_regenerated_cnf": "UNSAT",
+  "track_drup_check_rerun": "VERIFIED (reproduces logs/drup_minimal.log)",
+  "rupcheck_negative_controls": {"SAT formula (core 0 orbit removed) + track proof": "NOT VERIFIED (lemma #147 not RUP)", "first half of proof": "NOT VERIFIED (no empty clause)", "inserted unit '1 0' at addition #1000": "NOT VERIFIED (lemma #1000 not RUP)"}
+ },
+ "irredundance": "for each of the 20 cores, base+lex+other 19 orbits solved SAT by lingeling; each model checked clause-by-clause in Python (0 violations); each model violates >=1 clause of the dropped orbit",
+ "core0_certificate": "hand-checked in steered-vector convention (edge = Hermitian orthogonality, same setting = K-orthogonality); exact sympy instances + symbolic identity (K C1)^*(K^-1 C1) = C1^* C1 agree"
+}

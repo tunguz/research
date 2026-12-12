@@ -1,0 +1,192 @@
+{
+ "claim": "C5 (track M1): the checkers are discriminating",
+ "checker_closure_7_controls_rejected": true,
+ "checker_closure_positive_control_accepted": true,
+ "semantic_status_of_7_controls": {
+  "mutate_trans": "UNSOUND (exact rational witness, f_exact_witness.json; numerical too)",
+  "mutate_pole": "UNSOUND (exact rational witness)",
+  "perp_without_independence": "UNSOUND (exact rational witness, uses coincident rays, allowed under --no-distinct)",
+  "eigR_without_E": "UNSOUND (exact rational witness)",
+  "mutate_perp": "VALID (vacuous): with a=(2,1), d=(2,2), b=(0,2), c=(3,2): I(b,c) makes b, K^2 c independent, H(a,0,b,c,2) and H(d,-2,b,c,2) put a and K^-2 d on the same line, so a = l K^-2 d and a^*K d = conj(l) d^*K^-1 d != 0, contradicting K-orthonormality of setting 2. The premises are jointly unsatisfiable, so any conclusion is valid.",
+  "mutate_chain": "VALID (vacuous): premise P((0,1),(0,2),-3) joins two outcomes of one setting; a = l K^-3 b with a^*K b = 0 would need b^*K^-2 b = 0, impossible for K > 0. Original clause was -P((0,2),(1,2),0) | -P((0,1),(0,2),-3) | P((0,1),(1,2),-3).",
+  "mutate_eigR_wrong_eigenvector": "VALID: E((0,2)) with the pair (0,0),(0,1) of the SAME setting. X2 eigenvector => X0, X1 lie in the K-invariant plane X2-perp; with Y = K^(1/2) X orthonormal there, X0^*K^n X1 = Y0^*K^(n-1) Y1, and for t != 0 Y0^*K^t Y1 = 0 iff Y0, Y1 are eigenvectors of K on that plane (or K is scalar there) -- independent of t. So R(X0,X1,-3) <=> R(X0,X1,-2)."
+ },
+ "numerical_semantics_of_controls": {
+  "mutate_trans": "UNSOUND (numerical witness)",
+  "mutate_pole": "UNSOUND (numerical witness)",
+  "mutate_perp": "premises never satisfied (min residual 3.93e-05)",
+  "mutate_chain": "premises never satisfied (min residual 1.49e-05)",
+  "perp_without_independence": "UNSOUND (numerical witness)",
+  "mutate_eigR_wrong_eigenvector": "premises satisfiable, conclusion forced at all 12 solutions (numerical)",
+  "eigR_without_E": "UNSOUND (numerical witness)"
+ },
+ "exact_witnesses": {
+  "mutate_trans": {
+   "premises_hold": true,
+   "conclusion_holds": false,
+   "falsified_exactly": true
+  },
+  "mutate_pole": {
+   "premises_hold": true,
+   "conclusion_holds": false,
+   "falsified_exactly": true
+  },
+  "perp_without_independence": {
+   "premises_hold": true,
+   "conclusion_holds": false,
+   "falsified_exactly": true,
+   "note": "witness has (0,0) parallel to (1,0): allowed in the no-distinct-ray model checked with --no-distinct"
+  },
+  "eigR_without_E": {
+   "premises_hold": true,
+   "conclusion_holds": false,
+   "falsified_exactly": true
+  },
+  "eigR_wrongE_family_check": {
+   "X0^T K^-3 X1": "-80*t/27",
+   "X0^T K^-2 X1": "-26*t/9",
+   "roots_of_first": [
+    "0"
+   ],
+   "second_at_those_roots": [
+    "0"
+   ]
+  }
+ },
+ "random_mutation_campaign": {
+  "n": 220,
+  "summary": {
+   "rejected&unsound": 184,
+   "accepted&no-witness": 20,
+   "rejected&no-witness": 16
+  },
+  "accepted_and_unsound": 0,
+  "originals_with_spurious_witness": 0,
+  "label": "numerical (semantic search) + checker run on one-clause CNFs; restarts 6 per clause, so no-witness is not a proof of validity"
+ },
+ "lex_premise": {
+  "own_invariance_original": true,
+  "own_invariance_after_deletion": {
+   "perp_plus17_track_choice": false,
+   "trans_random": false,
+   "pole_random": false,
+   "eigP_random": false
+  },
+  "runs": {
+   "unmodified": [
+    "LEX-LEADER PREMISES HOLD",
+    [
+     "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: True | distinct clauses 338622"
+    ],
+    [
+     "3. lazy clauses that are certified-core images: 0/0 True"
+    ]
+   ],
+   "drop_trans_random": [
+    "LEX-LEADER PREMISES FAIL",
+    [
+     "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: False | distinct clauses 338621"
+    ],
+    [
+     "3. lazy clauses that are certified-core images: 0/0 True"
+    ]
+   ],
+   "drop_pole_random": [
+    "LEX-LEADER PREMISES FAIL",
+    [
+     "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: False | distinct clauses 338621"
+    ],
+    [
+     "3. lazy clauses that are certified-core images: 0/0 True"
+    ]
+   ],
+   "drop_perp_plus17_track_choice": [
+    "LEX-LEADER PREMISES FAIL",
+    [
+     "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: False | distinct clauses 338621"
+    ],
+    [
+     "3. lazy clauses that are certified-core images: 0/0 True"
+    ]
+   ],
+   "forged_lazy_3edge": [
+    "LEX-LEADER PREMISES FAIL",
+    [
+     "2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: True | distinct clauses 338622"
+    ],
+    [
+     "3. lazy clauses that are certified-core images: 1/1 False"
+    ]
+   ]
+  },
+  "forged_image_controls": {
+   "a_true_image": "LEX-LEADER PREMISES HOLD",
+   "b_one_edge_changed": "LEX-LEADER PREMISES FAIL",
+   "c_wrong_recorded_relabel": "LEX-LEADER PREMISES FAIL"
+  },
+  "forged_image_as_expected": true,
+  "note": "the track forged-lazy control (and our analogue) fails only the count check len(lazy_images)==len(lazy); the lazy line even prints 1/1. The image check itself is exercised in e_lex_forged_image.json and works."
+ },
+ "rup_checkers": {
+  "P4B11_noclosure": {
+   "sat": {
+    "sat": true,
+    "model_satisfies_all_clauses_own_check": true,
+    "seconds": 0.0
+   },
+   "drup_check": "s NOT VERIFIED",
+   "indep_rup": "lemma not RUP: [-5567]",
+   "own_rup": {
+    "status": "NOT VERIFIED",
+    "first_non_rup_lemma_index": 68,
+    "lemma": [
+     -5567
+    ],
+    "seconds": 0.0
+   }
+  },
+  "P3coinc_noclosure": {
+   "sat": {
+    "sat": true,
+    "model_satisfies_all_clauses_own_check": true,
+    "seconds": 0.0
+   },
+   "drup_check": "s NOT VERIFIED",
+   "indep_rup": "lemma not RUP: [-729]",
+   "own_rup": {
+    "status": "NOT VERIFIED",
+    "first_non_rup_lemma_index": 40,
+    "lemma": [
+     -729
+    ],
+    "seconds": 0.0
+   }
+  },
+  "P3coinc_corruptions": {
+   "truncated_before_conflict": {
+    "drup_check": "s NOT VERIFIED",
+    "indep_rup": "fter_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.3}",
+    "own": "NOT VERIFIED (no conflict at end)"
+   },
+   "bogus_unit_first": {
+    "drup_check": "s NOT VERIFIED",
+    "indep_rup": "fter_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.1}",
+    "own": "NOT VERIFIED"
+   },
+   "dropped_literal_late_lemma": {
+    "drup_check": "s NOT VERIFIED",
+    "indep_rup": "fter_lemma\": null, \"status\": \"NOT VERIFIED\", \"seconds\": 0.3}",
+    "own": "NOT VERIFIED"
+   }
+  },
+  "nit": "indep_rup.py exits with code 0 also when NOT VERIFIED (status only in the printed JSON)"
+ },
+ "not_checked": [
+  "coinc_crosscheck_P3/P4.json (coverage cross-check of coincident_model; not a discrimination control, not re-derived here)"
+ ],
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "reason": "3 of the 7 closure mutations described as unsound are semantically valid clauses; the checker rejects them only because they are not schema instances. All other parts reproduced with own inputs and own checkers."
+ }
+}

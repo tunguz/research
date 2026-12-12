@@ -1,0 +1,31 @@
+M1_core0000.json: OK  deg=6 rec=6 mode=A pf=False t=0.0s
+M1_core0001.json: OK  deg=8 rec=8 mode=B pf=False t=0.32s
+M1_core0002.json: OK  deg=6 rec=6 mode=A pf=False t=0.02s
+M1_core0003.json: OK  deg=9 rec=9 mode=A pf=True t=0.03s
+M1_core0004.json: OK  deg=9 rec=9 mode=A pf=True t=0.03s
+M1_core0005.json: OK  deg=3 rec=3 mode=A pf=False t=0.0s
+M1_core0006.json: OK  deg=7 rec=7 mode=B pf=False t=0.2s
+M1_core0007.json: OK  deg=4 rec=4 mode=A pf=False t=0.04s
+M1_core0008.json: OK  deg=7 rec=7 mode=B pf=True t=0.03s
+M1_core0009.json: OK  deg=4 rec=4 mode=A pf=False t=0.01s
+M1_core0010.json: OK  deg=8 rec=8 mode=B pf=False t=0.02s
+M1_core0011.json: OK  deg=4 rec=4 mode=A pf=False t=0.0s
+M1_core0012.json: OK  deg=7 rec=7 mode=B pf=False t=0.01s
+M1_core0013.json: OK  deg=7 rec=7 mode=B pf=False t=0.01s
+M1_core0014.json: OK  deg=9 rec=9 mode=B pf=True t=0.03s
+M1_core0015.json: OK  deg=4 rec=4 mode=A pf=False t=0.01s
+M1_core0016.json: OK  deg=6 rec=6 mode=A pf=False t=0.01s
+M1_core0017.json: OK  deg=7 rec=7 mode=B pf=False t=0.06s
+M1_core0018.json: OK  deg=9 rec=9 mode=B pf=True t=0.02s
+M1_core0019.json: OK  deg=6 rec=6 mode=B pf=False t=0.01s
+M1_core0020.json: OK  deg=4 rec=4 mode=B pf=False t=0.04s
+M1_core0021.json: OK  deg=5 rec=5 mode=A pf=False t=0.0s
+M1_core0022.json: OK  deg=5 rec=5 mode=B pf=False t=0.01s
+M1_core0023.json: OK  deg=8 rec=8 mode=A pf=True t=0.0s
+M1_core0024.json: OK  deg=5 rec=5 mode=A pf=False t=0.0s
+M1_core0025.json: OK  deg=8 rec=8 mode=A pf=False t=0.01s
+M1_core0026.json: OK  deg=3 rec=3 mode=A pf=False t=0.0s
+M1_core0027.json: OK  deg=5 rec=5 mode=B pf=False t=0.0s
+M1_core0028.json: OK  deg=6 rec=6 mode=B pf=False t=0.01s
+{"checked": 29, "ok": 29, "failed": 0}
+$PY -B indep_check.py $E/certificates --cores M1=$E/state_5x8_final.json --ou  1.11s user 0.04s system 99% cpu 1.153 total

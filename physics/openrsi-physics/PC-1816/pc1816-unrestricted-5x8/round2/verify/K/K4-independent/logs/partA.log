@@ -1,0 +1,9 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K4-independent/partA_random.py:25: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  A += quad(f, za, zb, limit=400, epsabs=1e-14, epsrel=1e-13)[0]
+A stats {"symH": {"n": 8000, "n_positive": 4830, "max_ratio": 0.999839107221243, "argmax": {"s": [1.0, 0.9999943768741937, 0.9187338139316158], "kind": "perturbed extremal"}}, "symF": {"n": 8000, "n_positive": 6273, "max_ratio": 1.0002574119809786, "argmax": {"s": [1.0, 1.0, 0.0019967775575083237], "kind": "relaxed K=2 (zone type)"}}, "asymH": {"n": 8000, "n_positive": 5281, "max_ratio": 0.892348614672841, "argmax": {"s": [1.0, 0.33292919743521443, 0.3275390879256381], "kind": "perturbed extremal"}}, "asymF": {"n": 8000, "n_positive": 6925, "max_ratio": 1.0000999038900877, "argmax": {"s": [1.0, 1.0, 0.0019967775575083237], "kind": "relaxed K=2 (zone type)"}}, "pdF": {"n": 8000, "n_positive": 6807, "max_ratio": 1.0000999038900877, "argmax": {"s": [1.0, 1.0, 0.0019967775575083237], "kind": "relaxed K=2 (zone type)"}}, "pdH": {"n": 8000, "n_positive": 5190, "max_ratio": 0.8297130535943344, "argmax": {"s": [1.0, 0.36861086791268927, 0.12054621832009856], "kind": "perturbed extremal"}}}
+near 1993 1.0000000097999553 1.0000000000001226
+zones max 1.0000000000000298 1.0000000000000313 min(symF/asymF/pdF) 0.9999999999999467
+seconds 114.98475074768066

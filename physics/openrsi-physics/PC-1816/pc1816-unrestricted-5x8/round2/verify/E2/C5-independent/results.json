@@ -1,0 +1,1643 @@
+{
+ "verifier": "C5-independent (claim C5 of track E2: near-threshold re-examination)",
+ "methods": {
+  "model": "own re-implementation (myoracle.py) from the model description: own E57 build (57 rays, 22 bases), own special lines/planes, own word indexing",
+  "oracle": "HiGHS LP dual separation with eigenvector cutting planes for the plane PSD constraints; infeasible only with a repaired separator of trace <= -1e-6 (box-normalised); ambiguous = feasible (safe for lower bounds); no conic solver used",
+  "exact": "exact_dead9.py: own Q(omega) arithmetic, own exact E57 rays and special lines"
+ },
+ "part1_round1_near_threshold": {
+  "n_round1_bounds_in_(6,6.05]": 9,
+  "range": [
+   6.0116279069767415,
+   6.041666666666667
+  ],
+  "all_in_dead7_exact_with_certified_word": true,
+  "exact_certificates_valid_own_arithmetic": true,
+  "own_numeric_certified_word_unexcludable": true,
+  "own_full_scan_unexcludable_counts_equal_track": true,
+  "records": [
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     7,
+     10,
+     11,
+     12
+    ],
+    "round1_lb": 6.0116279069767415,
+    "n_unexcludable_own": 8,
+    "n_dead_track": 8
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     20,
+     21
+    ],
+    "round1_lb": 6.01290322580645,
+    "n_unexcludable_own": 10,
+    "n_dead_track": 10
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     12,
+     17,
+     21
+    ],
+    "round1_lb": 6.014925373134329,
+    "n_unexcludable_own": 18,
+    "n_dead_track": 18
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     17,
+     21
+    ],
+    "round1_lb": 6.023255813953488,
+    "n_unexcludable_own": 16,
+    "n_dead_track": 16
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     8,
+     10,
+     11,
+     17
+    ],
+    "round1_lb": 6.023809523809521,
+    "n_unexcludable_own": 13,
+    "n_dead_track": 13
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     4,
+     10,
+     12,
+     13
+    ],
+    "round1_lb": 6.029411764705884,
+    "n_unexcludable_own": 16,
+    "n_dead_track": 16
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     13,
+     14
+    ],
+    "round1_lb": 6.036144578313254,
+    "n_unexcludable_own": 18,
+    "n_dead_track": 18
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     7,
+     10,
+     13,
+     18
+    ],
+    "round1_lb": 6.040000000000001,
+    "n_unexcludable_own": 12,
+    "n_dead_track": 12
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     13,
+     14
+    ],
+    "round1_lb": 6.041666666666667,
+    "n_unexcludable_own": 16,
+    "n_dead_track": 16
+   }
+  ],
+  "label": "exact (certificates re-checked with own exact arithmetic) + numerical (own oracle scan)"
+ },
+ "part2_reprice_final_duals": {
+  "n_runs_in_files": 36,
+  "n_converged_status_in_files": 36,
+  "claimed_count": 34,
+  "own_U_max": 1.0000000000000004,
+  "own_lb_range": [
+   9.0,
+   22.0
+  ],
+  "max_abs_diff_own_vs_track_lb": 7.105427357601002e-15,
+  "max_abs_diff_track_scs_vs_track_lb": 7.105427357601002e-15,
+  "own_pricing_ambiguous_decisions_total": 3,
+  "own_min_infeasible_margin": 9.290708967198277e-05,
+  "own_full_word_scan_unexcludable_total": 0,
+  "records": [
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     13,
+     15
+    ],
+    "src": "reexam.jsonl",
+    "supp": 13,
+    "U_own": 1.0,
+    "lb_own": 13.0,
+    "lb_track": 13.0,
+    "lb_scs_track": 13.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     8,
+     10,
+     12,
+     14,
+     15
+    ],
+    "src": "reexam.jsonl",
+    "supp": 17,
+    "U_own": 1.0,
+    "lb_own": 13.0,
+    "lb_track": 13.0,
+    "lb_scs_track": 13.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     14,
+     16
+    ],
+    "src": "reexam.jsonl",
+    "supp": 27,
+    "U_own": 1.0000000000000004,
+    "lb_own": 11.999999999999993,
+    "lb_track": 12.0,
+    "lb_scs_track": 11.999999999999993
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     14,
+     17
+    ],
+    "src": "reexam.jsonl",
+    "supp": 10,
+    "U_own": 1.0,
+    "lb_own": 10.0,
+    "lb_track": 10.0,
+    "lb_scs_track": 10.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     14,
+     17
+    ],
+    "src": "reexam.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     16,
+     21
+    ],
+    "src": "reexam.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     18,
+     19
+    ],
+    "src": "reexam.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     14,
+     17,
+     19
+    ],
+    "src": "reexam.jsonl",
+    "supp": 22,
+    "U_own": 1.0,
+    "lb_own": 15.0,
+    "lb_track": 15.0,
+    "lb_scs_track": 15.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     17
+    ],
+    "src": "reexam.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     15,
+     21
+    ],
+    "src": "reexam.jsonl",
+    "supp": 29,
+    "U_own": 1.0000000000000002,
+    "lb_own": 15.999999999999996,
+    "lb_track": 16.0,
+    "lb_scs_track": 15.999999999999996
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     16
+    ],
+    "src": "reexam.jsonl",
+    "supp": 25,
+    "U_own": 1.0,
+    "lb_own": 20.0,
+    "lb_track": 20.0,
+    "lb_scs_track": 20.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     12,
+     14,
+     17,
+     21
+    ],
+    "src": "reexam.jsonl",
+    "supp": 10,
+    "U_own": 1.0,
+    "lb_own": 10.0,
+    "lb_track": 10.0,
+    "lb_scs_track": 10.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     18,
+     21
+    ],
+    "src": "reexam.jsonl",
+    "supp": 9,
+    "U_own": 1.0,
+    "lb_own": 9.0,
+    "lb_track": 9.0,
+    "lb_scs_track": 9.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     12,
+     13
+    ],
+    "src": "reexam.jsonl",
+    "supp": 16,
+    "U_own": 1.0,
+    "lb_own": 16.0,
+    "lb_track": 16.0,
+    "lb_scs_track": 16.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     18,
+     20
+    ],
+    "src": "reexam.jsonl",
+    "supp": 24,
+    "U_own": 1.0,
+    "lb_own": 15.0,
+    "lb_track": 15.0,
+    "lb_scs_track": 15.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     19,
+     21
+    ],
+    "src": "reexam.jsonl",
+    "supp": 17,
+    "U_own": 1.0,
+    "lb_own": 17.0,
+    "lb_track": 17.0,
+    "lb_scs_track": 17.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     13,
+     19
+    ],
+    "src": "reexam.jsonl",
+    "supp": 18,
+    "U_own": 1.0,
+    "lb_own": 18.0,
+    "lb_track": 18.0,
+    "lb_scs_track": 18.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     16,
+     20
+    ],
+    "src": "reexam.jsonl",
+    "supp": 21,
+    "U_own": 1.0,
+    "lb_own": 17.0,
+    "lb_track": 17.0,
+    "lb_scs_track": 17.0
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     13,
+     14,
+     16,
+     21
+    ],
+    "src": "reexam.jsonl",
+    "supp": 9,
+    "U_own": 1.0,
+    "lb_own": 9.0,
+    "lb_track": 9.0,
+    "lb_scs_track": 9.0
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     16,
+     19
+    ],
+    "src": "reexam.jsonl",
+    "supp": 9,
+    "U_own": 1.0,
+    "lb_own": 9.0,
+    "lb_track": 9.0,
+    "lb_scs_track": 9.0
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16,
+     21
+    ],
+    "src": "reexam.jsonl",
+    "supp": 24,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     16,
+     20
+    ],
+    "src": "reexam.jsonl",
+    "supp": 18,
+    "U_own": 1.0,
+    "lb_own": 18.0,
+    "lb_track": 18.0,
+    "lb_scs_track": 18.0
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     11,
+     13,
+     17,
+     20
+    ],
+    "src": "reexam.jsonl",
+    "supp": 22,
+    "U_own": 1.0,
+    "lb_own": 22.0,
+    "lb_track": 22.0,
+    "lb_scs_track": 22.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     13,
+     16,
+     19
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 15,
+    "U_own": 1.0,
+    "lb_own": 15.0,
+    "lb_track": 15.0,
+    "lb_scs_track": 15.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     3,
+     10,
+     12,
+     14
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     4,
+     10,
+     12,
+     14
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     13
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 22,
+    "U_own": 1.0,
+    "lb_own": 18.0,
+    "lb_track": 18.0,
+    "lb_scs_track": 18.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     19
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 21,
+    "U_own": 1.0,
+    "lb_own": 21.0,
+    "lb_track": 21.0,
+    "lb_scs_track": 21.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     16,
+     21
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 13,
+    "U_own": 1.0,
+    "lb_own": 13.0,
+    "lb_track": 13.0,
+    "lb_scs_track": 13.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     18,
+     19
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 25,
+    "U_own": 1.0000000000000002,
+    "lb_own": 14.999999999999996,
+    "lb_track": 15.0,
+    "lb_scs_track": 14.999999999999996
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     19,
+     21
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 17,
+    "U_own": 1.0,
+    "lb_own": 17.0,
+    "lb_track": 17.0,
+    "lb_scs_track": 17.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     13,
+     18,
+     21
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 9,
+    "U_own": 1.0,
+    "lb_own": 9.0,
+    "lb_track": 9.0,
+    "lb_scs_track": 9.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     11,
+     12,
+     19,
+     20
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 23,
+    "U_own": 1.0,
+    "lb_own": 15.0,
+    "lb_track": 15.0,
+    "lb_scs_track": 15.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     21
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    "src": "reexam_r1alive.jsonl",
+    "supp": 12,
+    "U_own": 1.0,
+    "lb_own": 12.0,
+    "lb_track": 12.0,
+    "lb_scs_track": 12.0
+   }
+  ],
+  "label": "numerical (own oracle, exhaustive search over feasible subsets of supp(mu))"
+ },
+ "part3_own_upper_bounds": {
+  "records": [
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     3,
+     10,
+     12,
+     14
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 12.0,
+     "own_farley_lb": 12.000000000000002,
+     "status": "converged",
+     "iters": 31,
+     "time": 17.681959867477417
+    },
+    "best_own_ub": 12.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     4,
+     10,
+     12,
+     14
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 12.0,
+     "own_farley_lb": 12.0,
+     "status": "converged",
+     "iters": 31,
+     "time": 15.936412811279297
+    },
+    "best_own_ub": 12.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     2,
+     10,
+     13,
+     16,
+     19
+    ],
+    "claimed_converged": 15.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 15.0,
+     "own_farley_lb": 15.0,
+     "status": "converged",
+     "iters": 57,
+     "time": 13.15763807296753
+    },
+    "best_own_ub": 15.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 12.0,
+     "own_farley_lb": 12.0,
+     "status": "converged",
+     "iters": 23,
+     "time": 11.431451082229614
+    },
+    "best_own_ub": 12.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 12.0,
+     "own_farley_lb": 12.0,
+     "status": "converged",
+     "iters": 25,
+     "time": 12.639454126358032
+    },
+    "best_own_ub": 12.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     13
+    ],
+    "claimed_converged": 18.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 18.0,
+     "own_farley_lb": 18.0,
+     "status": "converged",
+     "iters": 29,
+     "time": 19.992002964019775
+    },
+    "best_own_ub": 18.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     16
+    ],
+    "claimed_converged": 20.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 20.0,
+     "own_farley_lb": 19.999999999999996,
+     "status": "converged",
+     "iters": 25,
+     "time": 23.991817951202393
+    },
+    "best_own_ub": 20.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     19
+    ],
+    "claimed_converged": 21.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 21.0,
+     "own_farley_lb": 21.0,
+     "status": "converged",
+     "iters": 37,
+     "time": 16.960243940353394
+    },
+    "best_own_ub": 21.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     15,
+     21
+    ],
+    "claimed_converged": 16.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 16.0,
+     "own_farley_lb": 16.0,
+     "status": "converged",
+     "iters": 43,
+     "time": 26.982847929000854
+    },
+    "best_own_ub": 16.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     16,
+     21
+    ],
+    "claimed_converged": 13.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 13.0,
+     "own_farley_lb": 13.0,
+     "status": "converged",
+     "iters": 85,
+     "time": 49.462153911590576
+    },
+    "best_own_ub": 13.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     18,
+     19
+    ],
+    "claimed_converged": 15.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 15.0,
+     "own_farley_lb": 15.0,
+     "status": "converged",
+     "iters": 27,
+     "time": 9.059237718582153
+    },
+    "best_own_ub": 15.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     17
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 12.0,
+     "own_farley_lb": 12.0,
+     "status": "converged",
+     "iters": 74,
+     "time": 82.14561319351196
+    },
+    "best_own_ub": 12.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14,
+     21
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 12.000000000000004,
+     "own_farley_lb": 12.0,
+     "status": "converged",
+     "iters": 85,
+     "time": 74.82435488700867
+    },
+    "best_own_ub": 12.000000000000004,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     12,
+     19,
+     21
+    ],
+    "claimed_converged": 17.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 17.0,
+     "own_farley_lb": 17.0,
+     "status": "converged",
+     "iters": 36,
+     "time": 35.39727187156677
+    },
+    "best_own_ub": 17.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     13,
+     18,
+     21
+    ],
+    "claimed_converged": 9.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 9.0,
+     "own_farley_lb": 9.0,
+     "status": "converged",
+     "iters": 2,
+     "time": 1.1637146472930908
+    },
+    "best_own_ub": 9.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     11,
+     12,
+     19,
+     20
+    ],
+    "claimed_converged": 15.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 15.0,
+     "own_farley_lb": 15.0,
+     "status": "converged",
+     "iters": 32,
+     "time": 15.274107933044434
+    },
+    "best_own_ub": 15.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     14,
+     16
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": 15.0,
+    "exhaustive_cg": {
+     "ub": 12.000000000000032,
+     "own_farley_lb": 11.999999999999858,
+     "status": "converged",
+     "iters": 101,
+     "time": 139.8048129081726
+    },
+    "best_own_ub": 12.000000000000032,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     14,
+     17
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": 18.0,
+    "exhaustive_cg": {
+     "ub": 12.0,
+     "own_farley_lb": 12.0,
+     "status": "converged",
+     "iters": 210,
+     "time": 241.96494698524475
+    },
+    "best_own_ub": 12.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     16,
+     20
+    ],
+    "claimed_converged": 18.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 18.0,
+     "own_farley_lb": 18.0,
+     "status": "converged",
+     "iters": 31,
+     "time": 8.767843961715698
+    },
+    "best_own_ub": 18.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     16,
+     21
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": 12.000000000000014,
+    "exhaustive_cg": null,
+    "best_own_ub": 12.000000000000014,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     13,
+     18,
+     21
+    ],
+    "claimed_converged": 9.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 9.0,
+     "own_farley_lb": 9.0,
+     "status": "converged",
+     "iters": 1,
+     "time": 1.2555451393127441
+    },
+    "best_own_ub": 9.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     14,
+     17
+    ],
+    "claimed_converged": 10.0,
+    "ub_greedy_cg": 12.0,
+    "exhaustive_cg": {
+     "ub": 10.000000000000002,
+     "own_farley_lb": 9.999999999999982,
+     "status": "converged",
+     "iters": 320,
+     "time": 265.94070506095886
+    },
+    "best_own_ub": 10.000000000000002,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16,
+     21
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 11.999999999999995,
+     "own_farley_lb": 11.99999999999999,
+     "status": "converged",
+     "iters": 74,
+     "time": 26.72144389152527
+    },
+    "best_own_ub": 11.999999999999995,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     13,
+     14,
+     16,
+     21
+    ],
+    "claimed_converged": 9.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 9.0,
+     "own_farley_lb": 9.0,
+     "status": "converged",
+     "iters": 54,
+     "time": 10.286446809768677
+    },
+    "best_own_ub": 9.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     2,
+     10,
+     11,
+     13,
+     17,
+     20
+    ],
+    "claimed_converged": 22.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 22.0,
+     "own_farley_lb": 22.0,
+     "status": "converged",
+     "iters": 53,
+     "time": 27.587430238723755
+    },
+    "best_own_ub": 22.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     12,
+     13
+    ],
+    "claimed_converged": 16.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 16.000000000000007,
+     "own_farley_lb": 15.999999999999918,
+     "status": "converged",
+     "iters": 41,
+     "time": 48.58039402961731
+    },
+    "best_own_ub": 16.000000000000007,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     7,
+     10,
+     11,
+     13,
+     15
+    ],
+    "claimed_converged": 13.0,
+    "ub_greedy_cg": 18.666666666666664,
+    "exhaustive_cg": {
+     "ub": 13.0,
+     "own_farley_lb": 13.0,
+     "status": "converged",
+     "iters": 94,
+     "time": 89.50384187698364
+    },
+    "best_own_ub": 13.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     8,
+     10,
+     12,
+     14,
+     15
+    ],
+    "claimed_converged": 13.0,
+    "ub_greedy_cg": 18.666666666666664,
+    "exhaustive_cg": {
+     "ub": 13.00000000000007,
+     "own_farley_lb": 12.999999999999567,
+     "status": "converged",
+     "iters": 187,
+     "time": 199.42735600471497
+    },
+    "best_own_ub": 13.00000000000007,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     13,
+     19
+    ],
+    "claimed_converged": 18.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 18.0,
+     "own_farley_lb": 18.0,
+     "status": "converged",
+     "iters": 47,
+     "time": 14.573911190032959
+    },
+    "best_own_ub": 18.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     16,
+     19
+    ],
+    "claimed_converged": 9.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 9.0,
+     "own_farley_lb": 8.999999999999998,
+     "status": "converged",
+     "iters": 116,
+     "time": 49.56520485877991
+    },
+    "best_own_ub": 9.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     19,
+     21
+    ],
+    "claimed_converged": 17.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 17.0,
+     "own_farley_lb": 17.0,
+     "status": "converged",
+     "iters": 68,
+     "time": 21.638916015625
+    },
+    "best_own_ub": 17.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     16,
+     20
+    ],
+    "claimed_converged": 17.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 17.0,
+     "own_farley_lb": 17.0,
+     "status": "converged",
+     "iters": 36,
+     "time": 13.688513994216919
+    },
+    "best_own_ub": 17.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     18,
+     19
+    ],
+    "claimed_converged": 12.0,
+    "ub_greedy_cg": 12.0,
+    "exhaustive_cg": null,
+    "best_own_ub": 12.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     18,
+     20
+    ],
+    "claimed_converged": 15.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 15.000000000000128,
+     "own_farley_lb": 14.999999999998908,
+     "status": "converged",
+     "iters": 30,
+     "time": 19.07927918434143
+    },
+    "best_own_ub": 15.000000000000128,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     14,
+     17,
+     19
+    ],
+    "claimed_converged": 15.0,
+    "ub_greedy_cg": 15.0,
+    "exhaustive_cg": null,
+    "best_own_ub": 15.0,
+    "value_confirmed": true
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     12,
+     14,
+     17,
+     21
+    ],
+    "claimed_converged": 10.0,
+    "ub_greedy_cg": null,
+    "exhaustive_cg": {
+     "ub": 9.999999999999579,
+     "own_farley_lb": 6.249999999999996,
+     "status": "budget",
+     "iters": 42,
+     "time": 150.85779356956482
+    },
+    "best_own_ub": 9.999999999999579,
+    "value_confirmed": true
+   }
+  ],
+  "near8_confirmed": [
+   [
+    0,
+    1,
+    10,
+    11,
+    12,
+    14,
+    16
+   ],
+   [
+    0,
+    1,
+    10,
+    11,
+    12,
+    14,
+    17
+   ],
+   [
+    0,
+    1,
+    10,
+    11,
+    13,
+    16,
+    21
+   ],
+   [
+    0,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17
+   ],
+   [
+    1,
+    4,
+    7,
+    10,
+    11,
+    13,
+    15
+   ],
+   [
+    1,
+    4,
+    8,
+    10,
+    12,
+    14,
+    15
+   ],
+   [
+    1,
+    4,
+    10,
+    11,
+    13,
+    18,
+    19
+   ],
+   [
+    1,
+    4,
+    10,
+    11,
+    14,
+    17,
+    19
+   ]
+  ],
+  "near8_not_confirmed": [],
+  "label": "numerical (own column generation; columns feasible per own oracle; restricted LP by HiGHS)"
+ },
+ "verdict": {
+  "claim": "C5 (track E2): near-threshold re-examination",
+  "part_round1_9_bounds_dead_exact": "CONFIRMED (9 bounds 6.0116..6.0417 in (6,6.05]; all 9 orbits have exact single-word certificates, re-checked with own exact Q(omega) arithmetic; own numerical scan counts equal the track counts)",
+  "part_8_new_bounds_converge_10_to_15": "CONFIRMED (own LB by exhaustive re-pricing of the final duals with own HiGHS oracle; own column generation gives UB equal to 13,13,12,10,12,12,12,15)",
+  "part_scs_reprice_reproduces": "CONFIRMED from files (lb_scs == lb for 36/36, max diff 7.1e-15); own third oracle (HiGHS LP cutting planes) also gives U = 1 for 36/36",
+  "part_34_runs_9_to_22": "COUNT WRONG: files hold 36 converged runs (23 in reexam.jsonl + 13 in reexam_r1alive.jsonl), not 34; range 9..22 correct; every one of the 36 values is reproduced (own LB = value for 36/36; own UB = value for 36/36; own column generation converged by itself at the value for 32/36)",
+  "note_hardcoded_flag": "results.json key round1_bounds_within_0.05_all_dead_exact is hard-coded True in summarize.py (not computed); independently re-derived here and correct",
+  "note_ambiguous": "own oracle had 3 ambiguous (cut-plane cap) decisions during pricing, counted as feasible (safe side); U stayed 1 in all 36 runs",
+  "refuted": false,
+  "overstated": false
+ }
+}

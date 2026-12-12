@@ -1,0 +1,102 @@
+{
+ "claim": "E2/C1 (exact): no 7x6 pseudo-telepathy game with seven E57 Alice bases at the maximally entangled state, any Bob POVMs; 644 orbits = all 170544 seven-subsets; 501 dead (exact single-word Farkas certificates), 143 with exact 7-word pairwise-incompatible cliques.",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "method": "independent code (no track code imported); exact arithmetic in Z[w], w = exp(2 pi i/3), integer-scaled certificates; own E57 construction, own symmetry group (monomial mu_6 matrices x complex conjugation), brute-force orbit enumeration plus Burnside; own PSD test (2x2 compression onto a^perp in a different basis than the track) and own perpendicular-line test.",
+ "library": {
+  "rays": 57,
+  "bases": 22
+ },
+ "indexing_crosscheck_vs_search_library_sweep": {
+  "rays_equal_as_projective_points_in_order": true,
+  "bases_equal_in_order": true
+ },
+ "group": {
+  "unitary_monomial_distinct_base_perms": 216,
+  "with_conjugation_distinct_base_perms": 432,
+  "conjugation_in_group": true
+ },
+ "orbits": {
+  "subsets": 170544,
+  "group_distinct_base_perms": 432,
+  "orbits_bruteforce": 644,
+  "burnside_orbits": "644",
+  "reps_listed": 644,
+  "reps_distinct_as_sets": 644,
+  "reps_all_7_distinct_in_range": true,
+  "reps_hit_distinct_orbits": true,
+  "reps_cover_all_orbits": true,
+  "sum_orbit_sizes_of_reps": 170544
+ },
+ "orbits_unitary_only_for_reference": {
+  "orbits_bruteforce": 1052,
+  "burnside_orbits": "1052"
+ },
+ "dead_certificates": {
+  "records": 501,
+  "verified": 501,
+  "failed": [],
+  "distinct_orbits_verified": 501,
+  "max_trace": -0.035617,
+  "float_min_eig_on_planes_min": 0.0019988312949300482
+ },
+ "clique_certificates": {
+  "clique7.jsonl": {
+   "records": 143,
+   "verified_k7": 130
+  },
+  "clique7_retry.jsonl": {
+   "records": 13,
+   "verified_k7": 13
+  },
+  "distinct_orbits_with_verified_7_clique": 143,
+  "records_with_clique_smaller_than_7 (superseded by retry)": 13,
+  "distinct_lines_checked": 118011,
+  "distinct_planes_checked": 6700,
+  "max_trace_over_all_pairs": -0.0018514
+ },
+ "partition_of_644_reps": {
+  "dead_subset_of_reps": true,
+  "clique_subset_of_reps": true,
+  "dead_and_clique_overlap": 0,
+  "covered": 644,
+  "uncovered_reps": []
+ },
+ "orbits7_verdicts_consistent": true,
+ "negative_controls_own_verifier": {
+  "dead": {
+   "psd_broken_mutants": 501,
+   "accepted": 0,
+   "word_mutants": 501,
+   "word_mutants_accepted (not an error if > 0)": 0
+  },
+  "clique": {
+   "records": 143,
+   "relabel_mutants_accepted (not an error if > 0)": 0,
+   "swap_mutants_accepted (not an error if > 0)": 0
+  }
+ },
+ "float_sanity_clique_not_part_of_proof": {
+  "min_normalised_line_value": 0.0004999500000000108,
+  "min_plane_eig": 0.0004999387508240895,
+  "n_line_checks": 133104,
+  "n_plane_checks": 7869
+ },
+ "remarks": [
+  "The certificates (and my check) use the library outcome vectors u directly as the annihilated rays; under the steered convention a = conj(u) this certifies conj(S). Immaterial: complex conjugation is one of the 432 symmetries (verified), so conj(S) lies in the orbit of S.",
+  "The symmetries used are genuine: monomial unitaries with 6th-root phases map E57 rays/bases to E57 rays/bases (checked) and fix G = I; complex conjugation fixes G = I and all probabilities.",
+  "A 7-subset result also excludes repeated-basis 7-tuples and coarse-grained Alice measurements (both reduce to the complete projective 7-subset case).",
+  "The track's own verification scripts were NOT run (they write files into the track folder); only their JSON outputs were read."
+ ],
+ "files": [
+  "verify_c1.py",
+  "verify_c1_out.json",
+  "verify_c1.log",
+  "crosscheck_and_negctrl.py",
+  "crosscheck_and_negctrl_out.json",
+  "crosscheck_and_negctrl.log"
+ ]
+}

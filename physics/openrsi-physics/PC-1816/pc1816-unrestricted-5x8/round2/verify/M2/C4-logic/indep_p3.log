@@ -1,0 +1,45 @@
+{
+ "main_all_rules_with_core": {
+  "vars": 4599,
+  "clauses": 21843,
+  "core_images": 162,
+  "runs": {
+   "cadical195": "UNSAT",
+   "glucose4": "UNSAT",
+   "minisat22": "UNSAT",
+   "lingeling": "UNSAT"
+  }
+ },
+ "ablation_with_core": {
+  "drop_R1": "SAT",
+  "drop_R2": "SAT",
+  "drop_R3": "UNSAT",
+  "drop_Q1": "SAT",
+  "drop_Q2": "UNSAT",
+  "drop_Q3": "SAT",
+  "drop_Q4": "SAT",
+  "drop_Q5": "UNSAT",
+  "drop_ALL": "SAT"
+ },
+ "minimal_rule_subsets_for_unsat_with_core": [
+  [
+   "R1",
+   "R2",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  [
+   "R1",
+   "R2",
+   "Q1",
+   "Q3",
+   "Q4",
+   "Q5"
+  ]
+ ],
+ "elapsed_s": 65.1
+}
+{"models_enumerated": 200, "cap": 200, "all_contain_core_image": true}
+/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python indep_p3.py  58.08s user 0.12s system 89% cpu 1:05.14 total

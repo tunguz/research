@@ -1,0 +1,37 @@
+m = np.float64(0.3281401700316066)  eq60_ok = True
+diagonal extreme: max Frobenius^2 over words = 12.438652922402103  Renner bound (Eq.64 at lmax=1-2m) = 12.5
+G = I/3: max Frobenius^2 = 12.333333333333334
+structured directions: 120
+Frobenius scan: 20120 directions, 19879 with some word above 25/2; top 5:
+    random_1106 12.57726054089991
+    random_4212 12.577099304271407
+    random_19527 12.577039099730309
+    random_15011 12.577016603295338
+    random_741 12.577004158606952
+adversarial Frobenius maximization (40 starts): best max-word Frobenius^2 = 12.577575970083146
+   adv_0 maxF2=12.577576 failing words=4 min SDP margin over them = 0.16649896706499714 (2, 2, 1, 1, 0)
+   adv_1 maxF2=12.577576 failing words=4 min SDP margin over them = 0.16649897085720342 (2, 0, 2, 0, 1)
+   adv_2 maxF2=12.577576 failing words=4 min SDP margin over them = 0.1664989668779056 (0, 0, 2, 1, 1)
+   adv_3 maxF2=12.577576 failing words=4 min SDP margin over them = 0.16649896512957937 (0, 2, 2, 1, 0)
+   adv_4 maxF2=12.577576 failing words=4 min SDP margin over them = 0.166498967810192 (2, 0, 2, 1, 2)
+   adv_5 maxF2=12.577576 failing words=4 min SDP margin over them = 0.16649897335432864 (1, 1, 1, 0, 2)
+   adv_6 maxF2=12.577576 failing words=4 min SDP margin over them = 0.16649897781228254 (2, 1, 0, 0, 2)
+   adv_7 maxF2=12.577576 failing words=4 min SDP margin over them = 0.16649896707649633 (1, 1, 2, 0, 1)
+   random_1106 maxF2=12.577261 failing words=4 min SDP margin over them = 0.16609221349468895 (1, 0, 2, 1, 1)
+   random_4212 maxF2=12.577099 failing words=4 min SDP margin over them = 0.16846329537407384 (0, 0, 2, 1, 1)
+   random_19527 maxF2=12.577039 failing words=4 min SDP margin over them = 0.1675070876917015 (2, 2, 0, 0, 1)
+   random_15011 maxF2=12.577017 failing words=4 min SDP margin over them = 0.1665635589999626 (2, 2, 0, 0, 1)
+   random_741 maxF2=12.577004 failing words=4 min SDP margin over them = 0.16772232444476592 (2, 1, 2, 2, 0)
+   random_941 maxF2=12.576934 failing words=4 min SDP margin over them = 0.16611633995581657 (0, 0, 1, 0, 2)
+   random_2421 maxF2=12.576908 failing words=4 min SDP margin over them = 0.16460564043209291 (0, 0, 2, 1, 2)
+   random_3601 maxF2=12.576891 failing words=4 min SDP margin over them = 0.1696895311954638 (1, 1, 0, 2, 1)
+   margin minimization start 0 -> 0.32505981292226094
+   margin minimization start 1 -> 0.16231292727082167
+   margin minimization start 2 -> 0.16231292727024213
+   margin minimization start 3 -> 0.16231292726944196
+   margin minimization start 4 -> 0.16231292726882063
+   margin minimization start 5 -> 0.16231292726955246
+adversarial G: min SDP margin over all 243 words = 0.16231292726882063
+diagonal extreme G: min SDP margin over all 243 words = 0.24180827825973278
+G = I/3: min SDP margin over all 243 words = 0.3333333332967567
+done in 50.1 s

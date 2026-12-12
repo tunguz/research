@@ -1,0 +1,22 @@
+{"idx": [0, 1, 2, 4, 5, 7, 8], "lb_now": 7.0, "lb_arch": 7.0, "tries_now": [[250, 5.0], [400, 7.0]], "tries_arch": [[250, 5.0], [400, 7.0]], "match": true, "err": null, "time": 0.8563859462738037}
+{"idx": [0, 1, 2, 4, 5, 8, 9], "lb_now": 7.0, "lb_arch": 7.0, "tries_now": [[250, 5.0], [400, 7.0]], "tries_arch": [[250, 5.0], [400, 7.0]], "match": true, "err": null, "time": 0.6925480365753174}
+{"idx": [0, 1, 2, 3, 4, 5, 7], "lb_now": 7.5, "lb_arch": 7.5, "tries_now": [[250, 5.0], [400, 6.0], [700, 7.5]], "tries_arch": [[250, 5.0], [400, 6.0], [700, 7.5]], "match": true, "err": null, "time": 0.9448208808898926}
+{"idx": [0, 1, 2, 3, 4, 7, 11], "lb_now": 7.0, "lb_arch": 7.0, "tries_now": [[250, 7.0]], "tries_arch": [[250, 7.0]], "match": true, "err": null, "time": 2.1114821434020996}
+{"idx": [0, 1, 2, 3, 10, 13, 16], "lb_now": 8.0, "lb_arch": 8.0, "tries_now": [[250, 8.0]], "tries_arch": [[250, 8.0]], "match": true, "err": null, "time": 2.177037000656128}
+{"idx": [0, 1, 2, 3, 10, 12, 16], "lb_now": 8.0, "lb_arch": 8.0, "tries_now": [[250, 8.0]], "tries_arch": [[250, 8.0]], "match": true, "err": null, "time": 2.166045904159546}
+{"idx": [0, 1, 2, 3, 4, 5, 6], "lb_now": 6.666666666666668, "lb_arch": 6.666666666666668, "tries_now": [[250, 4.0], [400, 5.0], [700, 6.6667]], "tries_arch": [[250, 4.0], [400, 5.0], [700, 6.6667]], "match": true, "err": null, "time": 2.515820026397705}
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C2/C7-coverage/rerun_oldcode.py", line 27, in <module>
+    print(json.dumps(rec), flush=True)
+          ~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/__init__.py", line 235, in dumps
+    return _default_encoder.encode(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable

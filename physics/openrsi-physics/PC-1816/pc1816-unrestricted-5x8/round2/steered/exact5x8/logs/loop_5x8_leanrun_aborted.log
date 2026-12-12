@@ -1,0 +1,23 @@
+[      1s] P=5 B=8: base 90819 + lex + closure 814275 clauses (L=3 PM=2 PJ=2 distinct=True); vars 51790
+    [worker 2120 06:07:33] job 1: numerical core 13 edges on 5 settings (38s)
+    [worker 2117 06:07:35] job 0: numerical core 13 edges on 5 settings (34s)
+    [worker 2118 06:07:48] job 2: numerical core 13 edges on 5 settings (48s)
+    [worker 2118 06:07:53] job 2: no exact certificate (5s); provisional
+    [worker 2120 06:07:58] job 1: no exact certificate (25s); provisional
+    [worker 2117 06:08:50] job 0: no exact certificate (76s); provisional
+[    121s] round 0: cand 21 edges: NO exact sub-core; provisional block 0 (13 edges); region None
+[    121s] round 0: cand 21 edges: NO exact sub-core; provisional block 1 (13 edges); region None
+[    121s] round 0: cand 22 edges: NO exact sub-core; provisional block 2 (13 edges); region None
+[    121s] round 0 done in 118.9s; cores 0, lazy images 0, provisional 3; stats {'sat_calls': 3, 'sat_time': 0.6, 'lazy_hits': 0, 'lazy_time': 0.0, 'cert_time': 118.9}
+    [worker 2120 06:09:32] job 1: numerical core 13 edges on 5 settings (35s)
+    [worker 2118 06:09:38] job 0: numerical core 14 edges on 5 settings (39s)
+    [worker 2118 06:09:42] job 0: no exact certificate (4s); provisional
+    [worker 2120 06:09:44] job 1: no exact certificate (12s); provisional
+    [worker 2117 06:09:45] job 2: numerical core 11 edges on 4 settings (46s)
+    [worker 2117 06:09:54] job 2: no exact certificate (9s); provisional
+[    184s] round 1: cand 21 edges: NO exact sub-core; provisional block 3 (14 edges); region None
+[    184s] round 1: cand 21 edges: NO exact sub-core; provisional block 4 (13 edges); region None
+[    184s] round 1: cand 21 edges: NO exact sub-core; provisional block 5 (11 edges); region None
+[    184s] round 1 done in 63.3s; cores 0, lazy images 0, provisional 6; stats {'sat_calls': 6, 'sat_time': 0.8, 'lazy_hits': 0, 'lazy_time': 0.0, 'cert_time': 182.3}
+/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-af_qwws7', '/mp-hdcr50ep', '/mp-azy8jlpd', '/mp-2v_chh7y', '/mp-stptbdb_', '/mp-mnll7k91'}
+  warnings.warn(

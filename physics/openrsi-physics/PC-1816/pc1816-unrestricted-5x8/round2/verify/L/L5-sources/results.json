@@ -1,0 +1,72 @@
+{
+ "task": "Adversarial verification of round-two claim L5 (literature), PC-1816",
+ "date": "2026-12-07",
+ "claim_id": "L5",
+ "verdict": {
+  "refuted": true,
+  "overstated": true,
+  "confidence": "high",
+  "summary": "Concrete error: the claim says games needing a non-maximal state are known 'only in local dimension 5-6'. But the cited Mancinska preprint, arXiv:2610.06512v1, Sec. 1.1, also gives a local-dimension-4 example: a flagged CK-31 Kochen-Specker game with Schmidt coefficients proportional to (2,5,5,5). Its Open question 3 says 'Schmidt rank four is possible' and leaves rank three open. Track L read only that paper's abstract. The bottom line, that no two-qutrit game is known to require a non-maximal state, survives, and Mancinska's Open question 3 supports it explicitly. Secondary overstatements: Lalonde's Sec. 4.1 search was heuristic, not an enumeration of games. 'A 7x6 game at non-maximal G would be new' holds only with a proof that no maximally entangled strategy wins it."
+ },
+ "source_checks": [
+  {
+   "source": "O. Lalonde, Maximally entangled states are not complete for pseudo-telepathy, arXiv:2608.05378v1 (5 Aug 2026, sole version)",
+   "exists": true,
+   "how_read": "abs page and HTML (https://arxiv.org/html/2608.05378v1) via WebFetch, 5 targeted reads (Thm 1.1, Secs. 1-3, 4.1, 4.2, 5)",
+   "findings": {
+    "Thm_1.1": "game G_{4,3,6,6}: input sets of sizes 4 and 3, output sets of size 6; a perfect strategy with local dimension 6; no perfect strategy with a maximally entangled state. State Eq. (2): (|11>+|22>+2|33>+2|44>+2|55>+2|66>)/sqrt18. MATCHES the claim.",
+    "Sec_3": "Inner product game: U_x, V_y unitaries of order m >= 2, S a nonzero PSD matrix of order m (NOT required to be diagonal, integer or non-scalar). Win iff <a|U_x^dag S V_y|b> != 0 (Eq. (1)). Prop. 3.1: every inner product game has a perfect strategy at local dimension m, with state (S x I)|Omega> normalized; Alice applies U_x^dag, Bob applies V_y^T, both measure in the computational basis. MATCHES the claim. Diagonal S is without loss of generality (absorb S's eigenbasis into U_x, V_y). The identification with the project holds when Bob also measures in orthonormal bases with m outcomes; Bob POVMs with more outcomes fall outside the definition.",
+    "Sec_4.1": "The text says the game was found by 'a computer search using a heuristic procedure analogous to the one used by [15]' ([15] = Lalonde, EJC 32(1) P1.18 (2025)). All unitaries in U(m) with columns in {-1,0,1} before normalization were enumerated up to trivial symmetries (column permutations and signs). Then a 'non-scalar diagonal matrix S with integral entries' was searched for so that the game, with these unitaries as possible inputs, is classically unfeasible. No range for S is stated. 'This was unsuccessfully attempted for m in {3,4,5}, and finally succeeded for m=6.' The claim's wording 'enumerated inner product games ... found no classically infeasible game' overstates exhaustiveness: only the unitaries were enumerated, the S search is heuristic, and coverage is unstated.",
+    "Sec_4.2": "'a slightly strengthened version of the n=4 level' of a hierarchy the introduction calls the tracial NPA hierarchy; 'rational certificate of infeasibility' (5.6 MB); formalized in Lean (theorem noPerfectMaximallyEntangledStrategy, parameter d). MATCHES the claim ('rational level-4 tracial-NPA certificate, Sec. 4.2').",
+    "Sec_5": "Open problems: a more natural or analytic counterexample; whether the game self-tests its state; self-test sets versus pseudo-telepathy sets; zero-error information theory. Nothing about qutrits or minimal dimension."
+   }
+  },
+  {
+   "source": "R. Chen, Robust self-testing of nonmaximal entanglement from a reduced inner product game, arXiv:2609.24349v1 (21 Sep 2026, sole version; '10 + 21 pages')",
+   "exists": true,
+   "how_read": "abs page and HTML v1 (first 100000 characters) via WebFetch",
+   "findings": "G_{4,3,5,5}: 4x3 questions, 5 answers each, local dimension 5. Self-tested state (2|00>+2|11>+2|22>+2|33>+|44>)/sqrt17. Cor. 2.5: no maximally entangled state of any finite dimension wins perfectly. Classical value 11/12. Makes no minimality claim ('Further reductions ... require separate arguments') and does not discuss dimension 3 or 4. Identifies Lalonde's game as the only known game needing nonmaximal entanglement. Says Renner et al. give non-maximal states supporting pseudo-telepathy in every local dimension >= 3, but such games 'may also admit perfect play using maximal entanglement'. MATCHES the claim (d=5)."
+  },
+  {
+   "source": "L. Mancinska, The right entanglement for perfect nonlocality and zero-error communication, arXiv:2610.06512v1 (5 Oct 2026, sole version)",
+   "exists": true,
+   "how_read": "abs page and HTML v1 via WebFetch: 4 reads at offset 0, 1 at offset 100000",
+   "findings": {
+    "flagged_magic_square": "5 questions and 5 answers per party; local dimension 5 (flag plus 2x2 block); Schmidt coefficients proportional to (1, sqrt2, sqrt2, sqrt2, sqrt2). Thm 3 and Cor. 4: no finite-dimensional maximally entangled strategy wins perfectly. Thm 11: exact self-test. MATCHES the claim's 'd=5'.",
+    "MISSED_by_claim_local_dimension_4_example": "Sec. 1.1 (modular construction): any pseudo-telepathy game that exactly self-tests a projective strategy at Phi_d and has rank-one outcomes v_0, v_1 (Alice) and w_0, w_1 (Bob) with <v_x|w_y> = c(-1)^{xy} can be flagged. The flagged game self-tests a state of local dimension d+1 with Schmidt coefficients proportional to (1, 1/c, ..., 1/c) (App. C, Thms 16-17). Applied to 'the rigid game associated with the Kochen-Specker set CK-31 [TC25]' with v0=(2,-1,0)/sqrt5, v1=(0,2,1)/sqrt5, w0=(1,0,2)/sqrt5, w1=(1,0,-2)/sqrt5 and c=2/5: 'The flagged game therefore self-tests a non-maximally entangled state of local dimension four' with coefficients proportional to (2,5,5,5). Open question 3: what is the smallest Schmidt rank of a pure state that perfectly wins a game with omega_ME < 1? 'Schmidt rank four is possible' (flagged CK-31); rank three is open. Also: 'Our construction cannot yield a local-dimension-three example' (adds one flag dimension, and no pseudo-telepathy exists in local dimension two, [BMT05]). [TC25] = Trandafir and Cabello, PRA 111, 052204 (2025).",
+    "status_caveat": "The d=4 example appears as a worked example in the Introduction, derived from the general Thms 16-17 and the rigidity of CK-31 from [TC25]. It is not a separately numbered theorem, and the Appendix C proof body was not read in full. It has the same evidentiary status as the other two unrefereed preprints."
+   }
+  },
+  {
+   "source": "Literature search for other games requiring non-maximal entanglement (5 web searches, standard and extended) and E. Zambrini Cruzeiro, A. Cabello, arXiv:2611.36617v1 (26 Nov 2026)",
+   "findings": "No paper through 2026-12-07 reports a Schmidt-rank-3 (two-qutrit) game requiring a non-maximal state. 2611.36617 does not mention Lalonde, Chen or Mancinska, or any such game. Mancinska calls Lalonde's game the 'first reported example'. One search-engine summary independently described 2610.06512 as certifying 'a non-maximally entangled state of local dimension four'."
+  }
+ ],
+ "exact_checks": [
+  {
+   "label": "exact (integer arithmetic plus SAT and brute force; negative-search exhaustive within the stated family)",
+   "what": "Exhaustive replay of the family in Lalonde Sec. 4.1: all real orthogonal bases of R^m with columns in {-1,0,1}^m, up to column permutations and signs, all used as inputs for both parties; S = diag(s) with s a non-scalar nonnegative integer vector. Classes of s are given by the vanishing sets {eps in {-1,0,1}^m : eps.s = 0}. All classes in {0..K}^m were tested. Because the losing sets are monotone, this covers every class that could be infeasible: the rays of the arrangement have entries <= 4 (m=4) and <= 16 (m=5) by the Hadamard bound.",
+   "results": {
+    "m=3": "13 rays, only 4 bases (standard basis and three {e_i, (e_j +- e_k)/sqrt2} bases). Every non-scalar s gives a classically feasible game (19 vanishing-set classes for K=10; 13 distinct zero patterns). Even S = I is classically feasible, so the m=3 family contains no pseudo-telepathy game at any state. Known qutrit KS games need entries outside {-1,0,1}. Lalonde's failed m=3 attempt is therefore essentially no evidence about two-qutrit games.",
+    "m=4": "40 rays, 32 bases. All 275 non-scalar classes (same for K=8 and K=12) are classically feasible. Control S = I is classically infeasible (Peres 24-ray KS set), which validates the encoding.",
+    "m=5": "121 rays, 136 bases, 22431 non-scalar classes (K=16). The only classically infeasible non-scalar cases are singular S = diag(0,1,1,1,1) and its permutations. These are maximally entangled on a 4-dimensional support, so the game is won by a rank-4 maximally entangled state. Every positive-definite non-scalar S is classically feasible. Read literally, with S allowed to be singular, 'found no classically infeasible game' is false at m=5. For positive-definite S it is true, and exhaustively so, which is stronger than Lalonde's heuristic claim.",
+    "m=6 fidelity check": "S = diag(1,1,2,2,2,2): 364 rays, 1408 bases. The full-family game is classically infeasible, consistent with Lalonde's reported success at m=6."
+   },
+   "files": ["lalonde_family_check.py", "lalonde_family_m3_K10.json", "lalonde_family_m3_K10.log", "lalonde_family_check_fast.py", "lalonde_family_fast_m3_K10.json", "lalonde_family_fast_m3_K10.log", "lalonde_family_fast_m4_K8.json", "lalonde_family_fast_m4_K8.log", "lalonde_family_fast_m4_K12.json", "lalonde_family_fast_m4_K12.log", "lalonde_family_fast_m5_K16.json", "lalonde_family_fast_m5_K16.log", "lalonde_m6_and_flag_checks.py", "lalonde_m6_and_flag_checks.json", "lalonde_m6_and_flag_checks.log"]
+  },
+  {
+   "label": "exact (sympy)",
+   "what": "Consistency of Mancinska's quoted CK-31 vectors",
+   "results": "v_x, w_y have unit norm and <v_x|w_y> = (2/5)(-1)^{xy}. The flagged state (c|bot,bot> + sum_j |jj>)/sqrt(c^2+3) with c = 2/5 has Schmidt coefficients proportional to (2,5,5,5), local dimension 4. This matches the paper's statement. It does not verify the rigidity hypothesis or Thms 16-17.",
+   "files": ["lalonde_m6_and_flag_checks.py", "lalonde_m6_and_flag_checks.json"]
+  }
+ ],
+ "corrected_statement": "As of 2026-12-07, games with a perfect quantum strategy but none with a maximally entangled state of any finite dimension are known only with local dimension 4 to 6, all in unrefereed 2026 preprints. Lalonde arXiv:2608.05378v1: G_{4,3,6,6}, d=6; Sec. 4.2 excludes maximally entangled strategies with a rational infeasibility certificate for a slightly strengthened level 4 of the tracial NPA hierarchy, formalized in Lean. Chen arXiv:2609.24349v1: G_{4,3,5,5}, d=5, robust self-test. Mancinska arXiv:2610.06512v1: Flagged Magic Square, d=5, and in Sec. 1.1 a flagged CK-31 game of local dimension 4 with Schmidt coefficients proportional to (2,5,5,5). Her Open question 3 says Schmidt rank four is possible and rank three is open, and her flagging construction cannot reach local dimension three. So no two-qutrit game is known that requires a non-maximal state. Lalonde's Sec. 4.1 heuristic search adds little here. It enumerated all real unitaries with {-1,0,1} columns, then searched non-scalar integer diagonal S with no stated range, and was 'unsuccessfully attempted for m in {3,4,5}'. The m=3 family has only 4 bases and contains no pseudo-telepathy game even at S = I. Lalonde's inner product game (win iff <a|U_x^dag S V_y|b> != 0; S any nonzero PSD matrix, diagonal WLOG) is exactly the support game of fixed orthonormal-basis measurements by both parties on the state proportional to sum_i s_i|ii>. That is the project's fixed-bases setting with S = diag(s) when Bob also measures in bases. A 7x6 game at non-maximal G would be new in this sense only with a proof that no maximally entangled strategy of any dimension wins it perfectly. Such a proof would answer Mancinska's Open question 3.",
+ "caps_and_limitations": [
+  "Web pages only (arXiv abs and HTML); no PDFs or file downloads. WebFetch returns model-generated summaries; key phrases were requested verbatim and agreed across separate reads. Mancinska's local-dimension-4 statement appeared in two reads of the HTML and independently in a search-engine summary.",
+  "Mancinska App. C (Thms 16-17) was read only through summaries. The proof that the CK-31 game meets the base-game hypotheses (rigidity from Trandafir-Cabello PRA 111, 052204) was not verified.",
+  "Chen's HTML was read for its first 100000 of 168161 characters (main text and early appendices).",
+  "The literature search used about 5 web searches; a newer preprint could exist that the search engine does not index.",
+  "Wall time about 40 of 60 minutes. CPU: at most one process at a time; the heaviest job (m=5 replay) took 18 s."
+ ]
+}

@@ -1,0 +1,8 @@
+P4_distinct rc=0 secs=0 args: 4 ../nonmax/results/cegar_P4B11_state.json
+  settings 4 distinct True cores 28 excluded 7 [0, 2, 3, 4, 18, 19, 26]
+P4_coinc rc=0 secs=0 args: 4 ../nonmax/results/cegar_P4B11_state.json --allow-coincident
+  settings 4 distinct False cores 28 excluded 6 [0, 2, 3, 4, 18, 26]
+P5_distinct rc=0 secs=1 args: 5 ../nonmax/results/cegar_B8_state.json
+  settings 5 distinct True cores 137 excluded 25 [2, 3, 4, 6, 7, 10, 11, 12, 18, 33, 59, 60, 62, 71, 77, 94, 107, 111, 121, 122, 123, 130, 132, 135, 136]
+P5_coinc rc=0 secs=0 args: 5 ../nonmax/results/cegar_B8_state.json --allow-coincident
+  settings 5 distinct False cores 137 excluded 15 [2, 3, 7, 10, 11, 12, 18, 59, 60, 71, 77, 107, 111, 122, 123]

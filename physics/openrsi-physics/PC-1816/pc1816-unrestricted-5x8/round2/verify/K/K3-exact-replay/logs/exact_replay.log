@@ -1,0 +1,53 @@
+OK   state_normalized  psi = (s|00>+s|11>+s3|22>)/N, N^2 = 2s^2+s3^2
+OK   Ep_resolves_D  sum v v^dag = diag(s,s,s3)
+OK   Ep_is_orthonormal_basis  D^-1/2 v_i = e1, (e2+-e3)/sqrt2: an orthonormal basis
+OK   Ep_A_effects_psd_rank1  Hermitian, all 2x2 minors 0, trace >= 0
+OK   Ep_A_effects_complete  sum of effects = I
+OK   Ep_B_effects_psd_rank1  Hermitian, all 2x2 minors 0, trace >= 0
+OK   Ep_B_effects_complete  sum of effects = I
+OK   theta_pdF_equals_asymF_at_Delta0  theta(n) = 1 - (S + Delta n_z)/(2T) reduces to 1 - s2/T when Delta = 0
+  E' overlaps: [n_z/2 + 1/2, s*(1 - n_z)/(2*(s + s3)), s*(1 - n_z)/(2*(s + s3))]
+OK   Ep_overlap_row1  r = (1+n_z)/2
+OK   Ep_overlap_rows23  r = s(1-n_z)/(2(s+s3))
+OK   Ep_monotone  row 1 increasing, rows 2,3 decreasing in n_z
+OK   Ep_top  row 1 bad iff n_z <= s3/(2s+s3)
+OK   Ep_bot  rows 2,3 bad iff n_z >= -s3(3s+2s3)/(s(2s+s3))
+OK   Ep_measure_equals_bound  unclipped band measure = s3/s = (s1-s2+s3)/s1
+  (bot+1)*(2+x) as polynomial in x = s3/s: -2*(x**2 + x - 1)
+OK   Ep_band_inside_iff  band inside [-1,1] iff s3/s <= (sqrt5-1)/2 ~ 0.618; beyond that E' does NOT attain the bound
+OK   Ep_at_s3_eq_s_measure_2_3  at s3 = s: E' bad-set measure 2/3 < bound 1
+OK   Ep_at_s3_0p7_below_bound  at s3/s = 7/10: measure 17/27 < 7/10
+OK   sym_resolves_D_any_axis  symmetric frame with equatorial axis at any azimuth a resolves diag(s,s,s3)
+OK   sym_a_A_effects_psd_rank1  Hermitian, all 2x2 minors 0, trace >= 0
+OK   sym_a_A_effects_complete  sum of effects = I
+OK   sym_a_B_effects_psd_rank1  Hermitian, all 2x2 minors 0, trace >= 0
+OK   sym_a_B_effects_complete  sum of effects = I
+OK   sym_row0_bloch  Bloch vector + u(a)
+OK   sym_row1_bloch  Bloch vector + u(a)
+OK   sym_row2_bloch  Bloch vector - u(a)
+OK   sym_row3_bloch  Bloch vector - u(a)
+OK   sym_row0_overlap  r = s(1 + n.u)/(2s+s3)  (using cp + cm = 1)
+OK   sym_row1_overlap  r = s(1 + n.u)/(2s+s3)  (using cp + cm = 1)
+OK   sym_row2_overlap  r = s(1 - n.u)/(2s+s3)  (using cp + cm = 1)
+OK   sym_row3_overlap  r = s(1 - n.u)/(2s+s3)  (using cp + cm = 1)
+OK   sym_asymF_zone  bad iff |n.u| <= s3/s (= s3/s1)
+OK   sym_symH_zone  threshold 1/2: bad iff |n.u| <= s3/(2s)
+OK   sym_asymF_measure  zone {|n.u|<=c} has sphere measure c (Archimedes, c<=1): s3/s = bound, for every s3<=s
+OK   symz_resolves_D  axis-z symmetric frame resolves D
+OK   E_resolves_D  E resolves diag(s1,s2,s3)
+OK   E_is_orthonormal_basis  E is the filtered frame of an orthonormal basis
+OK   E_overlaps  rows 1,2: s1(1+n_z)/(2(s1+s3)); row 3: (1-n_z)/2
+OK   E_bad_set_H  bad set in H: {0 <= n_z <= s3/s1}, H-measure s3/s1 (needs s3 <= s1)
+OK   cover_identity_symbolic  n*.u_j = sin((2j-1) pi/(2k)) for symbolic j, k (angle-difference formula)
+OK   cover_point_k2  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k3  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k4  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k5  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k6  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k7  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k8  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k9  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k10  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k11  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+OK   cover_point_k12  n* = (cos(pi/2+pi/2k), sin(.), 0): min_j |n*.u_j| = sin(pi/2k) exactly
+failures: 0  checks: 50

@@ -1,0 +1,556 @@
+{
+  "headline_verdict": "NO sum-14 game (6x8 = 48 or 8x6 = 48, nor any < 45 game or < 49 all-real game) exists in any tested family.",
+  "4mub_plus_2t": {
+    "scope": "ALL 4 Stab(Titov-12) orbits = ALL 66/66 pairs (ALL complex states & arbitrary finite complex POVMs)",
+    "result": "exact two-sided all-state W = {I_3/3} AND min = f_cov = 11 (6x11 = 66)",
+    "orbits": [
+      {
+        "titov_pair": [
+          0,
+          1
+        ],
+        "orbit_size": 3,
+        "W_eq_I3_n_duals": 60,
+        "min_exact": 11,
+        "f_cov_exact": 11,
+        "cover_bobs": [
+          [
+            "titov",
+            3
+          ],
+          [
+            "titov",
+            7
+          ],
+          [
+            "titov",
+            8
+          ],
+          [
+            "titov",
+            4
+          ],
+          [
+            "titov",
+            5
+          ],
+          [
+            "titov",
+            9
+          ],
+          [
+            "titov",
+            10
+          ],
+          [
+            "titov",
+            6
+          ],
+          [
+            "titov",
+            11
+          ],
+          [
+            "titov",
+            0
+          ],
+          [
+            "titov",
+            2
+          ]
+        ]
+      },
+      {
+        "titov_pair": [
+          0,
+          3
+        ],
+        "orbit_size": 27,
+        "W_eq_I3_n_duals": 60,
+        "min_exact": 11,
+        "f_cov_exact": 11,
+        "cover_bobs": [
+          [
+            "titov",
+            6
+          ],
+          [
+            "titov",
+            7
+          ],
+          [
+            "titov",
+            9
+          ],
+          [
+            "titov",
+            11
+          ],
+          [
+            "titov",
+            2
+          ],
+          [
+            "titov",
+            1
+          ],
+          [
+            "titov",
+            5
+          ],
+          [
+            "titov",
+            4
+          ],
+          [
+            "titov",
+            10
+          ],
+          [
+            "titov",
+            8
+          ],
+          [
+            "basis",
+            7
+          ]
+        ]
+      },
+      {
+        "titov_pair": [
+          3,
+          4
+        ],
+        "orbit_size": 9,
+        "W_eq_I3_n_duals": 60,
+        "min_exact": 11,
+        "f_cov_exact": 11,
+        "cover_bobs": [
+          [
+            "titov",
+            7
+          ],
+          [
+            "titov",
+            10
+          ],
+          [
+            "titov",
+            8
+          ],
+          [
+            "titov",
+            1
+          ],
+          [
+            "titov",
+            2
+          ],
+          [
+            "titov",
+            0
+          ],
+          [
+            "titov",
+            11
+          ],
+          [
+            "titov",
+            6
+          ],
+          [
+            "titov",
+            9
+          ],
+          [
+            "titov",
+            4
+          ],
+          [
+            "titov",
+            5
+          ]
+        ]
+      },
+      {
+        "titov_pair": [
+          3,
+          6
+        ],
+        "orbit_size": 27,
+        "W_eq_I3_n_duals": 60,
+        "min_exact": 11,
+        "f_cov_exact": 11,
+        "cover_bobs": [
+          [
+            "titov",
+            0
+          ],
+          [
+            "titov",
+            11
+          ],
+          [
+            "titov",
+            1
+          ],
+          [
+            "titov",
+            10
+          ],
+          [
+            "titov",
+            8
+          ],
+          [
+            "titov",
+            4
+          ],
+          [
+            "titov",
+            5
+          ],
+          [
+            "titov",
+            7
+          ],
+          [
+            "titov",
+            2
+          ],
+          [
+            "titov",
+            9
+          ],
+          [
+            "basis",
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "8_of_cab9": {
+    "scope": "ALL 9/9 eight-basis subsets of Cabello's 9 bases (single G432 orbit, E57 [1..8])",
+    "allstate_exact": {
+      "min_lb": 7,
+      "K_excluded": 6,
+      "proof_type": "tree",
+      "n_words": 33,
+      "n_cuts": 47,
+      "n_prunes": 538
+    },
+    "at_I3_exact": {
+      "f_cov": 7,
+      "min_exact": 9,
+      "integrality_gap": 2,
+      "kpart_K7_nodes": 179,
+      "kpart_K7_prunes": 125,
+      "kpart_K8_nodes": 87091,
+      "kpart_K8_prunes": 2963,
+      "cover_bobs": [
+        [
+          "basis",
+          0
+        ],
+        [
+          "basis",
+          10
+        ],
+        [
+          "basis",
+          12
+        ],
+        [
+          "basis",
+          16
+        ],
+        [
+          "basis",
+          11
+        ],
+        [
+          "basis",
+          19
+        ],
+        [
+          "basis",
+          21
+        ],
+        [
+          "basis",
+          17
+        ],
+        [
+          "basis",
+          14
+        ]
+      ]
+    }
+  },
+  "neighbors_zsqrt3": {
+    "f7_drop_0": {
+      "e57_bases": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "orbit_size": 1,
+      "allstate_exact": "W = empty",
+      "n_cuts": 9
+    },
+    "f7_drop_1": {
+      "e57_bases": [
+        0,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "orbit_size": 6,
+      "min_I3_exact": 10,
+      "f_cov_I3_exact": 10
+    },
+    "cab5_plus_1_e57": [
+      {
+        "extra": 1,
+        "orb": 9,
+        "min_I3_exact": 9,
+        "clique_I3": 9
+      },
+      {
+        "extra": 11,
+        "orb": 8,
+        "min_I3_exact": 9,
+        "clique_I3": 9
+      }
+    ],
+    "cab5_plus_1t": [
+      {
+        "titov": 0,
+        "orb": 3,
+        "min_I3_exact": 9,
+        "clique_I3": 9
+      },
+      {
+        "titov": 3,
+        "orb": 3,
+        "min_I3_exact": 9,
+        "clique_I3": 9
+      },
+      {
+        "titov": 6,
+        "orb": 6,
+        "min_I3_exact": 9,
+        "clique_I3": 9
+      }
+    ],
+    "4mub_plus_2_e57": [
+      {
+        "extra": [
+          1,
+          2
+        ],
+        "orb": 9,
+        "W_eq_I3": true,
+        "min_I3_exact": 12,
+        "clique_I3": 12
+      },
+      {
+        "extra": [
+          1,
+          4
+        ],
+        "orb": 27,
+        "W_eq_I3": true,
+        "min_I3_exact": 12,
+        "clique_I3": 12
+      },
+      {
+        "extra": [
+          1,
+          11
+        ],
+        "orb": 27,
+        "W_eq_I3": true,
+        "min_I3_exact": 12,
+        "clique_I3": 12
+      },
+      {
+        "extra": [
+          1,
+          16
+        ],
+        "orb": 54,
+        "W_eq_I3": true,
+        "min_I3_exact": 12,
+        "clique_I3": 12
+      },
+      {
+        "extra": [
+          11,
+          13
+        ],
+        "orb": 9,
+        "W_eq_I3": false,
+        "min_I3_exact": 10,
+        "clique_I3": 10
+      },
+      {
+        "extra": [
+          11,
+          16
+        ],
+        "orb": 9,
+        "W_eq_I3": false,
+        "min_I3_exact": 12,
+        "clique_I3": 12
+      },
+      {
+        "extra": [
+          11,
+          17
+        ],
+        "orb": 18,
+        "W_eq_I3": true,
+        "min_I3_exact": 12,
+        "clique_I3": 12
+      }
+    ],
+    "4mub_plus_3t": [
+      {
+        "titov": [
+          0,
+          1,
+          2
+        ],
+        "orb": 1,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 10
+      },
+      {
+        "titov": [
+          0,
+          1,
+          3
+        ],
+        "orb": 27,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 11
+      },
+      {
+        "titov": [
+          0,
+          3,
+          4
+        ],
+        "orb": 27,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 11
+      },
+      {
+        "titov": [
+          0,
+          3,
+          6
+        ],
+        "orb": 54,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 11
+      },
+      {
+        "titov": [
+          0,
+          3,
+          8
+        ],
+        "orb": 27,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 10
+      },
+      {
+        "titov": [
+          3,
+          4,
+          5
+        ],
+        "orb": 3,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 10
+      },
+      {
+        "titov": [
+          3,
+          4,
+          6
+        ],
+        "orb": 54,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 11
+      },
+      {
+        "titov": [
+          3,
+          6,
+          9
+        ],
+        "orb": 9,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 10
+      },
+      {
+        "titov": [
+          3,
+          6,
+          10
+        ],
+        "orb": 18,
+        "W_eq_I3": true,
+        "clique_I3": 10,
+        "cover_I3": 11
+      }
+    ]
+  },
+  "peres33_p7_plus1": {
+    "scope": "ALL 3 O(3,Z) orbits (6 b6 + 3 bisec + 1 tet0 = 10 configs) at G = I_3/3 over Z[sqrt(2)]",
+    "orbits": [
+      {
+        "label": "b6_0",
+        "orbit_size": 6,
+        "min_exact_at_I3": 7,
+        "proof_type": "tree",
+        "n_nodes": 82,
+        "n_prunes": 66
+      },
+      {
+        "label": "bisec_0",
+        "orbit_size": 3,
+        "min_exact_at_I3": 7,
+        "proof_type": "clique",
+        "n_nodes": 0,
+        "n_prunes": 0
+      },
+      {
+        "label": "tet0",
+        "orbit_size": 1,
+        "min_exact_at_I3": 7,
+        "proof_type": "tree",
+        "n_nodes": 929,
+        "n_prunes": 345
+      }
+    ]
+  },
+  "sec": 18.2
+}

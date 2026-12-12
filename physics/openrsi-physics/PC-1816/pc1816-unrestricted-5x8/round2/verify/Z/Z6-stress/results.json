@@ -1,0 +1,509 @@
+{
+ "claim_id": "Z6",
+ "verdict": "survives (not refuted, not overstated)",
+ "label": "exact for the class structure (Q(omega) arithmetic); numerical for the equivalences with round-one configurations; negative-search for newness",
+ "checks": {
+  "rebuild_exact": {
+   "configs": 400,
+   "names_equal_to_cfg_eis": true,
+   "float_vs_exact_mismatches": 0,
+   "queue_copies": {
+    "cfg_queue1.json": {
+     "n_z6c": 300,
+     "not_identical": []
+    },
+    "cfg_queue2.json": {
+     "n_z6c": 36,
+     "not_identical": []
+    }
+   },
+   "m_hist": {
+    "7": 249,
+    "4": 115,
+    "3": 19,
+    "2": 17
+   }
+  },
+  "classes": {
+   "track_classes": 163,
+   "members_partition_400": true,
+   "exact_monomial_maps_rep_to_member": 400,
+   "failures": [],
+   "exact_invariant_distinct_keys_level0_pairs": 163,
+   "level1": 163,
+   "level2_bargmann": 163,
+   "conclusion": "163 classes exactly; no two classes related by any unitary or antiunitary (exact pair-overlap multiset differs for every pair of class reps)"
+  },
+  "stored_float_maps": {
+   "checked": 400,
+   "failed": []
+  },
+  "controls": {
+   "stage2": {
+    "fourier_unitary_inv_equal": 25,
+    "conj_inv_equal": 25,
+    "random_monomial_found": 25,
+    "n": 25,
+    "unitary_search_finds_fourier_image": 25,
+    "cross_class_monomial_found": 0,
+    "cross_class_unitary_found": 0,
+    "cross_pairs_tested": 10
+   },
+   "stage3": [
+    {
+     "pair": [
+      "eis3_0:S5",
+      "mubF6_s4:000|003|012|015"
+     ],
+     "expected": true,
+     "found": true,
+     "m": [
+      5,
+      5
+     ]
+    },
+    {
+     "pair": [
+      "mubF12_s3:000|004|008",
+      "mubF6_s3:000|002|004"
+     ],
+     "expected": true,
+     "found": true,
+     "m": [
+      4,
+      4
+     ]
+    },
+    {
+     "pair": [
+      "eis3_0:Z6c_02_o3",
+      "mubF6_s3:000|002|004"
+     ],
+     "expected": true,
+     "found": true,
+     "m": [
+      4,
+      4
+     ]
+    },
+    {
+     "pair": [
+      "eis3_0:Z6c_01_o6",
+      "mubF6_s6:000|001|002|003|004|005"
+     ],
+     "expected": true,
+     "found": true,
+     "m": [
+      7,
+      7
+     ]
+    },
+    {
+     "pair": [
+      "eis3_0:S5",
+      "eis7_3:S5"
+     ],
+     "expected": false,
+     "found": false,
+     "m": [
+      5,
+      5
+     ]
+    },
+    {
+     "pair": [
+      "mubF6_s6:000|001|002|003|004|005",
+      "mubF6_s6:000|001|002|003|004|010"
+     ],
+     "expected": false,
+     "found": false,
+     "m": [
+      7,
+      7
+     ]
+    },
+    {
+     "pair": [
+      "eis21_24:Z6c_13_o6",
+      "eis21_23:Z6c_13_o6"
+     ],
+     "expected": false,
+     "found": false,
+     "m": [
+      7,
+      7
+     ]
+    }
+   ]
+  },
+  "old_classes": {
+   "n": 69,
+   "listed_equivalences_refound_by_own_unitary_search": 125,
+   "listed_total": 125,
+   "listed_without_records": 0,
+   "order3_identical_to_exact_Z3c": {
+    "n": 100,
+    "identical_to_exact_Z3c": 100,
+    "not_identical": [],
+    "exact_Z3c_rebuilds_matching_stored": 100,
+    "n_Z3c_rebuilt": 100
+   },
+   "degenerate_order6_classes": [
+    {
+     "class": 2,
+     "rep": "eis3_0:Z6c_12_o6",
+     "seed": 0,
+     "m": 3,
+     "seed_has_zero": false,
+     "equiv": [
+      "mubF6_s2:000|003"
+     ]
+    },
+    {
+     "class": 4,
+     "rep": "eis4_1:Z6c_01_o6",
+     "seed": 1,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis4_1:Z3c_01_o3",
+      "eis4_1:C4"
+     ]
+    },
+    {
+     "class": 7,
+     "rep": "eis4_1:Z6c_31_o6",
+     "seed": 1,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis4_1:S5",
+      "eis4_1:S4"
+     ]
+    },
+    {
+     "class": 8,
+     "rep": "eis7_2:Z6c_01_o6",
+     "seed": 2,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis7_2:Z3c_01_o3"
+     ]
+    },
+    {
+     "class": 11,
+     "rep": "eis7_2:Z6c_31_o6",
+     "seed": 2,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis7_2:S5",
+      "eis7_2:S4"
+     ]
+    },
+    {
+     "class": 37,
+     "rep": "eis13_7:Z6c_01_o6",
+     "seed": 7,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis13_7:Z3c_01_o3"
+     ]
+    },
+    {
+     "class": 40,
+     "rep": "eis13_7:Z6c_31_o6",
+     "seed": 7,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis13_7:S5",
+      "eis13_7:S4"
+     ]
+    },
+    {
+     "class": 41,
+     "rep": "eis13_8:Z6c_01_o6",
+     "seed": 8,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis13_8:Z3c_01_o3",
+      "gauss13_13:Z4c_01_o4"
+     ]
+    },
+    {
+     "class": 44,
+     "rep": "eis13_8:Z6c_31_o6",
+     "seed": 8,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis13_8:S5",
+      "eis13_8:S4",
+      "gauss13_13:S5",
+      "gauss13_13:S4",
+      "gauss13_13:Z4c_21_o4"
+     ]
+    },
+    {
+     "class": 60,
+     "rep": "eis16_11:Z6c_01_o6",
+     "seed": 11,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis16_11:Z3c_01_o3"
+     ]
+    },
+    {
+     "class": 63,
+     "rep": "eis16_11:Z6c_31_o6",
+     "seed": 11,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis16_11:S5",
+      "eis16_11:S4"
+     ]
+    },
+    {
+     "class": 64,
+     "rep": "eis16_12:Z6c_01_o6",
+     "seed": 12,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis16_12:Z3c_01_o3"
+     ]
+    },
+    {
+     "class": 67,
+     "rep": "eis16_12:Z6c_31_o6",
+     "seed": 12,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis16_12:S5",
+      "eis16_12:S4"
+     ]
+    },
+    {
+     "class": 84,
+     "rep": "eis19_14:Z6c_01_o6",
+     "seed": 14,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis19_14:Z3c_01_o3"
+     ]
+    },
+    {
+     "class": 87,
+     "rep": "eis19_14:Z6c_31_o6",
+     "seed": 14,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis19_14:S5",
+      "eis19_14:S4"
+     ]
+    },
+    {
+     "class": 88,
+     "rep": "eis19_15:Z6c_01_o6",
+     "seed": 15,
+     "m": 2,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis19_15:Z3c_01_o3"
+     ]
+    },
+    {
+     "class": 91,
+     "rep": "eis19_15:Z6c_31_o6",
+     "seed": 15,
+     "m": 3,
+     "seed_has_zero": true,
+     "equiv": [
+      "eis19_15:S5",
+      "eis19_15:S4"
+     ]
+    }
+   ]
+  },
+  "new_classes": {
+   "n": 94,
+   "members": 240,
+   "m_values_exact": [
+    7
+   ],
+   "families_cfgs_scanned": 3726,
+   "families_invariant_hits": 0,
+   "e57_seven_orbits_scanned": 644,
+   "e57_hits": 0,
+   "all_json_alice_configs_scanned": 5275,
+   "json_m7": 67,
+   "json_hits": 0,
+   "rounding_free_pool_m7": 711,
+   "rounding_free_close_pairs": [
+    {
+     "round1": "attack/povm/families/data/cfg_mubF6.json::mubF6_s6:000|001|002|003|004|005",
+     "class": 0,
+     "rep": "eis3_0:Z6c_01_o6",
+     "new": false,
+     "unitary_equiv": true
+    },
+    {
+     "round1": "attack/povm/families/data/cfg_queue1.json::mubF6_s6:000|001|002|003|004|005",
+     "class": 0,
+     "rep": "eis3_0:Z6c_01_o6",
+     "new": false,
+     "unitary_equiv": true
+    },
+    {
+     "round1": "round2/fourier/family/data/cfg_mubF6.json::mubF6_s6:000|001|002|003|004|005",
+     "class": 0,
+     "rep": "eis3_0:Z6c_01_o6",
+     "new": false,
+     "unitary_equiv": true
+    },
+    {
+     "round1": "e57[0, 10, 11, 12, 13, 14, 15]",
+     "class": 0,
+     "rep": "eis3_0:Z6c_01_o6",
+     "new": false,
+     "unitary_equiv": true
+    }
+   ],
+   "new_class_equivalences_found": [],
+   "zero_entry_seed_new_classes_with_common_ray": [
+    {
+     "class": 5,
+     "rep": "eis4_1:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    },
+    {
+     "class": 9,
+     "rep": "eis7_2:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    },
+    {
+     "class": 38,
+     "rep": "eis13_7:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    },
+    {
+     "class": 42,
+     "rep": "eis13_8:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    },
+    {
+     "class": 61,
+     "rep": "eis16_11:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    },
+    {
+     "class": 65,
+     "rep": "eis16_12:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    },
+    {
+     "class": 68,
+     "rep": "eis16_13:Z6c_01_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 70,
+     "rep": "eis16_13:Z6c_10_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 71,
+     "rep": "eis16_13:Z6c_11_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 72,
+     "rep": "eis16_13:Z6c_12_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 73,
+     "rep": "eis16_13:Z6c_13_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 74,
+     "rep": "eis16_13:Z6c_14_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 75,
+     "rep": "eis16_13:Z6c_15_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 77,
+     "rep": "eis16_13:Z6c_21_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 79,
+     "rep": "eis16_13:Z6c_23_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 81,
+     "rep": "eis16_13:Z6c_25_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 82,
+     "rep": "eis16_13:Z6c_31_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 83,
+     "rep": "eis16_13:Z6c_32_o6",
+     "common_rays_all_bases": 0
+    },
+    {
+     "class": 85,
+     "rep": "eis19_14:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    },
+    {
+     "class": 89,
+     "rep": "eis19_15:Z6c_10_o6",
+     "common_rays_all_bases": 1
+    }
+   ]
+  },
+  "dedup_replay": "track dedup.py rerun in a sandboxed copy (dedup_replay/): same printed counts, byte-identical z6c_classes.json"
+ },
+ "caveats": [
+  "newness is relative to round-one configurations stored with Alice sets (families data, every alice JSON under attack/round2/search/followup/nonmax, all 644 E57 seven-subset orbits); round-one skeptics had partially run 12 of the 94 new classes (attack/verify/C3/C1-stress/p3_results.jsonl, C1-coverage/data/gap_runs*.jsonl), including the target eis21_24:Z6c_13_o6, without result records in families data",
+  "the Fourier class 0 is also the E57 seven-subset orbit [0,10,11,12,13,14,15] (not among the 184 evaluated by C2)",
+  "two old classes (41 and 44), not one, also have gauss13_13 Z4c equivalents (track summary text says one)"
+ ],
+ "files": [
+  "qex.py",
+  "stage1.py",
+  "stage2.py",
+  "stage3.py",
+  "stage4.py",
+  "stage1.json",
+  "stage2.json",
+  "stage3.json",
+  "stage4.json",
+  "stage1.log",
+  "stage2.log",
+  "stage3.log",
+  "stage4.log",
+  "dedup_replay/dedup_replay.log",
+  "dedup_replay/data/z6c_classes.json"
+ ]
+}

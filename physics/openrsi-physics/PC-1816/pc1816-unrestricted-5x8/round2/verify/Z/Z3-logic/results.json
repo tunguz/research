@@ -1,0 +1,99 @@
+{
+ "claim": "Z3",
+ "verdict": "not refuted; reproduced and independently re-verified",
+ "track_verifier_rerun": {
+  "wempty": "verified 134 of 134 (track_verifier_wempty.log)",
+  "dead": "verified 147 of 147 (track_verifier_dead.log)"
+ },
+ "independent_exact_check": {
+  "script": "indep_check.py",
+  "wempty": "134 of 134",
+  "dead": "147 of 147",
+  "method": "own Q(omega) arithmetic (x+y*omega); PSD on a^perp via 2x2 compression onto explicit orthogonal basis; PD via characteristic-polynomial coefficients; exact rebuild compared with cfg_eis.json floats (tol 1e-9); seed columns vs float seeds (cos deficit <= 2.3e-16)",
+  "label": "exact"
+ },
+ "class_membership": {
+  "float_all_400": {
+   "n_member_names": 400,
+   "n_distinct": 400,
+   "equal_to_cfg_eis_Z6c_names": true,
+   "bad_maps": []
+  },
+  "exact_members_of_147_dead_classes": {
+   "classes_checked_exact": 147,
+   "members_checked_exact": 345,
+   "bad_exact": []
+  },
+  "label": "exact for the 345 configurations of the 147 dead classes (incl. 318 of the 134 W-empty classes); float for the rest"
+ },
+ "counts": {
+  "n_classes": 163,
+  "n_new": 94,
+  "n_old": 69,
+  "wempty_total": 134,
+  "wempty_new": 67,
+  "wempty_old": 67,
+  "old_not_wempty": [
+   0,
+   1
+  ],
+  "dead_total": 147,
+  "wempty_subset_dead": true,
+  "dead_not_wempty": [
+   25,
+   30,
+   36,
+   49,
+   51,
+   96,
+   97,
+   98,
+   100,
+   111,
+   113,
+   114,
+   157
+  ],
+  "alive_at_I_classes": [
+   0,
+   1,
+   14,
+   15,
+   24,
+   31,
+   32,
+   33,
+   58,
+   95,
+   119,
+   151,
+   152,
+   154,
+   160,
+   161
+  ],
+  "configs_covered_by_wempty": 318,
+  "configs_covered_by_dead": 345
+ },
+ "old_new": {
+  "old_classes_with_float_verified_equivalence_to_round_one_config": 69,
+  "new_classes": 94,
+  "configs_in_new_classes": 240,
+  "configs_in_old_classes": 160,
+  "note": "new = no equivalence found by the track search (not independently re-searched); old maps re-applied by this verifier"
+ },
+ "alive_scan_numerical": {
+  "script": "alive_scan.py",
+  "classes_without_dead_cert": 16,
+  "words_scanned": 32886,
+  "max_dist_I_to_K_w": 6.9297742995149615e-12,
+  "certified_dead_words_min_dist": 0.007533842841502466,
+  "label": "numerical (Clarabel SOCP, dist = -min tr H over dual cone with ||H||_F<=1)"
+ },
+ "round_one_consistency": "all 120 round-one records of configs equivalent to the 67 old W-empty classes say W empty (numerical SDP); no conflict",
+ "caveats": [
+  "statement is for the fixed Alice projective measurements of each configuration (as in the model)",
+  "the 16 classes without a dead certificate are alive at I only numerically (all 32886 words at distance <= 7e-12)",
+  "new/old split is the track search result; only the old-side equivalence maps were re-checked"
+ ]
+}

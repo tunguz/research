@@ -1,0 +1,208 @@
+{
+ "claim": "C6 (track M1, kind exact): in the original distinct-ray steered-basis model, 4x11, every 4xB and every 3xB have core-free proofs; the closure uses no distinct-ray schema; ablation for P=4 any B: removing perp, pole, trans or eigen schemas -> SAT, removing chain -> UNSAT.",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high",
+  "scope_note": "exact within the steered-basis model of nonmax/graph_sat.py (rank-one projective Alice, Bob bases T1/T2/T3, exclusions only via cross-setting adjacency, distinct rays used by base rules 1 (C4-free) and 3 (no hexagon)); every 4xB = B=174 (all Bob groups, counter vacuous: 0 counter clauses), every 3xB = B=63; 4x11 also follows from P4Ball."
+ },
+ "checks": {
+  "drup_check_recompiled_from_source": {
+   "P4B11_M1": [
+    "c proof: 730850 lemmas read, 931051 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 730645; 12.7 s",
+    "s VERIFIED"
+   ],
+   "P4Ball_M1": [
+    "c proof: 670302 lemmas read, 769649 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 670287; 11.8 s",
+    "s VERIFIED"
+   ],
+   "P3Ball_M1": [
+    "c proof: 16918 lemmas read, 27089 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 16303; 0.0 s",
+    "s VERIFIED"
+   ],
+   "label": "exact (DRAT/RUP)"
+  },
+  "independent_rup_minisat_propagation": {
+   "log": "indep_rup.log",
+   "P4Ball_M1": "VERIFIED, conflict after lemma 670287",
+   "P3Ball_M1": "VERIFIED, conflict after lemma 16303",
+   "label": "exact"
+  },
+  "schema_check_no_distinct": {
+   "log": "check_closure_nodistinct.log",
+   "result": "all closure clauses of P4B11_M1 (325,998), P4Ball_M1 (325,998), P3Ball_M1 (100,116) are instances of the 11 non-distinct schemas; no dr or perp(distinct) clause; aux_leaks 0"
+  },
+  "lex_premises_on_copies": {
+   "logs": [
+    "lex_P4B11.log",
+    "lex_P4Ball.log",
+    "lex_P3Ball.log"
+   ],
+   "result": "LEX-LEADER PREMISES HOLD for all three (group order 31104 / 1296; invariance; lex == symbreak; base == regenerated graph_sat.build; any-B CNFs have 0 counter clauses)"
+  },
+  "independent_invariance_own_group_action": {
+   "P4B11_M1": true,
+   "P4Ball_M1": true,
+   "P3Ball_M1": true
+  },
+  "regeneration": [
+   {
+    "name": "P4B11_M1",
+    "regenerated_clauses_identical": true,
+    "n_clauses": 343505,
+    "varmap_identical_to_pool": true,
+    "sections_identical": true
+   },
+   {
+    "name": "P4Ball_M1",
+    "regenerated_clauses_identical": true,
+    "n_clauses": 339767,
+    "varmap_identical_to_pool": true,
+    "sections_identical": true
+   },
+   {
+    "name": "P3Ball_M1",
+    "regenerated_clauses_identical": true,
+    "n_clauses": 102038,
+    "varmap_identical_to_pool": true,
+    "sections_identical": true
+   }
+  ],
+  "ablation_P4_B174_rerun": {
+   "perp (hdef+perp+ind)": {
+    "dropped": [
+     "hdef",
+     "perp",
+     "ind"
+    ],
+    "result": "SAT",
+    "model_checked_all_clauses": true
+   },
+   "pole": {
+    "dropped": [
+     "pole"
+    ],
+    "result": "SAT",
+    "model_checked_all_clauses": true
+   },
+   "trans": {
+    "dropped": [
+     "trans"
+    ],
+    "result": "SAT",
+    "model_checked_all_clauses": true
+   },
+   "chain (+chaineig)": {
+    "dropped": [
+     "chain",
+     "chaineig"
+    ],
+    "result": "UNSAT",
+    "drup_check": [
+     "c proof: 697388 lemmas read, 771370 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 697363; 12.0 s",
+     "s VERIFIED"
+    ]
+   },
+   "eigen (eigR+eigP)": {
+    "dropped": [
+     "eigR",
+     "eigP"
+    ],
+    "result": "SAT",
+    "model_checked_all_clauses": true
+   },
+   "chain only (chaineig kept)": {
+    "dropped": [
+     "chain"
+    ],
+    "result": "UNSAT",
+    "drup_check": [
+     "c proof: 658385 lemmas read, 743213 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 658263; 11.6 s",
+     "s VERIFIED"
+    ]
+   },
+   "chaineig only": {
+    "dropped": [
+     "chaineig"
+    ],
+    "result": "UNSAT",
+    "drup_check": [
+     "c proof: 676666 lemmas read, 773853 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 676485; 11.9 s",
+     "s VERIFIED"
+    ]
+   },
+   "pos": {
+    "dropped": [
+     "pos"
+    ],
+    "result": "UNSAT",
+    "drup_check": [
+     "c proof: 700565 lemmas read, 808380 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 700411; 13.5 s",
+     "s VERIFIED"
+    ]
+   },
+   "set": {
+    "dropped": [
+     "set"
+    ],
+    "result": "SAT",
+    "model_checked_all_clauses": true
+   },
+   "none removed": {
+    "dropped": [],
+    "result": "UNSAT",
+    "drup_check": [
+     "c proof: 670302 lemmas read, 769649 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 670287; 12.8 s",
+     "s VERIFIED"
+    ]
+   }
+  },
+  "semantic_test_constructed_realizations": {
+   "P4Ball_M1": {
+    "realizations": 600,
+    "discarded_ambiguous": 20,
+    "violations": {},
+    "premise_fired_counts": {
+     "trans": 579040,
+     "pole": 25584,
+     "ind": 34769,
+     "hdef": 560915,
+     "perp": 706329,
+     "chain": 48627,
+     "chaineig": 44016,
+     "eigR": 386232,
+     "eigP": 102704
+    }
+   },
+   "P3Ball_M1": {
+    "realizations": 400,
+    "discarded_ambiguous": 6,
+    "violations": {},
+    "premise_fired_counts": {
+     "ind": 13520,
+     "hdef": 190049,
+     "trans": 188372,
+     "eigR": 184044,
+     "pole": 12280,
+     "perp": 225366,
+     "chain": 10635,
+     "chaineig": 18018,
+     "eigP": 42042
+    }
+   },
+   "positive_control_mutated_pole_trans_P3": {
+    "realizations": 150,
+    "violations": {
+     "trans": 1273,
+     "pole": 329
+    }
+   },
+   "label": "numerical (floating point, tolerance 1e-9, ambiguous band discarded)"
+  }
+ },
+ "notes": [
+  "The track ablation is solver output only; here every SAT result was checked against every clause and every UNSAT result (chain+chaineig, chain only, chaineig only, pos, none removed) DRAT-checked. Extra: removing set -> SAT, removing pos -> UNSAT.",
+  "lex_premise_m1.py writes NAME.lexpremise.json beside the CNF, so the track how-to-check command overwrites archived files; it was run here on copies (proofcopy/).",
+  "The round-one 4x11 proofs used 27 (B1: 25 archived + 2 new) and 25 (B2) blocked cores; the M1 states have cores=0, lazy_images=0, full=0."
+ ]
+}

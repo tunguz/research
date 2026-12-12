@@ -1,0 +1,18 @@
+max lambda_min optimal 0.2435193481335696 25.3s
+[[ 0.243519+0.j -0.      +0.j  0.      -0.j]
+ [-0.      -0.j  0.37824 +0.j -0.      -0.j]
+ [ 0.      +0.j -0.      +0.j  0.37824 +0.j]]
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N4-independent/wpoint.py:43: FutureWarning: 
+    You didn't specify the order of the vec expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  cons.append(cp.norm(cp.hstack([cp.real(cp.vec(D)), cp.imag(cp.vec(D))]), 2) <= r)
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N4-independent/wpoint.py:45: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver)
+G = diag [0.333333 0.333333 0.333333] optimal_inaccurate max residual 0.03990333232206977 60.8s
+G = diag [0.243524 0.378238 0.378238] optimal_inaccurate max residual 2.018277943613896e-06 98.9s
+G = diag [0.235  0.3825 0.3825] optimal max residual 8.49029586386924e-08 138.7s
+G = diag [0.225  0.3875 0.3875] optimal max residual 3.7892314056817653e-08 175.8s
+G = diag [0.2 0.4 0.4] optimal_inaccurate max residual 0.019157286960125926 215.2s

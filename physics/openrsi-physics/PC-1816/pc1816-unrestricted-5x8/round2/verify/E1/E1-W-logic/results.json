@@ -1,0 +1,188 @@
+{
+ "claim_id": "E1-W",
+ "verdict": "not refuted, not overstated",
+ "confidence": "high",
+ "statement_checked": "W = {G PSD, Tr G = 1 : every Alice word excludable at G} equals {I/3} for Alice bases E57 [10,11,12,14,16,19] (any shared two-qutrit state, arbitrary finite Bob POVMs, fixed Alice projective measurements).",
+ "checks": {
+  "rerun_track_verifiers": {
+   "label": "exact",
+   "files": [
+    "rerun_verify_e1.log",
+    "rerun_verify_e1_alt.log"
+   ],
+   "result": "PART II and PART IV pass in both verify_e1.py and verify_e1_alt.py (system python3 3.9.6); PART III also passes (outside this claim)"
+  },
+  "bases_are_library_e57_10_11_12_14_16_19": {
+   "label": "exact-identity (float ray comparison of exact sixth-root vectors)",
+   "file": "check_bases.json",
+   "result": {
+    "cert_W.json": {
+     "as_listed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "conjugated": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "cert_member.json": {
+     "as_listed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "conjugated": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    "cert_P435.json": {
+     "as_listed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "conjugated": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    }
+   }
+  },
+  "independent_part_a": {
+   "label": "exact (sympy, charpoly PSD test of P_a H P_a, true real coordinates for rank, explicit nonnegative combinations for all 16 vectors +-E_k)",
+   "file": "indep_W.json",
+   "result": "18 words = genuine distinct words; all H_w Hermitian traceless; PSD on all 108 word-planes (each compression rank one: trace 2 or 1, determinant 0); sum c_w H_w = 0 with c_w in {1,2}; rank 8; positive spanning verified explicitly"
+  },
+  "mutation_controls_part_a": {
+   "label": "negative controls",
+   "file": "indep_W_mutations.json",
+   "result": {
+    "flip_x01_word0": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "change_word0_last_entry": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "weight_2_to_1": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "diag_tweak_word0": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "trace_nonzero": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "drop_last_dual": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "swap_y01_w0_w1": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "replace_basis4": {
+     "indep_accepts": false,
+     "verify_e1_partII_accepts": false,
+     "verify_e1_alt_part2_accepts": false
+    },
+    "unmutated": {
+     "indep_accepts": true,
+     "verify_e1_partII_accepts": true,
+     "verify_e1_alt_part2_accepts": true
+    }
+   }
+  },
+  "independent_part_b": {
+   "label": "exact (sympy algebraic field QQ<sqrt(-3)>)",
+   "file": "indep_member.json",
+   "result": {
+    "words": 729,
+    "terms": 4236,
+    "vector_kinds": {
+     "alice_ray": 3684,
+     "special_line": 480,
+     "other": 72
+    },
+    "words_needing_non_line_vectors": 18,
+    "float_maxdev": 5.347542221830667e-16
+   }
+  },
+  "orbit_structure": {
+   "label": "exact (finite group computation on sixth-root exponents)",
+   "file": "orbits.json",
+   "result": {
+    "stabilizer": 36,
+    "word_orbits": 28,
+    "sizes": {
+     "18": 14,
+     "36": 13,
+     "9": 1
+    },
+    "certW_words_equal_orbit_of_000000": true,
+    "nonspecial_member_words_equal_orbit_of_000100": true
+   }
+  },
+  "numeric_primal_sdp": {
+   "label": "numerical (cvxpy/Clarabel, own code)",
+   "file": "numeric_primal.json",
+   "result": {
+    "I3_all_729_excludable_max_s_star": 6.8994096404649346e-09,
+    "tight_words_at_I3": {
+     "n_tight": 36,
+     "equals_union_of_two_orbits": true
+    },
+    "random_and_perturbed_states_tested": 40,
+    "every_case_has_non_excludable_orbit0_word": true,
+    "exact_dual_bound_violations": 0
+   }
+  }
+ },
+ "logic_audit": [
+  "Single-word cone C({w}) = sum_{a in w} PSD(a^perp): lines hitting w lie in some a^perp, so H_w PSD on the six planes gives Tr(H_w G) >= 0 whenever w is excludable at G.",
+  "Positive dependency with all c_w > 0 plus rank 8 implies the H_w positively span the traceless space; then Tr(H_w Z) >= 0 for all w forces -Tr(Z^2) >= 0, Z = 0. Normalization-free (cone argument); Tr G = 1 gives I/3.",
+  "Part (b): F = c v v^dag with v^dag a = 0 annihilates a; POVMs sum to I exactly, so every word is excludable at G = I, hence at I/3 (cones scale-invariant).",
+  "Steered convention: the certificate bases equal the library bases as listed; W = {I/3} is invariant under global complex conjugation, so the outcome-vector vs steered-ray reading does not matter.",
+  "Mixed states reduce to pure components (support of a mixture is the union of supports)."
+ ],
+ "notes": [
+  "'Special lines suffice for 711 words' uses the track's generator convention, in which the 18 Alice-ray directions count as lines; under the task's stricter definition (common perpendicular of rays from different settings), 3684 of 4236 vectors are Alice-ray directions, 480 are cross-setting special lines, 72 are other plane vectors. Validity only needs orthogonality to a ray of the word, which holds exactly.",
+  "Uniqueness of each tight dual (the cone of traceless duals being a single ray) was not checked exactly; it is not needed for the argument.",
+  "The claim is scoped to these fixed six projective Alice measurements (and their unitary/antiunitary images)."
+ ]
+}

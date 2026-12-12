@@ -1,0 +1,28 @@
+$ /private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python /Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/lex_premise_m1.py /Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/M1/C5-logic/negctl/lazy_forged /Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/runs/p4b11/state.json
+clauses read 343506 sections [('base', 16362), ('lex', 1145), ('closure:set', 12), ('closure:pos', 3234), ('closure:trans', 48840), ('closure:chain', 24420), ('closure:chaineig', 2772), ('closure:eigR', 5544), ('closure:eigP', 6468), ('closure:pole', 720), ('closure:ind', 378), ('closure:hdef', 11940), ('closure:perp', 221670), ('lazy', 1)]
+base semantic 12624, counter 3738, closure 325998, full 0, lazy 1, lex 1145
+1. group order generated: 31104 (expect 31104 ) True
+2. generator 0: invariant True
+2. generator 1: invariant True
+2. generator 2: invariant True
+2. generator 3: invariant True
+2. generator 4: invariant True
+2. generator 5: invariant True
+2. generator 6: invariant True
+2. generator 7: invariant True
+2. generator 8: invariant True
+2. generator 9: invariant True
+2. generator 10: invariant True
+2. ALL GENERATORS PRESERVE base(semantic) + closure + full-orbit blocks: True | distinct clauses 338622
+3. lazy clauses that are certified-core images: 1/1 False
+3b. full section == union of full orbits of small cores: True 0
+4. lex section == symbreak.clauses: True 1145 | model sections == regenerated graph_sat.build clauses: True
+4. counter semantic vars == group vars: True 174
+4. counter: 11-subsets SAT 60/60; 12-subsets SAT 0/60 True
+5. lex_leq brute force: tested 10160 mismatches 0
+{"group_order_ok": true, "invariant": true, "lazy_images_ok": false, "full_orbits_ok": true, "provisional_premises_ok": true, "provisional_premises": null, "lex_ok": true, "base_ok": true, "counter_ok": true, "lexleq_mismatches": 0, "clauses": 343506, "semantic_invariant_clauses": 338622, "lazy": 1, "full": 0, "all_ok": false}
+LEX-LEADER PREMISES FAIL
+
+--- stderr ---
+
+returncode 0

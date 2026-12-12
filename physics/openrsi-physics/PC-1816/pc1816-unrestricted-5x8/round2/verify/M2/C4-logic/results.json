@@ -1,0 +1,116 @@
+{
+ "verifier": "M2/C4-logic (adversarial verification, lens: line-by-line audit of reasoning, proof and code)",
+ "claim_id": "C4",
+ "claim": "In the coincident-ray steered-basis model, no 3-setting pseudo-telepathy game exists for any number of Bob settings. A single 5-edge core blocks every 3-setting cover; the run uses B = 200, which makes the cardinality bound vacuous.",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "checks": {
+  "track_how_to_check": {
+   "drup_check": "s VERIFIED: 3670 lemmas, 4028 deletions ignored, 0 failures, top-level conflict at lemma 3499 (no explicit empty clause; standard)",
+   "check_coinc": "core0000.json: OK; checked 1, failed 0",
+   "label": "exact (reproduced)"
+  },
+  "archive_integrity": {
+   "sha256_cnf": "be5324eb56452e549c023335d9489d8a8c0354e0e1bf34c7e5e336195ee890f0 (matches results.json)",
+   "sha256_drat": "96414f3be0520a15ad593781090e5607e0a4b4116b88fb5f091cb497013391b4 (matches results.json)",
+   "regenerated_cnf": "final_c.py --P 3 --B 200 --state runs/P3B200.json re-run into regen/: byte-identical to proof/P3B200_coinc.cnf.gz; cadical195, glucose4, minisat22 all UNSAT (regen/final_c_regen.log)",
+   "cnf_audit_rerun": "cnf_audit_P3B200_rerun.json: identical multisets, 4163 = 3537 base + 464 lex + 162 orbit images",
+   "lex_audit_rerun": "audit_P3B200_rerun.json: 0 generator violations on 3537 base clauses (all named variables mapped), 162 image sets closed under the generators"
+  },
+  "cardinality_vacuity": {
+   "file": "card_vacuity_P3.json",
+   "group_variables": {
+    "T1": 9,
+    "T2": 27,
+    "T3": 84,
+    "total": 120
+   },
+   "seqcounter_clauses": {
+    "B=200": 0,
+    "B=120": 0,
+    "B=119": 1,
+    "B=14": 3060
+   },
+   "conclusion": "the CNF contains no cardinality clause at all, so UNSAT holds for every B (exact).",
+   "note": "the audit fields card_semantics_ok_300=true and card_named_vars_equal_all_groups=false are vacuous at B=200 (no CARD clauses); harmless."
+  },
+  "core_certificate_by_hand": {
+   "edges": "X00 _|_ X22, X01 _|_ X22, X02 _|_ X10, X02 _|_ X12, X11 _|_ X22 (standard inner product of steered vectors; settings K-orthonormal, K = G^-1 > 0)",
+   "derivation": "K X02 is orthogonal to X00, X01 (K-orthonormality), so X22 ~ K X02; likewise X02 ~ K X11, i.e. X11 ~ K^-1 X02; then 0 = X11^* X22 ~ (K^-1 X02)^* K X02 = |X02|^2, contradiction.",
+   "assumptions_used": "K Hermitian positive definite, vectors nonzero, vectors of one setting linearly independent; NO distinct-ray assumption, so it holds with any coincidence pattern.",
+   "checker_rules_rechecked": "perp (fact 14: k=-1, fact 15: k=+1), transfer (18: m = 0-(-1) = 1; 23: m = 1-1 = 0), self_orthogonal; exponent bookkeeping in check_coinc.py verified line by line.",
+   "label": "exact"
+  },
+  "rules_by_hand": "R1' (two independent vectors have a 1-dim common orthogonal complement; same-setting vectors never proportional), R2, R3' (pole rule + K^2 diagonal in K^(1/2)y basis), Q1-Q5 re-proved; all valid for every PD K.",
+  "independent_encoding": {
+   "script": "indep_p3.py (written from the model definition, not from cmodel.py)",
+   "features": "class-level recorded orthogonality via arbitrary class members (more permissive than the track's CNF), T1 for every u incl. coincident anchors, T2 for every edge, T3 for every vertex triple, no lex-leader, no cardinality",
+   "result_all_rules_with_core": {
+    "cadical195": "UNSAT",
+    "glucose4": "UNSAT",
+    "minisat22": "UNSAT",
+    "lingeling": "UNSAT",
+    "vars": 4599,
+    "clauses": 21843,
+    "core_images": 162
+   },
+   "drat": "cadical proof (207958 lemmas) verified by drup_check (drup_check_indep_p3_separate.log, conflict at lemma 206883) and by myrup_indep (myrup_indep_indep_p3.log)",
+   "without_core": "SAT; 200 distinct (E,C) models enumerated, every one contains an image of the 5-edge core",
+   "ablation_with_core": {
+    "drop_R1": "SAT",
+    "drop_R2": "SAT",
+    "drop_R3": "UNSAT",
+    "drop_Q1": "SAT",
+    "drop_Q2": "UNSAT",
+    "drop_Q3": "SAT",
+    "drop_Q4": "SAT",
+    "drop_Q5": "UNSAT",
+    "no_rules": "SAT"
+   },
+   "minimal_rule_subsets": [
+    [
+     "R1",
+     "R2",
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    [
+     "R1",
+     "R2",
+     "Q1",
+     "Q3",
+     "Q4",
+     "Q5"
+    ]
+   ],
+   "label": "exact (DRAT-checked) for the model; ablation is a by-product"
+  },
+  "encoding_vs_model_semantics_P3": {
+   "mine_vs_cmodel_Config": "enc_vs_config_p3.json: 5000 random class-uniform configurations (4944 with coincidences), 135000 word tests, 0 completeness and 0 soundness failures",
+   "track_cnf_vs_cmodel_Config": "track_enc_vs_config_p3.json: track CNF (cmodel.build P=3 B=200, coverage clauses S/G/D/W only), 5000 configurations, 135000 word tests, 0 failures. Fills a gap: the track's enc_test was run only for P=4 and P=5.",
+   "label": "numerical/sampled (supporting the analytic completeness argument)"
+  },
+  "proof_checkers_on_archived_proof": {
+   "drup_check": "VERIFIED, conflict at lemma 3499",
+   "my_rup_check_py": "rup_check_P3B200.log: VERIFIED, top-level conflict after lemma 3499",
+   "myrup_indep": "myrup_indep_P3B200.log: VERIFIED after 3499 lemmas (needs decompressed input; it reads raw text, so .gz input must not be passed)",
+   "negative_control": "CNF without the 162 core images: drup_check, myrup_indep and rup_check.py all reject the same proof at lemma 150; base+lex alone is SAT (negctl/)"
+  },
+  "track_cnf_without_lex": {
+   "file": "track_cnf_nolex.log",
+   "result": "cmodel.build(3,200) + 162 core images, no lex-leader clauses: cadical195, glucose4, minisat22 UNSAT; base alone SAT. The lex-leader premise is not needed for the P=3 result."
+  }
+ },
+ "observations": [
+  "UNSAT needs, besides the core orbit, the exact base rules R1', R2, Q1, Q3, Q4 and one of Q2/Q5 (all valid); R3' is not needed.",
+  "Scope: rank-one projective Alice measurements; Bob restricted to T1/T2/T3 steered bases with class-level credited zeros; special-line Bob vectors, general POVMs, uncredited same-setting orthogonality and incidental zeros are outside the model (as the track states).",
+  "Trace normalization is irrelevant here: all relations (orthogonality, proportionality) are homogeneous."
+ ],
+ "python_rup_check_on_independent_proof": "stopped by the verifier after about 18 minutes (pure-Python checker too slow for 207958 lemmas); this proof was verified by drup_check and myrup_indep instead",
+ "wall_time": "09:46-10:22 EST, at most 2 concurrent processes"
+}

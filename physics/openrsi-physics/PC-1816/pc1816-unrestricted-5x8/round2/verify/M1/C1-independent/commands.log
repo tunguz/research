@@ -1,0 +1,28 @@
+# Verifier M1/C1-independent: commands run (PY = scratchpad venv python; D = round2/steered/exact5x8/proof)
+$PY my_enc.py testlex                                   # lex encoder brute-force test: True
+$PY my_enc.py 3 100 cadical195 myenc_P3 --dump          # own encoding P3, lex (120 group elements): UNSAT 0.03 s
+$PY my_enc.py 3 -1 cadical195 myenc_P3_nolex --dump     # own encoding P3, NO symmetry breaking: UNSAT 0.14 s
+$PY my_enc.py 4 300 cadical195 myenc_P4 --dump          # own encoding P4, lex (343 group elements): UNSAT 8.35 s
+$PY my_enc.py 3 -1 cadical195 myenc_P3_sameset_nolex --sameset --dump   # + same-setting orthogonality: UNSAT 0.47 s
+$PY my_enc.py 4 300 cadical195 myenc_P4_sameset --sameset --dump        # + same-setting orthogonality: UNSAT 21.9 s
+$PY my_enc.py 4 -1 cadical195 myenc_P4_nolex             # P4, no symmetry breaking (background; see myenc_P4_nolex.log)
+$PY resolve_other.py myenc_P3.cnf.gz glucose4,maplechrono,cadical195 myenc_P3.drat   # UNSAT x3
+$PY resolve_other.py myenc_P4.cnf.gz glucose4,maplechrono                             # UNSAT x2
+$PY resolve_other.py myenc_P4.cnf.gz cadical195 myenc_P4.drat                         # proof 1,653,543 lines
+cc -O2 -o myrup myrup.c                                  # own forward RUP checker
+./myrup myenc_P3.cnf myenc_P3.drat                       # VERIFIED (770 lemmas)
+./myrup ctrl_half.cnf myenc_P3.drat                      # negative control: NOT VERIFIED (501 failing lemmas)
+./myrup myenc_P4.cnf myenc_P4.drat                       # VERIFIED (717,934 lemmas)
+./myrup myenc_P3_nolex.cnf myenc_P3_nolex.drat           # VERIFIED (40,884 lemmas)
+./myrup myenc_P3_sameset_nolex.cnf myenc_P3_sameset_nolex.drat   # VERIFIED (44,598 lemmas)
+./myrup myenc_P4_sameset.cnf myenc_P4_sameset.drat       # VERIFIED (760,812 lemmas)
+./myrup trackproof/P4Ball_coinc_M1.cnf trackproof/P4Ball_coinc_M1.drat   # VERIFIED, conflict after lemma 653,958
+./myrup trackproof/P3Ball_coinc_M1.cnf trackproof/P3Ball_coinc_M1.drat   # VERIFIED, conflict after lemma 26,945
+./myrup trackproof/P4B11_coinc_M1.cnf trackproof/P4B11_coinc_M1.drat     # VERIFIED, conflict after lemma 640,438
+$PY track_invariance.py $D/P4Ball_coinc_M1.cnf.gz ... 4 inv_track_P4.json   # 338,814 non-lex clauses invariant under 11 generators; lex section = expected
+$PY track_invariance.py $D/P3Ball_coinc_M1.cnf.gz ... 3 inv_track_P3.json   # 101,673 non-lex clauses invariant under 8 generators; lex section = expected
+$PY soundness_test.py   (real exact realizations)    track P3 N=30, track P4 N=60, mine P3 N=40, mine P4 N=60: 0 violated clauses
+$PY soundness_complex.py (complex exact realizations) track P4 N=120, track P3 N=80, mine P4 N=120: 0 violated clauses
+sanity.py: see sanity.json
+my_enc.py 4 -1 (no symmetry breaking): UNSAT 1381.4 s (cadical195; no proof logged)
+note: plain .cnf/.drat copies and trackproof/ (decompressed track files) removed after checking; regenerate with gzip -dc

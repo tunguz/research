@@ -1,0 +1,119 @@
+{
+ "S0_unit_n": {
+  "ok": true,
+  "note": "|n|^2 = 1 for n = (2cd cp, 2cd sp, c^2-d^2)"
+ },
+ "S0_bloch_of_e": {
+  "ok": true,
+  "note": "Bloch vector of c(n) is n"
+ },
+ "A1_Ep_resolves_D": {
+  "ok": true,
+  "note": "E' = {(sqrt s,0,0),(0,sqrt(s/2),+-sqrt(s3/2))} resolves diag(s,s,s3)"
+ },
+ "A1_Ep_is_orthonormal_basis": {
+  "ok": true,
+  "note": "E' = D^1/2 beta with beta an orthonormal basis (projective measurement)"
+ },
+ "A2_Ep_overlaps": {
+  "ok": true,
+  "note": "|e^dag v|^2 = s(1+n_z)/2, (s/2)(1-n_z)/2 (x2), from the qubit ray directly"
+ },
+ "A3_Ep_monotone": {
+  "ok": true,
+  "note": "r1 increasing, r2=r3 decreasing in n_z, so the bad set is the zone {bot <= n_z <= top}"
+ },
+ "A4_Ep_top_bot": {
+  "ok": true,
+  "note": "top = s3/(2s+s3), bot = -s3(3s+2s3)/(s(2s+s3))"
+ },
+ "A5_Ep_measure": {
+  "ok": true,
+  "note": "zone width 2 s3/s, uniform sphere measure (Archimedes: width/2) = s3/s when the zone lies in [-1,1]"
+ },
+ "A6_Ep_range": {
+  "ok": true,
+  "note": "bot >= -1 iff s3/s <= (sqrt5-1)/2 = 0.618...; for larger s3/s the zone is clipped"
+ },
+ "A7_Ep_clipped_measure": {
+  "ok": true,
+  "note": "for s3/s > 0.618 the E' bad set measure is (1+x)/(2+x) < x (e.g. 2/3 < 1 at s3=s): E' attains the bound only for s3/s <= 0.618"
+ },
+ "A8_bounds_at_equal": {
+  "ok": true,
+  "note": "per-input bounds of rules 4c (T4) and 4d (T5) both equal s3/s1 at s1 = s2"
+ },
+ "A9_T5_at_equal": {
+  "ok": true,
+  "note": "T5 at s1=s2 factors as (2s1+s3)(s1 - k s3) < 0, i.e. s3/s1 > 1/k: the union bound stops exactly at 1/k"
+ },
+ "B1_symEp_resolves_D": {
+  "ok": true,
+  "note": "symmetric E' {(sqrt(s/2),0,+-sqrt(s3)/2),(0,sqrt(s/2),+-sqrt(s3)/2)} resolves diag(s,s,s3)"
+ },
+ "B1b_symEp_is_rank1_POVM": {
+  "ok": true,
+  "note": "4-outcome rank-one POVM (not projective): sum beta beta^dag = I with 4 vectors in C^3"
+ },
+ "B2_symEp_overlaps": {
+  "ok": true,
+  "note": "|e^dag v|^2 = s(1 +- n_z)/4, |v|^2 = (2s+s3)/4"
+ },
+ "B3_symEp_band_asym": {
+  "ok": true,
+  "note": "at theta = 1-s/T: bad set {|n_z| <= s3/s}, measure s3/s = per-input bound, for every s3 <= s"
+ },
+ "B4_symEp_band_half": {
+  "ok": true,
+  "note": "at theta = 1/2: bad set {|n_z| <= s3/(2s)} (sphere measure s3/(2s) = bound (s3+Delta)/(2s1) of rule 4a on S^2)"
+ },
+ "C1_U_unitary": {
+  "ok": true,
+  "note": "U unitary (mod ca^2+sa^2=1)"
+ },
+ "C2_U_maps_z_to_u": {
+  "ok": true,
+  "note": "U sigma_z U^dag = ca sigma_x + sa sigma_y: Bloch rotation z -> u = (cos alpha, sin alpha, 0)"
+ },
+ "C3_U_preserves_D": {
+  "ok": true,
+  "note": "(U+1) D (U+1)^dag = D at s1 = s2"
+ },
+ "C4_rot_symEp_resolves_D": {
+  "ok": true,
+  "note": "rotated symmetric E' resolves diag(s,s,s3)"
+ },
+ "C5_rot_symEp_overlaps": {
+  "ok": true,
+  "note": "rotated symmetric E': |e(n)^dag v|^2 = s(1 +- n.u)/4 (direct), so max_i r_i = s(1+|n.u|)/(2s+s3)"
+ },
+ "C6_rot_band_asym": {
+  "ok": true,
+  "note": "bad set of the rotated copy at theta = 1-s/T is {|n.u| <= s3/s}"
+ },
+ "C7_rot_band_half": {
+  "ok": true,
+  "note": "bad set of the rotated copy at theta = 1/2 is {|n.u| <= s3/(2s)}"
+ },
+ "D1_rotE_resolves_D": {
+  "ok": true,
+  "note": "rotated E = (U+1) {(sqrt(s/2),0,+-sqrt(s3/2)),(0,sqrt s,0)} resolves diag(s,s,s3)"
+ },
+ "D2_rotE_overlaps": {
+  "ok": true,
+  "note": "rotated E: |e^dag v|^2 = (s/2)(1+n.u)/2 (x2), s(1-n.u)/2"
+ },
+ "D3_rotE_band_half": {
+  "ok": true,
+  "note": "rotated E at theta = 1/2: bad set is the ONE-SIDED zone {0 <= n.u <= s3/s} (sphere measure s3/(2s))"
+ },
+ "E1_uncovered_point": {
+  "ok": true,
+  "note": "n* = (-sin(pi/2k), cos(pi/2k), 0): n*.u_j = sin((2j-1)pi/(2k)), min_j |n*.u_j| = sin(pi/2k) (k = 1..20)"
+ },
+ "E2_covering_proof": {
+  "ok": true,
+  "note": "For n = (sin psi cos phi, sin psi sin phi, cos psi) and u_j = (cos(j pi/k), sin(j pi/k), 0): n.u_j = sin psi cos(phi - j pi/k) = -sin psi sin(delta_j), delta_j = phi - pi/2 - j pi/k.  The k numbers delta_j mod pi are equally spaced with step pi/k, so one of them lies within pi/(2k) of 0 mod pi and |sin delta_j| <= sin(pi/2k).  Hence min_j |n.u_j| <= sin(psi) sin(pi/2k) <= sin(pi/2k) for every n, with equality iff psi = pi/2 and phi = pi/2 + pi/(2k) mod pi/k (E1).  So the closed bands {|n.u_j| <= w} cover S^2 iff w >= sin(pi/2k).  With w = s3/s (asym threshold, k copies) this is s3/s1 >= sin(pi/2k); with w = s3/(2s) (threshold 1/2, m copies; the worst points lie on the equator, inside the closed hemisphere) it is s3/s1 >= 2 sin(pi/2m)."
+ },
+ "all_ok": true
+}

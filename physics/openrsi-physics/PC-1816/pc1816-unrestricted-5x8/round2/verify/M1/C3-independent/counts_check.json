@@ -1,0 +1,61 @@
+{
+ "rounds": 56,
+ "candidates_total": 170,
+ "candidates_rounds_0_27": 86,
+ "candidates_rounds_28_55": 84,
+ "max_groups_rounds_0_27": 8,
+ "max_groups_rounds_28_55": 5,
+ "candidate_status": {
+  "none": 170
+ },
+ "candidate_numerical_test_outcomes": {
+  "False": 170
+ },
+ "candidate_best_cost_min": 7.290178820879385e-07,
+ "candidate_best_cost_median": 1.2221929453898455e-06,
+ "realizable_list_len": 0,
+ "exact_cores": 29,
+ "provisional_total": 170,
+ "provisional_superseded": 29,
+ "logs": {
+  "loop_5x8_part1.log": {
+   "rounds_done": 2,
+   "first_round": 0,
+   "last_round": 1,
+   "final_stats": "{'sat_calls': 8, 'sat_time': 1.4, 'lazy_hits': 0, 'lazy_time': 0.0, 'cert_time': 130.6}",
+   "loop_seconds": 133,
+   "core_realizable_on_recheck_events": 1,
+   "GAME_mentions": 0
+  },
+  "loop_5x8_part2.log": {
+   "rounds_done": 18,
+   "first_round": 2,
+   "last_round": 19,
+   "final_stats": "{'sat_calls': 108, 'sat_time': 11.6, 'lazy_hits': 0, 'lazy_time': 0.2, 'cert_time': 1032.8, 'prov_lazy_hits': 91}",
+   "loop_seconds": 1047,
+   "core_realizable_on_recheck_events": 17,
+   "GAME_mentions": 0
+  },
+  "loop_5x8_part3.log": {
+   "rounds_done": 8,
+   "first_round": 20,
+   "last_round": 27,
+   "final_stats": "{'sat_calls': 54, 'sat_time': 8.2, 'lazy_hits': 21, 'lazy_time': 0.2, 'cert_time': 1005.4, 'prov_lazy_hits': 35}",
+   "loop_seconds": 1019,
+   "core_realizable_on_recheck_events": 0,
+   "GAME_mentions": 0
+  },
+  "loop_5x5.log": {
+   "rounds_done": 28,
+   "first_round": 28,
+   "last_round": 55,
+   "final_stats": "{'sat_calls': 432, 'sat_time': 65.9, 'lazy_hits': 300, 'lazy_time': 2.8, 'cert_time': 2989.5, 'prov_lazy_hits': 681}",
+   "loop_seconds": 3069,
+   "core_realizable_on_recheck_events": 1,
+   "GAME_mentions": 0
+  }
+ },
+ "loop_seconds_sum": 5268,
+ "loop_minutes_sum": 87.8,
+ "real3_tanh_box_note": "real3: G = diag(1, e^s1, e^s2), s = SMAX*tanh(t), SMAX = 7 (m1util.SMAX_NUM); any G with g_max/g_min <= 676 < e^7 = 1096.6 is, after scaling g_1 = 1, inside the open box"
+}

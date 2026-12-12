@@ -1,0 +1,11 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/clique_bb.py:72: FutureWarning: 
+    You didn't specify the order of the vec expression. The default order
+    used in CVXPY is Fortran ('F') order. This default will change to match NumPy's
+    default order ('C') in a future version of CVXPY.
+    To suppress this warning, please specify the order explicitly.
+    
+  [cp.norm(cp.hstack([cp.real(cp.vec(R)), cp.imag(cp.vec(R))]), 2) <= t])
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N3-independent/clique_bb.py:86: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  p2.solve(solver='CLARABEL')
+{"n": 147, "pair_stats": {"feas": 2970, "infeas": 6981, "amb": 780}, "single": {"amb": 2, "feas": 145}, "t": 552.8}
+{"n_support": 147, "pair_stats": {"feas": 2970, "infeas": 6981, "amb": 780}, "pairs_time": 552.8, "single_status": {"amb": 2, "feas": 145}, "max_feasible_weight_found": 1.1771486200766594, "best_T": [471, 714], "heavier_than_1_found": true, "over_examples": [[[0, 324], 1.1691154755272293], [[0, 108], 1.168486060298768], [[0, 249], 1.0373889310074291], [[0, 29], 1.037040619712922], [[710, 224], 1.171773316507207]], "nodes": 44, "conic_tests": 0, "time": 552.8, "tol": 1e-06, "label": "numerical", "note": "ambiguous pairs/sets treated as compatible/feasible"}

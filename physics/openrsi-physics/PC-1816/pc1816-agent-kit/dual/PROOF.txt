@@ -1,0 +1,48 @@
+Nine Bob measurements are necessary for the fixed Cabello game, including arbitrary finite POVMs
+
+Fix the maximally entangled qutrit pair and Alice's five rank-one projective measurements in the supplied Cabello control. Bob may use a different finite POVM on the qutrit for each question. We prove there must be at least nine Bob questions to win a game perfectly in which no deterministic classical answers always win. The nine measurements in the control attain this bound. The following establishes a fixed-strategy obstruction, not a bound on the unrestricted PC-1816 minimum.
+
+1. Responses and exclusions
+
+A word selects one outcome for each of Alice's five inputs. Use the conjugate rays to which these outcomes steer Bob. There are 3^5 = 243 words. A rank-one Bob outcome along v has zero probability for Alice's selected outcome along a exactly when v is Hermitian-orthogonal to a. Let M(v) be the words which contain at least one such a. A Bob POVM excludes a word if the word belongs to M(v) for every outcome direction v. Refining each nonzero effect into positive rank-one terms preserves all its zero probabilities. A lower bound proved after that refinement applies also to arbitrary original effects.
+
+If a word survives each Bob input, Bob can choose a surviving outcome separately for each input. With Alice's word these define deterministic answers with joint quantum support on every input pair. Any predicate won perfectly by the specified measurements must accept those answers on every input pair of positive question probability. This argument covers arbitrary predicates and input supports.
+
+The original nine Bob bases exclude the 243 words in union. Exactly 72 words, eight for each original basis, are excluded by exactly one of the nine. Call these the private words. This definition uses the nine original bases only to identify a fixed list, which is then tested against every possible Bob POVM. Each original basis excludes eight private words. It suffices to prove a general Bob measurement excludes at most eight.
+
+2. A finite reduction that includes continuously variable rays
+
+For a nonempty target T of private words, an outcome direction allowed to exclude all of T must lie perpendicular to some member of every word in T. There are three possibilities. A direction orthogonal to none of Alice's 15 steered rays cannot be used. A direction orthogonal to exactly one of them, a, is allowed only if a appears in every word in T. Then every direction in the full complex plane a-perp is allowed. A direction orthogonal to at least two distinct Alice rays lies on the unique complex line perpendicular to that pair. There are 69 distinct such lines.
+
+Thus there are 84 generator cones. Each of 69 contributes nonnegative multiples of a fixed rank-one projector. Each of 15 contributes all positive semidefinite operators supported on a fixed complex plane. For a line, its word mask is the union of the masks of its incident Alice rays. For a plane assigned to a, its mask consists of words containing a. For each T, allow a cone exactly when its mask contains T. The cone C(T) obtained by summing all allowed cones covers all possible effects after refinement, including every arbitrary orientation in the eligible planes. Conversely, each allowed plane operator decomposes into finitely many allowed rank-one effects and each allowed line term is itself such an effect. A POVM which excludes all T exists iff I belongs to C(T).
+
+The trace-one base of C(T), when nonempty, is the convex hull of a finite union of compact sets of trace-one positive semidefinite matrices on the appropriate subspaces. It is compact. In particular the cone is closed; if I is absent there exists a Hermitian separator H with tr H < 0 and nonnegative pairing with every element of C(T). Existence of a rational separator is not assumed. Explicit integer-coefficient separators suffice for all targets that arise here.
+
+3. All relevant T are covered
+
+Any finite POVM excluding nine private words yields a target T of size at least nine obtained by intersecting generator masks. Classify each rank-one effect with at least two incidences by its special line mask. Classify one-incidence effects by their plane mask. With at least nine words excluded, no effect has zero incidence. Hence the intersection of these masks on the 72 words is exactly the excluded set and I must belong to C(T).
+
+Start from all 72 private words. For each of the 84 masks, retain the existing sets and add their intersections with this mask. Discard intersections with fewer than nine words, since taking further intersections cannot increase their size. The procedure visits every intersection of size at least nine, including the starting set, and yields 1,026,802 distinct targets. Different masks may lead to the same target.
+
+4. Exact separation
+
+The certificate dual-list.json contains 926 Hermitian matrices H with negative trace. Coordinates are elements of Q(i sqrt(3)). The nine integers in each row are d0,d1,d2,x01,y01,x02,y02,x12,y12; Hjj=dj and Hjk=xjk+i sqrt(3) yjk for j<k. For each eligible line, check v* H v >= 0. For each eligible plane, select a spanning pair u,v and check the full compression [[u*Hu,u*Hv],[v*Hu,v*Hv]] is positive semidefinite: real diagonal entries are nonnegative, and their product is at least |u*Hv|². Here |x+i sqrt(3)y|²=x²+3y². Positivity on this compression tests every complex direction in the plane. All comparisons are integer comparisons.
+
+For every T in step 3, the verifier finds a single H satisfying every eligible line and plane constraint simultaneously. Therefore tr(HI)<0 while tr(HX)>=0 for every X in C(T), so I is absent. Each general Bob setting excludes at most eight of the private words. Eight settings together exclude at most 64 of the 72; some private word survives. This proves the lower bound. The original nine-setting cover gives equality. This obstruction includes unrestricted finite outcome counts.
+
+Replay from the kit root with standard-library Python, assertions enabled:
+
+    python3 dual/check_private_bound.py
+
+The optional single-target diagnostic accepts a JSON file containing "words" (word indices 0..242, base-three lexicographic order of choices) and "H" (the integer or rational coefficients above):
+
+    python3 dual/check_dual.py dual/example-separator.json
+
+The example separates a nine-word cone with eight eligible lines and one full plane. It is a small illustration of the matrix checks; the full replay exhausts the target set. All inputs are local. dual-list.json has SHA-256 a5e04ba9d098d54cbabfd61e77be1948abca499379ddebe366b409168b1bd295. The expected full result is in exact-replay.json. The finite computation and proof concern these specific Alice measurements and this state; other choices remain available to improve the global product bound.
+
+Optional regeneration of the matrix file
+
+    python3 dual/generate_duals.py new-duals.json
+    python3 dual/check_private_bound.py --duals new-duals.json
+
+The discovery script uses NumPy and SciPy. With Python 3.13.11, NumPy 2.3.5 and SciPy 1.17.1, the generated file was byte-identical to the bundled list. Its floating-point searches only propose integer matrices. Independent of this search, the standard-library replay makes every sign decision with exact integers. A different numerical library or LP solver can produce a different valid list.

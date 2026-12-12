@@ -1,0 +1,48 @@
+{
+ "library_checks": [
+  {
+   "lib": "e57",
+   "rays": 57,
+   "bases": 22,
+   "max_parallel_dev": 2.220446049250313e-16
+  },
+  {
+   "lib": "gauss2",
+   "rays": 151,
+   "bases": 75,
+   "max_parallel_dev": 2.220446049250313e-16
+  },
+  {
+   "lib": "real2",
+   "rays": 49,
+   "bases": 26,
+   "max_parallel_dev": 2.220446049250313e-16
+  }
+ ],
+ "six_basis_e57": {
+  "records": 27,
+  "verified": 27,
+  "all_trace_strings_match": true,
+  "all_stored_rays_match": true,
+  "failures": [],
+  "all_six_bases": true,
+  "distinct_configs": 27
+ },
+ "five_basis": {
+  "records": 1923,
+  "verified_by_lib": {
+   "e57": 133,
+   "gauss2": 402,
+   "real2": 1388
+  },
+  "records_by_lib": {
+   "e57": 133,
+   "gauss2": 402,
+   "real2": 1388
+  },
+  "all_trace_strings_match": true,
+  "failures": [],
+  "all_five_bases": true,
+  "distinct_configs": 1923
+ }
+}

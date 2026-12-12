@@ -1,0 +1,1112 @@
+{
+ "claim": "Z5",
+ "checks": {
+  "track_verifier_rerun": "verify_certs_pointsG.log: 30 of 30 pointsG files OK (system python3, 5.5 min)",
+  "independent_exact_checker": "indep_check_points.py (own Q(omega) arithmetic, own PSD-on-plane test, configuration matched to cfg_eis.json floats): all 30 files all_ok",
+  "W_membership_scan": "scanW.py: distance of each distinct certified point to every single-word cone (own Clarabel SOCP, cross-checked with CVXPY Clarabel and SCS on c036)",
+  "not_in_W_certificates": "certW.py + verify_notinW.py (stdlib exact re-check)"
+ },
+ "counts": {
+  "certified_point_records": 1008,
+  "distinct_points_per_class_total": 873,
+  "exact_I3_records": 70,
+  "distinct_per_class": {
+   "eis3_0:Z6c_01": 47,
+   "eis3_0:Z6c_02": 1,
+   "eis7_3:Z6c_12": 34,
+   "eis7_3:Z6c_13": 34,
+   "eis9_5:Z6c_12": 34,
+   "eis9_5:Z6c_13": 34,
+   "eis12_6:Z6c_12": 29,
+   "eis12_6:Z6c_13": 34,
+   "eis12_6:Z6c_14": 34,
+   "eis12_6:Z6c_15": 34,
+   "eis12_6:Z6c_25": 27,
+   "eis13_9:Z6c_13": 8,
+   "eis13_9:Z6c_15": 4,
+   "eis13_10:Z6c_13": 30,
+   "eis19_16:Z6c_12": 34,
+   "eis19_16:Z6c_13": 32,
+   "eis19_16:Z6c_14": 32,
+   "eis19_16:Z6c_15": 33,
+   "eis19_16:Z6c_23": 33,
+   "eis19_18:Z6c_13": 34,
+   "eis19_18:Z6c_21": 34,
+   "eis19_18:Z6c_23": 34,
+   "eis19_19:Z6c_12": 34,
+   "eis21_23:Z6c_12": 33,
+   "eis21_23:Z6c_13": 34,
+   "eis21_23:Z6c_15": 32,
+   "eis21_23:Z6c_25": 27,
+   "eis21_24:Z6c_12": 34,
+   "eis21_24:Z6c_13": 29
+  }
+ },
+ "per_file": {
+  "pointsG_c000.json": {
+   "name": "eis3_0:Z6c_01",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 29,
+   "n_distinct_certified": 26,
+   "n_I3_copies": 4,
+   "bounds": [
+    5,
+    6,
+    8
+   ],
+   "below8": [
+    [
+     "lmin",
+     5,
+     true
+    ],
+    [
+     "dir7+",
+     5,
+     true
+    ],
+    [
+     "mid(lmin,dir7+)",
+     6,
+     true
+    ],
+    [
+     "I/3",
+     5,
+     true
+    ]
+   ],
+   "cfg_match": [
+    [
+     "eis3_0:Z6c_01_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c000_probe.json": {
+   "name": "eis3_0:Z6c_01",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 24,
+   "n_certified": 24,
+   "n_distinct_certified": 22,
+   "n_I3_copies": 3,
+   "bounds": [
+    5,
+    8
+   ],
+   "below8": [
+    [
+     "dir14 t=0.05",
+     5,
+     true
+    ],
+    [
+     "dir14 t=0.15",
+     5,
+     true
+    ],
+    [
+     "dir14 t=0.30",
+     5,
+     true
+    ]
+   ],
+   "cfg_match": [
+    [
+     "eis3_0:Z6c_01_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c001.json": {
+   "name": "eis3_0:Z6c_02",
+   "m": 4,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 1,
+   "n_I3_copies": 35,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis3_0:Z6c_02_o3",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c014.json": {
+   "name": "eis7_3:Z6c_12",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis7_3:Z6c_12_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c015.json": {
+   "name": "eis7_3:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis7_3:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c024.json": {
+   "name": "eis9_5:Z6c_12",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis9_5:Z6c_12_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c025.json": {
+   "name": "eis9_5:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis9_5:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c030.json": {
+   "name": "eis12_6:Z6c_12",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 29,
+   "n_distinct_certified": 29,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis12_6:Z6c_12_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c031.json": {
+   "name": "eis12_6:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis12_6:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c032.json": {
+   "name": "eis12_6:Z6c_14",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis12_6:Z6c_14_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c033.json": {
+   "name": "eis12_6:Z6c_15",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis12_6:Z6c_15_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c036.json": {
+   "name": "eis12_6:Z6c_25",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 29,
+   "n_distinct_certified": 27,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis12_6:Z6c_25_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c049.json": {
+   "name": "eis13_9:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 8,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis13_9:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c051.json": {
+   "name": "eis13_9:Z6c_15",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 33,
+   "n_distinct_certified": 4,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis13_9:Z6c_15_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c058.json": {
+   "name": "eis13_10:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 30,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis13_10:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c095.json": {
+   "name": "eis19_16:Z6c_12",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_16:Z6c_12_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c096.json": {
+   "name": "eis19_16:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 32,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_16:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c097.json": {
+   "name": "eis19_16:Z6c_14",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 32,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_16:Z6c_14_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c098.json": {
+   "name": "eis19_16:Z6c_15",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 33,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_16:Z6c_15_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c100.json": {
+   "name": "eis19_16:Z6c_23",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 33,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_16:Z6c_23_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c111.json": {
+   "name": "eis19_18:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_18:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c113.json": {
+   "name": "eis19_18:Z6c_21",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_18:Z6c_21_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c114.json": {
+   "name": "eis19_18:Z6c_23",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_18:Z6c_23_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c119.json": {
+   "name": "eis19_19:Z6c_12",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis19_19:Z6c_12_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c151.json": {
+   "name": "eis21_23:Z6c_12",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 33,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis21_23:Z6c_12_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c152.json": {
+   "name": "eis21_23:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis21_23:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c154.json": {
+   "name": "eis21_23:Z6c_15",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 32,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis21_23:Z6c_15_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c157.json": {
+   "name": "eis21_23:Z6c_25",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 34,
+   "n_certified": 34,
+   "n_distinct_certified": 27,
+   "n_I3_copies": 0,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis21_23:Z6c_25_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_c160.json": {
+   "name": "eis21_24:Z6c_12",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 35,
+   "n_distinct_certified": 34,
+   "n_I3_copies": 2,
+   "bounds": [
+    8
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis21_24:Z6c_12_o6",
+     true,
+     true
+    ]
+   ]
+  },
+  "pointsG_target.json": {
+   "name": "eis21_24:Z6c_13",
+   "m": 7,
+   "all_ok": true,
+   "n_points": 35,
+   "n_certified": 34,
+   "n_distinct_certified": 29,
+   "n_I3_copies": 2,
+   "bounds": [
+    10
+   ],
+   "below8": [],
+   "cfg_match": [
+    [
+     "eis21_24:Z6c_13_o6",
+     true,
+     true
+    ]
+   ]
+  }
+ },
+ "fourier_class": {
+  "pointsG_c000.json": {
+   "certified": 29,
+   "at_I3": 4,
+   "away_from_I3_bound>=8": 25,
+   "I3_bounds": [
+    5,
+    5,
+    6,
+    5
+   ]
+  },
+  "pointsG_c000_probe.json": {
+   "certified": 24,
+   "at_I3": 3,
+   "away_from_I3_bound>=8": 21,
+   "I3_bounds": [
+    5,
+    5,
+    5
+   ]
+  }
+ },
+ "W_scan": {
+  "pointsG_c000.json": {
+   "name": "eis3_0:Z6c_01",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 26,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c000_probe.json": {
+   "name": "eis3_0:Z6c_01",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 22,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c001.json": {
+   "name": "eis3_0:Z6c_02",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 1,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c014.json": {
+   "name": "eis7_3:Z6c_12",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c015.json": {
+   "name": "eis7_3:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c024.json": {
+   "name": "eis9_5:Z6c_12",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c025.json": {
+   "name": "eis9_5:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": [
+    [
+     "dir1+",
+     2,
+     3.421491919332945e-05
+    ],
+    [
+     "dir1-",
+     2,
+     3.421491919586683e-05
+    ]
+   ]
+  },
+  "pointsG_c030.json": {
+   "name": "eis12_6:Z6c_12",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 29,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c031.json": {
+   "name": "eis12_6:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c032.json": {
+   "name": "eis12_6:Z6c_14",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c033.json": {
+   "name": "eis12_6:Z6c_15",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c036.json": {
+   "name": "eis12_6:Z6c_25",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 27,
+   "points_numerically_outside_W": [
+    [
+     "dir2+",
+     3,
+     2.1407916170315408e-05
+    ],
+    [
+     "mid(lmin,dir2+)",
+     1,
+     4.77543122155567e-06
+    ],
+    [
+     "mid(lmin,dir2-)",
+     1,
+     4.7754311860724276e-06
+    ]
+   ]
+  },
+  "pointsG_c049.json": {
+   "name": "eis13_9:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 8,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c051.json": {
+   "name": "eis13_9:Z6c_15",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 4,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c058.json": {
+   "name": "eis13_10:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 30,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c095.json": {
+   "name": "eis19_16:Z6c_12",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c096.json": {
+   "name": "eis19_16:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 32,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c097.json": {
+   "name": "eis19_16:Z6c_14",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 32,
+   "points_numerically_outside_W": [
+    [
+     "dir0+",
+     1,
+     1.7199648135266525e-05
+    ],
+    [
+     "dir0-",
+     1,
+     1.727163085985284e-05
+    ]
+   ]
+  },
+  "pointsG_c098.json": {
+   "name": "eis19_16:Z6c_15",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 33,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c100.json": {
+   "name": "eis19_16:Z6c_23",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 33,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c111.json": {
+   "name": "eis19_18:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c113.json": {
+   "name": "eis19_18:Z6c_21",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c114.json": {
+   "name": "eis19_18:Z6c_23",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c119.json": {
+   "name": "eis19_19:Z6c_12",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c151.json": {
+   "name": "eis21_23:Z6c_12",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 33,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c152.json": {
+   "name": "eis21_23:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": [
+    [
+     "dir1+",
+     1,
+     9.538442294392123e-06
+    ],
+    [
+     "dir1-",
+     1,
+     9.603335998556192e-06
+    ]
+   ]
+  },
+  "pointsG_c154.json": {
+   "name": "eis21_23:Z6c_15",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 32,
+   "points_numerically_outside_W": [
+    [
+     "dir4+",
+     1,
+     1.3524660587894298e-05
+    ]
+   ]
+  },
+  "pointsG_c157.json": {
+   "name": "eis21_23:Z6c_25",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 27,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_c160.json": {
+   "name": "eis21_24:Z6c_12",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 34,
+   "points_numerically_outside_W": []
+  },
+  "pointsG_target.json": {
+   "name": "eis21_24:Z6c_13",
+   "tol_frobenius_trace1": 1e-06,
+   "n_distinct_points_scanned": 29,
+   "points_numerically_outside_W": []
+  }
+ },
+ "not_in_W_exact": {
+  "pointsG_c025.json": {
+   "name": "eis9_5:Z6c_13",
+   "n_records_affected": 2,
+   "points_proven_outside_W_exact": [
+    "dir1+",
+    "dir1-"
+   ],
+   "uncertified_flags": []
+  },
+  "pointsG_c036.json": {
+   "name": "eis12_6:Z6c_25",
+   "n_records_affected": 3,
+   "points_proven_outside_W_exact": [
+    "dir2+",
+    "mid(lmin,dir2+)",
+    "mid(lmin,dir2-)"
+   ],
+   "uncertified_flags": []
+  },
+  "pointsG_c097.json": {
+   "name": "eis19_16:Z6c_14",
+   "n_records_affected": 2,
+   "points_proven_outside_W_exact": [
+    "dir0+",
+    "dir0-"
+   ],
+   "uncertified_flags": []
+  },
+  "pointsG_c152.json": {
+   "name": "eis21_23:Z6c_13",
+   "n_records_affected": 2,
+   "points_proven_outside_W_exact": [
+    "dir1+",
+    "dir1-"
+   ],
+   "uncertified_flags": []
+  },
+  "pointsG_c154.json": {
+   "name": "eis21_23:Z6c_15",
+   "n_records_affected": 1,
+   "points_proven_outside_W_exact": [
+    "dir4+"
+   ],
+   "uncertified_flags": []
+  }
+ },
+ "n_points_proven_outside_W": 10,
+ "n_records_proven_outside_W": 10,
+ "n_distinct_points_scanned": 874,
+ "W_scan_distance_bins_trace1": {
+  "<=1e-9": 818,
+  "1e-9..1e-7": 41,
+  "1e-7..1e-6": 5,
+  ">1e-6": 10
+ },
+ "fourier_near_I3_probe_t0.05_opnorm_dist": [
+  [
+   "dir0 t=0.05",
+   0.0038675325611700617
+  ],
+  [
+   "dir2 t=0.05",
+   0.00545438220523109
+  ],
+  [
+   "dir4 t=0.05",
+   0.004089103845136999
+  ],
+  [
+   "dir6 t=0.05",
+   0.0038620459079551916
+  ],
+  [
+   "dir8 t=0.05",
+   0.004089103845136999
+  ],
+  [
+   "dir10 t=0.05",
+   0.0038620459082687186
+  ],
+  [
+   "dir12 t=0.05",
+   0.0029393800580241325
+  ],
+  [
+   "dir14 t=0.05",
+   0.0
+  ]
+ ],
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "summary": "Exact lower bounds at the listed matrices re-verified (track checker + independent checker); but 1,008 counts records not points (873 distinct, 70 records are copies of I/3; per class 1-34 distinct, not 29-35), 23 certified points (25 records) in 9 classes are exactly proven to lie OUTSIDE W (bound vacuous there), the Fourier class has 46 (not 48) distinct certified points away from I/3, and the exact pairwise bound at I/3 in the track file is 6 (not 5)."
+ },
+ "not_in_W_exact_borderline": {
+  "pointsG_c030.json": {
+   "name": "eis12_6:Z6c_12",
+   "points_proven_outside_W_exact": [
+    "dir2-",
+    "mid(lmin,dir2-)"
+   ],
+   "n_records_affected": 2,
+   "not_certified": []
+  },
+  "pointsG_c098.json": {
+   "name": "eis19_16:Z6c_15",
+   "points_proven_outside_W_exact": [
+    "dir4-",
+    "mid(lmin,dir4-)"
+   ],
+   "n_records_affected": 2,
+   "not_certified": []
+  },
+  "pointsG_c113.json": {
+   "name": "eis19_18:Z6c_21",
+   "points_proven_outside_W_exact": [
+    "dir1+",
+    "dir1-",
+    "dir7-"
+   ],
+   "n_records_affected": 3,
+   "not_certified": []
+  },
+  "pointsG_c152.json": {
+   "name": "eis21_23:Z6c_13",
+   "points_proven_outside_W_exact": [
+    "mid(lmin,dir7-)"
+   ],
+   "n_records_affected": 1,
+   "not_certified": []
+  },
+  "pointsG_c154.json": {
+   "name": "eis21_23:Z6c_15",
+   "points_proven_outside_W_exact": [
+    "mid(lmin,dir6+)"
+   ],
+   "n_records_affected": 2,
+   "not_certified": []
+  },
+  "pointsG_c157.json": {
+   "name": "eis21_23:Z6c_25",
+   "points_proven_outside_W_exact": [
+    "dir0+",
+    "dir0-",
+    "dir1-",
+    "dir4+"
+   ],
+   "n_records_affected": 5,
+   "not_certified": []
+  }
+ },
+ "n_points_proven_outside_W_total": 23,
+ "n_records_proven_outside_W_total": 25,
+ "classes_with_points_proven_outside_W": [
+  "eis12_6:Z6c_12",
+  "eis12_6:Z6c_25",
+  "eis19_16:Z6c_14",
+  "eis19_16:Z6c_15",
+  "eis19_18:Z6c_21",
+  "eis21_23:Z6c_13",
+  "eis21_23:Z6c_15",
+  "eis21_23:Z6c_25",
+  "eis9_5:Z6c_13"
+ ]
+}

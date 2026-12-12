@@ -1,0 +1,814 @@
+{
+ "claim_id": "K3",
+ "verifier": "K3-independent (own code; track scripts only read, never run)",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "confidence": "high"
+ },
+ "labels": {
+  "exact": "exact_k3.py: sympy, overlaps computed directly from the common ray e(n)=(cos(psi/2), e^{i phi} sin(psi/2), 0); trig identities proved as polynomial identities modulo circle relations (canonical Groebner normal form); 29/29 checks OK",
+  "numerical": "covering_numeric.py, extra_checks.py, cp2_test.py: floating point (random points + Nelder-Mead, Monte Carlo, quadrature); CP^2 witnesses re-evaluated at 50 digits with mpmath"
+ },
+ "confirmed": {
+  "a_Ep": "E' resolves diag(s,s,s3), is an orthonormal-basis frame, bad set at theta=1-s/T is the zone [-s3(3s+2s3)/(s(2s+s3)), s3/(2s+s3)] of width 2s3/s, measure exactly s3/s = per-input bound of rules 4c and 4d at s1=s2 (both reduce to s3/s1); T5 at s1=s2 factors as (2s1+s3)(s1-k s3)<0, so the union bound stops exactly at 1/k  [exact]",
+  "b_bands": "rotated symmetric E' (4-outcome rank-one POVM) resolves D; max_i r_i = s(1+|n.u|)/(2s+s3) exactly; bad sets {|n.u_j|<=s3/s} (asym threshold) and {|n.u_j|<=s3/(2s)} (threshold 1/2)  [exact]",
+  "b_cover_iff": "max_n min_j |n.u_j| = sin(pi/2k), attained at the equator point at azimuth pi/2+pi/2k: closed bands cover iff s3/s1 >= sin(pi/2k) (k copies, asym) and iff s3/s1 >= 2 sin(pi/2m) (m copies, threshold 1/2)  [exact proof + exact boundary point k=1..20]",
+  "numerical_reproduction": "max good-margin found by optimisation equals the analytic (s sin(pi/2k)-s3)/(2s+s3) and (2s sin(pi/2m)-s3)/(2(2s+s3)) to <= 4.2e-16 for k=2,3,4,5,6,8,11 and m=4,8,10,13,15,26 at factors 1.01,1.001,0.999,0.95; the track grid counts of part D agree with exact quadrature of the uncovered measure to <= 6e-5"
+ },
+ "issues": [
+  {
+   "kind": "scope (main)",
+   "text": "The constructions defeat only the TOP-BLOCK common ray e(n)=(c(n),0). With a common ray anywhere in CP^2 and the same threshold formulas (P needs r > 1 - e^dag D e/T, Q automatic since every frame has r >= e^dag D e/T; or r > 1/2 for all inputs), the two-vector lemma still applies and the same k- and m-copy configurations are NOT covered: max margin 0.07-0.21 (asym, k=2..6) and 0.11-0.27 (threshold 1/2, m=4,8,13) at 1.001-1.05 x the claimed thresholds, and still uncovered at s3/s=1 (asym k=2,3,4; half m=4,8) and s3/s=0.72 (half m=13). So 'no common-ray argument with these thresholds' holds only for common rays restricted to the top block (as in the track's Step 1); the track lists CP^2 rays as not attempted."
+  },
+  {
+   "kind": "range (minor)",
+   "text": "E' attains the bound only for s3/s1 <= (sqrt5-1)/2 = 0.618; beyond, its zone is clipped and its measure is (1+x)/(2+x) < x (2/3 at s3=s1). The symmetric 4-outcome version attains s3/s1 for every s3 <= s1, so the conclusion 'union bound cannot exclude beyond 1/k' is unaffected (1/k <= 1/2)."
+  },
+  {
+   "kind": "reading notes",
+   "text": "Each construction defeats its own rule (per-rule statement); the symmetric E' copies are 4-outcome POVMs (allowed in PC-1816, not available to a party restricted to projective measurements); at exact equality the 'iff' uses the track's closed bad sets {r <= theta} (both parties strict at threshold 1/2)."
+  },
+  {
+   "kind": "side observation",
+   "text": "For the threshold-1/2 rule with m even, m rotated copies of the PROJECTIVE frame E (one-sided zones {0 <= n.u <= s3/s}, axes 2 j pi/m) cover the hemisphere iff s3/s1 >= sin(pi/m) < 2 sin(pi/2m) (exact zone algebra D1-D3 + numerics m=4,6,8,14), so the claimed threshold-1/2 limit is not the best zone limit for even m. Does not contradict the claim."
+  }
+ ],
+ "exact_checks": {
+  "S0_unit_n": {
+   "ok": true,
+   "note": "|n|^2 = 1 for n = (2cd cp, 2cd sp, c^2-d^2)"
+  },
+  "S0_bloch_of_e": {
+   "ok": true,
+   "note": "Bloch vector of c(n) is n"
+  },
+  "A1_Ep_resolves_D": {
+   "ok": true,
+   "note": "E' = {(sqrt s,0,0),(0,sqrt(s/2),+-sqrt(s3/2))} resolves diag(s,s,s3)"
+  },
+  "A1_Ep_is_orthonormal_basis": {
+   "ok": true,
+   "note": "E' = D^1/2 beta with beta an orthonormal basis (projective measurement)"
+  },
+  "A2_Ep_overlaps": {
+   "ok": true,
+   "note": "|e^dag v|^2 = s(1+n_z)/2, (s/2)(1-n_z)/2 (x2), from the qubit ray directly"
+  },
+  "A3_Ep_monotone": {
+   "ok": true,
+   "note": "r1 increasing, r2=r3 decreasing in n_z, so the bad set is the zone {bot <= n_z <= top}"
+  },
+  "A4_Ep_top_bot": {
+   "ok": true,
+   "note": "top = s3/(2s+s3), bot = -s3(3s+2s3)/(s(2s+s3))"
+  },
+  "A5_Ep_measure": {
+   "ok": true,
+   "note": "zone width 2 s3/s, uniform sphere measure (Archimedes: width/2) = s3/s when the zone lies in [-1,1]"
+  },
+  "A6_Ep_range": {
+   "ok": true,
+   "note": "bot >= -1 iff s3/s <= (sqrt5-1)/2 = 0.618...; for larger s3/s the zone is clipped"
+  },
+  "A7_Ep_clipped_measure": {
+   "ok": true,
+   "note": "for s3/s > 0.618 the E' bad set measure is (1+x)/(2+x) < x (e.g. 2/3 < 1 at s3=s): E' attains the bound only for s3/s <= 0.618"
+  },
+  "A8_bounds_at_equal": {
+   "ok": true,
+   "note": "per-input bounds of rules 4c (T4) and 4d (T5) both equal s3/s1 at s1 = s2"
+  },
+  "A9_T5_at_equal": {
+   "ok": true,
+   "note": "T5 at s1=s2 factors as (2s1+s3)(s1 - k s3) < 0, i.e. s3/s1 > 1/k: the union bound stops exactly at 1/k"
+  },
+  "B1_symEp_resolves_D": {
+   "ok": true,
+   "note": "symmetric E' {(sqrt(s/2),0,+-sqrt(s3)/2),(0,sqrt(s/2),+-sqrt(s3)/2)} resolves diag(s,s,s3)"
+  },
+  "B1b_symEp_is_rank1_POVM": {
+   "ok": true,
+   "note": "4-outcome rank-one POVM (not projective): sum beta beta^dag = I with 4 vectors in C^3"
+  },
+  "B2_symEp_overlaps": {
+   "ok": true,
+   "note": "|e^dag v|^2 = s(1 +- n_z)/4, |v|^2 = (2s+s3)/4"
+  },
+  "B3_symEp_band_asym": {
+   "ok": true,
+   "note": "at theta = 1-s/T: bad set {|n_z| <= s3/s}, measure s3/s = per-input bound, for every s3 <= s"
+  },
+  "B4_symEp_band_half": {
+   "ok": true,
+   "note": "at theta = 1/2: bad set {|n_z| <= s3/(2s)} (sphere measure s3/(2s) = bound (s3+Delta)/(2s1) of rule 4a on S^2)"
+  },
+  "C1_U_unitary": {
+   "ok": true,
+   "note": "U unitary (mod ca^2+sa^2=1)"
+  },
+  "C2_U_maps_z_to_u": {
+   "ok": true,
+   "note": "U sigma_z U^dag = ca sigma_x + sa sigma_y: Bloch rotation z -> u = (cos alpha, sin alpha, 0)"
+  },
+  "C3_U_preserves_D": {
+   "ok": true,
+   "note": "(U+1) D (U+1)^dag = D at s1 = s2"
+  },
+  "C4_rot_symEp_resolves_D": {
+   "ok": true,
+   "note": "rotated symmetric E' resolves diag(s,s,s3)"
+  },
+  "C5_rot_symEp_overlaps": {
+   "ok": true,
+   "note": "rotated symmetric E': |e(n)^dag v|^2 = s(1 +- n.u)/4 (direct), so max_i r_i = s(1+|n.u|)/(2s+s3)"
+  },
+  "C6_rot_band_asym": {
+   "ok": true,
+   "note": "bad set of the rotated copy at theta = 1-s/T is {|n.u| <= s3/s}"
+  },
+  "C7_rot_band_half": {
+   "ok": true,
+   "note": "bad set of the rotated copy at theta = 1/2 is {|n.u| <= s3/(2s)}"
+  },
+  "D1_rotE_resolves_D": {
+   "ok": true,
+   "note": "rotated E = (U+1) {(sqrt(s/2),0,+-sqrt(s3/2)),(0,sqrt s,0)} resolves diag(s,s,s3)"
+  },
+  "D2_rotE_overlaps": {
+   "ok": true,
+   "note": "rotated E: |e^dag v|^2 = (s/2)(1+n.u)/2 (x2), s(1-n.u)/2"
+  },
+  "D3_rotE_band_half": {
+   "ok": true,
+   "note": "rotated E at theta = 1/2: bad set is the ONE-SIDED zone {0 <= n.u <= s3/s} (sphere measure s3/(2s))"
+  },
+  "E1_uncovered_point": {
+   "ok": true,
+   "note": "n* = (-sin(pi/2k), cos(pi/2k), 0): n*.u_j = sin((2j-1)pi/(2k)), min_j |n*.u_j| = sin(pi/2k) (k = 1..20)"
+  },
+  "E2_covering_proof": {
+   "ok": true,
+   "note": "For n = (sin psi cos phi, sin psi sin phi, cos psi) and u_j = (cos(j pi/k), sin(j pi/k), 0): n.u_j = sin psi cos(phi - j pi/k) = -sin psi sin(delta_j), delta_j = phi - pi/2 - j pi/k.  The k numbers delta_j mod pi are equally spaced with step pi/k, so one of them lies within pi/(2k) of 0 mod pi and |sin delta_j| <= sin(pi/2k).  Hence min_j |n.u_j| <= sin(psi) sin(pi/2k) <= sin(pi/2k) for every n, with equality iff psi = pi/2 and phi = pi/2 + pi/(2k) mod pi/k (E1).  So the closed bands {|n.u_j| <= w} cover S^2 iff w >= sin(pi/2k).  With w = s3/s (asym threshold, k copies) this is s3/s1 >= sin(pi/2k); with w = s3/(2s) (threshold 1/2, m copies; the worst points lie on the equator, inside the closed hemisphere) it is s3/s1 >= 2 sin(pi/2m)."
+  }
+ },
+ "covering_numeric_summary": {
+  "max_abs_err_asym": 4.178515172759134e-16,
+  "max_abs_err_half": 2.5264621124343467e-16,
+  "single_copy_measures": [
+   {
+    "s3_over_s": 0.2,
+    "symEp_asym_MC": 0.200447,
+    "symEp_asym_pred": 0.2,
+    "symEp_half_H_MC": 0.1001445,
+    "symEp_half_H_pred": 0.1,
+    "Ep_asym_MC": 0.19993,
+    "Ep_asym_pred": 0.2,
+    "bound": 0.2
+   },
+   {
+    "s3_over_s": 0.3,
+    "symEp_asym_MC": 0.300232,
+    "symEp_asym_pred": 0.3,
+    "symEp_half_H_MC": 0.150009,
+    "symEp_half_H_pred": 0.15,
+    "Ep_asym_MC": 0.3002045,
+    "Ep_asym_pred": 0.3,
+    "bound": 0.3
+   },
+   {
+    "s3_over_s": 0.5,
+    "symEp_asym_MC": 0.5003345,
+    "symEp_asym_pred": 0.5,
+    "symEp_half_H_MC": 0.250203,
+    "symEp_half_H_pred": 0.25,
+    "Ep_asym_MC": 0.5001825,
+    "Ep_asym_pred": 0.5,
+    "bound": 0.5
+   },
+   {
+    "s3_over_s": 0.7,
+    "symEp_asym_MC": 0.6999465,
+    "symEp_asym_pred": 0.7,
+    "symEp_half_H_MC": 0.3501465,
+    "symEp_half_H_pred": 0.35,
+    "Ep_asym_MC": 0.6296025,
+    "Ep_asym_pred": 0.6296296296296295,
+    "bound": 0.7
+   },
+   {
+    "s3_over_s": 0.9,
+    "symEp_asym_MC": 0.9000045,
+    "symEp_asym_pred": 0.9,
+    "symEp_half_H_MC": 0.449908,
+    "symEp_half_H_pred": 0.45,
+    "Ep_asym_MC": 0.655041,
+    "Ep_asym_pred": 0.6551724137931034,
+    "bound": 0.9
+   }
+  ],
+  "side_projective_E_half": [
+   {
+    "m": 4,
+    "factor": 1.001,
+    "s3_over_s": 0.7078138879677339,
+    "claimed_symmetric_threshold": 0.7653668647301796,
+    "one_sided_threshold": 0.7071067811865475,
+    "maxF_numeric": 2.220446049250313e-16,
+    "covered": true
+   },
+   {
+    "m": 4,
+    "factor": 0.999,
+    "s3_over_s": 0.7063996744053609,
+    "claimed_symmetric_threshold": 0.7653668647301796,
+    "one_sided_threshold": 0.7071067811865475,
+    "maxF_numeric": 0.00020719260317281218,
+    "covered": false
+   },
+   {
+    "m": 6,
+    "factor": 1.001,
+    "s3_over_s": 0.5004999999999998,
+    "claimed_symmetric_threshold": 0.5176380902050415,
+    "one_sided_threshold": 0.49999999999999994,
+    "maxF_numeric": 2.220446049250313e-16,
+    "covered": true
+   },
+   {
+    "m": 6,
+    "factor": 0.999,
+    "s3_over_s": 0.49949999999999994,
+    "claimed_symmetric_threshold": 0.5176380902050415,
+    "one_sided_threshold": 0.49999999999999994,
+    "maxF_numeric": 0.00016672224074709696,
+    "covered": false
+   },
+   {
+    "m": 8,
+    "factor": 1.001,
+    "s3_over_s": 0.3830661157974548,
+    "claimed_symmetric_threshold": 0.3901806440322565,
+    "one_sided_threshold": 0.3826834323650898,
+    "maxF_numeric": 3.3306690738754696e-16,
+    "covered": true
+   },
+   {
+    "m": 8,
+    "factor": 0.999,
+    "s3_over_s": 0.3823007489327247,
+    "claimed_symmetric_threshold": 0.3901806440322565,
+    "one_sided_threshold": 0.3826834323650898,
+    "maxF_numeric": 0.00013842263800445398,
+    "covered": false
+   },
+   {
+    "m": 14,
+    "factor": 1.001,
+    "s3_over_s": 0.22274345489027067,
+    "claimed_symmetric_threshold": 0.2239289522066157,
+    "one_sided_threshold": 0.2225209339563144,
+    "maxF_numeric": 4.440892098500626e-16,
+    "covered": true
+   },
+   {
+    "m": 14,
+    "factor": 0.999,
+    "s3_over_s": 0.2222984130223581,
+    "claimed_symmetric_threshold": 0.2239289522066157,
+    "one_sided_threshold": 0.2225209339563144,
+    "maxF_numeric": 9.102561681573196e-05,
+    "covered": false
+   }
+  ]
+ },
+ "good_set_exact_vs_track": [
+  {
+   "rule": "half",
+   "copies": 4,
+   "quad_measure": 0.01110876945063464,
+   "my_MC": 0.010994,
+   "MC_z": -1.5565532090988443,
+   "track_grid": 0.011135,
+   "track_minus_exact": 2.6230549365360845e-05
+  },
+  {
+   "rule": "half",
+   "copies": 8,
+   "quad_measure": 0.010697032174660235,
+   "my_MC": 0.0106835,
+   "MC_z": -0.18614792053993878,
+   "track_grid": 0.01069,
+   "track_minus_exact": -7.032174660234758e-06
+  },
+  {
+   "rule": "half",
+   "copies": 13,
+   "quad_measure": 0.010616118051930554,
+   "my_MC": 0.010686,
+   "MC_z": 0.9611813567820527,
+   "track_grid": 0.01059,
+   "track_minus_exact": -2.611805193055393e-05
+  },
+  {
+   "rule": "half",
+   "copies": 15,
+   "quad_measure": 0.010603967005367592,
+   "my_MC": 0.010595,
+   "MC_z": -0.12385823776731508,
+   "track_grid": 0.010545,
+   "track_minus_exact": -5.8967005367591835e-05
+  },
+  {
+   "rule": "asym",
+   "copies": 3,
+   "quad_measure": 0.011576321847846582,
+   "my_MC": 0.011509,
+   "MC_z": -0.8926184741446326,
+   "track_grid": 0.0115825,
+   "track_minus_exact": 6.178152153419117e-06
+  },
+  {
+   "rule": "asym",
+   "copies": 4,
+   "quad_measure": 0.01110876945063464,
+   "my_MC": 0.0111195,
+   "MC_z": 0.14471795555833136,
+   "track_grid": 0.01108,
+   "track_minus_exact": -2.8769450634640384e-05
+  },
+  {
+   "rule": "asym",
+   "copies": 5,
+   "quad_measure": 0.010906650835965492,
+   "my_MC": 0.011002,
+   "MC_z": 1.2927018210659527,
+   "track_grid": 0.01088,
+   "track_minus_exact": -2.6650835965490866e-05
+  },
+  {
+   "rule": "asym",
+   "copies": 6,
+   "quad_measure": 0.010800366148336698,
+   "my_MC": 0.010787,
+   "MC_z": -0.1829894397528838,
+   "track_grid": 0.0108125,
+   "track_minus_exact": 1.2133851663301623e-05
+  }
+ ],
+ "cp2_probe": {
+  "asym": [
+   {
+    "copies": 2,
+    "factor": 1.001,
+    "s3_over_s": 0.7078138879677339,
+    "top_block_threshold": 0.7071067811865475,
+    "maxG": 0.20703120605633107,
+    "maxG_mp50": 0.20703120605633046,
+    "witness": {
+     "chi": 0.5044186573381404,
+     "psi": 1.473374762088186,
+     "phi": 2.3561944958648615,
+     "eta": 3.141592668308716
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 2,
+    "factor": 1.01,
+    "s3_over_s": 0.714177848998413,
+    "top_block_threshold": 0.7071067811865475,
+    "maxG": 0.20673623924046558,
+    "maxG_mp50": 0.20673623924046494,
+    "witness": {
+     "chi": 0.5076781083364991,
+     "psi": 1.472524197043003,
+     "phi": 2.356194484752261,
+     "eta": 3.141592639575563
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 2,
+    "factor": 1.05,
+    "s3_over_s": 0.7424621202458749,
+    "top_block_threshold": 0.7071067811865475,
+    "maxG": 0.20559068843006445,
+    "maxG_mp50": 0.20559068843006356,
+    "witness": {
+     "chi": 0.5220743755895655,
+     "psi": 1.4687657755163386,
+     "phi": 2.3561944880614165,
+     "eta": 3.1415926482682837
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 3,
+    "factor": 1.001,
+    "s3_over_s": 0.5004999999999998,
+    "top_block_threshold": 0.49999999999999994,
+    "maxG": 0.1582259679455713,
+    "maxG_mp50": 0.15822596794557064,
+    "witness": {
+     "chi": 0.42882461736908084,
+     "psi": 1.5707963163189116,
+     "phi": 3.8523601793150687e-16,
+     "eta": 2.6179938876066537
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 3,
+    "factor": 1.01,
+    "s3_over_s": 0.5049999999999999,
+    "top_block_threshold": 0.49999999999999994,
+    "maxG": 0.1579460417491082,
+    "maxG_mp50": 0.15794604174910779,
+    "witness": {
+     "chi": 0.43141962741051054,
+     "psi": 1.570796299459925,
+     "phi": -1.7243632096415107e-16,
+     "eta": 2.6179938614013203
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 3,
+    "factor": 1.05,
+    "s3_over_s": 0.5249999999999999,
+    "top_block_threshold": 0.49999999999999994,
+    "maxG": 0.15679867866795416,
+    "maxG_mp50": 0.15679867866795383,
+    "witness": {
+     "chi": 0.44289282300181265,
+     "psi": 1.570796341721283,
+     "phi": 3.141592653589793,
+     "eta": -2.6179938706724295
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 4,
+    "factor": 1.001,
+    "s3_over_s": 0.3830661157974548,
+    "top_block_threshold": 0.3826834323650898,
+    "maxG": 0.11362227536467462,
+    "maxG_mp50": 0.11362227536467401,
+    "witness": {
+     "chi": 0.36283731084152626,
+     "psi": 1.6403059815663952,
+     "phi": -0.3926990806441155,
+     "eta": -0.785398175069361
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 4,
+    "factor": 1.01,
+    "s3_over_s": 0.38651026668874067,
+    "top_block_threshold": 0.3826834323650898,
+    "maxG": 0.11327692565345515,
+    "maxG_mp50": 0.11327692565345468,
+    "witness": {
+     "chi": 0.36501908153073975,
+     "psi": 1.640873870559951,
+     "phi": -0.39269908344174576,
+     "eta": 2.3561945093188728
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 4,
+    "factor": 1.05,
+    "s3_over_s": 0.40181760398334426,
+    "top_block_threshold": 0.3826834323650898,
+    "maxG": 0.11180932632711338,
+    "maxG_mp50": 0.11180932632711281,
+    "witness": {
+     "chi": 0.3746776080233941,
+     "psi": 1.6433827520578266,
+     "phi": -2.748893574845923,
+     "eta": -2.356194458947467
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 5,
+    "factor": 1.001,
+    "s3_over_s": 0.3093260113693223,
+    "top_block_threshold": 0.3090169943749474,
+    "maxG": 0.09199781106499083,
+    "maxG_mp50": 0.09199781106499041,
+    "witness": {
+     "chi": 0.3226734353982197,
+     "psi": 1.5707963425334377,
+     "phi": -2.9343775816357106e-17,
+     "eta": 2.5132741275751753
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 5,
+    "factor": 1.01,
+    "s3_over_s": 0.3121071643186969,
+    "top_block_threshold": 0.3090169943749474,
+    "maxG": 0.09167188741374499,
+    "maxG_mp50": 0.09167188741374445,
+    "witness": {
+     "chi": 0.32454256351845906,
+     "psi": 1.5707963105986713,
+     "phi": 3.635492040995976e-17,
+     "eta": -0.628318521217649
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 5,
+    "factor": 1.05,
+    "s3_over_s": 0.3244678440936948,
+    "top_block_threshold": 0.3090169943749474,
+    "maxG": 0.09026970257497002,
+    "maxG_mp50": 0.09026970257496951,
+    "witness": {
+     "chi": 0.3328137384499726,
+     "psi": 1.5707963116258892,
+     "phi": -3.141592653589793,
+     "eta": -2.513274132460732
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 6,
+    "factor": 1.001,
+    "s3_over_s": 0.25907786414762324,
+    "top_block_threshold": 0.25881904510252074,
+    "maxG": 0.0744061963122522,
+    "maxG_mp50": 0.07440619631225161,
+    "witness": {
+     "chi": 0.28892432395875434,
+     "psi": 1.5212235187531593,
+     "phi": 2.8797932648718536,
+     "eta": -2.617993904955904
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 6,
+    "factor": 1.01,
+    "s3_over_s": 0.26140723555354595,
+    "top_block_threshold": 0.25881904510252074,
+    "maxG": 0.0740839919809898,
+    "maxG_mp50": 0.07408399198098935,
+    "witness": {
+     "chi": 0.2905678174770595,
+     "psi": 1.6207621868261173,
+     "phi": -0.26179938908859446,
+     "eta": -0.7853981271379102
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 6,
+    "factor": 1.05,
+    "s3_over_s": 0.2717599973576468,
+    "top_block_threshold": 0.25881904510252074,
+    "maxG": 0.07268653667138625,
+    "maxG_mp50": 0.07268653667138562,
+    "witness": {
+     "chi": 0.297839078532646,
+     "psi": 1.5190949778983442,
+     "phi": 0.261799387750127,
+     "eta": 2.617993876611169
+    },
+    "cp2_argument_succeeds": true
+   }
+  ],
+  "half": [
+   {
+    "copies": 4,
+    "factor": 1.001,
+    "s3_over_s": 0.7661322315949096,
+    "top_block_threshold": 0.7653668647301796,
+    "maxG": 0.27151120269870455,
+    "maxG_mp50": 0.27151120269870405,
+    "witness": {
+     "chi": 0.6388589356694183,
+     "psi": 1.4392993790549835,
+     "phi": 2.748893568207942,
+     "eta": -2.7488935960722163
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 4,
+    "factor": 1.01,
+    "s3_over_s": 0.7730205333774813,
+    "top_block_threshold": 0.7653668647301796,
+    "maxG": 0.27205504544319437,
+    "maxG_mp50": 0.2720550454431941,
+    "witness": {
+     "chi": 0.6410351757797064,
+     "psi": 1.4387013422301234,
+     "phi": 2.7488935738509985,
+     "eta": -2.748893559078413
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 4,
+    "factor": 1.05,
+    "s3_over_s": 0.8036352079666885,
+    "top_block_threshold": 0.7653668647301796,
+    "maxG": 0.27444231038812716,
+    "maxG_mp50": 0.2744423103881267,
+    "witness": {
+     "chi": 0.6505099943114465,
+     "psi": 1.4361066964425433,
+     "phi": 0.39269908219081584,
+     "eta": 2.748893575049478
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 8,
+    "factor": 1.001,
+    "s3_over_s": 0.39057082467628873,
+    "top_block_threshold": 0.3901806440322565,
+    "maxG": 0.16251180050941583,
+    "maxG_mp50": 0.16251180050941574,
+    "witness": {
+     "chi": 0.5189830576867893,
+     "psi": 1.65142781605857,
+     "phi": -2.945243112808898,
+     "eta": 0.785398165109716
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 8,
+    "factor": 1.01,
+    "s3_over_s": 0.39408245047257906,
+    "top_block_threshold": 0.3901806440322565,
+    "maxG": 0.16300331404415702,
+    "maxG_mp50": 0.1630033140441567,
+    "witness": {
+     "chi": 0.5209189444845843,
+     "psi": 1.4898027848852504,
+     "phi": 0.19634954225931375,
+     "eta": 2.5525440675512123
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 8,
+    "factor": 1.05,
+    "s3_over_s": 0.4096896762338693,
+    "top_block_threshold": 0.3901806440322565,
+    "maxG": 0.16517085803409437,
+    "maxG_mp50": 0.16517085803409404,
+    "witness": {
+     "chi": 0.5293696282578066,
+     "psi": 1.488232183843847,
+     "phi": 0.1963495400755088,
+     "eta": -0.589048642210275
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 13,
+    "factor": 1.001,
+    "s3_over_s": 0.24131443387115672,
+    "top_block_threshold": 0.2410733605106461,
+    "maxG": 0.1076126997381247,
+    "maxG_mp50": 0.1076126997381243,
+    "witness": {
+     "chi": 0.43448843937841153,
+     "psi": 1.570796301300245,
+     "phi": -3.846296176833828e-16,
+     "eta": 2.4166097275302896
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 13,
+    "factor": 1.01,
+    "s3_over_s": 0.24348409411575256,
+    "top_block_threshold": 0.2410733605106461,
+    "maxG": 0.10799217518352322,
+    "maxG_mp50": 0.1079921751835229,
+    "witness": {
+     "chi": 0.43619980561750094,
+     "psi": 1.570796414550884,
+     "phi": 1.870671719633923e-15,
+     "eta": -0.7249828275927406
+    },
+    "cp2_argument_succeeds": true
+   },
+   {
+    "copies": 13,
+    "factor": 1.05,
+    "s3_over_s": 0.2531270285361784,
+    "top_block_threshold": 0.2410733605106461,
+    "maxG": 0.1096698905094351,
+    "maxG_mp50": 0.10966989050943489,
+    "witness": {
+     "chi": 0.44368274521400614,
+     "psi": 1.57079625309407,
+     "phi": 3.1415926535897927,
+     "eta": 0.7249829402583259
+    },
+    "cp2_argument_succeeds": true
+   }
+  ],
+  "not_covered_up_to": [
+   {
+    "rule": "asym",
+    "copies": 2,
+    "note": "not covered even at s3/s=1.0000",
+    "maxG_hi": 0.2060113295832987
+   },
+   {
+    "rule": "asym",
+    "copies": 3,
+    "note": "not covered even at s3/s=1.0000",
+    "maxG_hi": 0.16666666666666674
+   },
+   {
+    "rule": "asym",
+    "copies": 4,
+    "note": "not covered even at s3/s=1.0000",
+    "maxG_hi": 0.12200846792814646
+   },
+   {
+    "rule": "half",
+    "copies": 4,
+    "note": "not covered even at s3/s=1.0000",
+    "maxG_hi": 0.2886751345948133
+   },
+   {
+    "rule": "half",
+    "copies": 8,
+    "note": "not covered even at s3/s=1.0000",
+    "maxG_hi": 0.23079619434733167
+   },
+   {
+    "rule": "half",
+    "copies": 13,
+    "note": "not covered even at s3/s=0.7232",
+    "maxG_hi": 0.17705022237867096
+   }
+  ],
+  "chain_check": {
+   "witness": {
+    "chi": 0.43141962741051054,
+    "psi": 1.570796299459925,
+    "phi": -1.7243632096415107e-16,
+    "eta": 2.6179938614013203
+   },
+   "a_e": 0.3646487327151576,
+   "P_threshold": 0.6353512672848425,
+   "P_best_r": [
+    0.9579962219885105,
+    0.7932973090339508,
+    0.7932973090339507
+   ],
+   "Q_best_r": [
+    0.5915373822358672,
+    0.792651508655608,
+    0.5877834199188378,
+    0.6082569933740936,
+    0.5434028143791897,
+    0.9348750358106925,
+    0.6737153855044807,
+    0.939870459710449
+   ],
+   "min_P_margin": 0.1579460417491082,
+   "min_Q_margin": 0.17875408166403212,
+   "min_cross_inner_normalised": 0.4793501913913007,
+   "note": "two-vector lemma: |x.e|^2 > 1-a and |y.e|^2 >= a imply x^dag y != 0; min cross inner product > 0 confirms the chain for these random Q frames"
+  }
+ },
+ "files": [
+  "covering_numeric.py",
+  "cp2_test.py",
+  "exact_k3.py",
+  "extra_checks.py",
+  "frames_np.py",
+  "logs/covering_numeric.log",
+  "logs/cp2_asym_succ.log",
+  "logs/cp2_asym_thr.log",
+  "logs/cp2_half_succ.log",
+  "logs/cp2_half_thr.log",
+  "logs/exact_k3.log",
+  "logs/extra_checks.log",
+  "results/covering_numeric.json",
+  "results/cp2_test_asym_succ.json",
+  "results/cp2_test_asym_thr.json",
+  "results/cp2_test_half_succ.json",
+  "results/cp2_test_half_thr.json",
+  "results/exact_k3.json",
+  "results/extra_checks.json"
+ ],
+ "caps": "random-point + Nelder-Mead maximisation (300k points, 25 starts on S^2; 200k Haar rays + 32 structured + 20 random starts in CP^2); Monte Carlo 2e6 points; CP^2 coverage probed only for the track constructions (k=2..6, m=4,8,13), not for other configurations"
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "THM-U01",
+    "status": "qualified",
+    "claim": "One or two inputs on one side exclude a perfect separation in finite dimension. Three inputs on the qutrit side exclude it for arbitrary finite POVMs. The qutrit Schmidt and marginal inequalities include the strict T5 boundary.",
+    "checks": "Replayed all eight proof and negative-control sections and the saved receipt. Checked the finite-frame reduction for a mixed state and the Caves–Fuchs–Schack averaging step. Substitution of k = 4, 5, 6, 7 gives 2/199, 2/327, 2/487, 2/679. The exhibited sequence approaches the boundary of a set of spectral inequalities.",
+    "evidence": ["round7/t5_step6/REPORT.md:54", "round7/t5_step6/REPORT.md:110", "round7/t5_step6/verify_universal_section1.py:647", "round7/t5_step6/verify_universal_section1.py:1049"],
+    "correction": "State explicitly that inf λ₃ = 2/(16k²−16k+7) is taken under condition (i) and T5(k). An infimum over realizable winning games would require matching strategies. In s₁ < m s₃ the multiplier is |X|+|Y|."
+  },
+  {
+    "id": "THM-U02",
+    "status": "verified",
+    "claim": "C1 certifies Farkas barriers in the specified moment templates. C2 gives 3(Tr G²)²+3 Tr G⁴ ≤ 1 for four qutrit Alice inputs and at most three outcomes per Bob measurement. C3 minimizes the entrywise fourth-power sum of a real orthogonal 3×3 matrix.",
+    "checks": "Replayed the round-four verifier. Checked the finite moment feature lists, the three-outcome pigeonhole reduction, and the quaternion equality analysis. The real representative M=(1/3)[[1,2,2],[2,1,−2],[2,−2,1]] has three entries of magnitude 1/3 and six of magnitude 2/3, giving (3+6·16)/81=11/9. Equality allows signed row and column permutations.",
+    "evidence": ["round4/rigidity4/REPORT.md:38", "round4/rigidity4/REPORT.md:62", "round4/rigidity4/verify_born_theorems.py:419"],
+    "correction": "Use the displayed real matrix when referring to the C3 equality class. Cabello’s five complex Alice measurements form a different object."
+  },
+  {
+    "id": "THM-U03",
+    "status": "verified",
+    "claim": "Four-state U1a and seven PPT cuts give necessary overlap and marginal inequalities, including 75(Tr G²)²+51 Tr G⁴ ≤ 25. The Heron reduction U2 and shared-ray corollaries S1–S3 carry their stated coefficient and ray hypotheses.",
+    "checks": "Replayed the rational identity, certificate positivity, Born bounds and shared-ray checks. On the maximally mixed rank-two spectrum the normalized left side of U1b equals 201/200. For S2, 7λ₃²+2λ₃−1 ≤ 0 gives (2√2−1)/7 < 0.261204. Read S1 and S3 against the weight-one ray conditions. U2 is used with c_sp ≥ c_sab ≥ 0 and c_sr ≥ 0.",
+    "evidence": ["round5/rigidity4/verify_universal_4state.py:388", "round5/rigidity4/verify_universal_4state.py:705", "round5/rigidity4/REPORT.md:104", "round5/rigidity4/cert_ppt18_cuts.json"],
+    "correction": "The printed constants apply with the dimensional, shared-ray and coefficient hypotheses above."
+  },
+  {
+    "id": "THM-U04",
+    "status": "verified",
+    "claim": "Every antidistinguishable four-tuple of pure qutrit states satisfies f_C2 = a²+b²+c²+ab+bc+ca ≤ 1. Born averaging gives 3(Tr G²)²+3 Tr G⁴ ≤ 1 for four-input two-qutrit games with arbitrary finite POVMs.",
+    "checks": "Traced outcome merging, the interior rank-one reduction and the separate coplanar, repeated-state and lower-rank boundary arguments. Replayed the degree-five matrix-SOS verifier, its 40 blocks, 57,344 coefficient identities and state brackets. The rank-two maximally mixed spectrum gives 9/8 and the four-dimensional 32/27 witness confirms the dimension restriction. Sharpness concerns f_C2.",
+    "evidence": ["round6/rigidity_c2/REPORT.md:27", "round6/rigidity_c2/REPORT.md:113", "round6/rigidity_c2/certs/cert_c2_exact_t1.json.gz", "round6/rigidity_c2/verify_c2_4outcome.py:2200"],
+    "correction": "Use the local dimension three hypothesis for the bound one on f_C2."
+  },
+  {
+    "id": "THM-U05",
+    "status": "verified",
+    "claim": "For antidistinguishable four-tuples A1 and A2 hold in every finite dimension. A1 implies Tr G² < 0.457427108. A3–A6 use a qutrit reduction. B0–B2 describe Hesse words and barriers to separation using the stated finite invariant spaces.",
+    "checks": "Replayed the round-eight exact suite. Checked the all-dimensional vs rank-at-most-three reduction, the Hesse 9 interior and 72 boundary word classes, and the real and complex feature counts. Substituted the stored strict upper endpoints in 3x²+3x−2 (A1) and 180x²−95x+8 (A5), checking positive polynomial values and positive derivatives. The complex B2 control uses the explicit Eisenstein phase (11+5i√3)/14.",
+    "evidence": ["round8/c2_sos/REPORT.md:16", "round8/c2_sos/REPORT.md:40", "round8/c2_sos/verify_c2_sos_r8.py", "round8/c2_sos/certs/cert_farkas_barriers_r8.json.gz"],
+    "correction": "Apply the Farkas barriers only to the listed symmetrized moment templates and hypotheses."
+  },
+  {
+    "id": "THM-U06",
+    "status": "verified",
+    "claim": "W6c gives necessary two-qutrit four-input marginal bounds including Tr G² < 0.419295564. W6a and W6b provide zero-slack single-word inequalities. W4 obstructs the specified PPT relaxation. An exact counterexample rejects the earlier numerical w19 separator.",
+    "checks": "Replayed both round-eight verifiers. Checked the eleven new matrix-SOS certificates, the rational subdivision bounds on the state simplex and the scope of the PPT obstruction. The registry endpoints for W6a, W6b and W6c lie strictly above the larger roots of their respective quadratics by direct rational substitution. The rational extreme-spectrum bounds agree with the archived brackets.",
+    "evidence": ["round8/c2_sharp/REPORT.md:59", "round8/c2_sharp/REPORT.md:94", "round8/c2_sharp/REPORT.md:120", "round8/c2_sharp/verify_c2_sharp_r8.py"],
+    "correction": "Distinguish a sharp single-word inequality from a necessary spectral bound for a game. The latter carries no attainment assertion."
+  },
+  {
+    "id": "THM-U07",
+    "status": "verified",
+    "claim": "The nine finite-dimensional SOS certificates yield purity caps 9/16 at five Alice inputs and 16/25 at six. E1–E5, eleven specified Farkas barriers and the individual shared-ray statements supplement the caps.",
+    "checks": "Replayed the primary and independent arithmetic checks. Read the hypotheses of SR-7b: the asymmetric inequality has the stated shared-ray pattern, and the estimate obtained by swapping the two rays uses m=6. The exact control reconstruction separately identifies Hesse plus B1 [0,1,10,12,14] and genuine Cabello [0,10,13,18,21], with their different shared-ray counts. E4 uses its general odd-power proof with polynomial tests at p=3,5,7,9.",
+    "evidence": ["round8/m56_bounds/REPORT.md:16", "round8/m56_bounds/REPORT.md:206", "round8/m56_bounds/REPORT.md:215", "round8/m56_bounds/verify_m56_bounds.py:1206"],
+    "correction": "The general-m eigenvalue expression (m−2)/(m−1) is stated on its m≥2 domain. Use the additional weight-one and multiplicity hypotheses for the shared-ray corollaries."
+  },
+  {
+    "id": "THM-U08",
+    "status": "verified",
+    "claim": "For any finite list of qutrit Alice POVMs and any trace-one viable G, λmax(G) ≤ 2/3 and rank(G)=3.",
+    "checks": "Checked the analytic proof. Completeness gives a spectral ray with squared overlap at least 1/3 with a top eigenvector at each setting. The steered pieces excluding their word sum to G and each has expectation at most two-thirds of its trace. For rank two, on the support V the unnormalized complementary qubit projectors are w I_V−|P_Vu⟩⟨P_Vu|, where w=‖P_Vu‖². Their weighted sum is I_V. Choosing a generic Bloch direction with nonpositive expectation on G supplies the contradictory word. The legacy program tests finite examples of the analytic premises.",
+    "evidence": ["round10/nonmax_dev56/REPORT.md:35", "round10/nonmax_dev56/REPORT.md:44", "round10/nonmax_dev56/verify_nonmax_dev56_r10.py:307"],
+    "correction": "Attribute universality to the analytic argument. In complex coordinates the complementary ray uses the antiunitary J followed by conjugation, equivalently the complementary-projector formula above."
+  },
+  {
+    "id": "THM-R01",
+    "status": "verified",
+    "claim": "The Hesse quadruple is isolated within the stated projector-radius 1/1000. The four-parameter Haagerup and three specified real families have exact classifications. Among nonempty subsets of Titov’s 12 fixed four-outcome POVMs, the minimum opponent count is four at k=12 and five at k=11, while W is empty at k≤10.",
+    "checks": "Replayed the Hesse radius, Haagerup subdivision, real families and reversed Titov verifiers. Traced the four-outcome POVM construction from each Hesse line and the three perpendicular SIC rays. For k=11, a five-word incompatibility clique and an explicit cover at I/3 match. The 66 double deletions split into 12 same-MUB and 54 cross-MUB cases, and subset monotonicity gives all smaller sizes.",
+    "evidence": ["round4/rigidity4/REPORT.md:90", "round4/rigidity4/REPORT.md:134", "round4/rigidity4/verify_titov_reversed.py:465", "round4/rigidity4/verify_hadamard4_global.py"],
+    "correction": "All subset sizes refer to the fixed Titov list. The metric of the projector radius is Frobenius distance."
+  },
+  {
+    "id": "THM-R02",
+    "status": "qualified",
+    "claim": "The four-projective-setting Hesse radius is 187/10000 in maximum projector Frobenius distance. For general four-setting POVMs the 33/50000 statement concerns clustering of their rank-one spectral rays. Four named real families and two MUB-triple completion families also have exact exclusions or uniqueness results.",
+    "checks": "Replayed the global real, complex completion, and local/cluster verifiers. Confirmed that the predicate tests each positive-weight spectral component relative to its matching Hesse setting. Viability in this cluster forces a common unitary Hesse frame and permits proportional outcome splitting. The object called R3_cab in the input is a Helmert/trigonal basis with fourth moment 4/3. The program explicitly checks it against the 11/9 real extremizer.",
+    "evidence": ["round5/rigidity4/REPORT.md:119", "round5/rigidity4/REPORT.md:131", "round5/rigidity4/verify_real4d_global.py:220", "round5/rigidity4/verify_complex4d_global.py"],
+    "correction": "Specify the spectral-ray clustering condition when citing the nonprojective radius. Give the Helmert matrix its verified identity in any description of R3_cab."
+  },
+  {
+    "id": "THM-R03",
+    "status": "verified",
+    "claim": "For any three qutrit MUBs, viability of a fourth ONB forces the unique Hesse completion up to the allowed equivalences. The three widened local radii have different metrics. Five real families have all-state exclusions.",
+    "checks": "Replayed the global MUB, true real-matrix and local certificates. In the real core O=(1/3)[[1,−2,−2],[2,−1,2],[2,2,−1]] has orthogonal columns and fourth moment 11/9. The real exclusions total 51,295 D-leaves. Adding 39,026 for C5 and 51,223 for C6 gives the registry’s aggregate 141,544. The 13/100 radius moves one basis, 27/1250 bounds projectors in the full quadruple, and 7/4000 bounds clustered POVM spectral rays.",
+    "evidence": ["round6/rigidity4/REPORT.md:34", "round6/rigidity4/REPORT.md:80", "round6/rigidity4/REPORT.md:108", "round6/rigidity4/verify_mub3_global.py", "round6/rigidity4/verify_real_cabello.py"],
+    "correction": "Use the real matrix identifier for the O(3) branches. The 141,544 leaves include the two complex families."
+  },
+  {
+    "id": "THM-R04",
+    "status": "corrected",
+    "claim": "Among quadruples drawn entirely from Val_45 or entirely from Val_120, the only viable orbit consists of ten Hesse quadruples in Val_120.",
+    "checks": "Replayed both exceptional-group verifiers. Val_45 has 45 reflection rays, 30 ONBs and zero MUB pairs; all 64 orbits of C(30,4)=27,405 quadruples have empty W. Derived Val_120 has 120 rays, 40 ONBs and 184 orbits of C(40,4)=91,390 quadruples. The verifier tests the Hesse copies using both normalized overlaps and Bargmann invariants. Its 183 other orbits have empty W. The two separate censuses sum to 247 excluded orbits and 118,785 excluded quadruples out of 248 and 118,795, respectively.",
+    "evidence": ["round9/exceptional/verify_exceptional_r9.py:17", "round9/exceptional/verify_exceptional_r9.py:879", "round9/exceptional/verify_exceptional_r9.py:942", "round9/exceptional/verify_exceptional_r9.py:1207", "round9/exceptional/REPORT.md:63"],
+    "correction": "Replace the registry attribution to the 45-ray/30-ONB set alone with two separate library censuses. Quadruples mixing the two libraries lie outside this theorem."
+  },
+  {
+    "id": "THM-P01",
+    "status": "corrected",
+    "claim": "Sixty-five pairwise non-isomorphic graphs impose impossible orthogonality constraints in C³. At maximal entanglement a projective 5×8 game requires at least two cross-party ray-equality incidences counted with multiplicity. Reiman bounds apply to a given number of distinct bases.",
+    "checks": "Ran the registry command and inspected its argument loop; with zero positional files it skips every core. Reran the verifier on certs/*.json and the separate round-four independent audit, including the pairwise graph-isomorphism test. Confirmed the 59 M_lp, five Re-Gamma and one pole-lemma cases; the exact Cabello control has 33 union rays, 78 edges, nine 50-word masks and eight private words per mask. The counting proof uses 65+7·25=240 < 243.",
+    "evidence": ["round4/proj13/verify_proj13_certs.py:1032", "round4/proj13/verify_proj13_certs.py:1061", "round4/proj13/verify_all.sh", "round4/verify/audit_proj13.py:299", "round4/proj13/REPORT.md:88"],
+    "correction": "Use bash round4/proj13/verify_all.sh and python3 -B round4/verify/audit_proj13.py from the research-tree root. The rational_bounds label proj_5x8_min_shared_rays refers to the sum of equality incidences, which can count a single geometric ray several times."
+  },
+  {
+    "id": "THM-P02",
+    "status": "corrected",
+    "claim": "A complete-triple qutrit KS set needs at least 18 distinct rays. Independently, the minimum ray counts supporting k distinct ONBs for k=7,…,13 are 13,15,16,17,18,20,21 in either R³ or C³.",
+    "checks": "Replayed the complete round-five and round-six LRAT suites, including the smaller-size KS proofs, packing lower bounds, algebraic upper witnesses and negative controls. For the KS peeling step, after removing a degree-two triangle vertex, any rays left in zero triangles can be assigned zero; the removed vertex then takes one minus the sum on the orthogonal pair. For packing, exact complex lower bounds pair with real upper witnesses, including the two constructions in the ring q⁶+q⁴−1=0. The twelve distinct-ray SOS cores require distinctness assumptions for their use.",
+    "evidence": ["round5/proj13/verify_all.sh", "round5/proj13/REPORT.md:43", "round6/proj13/REPORT.md:9", "round6/proj13/REPORT.md:42", "round6/proj13/verify_all.sh"],
+    "correction": "Replay bash round5/proj13/verify_all.sh and bash round6/proj13/verify_all.sh. The registered round-six-only command omits the earlier smaller-size LRAT certificates used in the combined statement. The KS lower bound counts distinct rays; the packing function counts distinct bases."
+  },
+  {
+    "id": "THM-P03",
+    "status": "qualified",
+    "claim": "Round nine proves the 23 single-ONB word bounds, the 5×8 incidence lower bounds and specified star exclusions, the small distinct-basis obstruction, and six additional exact orthogonality cores in the maximally entangled projective model.",
+    "checks": "Replayed the 25 LRAT proofs, rebuilt the word tables and checked the 8,633 and 302 Farkas leaves. The k=7 enumeration generates twelve seven-triangle equality skeletons over 18–21 distinct rays. The CNF and proof then address permitted completions. The positive control constructs the signed-Fourier Cabello rays and checks 33 distinct union rays, 78 edges, full word coverage and eight survivors on deleting the designated Bob basis.",
+    "evidence": ["round9/proj13_skel/REPORT.md:30", "round9/proj13_skel/REPORT.md:56", "round9/proj13_skel/REPORT.md:89", "round9/proj13_skel/REPORT.md:112", "round9/proj13_skel/verify_proj13_skel_r9.py"],
+    "correction": "Describe the explicit graph enumeration as covering C4-free seven-triangle skeletons with up to three ray mergers. Arbitrary C4-free graphs on 18–21 vertices are a larger class."
+  },
+  {
+    "id": "THM-P04",
+    "status": "verified",
+    "claim": "At Φ₃, projective 5×8 games are excluded in all ten A₀-star partitions. In the A–A-disjoint canonical incidence census, 24 boundary strata close. The cumulative totals are 117/21,238 at 5×8 and 84/25,327 at 6×7.",
+    "checks": "Replayed the round-ten suite. Traced the executed signed-Fourier array and nine Bob bases to the known positive control; it has 33 rays and deleting one Bob basis leaves eight words. The star requires one shared ray of A₀ in each Bob basis and zero cross-party equalities in the other rows. The cover proof allows sharing among the other Alice bases and among Bob bases outside A₀. The 24 boundary strata add 111 and 80 patterns; the previous round contributes six and four more.",
+    "evidence": ["round10/proj13_complete/REPORT.md:13", "round10/proj13_complete/REPORT.md:26", "round10/proj13_complete/verify_proj13_complete_r10.py:230", "round10/proj13_complete/verify_all.sh"],
+    "correction": "Keep the restricted A₀-star result separate from the A–A-disjoint census. Neither count covers all projective 5×8 or 6×7 games."
+  }
+]

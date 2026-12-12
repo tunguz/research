@@ -1,0 +1,14 @@
+{"name": "P4B11_M1", "regenerated_clauses_identical": true, "n_clauses": 343505, "varmap_identical_to_pool": true, "sections_identical": true}
+{"name": "P4Ball_M1", "regenerated_clauses_identical": true, "n_clauses": 339767, "varmap_identical_to_pool": true, "sections_identical": true}
+{"name": "P3Ball_M1", "regenerated_clauses_identical": true, "n_clauses": 102038, "varmap_identical_to_pool": true, "sections_identical": true}
+perp (hdef+perp+ind) {"dropped": ["hdef", "perp", "ind"], "clauses": 105779, "result": "SAT", "solve_seconds": 0.1, "model_checked_all_clauses": true, "violated_clauses": 0, "edges_true": 18}
+pole {"dropped": ["pole"], "clauses": 339047, "result": "SAT", "solve_seconds": 0.1, "model_checked_all_clauses": true, "violated_clauses": 0, "edges_true": 18}
+trans {"dropped": ["trans"], "clauses": 290927, "result": "SAT", "solve_seconds": 0.1, "model_checked_all_clauses": true, "violated_clauses": 0, "edges_true": 19}
+chain (+chaineig) {"dropped": ["chain", "chaineig"], "clauses": 312575, "result": "UNSAT", "solve_seconds": 4.8, "drup_check": ["c proof: 697388 lemmas read, 771370 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 697363; 12.0 s", "s VERIFIED"]}
+eigen (eigR+eigP) {"dropped": ["eigR", "eigP"], "clauses": 327755, "result": "SAT", "solve_seconds": 0.4, "model_checked_all_clauses": true, "violated_clauses": 0, "edges_true": 18}
+chain only (chaineig kept) {"dropped": ["chain"], "clauses": 315347, "result": "UNSAT", "solve_seconds": 4.2, "drup_check": ["c proof: 658385 lemmas read, 743213 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 658263; 11.6 s", "s VERIFIED"]}
+chaineig only {"dropped": ["chaineig"], "clauses": 336995, "result": "UNSAT", "solve_seconds": 5.0, "drup_check": ["c proof: 676666 lemmas read, 773853 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 676485; 11.9 s", "s VERIFIED"]}
+pos {"dropped": ["pos"], "clauses": 336533, "result": "UNSAT", "solve_seconds": 5.5, "drup_check": ["c proof: 700565 lemmas read, 808380 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 700411; 13.5 s", "s VERIFIED"]}
+set {"dropped": ["set"], "clauses": 339755, "result": "SAT", "solve_seconds": 2.2, "model_checked_all_clauses": true, "violated_clauses": 0, "edges_true": 16}
+none removed {"dropped": [], "clauses": 339767, "result": "UNSAT", "solve_seconds": 4.9, "drup_check": ["c proof: 670302 lemmas read, 769649 deletions ignored, 0 tautologies skipped, 0 failures; empty-clause line at lemma -1; top-level conflict reached at lemma 670287; 12.8 s", "s VERIFIED"]}
+done

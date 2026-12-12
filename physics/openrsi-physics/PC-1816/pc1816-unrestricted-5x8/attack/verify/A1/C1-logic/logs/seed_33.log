@@ -1,0 +1,78 @@
+tie state ['2', '1', '1'] points 60 lo 13 eq 14 hi 33
+tie state ['3', '2', '1'] points 60 lo 24 eq 16 hi 20
+tie state ['5', '4', '1'] points 60 lo 24 eq 16 hi 20
+tie state ['25', '16', '9'] points 60 lo 25 eq 10 hi 25
+tie state ['7', '4', '3'] points 60 lo 16 eq 44 hi 0
+tie state ['10', '9', '1'] points 60 lo 23 eq 21 hi 16
+tie state ['13', '12', '1'] points 60 lo 23 eq 37 hi 0
+tie state ['5', '3', '2'] points 60 lo 20 eq 24 hi 16
+F1 done 1.127633810043335
+F2 done 1.6217429637908936
+F3 done 1.8052139282226562
+F4 done 2.124443769454956
+F5 (1, 1, 1) good words 0 / 243
+F5 (2, 1, 1) good words 68 / 243
+F5 (3, 2, 1) good words 193 / 243
+F5 (25, 16, 9) good words 243 / 243
+F5 (5, 3, 2) good words 243 / 243
+F5 (1, 1, 0) good words 36 / 243
+F5 (3, 1, 1) good words 117 / 243
+F5 (2, 1, 0) good words 112 / 243
+F5 (101, 50, 50) good words 117 / 243
+F5 (3, 2, 2) good words 117 / 243
+F5 (199, 100, 100) good words 117 / 243
+F5 (4, 3, 2) good words 193 / 243
+{
+ "instances": 170,
+ "stats": {
+  "frames_strict": 526,
+  "frames_tied": 633
+ },
+ "by_family": {
+  "F1_tie_all_tied_antipodal": {
+   "n": 64,
+   "naive_rule_failures": 29,
+   "min_good_words": 8,
+   "construction_failures": 0
+  },
+  "F2_tie_mixed": {
+   "n": 48,
+   "naive_rule_failures": 11,
+   "min_good_words": 2,
+   "construction_failures": 0
+  },
+  "F3_rank2_tie": {
+   "n": 16,
+   "naive_rule_failures": 7,
+   "min_good_words": 8,
+   "construction_failures": 0
+  },
+  "F4_violating": {
+   "n": 30,
+   "naive_rule_failures": 0,
+   "min_good_words": 12,
+   "construction_failures": 0
+  },
+  "F5_real_analogue": {
+   "n": 12,
+   "naive_rule_failures": 0,
+   "min_good_words": 0,
+   "construction_failures": 0
+  }
+ },
+ "real_analogue_good_words": {
+  "(1, 1, 1)": 0,
+  "(2, 1, 1)": 68,
+  "(3, 2, 1)": 193,
+  "(25, 16, 9)": 243,
+  "(5, 3, 2)": 243,
+  "(1, 1, 0)": 36,
+  "(3, 1, 1)": 117,
+  "(2, 1, 0)": 112,
+  "(101, 50, 50)": 117,
+  "(3, 2, 2)": 117,
+  "(199, 100, 100)": 117,
+  "(4, 3, 2)": 193
+ },
+ "seconds": 2.2510719299316406
+}

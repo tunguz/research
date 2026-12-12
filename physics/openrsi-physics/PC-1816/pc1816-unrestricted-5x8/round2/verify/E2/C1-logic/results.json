@@ -1,0 +1,214 @@
+{
+ "claim": "C1 (track E2): no 7x6 game with seven distinct E57 Alice bases at the maximally entangled state, any Bob POVMs; 644 orbits = 501 dead + 143 with a 7-clique of pairwise incompatible words",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "track_scripts_rerun_from_copies": {
+  "verify_dead_exact_copy": "501/501 verified",
+  "verify_cliques clique7.jsonl": "130 verified, 13 skipped (k=5/6, superseded), k_hist {7:130}",
+  "verify_cliques clique7_retry.jsonl": "13/13 verified, k_hist {7:13}",
+  "check_orbits": {
+   "subsets": 170544,
+   "group": 432,
+   "canonical_forms": 644,
+   "burnside_orbits": 644.0,
+   "reps_listed": 644,
+   "reps_unique": 644,
+   "canonical_eq_reps": true
+  },
+  "negctrl_cliques": "70 mutants, 0 accepted",
+  "logs": [
+   "trackrun_A.log",
+   "trackrun_B.log"
+  ]
+ },
+ "independent_exact_verifier": {
+  "n_rays": 57,
+  "n_bases": 22,
+  "library_order_matches_library_sweep": true,
+  "library_order_worst_float_dev": 2.220446049250313e-16,
+  "group_distinct_basis_perms": 432,
+  "group_closed": true,
+  "subsets": 170544,
+  "orbits_canonical_min": 644,
+  "orbits_burnside": "644",
+  "generators": 4,
+  "generated_group_order": 432,
+  "orbits_connected_components": 644,
+  "reps_listed": 644,
+  "reps_unique": 644,
+  "reps_distinct_canonical": 644,
+  "reps_distinct_components": 644,
+  "every_orbit_has_exactly_one_rep": true,
+  "dead_records": 501,
+  "dead_verified": 501,
+  "dead_failed": [],
+  "clique_verified": 143,
+  "clique_verified_k_hist": {
+   "7": 143
+  },
+  "clique_skipped_not_all_certified": [],
+  "dead_idx_distinct": 501,
+  "clique_idx_distinct": 143,
+  "dead_and_clique_overlap": 0,
+  "union_equals_reps": true,
+  "orbits7_verdicts": {
+   "dead-exact": 501,
+   "lb>=7-exact-clique": 143
+  },
+  "orbits7_dead_match": true,
+  "orbits7_clique_match": true,
+  "time_s": 1.5
+ },
+ "independent_notes": [
+  "Z[omega] integer-pair arithmetic (x + y*omega), library rebuilt exactly (57 rays, 22 bases), index order cross-checked with library_sweep floats",
+  "dead: PSD on a^perp via 2x2 compression B^dag H B with explicit basis of a^perp (track used 3x3 Q H Q minors)",
+  "clique: all 49 (a1,a2) per pair, lines v = conj(a1 x a2) and shared planes; k>=7 required from the word list itself, distinct words, idx must be a listed rep",
+  "orbits: group of 432 basis permutations rebuilt exactly, closure verified, canonical bitmask minima and generator-graph components both give 644, Burnside 644, every orbit has exactly one rep",
+  "partition: 501 dead idx + 143 clique idx, disjoint, union = 644 reps; agrees with orbits7.jsonl verdicts",
+  "the 13 k<7 records in clique7.jsonl are exactly the 13 configurations in clique7_retry.jsonl"
+ ],
+ "negative_controls_own_verifier": {
+  "primitive_tests": {
+   "plane_agree": 3995,
+   "plane_disagree": 0,
+   "plane_borderline": 5,
+   "line_agree": 3795,
+   "line_disagree": 0,
+   "line_borderline": 123
+  },
+  "dead_mutants_rejected": 100,
+  "dead_mutants_accepted": [],
+  "clique_mutants_rejected": 167,
+  "clique_mutants_accepted_offdiag_x5": 8,
+  "accepted_mutants_are_genuinely_valid_float_check": [
+   {
+    "idx": [
+     0,
+     1,
+     10,
+     11,
+     12,
+     16,
+     18
+    ],
+    "trace": -0.586816,
+    "min_form": 0.0019999999999998483
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     12,
+     19,
+     21
+    ],
+    "trace": -0.646193,
+    "min_form": 0.002
+   },
+   {
+    "idx": [
+     0,
+     1,
+     4,
+     10,
+     11,
+     12,
+     15
+    ],
+    "trace": -0.46448200000000006,
+    "min_form": 0.0019974999999996523
+   },
+   {
+    "idx": [
+     1,
+     2,
+     4,
+     10,
+     12,
+     17,
+     19
+    ],
+    "trace": -0.477688,
+    "min_form": 0.002
+   },
+   {
+    "idx": [
+     1,
+     2,
+     3,
+     10,
+     11,
+     16,
+     21
+    ],
+    "trace": -0.858396,
+    "min_form": 0.83341325
+   },
+   {
+    "idx": [
+     1,
+     4,
+     10,
+     11,
+     13,
+     16,
+     20
+    ],
+    "trace": -0.646193,
+    "min_form": 0.002
+   },
+   {
+    "idx": [
+     1,
+     4,
+     8,
+     10,
+     11,
+     12,
+     15
+    ],
+    "trace": -0.605231,
+    "min_form": 0.021311
+   },
+   {
+    "idx": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16,
+     17
+    ],
+    "trace": -0.786694,
+    "min_form": 0.0019975000000001246
+   }
+  ]
+ },
+ "numerical_sdp_sanity (not exact)": {
+  "dead_max_t": 0.9807499175954545,
+  "clique_pairs_n": 126,
+  "clique_pairs_max_t": 0.9944013313121037,
+  "random_pairs_n": 60,
+  "random_pairs_feasible(t>=0.999)": 57
+ },
+ "logic_audit": [
+  "Exclusion: F PSD with a^dag F a = 0 iff F a = 0, so every eigenvector of an excluding element is orthogonal to a ray of the word (to one ray of each word for joint exclusion). Farkas: sum_b tr(H F_b) = tr H < 0 contradicts tr(H F_b) >= 0. Sound for POVMs with any number of outcomes and any rank.",
+  "Cover criterion: deterministic classical strategy (word w, Bob outcomes) wins iff w is excluded by no Bob setting; support predicate is the strongest predicate. A dead word kills the configuration for any number of Bob settings; a 7-clique forces >= 7 settings since each setting excludes at most one clique word.",
+  "Normalization: all certificates are homogeneous in G; G = I (trace 3) vs I/3 (trace 1) irrelevant.",
+  "Steered convention a = conj(u): the E57 library is closed under conjugation and conjugation is in the 432-element group, so the orbit statement holds in either convention.",
+  "Symmetries: monomial unitaries with 6th-root phases and complex conjugation preserve G = I, PSD-ness and annihilation, so dead/clique properties are orbit invariants."
+ ],
+ "minor_remarks": [
+  "Scope: seven distinct bases (7-subsets). A 7-setting game with a repeated basis is equivalent to the 6-basis game, which C1 does not address.",
+  "Track verifiers do not themselves check that record idx sets partition the 644 reps, nor group closure in check_orbits.py, and verify_cliques.py gates on the record field k_exact (it reports the actual k in k_hist). All three gaps were closed here and do not affect the result.",
+  "The track \"how to check\" commands write output files into the track folder; they were rerun here from copies."
+ ],
+ "time_used_min_approx": 40,
+ "cpu_processes_max": 2
+}

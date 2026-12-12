@@ -1,0 +1,16 @@
+# Regenerable bulk: SAT encodings, DRAT proofs, pickles, compiled checkers, process markers.
+# Every replay script in this folder regenerates these files.
+*.cnf
+*.drat
+*.cnf.gz
+*.drat.gz
+*.pkl
+*.pid
+*.flag
+drup_check
+__pycache__/
+# Keep the two canonical proof pairs for the exact 4x11 result (see README.md).
+!exact/certify/sat_proof/P4B11_exact.cnf.gz
+!exact/certify/sat_proof/P4B11_exact.drat.gz
+!exact/cegar4x11/proof/P4B11_B2.cnf.gz
+!exact/cegar4x11/proof/P4B11_B2.drat.gz

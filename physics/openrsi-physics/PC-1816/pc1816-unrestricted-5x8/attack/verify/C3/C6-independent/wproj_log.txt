@@ -1,0 +1,25 @@
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C6-independent/mub_W_proj.py:58: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  p=cp.Problem(cp.Maximize(lam),cons); p.solve(solver=cp.CLARABEL); return lam.value
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C6-independent/mub_W_proj.py:69: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  p=cp.Problem(cp.Maximize(cp.real(cp.trace(M@Y))),cons); p.solve(solver=cp.CLARABEL)
+projective (criterion): any ONB excluding a word? False  min |r0| over all word-triples: 1.4142135623730936
+projective (numerical, 81 words x 20 plane-assignments x 3 starts): min residual 0.01036373470858774
+t=157.5
+I in C_w: min over words of max lambda_min(S)/1 (=1 iff I in C_w): 0.9999999613214041
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C6-independent/mub_W_proj.py", line 113, in <module>
+    Wcheck(); print('t=%.1f'%(time.time()-t0))
+    ~~~~~~^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C3/C6-independent/mub_W_proj.py", line 69, in Wcheck
+    p=cp.Problem(cp.Maximize(cp.real(cp.trace(M@Y))),cons); p.solve(solver=cp.CLARABEL)
+                                                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/cvxpy/problems/problem.py", line 687, in solve
+    return solve_func(self, *args, **kwargs)
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/cvxpy/problems/problem.py", line 1148, in _solve
+    self.unpack_results(solution, solving_chain, inverse_data)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/047177606681/scratchpad/venv/lib/python3.13/site-packages/cvxpy/problems/problem.py", line 1453, in unpack_results
+    raise error.SolverError(
+    ...<2 lines>...
+            "information.")
+cvxpy.error.SolverError: Solver 'CLARABEL' failed. Try another solver, or solve with verbose=True for more information.

@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/N/N4-logic/cg_old_at_I.py", line 28, in <module>
+    val, done = PC.column_generation(alice, verbose=True, node_limit=2_000_000)
+                ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/search/povm_check.py", line 255, in column_generation
+    found, wbest, nodes = max_weight_feasible(C, mu, cone, 1.0, node_limit=node_limit)
+                          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/search/povm_check.py", line 238, in max_weight_feasible
+    rec(0, [], 0.0, allE)
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/search/povm_check.py", line 236, in rec
+    rec(q + 1, T + [w], wT + mu[w], E2)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/search/povm_check.py", line 236, in rec
+    rec(q + 1, T + [w], wT + mu[w], E2)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/search/povm_check.py", line 236, in rec
+    rec(q + 1, T + [w], wT + mu[w], E2)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 11 more times]
+  File "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/search/povm_check.py", line 225, in rec
+    raise RuntimeError('node limit')
+RuntimeError: node limit
+exit=1

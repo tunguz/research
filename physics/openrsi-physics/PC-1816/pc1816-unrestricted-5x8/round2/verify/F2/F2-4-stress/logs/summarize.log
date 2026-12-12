@@ -1,0 +1,425 @@
+{
+ "claim": "F2-4",
+ "kind": "numerical",
+ "verifier": "F2-4-stress",
+ "reproduction_track_code": {
+  "label": "numerical (track code copied, ROOT path patched; outputs in repro/)",
+  "runs": {
+   "I": {
+    "lp": 7.0,
+    "complete": true,
+    "best_lb": 7.0,
+    "iters": 56,
+    "ncols": 1096,
+    "best_cap": 1.0,
+    "tag": "I",
+    "G_hvec": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "symmetries": 72,
+    "time": 58.1,
+    "int_upper": 7,
+    "int_sizes": [
+     1080,
+     722,
+     722,
+     722,
+     722,
+     722,
+     722
+    ]
+   },
+   "F2": {
+    "lp": 43.0,
+    "complete": true,
+    "best_lb": 43.0,
+    "iters": 7,
+    "ncols": 2284,
+    "best_cap": 1.0,
+    "tag": "F2",
+    "G_hvec": [
+     0.3,
+     0.31,
+     0.39,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "symmetries": 36,
+    "time": 52.1,
+    "int_upper": 43,
+    "int_sizes": [
+     540,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     36,
+     36,
+     36,
+     36,
+     36,
+     36,
+     36,
+     36,
+     36,
+     35,
+     35,
+     35,
+     35,
+     35,
+     35,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "Q1": {
+    "lp_restricted": 21.00000000000001,
+    "complete": false,
+    "best_lb": 14.000000000000032,
+    "stopped": "time",
+    "iters": 5,
+    "ncols": 1972,
+    "best_cap": 1.4999999999999971,
+    "tag": "Q1",
+    "G_hvec": [
+     0.325,
+     0.325,
+     0.35,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "symmetries": 72,
+    "time": 324.1,
+    "int_upper": 24,
+    "int_sizes": [
+     1080,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     120,
+     120,
+     120,
+     120,
+     114,
+     114,
+     21,
+     21,
+     17,
+     17,
+     17,
+     17,
+     12,
+     12,
+     12,
+     12
+    ]
+   },
+   "CEN": {
+    "lp_restricted": 27.399999999999967,
+    "complete": false,
+    "best_lb": 17.677419354842982,
+    "stopped": "time",
+    "iters": 4,
+    "ncols": 1972,
+    "best_cap": 1.549999999999633,
+    "tag": "CEN",
+    "G_hvec": [
+     0.3170833170833171,
+     0.3170833170833171,
+     0.36583336583336584,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "symmetries": 72,
+    "time": 191.1,
+    "int_upper": 29,
+    "int_sizes": [
+     1080,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     530,
+     114,
+     52,
+     36,
+     36,
+     35,
+     35,
+     35,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  }
+ },
+ "sample_cliques_independent": {
+  "label": "numerical (independent CVXPY/Clarabel oracle, separator margin)",
+  "summary": {
+   "n_points": 180,
+   "n_pairs": 6434,
+   "summary": [
+    {
+     "test": "track_1e-7",
+     "min_clique": 7,
+     "n_below_7": 0,
+     "below7": []
+    },
+    {
+     "test": "d>1e-5",
+     "min_clique": 6,
+     "n_below_7": 1,
+     "below7": [
+      [
+       176,
+       "sample_far_t",
+       0.202,
+       6,
+       7
+      ]
+     ]
+    },
+    {
+     "test": "d>1e-4",
+     "min_clique": 6,
+     "n_below_7": 1,
+     "below7": [
+      [
+       176,
+       "sample_far_t",
+       0.202,
+       6,
+       7
+      ]
+     ]
+    },
+    {
+     "test": "certified",
+     "min_clique": 6,
+     "n_below_7": 1,
+     "below7": [
+      [
+       176,
+       "sample_far_t",
+       0.202,
+       6,
+       7
+      ]
+     ]
+    },
+    {
+     "test": "certified_and_d>1e-5",
+     "min_clique": 6,
+     "n_below_7": 1,
+     "below7": [
+      [
+       176,
+       "sample_far_t",
+       0.202,
+       6,
+       7
+      ]
+     ]
+    }
+   ]
+  },
+  "files": [
+   "data/cliques_w0.json",
+   "data/cliques_w1.json"
+  ]
+ },
+ "robust_clique_search": [
+  {
+   "idx": 176,
+   "src": "sample_far_t",
+   "dist": 0.20222825433458338,
+   "pool": 257,
+   "thr": 1e-05,
+   "clique": 11,
+   "words": [
+    1471,
+    1789,
+    2069,
+    795,
+    661,
+    1827,
+    765,
+    2144,
+    1592,
+    2164,
+    31
+   ],
+   "indep_all_pairs_ok": true,
+   "indep_min_d": 0.0025375626977171043,
+   "indep_min_margin": 6.432581817602189e-06,
+   "time": 12.8
+  },
+  {
+   "idx": 26,
+   "src": "sample_cliques",
+   "dist": 0.18285932042344968,
+   "pool": 261,
+   "thr": 1e-05,
+   "clique": 16,
+   "words": [
+    2110,
+    1854,
+    1949,
+    1472,
+    1480,
+    2054,
+    1807,
+    2173,
+    396,
+    132,
+    742,
+    1809,
+    662,
+    244,
+    2160,
+    26
+   ],
+   "indep_all_pairs_ok": true,
+   "indep_min_d": 0.0006378729549562673,
+   "indep_min_margin": 4.0676614317129994e-07,
+   "time": 16.3
+  },
+  {
+   "idx": "Q1",
+   "src": "Q1",
+   "dist": 0.061237243569579235,
+   "pool": 250,
+   "thr": 1e-05,
+   "clique": 6,
+   "words": [
+    2142,
+    377,
+    39,
+    396,
+    240,
+    1348
+   ],
+   "indep_all_pairs_ok": true,
+   "indep_min_d": 0.008838309685578648,
+   "indep_min_margin": 7.808319702201321e-05,
+   "time": 11.2
+  },
+  {
+   "idx": "CEN",
+   "src": "CEN",
+   "dist": 0.11941274437342426,
+   "pool": 250,
+   "thr": 1e-05,
+   "clique": 8,
+   "words": [
+    1854,
+    1590,
+    1726,
+    1861,
+    481,
+    652,
+    985,
+    72
+   ],
+   "indep_all_pairs_ok": true,
+   "indep_min_d": 0.0007172001934501855,
+   "indep_min_margin": 5.096910973152908e-07,
+   "time": 11.8
+  }
+ ],
+ "in_W_fixed_points": {
+  "D04": {
+   "G_hvec": [
+    0.3,
+    0.3,
+    0.4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "min_track_margin": 8.185534503194034e-14,
+   "n_words_dist_gt_1e-7": 0,
+   "n_words_dist_gt_1e-5": 0,
+   "n_words_dist_gt_1e-3": 0,
+   "worst_words": [
+    1077,
+    989,
+    1341,
+    1253,
+    1237,
+    1197,
+    1389,
+    1045,
+    933,
+    1109,
+    1301,
+    797
+   ],
+   "worst_track_margins": [
+    8.185534503194034e-14,
+    8.185569786855474e-14,
+    8.185612843105269e-14,
+    8.185625866428005e-14,
+    8.185791

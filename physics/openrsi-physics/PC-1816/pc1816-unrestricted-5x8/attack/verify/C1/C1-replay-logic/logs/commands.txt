@@ -1,0 +1,12 @@
+# Commands run for C1-replay verification (2026-12-06). F=followup dir, OUT=this folder.
+cd $F && shasum -a 256 -c SHA256SUMS                                   -> logs/shasum_check.txt (12/12 OK)
+/usr/bin/python3 -B $F/check_eisenstein_products.py                    -> logs/check_eisenstein_products.sys39.json (1.43 s)
+/usr/bin/python3 -B $F/verify_real_analogue_witness.py                 -> logs/verify_real_analogue_witness.sys39.json
+/usr/bin/python3 -B $F/verify_real_analogue.py                         -> logs/verify_real_analogue.sys39.json
+/usr/bin/python3 -B $F/check_metric_power_cores.py {4,5} <cegar json> [--allow-coincident]  -> logs/metric{4,5}_{distinct,coinc}.json
+venv python 3.13.11 -B (same 3 scripts)                                -> logs/*.venv.json (byte-identical to sys39)
+PYTHONHASHSEED in {0,12345,random} (same 3 scripts)                    -> logs/*.seed_*.json (byte-identical)
+/usr/bin/python3 -O -B $F/verify_real_analogue.py                      -> refuses ("Run Python with assertions enabled.")
+/usr/bin/python3 -B compare_receipt.py                                 -> logs/compare_receipt.json
+/usr/bin/python3 -B mutation_tests.py                                  -> logs/mutation_tests.json (mutated copies in mut/)
+cmp attack/povm/verify/logs/astra_*.json vs logs/*.sys39.json          -> byte-identical (C1's archived replays)

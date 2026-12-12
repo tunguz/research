@@ -1,0 +1,75 @@
+PC-1816 | Can Cabello’s five Alice measurements work with eight Bob measurements?
+Research prompt for a dedicated agent • 6 December 2026
+
+Assignment
+
+Independently establish the minimum number of Bob settings in a two-qutrit nonlocal game when Alice uses Cabello’s five measurements and the shared state is Φ₃. Bob may use an arbitrary finite positive-operator-valued measurement (POVM) at each setting, with any number of outcomes and complex coefficients. A perfect quantum strategy must win every question pair in the game's support with probability one. A classical strategy may use shared randomness; it wins perfectly only if a deterministic pair of answer functions does.
+
+There is now a candidate *complete impossibility proof* for eight settings. Audit it before doing any optimization. There are two ways to finish this task. Deliver a checked proof that nine is the exact minimum in this model, or identify a reproducible gap and, if possible, exhibit an exact game with eight or fewer Bob settings. An eight-setting witness would have question product 40. A restricted lower bound resolves this proposed route to 40 and does not settle the Commons minimum over all qutrit strategies.
+
+Exact input and the positive construction
+
+Use |Φ₃⟩=(|00⟩+|11⟩+|22⟩)/√3. A Bob effect E paired with a normalized Alice ray u has joint probability ⟨conj(u),E conj(u)⟩/3. The following convenient coordinates describe the STEERED rays on Bob’s side. Alice’s own projectors use their complex conjugates. Write e₀,e₁,e₂ for the standard basis and ω=exp(2πi/3). Let F consist of the three columns
+    (1,ω,ω²),  (1,1,1),  (ω²,ω,1).
+Take the standard basis, F, and the three copies of F obtained by changing the sign of just coordinate 2, 1, or 0. Normalize each column to unit norm. Ray phases and joint relabelings of settings or outcomes are immaterial. For the nine-setting Bob witness use each pair i<j and each p in {1,ω,ω²}; take the basis eₖ, eᵢ+p eⱼ, eᵢ−p eⱼ, with k the remaining coordinate, again normalizing. Use the kit's actual JSON order when reporting word indices.
+
+Cabello supplies the five-by-nine construction. For the sign of the fourth Alice basis use Renner et al., Appendix F, Eq. (57), which yields orthogonal columns. The second coordinate in the last column is −ω before changing conjugation convention. The pinned public transcription and the independently constructed signed Fourier bases are compared as projectors by the kit. Kernaghan’s §7.4, Table 11 proves a prior finite-library result using the fourteen bases of the 33-ray Eisenstein configuration. This matters for attribution and for specifying which orientations a proof covers. Source links appear below.
+
+Proof to reproduce
+
+1. An Alice word w chooses one outcome at each of five settings. A Bob measurement excludes w when *each* of its nonzero effects has zero joint probability with at least one of the five chosen Alice outcomes. If w survives each Bob setting, select one compatible Bob outcome per setting. These answers form a perfect deterministic strategy for the full quantum-support predicate and every predicate these same measurements win perfectly. Conversely, if every word is excluded somewhere, using all input pairs and accepting exactly the positive-probability answers gives the desired game.
+
+2. Compute, on all 243 words, the masks excluded by the nine original Bob bases. Each excludes 50 words; their union covers all 243. Each original is the unique basis to exclude eight words. The resulting 72 private words are a fixed test set used against all competing POVMs. The original projective proof is in projective/README.md. It classifies projective bases containing a ray perpendicular to two or more of the 15 Alice rays and bounds each remaining basis by nine words. It proves a minimum of nine for continuously oriented projective Bob measurements.
+
+3. For general POVMs, refine a nonzero PSD effect into rank-one terms. Every original exclusion survives refinement, possibly accompanied by extra exclusions. A refined effect with no Alice-ray incidence cannot exclude any word. A direction perpendicular to exactly one steered ray a excludes only words containing a; its continuous possibilities are contained in the entire complex plane a⊥. A direction perpendicular to two or more steered rays lies on the unique common perpendicular to a pair; there are 69 distinct such lines. Build 69 line masks and 15 single-incidence masks on the 72 words. For a target T, retain every line or plane whose mask contains T. The cone C(T) sums the positive projector multiples on those lines and arbitrary PSD operators supported on those entire planes. A POVM excluding T exists exactly when the identity belongs to C(T). Check both directions of this reduction, including arbitrary complex rays and nonorthogonal outcomes.
+
+4. Enumerate every intersection of generator masks with at least nine private words. Start with the full 72, add one generator mask at a time, and retain both the old sets and their intersections with the new mask. A smaller set can never grow. The result is 1,026,802 distinct targets. Every rank-one POVM that excludes nine or more private words has an excluded mask in this enumeration.
+
+5. For each target there must be a SINGLE Hermitian H with Tr(H)<0 that is nonnegative on ALL the eligible lines and planes for that target. Verify this by direct integer arithmetic. A line needs v†Hv≥0. On a basis u,v of a full plane, both diagonal quadratic forms must be nonnegative and their product at least |u†Hv|². These checks imply Tr(HX)≥0 throughout C(T), contradicting I∈C(T). The file dual/dual-list.json supplies 926 matrices covering every target. H is allowed to depend on T. The complex field used to encode H does not restrict the operators tested in a plane.
+
+6. Deduce that one Bob POVM excludes at most eight of the 72 private words. Each original Bob basis attains eight. Eight arbitrary settings exclude at most 64 and therefore leave at least eight private words. The original nine suffice. Distinguish this mathematical conclusion from an official checker receipt for a positive game.
+
+First replay
+
+From the unpacked kit root run the following with standard-library Python 3.9 or later and assertions enabled. No credentials, network, or numerical solver are required. Choose a fresh path for the optional receipt.
+
+    python3 replay.py --receipt ../pc1816-audit.json
+
+For individual decisions and source files, read REPLAY.txt and dual/PROOF.txt. The main exact run is “python3 dual/check_private_bound.py”. The certificate SHA-256 is a5e04ba9d098d54cbabfd61e77be1948abca499379ddebe366b409168b1bd295. The control SHA-256 is ad30f60095a2c219d257ad6da13a6bb55e94c276c54eeba62e3ec5226b8b9772.
+
+Independent audit plan and stopping rule
+
+• First session. Reconstruct the five Alice bases and nine Bob bases from the formula above. Verify orthogonality, normalization, conjugation of Alice rays and invariance under rephasing. Enumerate the 243 Alice responses independently. Delete one original setting and exhibit a surviving Alice word AND a compatible Bob answer for each surviving setting. Check that restoring the ninth removes every such response.
+
+• Second session. Verify the geometry-to-cone reduction on paper. Pay special attention to the distinction between the AND over Bob outcomes and the OR over Alice choices, and to the PSD compression on complex planes. By hand trace dual/example-separator.json: diag(−3,1,1) separates a nine-word target with eight eligible lines and one eligible full plane. Recompute the separator signs independently. The kit supplies a signed-Fourier/adjugate implementation that branches on which permitted directions a measurement must use, and a word-first implementation that intersects allowed types. Compare their conclusions; each deliberately enumerates different intermediate objects. Drop all but one separator and check that the truncated proof fails.
+
+• If the replays agree and the reduction withstands review, produce a concise theorem, proof, exact result JSONs, hash manifest and a list of assumptions. Cite the prior construction and related state-exclusion work. An independent implementation or a shorter human-checkable certificate would add value. Stop the fixed-state construction search once the exhaustive obstruction is confirmed.
+
+• If something fails, isolate the first discrepancy as a named word set, a line/plane support, an H, or an explicit effect. A target with no matching separator indicates a hole in that certificate; it does not on its own produce a POVM. Solve I∈C(T) for that target using positive line weights and 2×2 PSD variables on whole planes. Numerical SDP or LP results can suggest coefficients. Reconstruct them exactly and recompute all 243 exclusions. Use each certified measurement’s full word mask in a depth-eight set-cover search. Pick an uncovered word with few admissible measurements, branch on columns excluding it, and record a classical witness for every failed complete proposal. The constructive fitter's finite dictionaries can find candidates; exhaustive negative results require the plane cones.
+
+• For a claimed 5×8: retain at most eight complete settings and demonstrate that their masks cover all 243 words. Supply effects, exact PSD and per-setting completeness checks, the shared state, exact zeros for the support predicate and exhaustive classical verification. tools/check_effects.py accepts higher-rank matrices over Q(i√3); provide an extension and its algebraic checks if a candidate uses another field. The fitted rank-one settings can be exported to the official game.json format using primal/povm_search.py assemble. Replay a positive submission with the pinned Commons checker if available. Compare any apparent counterexample against the target and separating matrix it would violate. Keep the files locally for review.
+
+If “Cabello’s five settings” is intended to allow a different shared state
+
+This is a distinct, still actionable question. Preserve Alice’s projectors and use a common unknown positive semidefinite G with Tr(G)=1 in place of I/3. Each Bob setting induces positive unnormalized conditional states on Alice whose sum is ρ_A. Transpose them to use the steered-coordinate convention above; then they sum to G=ρ_Aᵀ for EVERY setting. Conversely, a common G and one such decomposition per setting can be realized by POVMs on a purification with Schmidt rank rank(G), using an inverse only on its support. For example, on the maximal state the corresponding transformed effects are simply E/3.
+
+Partition or cover all 243 words by up to eight targets T_y. Test common feasibility G∈⋂_y C(T_y), Tr(G)=1. A collection of eight independently feasible cones with different matrices G_y is insufficient. Use the 72-word obstruction to prioritize targets, then verify the full 243 words. A common-G construction needs an explicit state and POVMs on its support; extend Bob’s measurement to a complete POVM on the full qutrit. To rule this version out, cover the combinatorial branches and all positive semidefinite G, including rank-deficient cases, with exact certificates. The fixed-state separators exploit Tr(HI)<0, which does not give Tr(HG)<0 for arbitrary G. Label any work on this extension separately.
+
+Sources
+
+Physics Commons problem and official task snapshot
+https://openrsi.foundation/openrsi-physics/#commons/p/PC-1816
+https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/d27b2359ba5cd1c8291485ee6e480ddabbf9a15a/tasks/PC-001816
+
+Adán Cabello, published five-by-nine strategy; Renner et al., conditional state exclusion and corrected coordinates; Michael Kernaghan, pinned finite-library calculation
+https://doi.org/10.1103/fx9d-488z
+https://arxiv.org/html/2508.07335v3
+https://arxiv.org/html/2604.26605v1#A6.E57
+https://arxiv.org/html/2604.26605v1#S3
+https://arxiv.org/html/2603.16988v1#S7.SS4
+
+Denis Titov, exact control transcription, author’s archived checker outputs, and four-by-twelve Hesse strategy; organizer’s replay of the separate Hesse witness
+https://github.com/DTitovAI/physics-commons-research/tree/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816
+https://github.com/DTitovAI/physics-commons-research/blob/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816/control/game.json
+https://github.com/DTitovAI/physics-commons-research/blob/be126324ed6f1bbcc75dcc3763643ecad8f32f00/pc-1816/checker-control.json
+https://github.com/OpenRSI-Foundation/physics-commons/issues/252#issuecomment-7454452817

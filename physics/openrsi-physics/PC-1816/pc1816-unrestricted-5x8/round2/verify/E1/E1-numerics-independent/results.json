@@ -1,0 +1,161 @@
+{
+ "verifier": "E1-numerics-independent",
+ "claim_id": "E1-numerics",
+ "verdict": "confirmed (not refuted, not overstated); upper end of the bracket can be sharpened",
+ "method": "own code only (e1lib.py): rays from the stated sixth-root exponents (cross-checked against search/library_sweep), own generator construction, own dual-cone oracle (HiGHS LP for line-only supports; SCS SOCP, second pass Clarabel SOCP with explicit verification of every separating certificate), own symmetry group (monomial sixth-root maps and conjugation), own enumeration algorithms",
+ "checks": {
+  "structure": {
+   "label": "numerical",
+   "lines": 108,
+   "line_incidences": {
+    "2": 99,
+    "4": 9
+   },
+   "planes": 18,
+   "symmetry_word_perms": 36,
+   "word_orbits": "28 (1x9, 14x18, 13x36)",
+   "orbit_reps_match_track": true
+  },
+  "pair_graph": {
+   "label": "numerical",
+   "pair_orbits": 7790,
+   "incompatible_pairs": 53766,
+   "compatible_pairs": 211590,
+   "edge_differences_vs_track_pairs_graph": 0,
+   "second_pass_clarabel_verified_certs": {
+    "pair_orbits": 7790,
+    "counts": {
+     "I": 1581,
+     "C": 6209,
+     "?": 0
+    },
+    "agree_with_SCS_HiGHS_run": 7790,
+    "incompatible_pairs": 53766,
+    "largest_robust_value_among_verified_infeasible": -0.0016347786572338111,
+    "smallest_value_among_feasible": -4.177371521613127e-10,
+    "time_s": 8.6
+   },
+   "no_symmetry_full_pass": {
+    "pairs": 265356,
+    "incompatible": 53766,
+    "mismatches": 0
+   }
+  },
+  "max_clique": {
+   "label": "numerical (exact B&B on the numerically computed graph)",
+   "size": 41,
+   "complete": true,
+   "nodes_seeded": 754,
+   "unseeded": {
+    "size": 41,
+    "complete": true,
+    "nodes": 789
+   },
+   "track_clique_valid": true
+  },
+  "subproblem_126": {
+   "label": "numerical",
+   "words": 126,
+   "weights_4_20_24_4_1_total": 1044,
+   "incompatible_pairs_in_W0": 7182,
+   "first_exceed_heavy_cliques": 205,
+   "inclusion_minimal_heavy": 144,
+   "minimal_sizes": {
+    "3": 144
+   },
+   "heavy_feasible": 0,
+   "heavy_max_sdp_value": -0.09188759739600966,
+   "clarabel_verified": {
+    "heavy": 205,
+    "heavy_verified_infeasible": 205,
+    "heavy_max_robust": -0.09188759709313785,
+    "W0_incompatible_pairs": 7182,
+    "W0_pairs_verified_infeasible": 7182,
+    "W0_pairs_max_robust": -0.028448988560893243,
+    "time_s": 9.0
+   },
+   "primal_columns_verified": 297,
+   "primal_lp": 43.5,
+   "max_unit_overlap_W0": 6,
+   "cert_P435_weights_match_orbits": true,
+   "conclusion": "fractional cover of the 126 words = 43.5 (primal 43.5 from verified columns; dual weights 1/6,5/6,1,1/6,1/24 feasible: every excludable set has weight <= 24/24)"
+  },
+  "uniform_max": {
+   "label": "numerical (complete enumeration, verified float certificates)",
+   "closed_sets_support_ge_144": 1901712,
+   "maximal_closed_sets_support_ge_145": 488907,
+   "feasible_among_them_SCS_HiGHS": 0,
+   "max_oracle_value": -0.4999999999883394,
+   "clarabel_verified_pass": {
+    "totals": {
+     "maximal145": 488907,
+     "verified_infeasible": 488907,
+     "feasible": 0,
+     "undecided": 0
+    },
+    "worst_robust": -0.4999999990460656,
+    "branches": 126,
+    "time_s": 122.2
+   },
+   "positive_control": "serial run (logs/umax_serial_partial.log) found 3 feasible maximal support-144 sets in its first 750k closed sets",
+   "four_ray_tight_frames": "3, all on bases at positions 1,3,4,5 (E57 bases 11,14,16,19), weights 3/4 each, excluded set 144 words, feasible",
+   "uniform_bound": 5.0625,
+   "lcm_sanity_vs_naive_bfs": {
+    "300": {
+     "lcm": 2335,
+     "lcm_distinct": 2335,
+     "naive": 2335,
+     "equal": true,
+     "time_s": 0.1
+    },
+    "220": {
+     "lcm": 55417,
+     "lcm_distinct": 55417,
+     "naive": 55417,
+     "equal": true,
+     "time_s": 2.8
+    },
+    "190": {
+     "lcm": 218785,
+     "lcm_distinct": 218785,
+     "naive": 218785,
+     "equal": true,
+     "time_s": 13.0
+    }
+   }
+  },
+  "full_fractional_cover_upper_bound": {
+   "label": "numerical",
+   "restricted_lp_value": 43.5,
+   "columns": 297,
+   "columns_used": 81,
+   "rounded_weights_sum": "87/2",
+   "rounded_min_coverage": "1",
+   "primal_decompositions_used_columns": {
+    "max_residual": 1.4649843338432333e-08,
+    "most_negative_weight_or_eigenvalue": -4.2689184351722256e-09
+   },
+   "note": "columns = closures T_of(gens_of(T)) of the 297 cg_sub columns, each re-verified excludable at G=I by my oracle (SCS and Clarabel); they cover all 729 words with total weight 87/2, so the full fractional cover at G=I is 43.5 numerically, sharper than the stated bracket [43.5, 49.5]",
+   "round_one_49_5_source": "attack/povm/survivors/logs/cgclosed.log iter 1 (LP 49.5000); C2 summary JSON/report list 56.0 (iter 0)"
+  }
+ },
+ "files": [
+  "e1lib.py",
+  "smoke.py",
+  "pairs_mine.py",
+  "pairs_nosym.py",
+  "clique_mine.py",
+  "clique_mine_unseeded.py",
+  "check126.py",
+  "umax.py",
+  "umax_par.py",
+  "certcheck.py",
+  "ub_full.py",
+  "ub_verify.py",
+  "primal_used.py",
+  "misc_checks.py",
+  "logs/",
+  "lcm_sanity.py"
+ ],
+ "caps_and_limits": "all runs complete; no time-outs except the serial umax.py, which was stopped deliberately at 750k closed sets and replaced by the complete parallel run umax_par.py; floating point throughout (no exact arithmetic in this verification)"
+}

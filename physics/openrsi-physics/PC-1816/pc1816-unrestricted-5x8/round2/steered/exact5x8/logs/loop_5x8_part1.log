@@ -1,0 +1,30 @@
+[      1s] P=5 B=8: base 90819 + lex + closure 814275 clauses (L=3 PM=2 PJ=2 distinct=True); vars 51790
+    [worker 3878 06:11:13] job 1: numerical core 13 edges on 5 settings (37s)
+    [worker 3874 06:11:15] job 0: numerical core 13 edges on 5 settings (34s)
+    [worker 3877 06:11:19] job 3: numerical core 14 edges on 5 settings (38s)
+    [worker 3877 06:11:20] job 3: numerical core realizable on recheck; provisional block of the candidate
+    [worker 3877 06:11:20] job 3: engine skipped; provisional
+    [worker 3878 06:11:28] job 1: engine skipped; provisional
+    [worker 3876 06:11:28] job 2: numerical core 13 edges on 5 settings (47s)
+    [worker 3874 06:11:29] job 0: engine skipped; provisional
+    [worker 3876 06:11:42] job 2: engine skipped; provisional
+[     72s] round 0: cand 21 edges: NO exact sub-core; provisional block 0 (13 edges); region None
+[     72s] round 0: cand 21 edges: NO exact sub-core; provisional block 1 (13 edges); region None
+[     72s] round 0: cand 22 edges: NO exact sub-core; provisional block 2 (13 edges); region None
+[     72s] round 0: cand 21 edges: NO exact sub-core; provisional block 3 (21 edges); region None
+[     72s] round 0 done in 70.1s; cores 0, lazy images 0, provisional 4; stats {'sat_calls': 4, 'sat_time': 0.7, 'lazy_hits': 0, 'lazy_time': 0.0, 'cert_time': 70.1}
+    [worker 3877 06:12:24] job 0: numerical core 8 edges on 3 settings (33s)
+    [worker 3874 06:12:25] job 2: numerical core 12 edges on 5 settings (34s)
+    [worker 3878 06:12:28] job 1: numerical core 9 edges on 4 settings (36s)
+    [worker 3876 06:12:29] job 3: numerical core 13 edges on 5 settings (36s)
+    [worker 3877 06:12:32] job 0: engine skipped; provisional
+    [worker 3878 06:12:39] job 1: engine skipped; provisional
+    [worker 3874 06:12:40] job 2: engine skipped; provisional
+    [worker 3876 06:12:44] job 3: engine skipped; provisional
+[    133s] round 1: cand 19 edges: NO exact sub-core; provisional block 4 (8 edges); region None
+[    133s] round 1: cand 20 edges: NO exact sub-core; provisional block 5 (9 edges); region None
+[    133s] round 1: cand 20 edges: NO exact sub-core; provisional block 6 (12 edges); region None
+[    133s] round 1: cand 21 edges: NO exact sub-core; provisional block 7 (13 edges); region None
+[    133s] round 1 done in 60.5s; cores 0, lazy images 0, provisional 8; stats {'sat_calls': 8, 'sat_time': 1.4, 'lazy_hits': 0, 'lazy_time': 0.0, 'cert_time': 130.6}
+/Users/tunguz/xgboost-metal-m5-bench-20261112/python/cpython-3.13.11-macos-aarch64-none/lib/python3.13/multiprocessing/resource_tracker.py:400: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-jtmm6819', '/mp-hr1guits', '/mp-l2ibomal', '/mp-7r5neda1', '/mp-7u78yyo9', '/mp-0ys8q3ew'}
+  warnings.warn(

@@ -1,0 +1,1040 @@
+{
+ "track": "N: any-state extension of the round-one library exclusions",
+ "labels": {
+  "W_empty": "EXACT: Hermitian dual certificates (Q(omega) for e57; Q(i) for real2, gauss2; u12 rays in Z[zeta12] with H in Q(i)), checked by the standalone standard-library checker verify_wempty.py (libraries rebuilt exactly)",
+  "W_class_nonempty": "NUMERICAL: Clarabel SOCP (2x2 PSD blocks as second-order cones); SCS cross-check on a sample",
+  "covers_and_robust_bounds": "NUMERICAL: HiGHS LP + Clarabel SOCP column generation, Farley bounds; robust bounds over an outer approximation W'' of W"
+ },
+ "n_configurations": 4942,
+ "W_class_by_source": {
+  "e57_six": {
+   "empty": 295,
+   "I3": 11,
+   "larger": 24,
+   "nonempty-without-I": 1
+  },
+  "ext6_gauss2": {
+   "empty": 123,
+   "I3": 1
+  },
+  "ext6_real2": {
+   "empty": 510,
+   "larger": 3
+  },
+  "ext6_u12": {
+   "empty": 382,
+   "larger": 22
+  },
+  "five_untested": {
+   "empty": 1923,
+   "I3": 4,
+   "larger": 1
+  },
+  "near5": {
+   "empty": 1637,
+   "larger": 5
+  }
+ },
+ "W_class_by_library": {
+  "e57_m5": {
+   "empty": 143,
+   "I3": 4,
+   "larger": 3
+  },
+  "e57_m6": {
+   "empty": 295,
+   "I3": 11,
+   "larger": 24,
+   "nonempty-without-I": 1
+  },
+  "gauss2_m5": {
+   "empty": 475
+  },
+  "gauss2_m6": {
+   "empty": 123,
+   "I3": 1
+  },
+  "real2_m5": {
+   "empty": 2927,
+   "larger": 1
+  },
+  "real2_m6": {
+   "empty": 510,
+   "larger": 3
+  },
+  "u12_m5": {
+   "empty": 15,
+   "larger": 2
+  },
+  "u12_m6": {
+   "empty": 382,
+   "larger": 22
+  }
+ },
+ "n_W_empty_numerical": 4870,
+ "n_W_empty_exact_certified": 4870,
+ "W_empty_without_certificate": [],
+ "certificate_stats": {
+  "n": 4870,
+  "words_per_certificate": {
+   "60": 4868,
+   "729": 2
+  },
+  "denominators": {
+   "1000": 4870
+  },
+  "min_margin_eps": 0.003406910294120535
+ },
+ "e57_six": {
+  "n": 331,
+  "W": {
+   "empty": 295,
+   "I3": 11,
+   "larger": 24,
+   "nonempty-without-I": 1
+  },
+  "round_one_bound_gt7": 314,
+  "round_one_bound_gt7_but_W_empty": 279,
+  "round_one_dead_list_W_empty": 16
+ },
+ "near5_round_one_cg_values_of_W_empty": {
+  "n": 1637,
+  "min": 12.5
+ },
+ "verdicts": {
+  "W_I3_cover_at_I_gt_T (no game with <= T Bob settings at any state, numerical)": [
+   [
+    "e57",
+    [
+     0,
+     1,
+     2,
+     10,
+     12,
+     14
+    ],
+    12.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     4,
+     10,
+     12,
+     14
+    ],
+    12.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     11,
+     12,
+     13
+    ],
+    19.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     11,
+     12,
+     14
+    ],
+    10.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     12,
+     14,
+     16
+    ],
+    12.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     14,
+     17
+    ],
+    12.0
+   ],
+   [
+    "e57",
+    [
+     1,
+     2,
+     10,
+     13,
+     16,
+     19
+    ],
+    22.0
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     7,
+     10,
+     12,
+     14
+    ],
+    13.0
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     8,
+     10,
+     12,
+     14
+    ],
+    13.0
+   ],
+   [
+    "e57",
+    [
+     1,
+     10,
+     11,
+     13,
+     17,
+     20
+    ],
+    23.0
+   ],
+   [
+    "e57",
+    [
+     10,
+     11,
+     12,
+     14,
+     16,
+     19
+    ],
+    43.500000003430664
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     12,
+     14
+    ],
+    12.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     13
+    ],
+    19.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     14
+    ],
+    12.0
+   ],
+   [
+    "e57",
+    [
+     1,
+     10,
+     13,
+     16,
+     19
+    ],
+    23.0
+   ],
+   [
+    "gauss2",
+    [
+     1,
+     2,
+     9,
+     12,
+     23,
+     26
+    ],
+    24.0
+   ]
+  ],
+  "robust_bound_gt_T_on_all_of_W (no game with <= T Bob settings at any state, numerical)": [
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     11,
+     16,
+     21
+    ],
+    15.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     11,
+     12,
+     16
+    ],
+    10.5
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     13,
+     16,
+     19
+    ],
+    9.3333
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     13,
+     18,
+     21
+    ],
+    7.2
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     12,
+     16,
+     18
+    ],
+    9.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     1,
+     10,
+     12,
+     16,
+     19
+    ],
+    10.5
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     13,
+     16,
+     19
+    ],
+    7.5
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     13,
+     18,
+     21
+    ],
+    7.2
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     16,
+     17
+    ],
+    15.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     16,
+     19
+    ],
+    7.1719
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    7.1429
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     13,
+     16
+    ],
+    18.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     13,
+     18
+    ],
+    7.5
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     14,
+     16
+    ],
+    9.6256
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     10,
+     11,
+     12,
+     19
+    ],
+    10.5
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     10,
+     11,
+     15,
+     18
+    ],
+    9.5
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     10,
+     11,
+     18,
+     19
+    ],
+    7.5
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     10,
+     12,
+     17,
+     19
+    ],
+    11.3333
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     10,
+     12,
+     19,
+     21
+    ],
+    8.5
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     10,
+     13,
+     18,
+     21
+    ],
+    7.7143
+   ],
+   [
+    "e57",
+    [
+     1,
+     10,
+     11,
+     13,
+     16,
+     19
+    ],
+    11.5
+   ],
+   [
+    "e57",
+    [
+     1,
+     10,
+     12,
+     14,
+     16,
+     19
+    ],
+    12.5
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     11,
+     12,
+     16,
+     17
+    ],
+    8.0
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     11,
+     12,
+     19,
+     20
+    ],
+    7.5
+   ],
+   [
+    "e57",
+    [
+     1,
+     4,
+     11,
+     14,
+     16,
+     19
+    ],
+    7.2
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     12,
+     16
+    ],
+    21.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     13,
+     18,
+     21
+    ],
+    9.0
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     25,
+     47,
+     53
+    ],
+    9.0
+   ],
+   [
+    "e57",
+    [
+     0,
+     10,
+     11,
+     16,
+     21
+    ],
+    15.0
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     43,
+     53
+    ],
+    15.0
+   ],
+   [
+    "real2",
+    [
+     0,
+     22,
+     23,
+     24,
+     25
+    ],
+    10.5
+   ],
+   [
+    "real2",
+    [
+     0,
+     8,
+     22,
+     23,
+     24,
+     25
+    ],
+    7.875
+   ],
+   [
+    "real2",
+    [
+     0,
+     1,
+     22,
+     23,
+     24,
+     25
+    ],
+    10.5
+   ],
+   [
+    "real2",
+    [
+     0,
+     2,
+     22,
+     23,
+     24,
+     25
+    ],
+    7.4242
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     25,
+     43,
+     49
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     22,
+     25,
+     47,
+     53
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     1,
+     19,
+     25,
+     47,
+     53
+    ],
+    7.2
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     23,
+     43,
+     45
+    ],
+    15.0
+   ],
+   [
+    "u12",
+    [
+     0,
+     1,
+     19,
+     21,
+     43,
+     53
+    ],
+    15.0
+   ],
+   [
+    "u12",
+    [
+     0,
+     1,
+     31,
+     37,
+     59,
+     65
+    ],
+    7.2
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     25,
+     47,
+     53
+    ],
+    7.2
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     20,
+     25,
+     47,
+     53
+    ],
+    7.0698
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     23,
+     43,
+     49
+    ],
+    7.1719
+   ],
+   [
+    "u12",
+    [
+     0,
+     1,
+     19,
+     25,
+     43,
+     49
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     26,
+     43,
+     49
+    ],
+    7.2
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     24,
+     43,
+     49
+    ],
+    7.4545
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     20,
+     22,
+     48,
+     54
+    ],
+    12.0
+   ],
+   [
+    "u12",
+    [
+     0,
+     1,
+     31,
+     33,
+     55,
+     65
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     26,
+     43,
+     53
+    ],
+    8.146
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     20,
+     25,
+     43,
+     49
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     20,
+     25,
+     45,
+     51
+    ],
+    15.0
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     36,
+     43,
+     53
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     21,
+     24,
+     43,
+     53
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     20,
+     22,
+     44,
+     54
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     1,
+     31,
+     37,
+     55,
+     61
+    ],
+    7.5
+   ],
+   [
+    "u12",
+    [
+     0,
+     19,
+     20,
+     21,
+     43,
+     53
+    ],
+    7.5
+   ]
+  ],
+  "open": [],
+  "flags_with_converged_cover_le_T": [],
+  "inconclusive_point_flags_not_covered_by_a_robust_bound": []
+ },
+ "counts": {
+  "W_empty_exact": 4870,
+  "W_I3": 16,
+  "W_larger": 55,
+  "W_nonempty_without_I3": 1,
+  "settled_I3": 16,
+  "settled_robust": 56,
+  "open": 0
+ },
+ "scs_crosscheck": {
+  "n": 97,
+  "agree": 97,
+  "by_class": {
+   "I3": 14,
+   "larger": 23,
+   "empty": 60
+  },
+  "disagree": []
+ },
+ "cg_crosscheck_vs_round_one_code": [
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    13
+   ],
+   "old_cg_value": 19.0,
+   "complete": true,
+   "time": 60.4
+  },
+  {
+   "lib": "e57",
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14
+   ],
+   "old_cg_value": 12.0,
+   "complete": true,
+   "time": 174.9
+  }
+ ],
+ "standalone_checker_logs": {
+  "verify_wempty_final.log": "verified W-emptiness certificates: 4870",
+  "verify_wempty_sparse.log": "verified W-emptiness certificates: 4870",
+  "verify_wempty_e57_seven.log": "verified W-emptiness certificates: 470"
+ },
+ "files": {
+  "core.py": "SOCP model of W (2x2 Hermitian PSD blocks as Lorentz cones), Clarabel direct; SCS path for cross-checks",
+  "make_jobs.py": "assembles results/jobs.json (4,942 configurations with the round-one G = I data)",
+  "classify.py": "step 1: W empty / {I/3} / larger (max lambda_min, 16 support functions, Schmidt condition (ii))",
+  "wcert_any.py": "step 2: margin SOCP for dual matrices, rounding to Q(omega)/Q(i), exact verification",
+  "verify_wempty.py": "STANDALONE exact checker (standard library only; libraries rebuilt exactly)",
+  "crosscheck_scs.py": "SCS cross-check of the classification on a sample",
+  "fastcg.py": "column generation (fixed G or robust over an outer approximation of W), Farley bounds, IPM duals",
+  "wcover.py": "step 3: extent, point covers (centre weights), single-round robust bound",
+  "robust_cg.py": "step 3: robust column generation with lazy word cuts (+ symmetrised columns with --sym)",
+  "robust_subset.py": "robust column generation on a random word subset (used for e57 [1,4,11,12,16,17])",
+  "point_subset.py": "subset fractional covers at fixed points of W",
+  "robust_queue.py, point_cg.py, probe_flag.py, unresolved_cg.py, sparsify_certs.py": "drivers / auxiliary runs",
+  "results/jobs.json": "configuration list with round-one G = I information",
+  "results/classify.jsonl": "per-configuration W class, max lambda_min point, supports, extreme points, dual word support",
+  "results/wcerts.json": "exact W-emptiness certificates (4,870)",
+  "results/wcert_log.jsonl": "certificate generation log (margins, denominators)",
+  "results/crosscheck_scs.jsonl, results/crosscheck_scs_unresolved.json": "SCS cross-checks",
+  "results/wcover.jsonl": "point covers and single-round robust bounds for non-empty W",
+  "results/robust_*.json, results/check_*.json": "robust column generation results (lazy cuts; *_sym symmetrised)",
+  "results/robs
+bonus e57 seven: 644 {'empty': 470, 'I3': 10, 'larger': 133, 'nonempty-without-I': 31} certified 470

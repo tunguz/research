@@ -1,0 +1,48 @@
+{
+ "upper.alice_settings": true,
+ "upper.bob_settings": true,
+ "upper.bob_outcomes": true,
+ "upper.question_product": true,
+ "upper.alice_words_checked": true,
+ "upper.surviving_words_after_each_bob_setting": true,
+ "lower.weight": true,
+ "lower.weighted_words": true,
+ "lower.line_types": true,
+ "lower.plane_types": true,
+ "lower.seed_matrices": true,
+ "lower.expanded_matrices": true,
+ "lower.max_unseparated_weight": true,
+ "lower.minimum_Bob_settings_lower_bound": true,
+ "library.rays": true,
+ "library.bases": true,
+ "library.1x22.shape": true,
+ "library.1x22.subsets_checked": true,
+ "library.1x22.no_cover": true,
+ "library.2x22.shape": true,
+ "library.2x22.subsets_checked": true,
+ "library.2x22.no_cover": true,
+ "library.3x14.shape": true,
+ "library.3x14.subsets_checked": true,
+ "library.3x14.no_cover": true,
+ "library.4x11.shape": true,
+ "library.4x11.subsets_checked": true,
+ "library.4x11.no_cover": true,
+ "library.5x8.shape": true,
+ "library.5x8.subsets_checked": true,
+ "library.5x8.no_cover": true,
+ "library.6x7.shape": true,
+ "library.6x7.subsets_checked": true,
+ "library.6x7.no_cover": true,
+ "library.5x9.shape": true,
+ "library.5x9.subsets_checked": true,
+ "library.5x9.alice": true,
+ "library.5x9.bob_size": true,
+ "library.receipt_witness_valid": true,
+ "library.minimum_product_in_library": true
+}
+all_fields_agree True
+A 54/55 0.12 s
+C extra {'orbit_weight_histogram': {2: 3, 1: 36}, 'H_nonneg_on_special_planes': True, 'H_orbit_size': 12, 'all_forms_pass_box_bound': True, 'distinct_K_masks': 240, 'maximal_K_masks': 240, 'empty_set_separated': False, 'unseparated_sets_by_total_weight': {1: 36, 2: 375, 3: 632, 4: 390}} 0.08 s
+B stats {'1x22': {'unblocked_before_stop': 0, 'min_cover_sizes': {}, 'C(22,k)': 22}, '2x22': {'unblocked_before_stop': 0, 'min_cover_sizes': {}, 'C(22,k)': 231}, '3x14': {'unblocked_before_stop': 0, 'min_cover_sizes': {}, 'C(22,k)': 1540}, '4x11': {'unblocked_before_stop': 0, 'min_cover_sizes': {}, 'C(22,k)': 7315}, '5x8': {'unblocked_before_stop': 3, 'min_cover_sizes': {9: 3}, 'C(22,k)': 26334}, '6x7': {'unblocked_before_stop': 144, 'min_cover_sizes': {9: 144}, 'C(22,k)': 74613}, '5x9': {'unblocked_before_stop': 1, 'min_cover_sizes': {9: 1}, 'C(22,k)': 26334}} 1.25 s
+/usr/bin/python3 -B indep_values.py logs/indep_values.json  1.48s user 0.01s system 99% cpu 1.490 total
+EXIT 0

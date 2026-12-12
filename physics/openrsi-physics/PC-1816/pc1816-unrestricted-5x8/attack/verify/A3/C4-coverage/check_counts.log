@@ -1,0 +1,393 @@
+{
+ "total_cores": 593,
+ "inherited": 160,
+ "inherited_are_first_block": true,
+ "new": 433,
+ "new_kinds": {
+  "exact": 419,
+  "numerical": 14
+ },
+ "all_kinds": {
+  "exact": 445,
+  "numerical": 148
+ },
+ "new_exact_flag_coincident": {
+  "true": 419
+ },
+ "run": {
+  "start": "2026-12-06 21:11:23",
+  "preloaded": 154,
+  "reloaded_new_cores": 160,
+  "elapsed_s": 600.2304167747498,
+  "stats": {
+   "iters": 433,
+   "sat_calls": 40076,
+   "sat_time": 59.18955206871033,
+   "lazy_rounds": 39643,
+   "lazy_clauses": 43056,
+   "exact_cores": 419,
+   "numerical_cores": 14,
+   "numeric_tests": 380,
+   "numeric_time": 265.1648528575897,
+   "realizable": 0,
+   "recheck_overturned": 1,
+   "solution_only_blocks": 0,
+   "exact_time": 106.53814101219177,
+   "lazy_check_time": 67.01664972305298,
+   "numeric_starts": 5963,
+   "success_after_starts_hist": {
+    "1": 190,
+    "2": 28,
+    "3": 11,
+    "4": 2,
+    "5": 2,
+    "9": 1,
+    "10": 2,
+    "11": 1,
+    "16": 1
+   }
+  }
+ },
+ "run_args_coincident": true,
+ "n_runs_in_state": 1,
+ "main_state": {
+  "cores": 418,
+  "valid_without_distinct": 160,
+  "valid_split": {
+   "exact": 26,
+   "numerical": 134
+  },
+  "excluded_distinct_only": 258
+ },
+ "inherited_equals_main_valid_multiset": true,
+ "any_inherited_is_distinct_only_core": false,
+ "excluded_main_with_coincident_cert (should be 0)": 0,
+ "preload_coincident_mode": {
+  "total": 154,
+  "numerical": 133,
+  "exact_coincident": 21,
+  "by_source": {
+   "4x11": 27,
+   "5x8": 127
+  }
+ },
+ "preload_m_tested": {
+  "4x11 m=15": 27,
+  "5x8 m=13": 127
+ },
+ "preload_exact_coincident_flag_recomputed_matches": true,
+ "preload_numerical_with_coincident_cert": 0,
+ "preload_vs_A2_table_inconsistent": [],
+ "preload_numerical_A2_min_residual2": {
+  "min": 3.263528420864485e-17,
+  "n_below_1e-16": 2,
+  "n_below_1e-14": 5
+ },
+ "log": {
+  "iteration_lines": 433,
+  "EXACT": 419,
+  "numerical": 14,
+  "REDO": 1,
+  "REALIZABLE": 0,
+  "recheck_lines": 0,
+  "GAME_FOUND": 0,
+  "UNSAT": 0,
+  "exact_lines_with_cert_False": 0,
+  "header": [
+   "model P=5 B=8 m=13: 25345 vars, 90819 clauses + lex; built in 0.1s",
+   "preloaded 154 archived cores (21 exact), reloaded 160 cores from this track; eager clauses 146610, lazy cores 296; setup 0.9s"
+  ],
+  "stop_line": [
+   "[    600s] stopped (time/iteration limit); not converged; new cores 593"
+  ],
+  "iteration_numbers_contiguous_1_to_N": true,
+  "redo_lines": [
+   "[    296s] it 280: 22 edges 7 groups -> numerical core 13 edges on 5 settings (min res^2 7.2e-12, s=(1,0.962,0.0385) ['triangle', '2m']), 58 tests 50s REDO, 933120 images lazy; cores 440"
+  ],
+  "numerical_lines": [
+   "[    148s] it 222: 20 edges 8 groups -> numerical core 10 edges on 4 settings (min res^2 6.5e-09, s=(1,1.000,0.0385) ['2m', 'g1=g2']), 19 tests 8s, 155520 images lazy; cores 382",
+   "[    156s] it 223: 22 edges 8 groups -> numerical core 10 edges on 4 settings (min res^2 9.9e-12, s=(1,0.962,0.0385) ['triangle', '2m']), 20 tests 7s, 155520 images lazy; cores 383",
+   "[    217s] it 249: 20 edges 8 groups -> numerical core 12 edges on 5 settings (min res^2 2.3e-14, s=(1,0.962,0.0385) ['triangle', '2m']), 28 tests 32s, 933120 images lazy; cores 409",
+   "[    296s] it 280: 22 edges 7 groups -> numerical core 13 edges on 5 settings (min res^2 7.2e-12, s=(1,0.962,0.0385) ['triangle', '2m']), 58 tests 50s REDO, 933120 images lazy; cores 440",
+   "[    327s] it 281: 22 edges 6 groups -> numerical core 14 edges on 5 settings (min res^2 4.2e-17, s=(1,0.980,0.0385) ['2m']), 30 tests 31s, 933120 images lazy; cores 441",
+   "[    354s] it 299: 23 edges 7 groups -> numerical core 13 edges on 5 settings (min res^2 2.2e-11, s=(1,0.962,0.0385) ['triangle', '2m']), 30 tests 17s, 933120 images lazy; cores 459",
+   "[    372s] it 303: 21 edges 6 groups -> numerical core 10 edges on 5 settings (min res^2 7.7e-12, s=(1,0.962,0.0385) ['triangle', '2m']), 28 tests 16s, 933120 images lazy; cores 463",
+   "[    402s] it 336: 20 edges 8 groups -> numerical core 10 edges on 4 settings (min res^2 6.5e-09, s=(1,0.962,0.0385) ['2m']), 21 tests 7s, 155520 images lazy; cores 496",
+   "[    426s] it 357: 20 edges 8 groups -> numerical core 13 edges on 5 settings (min res^2 1.7e-12, s=(1,0.963,0.0385) ['2m']), 27 tests 13s, 933120 images lazy; cores 517",
+   "[    470s] it 371: 21 edges 8 groups -> numerical core 9 edges on 4 settings (min res^2 5.9e-17, s=(1,0.972,0.0385) ['2m']), 22 tests 18s, 155520 images lazy; cores 531",
+   "[    512s] it 395: 22 edges 7 groups -> numerical core 9 edges on 4 settings (min res^2 9.1e-16, s=(1,0.962,0.0385) ['triangle', '2m']), 22 tests 13s, 155520 images lazy; cores 555",
+   "[    531s] it 402: 20 edges 6 groups -> numerical core 10 edges on 4 settings (min res^2 3.9e-12, s=(1,1.000,0.0385) ['2m']), 19 tests 7s, 155520 images lazy; cores 562",
+   "[    563s] it 405: 21 edges 8 groups -> numerical core 11 edges on 5 settings (min res^2 3.4e-14, s=(1,0.962,0.0385) ['2m']), 29 tests 31s, 933120 images lazy; cores 565",
+   "[    579s] it 406: 20 edges 7 groups -> numerical core 12 edges on 5 settings (min res^2 6.5e-09, s=(1,0.962,0.0385) ['2m']), 27 tests 16s, 933120 images lazy; cores 566"
+  ]
+ },
+ "recert": {
+  "exact_cores": 445,
+  "astra_coincident_certified": 445,
+  "indep_coincident_certified": 445,
+  "disagreements": [],
+  "preloaded_exact_coincident": 21,
+  "astra_pre": 21,
+  "indep_pre": 21,
+  "numerical_cores_with_coincident_cert": [],
+  "numerical_cores_with_distinct_cert": [
+   530
+  ],
+  "numerical_with_distinct_cert_inherited?": [
+   false
+  ],
+  "time_s": 3.545219659805298
+ },
+ "indep_on_main_distinct_only_cores": {
+  "n": 258,
+  "certified_distinct": 258,
+  "certified_coincident (should be 0)": 0
+ },
+ "new_numerical_detail": [
+  {
+   "idx": 381,
+   "it": 222,
+   "n_edges": 10,
+   "settings": 4,
+   "residual2": 6.459904849458022e-09,
+   "state": [
+    1.0,
+    1.0,
+    0.03846153846183588
+   ],
+   "active": [
+    "2m",
+    "g1=g2"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  },
+  {
+   "idx": 382,
+   "it": 223,
+   "n_edges": 10,
+   "settings": 4,
+   "residual2": 9.875526111426943e-12,
+   "state": [
+    1.0,
+    0.9615384718458238,
+    0.038461538461538464
+   ],
+   "active": [
+    "triangle",
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  },
+  {
+   "idx": 408,
+   "it": 249,
+   "n_edges": 12,
+   "settings": 5,
+   "residual2": 2.2600755495785295e-14,
+   "state": [
+    1.0,
+    0.9615384625976683,
+    0.038461538461538464
+   ],
+   "active": [
+    "triangle",
+    "2m"
+   ],
+   "confirm_stage": 2,
+   "redo": false
+  },
+  {
+   "idx": 439,
+   "it": 280,
+   "n_edges": 13,
+   "settings": 5,
+   "residual2": 7.2052787822108156e-12,
+   "state": [
+    1.0,
+    0.9615385021800879,
+    0.038461538461538464
+   ],
+   "active": [
+    "triangle",
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": true
+  },
+  {
+   "idx": 440,
+   "it": 281,
+   "n_edges": 14,
+   "settings": 5,
+   "residual2": 4.1576350648167785e-17,
+   "state": [
+    1.0,
+    0.9801829277191226,
+    0.03846153847295311
+   ],
+   "active": [
+    "2m"
+   ],
+   "confirm_stage": 2,
+   "redo": false
+  },
+  {
+   "idx": 458,
+   "it": 299,
+   "n_edges": 13,
+   "settings": 5,
+   "residual2": 2.192801922521949e-11,
+   "state": [
+    1.0,
+    0.9615384747068716,
+    0.038461538461538464
+   ],
+   "active": [
+    "triangle",
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  },
+  {
+   "idx": 462,
+   "it": 303,
+   "n_edges": 10,
+   "settings": 5,
+   "residual2": 7.669005617532746e-12,
+   "state": [
+    1.0,
+    0.9615384615384616,
+    0.03846153846153846
+   ],
+   "active": [
+    "triangle",
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  },
+  {
+   "idx": 495,
+   "it": 336,
+   "n_edges": 10,
+   "settings": 4,
+   "residual2": 6.45990480316682e-09,
+   "state": [
+    1.0,
+    0.9617897326568795,
+    0.038461538461538464
+   ],
+   "active": [
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  },
+  {
+   "idx": 516,
+   "it": 357,
+   "n_edges": 13,
+   "settings": 5,
+   "residual2": 1.6577815208628611e-12,
+   "state": [
+    1.0,
+    0.9631378680212233,
+    0.03846153846153846
+   ],
+   "active": [
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  },
+  {
+   "idx": 530,
+   "it": 371,
+   "n_edges": 9,
+   "settings": 4,
+   "residual2": 5.943351053228016e-17,
+   "state": [
+    1.0,
+    0.9715882748036027,
+    0.038461538461538464
+   ],
+   "active": [
+    "2m"
+   ],
+   "confirm_stage": 2,
+   "redo": false
+  },
+  {
+   "idx": 554,
+   "it": 395,
+   "n_edges": 9,
+   "settings": 4,
+   "residual2": 9.064976577329891e-16,
+   "state": [
+    1.0,
+    0.9615384615384616,
+    0.038461538461538464
+   ],
+   "active": [
+    "triangle",
+    "2m"
+   ],
+   "confirm_stage": 2,
+   "redo": false
+  },
+  {
+   "idx": 561,
+   "it": 402,
+   "n_edges": 10,
+   "settings": 4,
+   "residual2": 3.870142093207883e-12,
+   "state": [
+    1.0,
+    0.999998446990803,
+    0.03846153846153932
+   ],
+   "active": [
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  },
+  {
+   "idx": 564,
+   "it": 405,
+   "n_edges": 11,
+   "settings": 5,
+   "residual2": 3.397490454995179e-14,
+   "state": [
+    1.0,
+    0.9624207053231492,
+    0.03846153852621173
+   ],
+   "active": [
+    "2m"
+   ],
+   "confirm_stage": 2,
+   "redo": false
+  },
+  {
+   "idx": 565,
+   "it": 406,
+   "n_edges": 12,
+   "settings": 5,
+   "residual2": 6.495381804787011e-09,
+   "state": [
+    1.0,
+    0.9615417447683747,
+    0.038461538461538665
+   ],
+   "active": [
+    "2m"
+   ],
+   "confirm_stage": 1,
+   "redo": false
+  }
+ ]
+}

@@ -1,0 +1,656 @@
+{
+ "claim": "C4 (track C2): survivor-driven completion on 16 E57 six-basis orbits",
+ "verdict": "not refuted; overstated in details (largest-excludable \"at most\" numbers; 8 covers per orbit; \"proves\")",
+ "conservative_cegar_k6": [
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    13,
+    18,
+    21
+   ],
+   "k": 6,
+   "realizable_masks": false,
+   "nmax": 389,
+   "free_stats": {
+    "free_total": 540,
+    "free_dominated": 168,
+    "free_kept": 372
+   },
+   "status": "infeasible",
+   "iters": 29,
+   "ncores": 112,
+   "core_sizes": {
+    "2": 110,
+    "3": 2
+   },
+   "single_bad": 0,
+   "cegar_time": 66.25712013244629,
+   "init_time": 0.058126211166381836,
+   "cores": 112
+  },
+  {
+   "idx": [
+    1,
+    4,
+    11,
+    14,
+    16,
+    19
+   ],
+   "k": 6,
+   "realizable_masks": false,
+   "nmax": 381,
+   "free_stats": {
+    "free_total": 540,
+    "free_dominated": 172,
+    "free_kept": 368
+   },
+   "status": "infeasible",
+   "iters": 26,
+   "ncores": 100,
+   "core_sizes": {
+    "2": 98,
+    "3": 2
+   },
+   "single_bad": 0,
+   "cegar_time": 76.16194105148315,
+   "init_time": 0.060279130935668945,
+   "cores": 100
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    13,
+    18,
+    21
+   ],
+   "k": 6,
+   "realizable_masks": false,
+   "nmax": 323,
+   "free_stats": {
+    "free_total": 474,
+    "free_dominated": 160,
+    "free_kept": 314
+   },
+   "status": "infeasible",
+   "iters": 23,
+   "ncores": 88,
+   "core_sizes": {
+    "2": 88
+   },
+   "single_bad": 0,
+   "cegar_time": 44.15174198150635,
+   "init_time": 0.055567026138305664,
+   "cores": 88
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    13,
+    18,
+    21
+   ],
+   "k": 6,
+   "realizable_masks": false,
+   "nmax": 459,
+   "free_stats": {
+    "free_total": 540,
+    "free_dominated": 108,
+    "free_kept": 432
+   },
+   "status": "infeasible",
+   "iters": 19,
+   "ncores": 72,
+   "core_sizes": {
+    "2": 42,
+    "3": 30
+   },
+   "single_bad": 0,
+   "cegar_time": 81.59342098236084,
+   "init_time": 0.0741431713104248,
+   "cores": 72
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16,
+    19
+   ],
+   "k": 6,
+   "realizable_masks": false,
+   "nmax": 450,
+   "free_stats": {
+    "free_total": 540,
+    "free_dominated": 135,
+    "free_kept": 405
+   },
+   "status": "infeasible",
+   "iters": 30,
+   "ncores": 116,
+   "core_sizes": {
+    "3": 67,
+    "2": 45,
+    "4": 4
+   },
+   "single_bad": 0,
+   "cegar_time": 112.09443497657776,
+   "init_time": 0.07503795623779297,
+   "cores": 116
+  }
+ ],
+ "positive_controls": [
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    13,
+    18,
+    21
+   ],
+   "k": 8,
+   "realizable_masks": true,
+   "nmax": 29,
+   "free_stats": {
+    "free_total": 474,
+    "free_dominated": 160,
+    "free_kept": 20
+   },
+   "status": "found",
+   "iters": 1,
+   "ncores": 0,
+   "core_sizes": {},
+   "single_bad": 0,
+   "cegar_time": 21.442261934280396,
+   "init_time": 49.046067237854004,
+   "solution": {
+    "survivors": [
+     20,
+     46,
+     60,
+     66,
+     576,
+     594,
+     725,
+     727
+    ],
+    "kinds": [
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii"
+    ],
+    "masks": [
+     "0x7fc0000fffffffff5d2e974ba5d2e974ba5d7fffffffffffffffffffc0000ff80001ffffffffeba5d2e974ba5d2e974baffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe00000000000000000000",
+     "0x4f2793c9e000013c00002793c9e4f000009e00007fffffffffffffffffffc9e4f2793c000027800004f2793c9e000013c0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe00000000000000000000",
+     "0xf2003c9e4f2003c8000079001e4f279001e4007fffffffffffffffffffc01e400793c9e4007900000f2003c9e4f2003c800ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe00000000000000000000",
+     "0x7fffffffffffffffffffe012480703ffc08049201009240381ffe040249008049201c0fff020124804024900e07ff810092402012480703ffc08049201009240381ffe04024900",
+     "0x10080e020101c24925ff080407010080e12492ff8402038080407092497fc0000000000000000000000000000000000000000ffffffffffffffffffff8402038080407092497fc20101c04020384924bfe10080e020101c24925ff",
+     "0x7fffffffffffffffffffc20104904020921c0e3fe10082482010490e071ff080412410082487038ff84020920804124381c7fc20104904020921c0e3fe10082482010490e071ff",
+     "0x100e040249ff924038100807020124ffc9201c0804038100927fe4900e04000000000000000000000000000000000000000000ffffffffffffffffffffc038100927fe4900e040201c080493ff24807020100e040249ff924038100",
+     "0x7fffffffffffffffffffffe070392402012480403ff0381c9201009240201ff81c0e4900804920100ffc0e0724804024900807fe070392402012480403ff0381c9201009240201"
+    ]
+   }
+  },
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    13,
+    18,
+    21
+   ],
+   "k": 8,
+   "realizable_masks": true,
+   "nmax": 53,
+   "free_stats": {
+    "free_total": 540,
+    "free_dominated": 168,
+    "free_kept": 36
+   },
+   "status": "found",
+   "iters": 1,
+   "ncores": 0,
+   "core_sizes": {},
+   "single_bad": 0,
+   "cegar_time": 21.66143488883972,
+   "init_time": 58.407618045806885,
+   "solution": {
+    "survivors": [
+     105,
+     129,
+     218,
+     226,
+     252,
+     270,
+     563,
+     565
+    ],
+    "kinds": [
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii",
+     "ii"
+    ],
+    "masks": [
+     "0x7fc0000fffffffff00003fe00007ffffffff80001ff00003ffffffffd74ba5d2e974ba5d2e974ba5d2e974ba5d2e974ba5d2e974ba5d2e974ba5d00000000000000000000000000000000000000001ffffffffffffffffffff",
+     "0x381c0e070381c7ffffff4924bfe92497fd2492ff80000000000000000000070381c0e07038ffffffe92497fd2492ffa4925ff000000000000000000000e070381c0e071ffffffd2492ffa4925ff4924bffffffffffffffffffffff",
+     "0x100e040249ff924038100807020124ffc9201c08000000000000000000000201c080493ff24807020100e040249ff924038100000000000000000000004038100927fe4900e040201c080493ff248070201ffffffffffffffffffff",
+     "0xf2003c9e4f2003c8000079001e4f279001e400003c800f2793c800f200001e400793c9e4007900000f2003c9e4f2003c8000079001e4f279001e40000000000000000000000000000000000000000001ffffffffffffffffffff",
+     "0x4f2793c9e000013c00002793c9e4f000009e000013c9e4f27800004f000009e4f2793c000027800004f2793c9e000013c00002793c9e4f000009e000000000000000000000000000000000000000000001ffffffffffffffffffff",
+     "0x1ff249240e010081c0201ff9249207008040e0100800000000000000000003fe492481c02010380403ff249240e010081c0201000000000000000000007fc924903804020700807fe492481c02010380403ffffffffffffffffffff",
+     "0x4024900e07ff81009240000000000000000000000000000000000000000008049201c0fff020124804024900e07ff810092402012480703ffc08049201009240381ffe04024900",
+     "0x4020920804124381c7fc0000000000000000000000000000000000000000080412410082487038ff84020920804124381c7fc20104904020921c0e3fe10082482010490e071ff"
+    ]
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    13,
+    18,
+    21
+   ],
+   "k": 7,
+   "realizable_masks": true,
+   "nmax": 29,
+   "free_stats": {
+    "free_total": 474,
+    "free_dominated": 160,
+    "free_kept": 20
+   },
+   "status": "infeasible",
+   "iters": 37,
+   "ncores": 144,
+   "core_sizes": {
+    "2": 144
+   },
+   "single_bad": 0,
+   "cegar_time": 27.917069911956787,
+   "init_time": 48.30899405479431
+  }
+ ],
+ "sat_le6_conservative_masks": {
+  "1-4-10-13-18-21": "UNSAT (stored and conservative cores; seqcounter 476 s)",
+  "1-4-11-14-16-19": "UNSAT (conservative cores; seqcounter 746 s); SAT with the track stored cores (free-triple masks)",
+  "0-1-10-13-18-21": "UNSAT (stored and conservative cores)",
+  "0-10-11-13-18-21": "UNSAT (conservative cores; totalizer 490 s); SAT with the track stored cores",
+  "0-10-11-12-16-19": "UNSAT (conservative cores; totalizer 384 s); SAT with the track stored cores"
+ },
+ "core_certificates": [
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    13,
+    18,
+    21
+   ],
+   "cons_cores": 112,
+   "cons_cores_certified": 112,
+   "worst_trace": -0.09799587026962905,
+   "max_viol": 1.372659746836923e-10,
+   "stored_S_certified": 8,
+   "stored_S_total": 8,
+   "stored_S_worst_trace": -2.999999999518773
+  },
+  {
+   "idx": [
+    1,
+    4,
+    11,
+    14,
+    16,
+    19
+   ],
+   "cons_cores": 100,
+   "cons_cores_certified": 100,
+   "worst_trace": -0.06966140454382205,
+   "max_viol": 1.4361579780877893e-10,
+   "stored_S_certified": 8,
+   "stored_S_total": 8,
+   "stored_S_worst_trace": -2.999999999518773
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    13,
+    18,
+    21
+   ],
+   "cons_cores": 88,
+   "cons_cores_certified": 88,
+   "worst_trace": -0.10315751863533565,
+   "max_viol": 7.744971330936323e-11,
+   "stored_S_certified": 8,
+   "stored_S_total": 8,
+   "stored_S_worst_trace": -2.999999999518773
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    13,
+    18,
+    21
+   ],
+   "cons_cores": 72,
+   "cons_cores_certified": 72,
+   "worst_trace": -0.011665380697579632,
+   "max_viol": 8.968527502504766e-11,
+   "stored_S_certified": 8,
+   "stored_S_total": 8,
+   "stored_S_worst_trace": -2.999999999518773
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16,
+    19
+   ],
+   "cons_cores": 116,
+   "cons_cores_certified": 116,
+   "worst_trace": -0.005367242543526077,
+   "max_viol": 7.227152210020904e-11,
+   "stored_S_certified": 8,
+   "stored_S_total": 8,
+   "stored_S_worst_trace": -2.999999999518773
+  }
+ ],
+ "stored_core_certificates": [
+  {
+   "idx": [
+    1,
+    4,
+    10,
+    13,
+    18,
+    21
+   ],
+   "cores_total": 112,
+   "cores_certified": 112,
+   "cert_worst_trace": -0.09799587026962905
+  },
+  {
+   "idx": [
+    1,
+    4,
+    11,
+    14,
+    16,
+    19
+   ],
+   "cores_total": 84,
+   "cores_certified": 84,
+   "cert_worst_trace": -0.06966140454382205
+  },
+  {
+   "idx": [
+    0,
+    1,
+    10,
+    13,
+    18,
+    21
+   ],
+   "cores_total": 88,
+   "cores_certified": 88,
+   "cert_worst_trace": -0.10315751863533565
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    13,
+    18,
+    21
+   ],
+   "cores_total": 52,
+   "cores_certified": 52,
+   "cert_worst_trace": -0.011665380831313854
+  },
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16,
+    19
+   ],
+   "cores_total": 92,
+   "cores_certified": 92,
+   "cert_worst_trace": -0.024717034179805444
+  }
+ ],
+ "dead11": [
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "n_unexcludable_words": 12,
+   "certified": 12,
+   "worst_trace": -0.6180339852893411,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 12
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "n_unexcludable_words": 4,
+   "certified": 4,
+   "worst_trace": -0.30783542484281534,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 4
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    17
+   ],
+   "n_unexcludable_words": 10,
+   "certified": 10,
+   "worst_trace": -0.18090563111357053,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 10
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    21
+   ],
+   "n_unexcludable_words": 20,
+   "certified": 20,
+   "worst_trace": -0.11613903686010649,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 20
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10
+   ],
+   "n_unexcludable_words": 16,
+   "certified": 16,
+   "worst_trace": -0.18090582017021187,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 16
+  },
+  {
+   "idx": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9
+   ],
+   "n_unexcludable_words": 12,
+   "certified": 12,
+   "worst_trace": -0.23413238767333744,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 12
+  },
+  {
+   "idx": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    11
+   ],
+   "n_unexcludable_words": 7,
+   "certified": 7,
+   "worst_trace": -0.1017830478496701,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 7
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "n_unexcludable_words": 10,
+   "certified": 10,
+   "worst_trace": -0.6180339866345433,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 10
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    10
+   ],
+   "n_unexcludable_words": 14,
+   "certified": 14,
+   "worst_trace": -0.18090584514238364,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 14
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7
+   ],
+   "n_unexcludable_words": 4,
+   "certified": 4,
+   "worst_trace": -0.3779399084873466,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 4
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    10
+   ],
+   "n_unexcludable_words": 19,
+   "certified": 19,
+   "worst_trace": -0.08165690904695921,
+   "words_in_some_nonfree_projective_mask (must be 0)": 0,
+   "words_in_some_free_triple_mask (unrealizable if dead)": 19
+  }
+ ],
+ "largest_excludable_issue": {
+  "bb_incomplete_covers": 10,
+  "of": 40,
+  "counterexample_to_at_most": {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    16,
+    19
+   ],
+   "cover_index": 6,
+   "survivors": 52,
+   "reported_largest": 20,
+   "single_ii_projective_basis_excludes": 25
+  },
+  "case_58pct": {
+   "idx": [
+    0,
+    10,
+    11,
+    13,
+    18,
+    21
+   ],
+   "cover_index": 6,
+   "survivors": 43,
+   "reported": 25,
+   "bb_complete": false,
+   "verifier_closed_set_search": "incomplete after 120 s / 30505 closed sets, best 25 (upper bound unproven)"
+  }
+ },
+ "lp_relaxation_note": "hitting-set LP over cores is only 4-4.5 (<6), so infeasibility needs integer reasoning (SAT used)"
+}

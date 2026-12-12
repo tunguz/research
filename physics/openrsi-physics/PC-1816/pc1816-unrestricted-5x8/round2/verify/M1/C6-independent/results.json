@@ -1,0 +1,739 @@
+{
+ "claim": "C6 (track M1): core-free proofs in the distinct-ray steered-basis model for 4x11, every 4xB, every 3xB; closure has no distinct-ray schema; ablation at P=4 (perp/pole/trans/eigen needed, chain redundant).",
+ "checks": {
+  "own_rup_checker_on_track_proofs": {
+   "label": "exact (independent forward RUP checker rupcheck.c, deletions ignored)",
+   "P4B11_M1": "formula: 343505 clauses, top-level conflict after formula: 0\nVERIFIED: top-level conflict after lemma 730645 (deletions seen so far 931051, ignored)\nseconds 11",
+   "P4Ball_M1": "formula: 339767 clauses, top-level conflict after formula: 0\nVERIFIED: top-level conflict after lemma 670287 (deletions seen so far 769649, ignored)\nseconds 11",
+   "P3Ball_M1": "formula: 102038 clauses, top-level conflict after formula: 0\nVERIFIED: top-level conflict after lemma 16303 (deletions seen so far 27089, ignored)\n./rupcheck $D/P3Ball_M1.cnf.gz $D/P3Ball_M1.drat.gz  0.01s user 0.00s system 90% cpu 0.019 total",
+   "negative_controls_on_P4Ball_proof": "== control no_HI_vars\nformula: 105779 clauses, top-level conflict after formula: 0\nFAILED: lemma 5588 (of size 2) is not RUP\nexit 1\n== control drop_1pct_random\nformula: 336438 clauses, top-level conflict after formula: 0\nFAILED: lemma 19 (of size 1) is not RUP\nexit 1\n== control no_set_units\nformula: 339755 clauses, top-level conflict after formula: 0\nFAILED: lemma 68 (of size 1) is not RUP\nexit 1"
+  },
+  "track_cnf_vs_independent_generator": {
+   "label": "exact (clause-by-clause comparison over semantic names through the track varmap)",
+   "P4B11_M1": {
+    "track_prefix": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P4B11_M1",
+    "P": 4,
+    "B": "11",
+    "track_header": {
+     "vars": 18430,
+     "clauses": 343505
+    },
+    "track_semantic_clauses": 338622,
+    "track_semantic_distinct": 338622,
+    "track_duplicate_semantic_clauses": 0,
+    "independent_semantic_clauses": 338622,
+    "only_in_track": 0,
+    "only_in_independent": 0,
+    "independent_sections_matched": {
+     "chain": 24420,
+     "perp": 221670,
+     "trans": 48840,
+     "hdef": 11940,
+     "eigP": 6468,
+     "eigR": 5544,
+     "base:cov": 11097,
+     "chaineig": 2772,
+     "pos": 3234,
+     "pole": 720,
+     "base:served": 456,
+     "ind": 378,
+     "base:C4": 621,
+     "base:grp": 378,
+     "base:deg": 36,
+     "set": 12,
+     "base:hex": 36
+    },
+    "lex_clauses": 1145,
+    "lex_clauses_with_non_edge_semantic_vars": 0,
+    "card_clauses": 3738,
+    "card_clauses_with_non_group_named_vars": 0,
+    "card_named_var_kinds": {
+     "g1": 78,
+     "g2": 648,
+     "g3": 1230
+    },
+    "distinct_ray_unit_clauses_present": 0,
+    "identical_modulo_lex_and_card": true
+   },
+   "P4Ball_M1": {
+    "track_prefix": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P4Ball_M1",
+    "P": 4,
+    "B": "all",
+    "track_header": {
+     "vars": 16637,
+     "clauses": 339767
+    },
+    "track_semantic_clauses": 338622,
+    "track_semantic_distinct": 338622,
+    "track_duplicate_semantic_clauses": 0,
+    "independent_semantic_clauses": 338622,
+    "only_in_track": 0,
+    "only_in_independent": 0,
+    "independent_sections_matched": {
+     "perp": 221670,
+     "chain": 24420,
+     "trans": 48840,
+     "eigP": 6468,
+     "hdef": 11940,
+     "pole": 720,
+     "base:cov": 11097,
+     "pos": 3234,
+     "eigR": 5544,
+     "chaineig": 2772,
+     "base:served": 456,
+     "base:grp": 378,
+     "ind": 378,
+     "base:C4": 621,
+     "base:hex": 36,
+     "set": 12,
+     "base:deg": 36
+    },
+    "lex_clauses": 1145,
+    "lex_clauses_with_non_edge_semantic_vars": 0,
+    "card_clauses": 0,
+    "card_clauses_with_non_group_named_vars": 0,
+    "card_named_var_kinds": {},
+    "distinct_ray_unit_clauses_present": 0,
+    "identical_modulo_lex_and_card": true
+   },
+   "P3Ball_M1": {
+    "track_prefix": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_M1",
+    "P": 3,
+    "B": "all",
+    "track_header": {
+     "vars": 5606,
+     "clauses": 102038
+    },
+    "track_semantic_clauses": 101574,
+    "track_semantic_distinct": 101574,
+    "track_duplicate_semantic_clauses": 0,
+    "independent_semantic_clauses": 101574,
+    "only_in_track": 0,
+    "only_in_independent": 0,
+    "independent_sections_matched": {
+     "eigR": 3024,
+     "perp": 57267,
+     "chain": 9324,
+     "trans": 18648,
+     "eigP": 3528,
+     "hdef": 4473,
+     "base:cov": 1053,
+     "pole": 378,
+     "chaineig": 1512,
+     "pos": 1764,
+     "base:grp": 108,
+     "ind": 189,
+     "base:served": 153,
+     "base:C4": 108,
+     "base:hex": 18,
+     "base:deg": 18,
+     "set": 9
+    },
+    "lex_clauses": 464,
+    "lex_clauses_with_non_edge_semantic_vars": 0,
+    "card_clauses": 0,
+    "card_clauses_with_non_group_named_vars": 0,
+    "card_named_var_kinds": {},
+    "distinct_ray_unit_clauses_present": 0,
+    "identical_modulo_lex_and_card": true
+   }
+  },
+  "lex_leader_premises": {
+   "label": "exact (own structural check of every lex block + relabelling search + invariance of the semantic formula)",
+   "P4B11_M1": {
+    "track_prefix": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P4B11_M1",
+    "P": 4,
+    "varmap_injective": true,
+    "lex_blocks": 11,
+    "lex_structure_ok": true,
+    "all_blocks_are_relabellings": true,
+    "common_position_of_each_edge_variable": true,
+    "edge_vars_in_lex": 54,
+    "edge_vars_total": 54,
+    "every_block_length_equals_edge_count": true,
+    "fixed_edges_at_their_common_index": true,
+    "semantic_formula_invariant_under_each_sigma": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "semantic_clauses": 338622,
+    "all_ok": true
+   },
+   "P4Ball_M1": {
+    "track_prefix": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P4Ball_M1",
+    "P": 4,
+    "varmap_injective": true,
+    "lex_blocks": 11,
+    "lex_structure_ok": true,
+    "all_blocks_are_relabellings": true,
+    "common_position_of_each_edge_variable": true,
+    "edge_vars_in_lex": 54,
+    "edge_vars_total": 54,
+    "every_block_length_equals_edge_count": true,
+    "fixed_edges_at_their_common_index": true,
+    "semantic_formula_invariant_under_each_sigma": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "semantic_clauses": 338622,
+    "all_ok": true
+   },
+   "P3Ball_M1": {
+    "track_prefix": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/exact5x8/proof/P3Ball_M1",
+    "P": 3,
+    "varmap_injective": true,
+    "lex_blocks": 8,
+    "lex_structure_ok": true,
+    "all_blocks_are_relabellings": true,
+    "common_position_of_each_edge_variable": true,
+    "edge_vars_in_lex": 27,
+    "edge_vars_total": 27,
+    "every_block_length_equals_edge_count": true,
+    "fixed_edges_at_their_common_index": true,
+    "semantic_formula_invariant_under_each_sigma": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "semantic_clauses": 101574,
+    "all_ok": true
+   }
+  },
+  "cardinality_counter_P4B11": {
+   "label": "sampled (not needed: P4Ball implies 4x11)",
+   "result": {
+    "card_clauses": 3738,
+    "group_vars_in_card": 174,
+    "group_vars_total": 174,
+    "same_set": true,
+    "samples": {
+     "0": "60/60 SAT",
+     "1": "60/60 SAT",
+     "2": "60/60 SAT",
+     "3": "60/60 SAT",
+     "4": "60/60 SAT",
+     "5": "60/60 SAT",
+     "6": "60/60 SAT",
+     "7": "60/60 SAT",
+     "8": "60/60 SAT",
+     "9": "60/60 SAT",
+     "10": "60/60 SAT",
+     "11": "60/60 SAT",
+     "12": "0/60 SAT",
+     "13": "0/60 SAT",
+     "14": "0/60 SAT",
+     "15": "0/60 SAT",
+     "20": "0/60 SAT",
+     "40": "0/60 SAT",
+     "174": "0/1 SAT"
+    },
+    "at_most_11_consistent_on_samples": true
+   }
+  },
+  "lex_free_independent_proofs": {
+   "label": "exact for P3 (own generator, maplechrono DRUP proof, own checker); P4 attempts listed with outcome",
+   "P3all_minisat22": {
+    "P": 3,
+    "B": "all",
+    "solver": "minisat22",
+    "dropped": [],
+    "closure_kept": [
+     "set",
+     "pos",
+     "trans",
+     "chain",
+     "chaineig",
+     "eigR",
+     "eigP",
+     "pole",
+     "ind",
+     "hdef",
+     "perp"
+    ],
+    "vars": 5382,
+    "clauses": 101574,
+    "sections": {
+     "base:C4": 108,
+     "base:deg": 18,
+     "base:hex": 18,
+     "base:grp": 108,
+     "base:served": 153,
+     "base:cov": 1053,
+     "set": 9,
+     "pos": 1764,
+     "trans": 18648,
+     "chain": 9324,
+     "chaineig": 1512,
+     "eigR": 3024,
+     "eigP": 3528,
+     "pole": 378,
+     "ind": 189,
+     "hdef": 4473,
+     "perp": 57267
+    },
+    "build_s": 0.1,
+    "solve_s": 0.1,
+    "result": "UNSAT"
+   },
+   "P3all_maplechrono": {
+    "P": 3,
+    "B": "all",
+    "solver": "maplechrono",
+    "dropped": [],
+    "closure_kept": [
+     "set",
+     "pos",
+     "trans",
+     "chain",
+     "chaineig",
+     "eigR",
+     "eigP",
+     "pole",
+     "ind",
+     "hdef",
+     "perp"
+    ],
+    "vars": 5382,
+    "clauses": 101574,
+    "sections": {
+     "base:C4": 108,
+     "base:deg": 18,
+     "base:hex": 18,
+     "base:grp": 108,
+     "base:served": 153,
+     "base:cov": 1053,
+     "set": 9,
+     "pos": 1764,
+     "trans": 18648,
+     "chain": 9324,
+     "chaineig": 1512,
+     "eigR": 3024,
+     "eigP": 3528,
+     "pole": 378,
+     "ind": 189,
+     "hdef": 4473,
+     "perp": 57267
+    },
+    "build_s": 0.1,
+    "solve_s": 0.1,
+    "result": "UNSAT"
+   },
+   "P3all_proof_check": "formula: 101574 clauses, top-level conflict after formula: 0\nVERIFIED: top-level conflict after lemma 2112 (deletions seen so far 2522, ignored)",
+   "P4all_minisat22_log": "minisat22 symmetry-free P4 all-B solve stopped by me at Mon Dec  7 09:54:52 EST 2026 after ~10.5 min without a result (no verdict; freed CPU slot)",
+   "P4all_maplechrono_first_attempt_log": "killed maplechrono solve (own process) at Mon Dec  7 09:47:05 EST 2026 to free a CPU slot",
+   "P4all_maplechrono_proof_run": {
+    "P": 4,
+    "B": "all",
+    "solver": "maplechrono",
+    "dropped": [],
+    "closure_kept": [
+     "set",
+     "pos",
+     "trans",
+     "chain",
+     "chaineig",
+     "eigR",
+     "eigP",
+     "pole",
+     "ind",
+     "hdef",
+     "perp"
+    ],
+    "vars": 16032,
+    "clauses": 338622,
+    "sections": {
+     "base:C4": 621,
+     "base:deg": 36,
+     "base:hex": 36,
+     "base:grp": 378,
+     "base:served": 456,
+     "base:cov": 11097,
+     "set": 12,
+     "pos": 3234,
+     "trans": 48840,
+     "chain": 24420,
+     "chaineig": 2772,
+     "eigR": 5544,
+     "eigP": 6468,
+     "pole": 720,
+     "ind": 378,
+     "hdef": 11940,
+     "perp": 221670
+    },
+    "build_s": 0.3,
+    "solve_s": 900.0,
+    "result": "TIMEOUT"
+   },
+   "P4all_maplechrono_proof_run_log": "{\"P\": 4, \"B\": \"all\", \"solver\": \"maplechrono\", \"dropped\": [], \"closure_kept\": [\"set\", \"pos\", \"trans\", \"chain\", \"chaineig\", \"eigR\", \"eigP\", \"pole\", \"ind\", \"hdef\", \"perp\"], \"vars\": 16032, \"clauses\": 338622, \"sections\": {\"base:C4\": 621, \"base:deg\": 36, \"base:hex\": 36, \"base:grp\": 378, \"base:served\": 456, \"base:cov\": 11097, \"set\": 12, \"pos\": 3234, \"trans\": 48840, \"chain\": 24420, \"chaineig\": 2772, \"eigR\": 5544, \"eigP\": 6468, \"pole\": 720, \"ind\": 378, \"hdef\": 11940, \"perp\": 221670}, \"build_s\": 0.3, \"solve_s\": 900.0, \"result\": \"TIMEOUT\"}",
+   "P4all_cadical153_proof_run_log": "cadical153 symmetry-free P4 all-B solve: pysat interrupt at 600 s was not honoured; stopped by me at Mon Dec  7 10:25:09 EST 2026 after ~25 min without a result (no verdict)",
+   "P4all_summary": "no symmetry-free P=4 verdict: minisat22 ~10.5 min (stopped), maplechrono 900 s timeout, cadical153 ~25 min (stopped); the P=4 exact result therefore rests on the lex-leader block, whose premises were verified independently"
+  },
+  "ablation_P4_all_B": {
+   "label": "own formula + verified lex block, maplechrono; SAT models re-checked clause by clause; chain-removed UNSAT proof checked with own checker",
+   "perp": {
+    "P": 4,
+    "B": "all",
+    "removed": "perp",
+    "removed_schemas": [
+     "hdef",
+     "perp",
+     "ind"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 4643,
+    "clauses": 105779,
+    "solve_s": 0.0,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "hdef": 0,
+     "perp": 0,
+     "ind": 0
+    }
+   },
+   "pole": {
+    "P": 4,
+    "B": "all",
+    "removed": "pole",
+    "removed_schemas": [
+     "pole"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 16637,
+    "clauses": 339047,
+    "solve_s": 0.0,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "pole": 8
+    }
+   },
+   "trans": {
+    "P": 4,
+    "B": "all",
+    "removed": "trans",
+    "removed_schemas": [
+     "trans"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 16637,
+    "clauses": 290927,
+    "solve_s": 0.0,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "trans": 97
+    }
+   },
+   "eigen": {
+    "P": 4,
+    "B": "all",
+    "removed": "eigen",
+    "removed_schemas": [
+     "eigR",
+     "eigP"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 16637,
+    "clauses": 327755,
+    "solve_s": 0.2,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "eigR": 852,
+     "eigP": 116
+    }
+   },
+   "chain": {
+    "P": 4,
+    "B": "all",
+    "removed": "chain",
+    "removed_schemas": [
+     "chain",
+     "chaineig"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 16637,
+    "clauses": 312575,
+    "cnf_file": "ablation/abl_chain.cnf",
+    "solve_s": 3.6,
+    "result": "UNSAT",
+    "proof_file": "ablation/abl_chain.drat"
+   },
+   "chain_removed_proof_check": "formula: 312575 clauses, top-level conflict after formula: 0\nVERIFIED: top-level conflict after lemma 42955 (deletions seen so far 31080, ignored)\nseconds 4",
+   "chain_removed_proof_recheck_from_stored_gz": "formula: 312575 clauses, top-level conflict after formula: 0\nVERIFIED: top-level conflict after lemma 42955 (deletions seen so far 31080, ignored)"
+  },
+  "ablation_P4_B11": {
+   "label": "own formula + own at-most-11 counter + verified lex block, maplechrono (chain-removed UNSAT also implied by the all-B proof)",
+   "perp": {
+    "P": 4,
+    "B": 11,
+    "removed": "perp",
+    "removed_schemas": [
+     "hdef",
+     "perp",
+     "ind"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 6546,
+    "clauses": 109747,
+    "solve_s": 3.6,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "hdef": 0,
+     "perp": 0,
+     "ind": 0
+    }
+   },
+   "pole": {
+    "P": 4,
+    "B": 11,
+    "removed": "pole",
+    "removed_schemas": [
+     "pole"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 18540,
+    "clauses": 343015,
+    "solve_s": 0.0,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "pole": 10
+    }
+   },
+   "trans": {
+    "P": 4,
+    "B": 11,
+    "removed": "trans",
+    "removed_schemas": [
+     "trans"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 18540,
+    "clauses": 294895,
+    "solve_s": 0.0,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "trans": 153
+    }
+   },
+   "eigen": {
+    "P": 4,
+    "B": 11,
+    "removed": "eigen",
+    "removed_schemas": [
+     "eigR",
+     "eigP"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 18540,
+    "clauses": 331723,
+    "solve_s": 0.2,
+    "result": "SAT",
+    "model_violations_of_solved_formula": 0,
+    "removed_schema_clauses_violated_by_model": {
+     "eigR": 772,
+     "eigP": 111
+    }
+   },
+   "chain": {
+    "P": 4,
+    "B": 11,
+    "removed": "chain",
+    "removed_schemas": [
+     "chain",
+     "chaineig"
+    ],
+    "solver": "maplechrono",
+    "lex": true,
+    "ablated_formula_invariant_under_lex_perms": true,
+    "lex_clauses_imported": 1145,
+    "vars": 18540,
+    "clauses": 316543,
+    "solve_s": 2.9,
+    "result": "UNSAT"
+   }
+  },
+  "schema_soundness_numerical": {
+   "label": "numerical (degenerate structured realizations; sine-based parallelism test, tol 1e-8); hand proofs in the report",
+   "coincident_rays_allowed": {
+    "trials": 150,
+    "seed": 11,
+    "distinct_mode": false,
+    "tolerance": 1e-08,
+    "violations": {
+     "base:C4": 0,
+     "base:deg": 0,
+     "base:hex": 0,
+     "set": 0,
+     "pos": 0,
+     "trans": 0,
+     "chain": 0,
+     "chaineig": 0,
+     "eigR": 0,
+     "eigP": 0,
+     "pole": 0,
+     "ind": 0,
+     "hdef": 0,
+     "perp": 0
+    },
+    "clauses_checked": {
+     "base:C4": 22977,
+     "base:deg": 5400,
+     "base:hex": 1332,
+     "set": 1800,
+     "pos": 485100,
+     "trans": 7326000,
+     "chain": 3663000,
+     "chaineig": 415800,
+     "eigR": 831600,
+     "eigP": 970200,
+     "pole": 108000,
+     "ind": 56700,
+     "hdef": 1791000,
+     "perp": 33250500
+    },
+    "clauses_with_all_premises_true": {
+     "base:C4": 0,
+     "base:deg": 0,
+     "base:hex": 0,
+     "set": 1800,
+     "pos": 0,
+     "trans": 279422,
+     "chain": 26568,
+     "chaineig": 21042,
+     "eigR": 149604,
+     "eigP": 49098,
+     "pole": 10065,
+     "ind": 12898,
+     "hdef": 231831,
+     "perp": 396400
+    },
+    "stats": {
+     "realizations": 150,
+     "distinct_ray_realizations": 37,
+     "true_R_or_e_avg": 128.94000000000003,
+     "true_P_avg": 25.733333333333334,
+     "true_E_avg": 3.746666666666669
+    },
+    "all_zero": true
+   },
+   "distinct_ray_mode": {
+    "trials": 300,
+    "seed": 12,
+    "distinct_mode": true,
+    "tolerance": 1e-08,
+    "violations": {
+     "base:C4": 0,
+     "base:deg": 0,
+     "base:hex": 0,
+     "set": 0,
+     "pos": 0,
+     "trans": 0,
+     "chain": 0,
+     "chaineig": 0,
+     "eigR": 0,
+     "eigP": 0,
+     "pole": 0,
+     "ind": 0,
+     "hdef": 0,
+     "perp": 0
+    },
+    "clauses_checked": {
+     "base:C4": 132894,
+     "base:deg": 10800,
+     "base:hex": 7704,
+     "set": 3600,
+     "pos": 970200,
+     "trans": 14652000,
+     "chain": 7326000,
+     "chaineig": 831600,
+     "eigR": 1663200,
+     "eigP": 1940400,
+     "pole": 216000,
+     "ind": 113400,
+     "hdef": 3582000,
+     "perp": 66501000
+    },
+    "clauses_with_all_premises_true": {
+     "base:C4": 0,
+     "base:deg": 0,
+     "base:hex": 0,
+     "set": 3600,
+     "pos": 0,
+     "trans": 115490,
+     "chain": 10809,
+     "chaineig": 7854,
+     "eigR": 58254,
+     "eigP": 18326,
+     "pole": 4862,
+     "ind": 8542,
+     "hdef": 112185,
+     "perp": 149209
+    },
+    "stats": {
+     "realizations": 300,
+     "distinct_ray_realizations": 214,
+     "true_R_or_e_avg": 48.98333333333334,
+     "true_P_avg": 6.423333333333324,
+     "true_E_avg": 0.7999999999999998
+    },
+    "all_zero": true
+   },
+   "note": "a first run with a 1-|cos| parallelism test gave spurious violations (near-parallel vectors from powers of K); diagnosed by schema_debug.py, test corrected"
+  }
+ }
+}

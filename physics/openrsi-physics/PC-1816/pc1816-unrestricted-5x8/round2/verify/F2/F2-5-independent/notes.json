@@ -1,0 +1,25 @@
+{
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high",
+  "label": "numerical (floating-point SDP/LP); every number re-derived with own code; key pricing runs repeated with a second solver (SCS) with identical results"
+ },
+ "summary_of_checks": {
+  "geometry": "own build from the definition: 21 rays, 90 special lines (all pairs of distinct rays, including same-basis pairs), 111 generators, 2187 words; 72 monomial symmetries; the track's symmetrised I/3 dual is invariant under them (index convention consistent)",
+  "upper_bound_7": "all 1096 stored I/3 columns re-verified feasible at I/3; own LP = 7.0; own ILP finds a 7-set cover (sizes 1080 + 6 x 722). Hence every union-family cover over a region containing I/3 is <= 7",
+  "balls_no_cuts": "complete own pricing of the track's stored weights: r = 0.02, 0.04, 0.08: U = 1.000 -> exactly 7 (0.08: nearest evaluated sets at 0.0795 inside and 0.0811 outside; SCS identical)",
+  "r_0.1": "piece_ball010 weights: U = 18/17 -> 6.611 (Clarabel and SCS). region_ball0.1.json stores final-iteration weights (an older colgen without best_cap); they certify only 4.90 (U = 10/7, argmax {244,325,473} at distance 0.0897, witness confirmed by both solvers), so the logged 6.36 cannot be re-derived from that file; 'at least 6.36' still holds because 6.61 >= 6.36",
+  "0.15_cap_Wprime": "piece_bc015 weights, 408 relevant cuts of 552: U = 8/7 -> 6.125 (Clarabel and SCS identical)",
+  "0.2_cap_Wprime": "piece_bcs0.2 weights: U = 1.068333 -> 6.5523 (Clarabel and SCS identical; nearest evaluated sets at 0.19989 inside and 0.20018 outside)",
+  "0.21_cap_Wprime": "floored weights mu_bcs02_200 (sum 6.89): U = 1.18 -> 5.839; same argmax set {4,13,510,512,742,1379,1383} at distance 0.2084; explicit witness rebuilt in numpy with both solvers",
+  "pairs_clique": "own computation over all 16110 pairs of the 180 support words: 7686 incompatible at I/3 and 1458 incompatible over W' (both sets identical to the track's list); no slack within 1e-4 of 0; maximum clique over W' = 3 (e.g. {4,755,702}), maximum clique at I/3 = 7; robust for thresholds 0 to 1e-5",
+  "whole_Wprime": "the weights behind the track's 5.31 were never saved (only the number in logs and results.json). The stored ckpt_whole_s2 weights re-priced completely over W' give U = 1.378197 -> 5.0791, exactly as stored. Own independent column generation over W' (icg_whole.py, 72 symmetries, complete pricing every iteration, 6 iterations, about 25 min) gave Farley bounds 4.89, 5.32, 5.50, 5.24, 5.29, 5.55; the iteration-2 weights (5.5033) were re-priced with SCS and give the same value. The restricted LP stayed at 7.0 throughout. So the interval [5.31, 7] holds, and its lower end is conservative (at least 5.50 by two solvers, 5.55 by Clarabel)"
+ },
+ "caveats": [
+  "All results are numerical: interior-point SDP decisions with tolerance 1e-7. Clarabel returned a few NaN statuses (3 at 0.21, 4 at 0.2, 37 over whole W'); these were counted as feasible, which can only raise U. SCS reruns had no NaNs and gave identical U.",
+  "The ball runs (0.02, 0.04, 0.08, 0.1) used the first oracle formulation (norm of the cone expression); the cut runs and all SCS reruns used the second (explicit G variable). The two are mathematically equivalent and gave identical numbers where both were run.",
+  "A first launch was stopped by me because Clarabel ran multithreaded (about 5 cores); it was relaunched with RAYON_NUM_THREADS=1. No result from the stopped run is used.",
+  "W' was taken as the 552 float cuts in data/wcuts_exact_c1_float.json (the same file and cut count as the track's runs); the validity of the cuts on W was not re-checked here (that is claim F2-1)."
+ ]
+}

@@ -1,0 +1,538 @@
+{
+  "interpreters": {
+    "/usr/bin/python3": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+    "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python": "3.13.11 (main, Dec  9 2025, 20:26:22) [Clang 21.1.4 ]"
+  },
+  "runs": {
+    "py39_eisenstein": {
+      "tag": "py39_eisenstein",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_eisenstein_products.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 1.44,
+      "stdout_bytes": 1153,
+      "stderr_bytes": 0
+    },
+    "py39_witness": {
+      "tag": "py39_witness",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue_witness.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 370,
+      "stderr_bytes": 0
+    },
+    "py39_lowerbound": {
+      "tag": "py39_lowerbound",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_bytes": 208,
+      "stderr_bytes": 0
+    },
+    "py39_metric_4_distinct": {
+      "tag": "py39_metric_4_distinct",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_metric_power_cores.py",
+        "4",
+        "../nonmax/results/cegar_P4B11_state.json"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.06,
+      "stdout_bytes": 211,
+      "stderr_bytes": 0
+    },
+    "py39_metric_4_coincident": {
+      "tag": "py39_metric_4_coincident",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_metric_power_cores.py",
+        "4",
+        "../nonmax/results/cegar_P4B11_state.json",
+        "--allow-coincident"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.06,
+      "stdout_bytes": 204,
+      "stderr_bytes": 0
+    },
+    "py39_metric_5_distinct": {
+      "tag": "py39_metric_5_distinct",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_metric_power_cores.py",
+        "5",
+        "../nonmax/results/cegar_B8_state.json"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.26,
+      "stdout_bytes": 365,
+      "stderr_bytes": 0
+    },
+    "py39_metric_5_coincident": {
+      "tag": "py39_metric_5_coincident",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_metric_power_cores.py",
+        "5",
+        "../nonmax/results/cegar_B8_state.json",
+        "--allow-coincident"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.28,
+      "stdout_bytes": 283,
+      "stderr_bytes": 0
+    },
+    "py39_seed0_eisenstein": {
+      "tag": "py39_seed0_eisenstein",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_eisenstein_products.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "0"
+      },
+      "returncode": 0,
+      "seconds": 1.44,
+      "stdout_bytes": 1153,
+      "stderr_bytes": 0
+    },
+    "py39_seed0_witness": {
+      "tag": "py39_seed0_witness",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue_witness.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "0"
+      },
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 370,
+      "stderr_bytes": 0
+    },
+    "py39_seed0_lowerbound": {
+      "tag": "py39_seed0_lowerbound",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "0"
+      },
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_bytes": 208,
+      "stderr_bytes": 0
+    },
+    "py39_seed1_eisenstein": {
+      "tag": "py39_seed1_eisenstein",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_eisenstein_products.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "1"
+      },
+      "returncode": 0,
+      "seconds": 1.48,
+      "stdout_bytes": 1153,
+      "stderr_bytes": 0
+    },
+    "py39_seed1_witness": {
+      "tag": "py39_seed1_witness",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue_witness.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "1"
+      },
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 370,
+      "stderr_bytes": 0
+    },
+    "py39_seed1_lowerbound": {
+      "tag": "py39_seed1_lowerbound",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "1"
+      },
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_bytes": 208,
+      "stderr_bytes": 0
+    },
+    "py39_seed4242_eisenstein": {
+      "tag": "py39_seed4242_eisenstein",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_eisenstein_products.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "4242"
+      },
+      "returncode": 0,
+      "seconds": 1.46,
+      "stdout_bytes": 1153,
+      "stderr_bytes": 0
+    },
+    "py39_seed4242_witness": {
+      "tag": "py39_seed4242_witness",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue_witness.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "4242"
+      },
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 370,
+      "stderr_bytes": 0
+    },
+    "py39_seed4242_lowerbound": {
+      "tag": "py39_seed4242_lowerbound",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "4242"
+      },
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_bytes": 208,
+      "stderr_bytes": 0
+    },
+    "py39_seedrandom_eisenstein": {
+      "tag": "py39_seedrandom_eisenstein",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "check_eisenstein_products.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "random"
+      },
+      "returncode": 0,
+      "seconds": 1.46,
+      "stdout_bytes": 1153,
+      "stderr_bytes": 0
+    },
+    "py39_seedrandom_witness": {
+      "tag": "py39_seedrandom_witness",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue_witness.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "random"
+      },
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 370,
+      "stderr_bytes": 0
+    },
+    "py39_seedrandom_lowerbound": {
+      "tag": "py39_seedrandom_lowerbound",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "verify_real_analogue.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {
+        "PYTHONHASHSEED": "random"
+      },
+      "returncode": 0,
+      "seconds": 0.1,
+      "stdout_bytes": 208,
+      "stderr_bytes": 0
+    },
+    "py313_eisenstein": {
+      "tag": "py313_eisenstein",
+      "cmd": [
+        "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python",
+        "-B",
+        "check_eisenstein_products.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 1.21,
+      "stdout_bytes": 1153,
+      "stderr_bytes": 0
+    },
+    "py313_witness": {
+      "tag": "py313_witness",
+      "cmd": [
+        "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python",
+        "-B",
+        "verify_real_analogue_witness.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.03,
+      "stdout_bytes": 370,
+      "stderr_bytes": 0
+    },
+    "py313_lowerbound": {
+      "tag": "py313_lowerbound",
+      "cmd": [
+        "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python",
+        "-B",
+        "verify_real_analogue.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.08,
+      "stdout_bytes": 208,
+      "stderr_bytes": 0
+    },
+    "py313_metric_4_distinct": {
+      "tag": "py313_metric_4_distinct",
+      "cmd": [
+        "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python",
+        "-B",
+        "check_metric_power_cores.py",
+        "4",
+        "../nonmax/results/cegar_P4B11_state.json"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 211,
+      "stderr_bytes": 0
+    },
+    "py313_metric_4_coincident": {
+      "tag": "py313_metric_4_coincident",
+      "cmd": [
+        "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python",
+        "-B",
+        "check_metric_power_cores.py",
+        "4",
+        "../nonmax/results/cegar_P4B11_state.json",
+        "--allow-coincident"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 204,
+      "stderr_bytes": 0
+    },
+    "py313_metric_5_distinct": {
+      "tag": "py313_metric_5_distinct",
+      "cmd": [
+        "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python",
+        "-B",
+        "check_metric_power_cores.py",
+        "5",
+        "../nonmax/results/cegar_B8_state.json"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.18,
+      "stdout_bytes": 365,
+      "stderr_bytes": 0
+    },
+    "py313_metric_5_coincident": {
+      "tag": "py313_metric_5_coincident",
+      "cmd": [
+        "/private/tmp/claude-501/s/047177606681/scratchpad/venv/bin/python",
+        "-B",
+        "check_metric_power_cores.py",
+        "5",
+        "../nonmax/results/cegar_B8_state.json",
+        "--allow-coincident"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.19,
+      "stdout_bytes": 283,
+      "stderr_bytes": 0
+    },
+    "py39_trace_eisenstein": {
+      "tag": "py39_trace_eisenstein",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/trace_opens.py",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/logs/replay/trace_eisenstein.json",
+        "check_eisenstein_products.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 1.46,
+      "stdout_bytes": 1153,
+      "stderr_bytes": 0
+    },
+    "py39_trace_witness": {
+      "tag": "py39_trace_witness",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/trace_opens.py",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/logs/replay/trace_witness.json",
+        "verify_real_analogue_witness.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.04,
+      "stdout_bytes": 370,
+      "stderr_bytes": 0
+    },
+    "py39_trace_lowerbound": {
+      "tag": "py39_trace_lowerbound",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/trace_opens.py",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/logs/replay/trace_lowerbound.json",
+        "verify_real_analogue.py"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.11,
+      "stdout_bytes": 208,
+      "stderr_bytes": 0
+    },
+    "py39_trace_metric_4_distinct": {
+      "tag": "py39_trace_metric_4_distinct",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/trace_opens.py",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/logs/replay/trace_metric_4_distinct.json",
+        "check_metric_power_cores.py",
+        "4",
+        "../nonmax/results/cegar_P4B11_state.json"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.07,
+      "stdout_bytes": 211,
+      "stderr_bytes": 0
+    },
+    "py39_trace_metric_4_coincident": {
+      "tag": "py39_trace_metric_4_coincident",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/trace_opens.py",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/logs/replay/trace_metric_4_coincident.json",
+        "check_metric_power_cores.py",
+        "4",
+        "../nonmax/results/cegar_P4B11_state.json",
+        "--allow-coincident"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.07,
+      "stdout_bytes": 204,
+      "stderr_bytes": 0
+    },
+    "py39_trace_metric_5_distinct": {
+      "tag": "py39_trace_metric_5_distinct",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/trace_opens.py",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/logs/replay/trace_metric_5_distinct.json",
+        "check_metric_power_cores.py",
+        "5",
+        "../nonmax/results/cegar_B8_state.json"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.27,
+      "stdout_bytes": 365,
+      "stderr_bytes": 0
+    },
+    "py39_trace_metric_5_coincident": {
+      "tag": "py39_trace_metric_5_coincident",
+      "cmd": [
+        "/usr/bin/python3",
+        "-B",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/trace_opens.py",
+        "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/attack/verify/C1/C1-replay-independent/logs/replay/trace_metric_5_coincident.json",
+        "check_metric_power_cores.py",
+        "5",
+        "../nonmax/results/cegar_B8_state.json",
+        "--allow-coincident"
+      ],
+      "cwd": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/followup",
+      "env_extra": {},
+      "returncode": 0,
+      "seconds": 0.28,
+      "stdout_bytes": 283,
+      "stderr_bytes": 0
+    }
+  }
+}

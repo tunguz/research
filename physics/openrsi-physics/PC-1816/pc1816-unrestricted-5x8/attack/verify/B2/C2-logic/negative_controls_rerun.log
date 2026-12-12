@@ -1,0 +1,16 @@
+unsat + valid proof                           expected True  got True  OK
+unsat + empty clause only                     expected False got False OK
+sat + bogus lemma                             expected False got False OK
+sat + proof of another formula                expected False got False OK
+unsat + proof with deletion                   expected True  got True  OK
+PHP(6,5) + CaDiCaL proof                      expected True  got True  OK
+PHP(6,5) + lemmas removed                     expected False got False OK
+PHP(6,5) + first 30% removed                  expected False got False OK
+main proof vs CNF without core images         expected False got False OK
+main proof vs CNF without last core           expected False got False OK
+main CNF + proof truncated to 80%             expected False got False OK
+main CNF + 5000 lines removed                 expected False got False OK
+main CNF + main proof                         expected True  got True  OK
+{"cases": 13, "as_expected": 13}
+TMPDIR=$PWD/tmp_controls  $S/drup_negative_controls.py  57.02s user 0.18s system 99% cpu 57.300 total
+exit=0

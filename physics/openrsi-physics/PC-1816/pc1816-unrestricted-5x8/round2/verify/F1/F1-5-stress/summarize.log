@@ -1,0 +1,367 @@
+{
+ "claim": "F1-5",
+ "label": "numerical (SDP decisions are floating point; enumeration and counting are exact combinatorics)",
+ "independent_enumeration": {
+  "config_matches_stdbasis_plus_diag(1,1,zeta^b)F": true,
+  "n_lines": 90,
+  "n_generators": 111,
+  "masks_equal_in_order_to_track": true,
+  "line_incidence_hist": {
+   "2/1": 21,
+   "2/2": 54,
+   "4/4": 12,
+   "7/7": 3
+  },
+  "n_closed_sets_total": 423807,
+  "group_order_monomial_36th_roots": 72,
+  "group_preserves_generator_masks": true,
+  "n_orbits": 6533,
+  "compare": {
+   "closed_600.npz": {
+    "n_reps": 6533,
+    "reps_closed_and_found": 6533,
+    "orbits_hit": 6533,
+    "max_reps_per_orbit": 1,
+    "reps_not_in_any_orbit": 0,
+    "sizes_match": true
+   }
+  },
+  "max_size": 2059
+ },
+ "reproduction": {
+  "n_track": 6533,
+  "n_repro": 6533,
+  "same_rep_set": true,
+  "n_records_track": 6533,
+  "n_records_repro": 6533,
+  "n_decision_differences": 0,
+  "differences": [],
+  "repro_counts": {
+   "(False, 'rank<3')": 307,
+   "(False, 'PrimalInfeasible')": 6005,
+   "(False, 'AlmostPrimalInfeasible')": 189,
+   "(True, '')": 25,
+   "(None, 'AlmostSolved')": 2,
+   "(None, 'InsufficientProgress')": 5
+  },
+  "repro_meeting_sizes": [
+   1080,
+   912,
+   796,
+   796,
+   771,
+   744,
+   744,
+   722,
+   720,
+   700,
+   699,
+   699,
+   686,
+   681,
+   670,
+   657,
+   651,
+   639,
+   639,
+   636,
+   635,
+   628,
+   628,
+   624,
+   621,
+   617,
+   610,
+   608,
+   608,
+   608,
+   603,
+   603
+  ],
+  "repro_max_size_meeting": 1080
+ },
+ "independent_distance_tests": {
+  "insufficient": {
+   "n_tested": 5,
+   "n_selected": 5,
+   "dW_min": 0.21125363661501262,
+   "dW_max": 0.3798025599081822,
+   "dI3_min": 0.23570226056654178,
+   "dI3_max": 0.35101612788315056,
+   "n_dW_below_1e-6": 0,
+   "statuses": {
+    "optimal": 5
+   },
+   "all_closed": true,
+   "per_set": [
+    [
+     700,
+     0.3798025599081822,
+     0.35101612788315056
+    ],
+    [
+     670,
+     0.34082991685211605,
+     0.3282439759448886
+    ],
+    [
+     635,
+     0.21125363661501262,
+     0.23570226056654178
+    ],
+    [
+     624,
+     0.28177605767495917,
+     0.2981423970001061
+    ],
+    [
+     610,
+     0.31406112964802047,
+     0.3140665241525771
+    ]
+   ]
+  },
+  "gt1080": {
+   "n_tested": 39,
+   "n_selected": 39,
+   "dW_min": 0.1407508745717299,
+   "dW_max": 0.49621836274328723,
+   "dI3_min": 0.1924500897298772,
+   "dI3_max": 0.39297024329711766,
+   "n_dW_below_1e-6": 0,
+   "statuses": {
+    "optimal": 39
+   },
+   "all_closed": true
+  },
+  "meets": {
+   "n_tested": 27,
+   "n_selected": 27,
+   "dW_min": 8.50873087988018e-12,
+   "dW_max": 1.6027262744516812e-09,
+   "dI3_min": 9.06108593368606e-16,
+   "dI3_max": 2.0857917089142113e-10,
+   "n_dW_below_1e-6": 27,
+   "statuses": {
+    "optimal": 27
+   },
+   "all_closed": true,
+   "span_dims": [
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "sizes": [
+    1080,
+    912,
+    796,
+    796,
+    771,
+    744,
+    744,
+    722,
+    720,
+    699,
+    699,
+    686,
+    681,
+    657,
+    651,
+    639,
+    639,
+    636,
+    628,
+    628,
+    621,
+    617,
+    608,
+    608,
+    608,
+    603,
+    603
+   ]
+  },
+  "almost_infeasible": {
+   "n_tested": 188,
+   "n_selected": 188,
+   "dW_min": 0.10724928316926374,
+   "dW_max": 0.4552658371644613,
+   "dI3_min": 0.16385808371519153,
+   "dI3_max": 0.37063963276175815,
+   "n_dW_below_1e-6": 0,
+   "statuses": {
+    "optimal": 188
+   },
+   "all_closed": true
+  },
+  "random_infeasible": {
+   "n_tested": 120,
+   "n_selected": 120,
+   "dW_min": 0.12687322411158092,
+   "dW_max": 0.5511529055827912,
+   "dI3_min": 0.18633899815261984,
+   "dI3_max": 0.423659273358077,
+   "n_dW_below_1e-6": 0,
+   "statuses": {
+    "optimal": 120
+   },
+   "all_closed": true
+  },
+  "gt1080_rank<3": {
+   "n_tested": 38,
+   "n_selected": 38,
+   "dW_min": 0.27051088481230784,
+   "dW_max": 0.7820295690015195,
+   "dI3_min": 0.3333333333333333,
+   "dI3_max": 0.471404520863306,
+   "n_dW_below_1e-6": 0,
+   "statuses": {
+    "optimal": 38
+   },
+   "all_closed": true,
+   "vec_ranks": {
+    "2": 31,
+    "1": 7
+   }
+  }
+ },
+ "point_sweep": {
+  "n_points": 42,
+  "points": [
+   "I3",
+   "d334",
+   "d334_G12=-(sqrt21-3)/20",
+   "d334_G12=(2sqrt3-3)/10",
+   "d434/11",
+   "wmap0",
+   "wmap10",
+   "wmap20",
+   "wmap30",
+   "wmap40",
+   "wmap50",
+   "wmap60",
+   "wmap70",
+   "wmap80",
+   "wmap90",
+   "wmap100",
+   "wmap110",
+   "wmap120",
+   "wmap130",
+   "wmap140",
+   "wmap150",
+   "wmap160",
+   "wmap170",
+   "wmap180",
+   "wmap190",
+   "wmap200",
+   "wmap210",
+   "wmap220",
+   "wmap230",
+   "wmap240",
+   "mid_d334",
+   "mid_d334_G12=-(sqrt21-3)/20",
+   "mid_d334_G12=(2sqrt3-3)/10",
+   "mid_d434/11",
+   "mid_wmap0",
+   "mid_wmap10",
+   "mid_wmap20",
+   "mid_wmap30",
+   "near5pct_d334",
+   "near5pct_d334_G12=-(sqrt21-3)/20",
+   "near5pct_d334_G12=(2sqrt3-3)/10",
+   "near5pct_d434/11"
+  ],
+  "n_sets": 6533,
+  "n_feasible_sets": 27,
+  "feasible_sizes": [
+   1080,
+   912,
+   796,
+   796,
+   771,
+   744,
+   744,
+   722,
+   720,
+   699,
+   699,
+   686,
+   681,
+   657,
+   651,
+   639,
+   639,
+   636,
+   628,
+   628,
+   621,
+   617,
+   608,
+   608,
+   608,
+   603,
+   603
+  ],
+  "feasible_not_at_I3": {},
+  "feasible_but_track_not_meeting": {
+   "4951": [
+    744,
+    "AlmostSolved"
+   ],
+   "4990": [
+    771,
+    "AlmostSolved"
+   ]
+  }
+ },
+ "generator_types": {
+  "n_sets_checked": 32,
+  "n_meeting_or_feasible_at_I": 27,
+  "all_meeting_sets_coordinate_plane_lines_only": false,
+  "all_meeting_sets_only_e_trine_inc4": false,
+  "meeting_sets": [
+   [
+    1080,
+    [
+     "e3[inc 2/1, zeros [0, 1]]",
+     "trine0[inc 7/7, zeros [2]]",
+     "trine1[inc 7/7, zeros [2]]",
+     "trine2[inc 7/7, zeros [2]]"
+    ]
+   ],
+   [
+    912,
+    [
+     "e3[inc 2/1, zeros [0, 1]]",
+     "inc4[inc 4/4, zeros [1]]",
+     "trine0[inc 7/7, zeros [2]]",
+     "trine1[inc 7/7, zeros [2]]",
+     "trine2[inc 7/7, zeros [2]]"
+    ]
+   ],
+   [
+

@@ -1,0 +1,23 @@
+{
+ "sha256_track_files_match_results_json": {
+  "proof/P4B11_coinc_B2.cnf.gz": true,
+  "proof/P4B11_coinc_B2.drat.gz": true,
+  "proof/P4B11_coinc_fresh.cnf.gz": true,
+  "proof/P4B11_coinc_fresh.drat.gz": true
+ },
+ "orbit_counts": {
+  "routeA_B2_images_mine": 250884,
+  "routeA_track_image_clauses": 250884,
+  "routeB_fresh_images_mine": 205308,
+  "routeB_track_image_clauses": 205308
+ },
+ "no_lex_run": "indep_encode.py --cores b2 without any symmetry breaking: stopped by me after ~16 min CPU without a result (time budget); NOT a result",
+ "my_routeA_proof": "CaDiCaL proof of my route-A CNF: 6,024,201 lines (310 MB gz); not checked (too large for the time budget); moved to scratchpad",
+ "rup_checker": "vrup.c, my own forward RUP checker (deletions ignored, no extension variables); validated on the track's P3B200 proof (conflict after lemma 3499, as the track reports) and on two corrupted proofs (both rejected)",
+ "my_routeB_proof": "CaDiCaL proof of my route-B CNF (2,922,267 lines) checked by my vrup: top-level conflict after lemma 1,337,512, 0 failures (vrup_myB.log)",
+ "track_proofs_with_my_checker": {
+  "routeA": "VERIFIED, conflict after lemma 880692, deletions ignored 1130545 (vrup_trackA.log, ~10 min)",
+  "routeB": "VERIFIED, conflict after lemma 636385, deletions ignored 817916 (vrup_trackB.log, ~4.3 min)"
+ },
+ "verdict": "not refuted; not overstated (claim is explicitly within the restricted coincident-ray steered-basis model)"
+}

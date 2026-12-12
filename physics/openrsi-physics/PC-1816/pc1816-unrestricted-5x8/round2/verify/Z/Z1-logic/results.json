@@ -1,0 +1,252 @@
+{
+ "claim_id": "Z1",
+ "verdict": {
+  "refuted": false,
+  "overstated": true,
+  "summary": "Main statement (>= 8 Bob settings at every state for eis21_24:Z6c_13_o6, hence no 7x6 game; >= 10 at I/3) is exact and independently re-verified. Secondary details are overstated: the 34 certified point entries are only 29 distinct exact marginals (I/3 appears twice as lmin and I/3, plus 4 duplicate pairs), and the stated eigenvalue range 0.278-0.361 is the eigenvalue triple of one raw (uncertified) boundary optimiser; the certified points span 0.2799-0.3630. W-membership of the points is numerical."
+ },
+ "checks": {
+  "track_verifier_rerun": {
+   "label": "exact",
+   "result": "pairsW_target OK (>=8 every state), pairsI_target OK (>=10 at I/3), pointsG_target OK (34 entries, min 10)",
+   "log": "rerun_verify_certs.log"
+  },
+  "independent_exact_checker": {
+   "label": "exact",
+   "script": "indep_check.py",
+   "log": "indep_check.log",
+   "pairW": {
+    "n_words": 8,
+    "pairs_checked": 28,
+    "all_ok": true,
+    "word_matrices_per_pair_min_max": [
+     4,
+     17
+    ]
+   },
+   "pairI": {
+    "n_words": 10,
+    "n_pairs_checked": 45,
+    "all_ok": true
+   },
+   "pointsG": {
+    "n_points_total": 35,
+    "n_certified": 34,
+    "all_ok": true,
+    "min_words": 10,
+    "eig_min": 0.2799074208013887,
+    "eig_max": 0.36298334067518706,
+    "skipped": [
+     "mid(lmin,dir3+)"
+    ]
+   },
+   "exact_build_vs_round1_float_cfg_worst_abs_cos_minus_1": 2.220446049250313e-16
+  },
+  "class161_maps_exact": {
+   "label": "exact",
+   "script": "class_maps_check.py",
+   "result": {
+    "eis21_24:Z6c_13_o6": true,
+    "eis21_24:Z6c_14_o6": true,
+    "eis21_24:Z6c_23_o6": true,
+    "eis21_24:Z6c_25_o6": true,
+    "eis21_24:Z6c_31_o6": true,
+    "eis21_24:Z6c_32_o6": true
+   },
+   "members_build_vs_round1_worst": {
+    "eis21_24:Z6c_14_o6": 2.220446049250313e-16,
+    "eis21_24:Z6c_23_o6": 2.220446049250313e-16,
+    "eis21_24:Z6c_25_o6": 2.220446049250313e-16,
+    "eis21_24:Z6c_31_o6": 2.220446049250313e-16,
+    "eis21_24:Z6c_32_o6": 2.220446049250313e-16
+   }
+  },
+  "pointsG_duplicates": {
+   "label": "exact (string equality of exact matrices)",
+   "n_certified_entries": 34,
+   "n_distinct": 29,
+   "duplicate_groups": [
+    [
+     "lmin",
+     "I/3"
+    ],
+    [
+     "dir4-",
+     "dir5-"
+    ],
+    [
+     "dir6-",
+     "dir7-"
+    ],
+    [
+     "mid(lmin,dir4-)",
+     "mid(lmin,dir5-)"
+    ],
+    [
+     "mid(lmin,dir6-)",
+     "mid(lmin,dir7-)"
+    ]
+   ]
+  },
+  "eigen_range": {
+   "certified_points_float_of_exact": [
+    0.2799074208013887,
+    0.36298334067518706
+   ],
+   "raw_wext_optimisers": [
+    0.27825505684005847,
+    0.36390034404805466
+   ],
+   "claimed": [
+    0.278,
+    0.361
+   ],
+   "note": "claimed range equals eigenvalues of raw dir7+ optimiser (0.2783, 0.3609, 0.3609), not the certified points"
+  },
+  "W_membership_spot_check": {
+   "label": "numerical (CVXPY+Clarabel, independent formulation: max s s.t. sum_a B_a Y_a B_a^dag = G, Y_a >= s I)",
+   "script": "wmember_spot.py",
+   "log": "wmember_spot.log",
+   "points": {
+    "dir1+": {
+     "n_words_feasible_s_ge_0": 2187,
+     "min_s_over_those": 1.2081737443589583e-06,
+     "words_with_s_slightly_negative": [],
+     "eig": [
+      0.3044342828790473,
+      0.3325823764457655,
+      0.36298334067518706
+     ]
+    },
+    "dir3+": {
+     "n_words_feasible_s_ge_0": 2187,
+     "min_s_over_those": 3.274230115576452e-05,
+     "words_with_s_slightly_negative": [],
+     "eig": [
+      0.28440166141845363,
+      0.3544535411039815,
+      0.3611447974775649
+     ]
+    },
+    "dir7+": {
+     "n_words_feasible_s_ge_0": 2185,
+     "min_s_over_those": 0.00027367706180200427,
+     "words_with_s_slightly_negative": [
+      [
+       [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+       ],
+       -6.300863624158365e-10
+      ],
+      [
+       [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0
+       ],
+       -4.0415454507950304e-10
+      ]
+     ],
+     "eig": [
+      0.2799074208013887,
+      0.3600462895993057,
+      0.3600462895993057
+     ]
+    },
+    "I/3": {
+     "n_words_feasible_s_ge_0": 2183,
+     "min_s_over_those": 0.004779660053156875,
+     "words_with_s_slightly_negative": [
+      [
+       [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+       ],
+       -4.816511075347369e-10
+      ],
+      [
+       [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0
+       ],
+       -3.4670791662941424e-10
+      ],
+      [
+       [
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+       ],
+       -1.5595053336057173e-09
+      ],
+      [
+       [
+        2,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0
+       ],
+       -1.4949298960041205e-10
+      ]
+     ],
+     "eig": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+     ]
+    }
+   },
+   "interpretation": "all 3^7 words excludable at I/3, dir1+, dir3+, dir7+ up to |s| <= 1.6e-9 (4 words at I/3 and 2 at dir7+ sit on the boundary of their single-word cone, s* = 0 to solver precision); so W is larger than {I/3} numerically"
+  },
+  "logic_audit": {
+   "label": "proof check",
+   "items": [
+    "pair cone generators enumerated correctly: lines conj(a x b) for non-parallel a in w1, b in w2 and planes a^perp for parallel (common) rays; both verifiers do this over all 49 ray pairs",
+    "pairW lemma: G>=0, G!=0, all w_j excludable => tr(H_j G) >= 0; joint exclusion => tr(H G) >= 0; -(H+sum H_j) PD => contradiction. Valid for singular G and mixed states (G = transpose(rho_A) in all cases; Bob dimension irrelevant)",
+    "every perfect game at G needs every word excluded, so G in W and the 8 words are pairwise incompatible => >= 8 settings",
+    "normalisation: cones are homogeneous; trace 1 points / tr H < 0 at I are scale-free; no trace-1 vs trace-3 issue",
+    "steered convention: stored vectors used as steered rays in both round one and the certificates; bound invariant under complex conjugation and monomial unitaries anyway",
+    "verify_certs.py zip(words, H) truncation loophole checked: every pair has len(words) == len(H)"
+   ]
+  }
+ },
+ "files": [
+  "rerun_verify_certs.log",
+  "indep_check.py",
+  "indep_check.log",
+  "indep_check.json",
+  "class_maps_check.py",
+  "class_maps_check.json",
+  "members_vs_round1.json",
+  "wmember_spot.py",
+  "wmember_spot.log",
+  "wmember_spot.json"
+ ]
+}

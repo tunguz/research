@@ -1,0 +1,70 @@
+{
+ "part1": {
+  "pure_negative_edge_clauses": 693,
+  "distinct_clause_edge_sets": 693,
+  "witnesses": {
+   "R1": 621,
+   "R2": 36,
+   "R3": 36
+  },
+  "witnesses_present_verbatim_as_clauses": {
+   "R1": 621,
+   "R2": 36,
+   "R3": 36
+  },
+  "unsound_clauses": 0,
+  "uncovered_witnesses": 0,
+  "examples_unsound": [],
+  "examples_uncovered": [],
+  "graph_only_clauses_with_positive_literals": 0
+ },
+ "part2": {
+  "pairs": 3001,
+  "agree": 3001,
+  "disagree": 0,
+  "cnf_accept": 1217,
+  "cnf_reject": 1784,
+  "reasons": {
+   "uncovered word": 655,
+   "group needs edge": 852,
+   "R1": 234,
+   "ok": 1217,
+   "more than B groups": 42,
+   "R2": 1
+  },
+  "by_source": {
+   "greedy": {
+    "pairs": 101,
+    "accept": 5
+   },
+   "greedy_mut": {
+    "pairs": 303,
+    "accept": 2
+   },
+   "greedy_trunc": {
+    "pairs": 97,
+    "accept": 0
+   },
+   "sat": {
+    "pairs": 500,
+    "accept": 500
+   },
+   "sat_mut": {
+    "pairs": 2000,
+    "accept": 710
+   }
+  },
+  "uncovered_hist_rejects": {
+   ">3": 406,
+   "1": 114,
+   "2": 82,
+   "3": 53
+  },
+  "with_T3": 2762,
+  "accept_with_T3": 1214,
+  "accept_exactly_B_groups": 165,
+  "semantic_pair_disagree": 0,
+  "seconds": 1.5
+ },
+ "part2_disagreements": []
+}

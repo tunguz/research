@@ -1,0 +1,13 @@
+# A single clique for every viable marginal
+
+On the positive phase sheet, let $t=(9/25,11/50,8/25,1/32)$. For every parameter vector $s$ with $|s_j-t_j|\leq 1/3000$ for all four coordinates, covering every Alice word requires at least eight Bob settings. The same eight words work throughout this closed box and for every viable shared marginal. Their zero-based lexicographic ternary IDs, with the coordinate basis first, are **166, 325, 718, 353, 137, 700, 369, 441**. [Integer certificate](certificate.json.gz)
+
+A word chooses one ray in each of the six Alice bases. Any Bob measurement covering the word decomposes the trace-one marginal $G$ into positive operators, each supported on a perpendicular plane of a chosen ray. The certificate supplies 145 Hermitian forms. For each form $C$, it specifies a word whose six perpendicular planes all have positive-definite compression of $C$. Covering that word implies $\operatorname{tr}(CG)\geq 0$.
+
+For each of the 28 pairs of target words, the certificate gives a form $H=-\sum_i n_i C_i$ with positive integer multipliers. A measurement covering the pair can only use directions in a chosen plane common to both words, or directions perpendicular to one chosen ray from each word. The verifier checks strict positivity of $H$ on every common plane and mixed intersection. For a mixed intersection, it checks the conjugate cross product of the two rays or an entire containing plane. A measurement serving the pair would give $\operatorname{tr}(HG)>0$ because the marginal has trace one. The single-word inequalities give $\operatorname{tr}(HG)\leq0$. Consequently each of the eight words needs a different Bob setting.
+
+Candidate words came from the fixed-$I/3$ graph. The search fitted mixtures of single-word cuts at the sixteen corners of the new parameter box. The verifier checks the frozen integers with outward-rounded rational enclosures. It applies the round-fourteen interpolation estimates to certify plane and line positivity between the corners. The proof covers arbitrary complex trace-one marginals, including rank-deficient ones. [Geometry and derivative estimates](../../round14/obstructions/PROOF.md)
+
+The entire parameter box lay in the archived round-fourteen residual. Its normalized volume on the two signed sheets is $(2/3000)^4 / [2(5/12)(1/3)(5/12)] = 1/585937500000$. The replay checks each incident cell in the depth-28 residual and verifies disjointness from the previously recorded local boxes. [Archived residual specification](../../round14/residual_witness/verify.py)
+
+From this directory, run `python3 -B verify_clique.py` to replay the proof with the Python standard library. [Verifier](verify_clique.py)

@@ -1,0 +1,173 @@
+{
+  "kind": "round9_nonmax_lattice_summary",
+  "twisted_controls_cert": {
+    "file": "cert_twisted_controls_r9.json",
+    "bytes": 6354,
+    "sha256": "a94b806ba0deee8d5f1f425f608df478e6a73d70a5b5743678b2be30b8938c72",
+    "witnesses": [
+      {
+        "name": "diag_4_3_2_z51111_90",
+        "tr_G2": "29/81",
+        "z_counts": [
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "killed": 90,
+        "total_words": 243
+      },
+      {
+        "name": "nondiag_M5_12_z51111_90",
+        "tr_G2": "5/13",
+        "z_counts": [
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "killed": 90,
+        "total_words": 243
+      },
+      {
+        "name": "diag_4_3_2_z51133_137_bonus",
+        "tr_G2": "29/81",
+        "z_counts": [
+          5,
+          1,
+          1,
+          3,
+          3
+        ],
+        "killed": 137,
+        "total_words": 243
+      }
+    ]
+  },
+  "gauss2_nonmax_cert": {
+    "file": "cert_gauss2_nonmax_r9.json.gz",
+    "gz_bytes": 104349,
+    "sha256": "3a29f5276856af5d5d9ff8a81d9e6b986afe84bf2c87b88ec15745e609bd02b9",
+    "nonmax_missing_I3": [
+      {
+        "label": "g2_near5_ext_m10",
+        "m": 10,
+        "k_excluded": 4,
+        "nr": 21,
+        "nl": 85,
+        "nw_min_raysets": 463,
+        "tr_H_I": -1,
+        "G_rat": "diag(5,8,7)/20",
+        "refutation_mode": "5-clique",
+        "pairs_verified": 10,
+        "distinct_dual_M": 10,
+        "cuts": 506
+      },
+      {
+        "label": "g2_near5_ext_m11",
+        "m": 11,
+        "k_excluded": 4,
+        "nr": 23,
+        "nl": 107,
+        "nw_min_raysets": 731,
+        "tr_H_I": -1,
+        "G_rat": "diag(5,8,7)/20",
+        "refutation_mode": "split_5-clique(G00_1_4)",
+        "pairs_verified": 20,
+        "distinct_dual_M": 20,
+        "cuts": 531
+      }
+    ],
+    "empty_W": [
+      {
+        "label": "g2_empty_m5",
+        "m": 5,
+        "nr": 11,
+        "cuts": 24,
+        "distinct_dual_M": 1
+      },
+      {
+        "label": "g2_axis_m8_empty",
+        "m": 8,
+        "nr": 19,
+        "cuts": 37,
+        "distinct_dual_M": 1
+      }
+    ]
+  },
+  "receipts": {
+    "phase1": {
+      "total_configs": 333,
+      "comp_true": 295,
+      "comp_false": 38,
+      "by_lib_W_status": {
+        "gauss2:W_empty": 113,
+        "gauss2:W_nonempty_at_I3": 48,
+        "gauss2:W_nonempty_missing_I3": 2,
+        "u12:W_empty": 19,
+        "u12:W_nonempty_at_I3": 142,
+        "u12:W_nonempty_missing_I3": 9
+      },
+      "nonmax_points_tested": 518,
+      "alarms": 0
+    },
+    "phase2": {
+      "pairs": 60,
+      "twisted_bases": 4170,
+      "max_single_bob_kill_m5": 223,
+      "m4_tested": 5423,
+      "m4_viable": 0,
+      "m5_to_11_tested": 1831,
+      "m5_to_11_viable": 2,
+      "alarms_44": 0,
+      "alarms_48_real": 0
+    },
+    "phase2c": {
+      "pairs": 60,
+      "m4_tested": 5347,
+      "m4_viable": 0,
+      "m5_to_11_tested": 5589,
+      "m5_to_11_viable": 259,
+      "m5_to_11_missing_I3_viable": 79,
+      "viable_by_m": {
+        "5": 0,
+        "6": 0,
+        "7": 1,
+        "8": 14,
+        "9": 59,
+        "10": 87,
+        "11": 98
+      },
+      "missing_I3_by_m": {
+        "5": 0,
+        "6": 0,
+        "7": 1,
+        "8": 8,
+        "9": 24,
+        "10": 26,
+        "11": 20
+      },
+      "raw_comp_false_alarms_44": 54,
+      "raw_comp_false_alarms_48_real": 55,
+      "raw_unique_alarms_escalated": 58,
+      "alarm_resolution_status_48r": {
+        "excluded_4part": 23,
+        "excluded_4part_div": 1,
+        "excluded_5part": 2,
+        "excluded_clique": 1,
+        "excluded_clique_strat": 1,
+        "infeasible_at_G_on_diverse_word": 1,
+        "infeasible_at_G_on_exact_small_rayset": 7,
+        "infeasible_at_G_on_hard_word": 18,
+        "infeasible_at_G_on_random_word": 3,
+        "infeasible_at_G_on_stratified_word": 1
+      },
+      "final_unresolved_alarms_44": 0,
+      "final_unresolved_alarms_48_real": 0
+    }
+  },
+  "total_certs_bytes": 110703,
+  "neg_ctrls_passed": 36
+}

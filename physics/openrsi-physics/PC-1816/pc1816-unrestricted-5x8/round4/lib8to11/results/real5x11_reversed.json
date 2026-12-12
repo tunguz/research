@@ -1,0 +1,293 @@
+{
+  "n_rays": 37,
+  "n_lines": 241,
+  "total_min_raysets": 46656,
+  "sub_nw": 500,
+  "at_I": {
+    "status": "complete",
+    "lp_restricted": 5.0,
+    "best_lb": 5.0,
+    "complete": true,
+    "iters": 45,
+    "nsolve": 16011,
+    "time": 3.25,
+    "best_mu": {
+      "sum": 5.0,
+      "U": 1.0,
+      "lb": 5.0,
+      "supp": [
+        [
+          148,
+          1.0
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          304,
+          1.0
+        ],
+        [
+          424,
+          1.0
+        ],
+        [
+          484,
+          1.0
+        ]
+      ]
+    },
+    "n_seeds": 70,
+    "n_seeds_feasible": 70
+  },
+  "best_mu_words": [
+    {
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        7
+      ],
+      "w": 1.0
+    },
+    {
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        3
+      ],
+      "w": 1.0
+    },
+    {
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "w": 1.0
+    },
+    {
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "w": 1.0
+    },
+    {
+      "word": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      "w": 1.0
+    }
+  ],
+  "W_real_supports": {
+    "G00_max": 0.36,
+    "G00_min": 0.28,
+    "G11_max": 0.36,
+    "G11_min": 0.28,
+    "G22_max": 0.36,
+    "G22_min": 0.28,
+    "ReG01_max": 0.044516,
+    "ReG01_min": -0.044516,
+    "ReG02_max": 0.044431,
+    "ReG02_min": -0.044431,
+    "ReG12_max": 0.044431,
+    "ReG12_min": -0.044431
+  },
+  "W_active_count": 339,
+  "state_samples": [
+    {
+      "name": "G00_max_a1.0",
+      "in_W": true,
+      "eig": [
+        0.36,
+        0.33509,
+        0.30491
+      ],
+      "G_diag": [
+        0.36,
+        0.33509,
+        0.30491
+      ],
+      "G_off": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "n_seeds_feasible": 62,
+      "best_lb": 4.081967,
+      "lp_restricted": 5.928571,
+      "status": "stopped_lb",
+      "iters": 33,
+      "t": 5.148
+    },
+    {
+      "name": "G00_max_a0.5",
+      "in_W": true,
+      "eig": [
+        0.34667,
+        0.33421,
+        0.31912
+      ],
+      "G_diag": [
+        0.34667,
+        0.33421,
+        0.31912
+      ],
+      "G_off": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "n_seeds_feasible": 68,
+      "best_lb": 3.625,
+      "lp_restricted": 5.8,
+      "status": "incomplete",
+      "iters": 16,
+      "t": 0.351
+    },
+    {
+      "name": "G00_min_a1.0",
+      "in_W": true,
+      "eig": [
+        0.36,
+        0.36,
+        0.28
+      ],
+      "G_diag": [
+        0.28,
+        0.36,
+        0.36
+      ],
+      "G_off": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "n_seeds_feasible": 11,
+      "best_lb": 4.666667,
+      "lp_restricted": 14.0,
+      "status": "stopped_lb",
+      "iters": 8,
+      "t": 16.2
+    },
+    {
+      "name": "G00_min_a0.5",
+      "in_W": true,
+      "eig": [
+        0.34667,
+        0.34667,
+        0.30667
+      ],
+      "G_diag": [
+        0.30667,
+        0.34667,
+        0.34667
+      ],
+      "G_off": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "n_seeds_feasible": 11,
+      "best_lb": 6.0,
+      "lp_restricted": 12.0,
+      "status": "stopped_lb",
+      "iters": 13,
+      "t": 15.241
+    },
+    {
+      "name": "G11_max_a1.0",
+      "in_W": true,
+      "eig": [
+        0.36,
+        0.34677,
+        0.29323
+      ],
+      "G_diag": [
+        0.29323,
+        0.36,
+        0.34677
+      ],
+      "G_off": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "n_seeds_feasible": 11,
+      "best_lb": 4.333333,
+      "lp_restricted": 13.0,
+      "status": "stopped_lb",
+      "iters": 7,
+      "t": 16.075
+    },
+    {
+      "name": "G11_max_a0.5",
+      "in_W": true,
+      "eig": [
+        0.34667,
+        0.34005,
+        0.31328
+      ],
+      "G_diag": [
+        0.31328,
+        0.34667,
+        0.34005
+      ],
+      "G_off": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "n_seeds_feasible": 12,
+      "best_lb": 4.333333,
+      "lp_restricted": 13.0,
+      "status": "stopped_lb",
+      "iters": 7,
+      "t": 8.993
+    }
+  ]
+}

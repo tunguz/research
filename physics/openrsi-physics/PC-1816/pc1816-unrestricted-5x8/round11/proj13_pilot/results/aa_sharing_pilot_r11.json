@@ -1,0 +1,2541 @@
+{
+  "schema": "pc1816_r11_aa_sharing_pilot_v1",
+  "seed": 2026120912,
+  "cap_s": 15.0,
+  "summary_by_shape": {
+    "5x8": {
+      "n_tested": 30,
+      "status_counts": {
+        "UNSAT_pure_SAT": 29,
+        "TIMEOUT": 1
+      },
+      "timeout_frac": 0.0333,
+      "mean_wall_s": 0.66,
+      "mean_conflicts": 26586.9
+    },
+    "6x7": {
+      "n_tested": 30,
+      "status_counts": {
+        "TIMEOUT": 2,
+        "UNSAT_pure_SAT": 28
+      },
+      "timeout_frac": 0.0667,
+      "mean_wall_s": 1.04,
+      "mean_conflicts": 38336.4
+    }
+  },
+  "lrat_boundary_proofs_saved": 12,
+  "lrat_bundle_bytes": 146971,
+  "survivor_alerts": [],
+  "records": [
+    {
+      "pilot_id": 0,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 1,
+      "k_AA": 1,
+      "R_A": 14,
+      "d": 3,
+      "I_set": [
+        0,
+        2,
+        3
+      ],
+      "non_cols": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          5
+        ],
+        [
+          0
+        ],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 1.97,
+      "conflicts": 136041,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 1,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 1,
+      "k_AA": 1,
+      "R_A": 14,
+      "d": 2,
+      "I_set": [
+        2,
+        3
+      ],
+      "non_cols": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "TIMEOUT",
+      "wall_s": 15.016,
+      "conflicts": 492075,
+      "models": 2092,
+      "b_co": 2089,
+      "b_lp": 3,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 2,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 2,
+      "k_AA": 2,
+      "R_A": 13,
+      "d": 4,
+      "I_set": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "non_cols": [
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.022,
+      "conflicts": 1325,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 3,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 2,
+      "k_AA": 2,
+      "R_A": 13,
+      "d": 3,
+      "I_set": [
+        1,
+        3,
+        4
+      ],
+      "non_cols": [
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.01,
+      "conflicts": 181,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 4,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 3,
+      "k_AA": 2,
+      "R_A": 13,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.012,
+      "conflicts": 660,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 5,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 3,
+      "k_AA": 2,
+      "R_A": 13,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 2.469,
+      "conflicts": 161796,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 6,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 4,
+      "k_AA": 2,
+      "R_A": 13,
+      "d": 1,
+      "I_set": [
+        3
+      ],
+      "non_cols": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [],
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.027,
+      "conflicts": 1884,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 7,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 4,
+      "k_AA": 2,
+      "R_A": 13,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.017,
+      "conflicts": 904,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 8,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 5,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 3,
+      "I_set": [
+        1,
+        2,
+        4
+      ],
+      "non_cols": [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          1
+        ],
+        [
+          5
+        ],
+        []
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.009,
+      "conflicts": 270,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 9,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 5,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 4,
+      "I_set": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "non_cols": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.007,
+      "conflicts": 363,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 10,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 6,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.023,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 11,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 6,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.007,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 12,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 7,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 3,
+      "I_set": [
+        0,
+        1,
+        3
+      ],
+      "non_cols": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.007,
+      "conflicts": 3,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 13,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 7,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 4,
+      "I_set": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "non_cols": [
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.007,
+      "conflicts": 233,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 14,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 8,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.008,
+      "conflicts": 195,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 15,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 9,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 2,
+      "I_set": [
+        0,
+        2
+      ],
+      "non_cols": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          0
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.007,
+      "conflicts": 262,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 16,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 9,
+      "k_AA": 3,
+      "R_A": 12,
+      "d": 1,
+      "I_set": [
+        2
+      ],
+      "non_cols": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        []
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.008,
+      "conflicts": 338,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 17,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 11,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 1,
+      "I_set": [
+        2
+      ],
+      "non_cols": [
+        [
+          5,
+          6
+        ],
+        [
+          0
+        ],
+        [],
+        [
+          4
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.007,
+      "conflicts": 153,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 18,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 11,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 4,
+      "I_set": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "non_cols": [
+        [
+          1,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.005,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 19,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 12,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 2,
+      "I_set": [
+        3,
+        4
+      ],
+      "non_cols": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [],
+        [
+          5
+        ],
+        [
+          1
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.006,
+      "conflicts": 207,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 20,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 12,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 3,
+      "I_set": [
+        0,
+        3,
+        4
+      ],
+      "non_cols": [
+        [
+          3,
+          4,
+          5
+        ],
+        [],
+        [
+          3
+        ],
+        [],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.005,
+      "conflicts": 134,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 21,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 13,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.006,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 22,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 13,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 2,
+      "I_set": [
+        1,
+        3
+      ],
+      "non_cols": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          1
+        ],
+        [
+          7
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.006,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 23,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 14,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 1,
+      "I_set": [
+        3
+      ],
+      "non_cols": [
+        [
+          5,
+          6
+        ],
+        [
+          1
+        ],
+        [],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.006,
+      "conflicts": 131,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 24,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 14,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 2,
+      "I_set": [
+        1,
+        3
+      ],
+      "non_cols": [
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.005,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 25,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 15,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.006,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 26,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 15,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 2,
+      "I_set": [
+        0,
+        4
+      ],
+      "non_cols": [
+        [
+          3,
+          7
+        ],
+        [
+          6
+        ],
+        [
+          3
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.005,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 27,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 17,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 3,
+      "I_set": [
+        0,
+        1,
+        2
+      ],
+      "non_cols": [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [],
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.006,
+      "conflicts": 66,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 28,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 17,
+      "k_AA": 4,
+      "R_A": 11,
+      "d": 1,
+      "I_set": [
+        1
+      ],
+      "non_cols": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.006,
+      "conflicts": 386,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 29,
+      "shape": "5x8",
+      "m": 5,
+      "n": 8,
+      "ha_idx": 19,
+      "k_AA": 5,
+      "R_A": 10,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          0,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          8
+        ],
+        [],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.004,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 30,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 1,
+      "k_AA": 1,
+      "R_A": 17,
+      "d": 2,
+      "I_set": [
+        2,
+        3
+      ],
+      "non_cols": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4
+        ]
+      ],
+      "status": "TIMEOUT",
+      "wall_s": 15.396,
+      "conflicts": 461542,
+      "models": 732,
+      "b_co": 730,
+      "b_lp": 2,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 31,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 2,
+      "k_AA": 2,
+      "R_A": 16,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.021,
+      "conflicts": 2,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 32,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 4,
+      "k_AA": 2,
+      "R_A": 16,
+      "d": 1,
+      "I_set": [
+        3
+      ],
+      "non_cols": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [],
+        []
+      ],
+      "status": "TIMEOUT",
+      "wall_s": 15.071,
+      "conflicts": 671151,
+      "models": 171,
+      "b_co": 168,
+      "b_lp": 3,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 33,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 5,
+      "k_AA": 3,
+      "R_A": 15,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          5,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.02,
+      "conflicts": 422,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 34,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 7,
+      "k_AA": 3,
+      "R_A": 15,
+      "d": 1,
+      "I_set": [
+        1
+      ],
+      "non_cols": [
+        [
+          0,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          7,
+          8
+        ],
+        [
+          0
+        ],
+        [
+          8
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.042,
+      "conflicts": 1367,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 35,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 8,
+      "k_AA": 3,
+      "R_A": 15,
+      "d": 2,
+      "I_set": [
+        2,
+        3
+      ],
+      "non_cols": [
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          6,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          6
+        ],
+        []
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.22,
+      "conflicts": 12019,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 36,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 10,
+      "k_AA": 3,
+      "R_A": 15,
+      "d": 3,
+      "I_set": [
+        0,
+        2,
+        5
+      ],
+      "non_cols": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.02,
+      "conflicts": 311,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 37,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 11,
+      "k_AA": 3,
+      "R_A": 15,
+      "d": 5,
+      "I_set": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "non_cols": [
+        [
+          0,
+          5
+        ],
+        [
+          1
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.015,
+      "conflicts": 107,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 38,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 13,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 2,
+      "I_set": [
+        1,
+        4
+      ],
+      "non_cols": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.016,
+      "conflicts": 222,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 39,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 14,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 1,
+      "I_set": [
+        5
+      ],
+      "non_cols": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          7
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.017,
+      "conflicts": 589,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 40,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 16,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          7,
+          9
+        ],
+        [],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          7
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.015,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 41,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 17,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 2,
+      "I_set": [
+        1,
+        5
+      ],
+      "non_cols": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.014,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 42,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 19,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 5,
+      "I_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "non_cols": [
+        [
+          2,
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.014,
+      "conflicts": 32,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 43,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 20,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 2,
+      "I_set": [
+        0,
+        3
+      ],
+      "non_cols": [
+        [
+          3,
+          7,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [],
+        [
+          4
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.014,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 44,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 22,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 1,
+      "I_set": [
+        2
+      ],
+      "non_cols": [
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4
+        ],
+        [],
+        [
+          1
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.016,
+      "conflicts": 408,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 45,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 24,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 2,
+      "I_set": [
+        1,
+        5
+      ],
+      "non_cols": [
+        [
+          1,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.03,
+      "conflicts": 735,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 46,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 25,
+      "k_AA": 4,
+      "R_A": 14,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          0,
+          5
+        ],
+        [
+          7
+        ],
+        [
+          6
+        ],
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.016,
+      "conflicts": 282,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 47,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 28,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [],
+        [
+          1
+        ],
+        [
+          7
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.015,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 48,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 29,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 2,
+      "I_set": [
+        1,
+        4
+      ],
+      "non_cols": [
+        [
+          1,
+          9
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          0
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.013,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 49,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 31,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 1,
+      "I_set": [
+        0
+      ],
+      "non_cols": [
+        [
+          1,
+          8
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.014,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 50,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 32,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 1,
+      "I_set": [
+        1
+      ],
+      "non_cols": [
+        [
+          4,
+          7,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.012,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 51,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 34,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 3,
+      "I_set": [
+        0,
+        1,
+        5
+      ],
+      "non_cols": [
+        [
+          1,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        []
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.012,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 52,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 35,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 1,
+      "I_set": [
+        4
+      ],
+      "non_cols": [
+        [
+          0,
+          10
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ],
+        []
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.014,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 53,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 37,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 2,
+      "I_set": [
+        0,
+        2
+      ],
+      "non_cols": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8,
+          9
+        ],
+        [
+          5
+        ],
+        [
+          9
+        ],
+        [
+          8
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.012,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 54,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 38,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 3,
+      "I_set": [
+        0,
+        1,
+        2
+      ],
+      "non_cols": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.014,
+      "conflicts": 166,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 55,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 40,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 4,
+      "I_set": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "non_cols": [
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.014,
+      "conflicts": 43,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 56,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 41,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 2,
+      "I_set": [
+        0,
+        4
+      ],
+      "non_cols": [
+        [
+          8,
+          9
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          9
+        ],
+        [
+          3
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.03,
+      "conflicts": 37,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 57,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 43,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 3,
+      "I_set": [
+        0,
+        1,
+        5
+      ],
+      "non_cols": [
+        [
+          0,
+          8
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.012,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 58,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 45,
+      "k_AA": 5,
+      "R_A": 13,
+      "d": 0,
+      "I_set": [],
+      "non_cols": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          4
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.017,
+      "conflicts": 658,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    },
+    {
+      "pilot_id": 59,
+      "shape": "6x7",
+      "m": 6,
+      "n": 7,
+      "ha_idx": 48,
+      "k_AA": 6,
+      "R_A": 12,
+      "d": 1,
+      "I_set": [
+        1
+      ],
+      "non_cols": [
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          4
+        ],
+        [
+          0
+        ],
+        [
+          9
+        ]
+      ],
+      "status": "UNSAT_pure_SAT",
+      "wall_s": 0.013,
+      "conflicts": 0,
+      "models": 0,
+      "b_co": 0,
+      "b_lp": 0,
+      "b_sdp": 0
+    }
+  ],
+  "elapsed_s": 31.8
+}

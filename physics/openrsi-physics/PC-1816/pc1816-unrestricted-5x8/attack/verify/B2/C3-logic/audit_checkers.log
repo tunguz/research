@@ -1,0 +1,298 @@
+{
+ "pairing_all_consistent": true,
+ "distinct_cores": true,
+ "rule_counts": {
+  "setting": 220,
+  "edge": 225,
+  "perp": 118,
+  "transfer": 132,
+  "chain": 9,
+  "eigen": 6
+ },
+ "contradiction_counts": {
+  "self_orthogonal": 5,
+  "positivity": 20
+ },
+ "perp_indep_kinds": {
+  "rel": 118
+ },
+ "methods": [
+  "combinatorial"
+ ],
+ "distinct_rays_flags": [
+  false
+ ],
+ "assumptions": [
+  "{\"distinct_rays\": false, \"schmidt_rank\": 3}"
+ ],
+ "mutations_600": {
+  "accepted_total": 0,
+  "exception_classes": {
+   "B1": {
+    "Fail": 600
+   },
+   "B2": {
+    "Bad": 600
+   }
+  },
+  "non_principled_rejections": {
+   "B1": [],
+   "B2": []
+  }
+ },
+ "targeted_summary": {
+  "transfer_sign_flip": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "prop_swap_without_negating_k": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "prop_swap_and_negate_k (equivalent fact)": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "either"
+  },
+  "perp_indep_wrong_pair": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "perp_indep_distinct_rays": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "perp_j_shift": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "perp_pair_degenerate": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "perp_indep_forward_reference": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "cert_edges_plus_one": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "cert_edges_minus_one": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "cert_edges_plus_one_and_no_source": {
+   "n": 25,
+   "B1_accepted": 25,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "cert_edges_plus_one_and_other_tag": {
+   "n": 25,
+   "B1_accepted": 25,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "source_core_index_points_to_other_core": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 25,
+   "expect": "rejected"
+  },
+  "assumption_distinct_rays_true": {
+   "n": 25,
+   "B1_accepted": 25,
+   "B2_accepted": 0,
+   "expect": "either"
+  },
+  "self_orth_on_nonself_rel": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "setting_fact_across_settings": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "edge_fact_m1": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "premise_self_reference": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "transfer_prop_premise_is_REL": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "method_algebraic": {
+   "n": 25,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  },
+  "P_changed_to_5": {
+   "n": 25,
+   "B1_accepted": 25,
+   "B2_accepted": 0,
+   "expect": "either"
+  },
+  "eigen_conclusion_k2": {
+   "n": 6,
+   "B1_accepted": 0,
+   "B2_accepted": 0,
+   "expect": "rejected"
+  }
+ },
+ "targeted_unexpected": [
+  {
+   "name": "cert_edges_plus_one_and_no_source",
+   "core": 0,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "cert_edges_plus_one_and_other_tag",
+   "core": 0,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "source_core_index_points_to_other_core",
+   "core": 0,
+   "expect": "rejected",
+   "B1": "rejected",
+   "B1_why": "edges differ from saved core B2[1]",
+   "B2": "accepted",
+   "B2_why": null,
+   "ok": false
+  },
+  {
+   "name": "cert_edges_plus_one_and_no_source",
+   "core": 1,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "cert_edges_plus_one_and_other_tag",
+   "core": 1,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "source_core_index_points_to_other_core",
+   "core": 1,
+   "expect": "rejected",
+   "B1": "rejected",
+   "B1_why": "edges differ from saved core B2[2]",
+   "B2": "accepted",
+   "B2_why": null,
+   "ok": false
+  },
+  {
+   "name": "cert_edges_plus_one_and_no_source",
+   "core": 2,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "cert_edges_plus_one_and_other_tag",
+   "core": 2,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "source_core_index_points_to_other_core",
+   "core": 2,
+   "expect": "rejected",
+   "B1": "rejected",
+   "B1_why": "edges differ from saved core B2[3]",
+   "B2": "accepted",
+   "B2_why": null,
+   "ok": false
+  },
+  {
+   "name": "cert_edges_plus_one_and_no_source",
+   "core": 3,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "cert_edges_plus_one_and_other_tag",
+   "core": 3,
+   "expect": "rejected",
+   "B1": "accepted",
+   "B1_why": null,
+   "B2": "rejected",
+   "B2_why": "certificate edges differ from the blocked core",
+   "ok": false
+  },
+  {
+   "name": "source_core_index_points_to_other_core",
+   "core": 3,
+   "expect": "rejected",
+   "B1": "rejected",
+   "B1_why": "edges differ from saved core B2[4]",
+   "B2": "accepted",
+   "B2_why": null,
+   "ok": 
+positive control: True True
+pairing consistent: True

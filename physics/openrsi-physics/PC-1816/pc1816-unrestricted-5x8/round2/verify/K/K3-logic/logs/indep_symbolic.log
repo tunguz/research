@@ -1,0 +1,23 @@
+OK S1_Ep_resolves | E' resolves diag(s,s,s3)
+raw overlaps [cos(psi/2)**2, s*sin(psi/2)**2/(s + s3), s*sin(psi/2)**2/(s + s3)]
+OK S2_pdF_equals_asymF_at_Delta0 | theta_pdF = theta_asymF = (s+s3)/(2s+s3) at s1=s2
+OK S2_row1_overlap | row1 r = (1+n_z)/2 (direct)
+OK S2_row23_overlap | rows 2,3 r = s(1-n_z)/(2(s+s3)) (direct)
+OK S2_monotone | r1 increasing, r23 decreasing in n_z
+OK S2_top | top = s3/(2s+s3)
+OK S2_bot | bot = -s3(3s+2s3)/(s(2s+s3))
+OK S2_measure | measure (top-bot)/2 = s3/s = (s1-s2+s3)/s1 at s1=s2
+OK S2_band_inside_condition | bot+1 >= 0  <=>  x^2 + x - 1 <= 0, x = s3/s <= (sqrt5-1)/2 = 0.618 (holds for x <= 1/k, k >= 2)
+OK S2_truncation_beyond_golden | for s3/s = 0.9 (> 0.618) E' bad set is truncated and has measure (top+1)/2 < s3/s (E' not extremal there)
+OK S3_bloch_u | c(u), c(-u) have Bloch vectors +u, -u
+OK S3_sym_resolves | symmetric E' (4 rows, q split equally) resolves diag(s,s,s3)
+OK S3_sym_overlaps | rows: r = s(1 +- n.u)/(2s+s3) (direct)
+OK S3_bad_asymF | asymF bad set = {|n.u| <= s3/s}
+OK S3_bad_half | threshold-1/2 bad set = {|n.u| <= s3/(2s)}
+OK S3_zone_area | area{|n.u| <= x} = 4 pi x -> sphere measure x; asymF: s3/s = bound (extremal for every s3 <= s)
+OK S4_worst_point_exact | n* = equator at azimuth pi/2+pi/(2k): min_j |n*.u_j| = sin(pi/(2k)), k=1..24
+OK S5_E_resolves | E resolves diag(s1,s2,s3)
+OK S5_E_overlaps | E rows: r = s1(1+n_z)/(2(s1+s3)), (1-n_z)/2
+OK S5_E_bad_H | E bad set in H at 1/2 = {0 <= n_z <= s3/s1}, measure s3/s1 (= symH bound)
+OK S5_symE_measure_H | symmetric E at s1=s2: zone {|n.u| <= s3/(2s)} with u horizontal is z-reflection symmetric, hemisphere measure = sphere measure = s3/(2s) = half the symH bound s3/s1
+all independent symbolic checks passed: 21

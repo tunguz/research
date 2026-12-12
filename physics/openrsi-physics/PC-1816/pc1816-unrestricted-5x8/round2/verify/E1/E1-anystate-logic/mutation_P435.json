@@ -1,0 +1,31 @@
+{
+ "compatible_pair_with_weights_20_4": [
+  1,
+  76
+ ],
+ "M0 genuine (should be ACCEPTED)": {
+  "verify_e1": "ACCEPTED",
+  "verify_e1_alt": "ACCEPTED"
+ },
+ "M1 U = 23": {
+  "verify_e1": "rejected (AssertionError)",
+  "verify_e1_alt": "rejected (AssertionError)"
+ },
+ "M2 list a compatible pair as incompatible": {
+  "verify_e1": "rejected (AssertionError)",
+  "verify_e1_alt": "rejected (AssertionError)"
+ },
+ "M3 raise the weight of one compatible weight-1 word to 5": {
+  "verify_e1": "rejected (AssertionError)",
+  "verify_e1_alt": "rejected (AssertionError)"
+ },
+ "M4_removed_certs": 1,
+ "M4 drop all certificates covering one heavy triple": {
+  "verify_e1": "rejected (AssertionError)",
+  "verify_e1_alt": "rejected (AssertionError)"
+ },
+ "M5 replace a weight-24 test word by another word": {
+  "verify_e1": "rejected (AssertionError)",
+  "verify_e1_alt": "rejected (AssertionError)"
+ }
+}

@@ -1,0 +1,595 @@
+{
+  "peres33_7x7_cert_file": "certs/peres33_7x7_real_game_r8.json",
+  "peres33_7x7_bob_covered": [
+    855,
+    855,
+    855,
+    855,
+    855,
+    855,
+    747
+  ],
+  "peres33_7x7_drop1_uncov": [
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    48
+  ],
+  "peres33_live_w_spans": [
+    {
+      "label": "Peres33_m6_live",
+      "tuple": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "m": 6,
+      "nr": 15,
+      "nw": 125,
+      "at_I_in_W": true,
+      "n_dirs": 30,
+      "n_feas": 30,
+      "max_dI_fro": 1e-09
+    },
+    {
+      "label": "Peres33_m7_0235689",
+      "tuple": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "m": 7,
+      "nr": 15,
+      "nw": 61,
+      "at_I_in_W": true,
+      "n_dirs": 30,
+      "n_feas": 30,
+      "max_dI_fro": 0.0
+    },
+    {
+      "label": "Peres33_m7_1235689",
+      "tuple": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "m": 7,
+      "nr": 17,
+      "nw": 225,
+      "at_I_in_W": true,
+      "n_dirs": 30,
+      "n_feas": 30,
+      "max_dI_fro": 0.0
+    },
+    {
+      "label": "Peres33_m7_23568910",
+      "tuple": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "m": 7,
+      "nr": 18,
+      "nw": 375,
+      "at_I_in_W": true,
+      "n_dirs": 30,
+      "n_feas": 30,
+      "max_dI_fro": 1e-09
+    },
+    {
+      "label": "Peres33_m7_p7",
+      "tuple": [
+        0,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "m": 7,
+      "nr": 21,
+      "nw": 2187,
+      "at_I_in_W": true,
+      "n_dirs": 30,
+      "n_feas": 30,
+      "max_dI_fro": 0.116717905
+    }
+  ],
+  "resolved_orbits": [
+    {
+      "m": 10,
+      "target_T": 4,
+      "tuple": [
+        0,
+        2,
+        5,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "extra_from_rem9": [
+        2,
+        5,
+        8
+      ],
+      "orbit_size": 8,
+      "nw": 13851,
+      "nr": 27,
+      "nl": 148,
+      "comp": true,
+      "w_status": "live_W",
+      "at_I": {
+        "excluded": true,
+        "method": "cg_farley_lb_dual_support_subset",
+        "pool": "mu2_top",
+        "pool_size": 22,
+        "best_lb": 4.3,
+        "lp_restricted": 4.3,
+        "iters": 19,
+        "n_cols": 68,
+        "complete": false,
+        "sec": 26.327
+      },
+      "nonmax_probed": 4,
+      "nonmax_excluded": 4,
+      "nonmax_max_dI": 0.092279,
+      "nonmax_rows": [
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 2,
+          "S_len": 12,
+          "nodes": 1604,
+          "sec": 13.693,
+          "dI": 0.088745,
+          "eig": [
+            0.273407,
+            0.328019,
+            0.398574
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 14,
+          "nodes": 139,
+          "sec": 9.454,
+          "dI": 0.092279,
+          "eig": [
+            0.260517,
+            0.352974,
+            0.386508
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 11,
+          "nodes": 8,
+          "sec": 8.065,
+          "dI": 0.088745,
+          "eig": [
+            0.273407,
+            0.328019,
+            0.398574
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 2,
+          "S_len": 14,
+          "nodes": 230,
+          "sec": 14.979,
+          "dI": 0.092279,
+          "eig": [
+            0.260517,
+            0.352974,
+            0.386508
+          ]
+        }
+      ],
+      "alarm": false,
+      "sec": 224.27,
+      "at_I_initial_full_cg": {
+        "excluded": false,
+        "method": "unresolved",
+        "best_lb": 2.865169,
+        "lp_restricted": 7.5,
+        "iters": 72,
+        "n_cols": 312,
+        "complete": false,
+        "milp_k": 9,
+        "milp_uncov": 0,
+        "kpart_best_nodes": 1,
+        "kpart_best_S": 10,
+        "sec": 131.739
+      }
+    },
+    {
+      "m": 11,
+      "target_T": 4,
+      "tuple": [
+        0,
+        1,
+        2,
+        5,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "extra_from_rem9": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "orbit_size": 24,
+      "nw": 10611,
+      "nr": 27,
+      "nl": 148,
+      "comp": true,
+      "w_status": "live_W",
+      "at_I": {
+        "excluded": true,
+        "method": "cg_farley_lb_dual_support_subset",
+        "pool": "mu2_top",
+        "pool_size": 25,
+        "best_lb": 4.266667,
+        "lp_restricted": 4.266667,
+        "iters": 23,
+        "n_cols": 82,
+        "complete": false,
+        "sec": 26.921
+      },
+      "nonmax_probed": 4,
+      "nonmax_excluded": 4,
+      "nonmax_max_dI": 0.092279,
+      "nonmax_rows": [
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 13,
+          "nodes": 15214,
+          "sec": 10.373,
+          "dI": 0.088745,
+          "eig": [
+            0.273407,
+            0.328019,
+            0.398574
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 13,
+          "nodes": 176,
+          "sec": 8.419,
+          "dI": 0.092279,
+          "eig": [
+            0.260517,
+            0.352974,
+            0.386508
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 11,
+          "nodes": 10,
+          "sec": 6.536,
+          "dI": 0.088745,
+          "eig": [
+            0.273407,
+            0.328019,
+            0.398574
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 16,
+          "nodes": 29887,
+          "sec": 8.584,
+          "dI": 0.092279,
+          "eig": [
+            0.260517,
+            0.352974,
+            0.386508
+          ]
+        }
+      ],
+      "alarm": false,
+      "sec": 199.45,
+      "at_I_initial_full_cg": {
+        "excluded": false,
+        "method": "unresolved",
+        "best_lb": 3.998527,
+        "lp_restricted": 7.5,
+        "iters": 81,
+        "n_cols": 351,
+        "complete": false,
+        "milp_k": 9,
+        "milp_uncov": 0,
+        "kpart_best_nodes": 1,
+        "kpart_best_S": 11,
+        "sec": 130.84
+      }
+    },
+    {
+      "m": 11,
+      "target_T": 4,
+      "tuple": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "extra_from_rem9": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "orbit_size": 3,
+      "nw": 18225,
+      "nr": 29,
+      "nl": 169,
+      "comp": true,
+      "w_status": "live_W",
+      "at_I": {
+        "excluded": true,
+        "method": "cg_farley_lb_dual_support_subset",
+        "pool": "mu_comb",
+        "pool_size": 41,
+        "best_lb": 4.025,
+        "lp_restricted": 5.649123,
+        "iters": 11,
+        "n_cols": 73,
+        "complete": false,
+        "sec": 29.625
+      },
+      "nonmax_probed": 4,
+      "nonmax_excluded": 4,
+      "nonmax_max_dI": 0.125934,
+      "nonmax_rows": [
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 11,
+          "nodes": 10,
+          "sec": 8.428,
+          "dI": 0.107951,
+          "eig": [
+            0.254044,
+            0.339636,
+            0.406319
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 0,
+          "S_len": 11,
+          "nodes": 8,
+          "sec": 5.18,
+          "dI": 0.107713,
+          "eig": [
+            0.255184,
+            0.33747,
+            0.407346
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 2,
+          "S_len": 11,
+          "nodes": 10,
+          "sec": 18.017,
+          "dI": 0.121498,
+          "eig": [
+            0.283732,
+            0.283732,
+            0.432536
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 0,
+          "S_len": 12,
+          "nodes": 393,
+          "sec": 5.173,
+          "dI": 0.125934,
+          "eig": [
+            0.230508,
+            0.384746,
+            0.384746
+          ]
+        }
+      ],
+      "alarm": false,
+      "sec": 240.64,
+      "at_I_initial_full_cg": {
+        "excluded": false,
+        "method": "unresolved",
+        "best_lb": 3.608247,
+        "lp_restricted": 7.0,
+        "iters": 82,
+        "n_cols": 344,
+        "complete": false,
+        "milp_k": 9,
+        "milp_uncov": 0,
+        "kpart_best_nodes": 1,
+        "kpart_best_S": 9,
+        "sec": 154.435
+      }
+    },
+    {
+      "m": 11,
+      "target_T": 4,
+      "tuple": [
+        0,
+        2,
+        3,
+        5,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "extra_from_rem9": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "orbit_size": 12,
+      "nw": 21141,
+      "nr": 29,
+      "nl": 170,
+      "comp": true,
+      "w_status": "live_W",
+      "at_I": {
+        "excluded": true,
+        "method": "cg_farley_lb_dual_support_subset",
+        "pool": "mu_comb",
+        "pool_size": 38,
+        "best_lb": 4.045455,
+        "lp_restricted": 5.741935,
+        "iters": 7,
+        "n_cols": 57,
+        "complete": false,
+        "sec": 28.368
+      },
+      "nonmax_probed": 4,
+      "nonmax_excluded": 4,
+      "nonmax_max_dI": 0.106402,
+      "nonmax_rows": [
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 1,
+          "S_len": 11,
+          "nodes": 5,
+          "sec": 11.512,
+          "dI": 0.088745,
+          "eig": [
+            0.273407,
+            0.328019,
+            0.398574
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 5,
+          "S_len": 11,
+          "nodes": 10,
+          "sec": 36.978,
+          "dI": 0.092279,
+          "eig": [
+            0.260517,
+            0.352974,
+            0.386508
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 2,
+          "S_len": 11,
+          "nodes": 5,
+          "sec": 17.168,
+          "dI": 0.106402,
+          "eig": [
+            0.255571,
+            0.338667,
+            0.405762
+          ]
+        },
+        {
+          "excluded": true,
+          "method": "kpart_refuted",
+          "attempt": 2,
+          "S_len": 11,
+          "nodes": 5,
+          "sec": 26.107,
+          "dI": 0.105813,
+          "eig": [
+            0.25526,
+            0.34033,
+            0.40441
+          ]
+        }
+      ],
+      "alarm": false,
+      "sec": 297.19,
+      "at_I_initial_full_cg": {
+        "excluded": false,
+        "method": "unresolved",
+        "best_lb": 3.315789,
+        "lp_restricted": 7.0,
+        "iters": 61,
+        "n_cols": 275,
+        "complete": false,
+        "milp_k": 8,
+        "milp_uncov": 0,
+        "kpart_best_nodes": 1,
+        "kpart_best_S": 9,
+        "sec": 139.432
+      }
+    }
+  ],
+  "n_orbits": 4,
+  "n_configs": 47,
+  "n_excluded_all": 4,
+  "n_alarms": 0,
+  "elapsed_sec": 312.23,
+  "followup_at_I_sec": 56.38
+}

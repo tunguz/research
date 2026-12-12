@@ -1,0 +1,143 @@
+{
+ "claim_id": "C2",
+ "track": "F3",
+ "verdict": "confirmed (not refuted); count caveat: 69 orbit entries = 64 distinct configurations",
+ "label": "exact (two independent exact verifiers) + bookkeeping checks",
+ "track_verifier_rerun": "verified W-emptiness certificates: 69  failed: 0  negative controls rejected: 69\npython3 -B verify_wcert_fourier.py  7.71s user 0.03s system 99% cpu 7.762 total",
+ "independent_exact_verifier": {
+  "n_certificates_in_file": 69,
+  "n_valid": 69,
+  "n_failed": 0,
+  "negative_controls": {
+   "rotated_words_rejected": 69,
+   "rotated_words_total": 69,
+   "perturbed_basis_rejected": 50,
+   "perturbed_basis_total": 69,
+   "dropped_pair_rejected": 67,
+   "dropped_pair_total": 69
+  },
+  "time_s": 7.2
+ },
+ "independent_checks_all_true": true,
+ "min_over_certs_min_eig_of_H_on_ray_planes": 2.814941517998833,
+ "min_over_certs_lambda_min_of_minus_sumH": 0.9988973895795711,
+ "n_words_range": [
+  9,
+  36
+ ],
+ "mutation_tests_of_track_verifier": {
+  "original_accepted": 69,
+  "negate_H0_rejected": 69,
+  "negate_all_rejected": 69,
+  "shift_all_by_lambda_rejected": 69,
+  "nonhermitian_rejected": 69,
+  "n": 69
+ },
+ "orbit_bookkeeping": {
+  "n_elements_N6": 12,
+  "n_elements_N12": 48,
+  "orbit_counts": {
+   "N6_s2": 3,
+   "N6_s3": 6,
+   "N6_s4": 11,
+   "N6_s5": 13,
+   "N6_s6": 17,
+   "N12_s3": 50
+  },
+  "cfg_names_distinct_orbits": {
+   "N6_s2": 3,
+   "N6_s3": 6,
+   "N6_s4": 11,
+   "N6_s5": 13,
+   "N6_s6": 17,
+   "N12_s3": 50
+  },
+  "cfg_names_one_per_orbit": true,
+  "certified_by_family": {
+   "N6_s2": 3,
+   "N6_s3": 5,
+   "N6_s4": 6,
+   "N6_s5": 4,
+   "N6_s6": 2,
+   "N12_s3": 49
+  },
+  "certified_distinct_orbits": 69,
+  "N12_not_certified": [
+   "mubF12_s3:000|004|008"
+  ],
+  "N12_uncertified_is_4MUB": true,
+  "n_configs_with_I_in_W_used": 31,
+  "monotonicity_violations": [],
+  "same_configuration_groups": [
+   [
+    "mubF12_s3:000|002|004",
+    "mubF6_s3:000|001|002"
+   ],
+   [
+    "mubF12_s3:000|002|006",
+    "mubF6_s3:000|001|003"
+   ],
+   [
+    "mubF12_s3:000|002|020",
+    "mubF6_s3:000|001|010"
+   ],
+   [
+    "mubF12_s3:000|002|022",
+    "mubF6_s3:000|001|011"
+   ],
+   [
+    "mubF12_s3:000|004|008",
+    "mubF6_s3:000|002|004"
+   ],
+   [
+    "mubF12_s3:000|006|024",
+    "mubF6_s3:000|003|012"
+   ]
+  ],
+  "same_configuration_W_type_clashes": [],
+  "perturbed_controls_in_I_in_W_orbit": []
+ },
+ "certified_set_equals_wclass_empty_set": true,
+ "duplicate_configurations_among_the_69": [
+  [
+   "mubF12_s3:000|002|004",
+   "mubF6_s3:000|001|002"
+  ],
+  [
+   "mubF12_s3:000|002|006",
+   "mubF6_s3:000|001|003"
+  ],
+  [
+   "mubF12_s3:000|002|020",
+   "mubF6_s3:000|001|010"
+  ],
+  [
+   "mubF12_s3:000|002|022",
+   "mubF6_s3:000|001|011"
+  ],
+  [
+   "mubF12_s3:000|006|024",
+   "mubF6_s3:000|003|012"
+  ]
+ ],
+ "n_distinct_configurations_among_69": 64,
+ "cfg_files_identical_to_round_one": true,
+ "logic_review": [
+  "Exclusion of word w by one Bob setting at G implies G = sum_x X_x, X_x PSD with X_x a_x = 0 (group effects by the annihilated ray); then tr(X_x H) >= 0 whenever H is PSD on a_x^perp.",
+  "If every certificate word were excludable at G, tr(G sum_j H_j) >= 0, contradicting -(sum_j H_j) > 0 for any PSD G != 0. Homogeneous in G: trace-1 vs trace-3 normalisation irrelevant; rank-deficient G covered.",
+  "Pure state: G = rho_A^T and F(b) = conj(M) F_b M^T for any Bob dimension; mixed states reduce to pure components (perfect winning is linear). Steered convention a = conj(u) is a global conjugation, and W-emptiness is conjugation invariant; the orbits are closed under conjugation by construction.",
+  "Orbit symmetries (diagonal root-of-unity phases, coordinate permutations, conjugation) are unitary/antiunitary, so W-emptiness of the representative holds for the whole orbit."
+ ],
+ "files": [
+  "indep_verify_wcert.py",
+  "indep_verify_wcert.json",
+  "indep_verify_wcert.log",
+  "orbit_check.py",
+  "orbit_check.json",
+  "orbit_check.log",
+  "mutation_test_track_verifier.py",
+  "mutation_test_track_verifier.json",
+  "mutation_test_track_verifier.log",
+  "rerun_track_verifier.log"
+ ]
+}

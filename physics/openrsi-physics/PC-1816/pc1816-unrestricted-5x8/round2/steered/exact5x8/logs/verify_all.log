@@ -1,0 +1,43 @@
+== P=4 B=11
+[      6s] done: result UNSAT; 0 exact cores, 0 provisional
+{"solver": "cadical195", "result": "UNSAT", "seconds": 5.1, "proof": "proof/P4B11_M1.drat.gz", "proof_lines": 1661901}
+{"solver": "glucose4", "result": "UNSAT", "seconds": 3.5}
+s VERIFIED
+ALL CLOSURE CLAUSES ARE INSTANCES OF VALID SCHEMAS
+LEX-LEADER PREMISES HOLD
+== P=4 B=174
+[      5s] done: result UNSAT; 0 exact cores, 0 provisional
+{"solver": "cadical195", "result": "UNSAT", "seconds": 4.9, "proof": "proof/P4Ball_M1.drat.gz", "proof_lines": 1439951}
+{"solver": "glucose4", "result": "UNSAT", "seconds": 3.1}
+s VERIFIED
+ALL CLOSURE CLAUSES ARE INSTANCES OF VALID SCHEMAS
+LEX-LEADER PREMISES HOLD
+== P=3 B=63
+[      0s] done: result UNSAT; 0 exact cores, 0 provisional
+{"solver": "cadical195", "result": "UNSAT", "seconds": 0.0, "proof": "proof/P3Ball_M1.drat.gz", "proof_lines": 44007}
+{"solver": "glucose4", "result": "UNSAT", "seconds": 0.0}
+s VERIFIED
+ALL CLOSURE CLAUSES ARE INSTANCES OF VALID SCHEMAS
+LEX-LEADER PREMISES HOLD
+== no distinct-ray assumption (coincident_model): P=4 B=174
+{"solver": "glucose4", "result": "UNSAT", "seconds": 5.2}
+done in 22.8s; sections [['base', 12087], ['coinc:c4', 621], ['coinc:zdef', 108], ['lex', 1145]]
+s VERIFIED
+ALL CLOSURE CLAUSES ARE INSTANCES OF VALID SCHEMAS
+LEX-LEADER PREMISES HOLD
+== no distinct-ray assumption (coincident_model): P=3 B=63
+{"solver": "glucose4", "result": "UNSAT", "seconds": 0.0}
+done in 1.3s; sections [['base', 1395], ['coinc:c4', 108], ['coinc:zdef', 54], ['lex', 464]]
+s VERIFIED
+ALL CLOSURE CLAUSES ARE INSTANCES OF VALID SCHEMAS
+LEX-LEADER PREMISES HOLD
+== no distinct-ray assumption (coincident_model): P=4 B=11
+{"solver": "glucose4", "result": "UNSAT", "seconds": 5.4}
+done in 22.0s; sections [['base', 15825], ['coinc:c4', 621], ['coinc:zdef', 108], ['lex', 1145]]
+s VERIFIED
+ALL CLOSURE CLAUSES ARE INSTANCES OF VALID SCHEMAS
+LEX-LEADER PREMISES HOLD
+== negative controls
+ "all_controls_behave_as_expected": true
+}
+./verify_all.sh  282.34s user 3.86s system 99% cpu 4:46.41 total

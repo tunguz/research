@@ -1,0 +1,217 @@
+{
+ "per_start_0_11": [
+  {
+   "name": "perfect matching (expect yes)",
+   "mode": "closed",
+   "seeds": "0..11",
+   "interior": 12,
+   "edge_subtol": 0,
+   "n": 12
+  },
+  {
+   "name": "perfect matching (expect yes)",
+   "mode": "open",
+   "seeds": "0..11",
+   "interior": 12,
+   "edge_subtol": 0,
+   "n": 12
+  },
+  {
+   "name": "5-edge path (expect yes)",
+   "mode": "closed",
+   "seeds": "0..11",
+   "interior": 12,
+   "edge_subtol": 0,
+   "n": 12
+  },
+  {
+   "name": "5-edge path (expect yes)",
+   "mode": "open",
+   "seeds": "0..11",
+   "interior": 12,
+   "edge_subtol": 0,
+   "n": 12
+  },
+  {
+   "name": "triangle (expect yes)",
+   "mode": "closed",
+   "seeds": "0..11",
+   "interior": 12,
+   "edge_subtol": 0,
+   "n": 12
+  },
+  {
+   "name": "triangle (expect yes)",
+   "mode": "open",
+   "seeds": "0..11",
+   "interior": 12,
+   "edge_subtol": 0,
+   "n": 12
+  }
+ ],
+ "decision_demo": [
+  {
+   "name": "5-edge path (expect yes)",
+   "edge_seed": 1009,
+   "edge_cost": 9.88318034352153e-33,
+   "edge_slack": 2.1581070264176105e-10,
+   "interior_seed": 1001,
+   "interior_cost": 1.0247151010355337e-31,
+   "ok": true,
+   "returned_cost": 6.792890330802996e-32,
+   "returned_slack": 2.686927992767707e-06,
+   "interior_retry_calls": [
+    6.792890330802996e-32
+   ],
+   "ok_if_retry_fails": false
+  },
+  {
+   "name": "triangle (expect yes)",
+   "skipped": "edge cost not below interior costs",
+   "edge_seed": 1006,
+   "edge_cost": 1.2779748887224552e-31,
+   "max_interior_cost": 1.1836645067582427e-31
+  }
+ ],
+ "helpers": {
+  "switch_mode_worst_g_diff": 4.440892098500626e-16,
+  "open_slack": [
+   [
+    4.0,
+    1.1253517471925912e-07,
+    9.023293490173501e-08
+   ],
+   [
+    4.25,
+    1.4307241918567688e-08,
+    1.1471830374532033e-08
+   ],
+   [
+    4.5,
+    1.6052280551856116e-09,
+    1.2871037569084365e-09
+   ],
+   [
+    4.75,
+    1.5893910094516368e-10,
+    1.2744072463988232e-10
+   ],
+   [
+    5.0,
+    1.3887943864964021e-11,
+    1.113553693699032e-11
+   ],
+   [
+    5.25,
+    1.0709232382508077e-12,
+    8.588685318500211e-13
+   ],
+   [
+    5.5,
+    7.287724095819692e-14,
+    5.839773109528323e-14
+   ],
+   [
+    5.75,
+    4.37661850287085e-15,
+    3.552713678800501e-15
+   ],
+   [
+    6.0,
+    2.3195228302435696e-16,
+    0.0
+   ],
+   [
+    6.25,
+    1.0848552640429378e-17,
+    0.0
+   ],
+   [
+    6.5,
+    4.4777324417183015e-19,
+    0.0
+   ],
+   [
+    6.75,
+    1.6310139226701858e-20,
+    0.0
+   ],
+   [
+    7.0,
+    5.242885663363464e-22,
+    0.0
+   ],
+   [
+    7.25,
+    1.4872921816512705e-23,
+    0.0
+   ],
+   [
+    7.5,
+    3.7233631217505106e-25,
+    0.0
+   ],
+   [
+    7.75,
+    8.225980595143903e-27,
+    0.0
+   ],
+   [
+    8.0,
+    1.603810890548638e-28,
+    0.0
+   ]
+  ],
+  "open_first_b_with_zero_slack": 6.0
+ },
+ "per_start_0_31": [
+  {
+   "name": "perfect matching (expect yes)",
+   "mode": "closed",
+   "seeds": "0..31",
+   "interior": 32,
+   "edge_subtol": 0,
+   "n": 32
+  },
+  {
+   "name": "perfect matching (expect yes)",
+   "mode": "open",
+   "seeds": "0..31",
+   "interior": 32,
+   "edge_subtol": 0,
+   "n": 32
+  },
+  {
+   "name": "5-edge path (expect yes)",
+   "mode": "closed",
+   "seeds": "0..31",
+   "interior": 32,
+   "edge_subtol": 0,
+   "n": 32
+  },
+  {
+   "name": "5-edge path (expect yes)",
+   "mode": "open",
+   "seeds": "0..31",
+   "interior": 32,
+   "edge_subtol": 0,
+   "n": 32
+  },
+  {
+   "name": "triangle (expect yes)",
+   "mode": "closed",
+   "seeds": "0..31",
+   "interior": 32,
+   "edge_subtol": 0,
+   "n": 32
+  },
+  {
+   "name": "triangle (expect yes)",
+   "mode": "open",
+   "seeds": "0..31",
+   "interior": 32,
+   "edge_subtol": 0,
+   "n": 32
+  }
+ ]
+}

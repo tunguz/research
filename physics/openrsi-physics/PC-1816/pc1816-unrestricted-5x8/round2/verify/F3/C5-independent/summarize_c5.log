@@ -1,0 +1,523 @@
+{
+ "claim": "C5 (track F3): lower bounds above T(m) at the 329 non-I tested points of the 24 larger-W orbits",
+ "label": "numerical (NNLS active-set + HiGHS LP cutting planes; post-hoc verified separator margins)",
+ "records_checked": 339,
+ "distinct_points": 329,
+ "duplicates_consistent": true,
+ "orbits": 24,
+ "main_points": 233,
+ "near_points": 96,
+ "pairs_checked_distinct_points": 133788,
+ "pairs_certified_distinct_points": 133776,
+ "min_margin_overall": -1.0679291020484902e-08,
+ "points_with_failed_pairs": [
+  [
+   "mubF6_s6:000|001|002|003|010|011",
+   "offdiag_8+1_t0.98",
+   32,
+   29
+  ],
+  [
+   "mubF6_s5:000|001|002|003|004",
+   "offdiag_7-1_t0.35",
+   31,
+   30
+  ],
+  [
+   "mubF6_s5:000|001|002|003|010",
+   "offdiag_3+1_t0.98",
+   31,
+   30
+  ],
+  [
+   "mubF6_s6:000|001|002|003|010|011",
+   "offdiag_8-1_t0.98",
+   30,
+   28
+  ],
+  [
+   "mubF6_s6:000|001|002|003|010|011",
+   "offdiag_7+1_t0.98",
+   28,
+   26
+  ],
+  [
+   "mubF6_s5:000|001|002|003|004",
+   "offdiag_7-1_t0.20",
+   27,
+   26
+  ],
+  [
+   "mubF6_s5:000|001|002|003|004",
+   "offdiag_7-1_t0.10",
+   24,
+   23
+  ]
+ ],
+ "points_not_above_target": [],
+ "range_main": [
+  9,
+  61
+ ],
+ "range_near": [
+  7,
+  36
+ ],
+ "tight_points_lb_eq_target_plus_1": [
+  [
+   "mubF6_s6:000|001|002|004|010|013",
+   "D150_t0.10",
+   7,
+   0.0005095313497318041
+  ],
+  [
+   "mubF6_s6:000|001|002|010|011|015",
+   "D210_t0.20",
+   7,
+   0.0005763834060473197
+  ]
+ ],
+ "flag_point": {
+  "track_9set_certified_pairs": [
+   36,
+   36,
+   0.0018073439946317805
+  ],
+  "own_best_certified_clique": 15,
+  "runs": [
+   {
+    "seed": 1,
+    "best_size": 15,
+    "best_all_certified": true,
+    "best_min_margin": 0.000790407724337658,
+    "pair_tests": 3207068,
+    "seconds": 270.0,
+    "best_clique": [
+     9,
+     1790,
+     2142,
+     2141,
+     2077,
+     1078,
+     108,
+     947,
+     512,
+     2168,
+     1476,
+     36,
+     656,
+     2174,
+     1331
+    ]
+   }
+  ]
+ },
+ "orbits_all_above_target": true,
+ "orbits_min_matches_track": 22,
+ "borderline_pairs_at_points": 12,
+ "borderline_points_effect": [
+  [
+   "mubF6_s6:000|001|002|003|010|011",
+   "offdiag_8+1_t0.98",
+   32,
+   29,
+   6
+  ],
+  [
+   "mubF6_s5:000|001|002|003|004",
+   "offdiag_7-1_t0.35",
+   31,
+   30,
+   7
+  ],
+  [
+   "mubF6_s5:000|001|002|003|010",
+   "offdiag_3+1_t0.98",
+   31,
+   30,
+   7
+  ],
+  [
+   "mubF6_s6:000|001|002|003|010|011",
+   "offdiag_8-1_t0.98",
+   30,
+   28,
+   6
+  ],
+  [
+   "mubF6_s6:000|001|002|003|010|011",
+   "offdiag_7+1_t0.98",
+   28,
+   26,
+   6
+  ],
+  [
+   "mubF6_s5:000|001|002|003|004",
+   "offdiag_7-1_t0.20",
+   27,
+   26,
+   7
+  ],
+  [
+   "mubF6_s5:000|001|002|003|004",
+   "offdiag_7-1_t0.10",
+   24,
+   23,
+   7
+  ]
+ ],
+ "borderline_affects_conclusion": false,
+ "extra": {
+  "point_check": {
+   "records": 365,
+   "nonI_records": 339,
+   "distinct_nonI": 329,
+   "max_abs_dev_from_construction": 0.0,
+   "not_found": [],
+   "t_values": [
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.7,
+    0.98
+   ],
+   "min_s3_over_s1": 0.737711919545811,
+   "all_triangle_ok": true,
+   "min_eig": 0.21722752040054147,
+   "max_eig": 0.4087311438626354,
+   "trace_range": [
+    0.9999999999994659,
+    1.0000000000000018
+   ]
+  },
+  "flag_clique15_third_opinion": {
+   "clique": [
+    9,
+    1790,
+    2142,
+    2141,
+    2077,
+    1078,
+    108,
+    947,
+    512,
+    2168,
+    1476,
+    36,
+    656,
+    2174,
+    1331
+   ],
+   "pairs": 105,
+   "min_my_margin": 0.0007904077243962485,
+   "min_scs_dist": 0.000790407724260839,
+   "scs_statuses": [
+    "optimal"
+   ],
+   "track_cone_says_feasible": 0,
+   "max_shared_rays": 6
+  },
+  "flag_fractional_pairwise": {
+   "name": "mubF6_s6:000|001|002|004|010|011",
+   "point": "D210_t0.10",
+   "eig": [
+    0.32727272734506835,
+    0.3363636363264192,
+    0.33636363632851246
+   ],
+   "n_S": 60,
+   "incompat_pairs_on_S": 1282,
+   "pairs_on_S": 1770,
+   "max_incompatible_clique_on_S": 14,
+   "clique": [
+    512,
+    6,
+    9,
+    656,
+    795,
+    2077,
+    36,
+    1831,
+    994,
+    1385,
+    2168,
+    2142,
+    1790,
+    719
+   ],
+   "clique_min_margin": 0.000790407724337658,
+   "fractional_lp_value": 14.0,
+   "max_clique_weight_last": 1.0,
+   "fractional_lower_bound": 14.0,
+   "lp_iterations": 5,
+   "converged": true,
+   "count_hist_vs_9set": [
+    42,
+    210,
+    485,
+    593,
+    404,
+    223,
+    120,
+    73,
+    37
+   ],
+   "pair_tests": 20913,
+   "seconds": 87.2
+  },
+  "own_clique_searches": [
+   {
+    "name": "mubF6_s4:000|003|012|015",
+    "point": "I3",
+    "target": 8,
+    "record_indep_lb": 8,
+    "best_size": 9,
+    "best_all_certified": true,
+    "best_min_margin": 0.048450186816378325,
+    "seconds": 60.0,
+    "best_clique": [
+     174,
+     79,
+     48,
+     120,
+     49,
+     90,
+     28,
+     151,
+     191
+    ]
+   },
+   {
+    "name": "mubF6_s5:000|001|002|010|013",
+    "point": "I3",
+    "target": 7,
+    "record_indep_lb": 8,
+    "best_size": 9,
+    "best_all_certified": true,
+    "best_min_margin": 0.04331928055251775,
+    "seconds": 60.1,
+    "best_clique": [
+     2,
+     475,
+     117,
+     570,
+     481,
+     479,
+     7,
+     642,
+     251
+    ]
+   },
+   {
+    "name": "mubF6_s5:000|001|003|012|015",
+    "point": "I3",
+    "target": 7,
+    "record_indep_lb": 7,
+    "best_size": 9,
+    "best_all_certified": true,
+    "best_min_margin": 0.01859363218988672,
+    "seconds": 60.7,
+    "best_clique": [
+     2,
+     26,
+     467,
+     223,
+     506,
+     324,
+     536,
+     11,
+     444
+    ]
+   },
+   {
+    "name": "mubF6_s6:000|001|002|003|004|010",
+    "point": "I3",
+    "target": 6,
+    "record_indep_lb": 6,
+    "best_size": 8,
+    "best_all_certified": true,
+    "best_min_margin": 0.008010083964070575,
+    "seconds": 60.0,
+    "best_clique": [
+     1444,
+     39,
+     360,
+     2162,
+     1325,
+     235,
+     1865,
+     376
+    ]
+   },
+   {
+    "name": "mubF6_s6:000|001|002|003|004|011",
+    "point": "I3",
+    "target": 6,
+    "record_indep_lb": 6,
+    "best_size": 9,
+    "best_all_certified": true,
+    "best_min_margin": 0.004755600490900901,
+    "seconds": 80.0,
+    "best_clique": [
+     39,
+     494,
+     997,
+     403,
+     1834,
+     1865,
+     1533,
+     1129,
+     376
+    ]
+   },
+   {
+    "name": "mubF6_s6:000|001|002|003|010|014",
+    "point": "I3",
+    "target": 6,
+    "record_indep_lb": 7,
+    "best_size": 9,
+    "best_all_certified": true,
+    "best_min_margin": 0.016411535785940415,
+    "seconds": 80.1,
+    "best_clique": [
+     1414,
+     1469,
+     1453,
+     1697,
+     360,
+     652,
+     1788,
+     401,
+     791
+    ]
+   },
+   {
+    "name": "mubF6_s6:000|001|002|004|010|011",
+    "point": "I3",
+    "target": 6,
+    "record_indep_lb": 4,
+    "best_size": 10,
+    "best_all_certified": true,
+    "best_min_margin": 0.020156970745891227,
+    "seconds": 80.1,
+    "best_clique": [
+     373,
+     738,
+     24,
+     994,
+     765,
+     710,
+     1473,
+     1521,
+     2142,
+     9
+    ]
+   },
+   {
+    "name": "mubF6_s6:000|001|002|004|010|013",
+    "point": "D150_t0.10",
+    "target": 6,
+    "record_indep_lb": 7,
+    "best_size": 17,
+    "best_all_certified": true,
+    "best_min_margin": 0.00024131599368686218,
+    "seconds": 80.1,
+    "best_clique": [
+     738,
+     947,
+     1444,
+     1348,
+     1929,
+     110,
+     1788,
+     1080,
+     755,
+     1102,
+     351,
+     1841,
+     46,
+     1713,
+     1414,
+     1059,
+     984
+    ]
+   },
+   {
+    "name": "mubF6_s6:000|001|002|004|010|013",
+    "point": "I3",
+    "target": 6,
+    "record_indep_lb": 3,
+    "best_size": 7,
+    "best_all_certified": true,
+    "best_min_margin": 0.011205512359144531,
+    "seconds": 80.0,
+    "best_clique": [
+     1457,
+     1444,
+     654,
+     1348,
+     472,
+     118,
+     351
+    ]
+   },
+   {
+    "name": "mubF6_s6:000|001|002|010|011|015",
+    "point": "D210_t0.20",
+    "target": 6,
+    "record_indep_lb": 7,
+    "best_size": 14,
+    "best_all_certified": true,
+    "best_min_margin": 0.00038210654941136634,
+    "seconds": 80.1,
+    "best_clique": [
+     29,
+     1675,
+     363,
+     391,
+     1566,
+     108,
+     1526,
+     0,
+     1821,
+     1076,
+     354,
+     1403,
+     1711,
+     1347
+    ]
+   }
+  ],
+  "robust_recheck_threshold_1e-6": {
+   "points": 15,
+   "all_above_target": true,
+   "min_gap_above_target": 9,
+   "min_certified_clique": 15
+  }
+ }
+}
+mubF6_s4:000|001|002|010 5 8 16 min 29 D210_t0.10 track 29.0 I3 21.0
+mubF6_s4:000|001|010|015 5 8 13 min 18 offdiag_3-1_t0.35 track 18.0 I3 15.0
+mubF6_s4:000|003|012|015 5 8 16 min 25 D30_t0.35 track 25.0 I3 9.0
+mubF6_s5:000|001|002|003|004 6 7 16 min 18 l8-1_t0.10 track 18.0 I3 10.0
+mubF6_s5:000|001|002|003|010 6 7 16 min 19 D210_t0.20 track 18.0 I3 18.0
+mubF6_s5:000|001|002|003|012 6 7 16 min 19 D270_t0.10 track 19.0 I3 15.0
+mubF6_s5:000|001|002|004|010 6 7 16 min 10 D210_t0.20 track 10.0 I3 12.0
+mubF6_s5:000|001|002|010|011 6 7 16 min 12 offdiag_7+1_t0.70 track 12.0 I3 15.0
+mubF6_s5:000|001|002|010|013 6 7 16 min 19 l8-1_t0.35 track 19.0 I3 9.0
+mubF6_s5:000|001|003|010|013 6 7 16 min 12 D90_t0.20 track 12.0 I3 12.0
+mubF6_s5:000|001|003|012|015 6 7 16 min 18 D330_t0.10 track 16.0 I3 9.0
+mubF6_s6:000|001|002|003|004|010 7 6 12 min 10 D270_t0.10 track 10.0 I3 8.25
+mubF6_s6:000|001|002|003|004|011 7 6 12 min 8 D270_t0.10 track 8.0 I3 7.333333333333333
+mubF6_s6:000|001|002|003|010|011 7 6 12 min 8 D210_t0.10 track 8.0 I3 15.0
+mubF6_s6:000|001|002|003|010|012 7 6 12 min 18 offdiag_4+1_t0.10 track 18.0 I3 12.0
+mubF6_s6:000|001|002|003|010|013 7 6 12 min 11 D90_t0.10 track 11.0 I3 9.0
+mubF6_s6:000|001|002|003|010|014 7 6 12 min 15 l8-1_t0.20 track 15.0 I3 6.428571428571428
+mubF6_s6:000|001|002|003|010|015 7 6 12 min 13 D270_t0.10 track 13.0 I3 12.0
+mubF6_s6:000|001|002|003|012|015 7 6 12 min 13 offdiag_4-1_t0.10 track 13.0 I3 9.0
+mubF6_s6:000|001|002|004|010|011 7 6 12 min 9 D210_t0.20 track 9.0 I3 6.947368421052632
+mubF6_s6:000|001|002|004|010|013 7 6 12 min 7 D150_t0.10 track 7.0 I3 6.428571428571422
+mubF6_s6:000|001|002|010|011|015 7 6 12 min 7 D210_t0.20 track 7.0 I3 15.0
+mubF6_s6:000|001|003|004|010|013 7 6 12 min 10 D30_t0.10 track 10.0 I3 9.0
+mubF6_s6:000|001|003|004|010|015 7 6 12 min 12 D270_t0.10 track 12.0 I3 9.0

@@ -1,0 +1,314 @@
+{
+ "verifier": "C4 independent (own code: wlib.py, run_w.py, full_bound.py, centroid_margin.py, full_master.py)",
+ "library_check": {
+  "n_rays": 57,
+  "n_bases": 22,
+  "rays_match_archived_order": true,
+  "bases_match_archived_order": true
+ },
+ "cutting_plane_run": {
+  "orbits_done": 143,
+  "tol_dist": 1e-08,
+  "seed": 7
+ },
+ "alive_check": {
+  "n": 143,
+  "max_over_orbits_of_maxdist_at_I3": 9.90799901107515e-08
+ },
+ "larger131_my_run": {
+  "n": 131,
+  "my_max_ext_min": 0.032526488294006145,
+  "my_max_ext_max": 0.15583365988511932,
+  "my_max_ext_converged_min": 1.2591582688819386e-07,
+  "track_max_ext_min": 0.03252649405370158,
+  "track_max_ext_max": 0.1558336583356724,
+  "max_abs_diff_my_vs_track_max_ext": 1.3120466282878773e-08,
+  "max_abs_diff_any_direction_vs_track": 2.7881597545034015e-05,
+  "n_with_all_16_converged": 98,
+  "max_my_witness_maxdist_allwords": 1.798806099656232e-06,
+  "min_my_witness_dist_from_I3": 0.02811196671076563,
+  "all_my_witness_schmidt_ok": true,
+  "n_track_witness_checked": 131,
+  "max_track_witness_maxdist_allwords_by_my_oracle": 1.6888671567254374e-05,
+  "all_track_witness_schmidt_ok": true,
+  "min_track_witness_dist_from_I3": 0.04071667215137981
+ },
+ "I3_my_run": [
+  {
+   "idx": [
+    0,
+    10,
+    11,
+    12,
+    14,
+    17,
+    18
+   ],
+   "my_max_ext": 2.0366256522537125e-10,
+   "track_max_ext": 2.7161004438341203e-08,
+   "all_converged": true,
+   "n_dirs_not_converged": 0,
+   "max_abs_dir_diff": 2.697710888020093e-08,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    19
+   ],
+   "my_max_ext": 8.479994607535893e-11,
+   "track_max_ext": 9.835264047397341e-09,
+   "all_converged": true,
+   "n_dirs_not_converged": 0,
+   "max_abs_dir_diff": 9.7807077479171e-09,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    10,
+    11,
+    13,
+    14,
+    16,
+    18,
+    19
+   ],
+   "my_max_ext": 4.162704880456268e-11,
+   "track_max_ext": 4.0410650872734095e-08,
+   "all_converged": true,
+   "n_dirs_not_converged": 0,
+   "max_abs_dir_diff": 4.0369023823929534e-08,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    10,
+    12,
+    14
+   ],
+   "my_max_ext": 6.436803828003938e-11,
+   "track_max_ext": 4.70427479403172e-09,
+   "all_converged": true,
+   "n_dirs_not_converged": 0,
+   "max_abs_dir_diff": 4.670544148649337e-09,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    4,
+    10,
+    12,
+    14
+   ],
+   "my_max_ext": 9.286258278702065e-11,
+   "track_max_ext": 1.3870107186742077e-08,
+   "all_converged": false,
+   "n_dirs_not_converged": 1,
+   "max_abs_dir_diff": 1.3856246126552053e-08,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    10,
+    11,
+    12,
+    13
+   ],
+   "my_max_ext": 1.4649035206006575e-10,
+   "track_max_ext": 8.986448484901427e-09,
+   "all_converged": false,
+   "n_dirs_not_converged": 1,
+   "max_abs_dir_diff": 8.964902169281915e-09,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    10,
+    11,
+    12,
+    14
+   ],
+   "my_max_ext": 3.182569789304759e-10,
+   "track_max_ext": 3.765082550959726e-08,
+   "all_converged": false,
+   "n_dirs_not_converged": 2,
+   "max_abs_dir_diff": 3.7446706691909176e-08,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    7,
+    10,
+    12,
+    14
+   ],
+   "my_max_ext": 1.1773973243454093e-10,
+   "track_max_ext": 2.078977756261737e-08,
+   "all_converged": true,
+   "n_dirs_not_converged": 0,
+   "max_abs_dir_diff": 2.0780522049594705e-08,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    8,
+    10,
+    12,
+    14
+   ],
+   "my_max_ext": 4.365018104594714e-11,
+   "track_max_ext": 2.0944172629289583e-08,
+   "all_converged": true,
+   "n_dirs_not_converged": 0,
+   "max_abs_dir_diff": 2.0900522448243635e-08,
+   "track_witness_maxdist_mine": null
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    12,
+    14,
+    17
+   ],
+   "my_max_ext": 4.078688554164093e-09,
+   "track_max_ext": 6.659331051837137e-08,
+   "all_converged": true,
+   "n_dirs_not_converged": 0,
+   "max_abs_dir_diff": 6.411137483362085e-08,
+   "track_witness_maxdist_mine": null
+  }
+ ],
+ "amb_my_run": [
+  {
+   "idx": [
+    1,
+    2,
+    10,
+    11,
+    13,
+    17,
+    20
+   ],
+   "my_max_ext": 1.204375426871378e-07,
+   "track_max_ext": 1.5248806787758244e-05,
+   "all_converged": false,
+   "n_dirs_not_converged": 7,
+   "max_abs_dir_diff": 1.5162488157909376e-05,
+   "track_witness_maxdist_mine": 4.855968293638976e-09
+  },
+  {
+   "idx": [
+    0,
+    1,
+    4,
+    10,
+    11,
+    12,
+    14
+   ],
+   "my_max_ext": 2.2980936820751463e-07,
+   "track_max_ext": 1.4446353630037725e-05,
+   "all_converged": false,
+   "n_dirs_not_converged": 4,
+   "max_abs_dir_diff": 1.439702586417875e-05,
+   "track_witness_maxdist_mine": 6.40397723559276e-09
+  }
+ ],
+ "fullW_dual_bounds_nonlarger12": [
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    10,
+    12,
+    14
+   ],
+   "track_class": "I3",
+   "n_dirs": 16,
+   "max_upper_bound_16dirs": 1.698927298811093e-08,
+   "max_primal_ext_16dirs": 3.599642806051406e-11,
+   "track_max_ext": 4.70427479403172e-09,
+   "statuses": {
+    "Solved": 16
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    4,
+    10,
+    12,
+    14
+   ],
+   "track_class": "I3",
+   "n_dirs": 16,
+   "max_upper_bound_16dirs": 1.5644564063906024e-08,
+   "max_primal_ext_16dirs": 2.120501420488089e-11,
+   "track_max_ext": 1.3870107186742077e-08,
+   "statuses": {
+    "Solved": 16
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    10,
+    11,
+    12,
+    13
+   ],
+   "track_class": "I3",
+   "n_dirs": 16,
+   "max_upper_bound_16dirs": 2.021452129164432e-08,
+   "max_primal_ext_16dirs": 3.311484420009947e-11,
+   "track_max_ext": 8.986448484901427e-09,
+   "statuses": {
+    "Solved": 16
+   }
+  },
+  {
+   "idx": [
+    0,
+    1,
+    2,
+    10,
+    11,
+    12,
+    14
+   ],
+   "track_class": "I3",
+   "n_dirs": 16,
+   "max_upper_

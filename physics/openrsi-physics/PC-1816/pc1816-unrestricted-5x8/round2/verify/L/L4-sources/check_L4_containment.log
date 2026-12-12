@@ -1,0 +1,21 @@
+=== Part A (exact, sympy) ===
+lambda0 > 2/3 on Scarani family: Interval.open(2, oo)
+lambda0 > 4 lambda1 (Result 3, d=3): Interval.open(2, oo)
+lambda0 > 64 lambda1 (Result 4, d=3): Interval.open(8, oo)
+(i) boundary s1 = s2 + s3 on (g,1,1): [2]
+equal-tail Result 3 condition in d=3: Interval.Lopen(2/3, 1)
+identity s1-s2-s3 = (s1-2 s2)+(s2-s3): OK  => {s1>2 s2} and {s1>8 s2} lie in {s1>s2+s3}
+witness s ~ (15,10,4): violates (i): True  in Result-3 region: False  in Result-4 region: False  on Scarani line s2=s3: False
+endpoint s ~ (2,1,1): excluded by (i) only (Scarani/Result 3 need g > 2)
+area fractions (exclusion regions): {'(i)_violation': '1/2', 'Renner_Result3': '1/4', 'Renner_Result4': '1/64'}
+=== Part B (Scarani construction threshold) ===
+tied pair amplitude (unnormalized state): g/3 - 2/3
+floor (g-2)/3 exact and attained (tie case) -> construction threshold exactly g = 2
+g=2.0: min P over 20000 Haar pairs = 8.542e-03, floor = 0.000e+00
+g=2.05: min P over 20000 Haar pairs = 9.845e-03, floor = 4.478e-05
+g=2.5: min P over 20000 Haar pairs = 1.472e-02, floor = 3.367e-03
+g=3.0: min P over 20000 Haar pairs = 3.434e-02, floor = 1.010e-02
+g=5.0: min P over 20000 Haar pairs = 6.829e-02, floor = 3.704e-02
+=== Part C (Renner Thm 4 / Eq. (33) as read, random rank-one POVMs) ===
+Eq. (33) tests: 48000, violations: 0, min amp/bound (bound>0): 1.3161
+ALL CHECKS PASSED

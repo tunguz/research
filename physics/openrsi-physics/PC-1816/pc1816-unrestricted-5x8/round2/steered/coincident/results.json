@@ -1,0 +1,845 @@
+{
+ "track": "M2 (round 2): steered-basis model with coincident rays",
+ "folder": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/steered/coincident",
+ "model": {
+  "definition": "Alice: P rank-one projective measurements; steered vectors X_{x,i} form a K-orthonormal basis per setting (K = G^{-1} positive definite; Schmidt rank 3 is automatic by condition (i)). Rays of DIFFERENT settings may coincide (any pattern, duplicate settings included). Variables for each cross-setting vertex pair: e(u,v) = [u^*v = 0], c(u,v) = [u ~ v]. Bob: B settings of steered-basis types T1(u) = {u^, basis of u^perp}, T2(u,v) = {u^, v^, (u x v)^*} (e(u,v)), T3(u,v,w) = {u^, v^, w^} for ANY three vertices whose classes are pairwise recorded-orthogonal. Credited zeros: class-level recorded orthogonality (some members in different settings with e = 1) for ray outcomes; class(u) for the perp vectors of T1(u); class(u), class(v) for the perp of T2(u,v). A word is excluded iff every outcome has a credited zero with a ray of the word. With all c = 0 this is exactly the archived model nonmax/graph_sat.py (tri_extra=True).",
+  "not_covered": [
+   "Bob vectors on special lines (Cabello mechanism) and general Bob POVMs",
+   "same-setting orthogonality between two rays that coincide with no ray of another setting",
+   "incidental extra zeros of perp vectors",
+   "Alice POVMs"
+  ],
+  "rules": {
+   "R2 (survives unchanged)": "at most two neighbours of u in any other setting: three vectors of one setting span C^3.",
+   "R1' (replaces C4-free)": "4-cycle a-b-c-d (consecutive vertices in different settings, all relations e) implies c(a,c) or c(b,d); same-setting disjuncts are dropped. Proof: if b, d are independent, span{b,d}^perp is a line containing a and c; else b ~ d. Two vertices of one setting are K-orthogonal, hence never proportional.",
+   "R3' (replaces no-hexagon)": "a hexagon between settings x, y with permutation pi implies c(x_i, y_pi(i)) for all i. Proof: pole rule x_i ~ K y_pi(i); K-orthogonality of x gives y_pi(i)^* K^3 y_pi(i') = 0, so K^2 is diagonal in the orthonormal basis K^{1/2} y_j; these are eigenvectors of K^2, hence of K (K > 0); so y is an eigenbasis of K and x_i ~ K y_pi(i) ~ y_pi(i).",
+   "Q1": "c(u,v) => not e(u,v)  (proportional nonzero vectors are not orthogonal)",
+   "Q2": "u coincides with at most one vertex of each other setting (vertices of one setting are not proportional)",
+   "Q3": "c is transitive (across three settings)",
+   "Q4": "c(u,v) => (e(u,w) <=> e(v,w)) for w in a third setting",
+   "Q5": "two coincidences between settings x, y force the third (K-orthogonal complement of the same plane)",
+   "Q6 (optional, valid, not used in the proofs)": "crossed consistency c(u,v), c(w2,w), u,w2 in x, v,w in y => e(u,w) <=> e(v,w2)"
+  },
+  "encoding": "cmodel.build: served-ness propagates along coincidences (a Bob basis anchored at a shared ray serves every setting containing it); same-setting orthogonality induced by a coincidence, s(q,n), is an OR of witnesses c(q,r) & e(r,n) or c(n,r) & e(q,r); T3 ranges over all C(3P,3) anchor triples."
+ },
+ "results": {
+  "P4B11_routeA_B2cores": {
+   "proof": {
+    "P": 4,
+    "B": 11,
+    "cores": 25,
+    "core_sources": [
+     "B2:0",
+     "B2:1",
+     "B2:2",
+     "B2:3",
+     "B2:4",
+     "B2:5",
+     "B2:6",
+     "B2:7",
+     "B2:8",
+     "B2:9",
+     "B2:10",
+     "B2:11",
+     "B2:12",
+     "B2:13",
+     "B2:14",
+     "B2:15",
+     "B2:16",
+     "B2:17",
+     "B2:18",
+     "B2:19",
+     "B2:20",
+     "B2:21",
+     "B2:22",
+     "B2:23",
+     "B2:24"
+    ],
+    "lex": true,
+    "vars": 9244,
+    "clauses": 280621,
+    "base_clauses": 28592,
+    "lex_clauses": 1145,
+    "image_clauses": 250884,
+    "cnf": "proof/P4B11_coinc_B2.cnf.gz",
+    "runs": [
+     {
+      "solver": "cadical195",
+      "result": "UNSAT",
+      "seconds": 37.0,
+      "proof": "proof/P4B11_coinc_B2.drat.gz",
+      "proof_lines": 2011526
+     }
+    ]
+   },
+   "drat": {
+    "log": "logs/drup_P4B11_coinc_B2.log",
+    "verified": true,
+    "lemmas": 880981,
+    "failures": 0,
+    "conflict_at": 880692,
+    "seconds": 587.0
+   },
+   "independent_rup_checker": "formula: 9244 vars, 280621 clauses; top-level conflict after formula: 0\nVERIFIED: empty clause derived after 880692 lemmas (1130545 deletions ignored; explicit empty lemma reached: 0)",
+   "cnf_audit": {
+    "cnf": "proof/P4B11_coinc_B2.cnf.gz",
+    "file_clauses": 280621,
+    "expected_clauses": 280621,
+    "identical_multisets": true,
+    "orbit_sets": 250884,
+    "cores": 25
+   },
+   "lex_audit": {
+    "P": 4,
+    "B": 11,
+    "base_noncard_clauses": 22278,
+    "distinct": 22278,
+    "card_clauses": 6314,
+    "generator_violations": 0,
+    "card_named_vars_equal_all_groups": true,
+    "card_semantics_ok_300": true,
+    "image_sets": 250884,
+    "image_generator_violations": 0
+   },
+   "label": "exact (DRAT-checked) within the coincident-ray model",
+   "cross_solvers": [
+    {
+     "cnf": "proof/P4B11_coinc_B2.cnf.gz",
+     "solver": "glucose4",
+     "clauses": 280621,
+     "result": "UNSAT",
+     "seconds": 41.0,
+     "time_limit": 600.0,
+     "served00_unit": null
+    },
+    {
+     "cnf": "proof/P4B11_coinc_B2.cnf.gz",
+     "solver": "minisat22",
+     "clauses": 280621,
+     "result": "UNSAT",
+     "seconds": 106.1,
+     "time_limit": 600.0,
+     "served00_unit": null
+    }
+   ]
+  },
+  "P4B11_routeB_fresh": {
+   "loop": {
+    "state": "runs/P4B11_fresh.json",
+    "result": "UNSAT",
+    "cores": 27,
+    "open_provisional": 0,
+    "iterations": 27,
+    "core_settings": {
+     "3": 9,
+     "2": 1,
+     "4": 17
+    },
+    "core_C_premises": {
+     "1": 5,
+     "2": 2,
+     "0": 20
+    },
+    "core_N_premises": {
+     "2": 4,
+     "0": 11,
+     "1": 12
+    },
+    "contradictions": {
+     "noncoinc": 16,
+     "positivity": 9,
+     "self_orthogonal": 2
+    },
+    "candidates_with_coincidence": 8,
+    "elapsed_s": 35.7,
+    "found": []
+   },
+   "proof": {
+    "P": 4,
+    "B": 11,
+    "cores": 27,
+    "core_sources": [
+     "M2:0",
+     "M2:1",
+     "M2:2",
+     "M2:3",
+     "M2:4",
+     "M2:5",
+     "M2:6",
+     "M2:7",
+     "M2:8",
+     "M2:9",
+     "M2:10",
+     "M2:11",
+     "M2:12",
+     "M2:13",
+     "M2:14",
+     "M2:15",
+     "M2:16",
+     "M2:17",
+     "M2:18",
+     "M2:19",
+     "M2:20",
+     "M2:21",
+     "M2:22",
+     "M2:23",
+     "M2:24",
+     "M2:25",
+     "M2:26"
+    ],
+    "lex": true,
+    "vars": 9244,
+    "clauses": 235045,
+    "base_clauses": 28592,
+    "lex_clauses": 1145,
+    "image_clauses": 205308,
+    "cnf": "proof/P4B11_coinc_fresh.cnf.gz",
+    "runs": [
+     {
+      "solver": "cadical195",
+      "result": "UNSAT",
+      "seconds": 29.2,
+      "proof": "proof/P4B11_coinc_fresh.drat.gz",
+      "proof_lines": 1455109
+     },
+     {
+      "solver": "glucose4",
+      "result": "UNSAT",
+      "seconds": 22.8
+     },
+     {
+      "solver": "minisat22",
+      "result": "UNSAT",
+      "seconds": 43.4
+     }
+    ]
+   },
+   "drat": {
+    "log": "logs/drup_P4B11_coinc_fresh.log",
+    "verified": true,
+    "lemmas": 637193,
+    "failures": 0,
+    "conflict_at": 636385,
+    "seconds": 280.1
+   },
+   "independent_rup_checker": "formula: 9244 vars, 235045 clauses; top-level conflict after formula: 0\nVERIFIED: empty clause derived after 636385 lemmas (817916 deletions ignored; explicit empty lemma reached: 0)",
+   "cnf_audit": {
+    "cnf": "proof/P4B11_coinc_fresh.cnf.gz",
+    "file_clauses": 235045,
+    "expected_clauses": 235045,
+    "identical_multisets": true,
+    "orbit_sets": 205308,
+    "cores": 27
+   },
+   "label": "exact (DRAT-checked) within the coincident-ray model"
+  },
+  "P3_anyB": {
+   "loop_B14": {
+    "state": "runs/P3B14.json",
+    "result": "UNSAT",
+    "cores": 1,
+    "open_provisional": 0,
+    "iterations": 1,
+    "core_settings": {
+     "3": 1
+    },
+    "core_C_premises": {
+     "0": 1
+    },
+    "core_N_premises": {
+     "0": 1
+    },
+    "contradictions": {
+     "self_orthogonal": 1
+    },
+    "candidates_with_coincidence": 0,
+    "elapsed_s": 0.1,
+    "found": [],
+    "stats": {
+     "full_images": 162,
+     "lazy_cores": 0,
+     "lazy_rounds": 0,
+     "sat_time": 0.02091073989868164,
+     "embed_time": 0.0
+    }
+   },
+   "loop_B200": {
+    "state": "runs/P3B200.json",
+    "result": "UNSAT",
+    "cores": 1,
+    "open_provisional": 0,
+    "iterations": 1,
+    "core_settings": {
+     "3": 1
+    },
+    "core_C_premises": {
+     "0": 1
+    },
+    "core_N_premises": {
+     "0": 1
+    },
+    "contradictions": {
+     "self_orthogonal": 1
+    },
+    "candidates_with_coincidence": 0,
+    "elapsed_s": 0.1,
+    "found": [],
+    "stats": {
+     "full_images": 162,
+     "lazy_cores": 0,
+     "lazy_rounds": 0,
+     "sat_time": 0.016486406326293945,
+     "embed_time": 0.0
+    }
+   },
+   "proof": {
+    "P": 3,
+    "B": 200,
+    "cores": 1,
+    "core_sources": [
+     "M2:0"
+    ],
+    "lex": true,
+    "vars": 1208,
+    "clauses": 4163,
+    "base_clauses": 3537,
+    "lex_clauses": 464,
+    "image_clauses": 162,
+    "cnf": "proof/P3B200_coinc.cnf.gz",
+    "runs": [
+     {
+      "solver": "cadical195",
+      "result": "UNSAT",
+      "seconds": 0.0,
+      "proof": "proof/P3B200_coinc.drat.gz",
+      "proof_lines": 7698
+     },
+     {
+      "solver": "glucose4",
+      "result": "UNSAT",
+      "seconds": 0.0
+     },
+     {
+      "solver": "minisat22",
+      "result": "UNSAT",
+      "seconds": 0.0
+     }
+    ]
+   },
+   "drat": {
+    "log": "logs/drup_P3B200_coinc.log",
+    "verified": true,
+    "lemmas": 3670,
+    "failures": 0,
+    "conflict_at": 3499,
+    "seconds": 0.0
+   },
+   "label": "exact within the coincident-ray model (B = 200 makes the cardinality bound vacuous)"
+  },
+  "P5B8_branch_at_least_one_coincidence": {
+   "segment1": {
+    "state": "runs/P5B8_branchC_seg1.json",
+    "result": null,
+    "cores": 232,
+    "open_provisional": 28,
+    "iterations": 260,
+    "core_settings": {
+     "4": 88,
+     "3": 16,
+     "5": 127,
+     "2": 1
+    },
+    "core_C_premises": {
+     "1": 162,
+     "0": 28,
+     "2": 39,
+     "3": 3
+    },
+    "core_N_premises": {
+     "2": 36,
+     "1": 112,
+     "0": 82,
+     "3": 2
+    },
+    "contradictions": {
+     "noncoinc": 130,
+     "self_orthogonal": 20,
+     "positivity": 82
+    },
+    "candidates_with_coincidence": 260,
+    "elapsed_s": null,
+    "found": [],
+    "stats": {
+     "full_images": 124560,
+     "lazy_cores": 263,
+     "lazy_rounds": 5028,
+     "sat_time": 112.52573108673096,
+     "embed_time": 68.63748002052307
+    }
+   },
+   "final": {
+    "state": "runs/P5B8_branchC_final.json",
+    "result": null,
+    "cores": 1093,
+    "open_provisional": 260,
+    "iterations": 1353,
+    "core_settings": {
+     "4": 248,
+     "3": 34,
+     "5": 810,
+     "2": 1
+    },
+    "core_C_premises": {
+     "1": 845,
+     "0": 138,
+     "2": 105,
+     "3": 4,
+     "4": 1
+    },
+    "core_N_premises": {
+     "2": 53,
+     "1": 230,
+     "0": 805,
+     "3": 5
+    },
+    "contradictions": {
+     "noncoinc": 197,
+     "self_orthogonal": 129,
+     "positivity": 767
+    },
+    "candidates_with_coincidence": 1353,
+    "elapsed_s": null,
+    "found": [],
+    "stats": {
+     "full_images": 302760,
+     "lazy_cores": 1338,
+     "lazy_rounds": 12541,
+     "sat_time": 367.9609286785126,
+     "embed_time": 941.0893840789795
+    },
+    "open_numerics": {
+     "tested": 246,
+     "realizable": 0,
+     "min_residual2": 7.292373270257447e-07,
+     "starts_each": [
+      12
+     ]
+    }
+   },
+   "certificate_check": [
+    "{\"checked\": 1093, \"ok\": 1093, \"failed\": 0}"
+   ],
+   "label": "negative-search / partial: loop did not converge"
+  },
+  "library_P5": {
+   "summary": {
+    "cores": 1037,
+    "certified": 759,
+    "certified_no_N": 490,
+    "N_hist": {
+     "0": 490,
+     "1": 99,
+     "2": 97,
+     "3": 58,
+     "4": 13,
+     "5": 2
+    },
+    "seconds": 967.6,
+    "A3coinc": {
+     "cores": 433,
+     "certified": 420,
+     "certified_no_N": 419
+    },
+    "A3main": {
+     "cores": 418,
+     "certified": 284,
+     "certified_no_N": 28
+    },
+    "B1X5": {
+     "cores": 49,
+     "certified": 30,
+     "certified_no_N": 28
+    },
+    "nonmaxB8": {
+     "cores": 137,
+     "certified": 25,
+     "certified_no_N": 15
+    }
+   },
+   "certificates": "lib/P5_certs_v2 (re-checked: logs/check_lib_P5_v2.log)",
+   "check": [
+    "{\"checked\": 759, \"ok\": 759, \"failed\": 0}"
+   ],
+   "label": "exact (each certificate re-checked by check_coinc.py)"
+  },
+  "open_candidates_probe": {
+   "snapshot": "runs/P5B8_branchC_snapshot_for_open_attack.json",
+   "attempted": 60,
+   "exact_algebraic": 23,
+   "exact_degrees": {
+    "8": 2,
+    "4": 10,
+    "3": 4,
+    "5": 4,
+    "7": 2,
+    "6": 1
+   },
+   "exact_cores_with_coincidence": 17,
+   "numerically_realizable": 0,
+   "min_residual2": 8.330605123336755e-07,
+   "certificates": "certs/open_attack/",
+   "label": "exact for the certified ones (check_coinc.py + B1 algebraic checker); numerical otherwise"
+  },
+  "uncertified_candidates_smax_probe": {
+   "data": {
+    "rows": [
+     {
+      "open_index": 1,
+      "E": 9,
+      "C": 1,
+      "res2": {
+       "5.0": 2.035184211454329e-12,
+       "7.0": 3.54412387460934e-12,
+       "9.0": 7.512865964824936e-13,
+       "11.0": 6.851588819699741e-15
+      }
+     },
+     {
+      "open_index": 5,
+      "E": 8,
+      "C": 1,
+      "res2": {
+       "5.0": 3.6143525635040685e-08,
+       "7.0": 5.949042166212227e-10,
+       "9.0": 3.757697142793239e-12,
+       "11.0": 4.914626213023291e-13
+      }
+     },
+     {
+      "open_index": 10,
+      "E": 8,
+      "C": 1,
+      "res2": {
+       "5.0": 6.43950229716451e-09,
+       "7.0": 1.9406601720095972e-11,
+       "9.0": 1.2775584965199727e-11,
+       "11.0": 3.9469216721661066e-13
+      }
+     },
+     {
+      "open_index": 11,
+      "E": 9,
+      "C": 0,
+      "res2": {
+       "5.0": 9.4421862437895e-12,
+       "7.0": 8.829284042686729e-12,
+       "9.0": 5.063920625287927e-13,
+       "11.0": 9.360835904615464e-11
+      }
+     },
+     {
+      "open_index": 12,
+      "E": 10,
+      "C": 0,
+      "res2": {
+       "5.0": 2.4730222527977125e-10,
+       "7.0": 3.314025012754343e-11,
+       "9.0": 7.066890476813572e-13,
+       "11.0": 1.6373236141976758e-13
+      }
+     },
+     {
+      "open_index": 13,
+      "E": 9,
+      "C": 1,
+      "res2": {
+       "5.0": 4.945812912412001e-10,
+       "7.0": 2.5824305401456134e-11,
+       "9.0": 5.705979109530074e-12,
+       "11.0": 1.1334314269937573e-12
+      }
+     },
+     {
+      "open_index": 14,
+      "E": 11,
+      "C": 0,
+      "res2": {
+       "5.0": 1.2788452197903074e-09,
+       "7.0": 5.0059773172358575e-12,
+       "9.0": 3.989155628121186e-12,
+       "11.0": 1.6335309409190506e-14
+      }
+     },
+     {
+      "open_index": 16,
+      "E": 11,
+      "C": 0,
+      "res2": {
+       "5.0": 2.7419685271835777e-12,
+       "7.0": 2.407760382194336e-12,
+       "9.0": 1.311065983838359e-13,
+       "11.0": 5.559865300597931e-22
+      }
+     }
+    ],
+    "note": "numerical cores of uncertified candidates; residual^2 vs SMAX"
+   },
+   "label": "numerical: residual^2 of numerical cores falls as the conditioning bound grows (degenerate-limit signature)"
+  }
+ },
+ "tests": {
+  "rules_P4": {
+   "trials": 20000,
+   "P": 4,
+   "violations": {},
+   "premises_exercised": {
+    "R1": 245435,
+    "R3": 41823,
+    "Q3": 99375,
+    "Q4": 511230,
+    "Q5": 59529,
+    "Q6": 201164
+   },
+   "true_relations_seen": {
+    "e": 302307,
+    "c": 104142
+   },
+   "seed": 7,
+   "families": {
+    "R1": 621,
+    "R2": 36,
+    "R3": 108,
+    "Q1": 54,
+    "Q2": 108,
+    "Q3": 324,
+    "Q4": 648,
+    "Q5": 108,
+    "Q6": 432
+   }
+  },
+  "rules_P5": {
+   "trials": 8000,
+   "P": 5,
+   "violations": {},
+   "premises_exercised": {
+    "Q4": 513962,
+    "R1": 401098,
+    "R3": 27240,
+    "Q3": 98733,
+    "Q5": 37257,
+    "Q6": 128608
+   },
+   "true_relations_seen": {
+    "e": 204100,
+    "c": 68328
+   },
+   "seed": 8,
+   "families": {
+    "R1": 2115,
+    "R2": 60,
+    "R3": 180,
+    "Q1": 90,
+    "Q2": 180,
+    "Q3": 810,
+    "Q4": 1620,
+    "Q5": 180,
+    "Q6": 720
+   }
+  },
+  "encoding_vs_semantics_P4": {
+   "samples": 1000,
+   "complete_ok": 1000,
+   "complete_fail": 0,
+   "sound_tests": 3996,
+   "sound_ok": 3996,
+   "sound_fail": 0,
+   "with_coincidence": 1000,
+   "same_setting_T3_used": 140,
+   "groups_total": 2004,
+   "group_on_merged_class": 962,
+   "words_covered_total": 59872
+  },
+  "encoding_vs_semantics_P5": {
+   "samples": 40,
+   "complete_ok": 40,
+   "complete_fail": 0,
+   "sound_tests": 160,
+   "sound_ok": 160,
+   "sound_fail": 0,
+   "with_coincidence": 40,
+   "same_setting_T3_used": 12,
+   "groups_total": 84,
+   "group_on_merged_class": 40,
+   "words_covered_total": 8470
+  },
+  "checker_mutations": {
+   "certificates": 787,
+   "mutations": 800,
+   "rejected": 800,
+   "by_kind": {
+    "indep": {
+     "tried": 157,
+     "rejected": 157
+    },
+    "contra": {
+     "tried": 141,
+     "rejected": 141
+    },
+    "exp": {
+     "tried": 165,
+     "rejected": 165
+    },
+    "edge": {
+     "tried": 143,
+     "rejected": 143
+    },
+    "dropN": {
+     "tried": 51,
+     "rejected": 51
+    },
+    "premise": {
+     "tried": 142,
+     "rejected": 142
+    },
+    "dropC": {
+     "tried": 1,
+     "rejected": 1
+    }
+   }
+  },
+  "checker_mutations_branch_certs": {
+   "certificates": 590,
+   "mutations": 400,
+   "rejected": 400,
+   "by_kind": {
+    "dropN": {
+     "tried": 30,
+     "rejected": 30
+    },
+    "exp": {
+     "tried": 76,
+     "rejected": 76
+    },
+    "premise": {
+     "tried": 73,
+     "rejected": 73
+    },
+    "edge": {
+     "tried": 58,
+     "rejected": 58
+    },
+    "indep": {
+     "tried": 67,
+     "rejected": 67
+    },
+    "contra": {
+     "tried": 56,
+     "rejected": 56
+    },
+    "dropC": {
+     "tried": 40,
+     "rejected": 40
+    }
+   }
+  },
+  "lex_audit_routeB": {
+   "P": 4,
+   "B": 11,
+   "base_noncard_clauses": 22278,
+   "distinct": 22278,
+   "card_clauses": 6314,
+   "generator_violations": 0,
+   "card_named_vars_equal_all_groups": true,
+   "card_semantics_ok_300": true,
+   "image_sets": 205308,
+   "image_generator_violations": 0
+  },
+  "lex_audit_P3": {
+   "P": 3,
+   "B": 200,
+   "base_noncard_clauses": 3537,
+   "distinct": 3537,
+   "card_clauses": 0,
+   "generator_violations": 0,
+   "card_named_vars_equal_all_groups": false,
+   "card_semantics_ok_300": true,
+   "image_sets": 162,
+   "image_generator_violations": 0
+  },
+  "cnf_audit_P3": {
+   "cnf": "proof/P3B200_coinc.cnf.gz",
+   "file_clauses": 4163,
+   "expected_clauses": 4163,
+   "identical_multisets": true,
+   "orbit_sets": 162,
+   "cores": 1
+  },
+  "all_c_zero_equals_graph_sat_P4": {
+   "P": 4,
+   "B": 11,
+   "samples": 200,
+   "agree": 200,
+   "disagree": 0,
+   "sat_among_agree": 162
+  },
+  "all_c_zero_equals_graph_sat_P5": {
+   "P": 5,
+   "B": 8,
+   "samples": 100,
+   "agree": 100,
+   "disagree": 0,
+   "sat_among_agree": 72
+  },
+  "checker_branch_certs": [
+   "{\"checked\": 1093, \"ok\": 1093, \"failed\": 0}"
+  ],
+  "checker_open_attack_certs": [
+   "{\"checked\": 23, \"ok\": 23, \"failed\": 0}"
+  ]
+ },
+ "replay_log": [
+  "== 1a. B2 certificates, B1 checker",
+  "{\"checked\": 25, \"ok\": 25, \"failed\": 0, \"cores_by_tag\": {\"B2\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]}}",
+  "== 1b. fresh-run certificates",
+  "{\"checked\": 27, \"ok\": 27, \"failed\": 0}",
+  "== 2a. route A (B2 cores), regenerated into proof_regen/",
+  "{\"solver\": \"cadical195\", \"result\": \"UNSAT\", \"seconds\": 38.6}",
+  "{\"solver\": \"glucose4\", \"result\": \"UNSAT\", \"seconds\": 40.7}",
+  "{\"solver\": \"minisat22\", \"result\": \"UNSAT\", \"seconds\": 102.2}",
+  "== 2b. route B (fresh cores), regenerated into proof_regen/",
+  "{\"solver\": \"cadical195\", \"result\": \"UNSAT\", \"seconds\": 26.7}",
+  "{\"solver\": \"glucose4\", \"result\": \"UNSAT\", \"seconds\": 20.5}",
+  "{\"solver\": \"minisat22\", \"result\": \"UNSAT\", \"seconds\": 37.2}",
+  "route A CNF identical to archived",
+  "route B CNF identical to archived",
+  "== 3. audits",
+  "{\"cnf\": \"proof/P4B11_coinc_B2.cnf.gz\", \"file_clauses\": 280621, \"expected_clauses\": 280621, \"identical_multisets\": true, \"orbit_sets\": 250884, \"cores\": 25}",
+  "{\"cnf\": \"proof/P4B11_coinc_fresh.cnf.gz\", \"file_clauses\": 235045, \"expected_clauses\": 235045, \"identical_multisets\": true, \"orbit_sets\": 205308, \"cores\": 27}",
+  "{\"P\": 4, \"B\": 11, \"base_noncard_clauses\": 22278, \"distinct\": 22278, \"card_clauses\": 6314, \"generator_violations\": 0, \"card_named_vars_equal_all_groups\": true, \"card_semantics_ok_300\": true, \"image_sets\": 250884, \"image_generator_violations\": 0}",
+  "== 4. DRAT checks of the archived proofs (about 10 and 5 min)",
+  "s VERIFIED",
+  "s VERIFIED",
+  "== 5. consistency tests",
+  "{\"trials\": 2000, \"P\": 4, \"violations\": {}, \"premises_exercised\": {\"R1\": 25054, \"Q3\": 10188, \"Q4\": 52406, \"R3\": 4359, \"Q5\": 5922, \"Q6\": 20428}, \"true_relations_seen\": {\"e\": 30910, \"c\": 10532}, \"seed\": 11, \"families\": {\"R1\": 621, \"R2\": 36, \"R3\": 108, \"Q1\": 54, \"Q2\": 108, \"Q3\": 324, \"Q4\": 648, \"Q5\": 108, \"Q6\": 432}}",
+  "{\"samples\": 100, \"complete_ok\": 100, \"complete_fail\": 0, \"sound_tests\": 389, \"sound_ok\": 389, \"sound_fail\": 0, \"with_coincidence\": 100, \"same_setting_T3_used\": 20, \"groups_total\": 197, \"group_on_merged_class\": 100, \"words_covered_total\": 6205}"
+ ],
+ "branch_decomposition_5x8": "The coincident-ray 5x8 formula F (base + full orbits of all cores) is relabelling-invariant. Every solution has either all c = 0 (then it is a solution of the distinct-ray model nonmax/graph_sat.py, the subject of track M1) or some c(u,v) = 1; relabelling maps u -> (0,0), v -> (1,0). F & c((0,0),(1,0)) is invariant under the stabilizer H of that pair, so lex-leader clauses for generators of H are sound; lazily added core images give a sub-formula, so UNSAT of the lazy formula would imply UNSAT of F & (OR c). Hence: extended 5x8 UNSAT <=> distinct-ray 5x8 UNSAT and branch UNSAT. The branch was NOT closed here.",
+ "resources": {
+  "cpu_cap": 2,
+  "wall_time": "about 2h15m of the 3.5h cap",
+  "cap_note": "twice, for a few minutes each (around 06:00 and 06:06-06:10), a short numerical test ran as a third process next to the DRAT checker and the 5x8 loop; otherwise at most 2 processes"
+ },
+ "sha256": {
+  "proof/P3B200_coinc.cnf.gz": "be5324eb56452e549c023335d9489d8a8c0354e0e1bf34c7e5e336195ee890f0",
+  "proof/P3B200_coinc.drat.gz": "96414f3be0520a15ad593781090e5607e0a4b4116b88fb5f091cb497013391b4",
+  "proof/P3B200_coinc.json": "922b57c46506226b3d8c0cca015bdaef495865125b6bc4d8d03b96c5ed58c0a4",
+  "proof/P4B11_coinc_B2.cnf.gz": "5816129274e88a8bd9b7159988b17464f7ed9c7407d52a35c9329968c837d434",
+  "proof/P4B11_coinc_B2.drat.gz": "e2ac516ddaeacf06607a5ed161c69566ac60273879bd51946ae4790c7a541da2",
+  "proof/P4B11_coinc_B2.json": "c5970a648f26a8b977631e09996113cfc16c32364d85d533ebc717c84a1061f2",
+  "proof/P4B11_coinc_fresh.cnf.gz": "9dc65826650f677b94d85309fde15e9933d7b0aa3d36a169180a68b49d8f4e2b",
+  "proof/P4B11_coinc_fresh.drat.gz": "dd2fbceea8e08a7da726515ee013a3c31f97be88b7a40d7430455930d28d538f",
+  "proof/P4B11_coinc_fresh.json": "79a3001a690040c3c01f855842187ee5cbc328478ea653f1d0c4119835b03d23"
+ },
+ "drup_check_source_sha256": "81c54a7bb7874c018766f0961d0c62b082d452ef15847e55505abd515e893e31 (attack/exact/cegar4x11/drup_check.c)",
+ "independent_rup_checker": "myrup_indep compiled from attack/verify/B2/C1-independent/myrup.c (round-one skeptic code)"
+}

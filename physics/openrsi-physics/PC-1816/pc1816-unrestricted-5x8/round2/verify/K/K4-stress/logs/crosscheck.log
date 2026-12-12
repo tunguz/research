@@ -1,0 +1,21 @@
+control {'s': [np.float64(1.0), np.float64(1.0), np.float64(0.05)], 'E_symH_quad': 0.050000000000000024, 'E_symH_exact': 0.05, 'E_asymH_quad': 0.07560975609756102, 'E_asymH_formula': 0.075609756097561, 'E_asymH_ratio': 0.7560975609756101, 'Ep_asymF_quad': 0.050000000000000024, 'Ep_asymF_bound': 0.05}
+control {'s': [np.float64(1.0), np.float64(0.7), np.float64(0.05)], 'E_symH_quad': 0.050000000000000024, 'E_symH_exact': 0.05, 'E_asymH_quad': 0.07999999999999984, 'E_asymH_formula': 0.08, 'E_asymH_ratio': 0.7999999999999983}
+control {'s': [np.float64(1.0), np.float64(0.02), np.float64(0.002)], 'E_symH_quad': 0.002000000000000001, 'E_symH_exact': 0.002, 'E_asymH_quad': 0.003960861056751417, 'E_asymH_formula': 0.003960861056751468, 'E_asymH_ratio': 0.9902152641878543}
+control {'s': [np.float64(1.0), np.float64(0.3), np.float64(0.3)], 'E_symH_quad': 0.29999999999999993, 'E_symH_exact': 0.3, 'E_asymH_quad': 0.54375, 'E_asymH_formula': 0.54375, 'E_asymH_ratio': 0.90625}
+control {'s': [np.float64(1.0), np.float64(1.0), np.float64(1.0)], 'E_symH_quad': 0.9999999999999999, 'E_symH_exact': 1.0, 'E_asymH_quad': 0.9999999999999999, 'E_asymH_formula': 1.0, 'E_asymH_ratio': 0.49999999999999994, 'Ep_asymF_quad': 0.6666666666666666, 'Ep_asymF_bound': 1.0}
+control {'s': [np.float64(1.0), np.float64(0.5), np.float64(0.0)], 'E_symH_quad': 0.0, 'E_symH_exact': 0.0, 'E_asymH_quad': 0.0, 'E_asymH_formula': 0.0, 'E_asymH_ratio': None}
+twoout {'s': [np.float64(1.0), np.float64(1.0), np.float64(0.23903041307183429)], 'q1': 0.08285359797321774, 'quad': 0.23903041307183406, 'quad_err': 1.6337195082361464e-14, 'bound': 0.23903041307183429, 'track_exact_4000': np.float64(0.23902962217069193)}
+twoout {'s': [np.float64(1.0), np.float64(1.0), np.float64(0.06259079710770522)], 'q1': 0.057440107346138566, 'quad': 0.06259079710770532, 'quad_err': 3.203249264346876e-14, 'bound': 0.06259079710770522, 'track_exact_4000': np.float64(0.06259079710770522)}
+twoout {'s': [np.float64(1.0), np.float64(1.0), np.float64(0.14439412250377417)], 'q1': 0.09489007993130731, 'quad': 0.14439412250377368, 'quad_err': 9.486446081170698e-15, 'bound': 0.14439412250377417, 'track_exact_4000': np.float64(0.144394122503774)}
+twoout {'s': [np.float64(1.0), np.float64(1.0), np.float64(0.28508441132285084)], 'q1': 0.25923906749231473, 'quad': 0.28508441132285034, 'quad_err': 6.378779111157387e-15, 'bound': 0.28508441132285084, 'track_exact_4000': np.float64(0.28508441132284984)}
+twoout {'s': [np.float64(1.0), np.float64(1.0), np.float64(0.21971897615395258)], 'q1': 0.17922192395793557, 'quad': 0.21971897615395272, 'quad_err': 4.751223537279706e-14, 'bound': 0.21971897615395258, 'track_exact_4000': np.float64(0.21972262705564577)}
+twoout {'s': [np.float64(1.0), np.float64(1.0), np.float64(0.11528774631114379)], 'q1': 0.04437291084593133, 'quad': 0.1152877463111438, 'quad_err': 8.747629733289069e-15, 'bound': 0.11528774631114379, 'track_exact_4000': np.float64(0.11528774631114369)}
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K4-stress/indep.py:150: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  v, e = quad(f, a, b, epsabs=epsabs, epsrel=epsrel, limit=400)
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/K/K4-stress/indep.py:150: IntegrationWarning: Extremely bad integrand behavior occurs at some points of the
+  integration interval.
+  v, e = quad(f, a, b, epsabs=epsabs, epsrel=epsrel, limit=400)
+{'n': 720, 'max_abs_quad_minus_track': np.float64(4.0719043639433905e-05), 'max_abs_quad_minus_mid': 3.807061666243061e-06, 'max_abs_quad_minus_mc': 0.0024284252744385393, 'max_ratio_by_rule': {'symH': 0.5072755975803835, 'symF': 1.0000000000000013, 'asymH': 0.510775284776919, 'asymF': 1.0000000000000082, 'pdF': 1.0000000000000082, 'pdH': 0.510775284776919}, 'seconds': 109.46669101715088}
+EXIT 0

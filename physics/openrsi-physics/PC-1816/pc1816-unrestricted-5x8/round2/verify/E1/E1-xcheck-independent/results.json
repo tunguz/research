@@ -1,0 +1,129 @@
+{
+ "claim_id": "E1-xcheck",
+ "verdict": "confirmed: not refuted, not overstated",
+ "independent_reconstruction": {
+  "label": "exact",
+  "configuration": "E57 library rebuilt from scratch in exact Eisenstein arithmetic (57 rays, 22 bases); bases [10,11,12,14,16,19] give exactly the exponents in the track's results.json; 108 special lines (18 own-basis, 81 with 2 incidences in 2 bases, 9 with 4 incidences in 4 bases) + 18 planes; 126 distinct masks",
+  "symmetry_group": "36 slot permutations induced by unitary or antiunitary maps (Gram-matrix equivalence with propagated phases); 28 word orbits (1 of size 9, 14 of 18, 13 of 36); S72 = orbits of (0,0,0,0,0,2),(0,0,0,1,0,0),(0,0,0,1,0,2) equals cert_I.json test_set",
+  "agreement_with_track_data": {
+   "track_wperms_equal_mine": true,
+   "n_track": 36,
+   "word_order_equal": true,
+   "mask_sets_equal": true
+  }
+ },
+ "a_min6_family": {
+  "label": "exact (own enumeration; exact integer certificates over Z[sqrt(-3)] found by HiGHS LP + cutting planes, re-verified by standalone check_certs.py)",
+  "closed_subsets_of_S72_with_ge6_words": 3127627,
+  "minimal": 269316,
+  "minimal_size_hist": [
+   [
+    6,
+    269316
+   ]
+  ],
+  "orbit_reps_under_own_group": 7576,
+  "tested": "ALL 269316 minimal sets (not only orbit representatives)",
+  "outcome": {
+   "infeasible-exact": 269316
+  },
+  "orbit_reps_outcome": {
+   "infeasible-exact": 7576
+  },
+  "certificates": 1869
+ },
+ "b_clique_pairs": {
+  "label": "exact",
+  "pairs": 820,
+  "outcome": {
+   "infeasible-exact": 820
+  }
+ },
+ "c_P435": {
+  "label": "exact",
+  "listed_pairs": 7182,
+  "minimal_heavy_cliques_reenumerated": 144,
+  "heavy_size_hist": [
+   [
+    3,
+    144
+   ]
+  ],
+  "bruteforce_sizes_2_3_agree": true,
+  "orbit_reps_under_own_group": 227,
+  "total_weight": 1044,
+  "U": 24,
+  "weights_by_orbit": {
+   "(0,0,0,0,0,0)": 4,
+   "(0,0,0,0,0,2)": 20,
+   "(0,0,0,1,0,0)": 24,
+   "(0,0,0,1,0,1)": 4,
+   "(0,0,0,1,0,2)": 1
+  },
+  "outcome": {
+   "infeasible-exact": 7326
+  }
+ },
+ "d_single_words": {
+  "label": "numerical (two methods)",
+  "lp_cutting_plane": {
+   "feasible": 711,
+   "undecided": 18
+  },
+  "lp_undecided_note": "the 18 LP-undecided words (400-cut cap reached, LP value -1.4e-7..-2.6e-8, i.e. converging to 0) are exactly the orbit of (0,0,0,1,0,0): I lies on the boundary of C(w) there",
+  "worst_nnls_residual_of_lp_rank_one_decompositions": 3.231094951141658e-16,
+  "primal_least_squares_all_729_words_worst_residual": 5.343747030145919e-14,
+  "conclusion": "all 729 words excludable at G = I (explicit nonnegative eligible decompositions, residual <= 5.4e-14)"
+ },
+ "standalone_exact_checker": {
+  "script": "check_certs.py (python3 -B, standard library, Fractions, separate representation)",
+  "result": "min6 269316/269316, clique pairs 820/820, P435 pairs 7182/7182, heavy triples 144/144 certified; 5520 certificates, all Tr H < 0",
+  "negative_control": "families_neg.json (3 tight-frame 144-word sets, 30 pairs and 30 6-subsets of them, 729 single words, all feasible): 0 certified"
+ },
+ "controls": {
+  "sympy_recheck_of_25_certificates_over_all_126_generators_mismatches": 0,
+  "tight_frame_quadruples": 3,
+  "T144_oracle_outcomes": {
+   "feasible": 3
+  },
+  "random_subsets_of_T144": {
+   "2:feasible": 9,
+   "6:feasible": 9
+  }
+ },
+ "track_rerun_in_this_folder": {
+  "xcheck_P435": "7326 sets (7182 pairs, 144 heavy), 227 reps, 0 feasible",
+  "xcheck_clique": "820 pairs, 0 jointly excludable; 729/729 words excludable",
+  "count_closed": "3127627 closed, 269316 minimal (all size 6)",
+  "xcheck_min6": "7576 reps (one part), 0 feasible",
+  "note": "track scripts were run with cwd = track_rerun/ so all outputs stayed in this folder"
+ },
+ "caveats": [
+  "The track's cross-check shares the generator construction (povm_check.Cone, also used inside core.Engine), the symmetry group (cg_sym) and the Clarabel solver with the main pipeline; it is independent only in the conic formulation. My re-check replaces all of these (own geometry, own group, HiGHS LP, exact certificates).",
+  "povm_check.Cone.feasible returns False on solver exceptions and on any status other than optimal/optimal_inaccurate, so the track's '0 feasible' alone cannot separate infeasibility from solver failure; my exact certificates settle every set.",
+  "For the 729-word statement the track accepts optimal_inaccurate as feasible; my explicit decompositions (residual <= 5.4e-14) are numerical, not exact (exact membership certificates cert_member.json were not checked here)."
+ ],
+ "files": [
+  "geom.py",
+  "sym.py",
+  "oracle.py",
+  "run_a.py",
+  "run_bcd.py",
+  "control.py",
+  "dump_certs.py",
+  "check_certs.py",
+  "sym_group.json",
+  "res_a_min6.json",
+  "res_a_min6_reps_checkpoint.json",
+  "res_bcd.json",
+  "res_control.json",
+  "families.json",
+  "families_neg.json",
+  "certs_all.json",
+  "certs_bc.json",
+  "track_rerun/",
+  "logs/"
+ ],
+ "wall_time_minutes": 22,
+ "cpu_processes_max": 2
+}

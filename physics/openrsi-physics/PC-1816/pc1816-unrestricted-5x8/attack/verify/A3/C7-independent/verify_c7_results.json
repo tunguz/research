@@ -1,0 +1,327 @@
+{
+ "part1_core": {
+  "n_cores_in_state": 418,
+  "core12_raw": [
+   [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  ],
+  "matches_claimed_edges": true,
+  "n_edges": 6,
+  "settings_used": [
+   0,
+   1,
+   2
+  ],
+  "core_info_kind": "numerical",
+  "core_info_exact": false,
+  "core_info_best_state_s": [
+   1.0,
+   0.9615384615384616,
+   0.038461538461538464
+  ],
+  "core_info_residual2": 5.038450738897372e-09,
+  "core_info_active": [
+   "triangle",
+   "2m"
+  ],
+  "preloaded_count_per_runs": [
+   165,
+   165,
+   165
+  ],
+  "n_preload_cores": 165,
+  "core12_equal_to_a_preloaded_core_plain": false
+ },
+ "part2_K": {
+  "K": "Matrix([[1, 2/3, sqrt(3)/2], [2/3, 1, sqrt(3)/2], [sqrt(3)/2, sqrt(3)/2, 1]])",
+  "leading_minors": [
+   "1",
+   "5/9",
+   "1/18"
+  ],
+  "char_poly_det(lam I - K)": "(3*lam - 1)*(6*lam**2 - 16*lam + 1)/18",
+  "K_eigenvalues": [
+   "1/3",
+   "4/3 - sqrt(58)/6",
+   "sqrt(58)/6 + 4/3"
+  ],
+  "K_eigenvalues_float": [
+   0.3333333333333333,
+   0.06403781568934862,
+   2.602628850977318
+  ],
+  "Kinv": "Matrix([[9/2, 3/2, -3*sqrt(3)], [3/2, 9/2, -3*sqrt(3)], [-3*sqrt(3), -3*sqrt(3), 10]])",
+  "f(e1,e2)=(Kinv)_21*K_12": "1",
+  "G_eigenvalues=1/eig(K)": [
+   "sqrt(58) + 8",
+   "3",
+   "8 - sqrt(58)"
+  ],
+  "schmidt_s_normalized_s1=1": [
+   1.0,
+   0.43830748005030196,
+   0.15685997268129911
+  ],
+  "triangle_slack_exact": "-sqrt(sqrt(58) + 8) + sqrt(8 - sqrt(58)) + sqrt(3)",
+  "triangle_slack_float": -1.5997685924637302,
+  "s1_over_s3_exact": "sqrt(8 - sqrt(58))*(sqrt(58) + 8)**(3/2)/6",
+  "s1_over_s3_float": 6.375112674740509
+ },
+ "part3_exact_config": {
+  "B0_unnormalized": "Matrix([[-3, 0, 2*sqrt(3)]])",
+  "B1_unnormalized": "Matrix([[3/2, 9/2, -3*sqrt(3)]])",
+  "B2_unnormalized": "Matrix([[1, 0, 0]])",
+  "A1_unnormalized": "Matrix([[0, 1, sqrt(3)/2]])",
+  "C0_unnormalized": "Matrix([[9/2, 3/2, -3*sqrt(3)]])",
+  "C1_unnormalized": "Matrix([[0, 1, 0]])",
+  "C2_unnormalized": "Matrix([[0, -sqrt(3)/2, 1]])",
+  "A0_unnormalized": "Matrix([[1, 19/39 - 20*sqrt(3)/13, 35/13 - 59*sqrt(3)/78]])",
+  "A2_unnormalized": "Matrix([[-5/4 + sqrt(3)/24, -5/12 - 5*sqrt(3)/24, 11/36 + 5*sqrt(3)/6]])",
+  "K_orthonormal_exact": true,
+  "edge_values_exact": {
+   "A1-B1": "0",
+   "A1-B2": "0",
+   "A1-C2": "0",
+   "B0-C1": "0",
+   "B2-C1": "0",
+   "B2-C2": "0"
+  },
+  "all_edges_zero_exact": true,
+  "parallel_pairs_across_settings": [],
+  "all_cross_setting_orthogonal_pairs": [
+   "A1-B1",
+   "A1-B2",
+   "A1-C2",
+   "B0-C1",
+   "B2-C1",
+   "B2-C2"
+  ]
+ },
+ "part4_physical_check": {
+  "mp_dps": 60,
+  "max_alice_orthonormality_defect": "1.4002e-60",
+  "max_bob_conditional_overlap_on_edges": "1.5801e-62",
+  "max_G_adjacency_residual_on_edges": "4.2783e-61",
+  "alice_outcome_probabilities": {
+   "0": [
+    0.20870831236355172,
+    0.02834008097165992,
+    0.7629516066647883
+   ],
+   "1": [
+    0.3684210526315789,
+    0.5789473684210527,
+    0.05263157894736842
+   ],
+   "2": [
+    0.5789473684210527,
+    0.05263157894736842,
+    0.3684210526315789
+   ]
+  },
+  "schmidt_amplitudes_normalized": [
+   1.0,
+   0.43830748005030196,
+   0.15685997268129911
+  ]
+ },
+ "part5_characterization": {
+  "random_spectra_checked": 40,
+  "max_excess_over_formula(should be <=~1e-12)": 3.3306690738754696e-15,
+  "min_ratio_local_opt/formula": 0.9999999997446862,
+  "max_ratio_local_opt/formula": 1.000000000000007,
+  "rows_first5": [
+   {
+    "s": [
+     1.0,
+     0.9138001605491713,
+     0.2265725589087745
+    ],
+    "Fmax_formula": 0.029185113872498294,
+    "best_random": 0.028052152094179706,
+    "best_local_opt": 0.02918511387249833
+   },
+   {
+    "s": [
+     1.0,
+     0.6757182848548654,
+     0.4519822563794759
+    ],
+    "Fmax_formula": 0.02758550432948162,
+    "best_random": 0.025795579177857547,
+    "best_local_opt": 0.027585504329481664
+   },
+   {
+    "s": [
+     1.0,
+     0.8539665241243374,
+     0.6797796159604383
+    ],
+    "Fmax_formula": 0.0013305370232550057,
+    "best_random": 0.001150875590165223,
+    "best_local_opt": 0.0013305370232550072
+   },
+   {
+    "s": [
+     1.0,
+     0.702678025600189,
+     0.6939236906116947
+    ],
+    "Fmax_formula": 2.039584215497053e-05,
+    "best_random": 1.0304306032823113e-05,
+    "best_local_opt": 2.0395842154949716e-05
+   },
+   {
+    "s": [
+     1.0,
+     0.8050301923504687,
+     0.22028990834993742
+    ],
+    "Fmax_formula": 0.13651827040221098,
+    "best_random": 0.13280739464015648,
+    "best_local_opt": 0.13651827040221126
+   }
+  ],
+  "Fmax_exact_at_claimed_K": "121/96",
+  "Fmax_float_at_claimed_K": 1.2604166666666667,
+  "max_Fmax_on_grid_region(m=13, closed triangle)": 0.2396256306988573,
+  "argmax": [
+   1.0,
+   0.9612499999999999,
+   0.03875000000000006
+  ],
+  "max_Fmax_on_grid_closed_triangle(any s3>0)": 0.24984357897940057,
+  "Fmax_at_core_info_best_state(1,25/26,1/26)": 0.2397081599999993,
+  "seconds": 10.71720814704895
+ },
+ "part6_direct_realizer": {
+  "cases": [
+   {
+    "case": "claimed_K",
+    "s": [
+     1.0,
+     0.43830748005030196,
+     0.15685997268129914
+    ],
+    "Fmax_formula": 1.260416666666666,
+    "triangle_slack": -0.4048325472683989,
+    "least_squared_residual_direct": 1.3185115763116916e-31
+   },
+   {
+    "case": "core_info_corner",
+    "s": [
+     1.0,
+     0.9615384615384616,
+     0.038461538461538464
+    ],
+    "Fmax_formula": 0.2397081599999993,
+    "triangle_slack": 0.0,
+    "least_squared_residual_direct": 5.038455975577729e-09
+   },
+   {
+    "case": "closed_triangle_point",
+    "s": [
+     1.0,
+     0.7,
+     0.3
+    ],
+    "Fmax_formula": 0.12036651395251988,
+    "triangle_slack": 0.0,
+    "least_squared_residual_direct": 0.0012550938769060377
+   },
+   {
+    "case": "max_entangled",
+    "s": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "Fmax_formula": 0.0,
+    "triangle_slack": 1,
+    "least_squared_residual_direct": 0.52675895256932
+   },
+   {
+    "case": "Fmax=1.1_s3=0.15",
+    "s": [
+     1.0,
+     0.5689529825136951,
+     0.15
+    ],
+    "Fmax_formula": 1.1000000000001413,
+    "triangle_slack": -0.2810470174863049,
+    "least_squared_residual_direct": 9.40339763271791e-28
+   },
+   {
+    "case": "Fmax=0.9_s3=0.15",
+    "s": [
+     1.0,
+     0.6297227577114368,
+     0.15
+    ],
+    "Fmax_formula": 0.8999999999999642,
+    "triangle_slack": -0.22027724228856316,
+    "least_squared_residual_direct": 5.33722555988353e-07
+   }
+  ],
+  "seconds": 245.5715012550354,
+  "note": "scipy least_squares trf, complex Alice-representation unknowns, random starts; numerical cross-check of the exact characterization"
+ }
+}

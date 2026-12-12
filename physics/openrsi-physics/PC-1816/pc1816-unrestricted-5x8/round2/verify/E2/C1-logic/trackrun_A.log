@@ -1,0 +1,30 @@
+{
+ "records": 501,
+ "verified": 501,
+ "failed": [],
+ "uncertified": [],
+ "by_lib": {
+  "e57": 501
+ }
+}
+$PY -B verify_dead_exact_copy.py $R/dead7_exact.jsonl  1.12s user 0.01s system 99% cpu 1.139 total
+{
+ "records": 143,
+ "verified": 130,
+ "failed": [],
+ "skipped": 13,
+ "k_hist": {
+  "7": 130
+ }
+}
+$PY -B verify_cliques.py $R/clique7.jsonl 7  13.90s user 0.03s system 99% cpu 13.952 total
+{
+ "records": 13,
+ "verified": 13,
+ "failed": [],
+ "skipped": 0,
+ "k_hist": {
+  "7": 13
+ }
+}
+$PY -B verify_cliques.py $R/clique7_retry.jsonl 7  1.60s user 0.01s system 99% cpu 1.611 total

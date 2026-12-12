@@ -1,0 +1,210 @@
+{
+  "schema": "val70_proj_search_r10_v1",
+  "library": {
+    "n_rays_val165": 165,
+    "n_rays_val201": 201,
+    "n_onbs_val45": 30,
+    "n_onbs_val120": 40,
+    "n_onbs_val70": 70,
+    "n_etfs6_val36": 12,
+    "n_sics9_val45": 10,
+    "n_settings_val92": 92,
+    "conv1_orth_edges_val165": 570,
+    "conv2_orth_edges_val165": 245
+  },
+  "exact_theorems": {
+    "conv2_all_m_n_le_70": {
+      "status": "exact",
+      "result": "ZERO projective m x n games (1 <= m, n <= 70) in Val_70 under Conv2 (a^T b = 0)",
+      "proof": "Single explicit 70-trit word uncovered by all 70 Bob ONBs",
+      "cert": "certs/cert_val70_proj_excl_r10.json.gz"
+    },
+    "conv1_all_min_mn_le_6": {
+      "status": "exact",
+      "result": "ZERO projective m x n games with min(m, n) <= 6 (hence ZERO 5x8, 8x5, 6x7, 7x6, 5x9, 6x8, 5x70, 6x70) in Val_70 under Conv1 (a^dagger b = 0)",
+      "total_m5_subsets": 12103014,
+      "total_m6_subsets": 131115985,
+      "s6_orb4_count": 1574,
+      "c70_4_verified": 916895,
+      "tot_M_p5_checks": 26376,
+      "tot_p5_fixes": 0,
+      "tot_orth_U_killed": 20416,
+      "cert": "certs/cert_val70_proj_excl_r10.json.gz"
+    },
+    "val165_ks13_splits": {
+      "status": "exact",
+      "ks13_indices_in_val70": [
+        2,
+        6,
+        9,
+        11,
+        12,
+        18,
+        20,
+        25,
+        28,
+        30,
+        32,
+        33,
+        36
+      ],
+      "5x8_hits_conv1": 0,
+      "5x8_total": 1287,
+      "6x7_hits_conv1": 0,
+      "6x7_total": 1716,
+      "5x8_hits_conv2": 0,
+      "6x7_hits_conv2": 0,
+      "is_13x13_game_conv1": true
+    },
+    "positive_controls": {
+      "ks9_v45_vs_26_val70_conv1": {
+        "m": 9,
+        "n": 70,
+        "uncovered": 0,
+        "total_words": 19683
+      },
+      "hesse4_vs_titov12_in_val165_conv1": {
+        "m": 4,
+        "n": 12,
+        "uncovered": 0,
+        "total_words": 81
+      }
+    }
+  },
+  "exhaustive_c_searches": [
+    {
+      "alice": "Val_70",
+      "m": 5,
+      "bob": "Val_70",
+      "conv": "Conv1",
+      "total_subsets": 12103014,
+      "method": "exhaustive_direct",
+      "full_hits": 0,
+      "max_cov_words": 0,
+      "total_words": 243
+    },
+    {
+      "alice": "Val_70",
+      "m": 5,
+      "bob": "Val_70",
+      "conv": "Conv2",
+      "total_subsets": 12103014,
+      "method": "exhaustive_direct",
+      "full_hits": 0,
+      "max_cov_words": 0,
+      "total_words": 243
+    },
+    {
+      "alice": "Val_70",
+      "m": 6,
+      "bob": "Val_70",
+      "conv": "Conv1",
+      "total_subsets": 131115985,
+      "method": "exhaustive_direct",
+      "full_hits": 0,
+      "max_cov_words": 703,
+      "total_words": 729
+    },
+    {
+      "alice": "Val_70",
+      "m": 6,
+      "bob": "Val_70",
+      "conv": "Conv2",
+      "total_subsets": 131115985,
+      "method": "exhaustive_direct",
+      "full_hits": 0,
+      "max_cov_words": 681,
+      "total_words": 729
+    },
+    {
+      "alice": "Val_70",
+      "m": 5,
+      "bob": "Val_92",
+      "conv": "Conv1",
+      "total_subsets": 12103014,
+      "method": "exhaustive_orb3_mod_S6",
+      "checked_orb3_ext": 289641,
+      "full_hits": 0,
+      "max_cov_words": 0,
+      "total_words": 243
+    },
+    {
+      "alice": "Val_70",
+      "m": 5,
+      "bob": "Val_92",
+      "conv": "Conv2",
+      "total_subsets": 12103014,
+      "method": "exhaustive_orb3_mod_S6",
+      "checked_orb3_ext": 289641,
+      "full_hits": 0,
+      "max_cov_words": 0,
+      "total_words": 243
+    },
+    {
+      "alice": "Val_70",
+      "m": 6,
+      "bob": "Val_92",
+      "conv": "Conv1",
+      "total_subsets": 131115985,
+      "method": "exhaustive_orb3_mod_S6",
+      "checked_orb3_ext": 6275555,
+      "full_hits": 0,
+      "max_cov_words": 703,
+      "total_words": 729
+    },
+    {
+      "alice": "Val_70",
+      "m": 6,
+      "bob": "Val_92",
+      "conv": "Conv2",
+      "total_subsets": 131115985,
+      "method": "exhaustive_orb3_mod_S6",
+      "checked_orb3_ext": 6275555,
+      "full_hits": 0,
+      "max_cov_words": 681,
+      "total_words": 729
+    },
+    {
+      "alice": "Val_70",
+      "m": 7,
+      "bob": "Val_70",
+      "conv": "Conv1",
+      "total_subsets": 1198774720,
+      "method": "exhaustive_orb3_mod_S6",
+      "checked_orb3_ext": 100408880,
+      "full_hits": 0,
+      "max_cov_words": 2179,
+      "total_words": 2187,
+      "best_A": [
+        0,
+        2,
+        4,
+        7,
+        8,
+        14,
+        29
+      ]
+    },
+    {
+      "alice": "Val_70",
+      "m": 7,
+      "bob": "Val_92",
+      "conv": "Conv1",
+      "total_subsets": 1198774720,
+      "method": "exhaustive_orb3_mod_S6",
+      "checked_orb3_ext": 100408880,
+      "full_hits": 0,
+      "max_cov_words": 2179,
+      "total_words": 2187,
+      "best_A": [
+        0,
+        2,
+        4,
+        7,
+        8,
+        14,
+        29
+      ]
+    }
+  ]
+}

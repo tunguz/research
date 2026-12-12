@@ -1,0 +1,598 @@
+{
+ "negative_controls": [
+  [
+   "drop last separator",
+   "rejected: 1 heavy closed sets without certified subset"
+  ],
+  [
+   "move 1/18 from heaviest to lightest word",
+   "rejected: 209 heavy closed sets without certified subset"
+  ],
+  [
+   "Z00 of first separator +10",
+   "rejected: trace not negative"
+  ],
+  [
+   "non-Hermitian Z (5th separator)",
+   "rejected: not Hermitian"
+  ],
+  [
+   "swap separators of sets 0 and 1",
+   "rejected: line violated"
+  ],
+  [
+   "cert rays: 6th basis conjugated",
+   "rejected: cert ray differs from definition"
+  ]
+ ],
+ "cg_columns": {
+  "n": 408,
+  "max_mu": "1",
+  "n_mu_eq_1": 42,
+  "n_mu_gt_1": 0
+ },
+ "int_cover": {
+  "n": 12,
+  "covers_all_729": true,
+  "mu_each": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "disjoint_on_supp": true,
+  "sizes": [
+   216,
+   216,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   182,
+   108
+  ]
+ },
+ "inflate_cover_controls": [
+  [
+   "cover col 0: +1/18 on word 574, -1/18 on word 3",
+   "rejected: 70 heavy closed sets without certified subset"
+  ],
+  [
+   "cover col 1: +1/18 on word 265, -1/18 on word 3",
+   "rejected: 173 heavy closed sets without certified subset"
+  ],
+  [
+   "cover col 2: +1/18 on word 170, -1/18 on word 3",
+   "rejected: 1 heavy closed sets without certified subset"
+  ]
+ ],
+ "float_model": {
+  "lines": 78,
+  "planes": 18
+ },
+ "cover_columns_sdp": [
+  {
+   "size": 216,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 216,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665026,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665031,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.999999999866503,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665031,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.9999999998665029,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 182,
+   "feasible": "True",
+   "t": 0.999999999866503,
+   "lines": 4,
+   "planes": 0
+  },
+  {
+   "size": 108,
+   "feasible": "True",
+   "t": 0.9999999998665026,
+   "lines": 4,
+   "planes": 0
+  }
+ ],
+ "cert_sets_sdp_sample": {
+  "n": 60,
+  "n_feasible": 9,
+  "max_t": 1.000000001130511,
+  "items": [
+   {
+    "idx": 395,
+    "feasible": "False",
+    "t": 2.0505214563471535e-11,
+    "lines": 16,
+    "planes": 0
+   },
+   {
+    "idx": 1298,
+    "feasible": "False",
+    "t": 2.0699215043956138e-11,
+    "lines": 12,
+    "planes": 0
+   },
+   {
+    "idx": 730,
+    "feasible": "False",
+    "t": -8.286921361564224e-10,
+    "lines": 22,
+    "planes": 1
+   },
+   {
+    "idx": 1105,
+    "feasible": "False",
+    "t": 5.096190224829881e-11,
+    "lines": 17,
+    "planes": 0
+   },
+   {
+    "idx": 982,
+    "feasible": "False",
+    "t": 1.643863913776162e-16,
+    "lines": 9,
+    "planes": 0
+   },
+   {
+    "idx": 407,
+    "feasible": "False",
+    "t": 7.854227125514806e-08,
+    "lines": 19,
+    "planes": 0
+   },
+   {
+    "idx": 187,
+    "feasible": "False",
+    "t": 1.0648665814691694e-16,
+    "lines": 13,
+    "planes": 0
+   },
+   {
+    "idx": 83,
+    "feasible": "True",
+    "t": 1.0000000000238762,
+    "lines": 39,
+    "planes": 4
+   },
+   {
+    "idx": 613,
+    "feasible": "False",
+    "t": 7.29930917920028e-11,
+    "lines": 21,
+    "planes": 1
+   },
+   {
+    "idx": 993,
+    "feasible": "False",
+    "t": 1.3578731331914062e-10,
+    "lines": 16,
+    "planes": 1
+   },
+   {
+    "idx": 164,
+    "feasible": "False",
+    "t": 1.1599646398389324e-09,
+    "lines": 18,
+    "planes": 0
+   },
+   {
+    "idx": 45,
+    "feasible": "True",
+    "t": 1.0000000000565068,
+    "lines": 31,
+    "planes": 2
+   },
+   {
+    "idx": 1135,
+    "feasible": "False",
+    "t": 2.6603934870612878e-11,
+    "lines": 17,
+    "planes": 1
+   },
+   {
+    "idx": 1331,
+    "feasible": "False",
+    "t": 4.737916442771956e-17,
+    "lines": 12,
+    "planes": 0
+   },
+   {
+    "idx": 26,
+    "feasible": "True",
+    "t": 1.0000000000557792,
+    "lines": 27,
+    "planes": 2
+   },
+   {
+    "idx": 217,
+    "feasible": "False",
+    "t": 1.9558522325737727e-09,
+    "lines": 15,
+    "planes": 0
+   },
+   {
+    "idx": 1249,
+    "feasible": "False",
+    "t": 7.607498485202935e-11,
+    "lines": 14,
+    "planes": 1
+   },
+   {
+    "idx": 437,
+    "feasible": "False",
+    "t": 9.723244353722537e-15,
+    "lines": 14,
+    "planes": 1
+   },
+   {
+    "idx": 357,
+    "feasible": "False",
+    "t": 3.9450255912867694e-08,
+    "lines": 26,
+    "planes": 2
+   },
+   {
+    "idx": 1007,
+    "feasible": "False",
+    "t": 6.462729020959392e-12,
+    "lines": 11,
+    "planes": 0
+   },
+   {
+    "idx": 271,
+    "feasible": "True",
+    "t": 1.000000001130511,
+    "lines": 33,
+    "planes": 3
+   },
+   {
+    "idx": 1204,
+    "feasible": "False",
+    "t": 7.774498064724083e-15,
+    "lines": 12,
+    "planes": 1
+   },
+   {
+    "idx": 1235,
+    "feasible": "False",
+    "t": 6.1836400901660115e-18,
+    "lines": 8,
+    "planes": 0
+   },
+   {
+    "idx": 157,
+    "feasible": "False",
+    "t": 2.3300940567461015e-09,
+    "lines": 22,
+    "planes": 1
+   },
+   {
+    "idx": 651,
+    "feasible": "False",
+    "t": 4.060121614628769e-11,
+    "lines": 10,
+    "planes": 0
+   },
+   {
+    "idx": 375,
+    "feasible": "False",
+    "t": 2.512378450906482e-07,
+    "lines": 16,
+    "planes": 0
+   },
+   {
+    "idx": 1084,
+    "feasible": "False",
+    "t": 6.319792338902848e-11,
+    "lines": 16,
+    "planes": 0
+   },
+   {
+    "idx": 350,
+    "feasible": "False",
+    "t": 8.636233612079375e-09,
+    "lines": 17,
+    "planes": 0
+   },
+   {
+    "idx": 336,
+    "feasible": "False",
+    "t": 1.0710404275007308e-10,
+    "lines": 14,
+    "planes": 0
+   },
+   {
+    "idx": 722,
+    "feasible": "False",
+    "t": 1.4177085103230825e-09,
+    "lines": 14,
+    "planes": 0
+   },
+   {
+    "idx": 598,
+    "feasible": "True",
+    "t": 0.9999999997484706,
+    "lines": 20,
+    "planes": 1
+   },
+   {
+    "idx": 553,
+    "feasible": "True",
+    "t": 1.000000000047685,
+    "lines": 24,
+    "planes": 1
+   },
+   {
+    "idx": 325,
+    "feasible": "True",
+    "t": 1.000000000332052,
+    "lines": 25,
+    "planes": 1
+   },
+   {
+    "idx": 1043,
+    "feasible": "False",
+    "t": 1.4157989865162977e-09,
+    "lines": 15,
+    "planes": 0
+   },
+   {
+    "idx": 1318,
+    "feasible": "False",
+    "t": 6.109059303027672e-12,
+    "lines": 11,
+    "planes": 0
+   },
+   {
+    "idx": 1237,
+    "feasible": "False",
+    "t": 1.2452892998139649e-11,
+    "lines": 11,
+    "planes": 0
+   },
+   {
+    "idx": 124,
+    "feasible": "True",
+    "t": 1.0000000000566083,
+    "lines": 30,
+    "planes": 2
+   },
+   {
+    "idx": 402,
+    "feasible": "False",
+    "t": 6.29185807485244e-09,
+    "lines": 26,
+    "planes": 2
+   },
+   {
+    "idx": 1315,
+    "feasible": "False",
+    "t": 1.0915318636654562e-10,
+    "lines": 12,
+    "planes": 0
+   },
+   {
+    "idx": 977,
+    "feasible": "False",
+    "t": 9.28066406481602e-11,
+    "lines": 9,
+    "planes": 0
+   },
+   {
+    "idx": 980,
+    "feasible": "False",
+    "t": 3.7387740488163524e-10,
+    "lines": 14,
+    "planes": 0
+   },
+   {
+    "idx": 536,
+    "feasible": "False",
+    "t": 4.58765184896741e-09,
+    "lines": 20,
+    "planes": 0
+   },
+   {
+    "idx": 36,
+    "feasible": "False",
+    "t": 1.634819470748751e-09,
+    "lines": 30,
+    "planes": 2
+   },
+   {
+    "idx": 1294,
+    "feasible": "False",
+    "t": 1.365955743933833e-11,
+    "lines": 11,
+    "planes": 0
+   },
+   {
+    "idx": 374,
+    "feasible": "False",
+    "t": 1.1136046894524414e-10,
+    "lines": 16,
+    "planes": 0
+   },
+   {
+    "idx": 178,
+    "feasible": "False",
+    "t": 1.1267016880894176e-10,
+    "lines": 24,
+    "planes": 1
+   },
+   {
+    "idx": 664,
+    "feasible": "False",
+    "t": 1.2582994408738123e-08,
+    "lines": 21,
+    "planes": 1
+   },
+   {
+    "idx": 1139,
+    "feasible": "False",
+    "t": 9.218497464362454e-11,
+    "lines": 14,
+    "planes": 0
+   },
+   {
+    "idx": 668,
+    "feasible": "False",
+    "t": 9.066312658096119e-08,
+    "lines": 15,
+    "planes": 0
+   },
+   {
+    "idx": 670,
+    "feasible": "False",
+    "t": 4.9216301460030514e-17,
+    "lines": 10,
+    "planes": 0
+   },
+   {
+    "idx": 602,
+    "feasible": "False",
+    "t": 2.625491937783064e-10,
+    "lines": 16,
+    "planes": 0
+   },
+   {
+    "idx": 112,
+    "feasible": "False",
+    "t": 2.8043329493982353e-09,
+    "lines": 36,
+    "planes": 3
+   },
+   {
+    "idx": 1003,
+    "feasible": "False",
+    "t": 6.386527318826864e-10,
+    "lines": 21,
+    "planes": 1
+   },
+   {
+    "idx": 1079,
+    "feasible": "False",
+    "t": 4.4959417224923073e-11,
+    "lines": 19,
+    "planes": 1
+   },
+   {
+    "idx": 510,
+    "feasible": "False",
+    "t": 1.93997335679413e-09,
+    "lines": 18,
+    "planes": 0
+   },
+   {
+    "idx": 710,
+    "feasible": "False",
+    "t": 5.647311279581345e-11,
+    "lines": 20,
+    "planes": 0
+   },
+   {
+    "idx": 1072,
+    "feasible": "False",
+    "t": 2.1486252770741753e-11,
+    "lines": 11,
+    "planes": 0
+   },
+   {
+    "idx": 845,
+    "feasible": "False",
+    "t": 2.5530846162681015e-10,
+    "lines": 21,
+    "planes": 1
+   },
+   {
+    "idx": 165,
+    "feasible": "True",
+    "t": 1.0000000003814535,
+    "lines": 29,
+    "planes": 2
+   },
+   {
+    "idx": 435,
+    "feasible": "False",
+    "t": 4.775144208849097e-09,
+    "lines": 14,
+    "planes": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+sat3.cnf + p_empty.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED
+sat3.cnf + p_bogus1.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED
+sat3.cnf + p_bogus2.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED
+sat3.cnf + p_other.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED
+u2.cnf + p_del.drat expect_verified=1 | rupfwd: s VERIFIED | drup_check: s VERIFIED
+u2.cnf + p_noempty.drat expect_verified=1 | rupfwd: s VERIFIED | drup_check: s VERIFIED
+u2.cnf + p_empty.drat expect_verified=0 | rupfwd: s NOT VERIFIED (RUP failure) | drup_check: s NOT VERIFIED

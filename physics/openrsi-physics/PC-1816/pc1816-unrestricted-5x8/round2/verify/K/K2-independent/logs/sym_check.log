@@ -1,0 +1,18 @@
+OK   S1_ray_bloch : c(n) c(n)^dag = (I + n.sigma)/2 for c = (cos th/2, e^{i ph} sin th/2)
+OK   S2_vector_bloch : w w^dag = (p I + P.sigma)/2 and |P|^2 = p^2 (P = p h, h unit Bloch vector of w)
+OK   S3_overlap : |c(n)^dag w|^2 = (p + n.P)/2
+OK   S4_moments : sum p_i = S = s1+s2, sum P_i = Delta z with Delta = s1-s2 (unique solution)
+OK   S5_threshold : (1/2 - r)*2(p+q) = q - n.P, so bad (r<=1/2) <=> d := q/p - n.h >= 0 (p>0)
+OK   S6_slack_identity : sum p_i d_i = sum q_i - n.(sum p_i h_i) = sum q_i - Delta n_z  (<= s3 - Delta n_z)
+OK   S7_archimedes : area of zone {a<=n_z<=b} (-1<=a<=b<=1) = 2 pi (b-a); measure on H (area 2pi) = b-a
+OK   S8_layer_cake : int_0^{kappa A/2pi} (A - 2 pi sigma/kappa) dsigma = kappa A^2/(4 pi)
+OK   S9_bathtub_equality : band attains the bathtub bound (it is the unique minimizer up to null sets)
+OK   S10_final_algebra : s3 A - (S+Delta) A^2/(4pi) = A (s3 - s1 A/(2pi)); so mu_H(B) = A/2pi <= s3/s1
+OK   S11_two_vector : ab - (1-a)(1-b) = a+b-1: overlaps > 1/2 with the common ray give non-orthogonal picks
+OK   S12_E_resolves_D : sum_i v_i v_i^dag = D for E, and D^{-1/2} v_i (conj) is an orthonormal basis
+OK   S13_E_overlaps : r_1 = r_2 = s1(1+n_z)/(2(s1+s3)), r_3 = (1-n_z)/2 (computed from the vectors)
+OK   S14_E_bad_set : sign(r_1-1/2)=sign(s1 n_z - s3), sign(r_3-1/2)=sign(-n_z): bad set = {0<=n_z<=s3/s1}
+OK   S15_E_measure : mu_H({0<=n_z<=s3/s1}) = s3/s1: the per-input bound is attained
+OK   S16_E_slack : for E: sum p_i d_i = s3 - Delta n_z identically
+OK   S17_E_tight : for E all bathtub inequalities in the chain are equalities
+ALL OK

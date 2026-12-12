@@ -1,0 +1,151 @@
+{
+ "claim": "Z2",
+ "verdict": {
+  "refuted": false,
+  "overstated": false
+ },
+ "exact_independent_recheck": {
+  "152": {
+   "name": "eis21_23:Z6c_13",
+   "m": 7,
+   "n_words": 9,
+   "pairs_ok": "36/36",
+   "lower_bound": 9,
+   "claimed": 9,
+   "config_matches_cfg_eis_floats": true,
+   "members": {
+    "eis21_23:Z6c_13_o6": {
+     "gen": [
+      1,
+      3
+     ],
+     "m": 7,
+     "float_match": true,
+     "exact_monomial_equiv_to_rep": true
+    },
+    "eis21_23:Z6c_23_o6": {
+     "gen": [
+      2,
+      3
+     ],
+     "m": 7,
+     "float_match": true,
+     "exact_monomial_equiv_to_rep": "new_i=old_perm[i]"
+    }
+   },
+   "min_charpoly_coeff_of_-(Hpair+sumHj)": 0.9999104011836745
+  },
+  "157": {
+   "name": "eis21_23:Z6c_25",
+   "m": 7,
+   "n_words": 8,
+   "pairs_ok": "28/28",
+   "lower_bound": 8,
+   "claimed": 8,
+   "config_matches_cfg_eis_floats": true,
+   "members": {
+    "eis21_23:Z6c_25_o6": {
+     "gen": [
+      2,
+      5
+     ],
+     "m": 7,
+     "float_match": true,
+     "exact_monomial_equiv_to_rep": true
+    },
+    "eis21_23:Z6c_31_o6": {
+     "gen": [
+      3,
+      1
+     ],
+     "m": 7,
+     "float_match": true,
+     "exact_monomial_equiv_to_rep": "new_i=old_perm[i]"
+    }
+   },
+   "min_charpoly_coeff_of_-(Hpair+sumHj)": 0.9996594618321373
+  },
+  "98": {
+   "name": "eis19_16:Z6c_15",
+   "m": 7,
+   "n_words": 8,
+   "pairs_ok": "28/28",
+   "lower_bound": 8,
+   "claimed": 8,
+   "config_matches_cfg_eis_floats": true,
+   "members": {
+    "eis19_16:Z6c_15_o6": {
+     "gen": [
+      1,
+      5
+     ],
+     "m": 7,
+     "float_match": true,
+     "exact_monomial_equiv_to_rep": true
+    }
+   },
+   "min_charpoly_coeff_of_-(Hpair+sumHj)": 0.9995840814227317
+  }
+ },
+ "track_verifier_rerun": "3/3 OK (run_track_verifier.log)",
+ "numerical_semantic_crosscheck": {
+  "152": {
+   "n_points": 42,
+   "violations": 0
+  },
+  "157": {
+   "n_points": 41,
+   "violations": 0
+  },
+  "98": {
+   "n_points": 41,
+   "violations": 0
+  }
+ },
+ "mutation_tests": {
+  "m1_pair_deleted": {
+   "track_verifier": "m1_pair_deleted.json                                         pairW   FAIL FAILED",
+   "independent": "FAIL (missing pair)"
+  },
+  "m2_not_pd": {
+   "track_verifier": "m2_not_pd.json                                               pairW   FAIL FAILED",
+   "independent": "FAIL (not PD)"
+  },
+  "m3_cone_violated": {
+   "track_verifier": "m3_cone_violated.json                                        pairW   FAIL FAILED",
+   "independent": "FAIL (pair cone)"
+  },
+  "m4_word_replaced": {
+   "track_verifier": "m4_word_replaced.json                                        pairW   FAIL FAILED",
+   "independent": "FAIL (missing pair)"
+  },
+  "m5_gen_changed": {
+   "track_verifier": "m5_gen_changed.json                                          pairW   FAIL FAILED",
+   "independent": "FAIL (pair cone)"
+  },
+  "m6_fake_pair_cert": {
+   "track_verifier": "m6_fake_pair_cert.json                                       pairW   OK   >= 9 Bob settings at every state",
+   "independent": "FAIL (H/words length mismatch)"
+  },
+  "m7_false_bound_via_loophole": {
+   "track_verifier": "m7_false_bound_via_loophole.json                             pairW   OK   >= 10 Bob settings at every state",
+   "independent": "FAIL (H/words length mismatch)"
+  }
+ },
+ "verifier_loophole": "verify_certs.py verify_pair: zip(c[\"words\"], Hs) truncates; extra word matrices are never checked but enter the PD test. Mutant m7 (fake certificates H_pair=0, words=[], H=[-I]) makes the track verifier print \">= 10 Bob settings at every state\" for class 152. The three real files are unaffected: len(words)==len(H) in every one of the 92 pair certificates (independent checker asserts it).",
+ "newness_invariant_check": {
+  "n_stored": 4126,
+  "n7_nonZ6c": 17,
+  "n7_Z6c": 249,
+  "matches": {
+   "eis21_23:Z6c_13_o6": [
+    "eis21_23:Z6c_23_o6"
+   ],
+   "eis21_23:Z6c_25_o6": [
+    "eis21_23:Z6c_31_o6"
+   ],
+   "eis19_16:Z6c_15_o6": []
+  }
+ },
+ "side_note": "pointsG_c152 points dir1+/dir1- lie at distance ~1e-5 outside K(w) for helper word (2,0,0,1,0,0,1) (boundary of W, numerical); unrelated to Z2."
+}

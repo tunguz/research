@@ -1,0 +1,62 @@
+{
+ "same_orbit_set": true,
+ "n_N": 644,
+ "n_E2": 644,
+ "pair_counts": {
+  "('I3', 'W={I/3}')": 7,
+  "('empty', 'dead-at-I')": 470,
+  "('larger', 'W>{I/3}')": 43,
+  "('larger', 'ambiguous')": 1,
+  "('nonempty(I in W)', 'W={I/3}')": 3,
+  "('nonempty(I in W)', 'W>{I/3}')": 88,
+  "('nonempty(I in W)', 'ambiguous')": 1,
+  "('nonempty-without-I', 'dead-at-I')": 31
+ },
+ "ambiguous_in_N": {
+  "[0, 1, 4, 10, 11, 12, 14]": {
+   "N_label": "larger",
+   "N_supports": null,
+   "N_keys": []
+  },
+  "[1, 2, 10, 11, 13, 17, 20]": {
+   "N_label": "nonempty(I in W)",
+   "N_supports": [
+    1.9752964514585706e-05,
+    1.4437954339152499e-05,
+    2.2134430432272543e-05,
+    3.429140454275681e-05,
+    2.5765007102909852e-05,
+    2.1430850622132566e-05,
+    1.4751317659863937e-05,
+    1.4988872377496855e-05,
+    2.271445145477933e-05,
+    2.6718679437034453e-05,
+    2.608369795889298e-07,
+    1.3651165387825758e-05,
+    1.4924682146811644e-09,
+    1.5185884126358114e-09,
+    2.3057581396716997e-10,
+    2.7390056412402134e-11
+   ],
+   "N_keys": [
+    "lib",
+    "idx",
+    "m",
+    "source",
+    "lmin_status",
+    "tmax",
+    "G_lmin",
+    "schmidt_lmin",
+    "I_in_W",
+    "supports",
+    "max_abs_support",
+    "W",
+    "extreme_points",
+    "max_purity_sampled",
+    "min_lmin_sampled",
+    "time"
+   ]
+  }
+ },
+ "disagreements": []
+}

@@ -1,0 +1,128 @@
+{
+ "claim_id": "E1-anystate",
+ "lens": "logic (line-by-line audit of reasoning and code)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "reasoning_audit": [
+  "Model: F(y,b) = transpose of Alice's unnormalized conditional state is PSD and sums to G = transpose(rho_A) for pure or mixed states; p = a^dag F a; a word survives setting y iff some nonzero F(y,b) annihilates no ray of it; support predicate is optimal; deterministic classical strategies suffice; partial question support only shrinks excluded sets. Checked.",
+  "Rank-one refinement keeps exclusions (range of F is orthogonal to its kernel). A rank-one direction u with >= 2 incident rays is a common perpendicular (all ray pairs, same-basis pairs included -> Alice rays as lines); with exactly 1 incident ray a, a must lie in every word of T (plane a^perp); with 0, T is empty. Hence one setting excludes T at G => G in C(T). Checked complete.",
+  "Part III: C(T) antitone in T; certified pair or minimal heavy clique inside T cap S => I not in C(T); every heavy clique contains a minimal heavy clique; 44*24 >= 1044 > 43*24. Cones scale invariant, so trace 1 vs trace 3 is irrelevant. Checked.",
+  "Part II: C({w}) = sum_{a in w} PSD(a^perp) (every eligible line lies in some a^perp); Tr H_w = 0 and H_w|a^perp PSD give Tr(H_w Z) >= 0 for G = I/3 + Z in W; sum c_w H_w = 0 with c_w > 0 forces Tr(H_w Z) = 0; span of traceless space forces Z = 0. Normalization-free (G proportional to I). Checked.",
+  "Ray reading: certificate bases equal E57 library bases [10,11,12,14,16,19] ray by ray; global complex conjugation and the 432-element monomial/conjugation group are symmetries, so the any-state bound holds for both readings and for the whole orbit.",
+  "Part IV (I/3 in W) is not needed for the lower bound; it only upgrades W subset {I/3} to W = {I/3}."
+ ],
+ "checks": {
+  "track_verifiers": "verify_e1.py and verify_e1_alt.py both ACCEPT cert_P435 + cert_W + cert_member (logs run_verify_e1.log, run_verify_e1_alt.log)",
+  "track_negative_controls": "36/36 rejected (run_negative_controls.log)",
+  "bases_vs_library": {
+   "cert_P435.json": {
+    "equal_in_order": true,
+    "equal_per_basis": true,
+    "conj_equal_per_basis": false
+   },
+   "cert_W.json": {
+    "equal_in_order": true,
+    "equal_per_basis": true,
+    "conj_equal_per_basis": false
+   },
+   "cert_member.json": {
+    "equal_in_order": true,
+    "equal_per_basis": true,
+    "conj_equal_per_basis": false
+   }
+  },
+  "independent_exact_checker": {
+   "rays_match_library_E57_10_11_12_14_16_19": true,
+   "cross_setting_orthogonal_pairs": 0,
+   "lines": 108,
+   "line_kinds": {
+    "2 incidences, per-basis [2]": 18,
+    "4 incidences, per-basis [1, 1, 1, 1]": 9,
+    "2 incidences, per-basis [1, 1]": 81
+   },
+   "part_III": {
+    "test_words": 126,
+    "total_weight": 1044,
+    "U": 24,
+    "incompatible_pairs_certified": 7182,
+    "compatible_pairs": 693,
+    "cliques_enumerated": 2350,
+    "max_clique_weight": 27,
+    "minimal_heavy_cliques": 144,
+    "minimal_heavy_sizes": {
+     "3": 144
+    },
+    "all_minimal_heavy_certified": true,
+    "bound": "87/2",
+    "min_settings": 44,
+    "weight_hist": {
+     "4": 54,
+     "20": 18,
+     "24": 18,
+     "1": 36
+    }
+   },
+   "part_II": {
+    "tight_duals": 18,
+    "distinct_words": 18,
+    "all_traceless": true,
+    "all_psd_on_their_planes": true,
+    "sum_cH_zero": true,
+    "rank": 8
+   },
+   "time_s": 3.1,
+   "verdict": "all independent exact checks passed"
+  },
+  "sdp_crosscheck_numerical": {
+   "A_incompatible_pairs_sampled": 250,
+   "A_min_residual": 0.03361653705496924,
+   "A_heavy_triples": 144,
+   "A_heavy_min_residual": 0.06723047451943187,
+   "B_compatible_pairs_sampled": 150,
+   "B_max_residual": 3.436502261249679e-09,
+   "B_compat_pairs_total": 693,
+   "C_residual_at_I3_max": 9.246428076144799e-10,
+   "C_random_G_trials": 40,
+   "C_min_residual_of_violated_word": 0.0054925350465577566,
+   "time_s": 11.7
+  },
+  "targeted_P435_mutations": {
+   "compatible_pair_with_weights_20_4": [
+    1,
+    76
+   ],
+   "M0 genuine (should be ACCEPTED)": {
+    "verify_e1": "ACCEPTED",
+    "verify_e1_alt": "ACCEPTED"
+   },
+   "M1 U = 23": {
+    "verify_e1": "rejected (AssertionError)",
+    "verify_e1_alt": "rejected (AssertionError)"
+   },
+   "M2 list a compatible pair as incompatible": {
+    "verify_e1": "rejected (AssertionError)",
+    "verify_e1_alt": "rejected (AssertionError)"
+   },
+   "M3 raise the weight of one compatible weight-1 word to 5": {
+    "verify_e1": "rejected (AssertionError)",
+    "verify_e1_alt": "rejected (AssertionError)"
+   },
+   "M4_removed_certs": 1,
+   "M4 drop all certificates covering one heavy triple": {
+    "verify_e1": "rejected (AssertionError)",
+    "verify_e1_alt": "rejected (AssertionError)"
+   },
+   "M5 replace a weight-24 test word by another word": {
+    "verify_e1": "rejected (AssertionError)",
+    "verify_e1_alt": "rejected (AssertionError)"
+   }
+  }
+ },
+ "caveats": [
+  "The track-level sentence 'all 331 six-basis E57 orbits are now excluded for 6x7 at G = I' relies on round one's 314 numerical fractional bounds; it is not part of this claim and was not audited here.",
+  "Item 1 numerical findings (max clique 41 via search, CG value 43.5, uniform max 144, interval [43.5, 49.5]) are numerical context; only the exact certificates were audited."
+ ]
+}

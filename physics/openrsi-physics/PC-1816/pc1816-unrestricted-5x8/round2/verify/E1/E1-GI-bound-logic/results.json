@@ -1,0 +1,791 @@
+{
+ "claim_id": "E1-GI-bound",
+ "lens": "logic (line-by-line audit of reasoning and verifier code)",
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high"
+ },
+ "checks": {
+  "rerun_track_verifiers": {
+   "label": "exact (track code, rerun by skeptic)",
+   "verify_e1.py": "cert_P435 (Part III: 7182 pairs, max clique weight 27, 144 heavy minimal cliques, U=24, 1044/24), cert_I41 (565175 closed sets, 815 minimal), cert_I36 (355255, 630), cert_I (3127627, 269316): all VERIFIED, exit 0",
+   "verify_e1_alt.py": "same four certificates: all VERIFIED, exit 0 (no rank shortcut)",
+   "logs": [
+    "rerun_verify_e1.log",
+    "rerun_verify_e1_alt.log"
+   ]
+  },
+  "bases_match_library": {
+   "label": "numerical identity check",
+   "result": {
+    "n_library_rays": 57,
+    "n_library_bases": 22,
+    "files": {
+     "cert_P435.json": {
+      "plain": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "conj": [
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "basis_library_indices_field": [
+       10,
+       11,
+       12,
+       14,
+       16,
+       19
+      ]
+     },
+     "cert_I41.json": {
+      "plain": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "conj": [
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "basis_library_indices_field": [
+       10,
+       11,
+       12,
+       14,
+       16,
+       19
+      ]
+     },
+     "cert_I36.json": {
+      "plain": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "conj": [
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "basis_library_indices_field": [
+       10,
+       11,
+       12,
+       14,
+       16,
+       19
+      ]
+     },
+     "cert_I.json": {
+      "plain": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "conj": [
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "basis_library_indices_field": [
+       10,
+       11,
+       12,
+       14,
+       16,
+       19
+      ]
+     },
+     "cert_W.json": {
+      "plain": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "conj": [
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "basis_library_indices_field": [
+       10,
+       11,
+       12,
+       14,
+       16,
+       19
+      ]
+     },
+     "cert_P42.json": {
+      "plain": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "conj": [
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "basis_library_indices_field": [
+       10,
+       11,
+       12,
+       14,
+       16,
+       19
+      ]
+     },
+     "cert_member.json": {
+      "plain": [
+       true,
+       true,
+       true,
+       true,
+       true,
+       true
+      ],
+      "conj": [
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "basis_library_indices_field": [
+       10,
+       11,
+       12,
+       14,
+       16,
+       19
+      ]
+     }
+    }
+   },
+   "summary": "all certificate files carry exactly the E57 library bases [10,11,12,14,16,19] of search/library_sweep.py (no conjugation needed)"
+  },
+  "independent_exact_checker": {
+   "label": "exact (skeptic code, Z[zeta] arithmetic, other plane bases/line construction, own pair graph and clique enumeration, no rank shortcut)",
+   "result": {
+    "generators": {
+     "lines": 108,
+     "planes": 18,
+     "line_incidence_hist": {
+      "2": 99,
+      "4": 9
+     },
+     "cross_setting_orthogonal_pairs": 0
+    },
+    "cert_P435.json": {
+     "n_test": 126,
+     "total_weight": 1044,
+     "U": 24,
+     "pairs_certified_by_pool": 7182,
+     "pairs_listed_in_cert": 7182,
+     "listed_subset_of_mine": true,
+     "n_compatible_pairs": 693,
+     "n_cliques_all": 2350,
+     "max_clique_weight": 27,
+     "n_heavy_cliques": 288,
+     "n_heavy_minimal": 144,
+     "heavy_minimal_sizes": [
+      3
+     ],
+     "uncertified_heavy_minimal": 0,
+     "verified": true,
+     "bound": "1044/24",
+     "time_s": 2.4
+    },
+    "cert_P42.json": {
+     "n_test": 90,
+     "total_weight": 252,
+     "U": 6,
+     "pairs_certified_by_pool": 3780,
+     "pairs_listed_in_cert": 3780,
+     "listed_subset_of_mine": true,
+     "n_compatible_pairs": 225,
+     "n_cliques_all": 730,
+     "max_clique_weight": 6,
+     "n_heavy_cliques": 0,
+     "n_heavy_minimal": 0,
+     "heavy_minimal_sizes": [],
+     "uncertified_heavy_minimal": 0,
+     "verified": true,
+     "bound": "252/6",
+     "time_s": 1.1
+    },
+    "cert_I41.json": {
+     "n_test": 41,
+     "U": 1,
+     "unit_weights": true,
+     "pairs": 820,
+     "uncertified_pairs": 0,
+     "verified_pairwise_not_jointly_excludable": true,
+     "time_s": 0.3
+    },
+    "cert_I36.json": {
+     "n_test": 36,
+     "U": 1,
+     "unit_weights": true,
+     "pairs": 630,
+     "uncertified_pairs": 0,
+     "verified_pairwise_not_jointly_excludable": true,
+     "time_s": 0.3
+    }
+   }
+  },
+  "independent_I72_clique_check": {
+   "label": "exact (different enumeration: pair graph + all 6-cliques, pooled certificates)",
+   "result": {
+    "n_test": 72,
+    "U": 5,
+    "pool_certificates": 4978,
+    "maximal_ok_masks": 4495,
+    "compatible_pairs": 288,
+    "cliques_by_size": {
+     "1": 72,
+     "2": 288,
+     "3": 252,
+     "4": 108,
+     "5": 18,
+     "6": 0
+    },
+    "uncovered_6_cliques": 0,
+    "example_uncovered": [],
+    "verified_at_most_5": true,
+    "time_s": 2.6
+   }
+  },
+  "explicit_povm_consistency": {
+   "label": "exact sums for member POVMs; numerical LP for ray frames",
+   "result": {
+    "violations": [],
+    "max_scores": {
+     "cert_P435.json": 24,
+     "cert_P42.json": 6,
+     "cert_I41.json": 1,
+     "cert_I36.json": 1,
+     "cert_I.json": 1
+    },
+    "n_member_povms": 729,
+    "n_ray_frames": 474,
+    "ok": true
+   },
+   "summary": "no explicit POVM exceeds any certified threshold; member POVMs attain 24 (P435) and 6 (P42), so these thresholds are tight"
+  },
+  "orbit_description": {
+   "label": "numerical group computation",
+   "result": {
+    "stabilizer_size": 36,
+    "n_orbits": 28,
+    "orbit_size_hist": {
+     "18": 14,
+     "36": 13,
+     "9": 1
+    },
+    "orbit_of": {
+     "(0, 0, 0, 0, 0, 0)": 0,
+     "(0, 0, 0, 0, 0, 2)": 2,
+     "(0, 0, 0, 1, 0, 0)": 4,
+     "(0, 0, 0, 1, 0, 1)": 5,
+     "(0, 0, 0, 1, 0, 2)": 6
+    },
+    "cert_P435.json": {
+     "orbits": {
+      "0": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        4
+       ]
+      },
+      "2": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        20
+       ]
+      },
+      "4": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        24
+       ]
+      },
+      "5": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "orbit_size": 36,
+       "n_in_test": 36,
+       "weights": [
+        4
+       ]
+      },
+      "6": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+       ],
+       "orbit_size": 36,
+       "n_in_test": 36,
+       "weights": [
+        1
+       ]
+      }
+     },
+     "full_orbits_only": true,
+     "weight_constant_per_orbit": true
+    },
+    "cert_P42.json": {
+     "orbits": {
+      "0": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        1
+       ]
+      },
+      "2": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        5
+       ]
+      },
+      "4": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        6
+       ]
+      },
+      "5": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "orbit_size": 36,
+       "n_in_test": 36,
+       "weights": [
+        1
+       ]
+      }
+     },
+     "full_orbits_only": true,
+     "weight_constant_per_orbit": true
+    },
+    "cert_I41.json": {
+     "orbits": {
+      "0": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 3,
+       "weights": [
+        1
+       ]
+      },
+      "2": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+       ],
+       "orbit_size": 18,
+       "n_in_test": 16,
+       "weights": [
+        1
+       ]
+      },
+      "4": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        1
+       ]
+      },
+      "5": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+       ],
+       "orbit_size": 36,
+       "n_in_test": 4,
+       "weights": [
+        1
+       ]
+      }
+     },
+     "full_orbits_only": false,
+     "weight_constant_per_orbit": true
+    },
+    "cert_I36.json": {
+     "orbits": {
+      "2": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        1
+       ]
+      },
+      "4": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        1
+       ]
+      }
+     },
+     "full_orbits_only": true,
+     "weight_constant_per_orbit": true
+    },
+    "cert_I.json": {
+     "orbits": {
+      "2": {
+       "rep": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        1
+       ]
+      },
+      "4": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       "orbit_size": 18,
+       "n_in_test": 18,
+       "weights": [
+        1
+       ]
+      },
+      "6": {
+       "rep": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+       ],
+       "orbit_size": 36,
+       "n_in_test": 36,
+       "weights": [
+        1
+       ]
+      }
+     },
+     "full_orbits_only": true,
+     "weight_constant_per_orbit": true
+    }
+   }
+  },
+  "p435_mutations": {
+   "label": "negative/positive controls",
+   "result": [
+    {
+     "control": "U = 23",
+     "verifier": "verify_e1",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "U = 23",
+     "verifier": "verify_e1_alt",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "raise one weight-1 (orbit 6) word to weight 2",
+     "verifier": "verify_e1",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "raise one weight-1 (orbit 6) word to weight 2",
+     "verifier": "verify_e1_alt",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "raise one weight-4 word to weight 5",
+     "verifier": "verify_e1",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "raise one weight-4 word to weight 5",
+     "verifier": "verify_e1_alt",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "declare one compatible pair incompatible",
+     "verifier": "verify_e1",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "declare one compatible pair incompatible",
+     "verifier": "verify_e1_alt",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "keep only the first half of the certificates",
+     "verifier": "verify_e1",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "keep only the first half of the certificates",
+     "verifier": "verify_e1_alt",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "duplicate a test word (inflates total weight)",
+     "verifier": "verify_e1",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "duplicate a test word (inflates total weight)",
+     "verifier": "verify_e1_alt",
+     "outcome": "rejected (AssertionError)",
+     "expected": "rejected",
+     "as_expected": true
+    },
+    {
+     "control": "POSITIVE: conjugate bases and certificates",
+     "verifier": "verify_e1",
+     "outcome": "accepted",
+     "expected": "accepted",
+     "as_expected": true
+    },
+    {
+     "control": "POSITIVE: conjugate bases and certificates",
+     "verifier": "verify_e1_alt",
+     "outcome": "accepted",
+     "expected": "accepted",
+     "as_expected": true
+    },
+    {
+     "control": "INFO: conjugate bases only (certificates unchanged)",
+     "verifier": "verify_e1",
+     "outcome": "rejected (AssertionError)",
+     "expected": "",
+     "as_expected": true
+    },
+    {
+     "control": "INFO: conjugate bases only (certificates unchanged)",
+     "verifier": "verify_e1_alt",
+     "outcome": "rejected (AssertionError)",
+     "expected": "",
+     "as_expected": true
+    }
+   ]
+  },
+  "sdp_crosscheck": {
+   "label": "numerical (own cvxpy/Clarabel formulation)",
+   "result": {
+    "heavy_minimal_triples": {
+     "n": 144,
+     "max_lambda": 0.9589650733559777,
+     "min_lambda": 0.795473733713414,
+     "n_feasible_(lambda>1-1e-6)": 0,
+     "n_clearly_infeasible_(lambda<0.999)": 144
+    },
+    "incompatible_sample": {
+     "n": 300,
+     "max_lambda": 0.9803903200167283,
+     "min_lambda": 0.6533086831217523,
+     "n_feasible_(lambda>1-1e-6)": 0,
+     "n_clearly_infeasible_(lambda<0.999)": 300
+    },
+    "compatible_pairs": {
+     "n": 693,
+     "max_lambda": 0.9999999999878393,
+     "min_lambda": 0.9999999814142908,
+     "n_feasible_(lambda>1-1e-6)": 693,
+     "n_clearly_infeasible_(lambda<0.999)": 0
+    }
+   }
+  }
+ },
+ "audit_notes": [
+  "Model step (one setting excludes T at G => G in C(T)) re-derived: rank-one refinement keeps annihilations; a vector killing every word of T is a common perpendicular of two distinct rays (finite list, same-basis pairs give Alice rays) or lies in a^perp for a ray a in every word of T. Necessity direction only is used; correct.",
+  "Separation: Tr H < 0, v^dag H v >= 0 on eligible lines, compression PSD on eligible planes => Tr(H X) >= 0 on C(T), Tr(H I) < 0. Scale-invariant, so trace-1 vs trace-3 normalization is irrelevant.",
+  "Monotonicity: E(T) is antitone; closure enumeration from S via intersections with weight > U reaches every closed set of weight > U; certifying inclusion-minimal ones suffices. Part III heavy-clique recursion builds cliques in increasing order and stops at the first heavy prefix; every inclusion-minimal heavy clique has all proper prefixes light, so it is reached. Both correct.",
+  "Weighted dual: every excludable T has weight(T cap S) <= 24 => mu = wt/24 is dual-feasible for the fractional cover of all 729 words => >= 1044/24 = 87/2, integer >= 44.",
+  "Global complex conjugation: verified as a positive control (conjugating bases and certificates is accepted by both verifiers).",
+  "Minor housekeeping only: the stale logs/verify_e1_I36.log printed \"at least 15 Bob settings\" (older verifier version); the current verifier prints 36. The claim's how-to-check list omits cert_P435.json, but verify_e1.py defaults to it and results.json lists it."
+ ]
+}

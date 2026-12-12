@@ -1,0 +1,952 @@
+{
+ "claim": "F2-5",
+ "kind": "numerical",
+ "method": "own geometry (igeom.py, rebuilt from the definition, ray order matched to cfg_queue1.json), own cvxpy/Clarabel region oracle with Hermitian-PSD plane blocks and a distance-to-I/3 objective, own branch-and-bound pricing (iprice.py), own pair/clique check (ipairs.py), own I/3 cover ILP (icover_I.py), explicit witnesses re-verified in numpy with two solvers (iwitness.py). Track scripts were only read, never run or imported.",
+ "checks": {
+  "cg_whole.json": {
+   "best_lb": 5.552225711119315,
+   "hist": [
+    {
+     "iter": 0,
+     "restricted_lp": 7.0,
+     "U": 1.4310722100656457,
+     "farley": 4.891437308868501,
+     "best_lb": 4.891437308868501,
+     "support": 53,
+     "top_weights": [
+      1.4311,
+      1.2648,
+      1.2626,
+      1.2341,
+      1.2341
+     ],
+     "added": 587,
+     "ncols": 7236,
+     "oracle_calls": 16384,
+     "time": 179.2
+    },
+    {
+     "iter": 1,
+     "restricted_lp": 7.0,
+     "U": 1.316441779705799,
+     "farley": 5.317363903145321,
+     "best_lb": 5.317363903145321,
+     "support": 62,
+     "top_weights": [
+      1.3164,
+      1.2997,
+      1.2944,
+      1.2772,
+      1.2727
+     ],
+     "added": 648,
+     "ncols": 7884,
+     "oracle_calls": 53443,
+     "time": 555.1
+    },
+    {
+     "iter": 2,
+     "restricted_lp": 7.0,
+     "U": 1.271966527196653,
+     "farley": 5.503289473684211,
+     "best_lb": 5.503289473684211,
+     "support": 42,
+     "top_weights": [
+      1.2218,
+      1.159,
+      1.1548,
+      1.1381,
+      1.1339
+     ],
+     "added": 659,
+     "ncols": 8543,
+     "oracle_calls": 67841,
+     "time": 699.2
+    },
+    {
+     "iter": 3,
+     "restricted_lp": 7.0,
+     "U": 1.3355276636582234,
+     "farley": 5.241374020531991,
+     "best_lb": 5.503289473684211,
+     "support": 58,
+     "top_weights": [
+      1.3028,
+      1.2448,
+      1.2172,
+      1.2097,
+      1.2091
+     ],
+     "added": 588,
+     "ncols": 9131,
+     "oracle_calls": 93607,
+     "time": 958.4
+    },
+    {
+     "iter": 4,
+     "restricted_lp": 7.0,
+     "U": 1.32253230942124,
+     "farley": 5.292876363121371,
+     "best_lb": 5.503289473684211,
+     "support": 52,
+     "top_weights": [
+      1.3225,
+      1.3126,
+      1.3013,
+      1.2913,
+      1.2825
+     ],
+     "added": 720,
+     "ncols": 9851,
+     "oracle_calls": 105492,
+     "time": 1078.7
+    },
+    {
+     "iter": 5,
+     "restricted_lp": 7.000000000000001,
+     "U": 1.260755661640566,
+     "farley": 5.552225711119315,
+     "best_lb": 5.552225711119315,
+     "support": 66,
+     "top_weights": [
+      1.2608,
+      1.2059,
+      1.1683,
+      1.1673,
+      1.1551
+     ],
+     "added": 617,
+     "ncols": 10468,
+     "oracle_calls": 149334,
+     "time": 1491.0
+    }
+   ],
+   "note": "per-iteration weights stripped here; best weights of iteration 2 in out/mu_cg_whole_best.json"
+  },
+  "colcheck.json": {
+   "region_ball0.1.json": {
+    "n_cols": 3976,
+    "max_col_weight": 1.4285714285714282,
+    "n_cols_weight_gt_1": 1,
+    "mu_sum": 7.000000000000001,
+    "stored_best_lb": 6.363636363636363,
+    "stored_best_cap": null
+   },
+   "piece_ball010.json": {
+    "n_cols": 1618,
+    "max_col_weight": 1.0000000000000002,
+    "n_cols_weight_gt_1": 0,
+    "mu_sum": 6.999999999999999,
+    "stored_best_lb": 6.61111111111111,
+    "stored_best_cap": 1.0588235294117647
+   },
+   "region_ball0.08.json": {
+    "n_cols": 1618,
+    "max_col_weight": 1.0,
+    "n_cols_weight_gt_1": 0,
+    "mu_sum": 7.0,
+    "stored_best_lb": 7.0,
+    "stored_best_cap": null
+   },
+   "piece_bc015.json": {
+    "n_cols": 3850,
+    "max_col_weight": 1.0000000000000004,
+    "n_cols_weight_gt_1": 0,
+    "mu_sum": 7.0,
+    "stored_best_lb": 6.124999999999998,
+    "stored_best_cap": 1.1428571428571432
+   },
+   "piece_bcs0.2.json": {
+    "n_cols": 4894,
+    "max_col_weight": 1.0683333333333331,
+    "n_cols_weight_gt_1": 4,
+    "mu_sum": 7.0,
+    "stored_best_lb": 6.5522620904836195,
+    "stored_best_cap": 1.0683333333333334
+   }
+  },
+  "cover_I.json": {
+   "n_track_cols": 1096,
+   "distinct_E": 1096,
+   "infeasible_at_I_by_my_oracle": 0,
+   "feasible_sets": 1096,
+   "all_words_covered_by_feasible_sets": true,
+   "lp_value": 7.0,
+   "ilp_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "ilp_value": 7,
+   "cover_sizes": [
+    1080,
+    722,
+    722,
+    722,
+    722,
+    722,
+    722
+   ],
+   "cover_covers_all": true,
+   "cover_max_dist_from_I": 8.616226824247231e-11,
+   "time": 7.4
+  },
+  "mu_cg_whole_best.json": {
+   "mu": {
+    "13": 0.07531380753138073,
+    "26": 0.2050209205020918,
+    "36": 0.07531380753138067,
+    "39": 0.04602510460251097,
+    "72": 0.20083682008368214,
+    "78": 0.1631799163179914,
+    "108": 0.30962343096234296,
+    "170": 0.3598326359832638,
+    "247": 0.1255230125523013,
+    "360": 0.08368200836820083,
+    "377": 0.1004184100418411,
+    "404": 0.07112970711297079,
+    "477": 0.05857740585774096,
+    "491": 0.10878661087866098,
+    "510": 0.10878661087866104,
+    "611": 0.2343096234309624,
+    "666": 0.07531380753138056,
+    "689": 0.25523012552301255,
+    "702": 0.3305439330543932,
+    "704": 0.07531380753138073,
+    "715": 0.10460251046025115,
+    "742": 0.08368200836820094,
+    "755": 0.30543933054393324,
+    "795": 0.058577405857740565,
+    "796": 0.37656903765690386,
+    "807": 0.2008368200836821,
+    "808": 0.21757322175732222,
+    "846": 0.2343096234309624,
+    "963": 0.25523012552301255,
+    "973": 0.3389121338912137,
+    "976": 0.20502092050209192,
+    "985": 0.05020920502092041,
+    "1062": 0.2510460251046025,
+    "1080": 0.08786610878661033,
+    "1081": 0.04184100418410047,
+    "1178": 0.08368200836820078,
+    "1337": 0.1464435146443515,
+    "1349": 0.20920502092050206,
+    "1364": 0.10878661087866098,
+    "1385": 0.24267782426778295,
+    "1413": 0.1799163179916315,
+    "1453": 0.15481171548117123
+   },
+   "source": "own CG over whole W (icg_whole.py), iteration 2, Clarabel Farley 5.503289"
+  },
+  "pairs_W.json": {
+   "n_support": 180,
+   "pairs_total": 16110,
+   "n_incompat_I": 7686,
+   "n_incompat_W": 1458,
+   "max_clique_W": 3,
+   "clique_W_words": [
+    4,
+    755,
+    702
+   ],
+   "max_clique_I": 7,
+   "clique_I_words": [
+    4,
+    36,
+    1079,
+    1379,
+    801,
+    1132,
+    702
+   ],
+   "threshold_variants": {
+    "1e-05": {
+     "n_incompat_W": 1458,
+     "max_clique": 3
+    },
+    "1e-06": {
+     "n_incompat_W": 1458,
+     "max_clique": 3
+    },
+    "1e-08": {
+     "n_incompat_W": 1458,
+     "max_clique": 3
+    },
+    "0.0": {
+     "n_incompat_W": 1458,
+     "max_clique": 3
+    }
+   },
+   "nan_slack": 0,
+   "cuts": 552,
+   "n_slack_within_1e-4_of_0": 0,
+   "slack_near0_sample": [],
+   "track_pairs_listed": 7686,
+   "same_I_pair_set_as_track": true,
+   "I_pairs_only_mine": 0,
+   "I_pairs_only_track": 0,
+   "track_incompat_W_count(v<-1e-7)": 1458,
+   "W_incompat_only_mine": 0,
+   "W_incompat_only_track": 0,
+   "time_I": 114.2,
+   "time_total": 196.6,
+   "oracle_calls_I": 16068,
+   "oracle_calls_W": 7668
+  },
+  "price_ball002.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/region_ball0.02.json",
+   "radius": 0.02,
+   "cuts_file": "none",
+   "cuts_used": 0,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 30,
+   "U_max_weight": 1.0,
+   "farley": 7.0,
+   "argmax_words": [
+    692,
+    1340
+   ],
+   "argmax_dist": 3.306226106733129e-10,
+   "nodes": 691,
+   "oracle_calls": 820,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 3.4,
+   "time": 6.0,
+   "closest_to_threshold": [
+    0.02128569244587336,
+    0.02461801469414287,
+    0.026070709227916856,
+    0.02645400875140359,
+    0.03047704527132574
+   ]
+  },
+  "price_ball004.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/region_ball0.04.json",
+   "radius": 0.04,
+   "cuts_file": "none",
+   "cuts_used": 0,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 30,
+   "U_max_weight": 1.0,
+   "farley": 7.0,
+   "argmax_words": [
+    234,
+    755
+   ],
+   "argmax_dist": 2.73315117494258e-10,
+   "nodes": 593,
+   "oracle_calls": 773,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 3.4,
+   "time": 5.6,
+   "closest_to_threshold": [
+    0.04110263900001297,
+    0.041102639531835294,
+    0.0382633073909395,
+    0.038263305372747365,
+    0.04183916712828147
+   ]
+  },
+  "price_ball008.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/region_ball0.08.json",
+   "radius": 0.08,
+   "cuts_file": "none",
+   "cuts_used": 0,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 31,
+   "U_max_weight": 1.0,
+   "farley": 7.0,
+   "argmax_words": [
+    24,
+    406,
+    1201
+   ],
+   "argmax_dist": 2.3351243111090336e-11,
+   "nodes": 689,
+   "oracle_calls": 871,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 4.7,
+   "time": 8.5,
+   "closest_to_threshold": [
+    0.07950328037769688,
+    0.07950328037632129,
+    0.07950328037518908,
+    0.07934570619118624,
+    0.08108520229359681
+   ]
+  },
+  "price_bc015.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_bc015.json",
+   "radius": 0.15,
+   "cuts_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/wcuts_exact_c1_float.json",
+   "cuts_used": 408,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 41,
+   "U_max_weight": 1.1428571428571432,
+   "farley": 6.124999999999998,
+   "argmax_words": [
+    80,
+    253,
+    256,
+    755,
+    809,
+    997
+   ],
+   "argmax_dist": 0.1462031775404754,
+   "nodes": 1416,
+   "oracle_calls": 1735,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 9.0,
+   "time": 18.8,
+   "closest_to_threshold": [
+    0.14952135037460243,
+    0.14952133365182907,
+    0.15062348674554585,
+    0.15062350110695835,
+    0.1492987818894522
+   ]
+  },
+  "price_bcs02.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_bcs0.2.json",
+   "radius": 0.2,
+   "cuts_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/wcuts_exact_c1_float.json",
+   "cuts_used": 408,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 61,
+   "U_max_weight": 1.0683333333333334,
+   "farley": 6.5522620904836195,
+   "argmax_words": [
+    117,
+    846,
+    1062,
+    1332,
+    1383,
+    1440
+   ],
+   "argmax_dist": 0.1896575753058217,
+   "nodes": 15773,
+   "oracle_calls": 12515,
+   "nan_results": 4,
+   "n_single_infeasible": 0,
+   "pair_time": 19.9,
+   "time": 132.6,
+   "closest_to_threshold": [
+    0.19989149125023306,
+    0.20018342761329205,
+    0.20018342874662667,
+    0.20040685355446292,
+    0.20040686999647503
+   ]
+  },
+  "price_mu200_r021.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/mu_bcs02_200.json",
+   "radius": 0.21,
+   "cuts_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/wcuts_exact_c1_float.json",
+   "cuts_used": 408,
+   "tol": 1e-07,
+   "mu_sum": 6.89,
+   "n_support": 61,
+   "U_max_weight": 1.1799999999999997,
+   "farley": 5.8389830508474585,
+   "argmax_words": [
+    4,
+    13,
+    510,
+    512,
+    742,
+    1379,
+    1383
+   ],
+   "argmax_dist": 0.20840327457062677,
+   "nodes": 13334,
+   "oracle_calls": 10907,
+   "nan_results": 3,
+   "n_single_infeasible": 0,
+   "pair_time": 20.3,
+   "time": 116.9,
+   "closest_to_threshold": [
+    0.20992384142357254,
+    0.20977611873180216,
+    0.2102594513214965,
+    0.21025945620075887,
+    0.21029655181294307
+   ]
+  },
+  "price_piece_ball010.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_ball010.json",
+   "radius": 0.1,
+   "cuts_file": "none",
+   "cuts_used": 0,
+   "tol": 1e-07,
+   "mu_sum": 6.999999999999999,
+   "n_support": 33,
+   "U_max_weight": 1.0588235294117645,
+   "farley": 6.611111111111112,
+   "argmax_words": [
+    24,
+    400,
+    1348,
+    1383
+   ],
+   "argmax_dist": 0.06731806685799754,
+   "nodes": 1495,
+   "oracle_calls": 1465,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 5.2,
+   "time": 14.6,
+   "closest_to_threshold": [
+    0.09975759911695264,
+    0.10075403391421998,
+    0.10075403425765547,
+    0.09850106054171476,
+    0.09850105610241973
+   ]
+  },
+  "price_region_ball010.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/region_ball0.1.json",
+   "radius": 0.1,
+   "cuts_file": "none",
+   "cuts_used": 0,
+   "tol": 1e-07,
+   "mu_sum": 7.000000000000001,
+   "n_support": 29,
+   "U_max_weight": 1.4285714285714282,
+   "farley": 4.900000000000002,
+   "argmax_words": [
+    244,
+    325,
+    473
+   ],
+   "argmax_dist": 0.08968494851709008,
+   "nodes": 477,
+   "oracle_calls": 693,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 4.1,
+   "time": 6.9,
+   "closest_to_threshold": [
+    0.09966833090127433,
+    0.09928443478384993,
+    0.09850106044411083,
+    0.09850105611664009,
+    0.09850105611663486
+   ]
+  },
+  "price_whole_s2_tl.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/ckpt_whole_s2.json",
+   "radius": 10.0,
+   "cuts_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/wcuts_exact_c1_float.json",
+   "cuts_used": 552,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 78,
+   "U_max_weight": 1.378197157478925,
+   "farley": 5.079099141957882,
+   "argmax_words": [
+    36,
+    222,
+    279,
+    360,
+    402,
+    846,
+    1089
+   ],
+   "argmax_dist": 0.2145088339978478,
+   "nodes": 32585,
+   "oracle_calls": 24730,
+   "nan_results": 37,
+   "n_single_infeasible": 0,
+   "pair_time": 32.7,
+   "time": 261.8,
+   "complete": true,
+   "time_limit_s": 1080.0,
+   "closest_to_threshold": [
+    0.4099987336138194,
+    0.40999870856045234,
+    0.4099986056334541,
+    0.4097307295812082,
+    0.4031865770245506
+   ]
+  },
+  "scs_price_ball008.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/region_ball0.08.json",
+   "radius": 0.08,
+   "cuts_file": "none",
+   "cuts_used": 0,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 31,
+   "U_max_weight": 1.0,
+   "farley": 7.0,
+   "argmax_words": [
+    24,
+    406,
+    1201
+   ],
+   "argmax_dist": -8.499251229642449e-11,
+   "nodes": 689,
+   "oracle_calls": 871,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 15.6,
+   "time": 35.8,
+   "closest_to_threshold": [
+    0.07950328036827219,
+    0.0795032802905481,
+    0.07950328007050936,
+    0.07934570535915389,
+    0.08108520203550121
+   ]
+  },
+  "scs_price_bc015.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_bc015.json",
+   "radius": 0.15,
+   "cuts_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/wcuts_exact_c1_float.json",
+   "cuts_used": 408,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 41,
+   "U_max_weight": 1.1428571428571432,
+   "farley": 6.124999999999998,
+   "argmax_words": [
+    80,
+    253,
+    256,
+    755,
+    809,
+    997
+   ],
+   "argmax_dist": 0.14620319959265604,
+   "nodes": 1416,
+   "oracle_calls": 1735,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 32.6,
+   "time": 103.4,
+   "closest_to_threshold": [
+    0.149521353242908,
+    0.1495213531231862,
+    0.1506235030286066,
+    0.15062350314558834,
+    0.149298792937898
+   ]
+  },
+  "scs_price_bcs02.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_bcs0.2.json",
+   "radius": 0.2,
+   "cuts_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/wcuts_exact_c1_float.json",
+   "cuts_used": 408,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 61,
+   "U_max_weight": 1.0683333333333334,
+   "farley": 6.5522620904836195,
+   "argmax_words": [
+    117,
+    846,
+    1062,
+    1332,
+    1383,
+    1440
+   ],
+   "argmax_dist": 0.18965757891917825,
+   "nodes": 15754,
+   "oracle_calls": 12500,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 82.9,
+   "time": 675.6,
+   "closest_to_threshold": [
+    0.19989151000494276,
+    0.20018343428529237,
+    0.20018343509604042,
+    0.20040687423724818,
+    0.20040687796819398
+   ]
+  },
+  "scs_price_cg_whole_best.json": {
+   "mu_file": "out/mu_cg_whole_best.json",
+   "radius": 10.0,
+   "cuts_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/wcuts_exact_c1_float.json",
+   "cuts_used": 552,
+   "tol": 1e-07,
+   "mu_sum": 7.0,
+   "n_support": 42,
+   "U_max_weight": 1.271966527196653,
+   "farley": 5.50328947368421,
+   "argmax_words": [
+    742,
+    796,
+    808,
+    973,
+    976,
+    985
+   ],
+   "argmax_dist": 0.22498143002602664,
+   "nodes": 12919,
+   "oracle_calls": 10172,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 41.2,
+   "time": 386.3,
+   "closest_to_threshold": [
+    0.4031866070642597,
+    0.3953709680168959,
+    0.3942483603410841,
+    0.3942483592596814,
+    0.39424835763377714
+   ]
+  },
+  "scs_price_piece_ball010.json": {
+   "mu_file": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/data/piece_ball010.json",
+   "radius": 0.1,
+   "cuts_file": "none",
+   "cuts_used": 0,
+   "tol": 1e-07,
+   "mu_sum": 6.999999999999999,
+   "n_support": 33,
+   "U_max_weight": 1.0588235294117645,
+   "farley": 6.611111111111112,
+   "argmax_words": [
+    24,
+    400,
+    1348,
+    1383
+   ],
+   "argmax_dist": 0.06731806311930259,
+   "nodes": 1495,
+   "oracle_calls": 1465,
+   "nan_results": 0,
+   "n_single_infeasible": 0,
+   "pair_time": 17.5,
+   "time": 57.1,
+   "closest_to_threshold": [
+    0.09975759425361462,
+    0.10075403378847923,
+    0.10075403398172109,
+    0.09850106305219629,
+    0.09850105574417226
+   ]
+  },
+  "witness_ball010.json": [
+   {
+    "words": [
+     24,
+     400,
+     1348,
+     1383
+    ],
+    "weight": 1.0588235294117645,
+    "radius": 0.1,
+    "n_gens": 15,
+    "CLARABEL": {
+     "status": "optimal",
+     "solver_obj": 0.06731806639355586,
+     "dist_reconstructed": 0.06731806639355586,
+     "min_cut_reconstructed": null,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.3179786734164866,
+      0.33235398084638546,
+      0.34966734573712777
+     ]
+    },
+    "SCS": {
+     "status": "optimal",
+     "solver_obj": 0.06731806632978869,
+     "dist_reconstructed": 0.06731806632978006,
+     "min_cut_reconstructed": null,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.3179786675001564,
+      0.3323539917026091,
+      0.34966734079723405
+     ]
+    }
+   }
+  ],
+  "witness_bc015.json": [
+   {
+    "words": [
+     80,
+     253,
+     256,
+     755,
+     809,
+     997
+    ],
+    "weight": 1.142857142857143,
+    "radius": 0.15,
+    "n_gens": 26,
+    "CLARABEL": {
+     "status": "optimal",
+     "solver_obj": 0.14620319965620437,
+     "dist_reconstructed": 0.14620319965419876,
+     "min_cut_reconstructed": 7.545908342621033e-13,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.2970360631426954,
+      0.3373609911751693,
+      0.3656029456821356
+     ]
+    },
+    "SCS": {
+     "status": "optimal",
+     "solver_obj": 0.14620319964646708,
+     "dist_reconstructed": 0.14620319964590953,
+     "min_cut_reconstructed": -2.9706792581407626e-13,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.2970360819566705,
+      0.3373609455027145,
+      0.36560297254061525
+     ]
+    }
+   }
+  ],
+  "witness_bcs02.json": [
+   {
+    "words": [
+     117,
+     846,
+     1062,
+     1332,
+     1383,
+     1440
+    ],
+    "weight": 1.0683333333333331,
+    "radius": 0.2,
+    "n_gens": 25,
+    "CLARABEL": {
+     "status": "optimal",
+     "solver_obj": 0.18965757892593801,
+     "dist_reconstructed": 0.18965757892361157,
+     "min_cut_reconstructed": 2.4100166307050586e-13,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.28660410688368754,
+      0.337708009045379,
+      0.37568788407093345
+     ]
+    },
+    "SCS": {
+     "status": "optimal",
+     "solver_obj": 0.18965757890251927,
+     "dist_reconstructed": 0.18965757890224846,
+     "min_cut_reconstructed": 9.769407505189065e-13,
+     "min_plane_eig_before_projection": -7.010065085848055e-13,
+     "G_eigs": [
+      0.2866041238714259,
+      0.337707969211638,
+      0.3756879069169359
+     ]
+    }
+   }
+  ],
+  "witness_r021.json": [
+   {
+    "words": [
+     4,
+     13,
+     510,
+     512,
+     742,
+     1379,
+     1383
+    ],
+    "weight": 1.18,
+    "radius": 0.21,
+    "n_gens": 20,
+    "CLARABEL": {
+     "status": "optimal",
+     "solver_obj": 0.20840327801443917,
+     "dist_reconstructed": 0.208403278014415,
+     "min_cut_reconstructed": -1.0608511291643197e-10,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.2825796893538428,
+      0.3367799133993538,
+      0.3806403972468034
+     ]
+    },
+    "SCS": {
+     "status": "optimal",
+     "solver_obj": 0.2084032780119899,
+     "dist_reconstructed": 0.2084032780074444,
+     "min_cut_reconstructed": -1.4327267150449075e-10,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.2825796923472775,
+      0.33677990671048846,
+      0.3806404009422342
+     ]
+    }
+   }
+  ],
+  "witness_region010.json": [
+   {
+    "words": [
+     244,
+     325,
+     473
+    ],
+    "weight": 1.4285714285714282,
+    "radius": 0.1,
+    "n_gens": 35,
+    "CLARABEL": {
+     "status": "optimal",
+     "solver_obj": 0.08968493223159613,
+     "dist_reconstructed": 0.089684932231596,
+     "min_cut_reconstructed": null,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.30935956300510414,
+      0.34134547455914244,
+      0.3492949624357536
+     ]
+    },
+    "SCS": {
+     "status": "optimal",
+     "solver_obj": 0.08968493206419458,
+     "dist_reconstructed": 0.08968493206404059,
+     "min_cut_reconstructed": null,
+     "min_plane_eig_before_projection": 0.0,
+     "G_eigs": [
+      0.3093595756711965,
+      0.3413454111396623,
+      0.34929501318914125
+     ]
+    }
+   }
+  ]
+ },
+ "verdict": {
+  "refuted": false,
+  "overstated": false,
+  "confidence": "high",
+  "label": "numerical (floating-point SDP/LP); every number re-derived with own code; key pricing runs repeated with a second solver (SCS) with identical results"
+ },
+ "summary_of_checks": {
+  "geometry": "own build from the definition: 21 rays, 90 special lines (all pairs of distinct rays, including same-basis pairs), 111 generators, 2187 words; 72 monomial symmetries; the track's symmetrised I/3 dual is invariant under them (index convention consistent)",
+  "upper_bound_7": "all 1096 stored I/3 columns re-verified feasible at I/3; own LP = 7.0; own ILP finds a 7-set cover (sizes 1080 + 6 x 722). Hence every union-family cover over a region containing I/3 is <= 7",
+  "balls_no_cuts": "complete own pricing of the track's stored weights: r = 0.02, 0.04, 0.08: U = 1.000 -> exactly 7 (0.08: nearest evaluated sets at 0.0795 inside and 0.0811 outside; SCS identical)",
+  "r_0.1": "piece_ball010 weights: U = 18/17 -> 6.611 (Clarabel and SCS). region_ball0.1.json stores final-iteration weights (an older colgen without best_cap); they certify only 4.90 (U = 10/7, argmax {244,325,473} at distance 0.0897, witness confirmed by both solvers), so the logged 6.36 cannot be re-derived from that file; 'at least 6.36' still holds because 6.61 >= 6.36",
+  "0.15_cap_Wprime": "piece_bc015 weights, 408 relevant cuts of 552: U = 8/7 -> 6.125 (Clarabel and SCS identical)",
+  "0.2_cap_Wprime": "piece_bcs0.2 weights: U = 1.068333 -> 6.5523 (Clarabel and SCS identical; nearest evaluated sets at 0.19989 inside and 0.20018 outside)",
+  "0.21_cap_Wprime": "floored weights mu_bcs02_200 (sum 6.89): U = 1.18 -> 5.839; same argmax set {4,13,510,512,742,1379,1383} at distance 0.2084; explicit witness rebuilt in numpy with both solvers",
+  "pairs_clique": "own computation over all 16110 pairs of the 180 support words: 7686 incompatible at I/3 and 1458 incompatible over W' (both sets identical to the track's list); no slack within 1e-4 of 0; maximum clique over W' = 3 (e.g. {4,755,702}), maximum clique at I/3 = 7; robust for thresholds 0 to 1e-5",
+  "whole_Wprime": "the weights behind the track's 5.31 were never saved (only the number in logs and results.json). The stored ckpt_whole_s2 weights re-priced completely over W' give U = 1.378197 -> 5.0791, exactly as stored. Own independent column generation over W' (icg_whole.py, 72 symmetries, complete pricing every iteration, 6 iterations, about 25 min) gave Farley bounds 4.89, 5.32, 5.50, 5.24, 5.29, 5.55; the iteration-2 weights (5.5033) were re-priced with SCS and give the same value. The restricted LP stayed at 7.0 throughout. So the interval [5.31, 7] holds, and its lower end is conservative (at least 5.50 by two solvers, 5.55 by Clarabel)"
+ },
+ "caveats": [
+  "All results are numerical: interior-point SDP decisions with tolerance 1e-7. Clarabel returned a few NaN statuses (3 at 0.21, 4 at 0.2, 37 over whole W'); these were counted as feasible, which can only raise U. SCS reruns had no NaNs and gave identical U.",
+  "The ball runs (0.02, 0.04, 0.08, 0.1) used the first oracle formulation (norm of the cone expression); the cut runs and all SCS reruns used the second (explicit G variable). The two are mathematically equivalent and gave identical numbers where both were run.",
+  "A first launch was stopped by me because Clarabel ran multithreaded (about 5 cores); it was relaunched with RAYON_NUM_THREADS=1. No result from the stopped run is used.",
+  "W' was taken as the 552 float cuts in data/wcuts_exact_c1_float.json (the same file and cut count as the track's runs); the validity of the cuts on W was not re-checked here (that is claim F2-1)."
+ ]
+}

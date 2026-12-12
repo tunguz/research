@@ -1,0 +1,27 @@
+support 30 distinct restricted generators 96 heavy closed sets 95814 minimal 1356 1.2s
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F3/C3-stress/check_lower.py:126: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/verify/F3/C3-stress/check_lower.py:126: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=cp.CLARABEL)
+200 4s
+400 6s
+600 8s
+800 10s
+1000 12s
+1200 14s
+{
+ "mode": "main",
+ "support": 30,
+ "sum_k": 216,
+ "heavy_closed_sets": 95814,
+ "minimal_heavy_closed_sets": 1356,
+ "verdicts": {
+  "infeasible": 1356
+ },
+ "cert_kinds": {
+  "exact separator": 1356
+ },
+ "min_margin": 0.012456455987513031,
+ "max_heavy_weight_over_18": 198,
+ "time": 15.6
+}

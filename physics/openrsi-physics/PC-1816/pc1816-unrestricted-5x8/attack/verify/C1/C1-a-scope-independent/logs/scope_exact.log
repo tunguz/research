@@ -1,0 +1,147 @@
+{"alice_size": 1, "subsets": 22, "blocked_A": 22, "unblocked_A": 0, "blocked_B": 22, "unblocked_B": 0, "A_equals_B_subsetwise": true, "method_B_seconds": 0.0}
+{"alice_size": 2, "subsets": 231, "blocked_A": 231, "unblocked_A": 0, "blocked_B": 231, "unblocked_B": 0, "A_equals_B_subsetwise": true, "method_B_seconds": 0.0}
+{"alice_size": 3, "subsets": 1540, "blocked_A": 1540, "unblocked_A": 0, "blocked_B": 1540, "unblocked_B": 0, "A_equals_B_subsetwise": true, "method_B_seconds": 0.0}
+{"alice_size": 4, "subsets": 7315, "blocked_A": 7315, "unblocked_A": 0, "blocked_B": 7315, "unblocked_B": 0, "A_equals_B_subsetwise": true, "method_B_seconds": 0.01}
+{"alice_size": 5, "subsets": 26334, "blocked_A": 26331, "unblocked_A": 3, "blocked_B": 26331, "unblocked_B": 3, "A_equals_B_subsetwise": true, "method_B_seconds": 0.11}
+{"alice_size": 6, "subsets": 74613, "blocked_A": 74469, "unblocked_A": 144, "blocked_B": 74469, "unblocked_B": 144, "A_equals_B_subsetwise": true, "method_B_seconds": 1.2}
+{
+ "rays": 57,
+ "bases": 22,
+ "ray_basis_multiplicity_histogram": {
+  "1": 54,
+  "4": 3
+ },
+ "library_closed_under_conjugation": true,
+ "float_sanity_bilinear_mismatches": 0,
+ "method_A_seconds": 9.92,
+ "shapes": [
+  {
+   "alice_size": 1,
+   "subsets": 22,
+   "blocked_A": 22,
+   "unblocked_A": 0,
+   "blocked_B": 22,
+   "unblocked_B": 0,
+   "A_equals_B_subsetwise": true,
+   "method_B_seconds": 0.0
+  },
+  {
+   "alice_size": 2,
+   "subsets": 231,
+   "blocked_A": 231,
+   "unblocked_A": 0,
+   "blocked_B": 231,
+   "unblocked_B": 0,
+   "A_equals_B_subsetwise": true,
+   "method_B_seconds": 0.0
+  },
+  {
+   "alice_size": 3,
+   "subsets": 1540,
+   "blocked_A": 1540,
+   "unblocked_A": 0,
+   "blocked_B": 1540,
+   "unblocked_B": 0,
+   "A_equals_B_subsetwise": true,
+   "method_B_seconds": 0.0
+  },
+  {
+   "alice_size": 4,
+   "subsets": 7315,
+   "blocked_A": 7315,
+   "unblocked_A": 0,
+   "blocked_B": 7315,
+   "unblocked_B": 0,
+   "A_equals_B_subsetwise": true,
+   "method_B_seconds": 0.01
+  },
+  {
+   "alice_size": 5,
+   "subsets": 26334,
+   "blocked_A": 26331,
+   "unblocked_A": 3,
+   "blocked_B": 26331,
+   "unblocked_B": 3,
+   "A_equals_B_subsetwise": true,
+   "method_B_seconds": 0.11
+  },
+  {
+   "alice_size": 6,
+   "subsets": 74613,
+   "blocked_A": 74469,
+   "unblocked_A": 144,
+   "blocked_B": 74469,
+   "unblocked_B": 144,
+   "A_equals_B_subsetwise": true,
+   "method_B_seconds": 1.2
+  }
+ ],
+ "unblocked_upward_closed": true,
+ "unblocked6_containing_unblocked5": 51,
+ "special_lines": {
+  "pairs_of_distinct_rays": 1596,
+  "distinct_bilinear_common_perpendiculars": 489,
+  "of_which_library_rays": 57,
+  "distinct_hermitian_common_perpendiculars": 489,
+  "hermitian_of_which_library_rays": 57,
+  "pairs_in_a_common_library_basis": 66,
+  "pairs_bilinear_orthogonal": 170,
+  "pairs_per_line_histogram": {
+   "1": 324,
+   "3": 108,
+   "10": 36,
+   "28": 21
+  },
+  "nonlibrary_lines": 432,
+  "distinct_from_pairs_not_in_common_basis": 489,
+  "of_which_library_rays_not_common_basis": 57
+ },
+ "unblocked5_in_c1_indices": [
+  [
+   0,
+   10,
+   13,
+   18,
+   21
+  ],
+  [
+   0,
+   11,
+   14,
+   16,
+   19
+  ],
+  [
+   0,
+   12,
+   15,
+   17,
+   20
+  ]
+ ],
+ "unblocked5_our_indices": [
+  [
+   0,
+   10,
+   15,
+   18,
+   19
+  ],
+  [
+   0,
+   11,
+   14,
+   16,
+   21
+  ],
+  [
+   0,
+   12,
+   13,
+   17,
+   20
+  ]
+ ],
+ "total_seconds": 11.37
+}
+$PY -B scope_exact.py scope_exact_results.json  6  11.39s user 0.02s system 99% cpu 11.423 total

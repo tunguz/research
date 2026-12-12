@@ -1,0 +1,55 @@
+{
+ "partA_exact": {
+  "scarani_lambda0_gt_2_3": "g > 2",
+  "result3_d3_on_scarani_line": "g > 2 (lambda0 > 4 lambda1)",
+  "result4_d3_on_scarani_line": "g > 8 (lambda0 > 64 lambda1)",
+  "condition_i_boundary_on_line": "g = 2 (excluded by (i) as well)",
+  "amplitude_translation": "Result 3: s1 > 2 s2; Result 4: s1 > 8 s2",
+  "containment_identity": "s1-s2-s3 = (s1-2 s2)+(s2-s3)",
+  "strictness_witness": "s ~ (15,10,4): violates (i), outside Results 3-4 and off the Scarani line",
+  "area_fractions": {
+   "(i)_violation": "1/2",
+   "Renner_Result3": "1/4",
+   "Renner_Result4": "1/64"
+  }
+ },
+ "partB": {
+  "label": "exact floor + attainment (sympy); numerical Haar sampling",
+  "floor_amplitude": "(g-2)/3 (unnormalized), attained by u=(1,1,1)/sqrt3, v=(-1,-1,1)/sqrt3 in tied bases",
+  "equals_renner_eq35_at_d3": "(sqrt(l0)-2 sqrt(l1))/3 = (g-2)/(3 sqrt(2+g^2))",
+  "haar_checks": {
+   "2.0": {
+    "min_P_selected_pair_haar_20000": 0.008541916906242604,
+    "analytic_floor": 0.0,
+    "ok": true
+   },
+   "2.05": {
+    "min_P_selected_pair_haar_20000": 0.009844771835528716,
+    "analytic_floor": 4.4784808992789334e-05,
+    "ok": true
+   },
+   "2.5": {
+    "min_P_selected_pair_haar_20000": 0.0147196271637368,
+    "analytic_floor": 0.003367003367003367,
+    "ok": true
+   },
+   "3.0": {
+    "min_P_selected_pair_haar_20000": 0.03433742980381139,
+    "analytic_floor": 0.0101010101010101,
+    "ok": true
+   },
+   "5.0": {
+    "min_P_selected_pair_haar_20000": 0.06829227794785378,
+    "analytic_floor": 0.037037037037037035,
+    "ok": true
+   }
+  }
+ },
+ "partC": {
+  "label": "numerical",
+  "tests": 48000,
+  "violations": 0,
+  "min_ratio_amp_over_bound_when_positive": 1.3161386492042164,
+  "selection": "outcome with max |<0|A>|^2 on each side (local choice)"
+ }
+}

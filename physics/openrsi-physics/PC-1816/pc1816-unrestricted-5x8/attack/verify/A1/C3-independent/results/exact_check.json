@@ -1,0 +1,148 @@
+{
+ "symbolic": {
+  "S1_amplitude_equals_uBdag_uA": true,
+  "S2_prob_equals_abs2": true,
+  "S3_bilinear_form_sum_ij_si_sj_Aij_Bij": true,
+  "S4_uA_uAdag_eq_Dh_conj(aa^dag)_Dh": true,
+  "S4_uB_uBdag_eq_Dh_bb^dag_Dh": true,
+  "S4_Dh_conj(I)_Dh_eq_D": true,
+  "S5_noconj_frame_pointwise_Dh_aa^dag_Dh": true,
+  "S5_noconj_amplitude_identically_equal": false,
+  "S6_conj_on_Bob_gives_conj_amplitude": true,
+  "S7_D_of_squares_amplitude_identically_equal": false,
+  "S8_example_alpha=beta=(1,i,0),s=(1,1,1)": {
+   "true_amplitude": "0",
+   "noconj_amplitude": "2"
+  }
+ },
+ "eisenstein_zero_pattern": {
+  "t=(1, 1, 1)": {
+   "pairs": 3249,
+   "true_zero_pairs": 348,
+   "frame_zero_pairs": 348,
+   "frame_vs_true_zero_mismatches": 0,
+   "noconj_zero_pairs": 348,
+   "noconj_true_zero_but_rule_nonzero": 212,
+   "noconj_true_nonzero_but_rule_zero": 212
+  },
+  "t=(2, 1, 1)": {
+   "pairs": 3249,
+   "true_zero_pairs": 120,
+   "frame_zero_pairs": 120,
+   "frame_vs_true_zero_mismatches": 0,
+   "noconj_zero_pairs": 120,
+   "noconj_true_zero_but_rule_nonzero": 52,
+   "noconj_true_nonzero_but_rule_zero": 52
+  },
+  "t=(3, 2, 1)": {
+   "pairs": 3249,
+   "true_zero_pairs": 42,
+   "frame_zero_pairs": 42,
+   "frame_vs_true_zero_mismatches": 0,
+   "noconj_zero_pairs": 42,
+   "noconj_true_zero_but_rule_nonzero": 0,
+   "noconj_true_nonzero_but_rule_zero": 0
+  },
+  "t=(2, 2, 1)": {
+   "pairs": 3249,
+   "true_zero_pairs": 120,
+   "frame_zero_pairs": 120,
+   "frame_vs_true_zero_mismatches": 0,
+   "noconj_zero_pairs": 120,
+   "noconj_true_zero_but_rule_nonzero": 52,
+   "noconj_true_nonzero_but_rule_zero": 52
+  },
+  "t=(1, 1, 0)": {
+   "pairs": 3249,
+   "true_zero_pairs": 505,
+   "frame_zero_pairs": 505,
+   "frame_vs_true_zero_mismatches": 0,
+   "noconj_zero_pairs": 505,
+   "noconj_true_zero_but_rule_nonzero": 196,
+   "noconj_true_nonzero_but_rule_zero": 196
+  }
+ },
+ "gaussian_rational": {
+  "instances": 400,
+  "spectra": [
+   [
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "2",
+    "1",
+    "1"
+   ],
+   [
+    "3",
+    "2",
+    "1"
+   ],
+   [
+    "1",
+    "1",
+    "0"
+   ],
+   [
+    "2",
+    "1",
+    "0"
+   ],
+   [
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "5",
+    "3",
+    "3"
+   ],
+   [
+    "7/3",
+    "1/2",
+    "1/5"
+   ],
+   [
+    "4",
+    "4",
+    "1"
+   ],
+   [
+    "1",
+    "1/26",
+    "1/26"
+   ]
+  ],
+  "outcome_pairs": 22979,
+  "rank1_pairs": 32407,
+  "frame_checks": 2400,
+  "frame_identity_failures": 0,
+  "born_mismatches": 0,
+  "noconj_frame_identity_failures": 0,
+  "noconj_born_mismatching_pairs": 10154,
+  "conj_on_bob_mismatches": 0,
+  "effect_refinement_sizes_seen": {
+   "0": 1714,
+   "2": 1395,
+   "1": 2342,
+   "3": 480,
+   "5": 26,
+   "4": 117,
+   "6": 5
+  },
+  "effect_matrix_ranks_seen": {
+   "0": 1714,
+   "2": 1395,
+   "1": 2342,
+   "3": 628
+  },
+  "zero_pattern_constructed": 3246,
+  "zero_pattern_true_zero": 3246,
+  "zero_pattern_noconj_nonzero": 3246
+ },
+ "seconds": 17.22420597076416,
+ "all_expected_outcomes": true
+}

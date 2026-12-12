@@ -1,0 +1,570 @@
+{
+ "claim_id": "F2-3",
+ "claim": "Exact, ball alone with no outer cuts: no perfect game with <= 6 Bob settings (arbitrary finite Bob POVMs) for the seven-basis configuration {standard} u {diag(1,1,zeta^b)F : b=0..5} at any pure (component) state with ||3 rho_A - I||_F <= 1/10, and for 3/50 and 2/25.",
+ "verdict": "confirmed (not refuted, not overstated)",
+ "labels": {
+  "track_verifier_rerun": "exact",
+  "independent_exact_recheck": "exact",
+  "semantic_pattern_sdp": "numerical",
+  "logic_audit": "proof review"
+ },
+ "track_verifier_rerun": [
+  {
+   "verdict": "OK",
+   "radius": "1/10",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 33,
+   "total_weight": 119,
+   "separators": 590,
+   "unseparated_states": 1047,
+   "cap": 18,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 1/10"
+  },
+  {
+   "verdict": "OK",
+   "radius": "2/25",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 31,
+   "total_weight": 336,
+   "separators": 480,
+   "unseparated_states": 756,
+   "cap": 48,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 2/25"
+  },
+  {
+   "verdict": "OK",
+   "radius": "3/50",
+   "special_lines": 90,
+   "generators": 111,
+   "weighted_words": 24,
+   "total_weight": 49,
+   "separators": 205,
+   "unseparated_states": 239,
+   "cap": 8,
+   "bob_settings_tested": 6,
+   "conclusion": "no game with <= 6 Bob inputs for any state with ||3G-I||_F <= 3/50"
+  }
+ ],
+ "independent_exact_recheck": {
+  "script": "indep_check_ball.py (new code: Z[sqrt(-3)] integer arithmetic, exact parallel-test dedup of lines, plane positivity via principal minors of Q K Q, ball margin with r^2 directly, plain DFS over all unseparated word subsets, different word order)",
+  "results": [
+   {
+    "verdict": "OK",
+    "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r006.json",
+    "convention": "steered",
+    "radius_squared": [
+     9,
+     2500
+    ],
+    "rays": 21,
+    "cross_basis_orthogonal_pairs": 0,
+    "lines": 90,
+    "generators": 111,
+    "line_incidence_sizes": [
+     2,
+     4,
+     7
+    ],
+    "weighted_words": 24,
+    "total_weight": 49,
+    "separators": 205,
+    "distinct_nondominated_masks": 205,
+    "min_relative_ball_margin": 0.00022144,
+    "ALL_separated": false,
+    "unseparated_nonempty_subsets": 242,
+    "distinct_E_of_unseparated_subsets_incl_empty": 239,
+    "subset_size_histogram": {
+     "1": 24,
+     "2": 131,
+     "3": 68,
+     "4": 17,
+     "5": 2
+    },
+    "cap": 8,
+    "argmax_words_cert_indices": [
+     17,
+     11,
+     0
+    ],
+    "bob": 6,
+    "bob_times_cap": 48,
+    "time_s": 0.16
+   },
+   {
+    "verdict": "OK",
+    "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r006.json",
+    "convention": "plain",
+    "radius_squared": [
+     9,
+     2500
+    ],
+    "rays": 21,
+    "cross_basis_orthogonal_pairs": 0,
+    "lines": 90,
+    "generators": 111,
+    "line_incidence_sizes": [
+     2,
+     4,
+     7
+    ],
+    "weighted_words": 24,
+    "total_weight": 49,
+    "separators": 205,
+    "distinct_nondominated_masks": 205,
+    "min_relative_ball_margin": 0.00022144,
+    "ALL_separated": false,
+    "unseparated_nonempty_subsets": 242,
+    "distinct_E_of_unseparated_subsets_incl_empty": 239,
+    "subset_size_histogram": {
+     "1": 24,
+     "2": 131,
+     "3": 68,
+     "4": 17,
+     "5": 2
+    },
+    "cap": 8,
+    "argmax_words_cert_indices": [
+     17,
+     11,
+     0
+    ],
+    "bob": 6,
+    "bob_times_cap": 48,
+    "time_s": 0.16
+   },
+   {
+    "verdict": "OK",
+    "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r008.json",
+    "convention": "steered",
+    "radius_squared": [
+     4,
+     625
+    ],
+    "rays": 21,
+    "cross_basis_orthogonal_pairs": 0,
+    "lines": 90,
+    "generators": 111,
+    "line_incidence_sizes": [
+     2,
+     4,
+     7
+    ],
+    "weighted_words": 31,
+    "total_weight": 336,
+    "separators": 480,
+    "distinct_nondominated_masks": 477,
+    "min_relative_ball_margin": 5.6535063998557776e-05,
+    "ALL_separated": false,
+    "unseparated_nonempty_subsets": 794,
+    "distinct_E_of_unseparated_subsets_incl_empty": 756,
+    "subset_size_histogram": {
+     "1": 31,
+     "2": 279,
+     "3": 308,
+     "4": 133,
+     "5": 38,
+     "6": 5
+    },
+    "cap": 48,
+    "argmax_words_cert_indices": [
+     30,
+     29,
+     20,
+     19,
+     8,
+     4
+    ],
+    "bob": 6,
+    "bob_times_cap": 288,
+    "time_s": 0.39
+   },
+   {
+    "verdict": "OK",
+    "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r008.json",
+    "convention": "plain",
+    "radius_squared": [
+     4,
+     625
+    ],
+    "rays": 21,
+    "cross_basis_orthogonal_pairs": 0,
+    "lines": 90,
+    "generators": 111,
+    "line_incidence_sizes": [
+     2,
+     4,
+     7
+    ],
+    "weighted_words": 31,
+    "total_weight": 336,
+    "separators": 480,
+    "distinct_nondominated_masks": 477,
+    "min_relative_ball_margin": 5.6535063998557776e-05,
+    "ALL_separated": false,
+    "unseparated_nonempty_subsets": 794,
+    "distinct_E_of_unseparated_subsets_incl_empty": 756,
+    "subset_size_histogram": {
+     "1": 31,
+     "2": 279,
+     "3": 308,
+     "4": 133,
+     "5": 38,
+     "6": 5
+    },
+    "cap": 48,
+    "argmax_words_cert_indices": [
+     30,
+     29,
+     20,
+     19,
+     8,
+     4
+    ],
+    "bob": 6,
+    "bob_times_cap": 288,
+    "time_s": 0.39
+   },
+   {
+    "verdict": "OK",
+    "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r010.json",
+    "convention": "steered",
+    "radius_squared": [
+     1,
+     100
+    ],
+    "rays": 21,
+    "cross_basis_orthogonal_pairs": 0,
+    "lines": 90,
+    "generators": 111,
+    "line_incidence_sizes": [
+     2,
+     4,
+     7
+    ],
+    "weighted_words": 33,
+    "total_weight": 119,
+    "separators": 590,
+    "distinct_nondominated_masks": 590,
+    "min_relative_ball_margin": 3.2048003868297835e-05,
+    "ALL_separated": false,
+    "unseparated_nonempty_subsets": 1156,
+    "distinct_E_of_unseparated_subsets_incl_empty": 1047,
+    "subset_size_histogram": {
+     "1": 33,
+     "2": 362,
+     "3": 473,
+     "4": 219,
+     "5": 58,
+     "6": 10,
+     "7": 1
+    },
+    "cap": 18,
+    "argmax_words_cert_indices": [
+     32,
+     12,
+     5,
+     2
+    ],
+    "bob": 6,
+    "bob_times_cap": 108,
+    "time_s": 0.51
+   },
+   {
+    "verdict": "OK",
+    "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r010.json",
+    "convention": "plain",
+    "radius_squared": [
+     1,
+     100
+    ],
+    "rays": 21,
+    "cross_basis_orthogonal_pairs": 0,
+    "lines": 90,
+    "generators": 111,
+    "line_incidence_sizes": [
+     2,
+     4,
+     7
+    ],
+    "weighted_words": 33,
+    "total_weight": 119,
+    "separators": 590,
+    "distinct_nondominated_masks": 590,
+    "min_relative_ball_margin": 3.2048003868297835e-05,
+    "ALL_separated": false,
+    "unseparated_nonempty_subsets": 1156,
+    "distinct_E_of_unseparated_subsets_incl_empty": 1047,
+    "subset_size_histogram": {
+     "1": 33,
+     "2": 362,
+     "3": 473,
+     "4": 219,
+     "5": 58,
+     "6": 10,
+     "7": 1
+    },
+    "cap": 18,
+    "argmax_words_cert_indices": [
+     32,
+     12,
+     5,
+     2
+    ],
+    "bob": 6,
+    "bob_times_cap": 108,
+    "time_s": 0.5
+   }
+  ]
+ },
+ "negative_controls": "negative_controls_rerun.log: 7 Bob settings FAIL for all three (both checkers); drop every 3rd separator FAIL (caps 11/73/23); sign-corrupt FAIL (all separators fail margin); radius doubled FAIL (all separators fail margin)",
+ "semantic_pattern_sdp": {
+  "ball_r006": {
+   "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r006.json",
+   "radius": 0.06,
+   "words": 24,
+   "pairs": 276,
+   "separated_pairs": 145,
+   "unseparated_pairs": 131,
+   "minimal_separated_triples": 149,
+   "triples_tested": 149,
+   "time": 35.9,
+   "points": {
+    "I/3": {
+     "dist": 0.0,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.021259664563898377,
+     "unseparated_sets_tested": 131,
+     "unseparated_sets_feasible(res<1e-6)": 104
+    },
+    "0.8r#0": {
+     "dist": 0.04800000000000002,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.017549382420446326,
+     "unseparated_sets_tested": 131,
+     "unseparated_sets_feasible(res<1e-6)": 80
+    },
+    "0.8r#1": {
+     "dist": 0.04800000000000001,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.01835971404146068,
+     "unseparated_sets_tested": 131,
+     "unseparated_sets_feasible(res<1e-6)": 74
+    },
+    "0.8r#2": {
+     "dist": 0.04800000000000005,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.016885143291094133,
+     "unseparated_sets_tested": 131,
+     "unseparated_sets_feasible(res<1e-6)": 66
+    },
+    "0.5r#0": {
+     "dist": 0.029999999999999995,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.01908033982277415,
+     "unseparated_sets_tested": 131,
+     "unseparated_sets_feasible(res<1e-6)": 72
+    },
+    "0.5r#1": {
+     "dist": 0.030000000000000047,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.02125616714524668,
+     "unseparated_sets_tested": 131,
+     "unseparated_sets_feasible(res<1e-6)": 73
+    }
+   }
+  },
+  "ball_r008": {
+   "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r008.json",
+   "radius": 0.08,
+   "words": 31,
+   "pairs": 465,
+   "separated_pairs": 186,
+   "unseparated_pairs": 279,
+   "minimal_separated_triples": 741,
+   "triples_tested": 150,
+   "time": 59.2,
+   "points": {
+    "I/3": {
+     "dist": 0.0,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.02699883155038474,
+     "unseparated_sets_tested": 279,
+     "unseparated_sets_feasible(res<1e-6)": 218
+    },
+    "0.8r#0": {
+     "dist": 0.06400000000000004,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.020789060065677364,
+     "unseparated_sets_tested": 279,
+     "unseparated_sets_feasible(res<1e-6)": 188
+    },
+    "0.8r#1": {
+     "dist": 0.06399999999999997,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.020402866754016487,
+     "unseparated_sets_tested": 279,
+     "unseparated_sets_feasible(res<1e-6)": 179
+    },
+    "0.8r#2": {
+     "dist": 0.06400000000000007,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.024570248595213527,
+     "unseparated_sets_tested": 279,
+     "unseparated_sets_feasible(res<1e-6)": 170
+    },
+    "0.5r#0": {
+     "dist": 0.039999999999999994,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.02047985389263521,
+     "unseparated_sets_tested": 279,
+     "unseparated_sets_feasible(res<1e-6)": 181
+    },
+    "0.5r#1": {
+     "dist": 0.040000000000000015,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.02171175827166488,
+     "unseparated_sets_tested": 279,
+     "unseparated_sets_feasible(res<1e-6)": 177
+    }
+   }
+  },
+  "ball_r010": {
+   "cert": "/Users/tunguz/Research/physics/openrsi-physics/PC-1816/pc1816-unrestricted-5x8/round2/fourier/uniform/cert/ball_r010.json",
+   "radius": 0.1,
+   "words": 33,
+   "pairs": 528,
+   "separated_pairs": 166,
+   "unseparated_pairs": 362,
+   "minimal_separated_triples": 1338,
+   "triples_tested": 150,
+   "time": 66.0,
+   "points": {
+    "I/3": {
+     "dist": 0.0,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.03352799996469136,
+     "unseparated_sets_tested": 362,
+     "unseparated_sets_feasible(res<1e-6)": 263
+    },
+    "0.8r#0": {
+     "dist": 0.08000000000000006,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.018528973017682793,
+     "unseparated_sets_tested": 362,
+     "unseparated_sets_feasible(res<1e-6)": 230
+    },
+    "0.8r#1": {
+     "dist": 0.08000000000000007,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.01941675689969264,
+     "unseparated_sets_tested": 362,
+     "unseparated_sets_feasible(res<1e-6)": 216
+    },
+    "0.8r#2": {
+     "dist": 0.0800000000000001,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.024511534269484353,
+     "unseparated_sets_tested": 362,
+     "unseparated_sets_feasible(res<1e-6)": 207
+    },
+    "0.5r#0": {
+     "dist": 0.05000000000000002,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.02589589418807746,
+     "unseparated_sets_tested": 362,
+     "unseparated_sets_feasible(res<1e-6)": 214
+    },
+    "0.5r#1": {
+     "dist": 0.04999999999999998,
+     "violations_separated_but_feasible": [],
+     "min_residual_over_separated_sets": 0.028038628055049194,
+     "unseparated_sets_tested": 362,
+     "unseparated_sets_feasible(res<1e-6)": 211
+    }
+   }
+  }
+ },
+ "logic_audit_notes": [
+  "Reduction: if Bob setting y excludes every word of T at G, each F(y,b) annihilates one ray a_w(b) of each w in T, so range F(y,b) lies in the common orthogonal complement: 0, a line v orthogonal to >=2 distinct rays (one of the 90 pair perpendiculars, which include the 21 Alice rays as same-basis perpendiculars) hitting all of T, or a^perp with a in every word. Hence G in C(T) = cone(E(T)), E(T) = intersection of word eligibilities: matches elig() in verify_ball.py.",
+  "Separator: K >= 0 on all generators of E(T) and Tr(KG) < 0 on the ball imply G not in C(T); ball margin formula 3Tr(KG) = TrK + Tr(K0(3G-I)) <= TrK + r||K0||_F is correct for trace-one G (normalization consistent: trace-one G with ||3G-I||, equivalently trace-3 G with ||G-I||).",
+  "Word-first DP is exact: unseparated family is down-closed, merging states by E with max weight is a valid dominance; cap bounds every excludable T restricted to weighted words; 6*cap < total.",
+  "Steering convention immaterial: the set of bases is closed under complex conjugation (checked in both checkers) and ||3 rho^T - I|| = ||3 rho - I||.",
+  "Mixed states: a perfect game with a mixed state yields one with each pure component (support argument), so the statement is correctly phrased for a pure component; it is not a statement about the mixed marginal.",
+  "r = 1/10 implies 3/50 and 2/25 (nested balls); the smaller-radius certificates are redundant but also valid. Purity form for r = 1/10: Tr rho_A^2 <= 301/900.",
+  "Minor verifier robustness nits, not affecting these certificates: duplicate words are detected by outcome-index tuples rather than ray sets, and weights/entries pass through int(); the independent checker confirmed 3 distinct rays per table basis, no duplicate ray-set words, integer weights."
+ ],
+ "same_basis_line_probe": {
+  "script": "same_basis_lines_probe.py",
+  "log": "same_basis_lines_probe.log",
+  "results": [
+   {
+    "cert": "ball_r006.json",
+    "drop_same_basis_lines": false,
+    "same_basis_lines": 21,
+    "cap": 8,
+    "total": 49,
+    "6cap<total": true
+   },
+   {
+    "cert": "ball_r006.json",
+    "drop_same_basis_lines": true,
+    "same_basis_lines": 21,
+    "cap": 8,
+    "total": 49,
+    "6cap<total": true
+   },
+   {
+    "cert": "ball_r008.json",
+    "drop_same_basis_lines": false,
+    "same_basis_lines": 21,
+    "cap": 48,
+    "total": 336,
+    "6cap<total": true
+   },
+   {
+    "cert": "ball_r008.json",
+    "drop_same_basis_lines": true,
+    "same_basis_lines": 21,
+    "cap": 48,
+    "total": 336,
+    "6cap<total": true
+   },
+   {
+    "cert": "ball_r010.json",
+    "drop_same_basis_lines": false,
+    "same_basis_lines": 21,
+    "cap": 18,
+    "total": 119,
+    "6cap<total": true
+   },
+   {
+    "cert": "ball_r010.json",
+    "drop_same_basis_lines": true,
+    "same_basis_lines": 21,
+    "cap": 17,
+    "total": 119,
+    "6cap<total": true
+   }
+  ],
+  "note": "21 of the 90 line generators are Alice rays (perpendicular of two rays of the same basis). verify_ball.py includes them (correct, larger cone). Omitting them would lower the r=1/10 cap from 18 to 17, i.e. a checker that took \"special line = perpendicular of rays from different settings\" literally would be optimistic; the track verifier is not."
+ },
+ "files": [
+  "indep_check_ball.py",
+  "indep_check_ball.log",
+  "rerun_verify_ball.log",
+  "negative_controls_rerun.log",
+  "sdp_semantic_check.py",
+  "sdp_semantic_r006.json",
+  "sdp_semantic_r008.json",
+  "sdp_semantic_r010.json",
+  "sdp_semantic_r006.log",
+  "sdp_semantic_r008.log",
+  "sdp_semantic_r010.log",
+  "same_basis_lines_probe.py",
+  "same_basis_lines_probe.log"
+ ]
+}

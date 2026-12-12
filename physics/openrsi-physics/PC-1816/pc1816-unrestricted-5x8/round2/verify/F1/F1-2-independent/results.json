@@ -1,0 +1,690 @@
+{
+ "verifier": "F1-2 independent",
+ "label": "numerical (own dual SOCP via cvxpy+Clarabel, SCS fallback; every infeasibility verdict re-checked in numpy on the shifted separating matrix)",
+ "model": {
+  "ray_formula_vs_stored_maxdiff": 3.112130628835245e-16,
+  "n_special_lines": 90,
+  "incidence_hist_nonray": {
+   "4": 12,
+   "7": 3,
+   "2": 54
+  },
+  "incidence_hist_ray": {
+   "2": 21
+  }
+ },
+ "I3": {
+  "trine_e3_povm": {
+   "coef": [
+    0.22222222222222215,
+    0.3333333333333333
+   ],
+   "resid": 8.39024725656589e-17,
+   "excluded": 1080
+  },
+  "n_722_bases": 6,
+  "seven_cover_found": true,
+  "clique7_all_pairs_certified": true,
+  "clique7_worst_margin": -0.011920411868619751,
+  "unexcludable_words": 0,
+  "conclusion": "fractional = integer = 7 at I/3 (numerically certified)"
+ },
+ "track_cliques_recertified": {
+  "R1": {
+   "k": 51,
+   "n_not_certified": 0,
+   "worst_margin": -7.997443453088005e-05,
+   "claimed": 51
+  },
+  "R13": {
+   "k": 44,
+   "n_not_certified": 0,
+   "worst_margin": -0.0013480840374990863,
+   "claimed": 44
+  },
+  "R14": {
+   "k": 45,
+   "n_not_certified": 0,
+   "worst_margin": -0.00014546770041447849,
+   "claimed": 45
+  },
+  "R2": {
+   "k": 38,
+   "n_not_certified": 0,
+   "worst_margin": -0.00017625406655791265,
+   "claimed": 38
+  },
+  "R20": {
+   "k": 43,
+   "n_not_certified": 0,
+   "worst_margin": -0.0001878691491720365,
+   "claimed": 43
+  },
+  "R22": {
+   "k": 42,
+   "n_not_certified": 0,
+   "worst_margin": -9.267610205873633e-05,
+   "claimed": 42
+  },
+  "R23": {
+   "k": 42,
+   "n_not_certified": 0,
+   "worst_margin": -6.195980153520658e-05,
+   "claimed": 42
+  },
+  "R3": {
+   "k": 43,
+   "n_not_certified": 0,
+   "worst_margin": -0.0001411311594471179,
+   "claimed": 43
+  },
+  "R30": {
+   "k": 49,
+   "n_not_certified": 0,
+   "worst_margin": -0.0005765589903715118,
+   "claimed": 49
+  },
+  "R4": {
+   "k": 46,
+   "n_not_certified": 0,
+   "worst_margin": -0.0005444475222472211,
+   "claimed": 46
+  },
+  "R5": {
+   "k": 44,
+   "n_not_certified": 0,
+   "worst_margin": -3.937803553560401e-05,
+   "claimed": 44
+  },
+  "R6": {
+   "k": 36,
+   "n_not_certified": 0,
+   "worst_margin": -0.00022282018189922256,
+   "claimed": 36
+  },
+  "R9": {
+   "k": 49,
+   "n_not_certified": 0,
+   "worst_margin": -0.00028051349699244007,
+   "claimed": 49
+  },
+  "X0": {
+   "k": 56,
+   "n_not_certified": 0,
+   "worst_margin": -0.0002611897152627551,
+   "claimed": 56
+  },
+  "X10": {
+   "k": 30,
+   "n_not_certified": 0,
+   "worst_margin": -0.0043131984516455325,
+   "claimed": 30
+  },
+  "X8": {
+   "k": 41,
+   "n_not_certified": 0,
+   "worst_margin": -0.0002895598455603344,
+   "claimed": 41
+  },
+  "b722_1": {
+   "k": 16,
+   "n_not_certified": 0,
+   "worst_margin": -0.00029612283708914996,
+   "claimed": 16
+  },
+  "mid_R1": {
+   "k": 27,
+   "n_not_certified": 0,
+   "worst_margin": -4.7845458642281624e-05,
+   "claimed": 27
+  },
+  "mid_R2": {
+   "k": 24,
+   "n_not_certified": 0,
+   "worst_margin": -0.00032877244178886045,
+   "claimed": 24
+  },
+  "mid_R6": {
+   "k": 20,
+   "n_not_certified": 0,
+   "worst_margin": -0.0009887151303674133,
+   "claimed": 20
+  },
+  "mid_X0": {
+   "k": 23,
+   "n_not_certified": 0,
+   "worst_margin": -0.000639532526999479,
+   "claimed": 23
+  },
+  "mid_X10": {
+   "k": 15,
+   "n_not_certified": 0,
+   "worst_margin": -0.0007455390769675607,
+   "claimed": 15
+  },
+  "mid_X8": {
+   "k": 21,
+   "n_not_certified": 0,
+   "worst_margin": -0.001042309779205719,
+   "claimed": 21
+  },
+  "mid_d334": {
+   "k": 16,
+   "n_not_certified": 0,
+   "worst_margin": -0.0005164508419286951,
+   "claimed": 16
+  },
+  "near5_R1": {
+   "k": 17,
+   "n_not_certified": 0,
+   "worst_margin": -0.00010799427807492434,
+   "claimed": 17
+  },
+  "near5_R6": {
+   "k": 14,
+   "n_not_certified": 0,
+   "worst_margin": -8.782434702658826e-05,
+   "claimed": 14
+  },
+  "near5_X0": {
+   "k": 15,
+   "n_not_certified": 0,
+   "worst_margin": -3.146453074044747e-05,
+   "claimed": 15
+  },
+  "near5_X10": {
+   "k": 12,
+   "n_not_certified": 0,
+   "worst_margin": -0.0005901668552032516,
+   "claimed": 12
+  },
+  "near5_X8": {
+   "k": 11,
+   "n_not_certified": 0,
+   "worst_margin": -1.0534217622153374e-05,
+   "claimed": 11
+  },
+  "near5_d334": {
+   "k": 10,
+   "n_not_certified": 0,
+   "worst_margin": -0.0006501949076819849,
+   "claimed": 10
+  },
+  "rnd0": {
+   "k": 37,
+   "n_not_certified": 0,
+   "worst_margin": -7.387031172124164e-05,
+   "claimed": 37
+  },
+  "rnd1": {
+   "k": 28,
+   "n_not_certified": 0,
+   "worst_margin": -0.0007048606510069002,
+   "claimed": 28
+  },
+  "rnd2": {
+   "k": 30,
+   "n_not_certified": 0,
+   "worst_margin": -0.0004466759090444687,
+   "claimed": 30
+  },
+  "rnd3": {
+   "k": 27,
+   "n_not_certified": 0,
+   "worst_margin": -4.3611094443438136e-05,
+   "claimed": 27
+  },
+  "rnd4": {
+   "k": 22,
+   "n_not_certified": 0,
+   "worst_margin": -4.311775634486398e-05,
+   "claimed": 22
+  },
+  "rnd5": {
+   "k": 25,
+   "n_not_certified": 0,
+   "worst_margin": -4.7203682455004836e-05,
+   "claimed": 25
+  },
+  "seg0.3083": {
+   "k": 25,
+   "n_not_certified": 0,
+   "worst_margin": -0.002494281459343928,
+   "claimed": 25
+  },
+  "seg0.3167": {
+   "k": 16,
+   "n_not_certified": 0,
+   "worst_margin": -0.000516450841386934,
+   "claimed": 16
+  },
+  "seg0.3250": {
+   "k": 10,
+   "n_not_certified": 0,
+   "worst_margin": -0.004773329762474035,
+   "claimed": 10
+  },
+  "trine0": {
+   "k": 15,
+   "n_not_certified": 0,
+   "worst_margin": -7.345088458980686e-05,
+   "claimed": 15
+  },
+  "trine1": {
+   "k": 17,
+   "n_not_certified": 0,
+   "worst_margin": -0.00017276788000530896,
+   "claimed": 17
+  }
+ },
+ "track_cliques_summary": {
+  "points": 41,
+  "all_certified": true,
+  "min_k": 10,
+  "max_k": 56,
+  "k_matches_landscape": true
+ },
+ "W_membership_unexcludable_certified": {
+  "d334": 0,
+  "seg0.3083": 0,
+  "seg0.3167": 0,
+  "seg0.3250": 0,
+  "X0": 0,
+  "X8": 0,
+  "X10": 0,
+  "R1": 0,
+  "R6": 0,
+  "R14": 0,
+  "R2": 0,
+  "R3": 0,
+  "R4": 0,
+  "R5": 0,
+  "R30": 0,
+  "R20": 0,
+  "R22": 0,
+  "R23": 0,
+  "R9": 0,
+  "R13": 0,
+  "mid_X0": 0,
+  "mid_X8": 0,
+  "mid_X10": 0,
+  "mid_d334": 0,
+  "mid_R1": 0,
+  "mid_R2": 0,
+  "mid_R6": 0,
+  "rnd0": 0,
+  "rnd1": 0,
+  "rnd2": 0,
+  "rnd3": 0,
+  "rnd4": 0,
+  "rnd5": 0,
+  "near5_d334": 0,
+  "near5_X0": 0,
+  "near5_X8": 0,
+  "near5_X10": 0,
+  "near5_R1": 0,
+  "near5_R6": 0,
+  "trine0": 0,
+  "trine1": 0,
+  "b722_0": 3,
+  "b722_1": 0,
+  "I3": 0
+ },
+ "scaled_track_cliques": {
+  "near5_d334": [
+   [
+    0.05,
+    0.003333333333333355,
+    10
+   ],
+   [
+    0.01,
+    0.0006666666666666488,
+    10
+   ],
+   [
+    0.002,
+    0.00013333333333331865,
+    10
+   ],
+   [
+    0.0005,
+    3.333333333332966e-05,
+    10
+   ],
+   [
+    0.0001,
+    6.66666666665483e-06,
+    10
+   ]
+  ],
+  "near5_X10": [
+   [
+    0.05,
+    0.00303030303030305,
+    12
+   ],
+   [
+    0.01,
+    0.00060606060606061,
+    12
+   ],
+   [
+    0.002,
+    0.0001212121212121331,
+    12
+   ],
+   [
+    0.0005,
+    3.030303030304715e-05,
+    12
+   ],
+   [
+    0.0001,
+    6.0606060606205325e-06,
+    12
+   ]
+  ],
+  "near5_R6": [
+   [
+    0.05,
+    0.0025424476144940145,
+    14
+   ],
+   [
+    0.01,
+    0.0005084895228988917,
+    14
+   ],
+   [
+    0.002,
+    0.00010169790457981165,
+    14
+   ],
+   [
+    0.0005,
+    2.5424476144952912e-05,
+    14
+   ],
+   [
+    0.0001,
+    5.084895229046094e-06,
+    14
+   ]
+  ],
+  "near5_X8": [
+   [
+    0.05,
+    0.003987174742355437,
+    11
+   ],
+   [
+    0.01,
+    0.0007974349484711207,
+    11
+   ],
+   [
+    0.002,
+    0.00015948698969420194,
+    9
+   ],
+   [
+    0.0005,
+    3.987174742353661e-05,
+    9
+   ],
+   [
+    0.0001,
+    7.974349484740628e-06,
+    9
+   ]
+  ],
+  "near5_X0": [
+   [
+    0.05,
+    0.005623105904056236,
+    15
+   ],
+   [
+    0.01,
+    0.0011246211808112472,
+    15
+   ],
+   [
+    0.002,
+    0.00022492423616221613,
+    9
+   ],
+   [
+    0.0005,
+    5.623105904056791e-05,
+    9
+   ],
+   [
+    0.0001,
+    1.1246211808146889e-05,
+    9
+   ]
+  ],
+  "near5_R1": [
+   [
+    0.05,
+    0.004215580787044981,
+    17
+   ],
+   [
+    0.01,
+    0.0008431161574089518,
+    17
+   ],
+   [
+    0.002,
+    0.00016862323148186809,
+    17
+   ],
+   [
+    0.0005,
+    4.215580787042539e-05,
+    17
+   ],
+   [
+    0.0001,
+    8.431161574118384e-06,
+    17
+   ]
+  ],
+  "seg0.3250": [
+   [
+    0.25,
+    0.016666666666666663,
+    10
+   ],
+   [
+    0.01,
+    0.0006666666666666488,
+    9
+   ],
+   [
+    0.002,
+    0.00013333333333331865,
+    9
+   ],
+   [
+    0.0005,
+    3.333333333332966e-05,
+    9
+   ],
+   [
+    0.0001,
+    6.66666666665483e-06,
+    9
+   ]
+  ]
+ },
+ "new_directions_pool56": {
+  "R2@0.05": 15,
+  "R2@0.01": 15,
+  "R3@0.05": 17,
+  "R3@0.01": 16,
+  "R4@0.05": 17,
+  "R4@0.01": 17,
+  "R5@0.05": 16,
+  "R5@0.01": 15,
+  "R9@0.05": 15,
+  "R9@0.01": 15,
+  "R13@0.05": 14,
+  "R13@0.01": 14,
+  "R14@0.05": 16,
+  "R14@0.01": 16,
+  "R20@0.05": 17,
+  "R20@0.01": 17,
+  "R22@0.05": 17,
+  "R22@0.01": 17,
+  "R23@0.05": 16,
+  "R23@0.01": 16,
+  "R30@0.05": 17,
+  "R30@0.01": 17,
+  "rnd0@0.05": 16,
+  "rnd0@0.01": 16,
+  "rnd1@0.05": 16,
+  "rnd1@0.01": 16,
+  "rnd2@0.05": 17,
+  "rnd2@0.01": 17,
+  "rnd3@0.05": 17,
+  "rnd3@0.01": 17,
+  "rnd4@0.05": 16,
+  "rnd4@0.01": 16,
+  "rnd5@0.05": 16,
+  "rnd5@0.01": 16,
+  "trine0@0.05": 15,
+  "trine0@0.01": 14,
+  "trine1@0.05": 17,
+  "trine1@0.01": 14,
+  "b722_1@0.05": 12
+ },
+ "close_probe_pool129": {
+  "X8@0.002": [
+   14,
+   0.00015948698969420194
+  ],
+  "X8@0.0005": [
+   14,
+   3.987174742353661e-05
+  ],
+  "X8@0.0001": [
+   14,
+   7.974349484740628e-06
+  ],
+  "X0@0.002": [
+   15,
+   0.00022492423616221613
+  ],
+  "X0@0.0005": [
+   15,
+   5.623105904056791e-05
+  ],
+  "X0@0.0001": [
+   15,
+   1.1246211808146889e-05
+  ],
+  "d334@0.002": [
+   11,
+   0.00013333333333331865
+  ],
+  "d334@0.0005": [
+   11,
+   3.333333333332966e-05
+  ],
+  "d334@0.0001": [
+   11,
+   6.66666666665483e-06
+  ]
+ },
+ "d334": {
+  "own_clique_lower_bound": 34,
+  "pool": 237,
+  "complete_within_pool": true,
+  "singleton_pairs_incompatible": [
+   0,
+   0
+  ],
+  "clique_words": [
+   1502,
+   1534,
+   1590,
+   1686,
+   1726,
+   1790,
+   1854,
+   1918,
+   1958,
+   2054,
+   2110,
+   2142,
+   1497,
+   1939,
+   2033,
+   1777,
+   1921,
+   1583,
+   2108,
+   1835,
+   1705,
+   1484,
+   1709,
+   1696,
+   1584,
+   1656,
+   2061,
+   1692,
+   1809,
+   1861,
+   1948,
+   1961,
+   1935,
+   14
+  ]
+ },
+ "track_integer_covers_rechecked": {
+  "d334": {
+   "n_sets": 40,
+   "covers_all": true,
+   "sizes_match": true,
+   "worst_primal_residual": 1.7824123099774256e-09,
+   "n_sets_certified_infeasible": 0
+  },
+  "near5_d334": {
+   "n_sets": 21,
+   "covers_all": true,
+   "sizes_match": true,
+   "worst_primal_residual": 1.8165328606949802e-12,
+   "n_sets_certified_infeasible": 0
+  },
+  "near5_X10": {
+   "n_sets": 19,
+   "covers_all": true,
+   "sizes_match": true,
+   "worst_primal_residual": 1.109446896013724e-12,
+   "n_sets_certified_infeasible": 0
+  },
+  "seg0.3250": {
+   "n_sets": 24,
+   "covers_all": true,
+   "sizes_match": true,
+   "worst_primal_residual": 5.404434080862072e-09,
+   "n_sets_certified_infeasible": 0
+  },
+  "I3": {
+   "n_sets": 7,
+   "covers_all": true,
+   "sizes_match": true,
+   "worst_primal_residual": 3.106968151058521e-13,
+   "n_sets_certified_infeasible": 0
+  }
+ },
+ "notes": [
+  "landscape.json has 43 entries (I3, d334, 41 others); b722_0 (in pts_landscape2.json) is outside W (3 certified unexcludable words); seg0.3167 and mid_d334 are the same point",
+  "d334 fractional 40 not independently reproduced: own clique bound 34 (pool 237), track integer cover 40 re-verified",
+  "immediately-off-I/3 statement is supported only on sampled directions; track cliques for near5_X8, near5_X0, seg0.3250 drop to 9 at s<=0.002/0.01, but own pool cliques give >=11 there down to s=1e-4"
+ ]
+}

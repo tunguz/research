@@ -1,0 +1,128 @@
+{
+  "kind": "round10_nonmax_dev56_verified_summary",
+  "verifier": "verify_nonmax_dev56_r10.py",
+  "cert1_sha256": "8450036b4841c65afa78a47e1a9df6c6af2dfdd076a9aa9fa736e62fcfdf3976",
+  "cert1_bytes": 33556,
+  "cert2_sha256": "10855c1a03437aa69334e8a614e808d0388a4fd80dbc50d477fbf41c3cc5fc31",
+  "cert2_bytes": 2423987,
+  "library_baselines": {
+    "hesse_b1_E57": [0, 1, 10, 12, 14],
+    "hesse_b1_duals": 48,
+    "hesse_b1_rank": 8,
+    "e57_m5_raysets": 243,
+    "e57_m5_dF2": "2/363",
+    "e57_m5_dF_6dec": "0.074226",
+    "e57_m6_raysets": 729,
+    "e57_m6_trHI": -671,
+    "e57_m6_dF2": "1682209/96000000",
+    "e57_m6_dF_6dec": "0.132374"
+  },
+  "unconstrained_records": [
+    {
+      "name": "rec_m5_SO3",
+      "ks": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "is_real": true,
+      "n_words": 243,
+      "tr_H_I": -21,
+      "dF2": "953730493/1500000000000",
+      "trG2": "166984576831/500000000000",
+      "dF_6dec": "0.025215",
+      "extra_real_G": {
+        "dF2": "1601/7500000",
+        "dF_6dec": "0.014610",
+        "n_words": 243
+      }
+    },
+    {
+      "name": "rec_m5_U3",
+      "ks": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "is_real": false,
+      "n_words": 243,
+      "tr_H_I": -312,
+      "dF2": "2460610129/375000000000",
+      "trG2": "42486870043/125000000000",
+      "dF_6dec": "0.081003",
+      "extra_real_G": null
+    },
+    {
+      "name": "rec_m5_mix_33334",
+      "ks": [
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      "is_real": false,
+      "n_words": 324,
+      "tr_H_I": -15,
+      "dF2": "2491979557/375000000000",
+      "trG2": "42497326519/125000000000",
+      "dF_6dec": "0.081518",
+      "extra_real_G": null
+    },
+    {
+      "name": "rec_m6_SO3",
+      "ks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "is_real": true,
+      "n_words": 729,
+      "tr_H_I": -453,
+      "dF2": "278935441/15000000000",
+      "trG2": "1759645147/5000000000",
+      "dF_6dec": "0.136366",
+      "extra_real_G": null
+    },
+    {
+      "name": "rec_m6_U3",
+      "ks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "is_real": false,
+      "n_words": 729,
+      "tr_H_I": -25,
+      "dF2": "959801/30000000",
+      "trG2": "3653267/10000000",
+      "dF_6dec": "0.178866",
+      "extra_real_G": null
+    }
+  ],
+  "receipts": {
+    "phase1_configs": 100,
+    "phase1_m5_max_dF": "74227/1000000",
+    "phase1_m6_max_dF": "132681/1000000",
+    "phase2_trials": 48,
+    "phase2_viable": 21,
+    "phase2_cases": 9,
+    "phase2_saved_witnesses": 19,
+    "phase2d_witnesses": 22,
+    "phase2d_paths": 8,
+    "phase2d_path_points": 48,
+    "phase2d_alarms": 0
+  },
+  "negative_controls_passed": 38,
+  "elapsed_ms": 495
+}

@@ -1,0 +1,97 @@
+{
+ "role": "round-two completeness critic (quick checks only; 1 process; <= 40 min)",
+ "spot_checks": {
+  "M1_prov68_condition_i": {
+   "label": "numerical",
+   "question": "Is provisional block 68 (12 edges, 5 settings), which the M1-C3 skeptic found realizable in the box g_max/g_min <= 676, realizable when G satisfies condition (i) s1 < s2+s3 and K-T5 (k=5)?",
+   "script": "prov68_condi.py",
+   "log": "prov68_condi.log",
+   "data": "prov68_condi.json",
+   "result": {
+    "witness_control": {
+     "maxres_at_skeptic_witness": 2.220446049250313e-16,
+     "witness_g_sorted": [
+      19.99999999999996,
+      0.3055219682432041,
+      0.050000000000001536
+     ],
+     "witness_cond_i_margin_s2+s3-s1": -3.695788740559078
+    },
+    "box_mode(ratio<=676, no condition (i))": {
+     "starts": 12,
+     "n_realizable(maxres<1e-9)": 2,
+     "best": {
+      "start": 3,
+      "maxres": 2.220446049250313e-16,
+      "g_sorted": [
+       20.94258541884385,
+       2.0375259161788737,
+       0.16026055503304681
+      ],
+      "ratio": 130.67835322625302,
+      "cond_i_margin_s2+s3-s1": -2.7485620812388634
+     }
+    },
+    "admissible_mode((i) + T5 k=5)": {
+     "starts": 110,
+     "n_realizable(maxres<1e-9)": 0,
+     "best": {
+      "start": 2,
+      "maxres": 0.0009700964064753833,
+      "g_sorted": [
+       90.24998100000091,
+       72.24999999999994,
+       1.0
+      ],
+      "ratio": 90.24998100000091,
+      "cond_i_margin_s2+s3-s1": 1.0000000010279564e-06
+     },
+     "maxres_quantiles": [
+      0.0009700964064753833,
+      0.0010470163127323363,
+      0.006542943468360632
+     ]
+    },
+    "seconds": 457.36072874069214
+   }
+  },
+  "M1_nearmiss_vs_state_conditions": {
+   "label": "numerical (re-reading the M1-C3 skeptic near-miss files)",
+   "source": "round2/verify/M1/C3-independent/nearmiss_prov*_r1096.json",
+   "first_stage": {
+    "n": 29,
+    "violate_condition_i": 16,
+    "s3_over_s1_le_2_over_19": 29,
+    "satisfy_i_and_T5": 0,
+    "max_s3_over_s1": 0.05694334255920165
+   },
+   "last_stage": {
+    "n": 29,
+    "violate_condition_i": 11,
+    "s3_over_s1_le_2_over_19": 29,
+    "satisfy_i_and_T5": 0,
+    "max_s3_over_s1": 0.035991201169043405
+   },
+   "polish": {
+    "n": 29,
+    "violate_condition_i": 12,
+    "s3_over_s1_le_2_over_19": 29,
+    "satisfy_i_and_T5": 0,
+    "max_s3_over_s1": 0.020138541430641907
+   },
+   "data": "m1_nearmiss_condition_i.json"
+  },
+  "N_vs_E2_ambiguous_orbits": {
+   "label": "file check",
+   "finding": "anystate/results/classify_e57_seven.jsonl marks [0,1,4,10,11,12,14] and [1,2,10,11,13,17,20] as W larger (max_abs_support 3.83e-5 and 3.43e-5), whereas the E2-C4 skeptic bounds their supports by 3.3e-7 and 5.1e-7 with dual certificates."
+  },
+  "F1_clique_at_I3": {
+   "label": "file check",
+   "finding": "fourier/landscape/point_clique.json: I3 clique [4,24,36,396,737,1081,1379], lower_bound 7, clique_search_complete true (numerical); Z5 reports only 5 exact pairwise-incompatible words for the same class at I/3; F2-1 (exact ball radius 1/5 around I/3) already gives >= 7 exactly at I/3."
+  },
+  "F1_uniform_bound_margins": {
+   "label": "file check",
+   "finding": "verify/F1/F1-1-stress: all 5098 recorded pruning decisions carry float-verified dual separating certificates (worst repaired s = -9.08e-5); verify/F1/F1-1-independent: min SOCP distance 9.84e-6 (4 sets below 1e-5), coverage DFS at oracle margin 1e-3 leaves 20 gaps. Exactification is feasible but needs high-precision rounding."
+  }
+ }
+}

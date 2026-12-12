@@ -1,0 +1,24 @@
+== control: --drop-cuts
+{"verdict": "FAIL", "radius": "1/5", "cuts_checked": 430, "separators": 3362, "weighted_words": 61, "total_weight": 1378, "unseparated_states": 304404, "cap": 694, "bob_settings_tested": 6, "conclusion": "certificate does not prove the claim"}
+exit=1
+== control: --drop-separators 3
+usage: verify_bp.py [-h] [--radius-num RADIUS_NUM] [--radius-den RADIUS_DEN]
+                    [--drop-separators DROP_SEPARATORS] [--drop-cuts]
+                    [--bob BOB]
+                    cert
+verify_bp.py: error: unrecognized arguments: --drop-separators 3
+exit=2
+== control: --radius-num 1 --radius-den 4
+usage: verify_bp.py [-h] [--radius-num RADIUS_NUM] [--radius-den RADIUS_DEN]
+                    [--drop-separators DROP_SEPARATORS] [--drop-cuts]
+                    [--bob BOB]
+                    cert
+verify_bp.py: error: unrecognized arguments: --radius-num 1 --radius-den 4
+exit=2
+== control: --bob 7
+usage: verify_bp.py [-h] [--radius-num RADIUS_NUM] [--radius-den RADIUS_DEN]
+                    [--drop-separators DROP_SEPARATORS] [--drop-cuts]
+                    [--bob BOB]
+                    cert
+verify_bp.py: error: unrecognized arguments: --bob 7
+exit=2

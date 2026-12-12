@@ -1,0 +1,45 @@
+n cores 165
+g2/g3 range 610.146746385564 900.0
+any inside archived box: False
+4x11 {'2m': 23, 'triangle+2m': 5}
+5x8 {'2m': 92, 'triangle+2m': 44, 'triangle': 1}
+
+Cores whose reported minimum came from a run other than the region LM (location fields then from region LM unless fixed-state scan):
+4x11 core 1: min 3.052e-12 by 'extra 600 starts', regionLM 3.058e-12; reported loc s=(1,0.966809,0.033333) active=['2m']
+      extra-run best 3.052e-12 at s=(1,0.966667,0.033333) active=['triangle', '2m']
+4x11 core 13: min 1.871e-11 by 'extra 600 starts', regionLM 1.871e-11; reported loc s=(1,0.971753,0.033333) active=['2m']
+      extra-run best 1.871e-11 at s=(1,0.971533,0.033333) active=['2m']
+4x11 core 15: min 3.056e-12 by 'extra 600 starts', regionLM 3.083e-12; reported loc s=(1,0.966809,0.033333) active=['2m']
+      extra-run best 3.056e-12 at s=(1,0.966668,0.033333) active=['2m']
+4x11 core 16: min 5.694e-12 by 'extra 600 starts', regionLM 5.717e-12; reported loc s=(1,0.966875,0.033333) active=['2m']
+      extra-run best 5.694e-12 at s=(1,0.966667,0.033333) active=['triangle', '2m']
+4x11 core 22: min 3.048e-12 by 'extra 600 starts', regionLM 3.048e-12; reported loc s=(1,1.000000,0.033333) active=['2m', 'g1=g2']
+      extra-run best 3.048e-12 at s=(1,1.000000,0.033333) active=['2m', 'g1=g2']
+5x8 core 43: min 3.264e-17 by 'extra 1000 starts', regionLM 3.385e-17; reported loc s=(1,0.998649,0.038462) active=['2m']
+      extra-run best 3.264e-17 at s=(1,0.998836,0.038462) active=['2m']
+5x8 core 100: min 8.469e-17 by 'fixed-state scan at s=(1,0.970000,0.038462)', regionLM 6.188e-16; reported loc s=(1,0.970000,0.038462) active=['2m']
+      extra-run best 3.597e-16 at s=(1,0.961538,0.038462) active=['triangle', '2m']
+5x8 core 125: min 7.699e-15 by 'TRF from best', regionLM 7.699e-15; reported loc s=(1,0.986668,0.038462) active=['2m']
+5x8 core 127: min 2.137e-15 by 'fixed-state scan at s=(1,0.961538,0.038462)', regionLM 8.235e-15; reported loc s=(1,0.961538,0.038462) active=['triangle', '2m']
+5x8 core 131: min 1.074e-16 by 'extra 1000 starts', regionLM 3.033e-16; reported loc s=(1,0.961538,0.038462) active=['triangle', '2m']
+      extra-run best 1.074e-16 at s=(1,0.961538,0.038462) active=['triangle', '2m']
+
+Polished endpoint location spread (per core: number of polished endpoints NOT on the 2m edge, and their residuals):
+  5x8 core 43: min 3.26e-17; off-edge endpoints 3/6, best off-edge 1.37e-16 at s=(1,0.9581,0.0419) ['triangle']
+  5x8 core 71: min 1.48e-14; off-edge endpoints 1/6, best off-edge 4.23e-14 at s=(1,0.9614,0.0386) ['triangle']
+  5x8 core 83: min 4.06e-14; off-edge endpoints 2/6, best off-edge 4.06e-14 at s=(1,0.9611,0.0389) ['triangle']
+  5x8 core 97: min 4.12e-14; off-edge endpoints 1/6, best off-edge 6.21e-14 at s=(1,0.9615,0.0385) ['triangle']
+  5x8 core 100: min 8.47e-17; off-edge endpoints 3/6, best off-edge 4.91e-15 at s=(1,0.9575,0.0425) ['triangle']
+  5x8 core 125: min 7.70e-15; off-edge endpoints 1/6, best off-edge 1.92e-14 at s=(1,0.9584,0.0416) ['triangle']
+  5x8 core 127: min 2.14e-15; off-edge endpoints 6/6, best off-edge 8.23e-15 at s=(1,0.9599,0.0401) ['triangle']
+  5x8 core 131: min 1.07e-16; off-edge endpoints 4/6, best off-edge 6.38e-15 at s=(1,0.9481,0.0519) ['triangle']
+  5x8 core 136: min 1.42e-14; off-edge endpoints 1/6, best off-edge 2.48e-14 at s=(1,0.9601,0.0399) ['triangle']
+cores with some polished endpoint off the 2m edge: 9
+
+core 83: {'min_residual2_over_region': 4.0576504280380225e-14, 'min_found_by': 'region LM (200 starts + polish)', 'active_at_minimizer': ['triangle'], 'amplitudes_s1_1': [1.0, 0.9610912332295594, 0.038908766772933825], 'triangle_slack': 2.4931168240982515e-12, 'bound_slack_2m': 0.0004472283113953618, 'g2/g3': 610.146746385564}
+   endpoint {'residual2': 4.0576504280380225e-14, 'amplitudes_s1_1': [1.0, 0.9610912332295594, 0.038908766772933825], 'active': ['triangle'], 'nfev': 25000}
+   endpoint {'residual2': 4.686136557717908e-14, 'amplitudes_s1_1': [1.0, 0.9617335925776522, 0.03846153846480737], 'active': ['2m'], 'nfev': 25000}
+   endpoint {'residual2': 6.105457646271088e-14, 'amplitudes_s1_1': [1.0, 0.9707566745888679, 0.03846153846155938], 'active': ['2m'], 'nfev': 25000}
+   endpoint {'residual2': 6.183667306288932e-14, 'amplitudes_s1_1': [1.0, 0.9615386818557974, 0.038461538461538464], 'active': ['triangle', '2m'], 'nfev': 15}
+   endpoint {'residual2': 6.542104217803898e-14, 'amplitudes_s1_1': [1.0, 0.9863804013202525, 0.038461538461538464], 'active': ['2m'], 'nfev': 15}
+   endpoint {'residual2': 7.601492581779068e-14, 'amplitudes_s1_1': [1.0, 0.9615259906818187, 0.03847400932454819], 'active': ['triangle'], 'nfev': 25000}

@@ -1,0 +1,178 @@
+{
+ "claim": "F1-4 (negative-search): CEGAR pool of 3359 closed word sets has no 6-cover of all 2187 words even without a common marginal",
+ "verdict": {
+  "refuted": false,
+  "overstated": false
+ },
+ "reproduction_numerical": {
+  "pool_base": 945,
+  "from_pool_big600": 27,
+  "cg_only": 918,
+  "pool_closed_under_symmetry": 3359,
+  "files_used": "pool_big600.npz + the 21 cols files with mtime before cegar_pool300.json (06:48:39)",
+  "lp": 7.000000000000019,
+  "milp": 7,
+  "milp_dual_bound": 7.0,
+  "milp_cover_sizes": [
+   1080,
+   722,
+   722,
+   722,
+   722,
+   722,
+   722
+  ],
+  "all_columns_closed_sets": true
+ },
+ "exact_certificates": {
+  "dual19": {
+   "weights_den": 19,
+   "total": "7",
+   "max_column_weight": "1",
+   "n_columns_weight_gt_1": 0
+  },
+  "dual19_support_words": 29,
+  "track_invariant_weights_on_pool": {
+   "n_words_weighted": 216,
+   "total": "7",
+   "max_column_weight": "1",
+   "n_columns_weight_gt_1": 0,
+   "implies_cover_ge_7": true
+  },
+  "integer_dual_1e9": {
+   "D": 1000000000,
+   "sum_y_int": 6999999978,
+   "max_column_sum": 999999998,
+   "lower_bound_on_cover": 6.999999992,
+   "lower_bound_exact": "3499999989/499999999",
+   "no_6_cover_proved": true,
+   "support_words": 29
+  },
+  "dual19_also_valid_on_test1_pool": true
+ },
+ "positive_controls": {
+  "planted_6cover": {
+   "lp": 5.999999999999977,
+   "milp": 6,
+   "dual_bound": 6.0,
+   "uses_planted_column": true
+  },
+  "drop_one_column_words": {
+   "milp": 6,
+   "dual_bound": 6.0
+  },
+  "patched_cegar_K7": {
+   "verdict": "FOUND candidate cover",
+   "eig_G": [
+    0.33333333333333315,
+    0.3333333333333333,
+    0.33333333333333337
+   ],
+   "iters": 1,
+   "cover_sizes": [
+    1080,
+    722,
+    722,
+    722,
+    722,
+    722,
+    722
+   ]
+  }
+ },
+ "pool_composition_checks": {
+  "independent_bfs_closed_sets_ge600": 423807,
+  "union_of_6533_track_orbits": 423807,
+  "missing": 0,
+  "extra": 0,
+  "sym_incidence_violations": 0,
+  "I3_in_W": true,
+  "reps_feasible_at_I3": 27,
+  "feasible_at_I3_not_in_pool27": [],
+  "original_wtest_statuses": {
+   "True": 25,
+   "AlmostSolved(None, kept)": 2,
+   "InsufficientProgress(None, dropped)": 5,
+   "AlmostPrimalInfeasible(False)": 189,
+   "PrimalInfeasible(False)": 6005,
+   "rank<3(False)": 307
+  },
+  "slack_retest_by_original_status": {
+   "AlmostSolved": {
+    "n": 2,
+    "min_t": 2.8026117405003708e-12,
+    "n_below_1e-5": 2
+   },
+   "InsufficientProgress": {
+    "n": 5,
+    "min_t": 0.10937500000169412,
+    "n_below_1e-5": 0
+   },
+   "AlmostPrimalInfeasible": {
+    "n": 189,
+    "min_t": 0.0435113067392136,
+    "n_below_1e-5": 0
+   },
+   "PrimalInfeasible": {
+    "n": 6005,
+    "min_t": 0.0014203119971464605,
+    "n_below_1e-5": 0
+   }
+  },
+  "slack_retest_rank_lt3": {
+   "n": 307,
+   "n_solved": 307,
+   "min_t": 0.13151179791346415,
+   "n_t_below_1e-5": 0,
+   "statuses": [
+    "AlmostSolved",
+    "Solved"
+   ]
+  },
+  "per_file_3000_cap_truncated_ge300": false
+ },
+ "other_findings": {
+  "documented_check_command_now_uses_41_files": {
+   "pool_base": 1087,
+   "pool_closed": 4651,
+   "lp": 6.999999999999654,
+   "milp": 7,
+   "dual": 7.0
+  },
+  "cegar_test1_pool": {
+   "base": 2461,
+   "closed": 3041,
+   "lp": 6.999999999999925,
+   "milp": 7,
+   "milp_dual_bound": 7.0,
+   "cert19_max_column_weight": "1",
+   "cert19_valid_on_this_pool": true
+  },
+  "cegar_sat_stage_bug": "cegar.py line 86 passes numpy int64 literals to pysat CaDiCaL add_clause -> TypeError: integer expected; the SAT/SDP stage cannot run as written (irrelevant to the K=6 verdict, which is decided by the MILP before line 86); with an int() cast it finds the I/3 7-cover at K=7"
+ },
+ "labels": {
+  "no_6_cover_in_pool": "exact (integer certificate checked on the pool bitmasks)",
+  "pool_composition": "exact BFS/bitset checks + numerical SDP decisions (cross-checked by an independent slack formulation)"
+ },
+ "files": [
+  "vA_repro.py",
+  "vA_repro.json",
+  "vA_pool3359.npz",
+  "vA_dual_y.npy",
+  "vB_wretest.py",
+  "vB_slack.jsonl",
+  "vB_summary.json",
+  "vC_bfs.py",
+  "vC_bfs.json",
+  "vD_exact.py",
+  "vD_exact.json",
+  "vD_dual19_certificate.json",
+  "vE_rank_test1.py",
+  "vE_rank_test1.json",
+  "vE_rank_slack.jsonl",
+  "chk_cegar_all41.json",
+  "cegar_patched_copy.py",
+  "posctl_K7.stdout.log",
+  "posctl_K7_patched.json"
+ ]
+}

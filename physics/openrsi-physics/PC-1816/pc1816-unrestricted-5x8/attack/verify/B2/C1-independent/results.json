@@ -1,0 +1,18 @@
+{
+ "claim": "B2/C1: 4x11 steered-basis model (graph_sat P=4,B=11,tri_extra,symbreak=False + symbreak lex) UNSAT with only the 25 exactly certified cores blocked",
+ "independent_closure": {"file": "closure_results.json", "certified": "25/25", "rules": "setting, edge, transfer, chain, perp (equal-power form), eigroot; no distinct-ray assumption", "eigroot_needed_for_cores": [7, 15, 18, 20, 21, 22], "max_power_needed": 4},
+ "closure_soundness_control": {"file": "runs/soundness_test.json", "realizable_instances": 1379, "contradictions": 0, "false_facts": 0},
+ "track_certificates_step_check": {"file": "runs/certcheck.json", "ok": "25/25", "note": "requires the generalized perp rule (different powers on the two pair members), which is sound"},
+ "core_stats": {"edges_min_max": [5, 12], "on_four_settings": 20, "on_three_settings": 5, "images_sum": 250884, "images_union": 250884},
+ "own_encoding_equivalence_to_graph_sat": {"file": "runs/equiv_test.json", "points": 2080, "agree": 2080, "sat_points": 468},
+ "own_encoding_invariance": {"file": "runs/invariance_mine.json", "noncard_clauses": 263508, "elements": 38, "invariant": true},
+ "own_unsat_runs": [
+  {"lex": "shuffled order, my generators", "solver": "cadical195", "result": "UNSAT", "seconds": 118.3},
+  {"lex": "natural order, my generators + 1000 random elements", "solver": "cadical195", "result": "UNSAT", "seconds": 37.3, "proof": "proof/my_natural_r1000.drat.gz", "myrup": "VERIFIED, 1167691 lemmas"},
+  {"lex": "natural order, my generators + 1000 random elements", "solver": "glucose4", "result": "UNSAT", "seconds": 29.6}
+ ],
+ "drop_one_controls": {"file": "runs/controls_drop1.json", "sat": "20/20", "solutions_valid": "20/20", "contain_dropped_core_image": "20/20"},
+ "track_cnf_audit": {"file": "runs/audit_track_cnf.json", "base_equal": true, "lex_equal": true, "images_equal_my_orbits": true},
+ "track_proof_with_my_checker": {"log": "logs/myrup_track.log", "result": "VERIFIED, 196233 lemmas until top-level conflict"},
+ "checker_negative_controls": {"tiny": "3/3 correct verdicts", "sat_19_core_formula_with_my_proof": "rejected (lemma 3120 not RUP)"}
+}

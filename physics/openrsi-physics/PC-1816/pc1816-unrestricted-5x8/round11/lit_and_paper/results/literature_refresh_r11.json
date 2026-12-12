@@ -1,0 +1,232 @@
+{
+  "kind": "round11_literature_refresh_dec2026",
+  "date": "2026-12-09",
+  "prior_audit_date": "2026-12-07",
+  "prior_audit_source": "round2/literature/results.json",
+  "default_claim_label": "literature",
+  "headline_verdict": {
+    "new_lt45_two_qutrit_game_found": false,
+    "new_exclusion_of_5x8_6x7_4x10_4x11_found": false,
+    "arxiv_2612_hits_in_index": 0,
+    "global_complex_record": {
+      "shape": "5x9",
+      "product": 45,
+      "source": "Cabello, PRL 135, 190203 (2025) [arXiv:2508.07335]"
+    },
+    "next_best_external_record": {
+      "shape": "4x12",
+      "product": 48,
+      "source": "Titov, OpenRSI #252 (Dec 2026)"
+    },
+    "best_all_real_repo_record": {
+      "shape": "7x7",
+      "product": 49,
+      "source": "Round 8 Peres-33 7x7 = 49 (THM-G03, exact over Q(sqrt(2)))"
+    },
+    "new_complex_repo_record_tie": {
+      "shape": "7x7",
+      "product": 49,
+      "source": "Round 8 P7(i) 7x7 = 49 (THM-G04, exact over Q(i*sqrt(2)))"
+    }
+  },
+  "entries": [
+    {
+      "ref_id": "LIT-01",
+      "status": "core_r2_reconfirmed",
+      "year": 2025,
+      "arxiv_id": "2508.07335",
+      "venue": "PRL 135, 190203 (2025)",
+      "authors": "A. Cabello",
+      "title": "The simplest Kochen-Specker set",
+      "claim_label": "literature",
+      "summary": "14-basis / 33-vector KS set yielding the standing global two-qutrit record 5x9 = 45 (classical max 44/45) at |Phi_3>.",
+      "comparison_vs_r1_r10": "Our exact theorems prove all-state min = 9 for Cabello-5, all-state min = 5 for Cabello-9 + all 91 E57 10/11-basis extensions (THM-L01), min >= 6 for all 9/9 8-of-9 subsets (THM-L02), all-state min >= 7 for 8-of-9 with integer optimum 9 and fractional optimum 7 at I_3/3 (THM-L07), pair-incidence alpha = 9 (THM-G05), and 100% 4D I_3/3 closure of the 4-param family F(U) containing Cabello-5 (THM-F03)."
+    },
+    {
+      "ref_id": "LIT-02",
+      "status": "core_r2_reconfirmed",
+      "year": 2025,
+      "arxiv_id": "2311.17735",
+      "venue": "PRL 134, 010201 (2025)",
+      "authors": "A. Cabello",
+      "title": "Simplest bipartite perfect quantum strategies",
+      "claim_label": "literature",
+      "summary": "BPQS <-> bipartite KS correspondence at |Phi_d>, Peres-33 7x9 = 63 conjecture, and 3x3 maximal-observable impossibility.",
+      "comparison_vs_r1_r10": "Our Round 8 THM-G03 cuts Peres-33 from projective 7x9 = 63 down to exact all-real 7x7 = 49 (using 1 regular tetrahedron 4-POVM), proves zero-gap all-state min = 7 for p7, and closes 100% of all 1,278 Peres-33 m=5..7 orbits (THM-L06)."
+    },
+    {
+      "ref_id": "LIT-03",
+      "status": "core_r2_reconfirmed",
+      "year": 2026,
+      "arxiv_id": "OpenRSI-252",
+      "venue": "OpenRSI physics-commons #252 (Dec 2026)",
+      "authors": "D. Titov",
+      "title": "Hesse 4x12 = 48 game & unreviewed 3xB proof.md",
+      "claim_label": "literature",
+      "summary": "4x12 = 48 Hesse MUBs vs 12 4-outcome POVMs at |Phi_3>; unreviewed proof.md outlines arbitrary-POVM 3xB impossibility in d = 3.",
+      "comparison_vs_r1_r10": "Strictly upgraded by our exact theorems: self-contained zero-float exact 3xB arbitrary-POVM proof in THM-U01; exact all-state min = 12 for Hesse-4; all 4,095 Titov-12 subsets (THM-R01); 100% 279/279 E57+Titov hybrid all-state closure (THM-L04); quantitative 24D/6D/w_min=0 Hesse local rigidity & full 6D MUB-triple uniqueness (THM-R02, THM-R03)."
+    },
+    {
+      "ref_id": "LIT-04",
+      "status": "core_r2_reconfirmed",
+      "year": 2026,
+      "arxiv_id": "2611.36617",
+      "venue": "arXiv preprint (Nov 2026)",
+      "authors": "E. Zambrini Cruzeiro, A. Cabello",
+      "title": "Nature's simplest perfect strategy",
+      "claim_label": "literature",
+      "summary": "Proves 3xB impossibility in any dimension when the 3-input party uses <= 3-outcome measurements on at least two settings.",
+      "comparison_vs_r1_r10": "Our THM-U01 (Round 7 t5_step6) provides a self-contained exact zero-float proof in C^3 for arbitrary finite complex POVMs with ANY outcome counts and ranks on all 3 settings (closing the arbitrary-POVM gap in d = 3)."
+    },
+    {
+      "ref_id": "LIT-05",
+      "status": "core_r2_reconfirmed",
+      "year": 2026,
+      "arxiv_id": "2604.26605",
+      "venue": "arXiv preprint (Apr 2026)",
+      "authors": "M. J. Renner, E. P. Lobo, A. Konderak, R. Augusiak, A. Acin",
+      "title": "All pure entangled states can lead to fully nonlocal correlations",
+      "claim_label": "literature",
+      "summary": "Thm 2 equates full nonlocality with antidistinguishability of conditional states (= our W criterion); Sec. VI gives quantitative local-content thresholds s_1 > 2 s_2 (proj) and s_1 > 8 s_2 (POVM) in d = 3.",
+      "comparison_vs_r1_r10": "Our exact universal bounds strictly surpass Sec. VI for zero-error pseudo-telepathy in d = 3: (i) s_1 < s_2 + s_3 (THM-U01), Thm U1 lambda_max <= 2/3 & lambda_min > 0 for all m >= 1 (THM-U08), and for 4xB our Thm W6c proves Tr(G^2) < 0.419295564, lambda_max <= 0.572724549, lambda_min >= 0.093942118, s_3/s_1 >= 0.447425887 (THM-U06)."
+    },
+    {
+      "ref_id": "LIT-06",
+      "status": "core_r2_reconfirmed",
+      "year": 2026,
+      "arxiv_id": "2603.16988",
+      "venue": "arXiv preprint v10 (Nov 2026)",
+      "authors": "M. Kernaghan",
+      "title": "The Algebraic Landscape of Kochen-Specker Sets in Dimension Three",
+      "claim_label": "literature",
+      "summary": "Surveys algebraic d = 3 KS sets; App. A items C10-C11 explicitly withdraw v1-v9 bipartite cost tables as non-exhaustive.",
+      "comparison_vs_r1_r10": "None of our exact proofs depend on Kernaghan; our THM-G01, THM-L01..L08 provide independent machine-checked exact all-state closures for specified E57, real2, Peres-33, gauss2 and Klein families. THM-L08 distinguishes Valentiner empty-W certificates from fixed-state cliques."
+    },
+    {
+      "ref_id": "LIT-07",
+      "status": "core_r2_reconfirmed",
+      "year": 2026,
+      "arxiv_id": "2604.19947",
+      "venue": "arXiv preprint (Apr 2026)",
+      "authors": "Z. Li, C. Bright, S. Trandafir, A. Cabello, V. Ganesh",
+      "title": "SAT + NAUTY: Orderly Generation of Small KS Sets Containing the Smallest SI-C Set",
+      "claim_label": "literature",
+      "summary": "SAT + NAUTY orderly generation of small d = 3 KS sets (complementing R^3 v_3 >= 24 from arXiv:2306.13319 & 2306.10427).",
+      "comparison_vs_r1_r10": "Our THM-P01..P04 establish complementary pure-RUP LRAT + lazy-C^3-core theorems over C^3: unconditional complete-triple KS ray bound R >= 18 (zero distinct-basis assumption), exact two-sided R_min(7..13) = 13,15,16,17,18,20,21, 164 exact C^3 orthogonality cores, unconditional 10/10 5x8 A_0-star closure, and 24 complete canonical E-matrix strata."
+    },
+    {
+      "ref_id": "LIT-08",
+      "status": "core_r2_reconfirmed",
+      "year": 2025,
+      "arxiv_id": "2410.17470",
+      "venue": "PRA 111, 022408 (2025)",
+      "authors": "S. Trandafir, A. Cabello",
+      "title": "Optimal conversion of Kochen-Specker sets into bipartite perfect quantum strategies",
+      "claim_label": "literature",
+      "summary": "Algorithmic conversion of KS sets to BPQS at |Phi_d> and Cor. 1 |X|+|Y| >= v_d/d (>= 8 in d = 3).",
+      "comparison_vs_r1_r10": "Our exact theorems extend well beyond |Phi_3> projective KS conversion to arbitrary non-maximal states and arbitrary finite complex POVMs across libraries and continuous families."
+    },
+    {
+      "ref_id": "LIT-09",
+      "status": "core_r2_reconfirmed",
+      "year": 2025,
+      "arxiv_id": "2502.13787",
+      "venue": "arXiv preprints 2502.13787 & 2512.10483 (2025)",
+      "authors": "M. Pavicic",
+      "title": "Comments on Trandafir-Cabello and the 14-basis KS set",
+      "claim_label": "literature",
+      "summary": "Definitional and priority commentary on 33-vector/14-basis KS sets; no smaller two-qutrit game claimed.",
+      "comparison_vs_r1_r10": "No impact on PC-1816 bounds or game records."
+    },
+    {
+      "ref_id": "LIT-10",
+      "status": "core_r2_reconfirmed",
+      "year": 2026,
+      "arxiv_id": "2608.05378",
+      "venue": "arXiv preprints 2608.05378 (Aug), 2609.24349 (Sep), 2610.06512 (Oct 2026)",
+      "authors": "O. Lalonde; R. Chen; L. Mancinska",
+      "title": "Non-maximal entanglement games in d = 5, 6 (Inner Product & Flagged Magic Square)",
+      "claim_label": "literature",
+      "summary": "Constructs 4x3 games requiring non-maximal entanglement in local dimensions d = 6 (Lalonde) and d = 5 (Chen, Mancinska); Lalonde Sec. 4.1 found no {-1,0,1} inner-product game for d in {3,4,5}.",
+      "comparison_vs_r1_r10": "In d=3, THM-N01 certifies attained viable deviations at five and six settings. Round 10 Phase 2D reports no alarms in its sampled paths. The global deviation suprema remain open."
+    },
+    {
+      "ref_id": "LIT-11",
+      "status": "core_r2_reconfirmed_newly_checked",
+      "year": 2025,
+      "arxiv_id": "2311.17047",
+      "venue": "Quantum 9, 1622 (2025)",
+      "authors": "N. Johnston, V. Russo, J. Sikora",
+      "title": "Tight bounds for antidistinguishability and circulant sets of pure quantum states",
+      "claim_label": "literature",
+      "summary": "Establishes equivalence of antidistinguishability and (n-1)-incoherence of Gram matrices, closed-form circulant criteria, and tight inner-product thresholds.",
+      "comparison_vs_r1_r10": "Our exact single-word Hermitian separators and all-C^d / C^3 Born-averaged matrix-SOS bounds (THM-U03..U07) generalize Gram-matrix antidistinguishability obstructions to multi-setting state-marginal polyhedra W_C(A) and universal eigenvalue bounds."
+    },
+    {
+      "ref_id": "LIT-12",
+      "status": "newly_surfaced_r11",
+      "year": 2025,
+      "arxiv_id": "2411.09919",
+      "venue": "Physical Review Letters (arXiv:2411.09919)",
+      "authors": "M. Srikumar, S. D. Bartlett, A. Karanjai",
+      "title": "How contextuality and antidistinguishability are related",
+      "claim_label": "literature",
+      "summary": "Establishes an explicit equivalence between preparation/state contextuality and weak antidistinguishability as quantum information resources.",
+      "comparison_vs_r1_r10": "Conceptual background connecting antidistinguishability (= our W_C feasibility) to contextuality; yields no tighter two-qutrit question-product bound or < 45 game."
+    },
+    {
+      "ref_id": "LIT-13",
+      "status": "newly_surfaced_r11",
+      "year": 2026,
+      "arxiv_id": "2505.15599",
+      "venue": "arXiv preprint (May 2025, rev. Feb 2026)",
+      "authors": "A. Basak et al.",
+      "title": "A Fully Device-Independent Ternary Quantum Key Distribution Protocol Based on the Impossible Colouring Game",
+      "claim_label": "literature",
+      "summary": "Device-independent ternary QKD application based on impossible-colouring / pseudo-telepathy games.",
+      "comparison_vs_r1_r10": "Cryptographic application of existing qutrit coloring games; does not improve the 5x9 = 45 question-product record or prove new two-qutrit obstructions."
+    },
+    {
+      "ref_id": "LIT-14",
+      "status": "newly_surfaced_r11",
+      "year": 2025,
+      "arxiv_id": "2512.02284",
+      "venue": "Science (arXiv:2512.02284)",
+      "authors": "Google Quantum AI and collaborators",
+      "title": "Quantum-Classical Separation in Bounded-Resource Tasks Arising from Measurement Contextuality",
+      "claim_label": "literature",
+      "summary": "Experimental superconducting-processor demonstration of quantum-classical separation in bounded-resource tasks via magic square / GHZ contextuality.",
+      "comparison_vs_r1_r10": "Bounded-resource experimental contextuality (d >= 4 / multiparty); does not address two-qutrit minimal question product PC-1816."
+    },
+    {
+      "ref_id": "LIT-15",
+      "status": "newly_surfaced_r11",
+      "year": 2025,
+      "arxiv_id": "2512.09699",
+      "venue": "arXiv preprint (Dec 2025)",
+      "authors": "S. Majhi, G. Paul",
+      "title": "Device Independent Quantum Secret Sharing Using Multiparty Pseudo-telepathy Game",
+      "claim_label": "literature",
+      "summary": "Multiparty pseudo-telepathy protocol for device-independent quantum secret sharing.",
+      "comparison_vs_r1_r10": "Multiparty protocol application; does not bear on bipartite two-qutrit minimum question product."
+    },
+    {
+      "ref_id": "LIT-16",
+      "status": "newly_surfaced_r11",
+      "year": 2026,
+      "arxiv_id": "2606.23577",
+      "venue": "arXiv preprint (Jun 2026)",
+      "authors": "M. Yang",
+      "title": "Genuine Global Kochen-Specker Contextuality as Classical Coordination Cost",
+      "claim_label": "literature",
+      "summary": "Formulates classical coordination/simulation cost lower bounds for genuine global KS contextuality.",
+      "comparison_vs_r1_r10": "Related complexity-theoretic perspective on KS contextuality; does not produce a < 45 two-qutrit strategy or exclude 5x8, 6x7, 4x10, 4x11."
+    }
+  ],
+  "coverage_caveats": [
+    "Web search refresh conducted 2026-12-09 (zero arXiv:2612.* hits indexed); very recent preprints not yet indexed by search engines could exist.",
+    "External paper metadata and summaries were verified via web search / abstract pages rather than full PDF line-by-line refereeing; theorem and section numbers attributed to secondary sources should be spot-checked directly in the published PDFs before journal submission.",
+    "Kernaghan arXiv:2603.16988 v10 App. A C10-C11 withdraws earlier bipartite-cost tables as non-exhaustive; none of our Rounds 1-10 exact theorems rely on Kernaghan.",
+    "Every external result is strictly labeled 'literature' and never mixed with our machine-checked 'exact' certificates."
+  ]
+}

@@ -1,0 +1,861 @@
+{
+ "track": "E1",
+ "summary": "E57 six-basis orbit [10,11,12,14,16,19] is excluded for 6x7 at EVERY state. Exact: (i) W, the set of marginals G at which every Alice word is excludable, equals {I/3} (18 tight single-word duals in Z[sqrt(-3)] positively span the traceless matrices, and every word has an explicit excluding POVM at G = I); (ii) at G = I a weighted test set of 126 words (weights 4,20,24,4,1 on five word orbits, total 1044) has at most weight 24 excluded by any single Bob POVM, so >= 44 Bob settings and fractional cover >= 87/2. Together: >= 44 Bob settings for any shared state and arbitrary Bob POVMs. Numerical: fractional cover at G = I in [43.5, 49.5].",
+ "regeneration": [
+  "VENV/bin/python make_cert_I.py cert_I.json 2,4,6 6",
+  "VENV/bin/python make_cert_I.py cert_I36.json 2,4 2",
+  "VENV/bin/python pairs.py && VENV/bin/python clique.py 600 && VENV/bin/python -c \"import json, make_cert_I as M; M.main('cert_I41.json', words=json.load(open('clique.json'))['clique'], k=2)\"",
+  "VENV/bin/python make_cert_pairs.py cert_P42.json",
+  "VENV/bin/python make_cert_pairs.py cert_P435.json 0:4,2:20,4:24,5:4,6:1 24",
+  "VENV/bin/python make_cert_W.py cert_W.json",
+  "VENV/bin/python make_cert_member.py cert_member.json && VENV/bin/python member_tight.py",
+  "VENV/bin/python cg_sub.py cg_sub_02456.json 0,2,4,5,6 60 300   (converges to 43.5 in 2 iterations, ~17 min)",
+  "orbit numbers refer to core.Engine().orbits (deterministic); orbit 0 = orbit of (0,0,0,0,0,0), 2 = (0,0,0,0,0,2), 4 = (0,0,0,1,0,0), 5 = (0,0,0,1,0,1), 6 = (0,0,0,1,0,2)"
+ ],
+ "how_to_check": [
+  "python3 -B verify_e1.py cert_P435.json cert_W.json cert_member.json",
+  "python3 -B verify_e1_alt.py cert_P435.json cert_W.json cert_member.json",
+  "python3 -B negative_controls.py",
+  "VENV/bin/python xcheck_P435.py ; VENV/bin/python xcheck_clique.py   (VENV = scratch venv with cvxpy)"
+ ],
+ "configuration": {
+  "library": "e57",
+  "basis_indices": [
+   10,
+   11,
+   12,
+   14,
+   16,
+   19
+  ],
+  "bases_sixth_root_exponents": [
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     0,
+     4,
+     2
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     5
+    ],
+    [
+     0,
+     4,
+     3
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     4,
+     4
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     4
+    ],
+    [
+     0,
+     2,
+     2
+    ],
+    [
+     0,
+     4,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     0,
+     5,
+     2
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     0,
+     3,
+     1
+    ],
+    [
+     0,
+     5,
+     5
+    ]
+   ]
+  ],
+  "note": "ray = (zeta^k0, zeta^k1, zeta^k2)/sqrt3 with zeta = exp(i pi/3); all 18 rays unimodular; no cross-setting orthogonality",
+  "stabilizer_word_permutations": 36,
+  "word_orbits": "28 orbits: 1 of size 9, 14 of size 18, 13 of size 36",
+  "generators": {
+   "lines": 108,
+   "lines_detail": "18 Alice rays (perpendicular to two rays of their own basis), 81 lines with 2 incidences in different bases, 9 lines with 4 incidences in 4 bases",
+   "planes": 18
+  }
+ },
+ "results": {
+  "W_contained_in_I3": {
+   "label": "exact",
+   "statement": "W = {G : every Alice word excludable at G} is contained in {I/3}: only the maximally entangled state can host a perfect game with these Alice measurements.",
+   "certificate": "cert_W.json: 18 tight single-word duals H_w (words of the orbit of (0,0,0,0,0,0)), Tr H_w = 0, PSD on all six planes of w; sum c_w H_w = 0 with c_w in {1,2}; rank 8.",
+   "check": "python3 -B verify_e1.py cert_I41.json cert_W.json ; python3 -B verify_e1_alt.py cert_I41.json cert_W.json"
+  },
+  "I3_in_W": {
+   "label": "exact",
+   "statement": "every one of the 729 words has an explicit exact Bob POVM at G = I excluding it (cert_member.json: special lines, plus kernel vectors of the tight duals for the 18 words of the orbit of (0,0,0,1,0,0)), so I/3 is in W; with W_contained_in_I3: W = {I/3}. Numerically also: 16 random support directions of W all give 0 (w_probe.json).",
+   "check": "python3 -B verify_e1.py cert_P435.json cert_W.json cert_member.json"
+  },
+  "G_I_lower_bounds": {
+   "label": "exact",
+   "statements": [
+    "72 words (orbits 2,4,6): every Bob POVM excludes at most 5 -> >= 15 settings, fractional >= 72/5",
+    "36 words (orbits 2 and 4): pairwise not jointly excludable -> >= 36 settings, fractional >= 36",
+    "41 words (max pair clique): pairwise not jointly excludable -> >= 41 settings, fractional >= 41",
+    "90 words, weights 1/5/6/1 on orbits 0/2/4/5 (sum 252): 3780 pairs certified not jointly excludable and every clique of the remaining 225 pairs has weight <= 6 -> every Bob POVM excludes weight <= 6 -> >= 42 settings, fractional >= 42 (cert_P42.json)",
+    "126 words, weights 4/20/24/4/1 on orbits 0/2/4/5/6 (sum 1044): 7182 certified incompatible pairs plus 144 certified minimal heavy triples -> every Bob POVM excludes weight <= 24 -> >= 44 settings, fractional >= 87/2 = 43.5 (cert_P435.json; these weights are the converged LP dual of cg_sub on those 126 words)"
+   ],
+   "certificates": {
+    "cert_I.json": {
+     "test_words": 72,
+     "total_weight": 72,
+     "U": 5,
+     "bound_fraction": "72/5",
+     "n_certificates": 807,
+     "stats": {
+      "closed_sets_ge_k": 3127627,
+      "minimal": 269316,
+      "rank_deficient": 0,
+      "sdps": 807,
+      "fails": 0
+     }
+    },
+    "cert_I36.json": {
+     "test_words": 36,
+     "total_weight": 36,
+     "U": 1,
+     "bound_fraction": "36/1",
+     "n_certificates": 614,
+     "stats": {
+      "closed_sets_ge_k": 355255,
+      "minimal": 630,
+      "rank_deficient": 0,
+      "sdps": 614,
+      "fails": 0
+     }
+    },
+    "cert_I41.json": {
+     "test_words": 41,
+     "total_weight": 41,
+     "U": 1,
+     "bound_fraction": "41/1",
+     "n_certificates": 584,
+     "stats": {
+      "closed_sets_ge_k": 565175,
+      "minimal": 815,
+      "rank_deficient": 0,
+      "sdps": 584,
+      "fails": 0
+     }
+    },
+    "cert_P42.json": {
+     "test_words": 90,
+     "total_weight": 252,
+     "U": 6,
+     "bound_fraction": "252/6",
+     "incompatible_pairs": 3780,
+     "n_certificates": 1807
+    },
+    "cert_P435.json": {
+     "test_words": 126,
+     "total_weight": 1044,
+     "U": 24,
+     "bound_fraction": "1044/24",
+     "incompatible_pairs": 7182,
+     "n_certificates": 3525
+    },
+    "cert_W.json": {
+     "tight_words": 18
+    },
+    "cert_member.json": {
+     "words_with_exact_excluding_POVM": 729,
+     "max_terms": 9
+    }
+   }
+  },
+  "any_state_conclusion": {
+   "label": "exact",
+   "statement": "For Alice bases E57 [10,11,12,14,16,19] (fixed projective measurements), any shared two-qutrit state and arbitrary finite Bob POVMs, a perfect game needs at least 44 Bob settings; in particular 6x7 (and 6xB for every B <= 43) is impossible for this orbit.",
+   "check": "python3 -B verify_e1.py cert_P435.json cert_W.json ; python3 -B verify_e1_alt.py cert_P435.json cert_W.json"
+  },
+  "numerical_context": {
+   "uniform_max_excludable_set": 144,
+   "uniform_max_note": "4 Alice rays of 4 different bases used as Bob vectors (weighted tight frame); uniform Farley bound 729/144 = 5.06 is not enough",
+   "orbit_scan": [
+    {
+     "orbit": 0,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "max": 6.0,
+     "U": 6.0,
+     "complete": true,
+     "nodes": 309,
+     "bound": 3.0
+    },
+    {
+     "orbit": 1,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 356,
+     "bound": 3.0
+    },
+    {
+     "orbit": 2,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "max": 1.0,
+     "U": 1.0,
+     "complete": true,
+     "nodes": 349,
+     "bound": 18.0
+    },
+    {
+     "orbit": 3,
+     "size": 9,
+     "rep": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "max": 6.0,
+     "U": 6.0,
+     "complete": true,
+     "nodes": 4,
+     "bound": 1.5
+    },
+    {
+     "orbit": 4,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "max": 1.0,
+     "U": 1.0,
+     "complete": true,
+     "nodes": 321,
+     "bound": 18.0
+    },
+    {
+     "orbit": 5,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "max": 6.0,
+     "U": 6.0,
+     "complete": true,
+     "nodes": 4998,
+     "bound": 6.0
+    },
+    {
+     "orbit": 6,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2
+     ],
+     "max": 4.0,
+     "U": 4.0,
+     "complete": true,
+     "nodes": 2632,
+     "bound": 9.0
+    },
+    {
+     "orbit": 7,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 6,
+     "bound": 1.5
+    },
+    {
+     "orbit": 8,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      2
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 538,
+     "bound": 3.0
+    },
+    {
+     "orbit": 9,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      0,
+      1,
+      2,
+      2
+     ],
+     "max": 6.0,
+     "U": 6.0,
+     "complete": true,
+     "nodes": 158,
+     "bound": 3.0
+    },
+    {
+     "orbit": 10,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 323,
+     "bound": 3.0
+    },
+    {
+     "orbit": 11,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 4,
+     "bound": 1.5
+    },
+    {
+     "orbit": 12,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      2
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 188,
+     "bound": 3.0
+    },
+    {
+     "orbit": 13,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      0
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 932,
+     "bound": 3.0
+    },
+    {
+     "orbit": 14,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      1
+     ],
+     "max": 6.0,
+     "U": 6.0,
+     "complete": true,
+     "nodes": 145,
+     "bound": 3.0
+    },
+    {
+     "orbit": 15,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      0,
+      2,
+      2
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 156,
+     "bound": 3.0
+    },
+    {
+     "orbit": 16,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 1053,
+     "bound": 3.0
+    },
+    {
+     "orbit": 17,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 4,
+     "bound": 1.5
+    },
+    {
+     "orbit": 18,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      0
+     ],
+     "max": 9.0,
+     "U": 9.0,
+     "complete": true,
+     "nodes": 1209,
+     "bound": 4.0
+    },
+    {
+     "orbit": 19,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      1
+     ],
+     "max": 6.0,
+     "U": 6.0,
+     "complete": true,
+     "nodes": 89,
+     "bound": 3.0
+    },
+    {
+     "orbit": 20,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      2,
+      1,
+      0
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 714,
+     "bound": 3.0
+    },
+    {
+     "orbit": 21,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      1,
+      2,
+      1,
+      1
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 6,
+     "bound": 1.5
+    },
+    {
+     "orbit": 22,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      2,
+      1,
+      2
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 1023,
+     "bound": 3.0
+    },
+    {
+     "orbit": 23,
+     "size": 36,
+     "rep": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      0
+     ],
+     "max": 12.0,
+     "U": 12.0,
+     "complete": true,
+     "nodes": 905,
+     "bound": 3.0
+    },
+    {
+     "orbit": 24,
+     "size": 18,
+     "rep": [
+      0,
+      0,
+      1,
+      2,
+      2,
+      1
+     ],
+     "max": 6.0,
+     "U": 6.0,
+     "complete": true,
+     "nodes": 228,
+     "bound": 3.0
+    },
+    {
+     "orbit": 25,
+     "size": 18,
+     "rep": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "max": 8.0,
+     "U": 8.0,
+     "complete": true,
+     "nodes": 95,
+     "bound": 2.25
+    },
+    {
+     "orbit": 26,
+     "size": 18,
+     "rep": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "max": 7.0,
+     "U": 7.0,
+     "complete": true,
+     "nodes": 192,
+     "bound": 2.5714285714285716
+    },
+    {
+     "orbit": 27,
+     "size": 18,
+     "rep": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      1
+     ],
+     "max": 18.0,
+     "U": 18.0,
+     "complete": true,
+     "nodes": 1,
+     "bound": 1.0
+    }
+   ],
+   "pair_graph": {
+    "incompatible": 53766,
+    "compatible": 211590,
+    "undecided": 0
+   },
+   "max_pair_clique": {
+    "size": 41,
+    "complete": true,
+    "nodes": 75861,
+    "words": [
+     0,
+     2,
+     6,
+     9,
+     10,
+     26,
+     36,
+     37,
+     65,
+     77,
+     110,
+     127,
+     218,
+     227,
+     255,
+     267,
+     330,
+     345,
+     351,
+     361,
+     363,
+     373,
+     376,
+     381,
+     383,
+     401,
+     464,
+     471,
+     501,
+     511,
+     595,
+     616,
+     619,
+     654,
+     664,
+     682,
+     685,
+     710,
+     715,
+     725,
+     727
+    ]
+   },
+   "pair_relaxation_symmetric": {
+    "orbits": [
+     0,
+     2,
+     4,
+     5,
+     6
+    ],
+    "mu_orbit": {
+     "0": 0.16666666666666666,
+     "2": 0.8333333333333334,
+     "4": 1.0,
+     "5": 0.16666666666666666,
+     "6": -0.0
+    },
+    "bound": 42.0
+   },
+   "fractional_cover_W0_column_generation": {
+    "orbits": [
+     0,
+     2,
+     4,
+     5,
+     6
+    ],
+    "n_words": 126,
+    "hist": [
+     {
+      "iter": 0,
+      "lp": 126.0,
+      "sum_mu": 126.0,
+      "ncols": 126,
+      "max": 6.0,
+      "U": 6.0,
+      "complete": true,
+      "nodes": 1394243,
+      "nfound": 61,
+      "sdps": 400,
+      "price_time": 560.3,
+      "time": 560.6,
+      "farley": 21.0
+     },
+     {
+      "iter": 1,
+      "lp": 43.5,
+      "sum_mu": 43.5,
+      "ncols": 297,
+      "max": null,
+      "U": 1.000000001,
+      "complete": true,
+      "nodes": 1395913,
+      "nfound": 0,
+      "sdps": 400,
+      "price_time": 476.8,
+      "time": 1037.7,
+      "farley": 43.4999999565
+     }
+    ]
+   },
+   "fractional_cover_W0_converged_value": 43.5,
+   "fractional_cover_extended_subset_column_generation": null,
+   "fractional_cover_full_upper_bound_round1": 49.5,
+   "fractional_cover_interval_at_G_I": "[87/2 (exact), 49.5 (numerical restricted LP of round one)]",
+   "cross_checks": {
+    "xcheck_min6": "cvxpy/Clarabel (povm_check.Cone): 7576 orbit reps of the 269316 minimal 6-subsets of S72: 0 feasible",
+    "xcheck_clique": {
+     "clique_pairs_jointly_excludable": [],
+     "words_excludable_at_I": 729,
+     "words": 729
+    },
+    "xcheck_P435": {
+     "sets": 7326,
+     "pairs": 7182,
+     "heavy": 144,
+     "reps": 227,
+     "feasible_found": 0
+    },
+    "negative_controls": "36 mutated certificates (18 mutations x 2 verifiers), all rejected (logs/negative_controls.log)"
+   },
+   "stopped_or_superseded_runs": [
+    "cg_e1.py run 1 (target 7.05): iteration 0 complete (uniform Farley 729/144 = 5.0625), killed during iteration 1 (superseded)",
+    "cg_e1.py run 2 (target 20): killed during iteration 0 (queue memory growth; superseded)",
+    "cg_sub2.py extended subset (orbits 0,2,4,5,6,8,9,15,18,19,24): stopped during iteration 0 pricing (400k nodes, queue 2.0M, top key 5.94 > cutoff 1); no result",
+    "fclique.py all orbits: stopped (separation on the dense full compatibility graph too slow)",
+    "make_cert_I.py weighted closed-set build for 42: stopped (too slow); replaced by make_cert_pairs.py",
+    "make_cert_W.py first version: exact recognition failed for one orbit-4 word; orbit 0 alone suffices"
+   ]
+  }
+ }
+}

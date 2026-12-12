@@ -1,0 +1,35 @@
+OK  G1_r_vs_tau r - theta = (n.h - tau)/(2(1+t)) with 1+t > 0, so r <= theta iff n.h <= tau
+OK  G3_bloch_is_pauli_trace b(w) = Tr(sigma ww^+) (linear in ww^+)
+OK  G3_moment_bloch sum_i w_i w_i^+ = diag(s1,s2) => sum p_i = S, sum p_i h_i = (0,0,Delta)
+OK  G2_bloch_norm |b(w)|^2 = |w|^4, so |h| = 1
+OK  G4_beta_sum sum p_i beta_i h_iz = (Delta/T) sum (p_i+q_i) h_iz
+OK  G5_lower_bound_decomp sum(p+q)h_z - (Delta - s3) = 0 + sum q(1+h_z) + (s3 - sum q) >= 0 ; times Delta/T >= 0 gives Step 4d bound
+OK  G6_reduction_symH A <= 2*pi*s3/s1 ; mu <= s3/s1 ; b0 matches (2c-1)S+2c s3 at c=1/2
+OK  G6_reduction_symF A <= 2*pi*(s1 - s2 + s3)/s1 ; mu <= (s1 - s2 + s3)/(2*s1) ; b0 matches (2c-1)S+2c s3 at c=1/2
+OK  G6_reduction_asymH A <= 4*pi*s3/s1 ; mu <= 2*s3/s1 ; b0 matches (2c-1)S+2c s3 at c=-(s1 + s2)/(2*s1 + 2*s2 + 2*s3) + 1
+OK  G6_reduction_asymF A <= 4*pi*(s1 - s2 + s3)/s1 ; mu <= (s1 - s2 + s3)/s1 ; b0 matches (2c-1)S+2c s3 at c=-s2/(s1 + s2 + s3) + 1
+OK  G6_reduction_pdH A <= 4*pi*s3*(s1 + s2 + s3)/(s1*(2*s1 + s3)) ; mu <= 2*s3*(s1 + s2 + s3)/(s1*(2*s1 + s3))
+OK  G6_reduction_pdF A <= 4*pi*(s1 - s2 + s3)*(s1 + s2 + s3)/(s1*(2*s1 + s3)) ; mu <= (s1 - s2 + s3)*(s1 + s2 + s3)/(s1*(2*s1 + s3))
+OK  G6_Kpd_plus_2Delta_is_Q K_pd + 2 Delta = Q
+OK  G7_union_T1 mult*bound - 1 = (m*s3 - s1)/(s1), ratio num/poly = 1
+OK  G7_union_T2 mult*bound - 1 = (2*k*s3 - s1)/(s1), ratio num/poly = 1
+OK  G7_union_T3 mult*bound - 1 = (m*s1 - m*s2 + m*s3 - 2*s1)/(2*s1), ratio num/poly = 1
+OK  G7_union_T4 mult*bound - 1 = (k*s1 - k*s2 + k*s3 - s1)/(s1), ratio num/poly = 1
+OK  G7_union_T5 mult*bound - 1 = (k*s1**2 + 2*k*s1*s3 - k*s2**2 + k*s3**2 - 2*s1**2 - s1*s3)/(s1*(2*s1 + s3)), ratio num/poly = 1
+OK  G7_union_T6 mult*bound - 1 = (2*k*s1*s3 + 2*k*s2*s3 + 2*k*s3**2 - 2*s1**2 - s1*s3)/(s1*(2*s1 + s3)), ratio num/poly = 1
+OK  G8_T5_implies_T4 (2s1+s3)*[k(D+s3)-s1] = T5poly + k(D+s3)*Delta >= T5poly > 0
+OK  G8_T6_implies_T2 (2s1+s3)*[2k s3 - s1] = T6poly + 2k s3 Delta
+OK  G8_T4_T3_T2_T1 m >= 2k gives T4=>T3 and T2=>T1
+OK  G9_tau_floor 2c-1 = s3/T (asymH), (Delta+s3)/T (asymF), s3/T (pd at Delta=0): all > 0, so tau_i >= 2c-1 > 0
+OK  G10_g_derivative T5 at s1=1: g(Delta) > 2+y; g' = 2k(1-Delta) > 0 on [0,y], g(y) = 4ky -> need 4ky > 2+y, y > 2/(4k-1)
+OK  G10_T5_at_s1_1 T5 polynomial at s1=1 equals g - (2+y)
+OK  G10_5_8_bound (2+y)/(2-D+y)^2 <= (2+y)/4 <= 5/8 when 2-D+y >= 2 and y <= 1/2
+OK  G10_spot_checks exact rational spot checks k=2..8
+OK  G11_born_rule <alpha beta|psi> = sum s_i conj(a_i) conj(b_i) = (D^1/2 beta)^+ (D^1/2 conj alpha)
+OK  G11_E_from_ONB E = D^1/2 {(1,0,+-1)/sqrt2, (0,1,0)}: filtered frame of an orthonormal basis
+OK  G11_Ep_from_ONB E' = D^1/2 {(1,0,0), (0,1,+-1)/sqrt2} for general s (track checks only s1 = s2)
+OK  G12_averaging_trace sum |v_i|^2 = Tr D = T; max r >= e^+De/T = a(n)
+OK  G13_symmetric_zone_half theta=1/2: bad set {|n.u| <= s3/(2s)}; m zones cover H iff s3/s >= 2 sin(pi/2m)
+OK  G13_symmetric_zone_asym theta=1-s/T: bad set {|n.u| <= s3/s}; k zones cover S^2 iff s3/s >= sin(pi/2k)
+OK  G13_band_closed_form E' value on Delta=y: k mu = 1 <=> 3y^2+4(k+1)y-4=0; at 5x8 vertex mu = 19/160 (conjecture algebra only)
+gap checks: 34, failures: 0
