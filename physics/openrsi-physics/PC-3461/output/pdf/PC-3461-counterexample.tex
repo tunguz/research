@@ -1,0 +1,317 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.93in,right=0.93in,top=0.96in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{deep}{HTML}{15354A}
+\definecolor{accent}{HTML}{006D68}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=deep}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.08}
+\linespread{1.094}
+\newcommand{\head}[1]{{\color{deep}\sffamily\bfseries\LARGE #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\textcolor{accent}{\sffamily\bfseries #1}\quad}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\color{deep} A non-affine vacuum throat in\\five dimensions\par}
+\vspace{3pt}
+{\sffamily\large\color{accent} A constructive counterexample to affine rigidity on \(S^3\)\par}
+\vspace{6pt}
+\lead{Result}
+There are smooth, nonstatic, biaxial vacuum near-horizon geometries with
+\(\Ric(g_5)=-g_5\) and section \(S^3\) whose warp factor has strictly positive third
+derivative on the entire normalized orbit interval. They are locally inequivalent to
+Kerr--AdS, even as five-metrics. A uniform contraction below gives an exact
+example at amplitude \(10^{-4}\). Constant rescaling gives every negative
+cosmological constant. No assertion about an asymptotically AdS exterior is needed.
+
+\lead{Reduction}
+Use the volume coordinate \(x\in[-1,1]\) and conventions of Lucietti [1].
+Write \(G=\Gamma\). On the negative branch choose \(C^2=1\), \(\Lambda=-1\).
+The equations to solve are
+\begin{equation}
+ (Q^3 G'''/G)'=-10 Q^2G'',\qquad Q''=-2+6G,\qquad Q(\pm1)=0.
+\end{equation}
+We need \(G>0\) on the closed interval, \(Q>0\) inside, and simple endpoint zeros
+of \(Q\). Reconstruct the angular functions by
+\[
+ P=G(QG'/G)'+2G(1-G),\qquad
+ K=GP^2(QP'/P)'-2G^2P^2+P^3 .
+\]
+Equation (1) gives \(K'=0\). We obtain \(P>0,\ K>0\) and take
+\(\omega'=\sqrt K/(GP^2)\), \(\omega(0)=0\), \(\eta=\dd\phi^1+\omega\,\dd\phi^2\).
+The reconstruction in [1, Eqs.\ (4)--(9)] and [2] gives
+\begin{equation}
+\begin{aligned}
+ \gamma &=\frac GQ\,\dd x^2+P\eta^2+\frac{Q}{GP}(\dd\phi^2)^2,
+ & h&=-\dd\log G+\frac PG\eta,\\
+ g_5&=G(2\,\dd v\,\dd r-r^2\dd v^2)+\gamma+2rP\eta\,\dd v+r^2P\,\dd v^2 .
+\end{aligned}
+\end{equation}
+Here \(\det\gamma=1\), and \(\tilde r=Gr\) gives the Gaussian null radius with
+one-form \(h\) and coefficient \(P/G^2-1/G\). Thus \(r=0\) is a degenerate
+Killing horizon. The periods of the two angles will be chosen together.
+
+\lead{Conservation check}
+Let \(P_0=G(QG'/G)'+2G(1-G)\). By differentiating \(P=P_0\) twice
+and using (1) one obtains
+\[
+ (GP')'+(2G''-(G')^2/G)P
+   =\frac{G^2}{Q^2}\big[(Q^3G'''/G)'+10Q^2G''\big]=0 .
+\]
+Use this relation to eliminate \(P''\) in \(K\) and its derivative. Collecting
+terms with \(Q''=-2+6G\) gives \(K'=PP'(P-P_0)+2P^2(P'-P_0')=0\).
+
+\lead{Why the sign matters}
+For general \(\Lambda\) the right side of the first equation is \(10\Lambda Q^2G''\).
+Multiply by \(G''\) and integrate by parts. Smooth endpoint data give
+\[
+ \int_{-1}^1 \frac{Q^3}{G}(G''')^2\,\dd x+
+ 10\Lambda\int_{-1}^1 Q^2(G'')^2\,\dd x=0 .
+\]
+Hence \(\Lambda>0\) forces \(G''=0\). The negative sign permits the following construction.
+
+\newpage
+\head{1\quad A fixed point for the full equations}
+Set \(W=G'''/G\). The first equation of (1) is \(QW'+3Q'W+10G''=0\)
+in the interior. Differentiating and using \(Q''=-2+6G\) yields
+\begin{equation}
+ (Q^4W')'=(6-28G)Q^3W .
+\end{equation}
+The coefficient vanishes at \(G_*=3/14,\ Q_*=5(1-x^2)/14\).
+This gives a constant mode for \(W\). Our iteration preserves the condition
+lost by differentiating and enforces regularity at both ends.
+
+\lead{Variables}
+Let \(e=10^{-4}\). Fix \(0<\epsilon\le e\). Use the maximum of the two uniform
+norms on \(C([-1,1])^2\) and take the closed set
+\[
+ \norm g\le1,\qquad \norm{w-1}\le1/2 .
+\]
+Start with \(g=0,\ w=1\). At each step put \(G=3/14+\epsilon g\) and solve the
+linear Dirichlet problem in (1), explicitly
+\[
+ Q(x)=Q_*(x)-6\epsilon\int_{-1}^1
+ \frac{(1+\min(x,y))(1-\max(x,y))}{2}\,g(y)\,\dd y .
+\]
+For the normalized weighted average write \(\av f\rho=\int\rho f/\int\rho\). Both integrals are over \([-1,1]\). Define
+\[
+ R=-28\epsilon gw,\qquad \alpha=\av R{Q^3},\qquad
+ T(x)=Q(x)^{-4}\int_{-1}^x Q(y)^3 [R(y)-\alpha]\,\dd y .
+\]
+Use the continuous endpoint values proved on the next page. Set
+\[
+ D=-\frac{Q(0)T(0)+3Q'(0)}{10},\qquad
+ \beta(x)=\frac{Dx^2}2+\frac12\int_0^x (x-y)^2G(y)w(y)\,\dd y .
+\]
+\lead{Update}
+The entire nonlinear step is
+\begin{equation}
+ \boxed{\quad g_{\rm new}=\beta-\av{\beta}{Q^3w},\qquad
+ w_{\rm new}(x)=1+\int_0^x T(y)\,\dd y .\quad}
+\end{equation}
+
+\lead{Two different means}
+Subtracting \(\alpha\) makes the integral defining \(T\) vanish at the
+right endpoint at every step. The constant subtracted from \(\beta\)
+sets the central value of \(G\) so that eventually no correction to the
+differential equation is needed. This is where the freedom to vary the
+homogeneous seed enters.
+
+\lead{At a fixed point}
+The first subtraction gives \(\int Q^3gw=0\), hence \(\alpha=0\).
+We have \(G'''=\epsilon Gw,\ G''(0)=\epsilon D,\ w'=T,\ w(0)=1\).
+Therefore \(W=\epsilon w\) solves (3). The quantity \(QW'+3Q'W+10G''\)
+has zero derivative in the interior and vanishes at \(x=0\) by the choice
+of \(D\). This proves (1) exactly.
+
+The tangent to this family is easy to recognize. At zero amplitude the
+update gives \(g=x^3/28,\ w=1\), so the first variation of \(G\) is the odd
+cubic \(x^3/28\). The following estimates establish actual solutions at
+nonzero amplitude.
+
+\newpage
+\head{2\quad Uniform contraction through both axes}
+Let \(\delta\) denote a variation of input norm at most one. The Dirichlet kernel
+on page 2 integrates to \((1-x^2)/2\). Its \(x\)-derivative has absolute integral
+\((1+x^2)/2\le1\). Thus, writing \(A=1-x^2\),
+\[
+ |Q-Q_*|,\ |\delta Q|\le3eA,\qquad |Q'-Q_*'|,\ |\delta Q'|\le6e .
+\]
+In particular \(0.21<G<0.22,\ 1/3<Q/A<0.4,\ |Q'|<0.72\).
+
+\lead{Endpoint control}
+On the left half use \(b=Q/(1+x)\), \(y_s=-1+s(1+x)\). On the right half
+use \(b=Q/(1-x)\), \(y_s=1-s(1-x)\). Then \(1/3<b<3/4\) and
+\(|\delta b|\le6e\). Using zero total centered integral on the right gives
+\[
+ T(x)=\pm\int_0^1 s^3\,\frac{b(y_s)^3}{b(x)^4}[R(y_s)-\alpha]\,\dd s ,
+\]
+with the plus sign on the left. This gives continuous endpoint values and
+both formulas agree at zero. The displayed operations are differentiable
+in the uniform norm because their denominators are bounded away from zero.
+
+\lead{Variation estimates}
+For any density \(\rho\) used here the relative variation is bounded inside
+the interval, and
+\[
+ \delta\av f\rho=\av{\delta f}\rho+
+ \av{(f-\av f\rho)\,\delta\rho/\rho}\rho .
+\]
+We have \(\norm R\le42e,\ \norm{\delta R}\le70e,\ |\delta(Q^3)/Q^3|\le27e\),
+so \(|\delta\alpha|<71e\). The integrated absolute kernel for \(T\) is at most
+\(M=3^4(3/4)^3/4\), with relative variation at most \(7\cdot18e\). It follows that
+\[
+ \norm T\le M(84e)<720e,\qquad
+ \norm{\delta T}\le M(141e+84e\cdot126e)<1400e .
+\]
+Now \(|Q'(0)|\le6e\), hence
+\[
+ |D|<0.0031,\qquad
+ |\delta D|\le(3e\cdot720e+0.4\cdot1400e+18e)/10 .
+\]
+The absolute integral of the quadratic kernel for \(\beta\) is at most \(1/6\).
+Consequently \(\norm\beta<0.06\) and
+\(\norm{\delta\beta}\le|\delta D|/2+(1.5e+0.22)/6<0.041\).
+
+\lead{Conclusion}
+The update has \(\norm{g_{\rm new}}<0.12,\ \norm{w_{\rm new}-1}<0.072\).
+The density \(Q^3w\) has relative variation bounded by \(27e+2\). Thus
+\[
+ \norm{\delta g_{\rm new}}<2(0.041)+2(0.06)(27e+2)<1/3,\qquad
+ \norm{\delta w_{\rm new}}<0.14 .
+\]
+Integration along line segments proves contraction on the closed set. The
+uniform error after \(j\) steps is at most \(3^{-j}\). The half-interval formulas
+preserve \(C^k\) regularity since factoring a linear zero loses at most one
+derivative and the Dirichlet solve gains two. Iteration of the regularity
+gain in (4) makes the fixed point smooth up to both endpoints.
+
+\newpage
+\head{3\quad Positivity, periods and spherical topology}
+Fix \(\epsilon=e\). Since \(G'''=\epsilon Gw\), \(G>0.21\) and \(w\ge1/2\), we have
+\(G'''>10^{-5}\) throughout the closed interval. Differentiating (4) gives
+\[
+ |G'|<0.17e,\qquad |G''|<0.34e,\qquad
+ P=2G(1-G)+Q'G'+Q\big(G''-(G')^2/G\big).
+\]
+The bounds on page 3 imply \(0.32<P<0.35\). At either endpoint, differentiating
+\(P\) and using (1) gives \(P'=2GG'+2Q'G''-Q'(G')^2/G\), so \(|P'|<0.6e\).
+Evaluate \(K\) there to obtain
+\[
+ \begin{aligned}
+ K&=P\big[GQ'P'+P(P-2G^2)\big]\\
+ &>0.32\big[0.32(0.32-2\cdot0.22^2)-0.22\cdot0.72\cdot0.6e\big]>0.02 .
+ \end{aligned}
+\]
+Thus \(\omega'>0\) and both angular coefficients in (2) are positive inside.
+
+\lead{One lattice at both ends}
+Write \(e_i=\partial_{\phi^i}\). Subscripts \(I=\pm1\) denote endpoint values.
+Use the period lattice generated by \(2\pi v_-\) and \(2\pi v_+\), where
+\[
+ v_I=\frac{2G_I\sqrt{P_I}}{|Q'_I|}\,(-\omega_I e_1+e_2).
+\]
+The vectors are independent because \(\omega_+\ne\omega_-\).
+Each vanishing generator is primitive, with period \(2\pi\). The original
+angular vector fields need not separately generate closed circles.
+
+For inward proper distance \(\rho\) one has
+\(x-I=Q'_I\rho^2/(4G_I)+O(\rho^4)\), smooth in \(\rho^2\), by integrating the
+radial metric in \(\sqrt{|x-I|}\) and inverting. Then
+\(\gamma(v_I,v_I)=\rho^2+O(\rho^4)\). The mixed angular term and \(h(v_I)\)
+are \(O(\rho^2)\), the other circle has positive limiting length, and \(h_\rho\)
+is \(\rho\) times a smooth function of \(\rho^2\). With \(\theta\) the collapsing
+angle, the leading disk metric is Euclidean. All corrections are smooth in
+Cartesian coordinates since \(\rho^2\dd\theta\) and \(\rho\,\dd\rho\) are smooth.
+This includes the spacetime terms since \(P\eta=\gamma(e_1,\cdot)\).
+
+Collapsing the two basis circles at opposite ends gives \(S^3\), as for the
+coordinate circles in \(\mathbb C^2\). Free cyclic quotients with weights
+\((1,q)\) modulo \(p\), \(\gcd(p,q)=1\), give smooth lens spaces. Any change
+to primitive angular coordinates rescales and translates the volume
+coordinate, preserving non-affinity.
+
+\lead{The intrinsic test}
+Here \(|\star_\gamma(h\wedge\dd h)|=\sqrt K/G^3>0\), so the horizon is
+nonstatic. The scalar \(\Psi=|\star_\gamma(h\wedge\dd h)|^{-1/3}\) is proportional
+to \(G\). For any \(\psi(x)\), the unit volume determinant gives
+\[
+ {\cal J}(\psi)=\dd|\nabla\psi|^2-(\Delta_\gamma\psi)\dd\psi
+               =(Q/G)\psi'\psi''\,\dd x .
+\]
+Kerr--AdS has affine \(G\) [2], so wherever its twist is nonzero,
+\({\cal J}(\Psi)=0\). Here vanishing on an interval would make \((G')^2\)
+constant, contrary to \(G'''>0\). This excludes even local pair isometries.
+
+\newpage
+\linespread{1.04}\selectfont
+\head{4\quad Allowing the horizon to move}
+A local spacetime isometry need not initially preserve the chosen horizon.
+We show that the metric itself identifies the spacelike three-dimensional
+leaves of (2) on a dense open set, which suffices for the same test.
+
+\lead{Base isotropy}
+Write \(V\) for the tangent space at fixed \((v,r)\) and \(B=V^\perp\).
+The two-dimensional base has constant curvature. Its orientation-preserving
+local isometries change \(r\,\dd v\) by a locally exact form since its exterior
+derivative is the signed base area form. A translation along \(e_1\) cancels
+that change. A base isotropy therefore lifts to a pure boost on \(B\)
+fixing a chosen leaf pointwise. Its second fundamental form must take
+values in the boost-fixed subspace of \(B\), which is zero.
+
+\lead{Curvature at an axis}
+Take null \(\ell,n\in B\) with \(\ell\cdot n=1\), and use
+\(R_{abcd}=g(e_a,R(e_c,e_d)e_b)\) with \(R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}\).
+For \(X,Y\in V\) put
+\[
+ D_0=R(\ell,n,n,\ell),\qquad S(X,Y)=R(\ell,X,n,Y),\qquad T_0=S_{\rm skew}.
+\]
+Bianchi gives \(R(\ell,n,X,Y)=2T_0(X,Y)\). At \(r=0\) the normal connection
+for \(\ell=\partial_v,\ n=\partial_{\tilde r}\) is
+\(g(n,\nabla_X\ell)=-h(X)/2\), by differentiating \(g_{vX}=\tilde r h(X)\).
+Total geodesicity gives \(T_0=\dd h/4\). Base isometries transport this to
+other leaves.
+
+The curvature stabilizer algebra splits under the adjoint boost into
+weights \(0,\pm1\). A weight-one generator acts by \(N\ell=0,\ Nn=-X,\)
+\(NY=\gamma(X,Y)\ell\). Variation of \(R(\ell,n,n,Y)\) and \(R(n,X,Z,U)\)
+with \(Z,U\in V\) orthogonal to \(X\) gives
+\[
+ (D_0\gamma-S_{\rm sym})(X,Y)-3T_0(X,Y)=0,\qquad
+ |X|^2R(n,\ell,Z,U)=0 .
+\]
+At the axis the circle rotates a plane \(E\subset V\) and fixes its orthogonal
+line. Invariance makes \(S_{\rm sym}\) scalar on \(E\) and \(T_0\) a nonzero
+multiple of its area form by the twist test. The second identity forces
+any nonzero \(X\) into \(E\). Taking \(Y\) a quarter-turn of \(X\) contradicts
+the first. Interchange \(\ell,n\) for the opposite weight.
+
+\lead{Conclusion}
+Exclusion of these generators is an open rank condition, hence holds near
+the axis. Its minors are analytic in the interior by (1), so it holds on
+a dense open set. There the stabilizer preserves \(V\oplus B\).
+A pure boost in it has kernel \(V\), since a nonzero rotation on \(V\)
+would have imaginary eigenvalues. Thus a Kerr throat isometry would
+carry the corresponding boost kernels to \(V\), and by continuity would
+preserve the leaves. It would descend to the base, whose horizontal
+metric is multiplied by \(G\). Along each isometric leaf the two warp
+factors would therefore agree up to a positive constant. Applying
+\({\cal J}\) to \(G\) contradicts page 4.
+
+\vfill
+{\footnotesize
+[1] J. Lucietti, \emph{On the nonexistence of extreme anti-de Sitter black rings},
+\href{https://arxiv.org/abs/1808.02727}{arXiv:1808.02727}.\\
+{}[2] H. K. Kunduri and J. Lucietti, \emph{A classification of near-horizon geometries of
+extremal vacuum black holes}, Sec.\ 5.4 and Appendix C,
+\href{https://arxiv.org/abs/0806.2051}{arXiv:0806.2051}.}
+\end{document}

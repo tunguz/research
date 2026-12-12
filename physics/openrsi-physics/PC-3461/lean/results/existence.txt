@@ -1,0 +1,84 @@
+PASS  original catalog statement, task descriptions and checker scope match
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+official/audit/Original.lean:86:8: warning: declaration uses `sorry`
+'biaxial_horizon_gamma_affine_of_regular_spherical_data' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PASS  Lean confirmed definitional equality with the registered proposition
+official/PC-003461/environment/task/files/lean/Challenge.lean:86:8: error: declaration uses `sorry`
+INCOMPLETE  strict compilation rejects the original placeholder
+Data starts at line 97
+Axis starts at line 114
+Interior starts at line 254
+Restore starts at line 549
+Bounds starts at line 909
+Primitive starts at line 970
+Reduction starts at line 1009
+Flow starts at line 1165
+Profile starts at line 1244
+Dirichlet starts at line 1345
+Estimates starts at line 1427
+Conflict starts at line 1548
+Main starts at line 1583
+Seed starts at line 1642
+Positive starts at line 1703
+Integral starts at line 1822
+Smooth starts at line 1871
+Solve starts at line 2131
+TBounds starts at line 2366
+Mean starts at line 2529
+Beta starts at line 2622
+Control starts at line 2694
+Banach starts at line 2833
+Mapping starts at line 2944
+Existence starts at line 3123
+official/audit/Comparison.lean
+'PC3461.horizonData_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.axisData_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.vacuum_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.restore_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.restore_t_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.reconstructBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.kBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.twist_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Reduction.Jet.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Reduction.toFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.dirichlet_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.derivativeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.affine_third_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.contradicts_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.profile_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.conflict_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.homogeneous_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.reduced_affine_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC3461.fixed_point_refutes_target : AnalyticExistence → ¬AffineTarget
+'PC3461.witness_of_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.fixed_point_refutes_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.regT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.solv_smooth₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.solv_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.quadratic_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.t_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.t_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.beta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.beta_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.fixed_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.step_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.FP.step_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC3461.non_affine_exists :
+  ∃ d,
+    RegularSphericalData (-1) 1 d ∧
+      VacuumEquations (-1) (-1) 1 d ∧
+        iteratedDeriv 3 d.gamma 0 = d.gamma 0 / 10000 ∧
+          0 < iteratedDeriv 3 d.gamma 0 ∧ ¬∃ u v, EqOn d.gamma (fun x => u + v * x) (Icc (-1) 1)
+PC3461.not_affine_target : ¬AffineTarget
+'PC3461.analytic_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.non_affine_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.not_affine_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  35 axiom reports use only permitted axioms
+replaying Comparison
+PASS  kernel replay of local proofs
+PASS  unconditional non-affine existence and negation of the registered target
