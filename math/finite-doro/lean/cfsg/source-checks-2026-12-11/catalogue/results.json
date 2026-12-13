@@ -1,0 +1,651 @@
+{
+  "as_of": "2026-12-12T06:39:50-05:00",
+  "theorem": "Doro.Imported.finiteDoro_of_catalogue",
+  "statement": "[[],[\"forallE\",\"default\",[\"const\",[\"TauCeti\",\"ClassificationStatement\"],[[\"zero\"]]],[\"forallE\",\"default\",[\"const\",[\"Doro\",\"Imported\",\"SporadicBound\"],[]],[\"const\",[\"Doro\",\"FiniteDoro\"],[]]]]]",
+  "original": {
+    "doro_definitions": {
+      "Doro.Loop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+      "Doro.Loop.mk": "a00cd5a8c1b010a8b763d17262e37333622d1f99c22a5fe14df5f42ed43edc47",
+      "Doro.Loop.toMul": "852d731de82cc546b65a63c0e2ded860e245da9ddfa6a2ed14e6a9a35932db9e",
+      "Doro.MoufangLoop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+      "Doro.MoufangLoop.mk": "c45f0545807b819cc234057cdb06b8e353fc883087d026d9face983011df2a74",
+      "Doro.MoufangLoop.toLoop": "e2690b640766aec96c6e2611e848c74197a10c7c10f823b1659283288c5bf7cc",
+      "Doro.nucleus": "34e9927a56c3c984d1e37b2cc085a39db5e1ba7a39784ec85230673e2460b474",
+      "Doro.Loop.toOne": "7014a25c76c1851a067db35b553f743eac11597cd959737256c9c4a9d8e20b44",
+      "Doro.commutant": "30f23c9c9c1cffa875b4bcaa24a4cd45eb5156ede46aa768677fbca25492f831",
+      "Doro.FiniteDoro": "0f34e26d74dff73d427519ceccb60cb955c5a8d9126191e1ad10f758f46e5c1f"
+    },
+    "format": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "version": "4.36.0"
+      }
+    },
+    "sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+    "counts": {
+      "expr": 48925047,
+      "inductive": 1996,
+      "def": 53060,
+      "thm": 152908,
+      "axiom": 3,
+      "quot": 4,
+      "opaque": 2
+    },
+    "target": "Doro.Imported.finiteDoro_of_catalogue",
+    "theorem_record": {
+      "all": [
+        1408596
+      ],
+      "levelParams": [],
+      "name": 1408596,
+      "type": 48925039,
+      "value": 48925046
+    },
+    "statement_sha256": "08cf5489a06d08dc1105ee183a0428265f4406e97335ef9ab21f84ed8c56425a",
+    "statement": "[[],[\"forallE\",\"default\",[\"const\",[\"TauCeti\",\"ClassificationStatement\"],[[\"zero\"]]],[\"forallE\",\"default\",[\"const\",[\"Doro\",\"Imported\",\"SporadicBound\"],[]],[\"const\",[\"Doro\",\"FiniteDoro\"],[]]]]]",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 2794559431,
+    "init_reference_sha256": "c8c338ce27feb33493d5875c81db166175eaa4689a27cca4e94912a05a62f004",
+    "doro_digest": "6376324efbc57cdcd5a58f6dfa9db3872df5f4c7c355cc7fdb33dd99bcd8c8c9",
+    "doro_source_sha256": "caf3c4ab51ed330d3f632694e535b87a42b5a5e246e4d9d3325c7047f34fc40b",
+    "doro_reference_sha256": "9181c5635d8aa62fc804a98e2b88e6a7e0fa3b991d3c2a9c0791f866319538c6",
+    "statement_verified": true
+  },
+  "inputs": {
+    "source_sha256": "3d84f5e024dbd16579d6c7d422ef52c181e4e31428d181be3080406b40bb3df2",
+    "reference_sha256": "5fe946126c24d186b378941e84ff8c0a08c6d0906df9d8719458f2ae7da243f5",
+    "original_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+    "matched_definitions": {
+      "TauCeti.ClassificationStatement": "a4cdcf8280b78f9cb6c4c29eaf72b50e396d8cc6422f141d2ca4974817fb4efc",
+      "CFSG.ComponentClassification.OuterAutomorphisms.inner": "ff17b05b023e501b0e6d527a4a4b817de4cd992281893a1bc59515deeb883a18",
+      "CFSG.ComponentClassification.OuterAutomorphisms.Outer": "5903a122f628a4fd0666221761f81bdf0e002e96a04e17edc41ad6670e1b1d4c",
+      "CFSG.HardMathSupport.Timmesfeld.Coordinator.SporadicOuterLeTwo": "21e2fd26b5d0ee6d0e46a4a6be0b5b09707410f462a9ebf32bd5722e648b2a1d",
+      "Doro.Imported.SporadicBound": "4c94ce3937153074cb783f8d261d7e6f4df89bc61cf9ce72d3bce426f1fba613"
+    }
+  },
+  "clean_reference": {
+    "target": "Doro.Imported.finiteDoro_of_catalogue",
+    "source_sha256": "e0af79cf500075d65388ca524694bab2e2ffa41cd4ab504e26aa6723f5bbf395",
+    "original_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+    "reference_sha256": "ece9cebe95191e64e73105b7173ce2a679c382a1898355338a954f6ca7215896",
+    "statement_dag_sha256": "ca2066f75c487fc8d95d28d617e36974351b10fee22440208d0ae60f36ee0b10",
+    "dependencies_sha256": "7e63270fa16f3010a90b4f790ac31a7c4f193316c866d6ee85a4431bf2f7895c",
+    "matched": 57991,
+    "by_kind": {
+      "inductive": 919,
+      "def": 12522,
+      "thm": 44541,
+      "axiom": 3,
+      "quot": 4,
+      "opaque": 2
+    },
+    "kernel_log_sha256": "2e472b03237fe096c7337c659308ae0a7c955a3cba1de582679fe5aac7f8d40f",
+    "kernel_audit": [
+      "CleanCatalogue.statement",
+      "59338",
+      "#[Quot.sound, Classical.choice, propext]"
+    ],
+    "repeat_export_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a"
+  },
+  "first_attempt": {
+    "audit": {
+      "doro_definitions": {
+        "Doro.Loop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+        "Doro.Loop.mk": "a00cd5a8c1b010a8b763d17262e37333622d1f99c22a5fe14df5f42ed43edc47",
+        "Doro.Loop.toMul": "852d731de82cc546b65a63c0e2ded860e245da9ddfa6a2ed14e6a9a35932db9e",
+        "Doro.MoufangLoop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+        "Doro.MoufangLoop.mk": "c45f0545807b819cc234057cdb06b8e353fc883087d026d9face983011df2a74",
+        "Doro.MoufangLoop.toLoop": "e2690b640766aec96c6e2611e848c74197a10c7c10f823b1659283288c5bf7cc",
+        "Doro.nucleus": "34e9927a56c3c984d1e37b2cc085a39db5e1ba7a39784ec85230673e2460b474",
+        "Doro.Loop.toOne": "7014a25c76c1851a067db35b553f743eac11597cd959737256c9c4a9d8e20b44",
+        "Doro.commutant": "30f23c9c9c1cffa875b4bcaa24a4cd45eb5156ede46aa768677fbca25492f831",
+        "Doro.FiniteDoro": "0f34e26d74dff73d427519ceccb60cb955c5a8d9126191e1ad10f758f46e5c1f"
+      },
+      "format": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      },
+      "sha256": "4eb3ab33b961f847f47ec299d0f45519832e2a3d6f685016ff9b2bf5a7834d7b",
+      "counts": {
+        "expr": 48925145,
+        "inductive": 1996,
+        "def": 53158,
+        "thm": 152908,
+        "axiom": 3,
+        "quot": 4,
+        "opaque": 2
+      },
+      "target": "Doro.Imported.finiteDoro_of_catalogue",
+      "theorem_record": {
+        "all": [
+          1408694
+        ],
+        "levelParams": [],
+        "name": 1408694,
+        "type": 48925137,
+        "value": 48925144
+      },
+      "statement_sha256": "08cf5489a06d08dc1105ee183a0428265f4406e97335ef9ab21f84ed8c56425a",
+      "statement": "[[],[\"forallE\",\"default\",[\"const\",[\"TauCeti\",\"ClassificationStatement\"],[[\"zero\"]]],[\"forallE\",\"default\",[\"const\",[\"Doro\",\"Imported\",\"SporadicBound\"],[]],[\"const\",[\"Doro\",\"FiniteDoro\"],[]]]]]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bytes": 2794582069,
+      "init_reference_sha256": "c8c338ce27feb33493d5875c81db166175eaa4689a27cca4e94912a05a62f004",
+      "doro_digest": "6376324efbc57cdcd5a58f6dfa9db3872df5f4c7c355cc7fdb33dd99bcd8c8c9",
+      "doro_source_sha256": "caf3c4ab51ed330d3f632694e535b87a42b5a5e246e4d9d3325c7047f34fc40b",
+      "doro_reference_sha256": "9181c5635d8aa62fc804a98e2b88e6a7e0fa3b991d3c2a9c0791f866319538c6",
+      "statement_verified": true
+    },
+    "expansion": {
+      "positive_control": true,
+      "rejected_corruptions": 11,
+      "original_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+      "factored_sha256": "4eb3ab33b961f847f47ec299d0f45519832e2a3d6f685016ff9b2bf5a7834d7b",
+      "unchanged_prefix_bytes": 2687161002,
+      "compared_suffix_records": 1532464,
+      "expanded_aliases": 98,
+      "original_cuts": [
+        47439510,
+        47447702,
+        47455894,
+        47464086,
+        47472278,
+        47480470,
+        47488662,
+        47496854,
+        47505046,
+        47513238,
+        47521430,
+        47529622,
+        47537814,
+        47546006,
+        47554198,
+        47562390,
+        47570582,
+        47578774,
+        47586966,
+        47595158,
+        47603350,
+        47611542,
+        47619734,
+        47627926,
+        47636118,
+        47644310,
+        47652502,
+        47660694,
+        47668886,
+        47677078,
+        47685270,
+        47693462,
+        47701654,
+        47709846,
+        47718038,
+        47726230,
+        47734422,
+        47742614,
+        47750806,
+        47758998,
+        47767190,
+        47775382,
+        47783574,
+        47791766,
+        47799958,
+        47808150,
+        47816342,
+        47824534,
+        47832726,
+        47840918,
+        47849110,
+        47857302,
+        47865494,
+        47873686,
+        47881878,
+        47890070,
+        47898262,
+        47906454,
+        47914646,
+        47922838,
+        47931030,
+        48456212,
+        48464404,
+        48472596,
+        48480788,
+        48488980,
+        48497172,
+        48505364,
+        48513556,
+        48521748,
+        48529940,
+        48538132,
+        48546324,
+        48554516,
+        48562708,
+        48570900,
+        48579092,
+        48587284,
+        48595476,
+        48603668,
+        48611860,
+        48620052,
+        48628244,
+        48636436,
+        48644628,
+        48652820,
+        48667230,
+        48675422,
+        48683614,
+        48691806,
+        48699998,
+        48708190,
+        48720758,
+        48728950,
+        48737142,
+        48745334,
+        48753526,
+        48761718
+      ],
+      "structural_equality": true
+    },
+    "status": {
+      "started": "2026-12-11T20:43:50-05:00",
+      "checker": "con-ron",
+      "checker_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+      "options": [
+        "--verified",
+        "--jobs=6",
+        "--progress=1000"
+      ],
+      "sha256": "4eb3ab33b961f847f47ec299d0f45519832e2a3d6f685016ff9b2bf5a7834d7b",
+      "original_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+      "target": "Doro.Imported.finiteDoro_of_catalogue",
+      "pid": 83668,
+      "ended": "2026-12-11T21:04:14-05:00",
+      "seconds": 1224.33,
+      "exit": 3,
+      "log_sha256": "664c53e17fcebf46b61dcf500feddc3cd3275f702b2b5c4e07828ab2455ea3db"
+    }
+  },
+  "step_proofs": {
+    "doro_definitions": {
+      "Doro.Loop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+      "Doro.Loop.mk": "a00cd5a8c1b010a8b763d17262e37333622d1f99c22a5fe14df5f42ed43edc47",
+      "Doro.Loop.toMul": "852d731de82cc546b65a63c0e2ded860e245da9ddfa6a2ed14e6a9a35932db9e",
+      "Doro.MoufangLoop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+      "Doro.MoufangLoop.mk": "c45f0545807b819cc234057cdb06b8e353fc883087d026d9face983011df2a74",
+      "Doro.MoufangLoop.toLoop": "e2690b640766aec96c6e2611e848c74197a10c7c10f823b1659283288c5bf7cc",
+      "Doro.nucleus": "34e9927a56c3c984d1e37b2cc085a39db5e1ba7a39784ec85230673e2460b474",
+      "Doro.Loop.toOne": "7014a25c76c1851a067db35b553f743eac11597cd959737256c9c4a9d8e20b44",
+      "Doro.commutant": "30f23c9c9c1cffa875b4bcaa24a4cd45eb5156ede46aa768677fbca25492f831",
+      "Doro.FiniteDoro": "0f34e26d74dff73d427519ceccb60cb955c5a8d9126191e1ad10f758f46e5c1f"
+    },
+    "format": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "version": "4.36.0"
+      }
+    },
+    "sha256": "5f3399059e08905c14c62937ec3430b53e9c3cc32e33737b1ca9b715fd52da83",
+    "counts": {
+      "expr": 49753129,
+      "inductive": 1996,
+      "def": 53242,
+      "thm": 152908,
+      "axiom": 3,
+      "quot": 4,
+      "opaque": 2
+    },
+    "target": "Doro.Imported.finiteDoro_of_catalogue",
+    "theorem_record": {
+      "all": [
+        1408778
+      ],
+      "levelParams": [],
+      "name": 1408778,
+      "type": 49753121,
+      "value": 49753128
+    },
+    "statement_sha256": "08cf5489a06d08dc1105ee183a0428265f4406e97335ef9ab21f84ed8c56425a",
+    "statement": "[[],[\"forallE\",\"default\",[\"const\",[\"TauCeti\",\"ClassificationStatement\"],[[\"zero\"]]],[\"forallE\",\"default\",[\"const\",[\"Doro\",\"Imported\",\"SporadicBound\"],[]],[\"const\",[\"Doro\",\"FiniteDoro\"],[]]]]]",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 2838480609,
+    "init_reference_sha256": "c8c338ce27feb33493d5875c81db166175eaa4689a27cca4e94912a05a62f004",
+    "doro_digest": "6376324efbc57cdcd5a58f6dfa9db3872df5f4c7c355cc7fdb33dd99bcd8c8c9",
+    "doro_source_sha256": "caf3c4ab51ed330d3f632694e535b87a42b5a5e246e4d9d3325c7047f34fc40b",
+    "doro_reference_sha256": "9181c5635d8aa62fc804a98e2b88e6a7e0fa3b991d3c2a9c0791f866319538c6",
+    "statement_verified": true
+  },
+  "comparison": {
+    "alias_controls": {
+      "positive_control": true,
+      "rejected_corruptions": 11
+    },
+    "proof_controls": {
+      "positive_control": true,
+      "rejected_corruptions": 10
+    },
+    "original_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+    "candidate_sha256": "5f3399059e08905c14c62937ec3430b53e9c3cc32e33737b1ca9b715fd52da83",
+    "unchanged_prefix_bytes": 2687161002,
+    "compared_suffix_records": 1532464,
+    "expanded_aliases": 182,
+    "inserted_proof_expressions": 827900,
+    "proof_substitutions": [
+      {
+        "theorem": "CertificateChecks.KernelMisc.TitsText.allHR",
+        "original_name_id": 1383801,
+        "original_type": 47974304,
+        "original_value": 2661,
+        "new_name_id": 1383983,
+        "new_type": 47974399,
+        "new_value": 48482949,
+        "expressions": 508550,
+        "proof_block_sha256": "83a32bc84ac997e1de33c027f0aaa756e44b9256b5e7ad8ff569b04c960f53eb",
+        "unreferenced_nodes_except_root": 1
+      },
+      {
+        "theorem": "CertificateChecks.KernelSpor.T8775.allHR",
+        "original_name_id": 1401726,
+        "original_type": 48658630,
+        "original_value": 2661,
+        "new_name_id": 1401908,
+        "new_type": 49167328,
+        "new_value": 49379982,
+        "expressions": 212654,
+        "proof_block_sha256": "67e2e234fb2f921adee58bb5b494b6ee86ab5b8e459397c30d901c9bfa709413",
+        "unreferenced_nodes_except_root": 0
+      },
+      {
+        "theorem": "CertificateChecks.KernelSpor.T2925.allHR",
+        "original_name_id": 1401758,
+        "original_type": 48711698,
+        "original_value": 2661,
+        "new_name_id": 1401940,
+        "new_type": 49433067,
+        "new_value": 49486403,
+        "expressions": 53336,
+        "proof_block_sha256": "862f864d6b34fd1c5980f7590ecb69a2a3420ca17d57768f5d45e3e68bed3567",
+        "unreferenced_nodes_except_root": 0
+      },
+      {
+        "theorem": "CertificateChecks.KernelSpor.TMaps.allHR",
+        "original_name_id": 1401776,
+        "original_type": 48765225,
+        "original_value": 2661,
+        "new_name_id": 1401958,
+        "new_type": 49539947,
+        "new_value": 49593307,
+        "expressions": 53360,
+        "proof_block_sha256": "be39eb3058f45dc71a84d685b502c0f00cd91d4ce15e234701fa08327ea8cbd3",
+        "unreferenced_nodes_except_root": 0
+      }
+    ],
+    "inserted_axioms": 0,
+    "identical_after_alias_expansion_and_four_proof_restorations": true,
+    "kernel_acceptance_required_separately": true
+  },
+  "steps_exit": {
+    "started": "2026-12-11T21:10:25-05:00",
+    "checker": "con-ron",
+    "checker_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+    "options": [
+      "--verified",
+      "--jobs=6",
+      "--progress=1000"
+    ],
+    "sha256": "5f3399059e08905c14c62937ec3430b53e9c3cc32e33737b1ca9b715fd52da83",
+    "original_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+    "target": "Doro.Imported.finiteDoro_of_catalogue",
+    "pid": 89372,
+    "ended": "2026-12-11T21:37:14-05:00",
+    "seconds": 1608.22,
+    "exit": 3,
+    "log_sha256": "5776e9d48901370382e944ac923fe010f8b5b7f7b06fbfc18651b856ddbda245"
+  },
+  "isolated": {
+    "source_sha256": "a7cdbfc64b4fe9d8abdd2734c2a89d0b1d1566c63f7d8aa18b5d8b6e13140790",
+    "sha256": "aebea383aa8f89933ef8ce878f5c54d8a7dfe66507737f005afe7b3077c3c4ec",
+    "aliases": 182,
+    "proofs": [
+      {
+        "name": 2533,
+        "after": 519262,
+        "first": 519358,
+        "last": 1027907,
+        "count": 508550,
+        "steps": 96
+      },
+      {
+        "name": 2545,
+        "after": 729931,
+        "first": 1238630,
+        "last": 1451283,
+        "count": 212654,
+        "steps": 54
+      },
+      {
+        "name": 2556,
+        "after": 782649,
+        "first": 1504019,
+        "last": 1557354,
+        "count": 53336,
+        "steps": 18
+      },
+      {
+        "name": 2562,
+        "after": 835323,
+        "first": 1610046,
+        "last": 1663405,
+        "count": 53360,
+        "steps": 18
+      }
+    ],
+    "chains": [
+      [
+        12591,
+        518030
+      ],
+      [
+        519263,
+        729862
+      ],
+      [
+        729932,
+        782581
+      ],
+      [
+        782650,
+        835299
+      ]
+    ],
+    "bytes": 78672104,
+    "log_sha256": "5ba4163aaf970f7e131dba5ef8fa9b7d7dc4f0a1afe3a693030623c0650b153c"
+  },
+  "literal_expansion": {
+    "doro_definitions": {
+      "Doro.Loop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+      "Doro.Loop.mk": "a00cd5a8c1b010a8b763d17262e37333622d1f99c22a5fe14df5f42ed43edc47",
+      "Doro.Loop.toMul": "852d731de82cc546b65a63c0e2ded860e245da9ddfa6a2ed14e6a9a35932db9e",
+      "Doro.MoufangLoop": "9cd17ed3ac630db95af3147d777f80dd5852a5efcbcfe366c9bb3e6c6b77bd67",
+      "Doro.MoufangLoop.mk": "c45f0545807b819cc234057cdb06b8e353fc883087d026d9face983011df2a74",
+      "Doro.MoufangLoop.toLoop": "e2690b640766aec96c6e2611e848c74197a10c7c10f823b1659283288c5bf7cc",
+      "Doro.nucleus": "34e9927a56c3c984d1e37b2cc085a39db5e1ba7a39784ec85230673e2460b474",
+      "Doro.Loop.toOne": "7014a25c76c1851a067db35b553f743eac11597cd959737256c9c4a9d8e20b44",
+      "Doro.commutant": "30f23c9c9c1cffa875b4bcaa24a4cd45eb5156ede46aa768677fbca25492f831",
+      "Doro.FiniteDoro": "0f34e26d74dff73d427519ceccb60cb955c5a8d9126191e1ad10f758f46e5c1f"
+    },
+    "format": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+        "version": "4.36.0"
+      }
+    },
+    "sha256": "78d2a90096e99746ae85d7f657c87d7bae604bf5d12659ee57bcd47ff0982dcf",
+    "counts": {
+      "expr": 49753129,
+      "inductive": 1996,
+      "def": 53242,
+      "thm": 152908,
+      "axiom": 3,
+      "quot": 4,
+      "opaque": 2
+    },
+    "target": "Doro.Imported.finiteDoro_of_catalogue",
+    "theorem_record": {
+      "all": [
+        1408778
+      ],
+      "levelParams": [],
+      "name": 1408778,
+      "type": 49753121,
+      "value": 49753128
+    },
+    "statement_sha256": "08cf5489a06d08dc1105ee183a0428265f4406e97335ef9ab21f84ed8c56425a",
+    "statement": "[[],[\"forallE\",\"default\",[\"const\",[\"TauCeti\",\"ClassificationStatement\"],[[\"zero\"]]],[\"forallE\",\"default\",[\"const\",[\"Doro\",\"Imported\",\"SporadicBound\"],[]],[\"const\",[\"Doro\",\"FiniteDoro\"],[]]]]]",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 2837659357,
+    "init_reference_sha256": "c8c338ce27feb33493d5875c81db166175eaa4689a27cca4e94912a05a62f004",
+    "doro_digest": "6376324efbc57cdcd5a58f6dfa9db3872df5f4c7c355cc7fdb33dd99bcd8c8c9",
+    "doro_source_sha256": "caf3c4ab51ed330d3f632694e535b87a42b5a5e246e4d9d3325c7047f34fc40b",
+    "doro_reference_sha256": "9181c5635d8aa62fc804a98e2b88e6a7e0fa3b991d3c2a9c0791f866319538c6",
+    "statement_verified": true
+  },
+  "inverse": {
+    "literal_controls": {
+      "positive_control": true,
+      "rejected_corruptions": 7
+    },
+    "steps_sha256": "5f3399059e08905c14c62937ec3430b53e9c3cc32e33737b1ca9b715fd52da83",
+    "candidate_sha256": "78d2a90096e99746ae85d7f657c87d7bae604bf5d12659ee57bcd47ff0982dcf",
+    "unchanged_prefix_bytes": 2651261285,
+    "compared_suffix_records": 2955078,
+    "decoded_characters": 821340,
+    "expansions": [
+      {
+        "steps_expr": 46881757,
+        "expanded_expr": 47703301,
+        "list_root": 47387313,
+        "length": 505440,
+        "string_sha256": "e5c1b63217cbb093c76ed30146ba3cdde290841ab9d41b51d42601ea7c855fc6"
+      },
+      {
+        "steps_expr": 48956096,
+        "expanded_expr": 49272083,
+        "list_root": 47597966,
+        "length": 210600,
+        "string_sha256": "7496f36fabc77790c5959c0751daeb5446bb9ed358d623748ac7c628a3d3356b"
+      },
+      {
+        "steps_expr": 48956123,
+        "expanded_expr": 49272110,
+        "list_root": 47650633,
+        "length": 52650,
+        "string_sha256": "dda206110aa1e317ed461f6665d53e26b7bc1fcb5cd6c979cce44416b121830f"
+      },
+      {
+        "steps_expr": 48956159,
+        "expanded_expr": 49272146,
+        "list_root": 47703300,
+        "length": 52650,
+        "string_sha256": "a2f7db2c648875d751d441a0357d05738020b29fe8c45237e06a94965b48cfbe"
+      }
+    ],
+    "identical_after_inverse": true
+  },
+  "successful_checks": {
+    "stock-literals": {
+      "started": "2026-12-12T06:17:23-05:00",
+      "checker": "con-ron",
+      "checker_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+      "options": [
+        "--verified",
+        "--jobs=9",
+        "--progress=1000"
+      ],
+      "sha256": "78d2a90096e99746ae85d7f657c87d7bae604bf5d12659ee57bcd47ff0982dcf",
+      "original_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+      "target": "Doro.Imported.finiteDoro_of_catalogue",
+      "pid": 55563,
+      "ended": "2026-12-12T06:39:33-05:00",
+      "seconds": 1329.67,
+      "exit": 0,
+      "log_sha256": "8ba438d3217dcce1c26c3874aef5b0154d560c63332ee704efbfe0f14257257c"
+    },
+    "modified-original": {
+      "target": "Doro.Imported.finiteDoro_of_catalogue",
+      "sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+      "pin": "cb54c9a4e5f604a678b0230f96b8358b9fd73c82",
+      "options": [
+        "--verified",
+        "--jobs=7",
+        "--progress=1000"
+      ],
+      "executable_sha256": "f0f8999df00c1e38cae87d6a69dabebcbd8eafd899191396f678fbf48bfe527e",
+      "patch_sha256": "d1ec05b40b1caef8d7e144af751d81a5f00c400715e5fd2ab39024ee9626acbe",
+      "positive": {
+        "exit": 0,
+        "source_sha256": "6d2bad2e706b5c3fb2706104bf6ea292985816f755da188c61266f733ac626c7",
+        "log_sha256": "c11cfb339969e32c229260931aa581c28638b3300bea6a1b14cc393238b0c2c4",
+        "verdict": "con-ron: accepted 8 declarations (--verified)"
+      },
+      "negative": {
+        "exit": 1,
+        "source_sha256": "4db4c74a20a2a8e434803ae9c678cd5458faa4f6ad0d64a1d4ccdcdc32ca4635",
+        "log_sha256": "0cf8ed77113bd98fdaa240867d2d551c68834397830389adc89ea34c152613c9",
+        "verdict": "con-ron: rejected: type mismatch in declaration [at thm Eq.symm, fold position 9] (--verified) t=0.005s"
+      },
+      "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "start": "2026-12-11T21:06:39.749576-05:00",
+      "exit": 0,
+      "source_sha256": "43427b278aede95d682f4821cc0cf044aaf6b0df365495b84286764da10f705a",
+      "log_sha256": "eb1e45b66feb2735ef8ea066a1b9eb7bf1fbb98b3571731057f5a5ce44d4d0bb",
+      "verdict": "con-ron: accepted 207969 declarations (--verified)",
+      "checker": "con-ron high fuel (modified)",
+      "seconds": 1683.58
+    }
+  }
+}

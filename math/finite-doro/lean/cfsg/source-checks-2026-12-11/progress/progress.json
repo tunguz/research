@@ -1,0 +1,605 @@
+{
+  "started": "2026-12-12T06:39:50-05:00",
+  "as_of": "2026-12-12T06:39:55-05:00",
+  "source_tree": "b74053fde8c09f763d5537cedc5270ef8a8676b0 75e04c8a17b37db252888804008907cc90e425b3 265495",
+  "inventory": {
+    "classification": {
+      "cfsg_buildable": 225229,
+      "cfsg_closed": 2246,
+      "cfsg_required": 227475,
+      "closed": 13303,
+      "present": 13303,
+      "required": 238532
+    },
+    "intersection": {
+      "cfsg_buildable": 22744,
+      "cfsg_closed": 1984,
+      "cfsg_required": 24728,
+      "closed": 12250,
+      "present": 12250,
+      "required": 34994
+    },
+    "packages": {
+      "Cli": {
+        "buildable": 0,
+        "closed": 0,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 0,
+        "required": 0
+      },
+      "LeanSearchClient": {
+        "buildable": 0,
+        "closed": 4,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 4,
+        "required": 4
+      },
+      "Qq": {
+        "buildable": 0,
+        "closed": 14,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 14,
+        "required": 14
+      },
+      "TauCeti": {
+        "buildable": 0,
+        "closed": 1985,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 1985,
+        "required": 1985
+      },
+      "aesop": {
+        "buildable": 0,
+        "closed": 132,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 132,
+        "required": 132
+      },
+      "batteries": {
+        "buildable": 0,
+        "closed": 187,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 187,
+        "required": 187
+      },
+      "cfsg": {
+        "buildable": 225229,
+        "closed": 2246,
+        "directly_ready": 9234,
+        "maximal": 1,
+        "present": 2246,
+        "required": 227475
+      },
+      "importGraph": {
+        "buildable": 0,
+        "closed": 38,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 38,
+        "required": 38
+      },
+      "mathlib": {
+        "buildable": 0,
+        "closed": 8713,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 8713,
+        "required": 8713
+      },
+      "plausible": {
+        "buildable": 0,
+        "closed": 13,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 13,
+        "required": 13
+      },
+      "proofwidgets": {
+        "buildable": 0,
+        "closed": 16,
+        "directly_ready": 0,
+        "maximal": 0,
+        "present": 16,
+        "required": 16
+      }
+    },
+    "sporadic": {
+      "cfsg_buildable": 22744,
+      "cfsg_closed": 1984,
+      "cfsg_required": 24728,
+      "closed": 12250,
+      "present": 12250,
+      "required": 34994
+    },
+    "union": {
+      "cfsg_buildable": 225229,
+      "cfsg_closed": 2246,
+      "cfsg_required": 227475,
+      "closed": 13348,
+      "present": 13348,
+      "required": 238577
+    }
+  },
+  "coverage": {
+    "classification": {
+      "required": 238532,
+      "built": 13303,
+      "replayed": 4666,
+      "replayed_cfsg": 744
+    },
+    "sporadic": {
+      "required": 34994,
+      "built": 12250,
+      "replayed": 4540,
+      "replayed_cfsg": 618
+    },
+    "union": {
+      "required": 238577,
+      "built": 13348,
+      "replayed": 4666,
+      "replayed_cfsg": 744
+    }
+  },
+  "six_early_replays": {
+    "logs/e6-replay.tsv": {
+      "summary": {
+        "modules": 152,
+        "declarations": 7647,
+        "theorems": 1448,
+        "axiom_declarations": 0,
+        "unsafe_or_partial": 175,
+        "duplicate_theorems": 0
+      },
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "by_package": {
+        "batteries": 19,
+        "cfsg": 3,
+        "importGraph": 38,
+        "mathlib": 78,
+        "Qq": 14
+      },
+      "trusted_module_counts": [
+        "Init=668",
+        "Lake=5",
+        "Lean=548",
+        "Std=121"
+      ],
+      "theorem_audits": [
+        [
+          "CFSG.Assembly.E6FourCentChk.tableOK_spec",
+          "2517",
+          "#[Quot.sound, Classical.choice, propext]"
+        ]
+      ],
+      "log_sha256": "c52a85c661b6346f90b95be264252a2676b0d46388137ccc67e56850a85aaaf8",
+      "completed": "2026-12-11T19:53:16-05:00"
+    },
+    "logs/tau-replay.tsv": {
+      "summary": {
+        "modules": 2159,
+        "declarations": 194189,
+        "theorems": 140284,
+        "axiom_declarations": 0,
+        "unsafe_or_partial": 1080,
+        "duplicate_theorems": 122
+      },
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "by_package": {
+        "batteries": 75,
+        "aesop": 132,
+        "importGraph": 38,
+        "LeanSearchClient": 4,
+        "mathlib": 1757,
+        "proofwidgets": 13,
+        "Qq": 14,
+        "plausible": 13,
+        "TauCeti": 113
+      },
+      "trusted_module_counts": [
+        "Init=668",
+        "Lake=5",
+        "Lean=777",
+        "Std=215"
+      ],
+      "theorem_audits": [
+        [
+          "TauCeti.frobeniusFixedSubring_inf",
+          "7780",
+          "#[Quot.sound, Classical.choice, propext]"
+        ]
+      ],
+      "log_sha256": "91317f85450618f1a02c7d304ecddf02acbc7b695ed22a00e945055754c19339",
+      "completed": "2026-12-11T20:08:50-05:00"
+    },
+    "logs/sporadic-replay.tsv": {
+      "summary": {
+        "modules": 2086,
+        "declarations": 172532,
+        "theorems": 124443,
+        "axiom_declarations": 0,
+        "unsafe_or_partial": 1067,
+        "duplicate_theorems": 118
+      },
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "by_package": {
+        "batteries": 75,
+        "aesop": 132,
+        "importGraph": 38,
+        "LeanSearchClient": 4,
+        "mathlib": 1713,
+        "Qq": 14,
+        "proofwidgets": 13,
+        "plausible": 13,
+        "cfsg": 84
+      },
+      "trusted_module_counts": [
+        "Init=668",
+        "Lake=5",
+        "Lean=777",
+        "Std=215"
+      ],
+      "theorem_audits": [
+        [
+          "CFSG.HardMathSupport.Timmesfeld.SporadicBalance.PcSylow.exists_conj_into_range",
+          "13437",
+          "#[Quot.sound, Classical.choice, propext]"
+        ],
+        [
+          "CFSG.HardMathSupport.Timmesfeld.LinearRank.card_twisted_le",
+          "15392",
+          "#[Quot.sound, Classical.choice, propext]"
+        ]
+      ],
+      "log_sha256": "de6bab5bceb526e73c5c01bcaeaf2ec5f49e6d20b9467fc174e839487e921b9b",
+      "completed": "2026-12-11T20:14:16-05:00"
+    },
+    "logs/baby-replay.tsv": {
+      "summary": {
+        "modules": 158,
+        "declarations": 106466,
+        "theorems": 2025,
+        "axiom_declarations": 0,
+        "unsafe_or_partial": 22,
+        "duplicate_theorems": 0
+      },
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "by_package": {
+        "cfsg": 158
+      },
+      "trusted_module_counts": [
+        "Init=668",
+        "Lean=1252",
+        "Std=499"
+      ],
+      "theorem_audits": [
+        [
+          "CFSG.KBRoute.CJHe0.top",
+          "380",
+          "#[propext]"
+        ]
+      ],
+      "log_sha256": "154d0ad87e8aa7d31f90275184c0e6e04ab2ff1e0d6a8f46f59f3b6309d2daa4",
+      "completed": "2026-12-11T20:14:41-05:00"
+    },
+    "snapshot1/replay.tsv": {
+      "summary": {
+        "modules": 4068,
+        "declarations": 601364,
+        "theorems": 241949,
+        "axiom_declarations": 0,
+        "unsafe_or_partial": 1816,
+        "duplicate_theorems": 233
+      },
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "by_package": {
+        "batteries": 187,
+        "aesop": 132,
+        "cfsg": 444,
+        "importGraph": 38,
+        "LeanSearchClient": 4,
+        "Qq": 14,
+        "mathlib": 3223,
+        "proofwidgets": 13,
+        "plausible": 13
+      },
+      "trusted_module_counts": [
+        "Init=668",
+        "Lake=5",
+        "Lean=1252",
+        "Std=499"
+      ],
+      "theorem_audits": [],
+      "log_sha256": "893422ec9851af4ec9871680954c1345955ca7ee586e85361a39283a1fa674ef",
+      "completed": "2026-12-11T20:11:41-05:00"
+    },
+    "logs/early-replay.tsv": {
+      "summary": {
+        "modules": 220,
+        "declarations": 409605,
+        "theorems": 171985,
+        "axiom_declarations": 0,
+        "unsafe_or_partial": 16,
+        "duplicate_theorems": 0
+      },
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "by_package": {
+        "cfsg": 220
+      },
+      "trusted_module_counts": [
+        "Init=668",
+        "Lean=1252",
+        "Std=499"
+      ],
+      "theorem_audits": [],
+      "log_sha256": "521fb1c5242784bbb60982abe4faa8929dde2e750baba0fb0594a2aa683b06f2",
+      "completed": "2026-12-11T20:35:51-05:00"
+    }
+  },
+  "early_replay_union": {
+    "modules": 4667,
+    "declarations": 875490,
+    "theorems": 431998,
+    "axiom_declarations": 0,
+    "unsafe_or_partial": 1824
+  },
+  "change_since_first_five": {
+    "modules": 85,
+    "declarations": 169978,
+    "theorems": 169978,
+    "axiom_declarations": 0,
+    "unsafe_or_partial": 0
+  },
+  "outside_graph": [
+    "Certificates.Data.CFSGNative"
+  ],
+  "initial_targets_sha256": "ed12022a66d7f50731203e880c576278c48f195fe7c9360643c6c0ec20b23180",
+  "combined_targets_sha256": "e18fae4731d567ee5cf90b23386acb865a49c8a685f78f5c7d645c217172087f",
+  "standalone_conditional": {
+    "summary": {
+      "modules": 118,
+      "declarations": 4629,
+      "theorems": 3946,
+      "axiom_declarations": 0,
+      "unsafe_or_partial": 2,
+      "duplicate_theorems": 12
+    },
+    "completed": "2026-12-11T20:36:23-05:00",
+    "full_log_sha256": "9b7e9a1bfe85fdd4b9e138b7cb1500bd5337739bf31a3ce48a66765f7debe99a",
+    "trusted_imports": {
+      "Aesop": 132,
+      "Batteries": 187,
+      "ImportGraph": 38,
+      "Init": 668,
+      "Lake": 6,
+      "Lean": 835,
+      "LeanSearchClient": 4,
+      "Mathlib": 8713,
+      "Plausible": 13,
+      "ProofWidgets": 16,
+      "Qq": 14,
+      "Std": 499
+    },
+    "theorem_audits": [
+      [
+        "Doro.finiteDoro_of_Q0",
+        "36787",
+        "#[Quot.sound, Classical.choice, propext]"
+      ],
+      [
+        "Doro.finiteDoro_of_cfsg",
+        "49875",
+        "#[Quot.sound, Classical.choice, propext]"
+      ]
+    ],
+    "sources_match_workspace": true
+  },
+  "driver_status": {
+    "running": true,
+    "last_event": "2026-12-12T06:27:59-0500 Running lake --no-cache build +CFSG.LieType.Chevalley.C2E6StdMatrixData:olean ... build-000.log",
+    "recorded_stages": [
+      "TauCeti-core",
+      "TauCeti-spin",
+      "support"
+    ],
+    "final_record_exists": false
+  },
+  "support_checkpoint": {
+    "summary": {
+      "modules": 9117,
+      "declarations": 612988,
+      "theorems": 465961,
+      "axiom_declarations": 0,
+      "unsafe_or_partial": 1948,
+      "duplicate_theorems": 835
+    },
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "by_package": {
+      "batteries": 187,
+      "aesop": 132,
+      "importGraph": 38,
+      "LeanSearchClient": 4,
+      "mathlib": 8713,
+      "Qq": 14,
+      "proofwidgets": 16,
+      "plausible": 13
+    },
+    "trusted_module_counts": [
+      "Init=668",
+      "Lake=6",
+      "Lean=835",
+      "Std=499"
+    ],
+    "theorem_audits": [],
+    "log_sha256": "41846567e8891c523dc13f4d9e6087a556e73372bf64002d8e04dba47fd368f7",
+    "chain": "3e4f054101f745973fc2118e3826fb2971883d1dba17fbfa505b1c55a8a2886c",
+    "completed": "2026-12-11T21:09:54-05:00"
+  },
+  "including_support": {
+    "totals": {
+      "modules": 9975,
+      "declarations": 1179421,
+      "theorems": 674868,
+      "axiom_declarations": 0,
+      "unsafe_or_partial": 2200
+    },
+    "coverage": {
+      "classification": 9974,
+      "sporadic": 9848,
+      "union": 9974
+    }
+  },
+  "scheduled": {
+    "checkpoints": {
+      "support": {
+        "summary": {
+          "modules": 9117,
+          "declarations": 612988,
+          "theorems": 465961,
+          "axiom_declarations": 0,
+          "unsafe_or_partial": 1948,
+          "duplicate_theorems": 835
+        },
+        "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "by_package": {
+          "batteries": 187,
+          "aesop": 132,
+          "importGraph": 38,
+          "LeanSearchClient": 4,
+          "mathlib": 8713,
+          "Qq": 14,
+          "proofwidgets": 16,
+          "plausible": 13
+        },
+        "trusted_module_counts": [
+          "Init=668",
+          "Lake=6",
+          "Lean=835",
+          "Std=499"
+        ],
+        "theorem_audits": [],
+        "log_sha256": "41846567e8891c523dc13f4d9e6087a556e73372bf64002d8e04dba47fd368f7",
+        "chain": "3e4f054101f745973fc2118e3826fb2971883d1dba17fbfa505b1c55a8a2886c",
+        "objects": "d035644ac518c1b747765ee5d4a11fbba78c04645dde0dcec90208f581c2513c",
+        "public_interfaces": false,
+        "completed": "2026-12-11T21:09:54-05:00"
+      },
+      "TauCeti-core": {
+        "summary": {
+          "modules": 1983,
+          "declarations": 55107,
+          "theorems": 47897,
+          "axiom_declarations": 0,
+          "unsafe_or_partial": 36,
+          "duplicate_theorems": 160
+        },
+        "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "by_package": {
+          "TauCeti": 1983
+        },
+        "trusted_module_counts": [
+          "Aesop=132",
+          "Batteries=76",
+          "ImportGraph=38",
+          "Init=668",
+          "Lake=5",
+          "Lean=833",
+          "LeanSearchClient=4",
+          "Mathlib=4560",
+          "Plausible=13",
+          "ProofWidgets=13",
+          "Qq=14",
+          "Std=215"
+        ],
+        "theorem_audits": [],
+        "log_sha256": "9fe1d2e9dbaaac83062335dde00840396450e713ec406d1d256b1f1d9bba1f60",
+        "chain": "ba12fec55e7e917b33b7c3a4d91bedc08da38f53f0cb37eb98f750ee4aba8b71",
+        "objects": "ce5a427b043f199a2d26b538e1f0edf0795120e6e683513611e7023401f6c5a8",
+        "public_interfaces": false,
+        "completed": "2026-12-12T06:27:48-05:00"
+      },
+      "TauCeti-spin": {
+        "summary": {
+          "modules": 2,
+          "declarations": 30,
+          "theorems": 26,
+          "axiom_declarations": 0,
+          "unsafe_or_partial": 0,
+          "duplicate_theorems": 0
+        },
+        "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "by_package": {
+          "TauCeti": 2
+        },
+        "trusted_module_counts": [
+          "Aesop=113",
+          "Batteries=65",
+          "ImportGraph=32",
+          "Init=664",
+          "Lake=3",
+          "Lean=569",
+          "LeanSearchClient=4",
+          "Mathlib=3446",
+          "Plausible=12",
+          "ProofWidgets=13",
+          "Qq=14",
+          "Std=128",
+          "TauCeti=763"
+        ],
+        "theorem_audits": [],
+        "log_sha256": "0266a90fc41709a46bc19c9bd386026125e5cead12905e4352291fdf73912472",
+        "chain": "045565a338e1bee08bca910107a1a3a23efba6159740bf2439717a727f31dd6d",
+        "objects": "af3d1ad732a578fe40626a01e835d772a769e9250e697a223b166713bba26fe0",
+        "public_interfaces": true,
+        "completed": "2026-12-12T06:27:59-05:00"
+      }
+    },
+    "planned": 100,
+    "objects_rehashed": true,
+    "totals": {
+      "modules": 11102,
+      "declarations": 668125,
+      "theorems": 513884,
+      "axiom_declarations": 0,
+      "unsafe_or_partial": 1984
+    }
+  },
+  "combined": {
+    "required_replayed": {
+      "modules": 11846,
+      "declarations": 1231890,
+      "theorems": 720323,
+      "axiom_declarations": 0,
+      "unsafe_or_partial": 2234
+    },
+    "including_extras": {
+      "modules": 11847,
+      "declarations": 1231890,
+      "theorems": 720323,
+      "axiom_declarations": 0,
+      "unsafe_or_partial": 2234
+    },
+    "required_by_package": {
+      "mathlib": 8713,
+      "TauCeti": 1985,
+      "cfsg": 744,
+      "aesop": 132,
+      "batteries": 187,
+      "importGraph": 38,
+      "proofwidgets": 16,
+      "Qq": 14,
+      "plausible": 13,
+      "LeanSearchClient": 4
+    },
+    "coverage": {
+      "classification": 11801,
+      "sporadic": 10884,
+      "union": 11846
+    }
+  }
+}
