@@ -684,3 +684,31 @@ In the maximally entangled projective 5×8 model, some shared Alice–Bob ray mu
 For a four-input party, two answers on different inputs must together forbid opposite answers spanning three dimensions. No ray can repeat across inputs. This uses an [integer purity bound and a plane argument](round60/four/PROOF.md), valid for any finite answer counts and any state. In particular the [five-answer theorem](round52/count/PROOF.md) forces some input at 4×4 to have at most four directions after rank-one refinement and merging. The unrestricted interval remains **16 to 45**. [Report](round60/README.md) · [Verifier](round60/verify_all.sh)
 
 The [Round 60 addendum](round60/stronger/PROOF.md) bounds the reduced purity of any four-input candidate by $\operatorname{tr}G^2<0.339209$. The [unfinished 5×8 search](review/progress60/unfinished/README.md) is archived separately and supplies no new bound.
+
+## Round 61 · Both players at unrestricted 4×4
+
+Every original nonzero effect must have rank one. The [positive-weight argument](round61/slots/FILTER.md) forces at least two hits per answer. [Forced replies](round61/slots/PROOF.md) form a matching. On each side, words that need all four positions to block have independent marginal probability above 8.6% and sum of products of physical effect traces above five. At least six such words must fit inside a selection of three answers per input. [Probability certificates](round61/selection/PROOF.md) · [Joint state formulation and control](round61/joint/PROOF.md)
+
+With three ternary inputs on each side, at least two directed forced replies must point into ternary inputs. If one side has at least four directions per input and the other at least five, two different inputs on the latter side must receive forced replies. [Ternary exclusion](round61/ternary/PROOF.md) · [Unequal-size exclusions](round61/count/PROOF.md) · [Report](round61/README.md) · [Exact replay](round61/verify_all.sh)
+
+The unrestricted 4×4 case remains open, including four four-outcome measurements on each side. The interval remains **16 to 45**.
+
+## Round 62 · Four four-outcome measurements on each side
+
+A four-input player needs [at least seven independent rank-one projectors](round62/geometry/MOMENT.md) after refinement. This excludes effects that are all real in one common basis on that side, for any two-qutrit state and arbitrary finite complex measurements on the other side. At 4×4 the fifth singular value of the joint probability table normalized by the square roots of the marginals must exceed $1/36$.
+
+With four distinct directions at every input, each side requires a [nonreal trace of three projectors from two inputs](round62/geometry/PAIRS.md). If all 32 effect traces lie in $[0.742,0.758]$, a [deterministic response exists](round62/coupled/BALANCED.md), even for complex measurements. At least [two distinct pairs of answers must have disjoint compatible replies](round62/coupled/PROOF.md), giving orthogonal conditional rays. There must be [at least 45 zero probabilities out of 256, or 57 without forced replies](round62/count/PROOF.md). [Two-input restrictions](round62/gram/PROOF.md) bound the distribution of the zeros and force some measurement per side to have all four traces above $9/4003$.
+
+The unrestricted 4×4 case remains open, including complex four-outcome measurements with unequal weights. The interval remains **16 to 45**. [Report](round62/README.md) · [Exact replay](round62/verify_all.sh)
+
+## Round 63 · Complex cancellation at four outcomes
+
+For four distinct directions per input on both sides at 4×4, [at least eight blocks](round63/real/PROOF.md) retain nonreal amplitude ratios under every simultaneous choice of answer phases. Without forced replies at least eleven do, and [at least seven blocks](round63/moment/PROOF.md) have double hits. With all traces below one, even independent block rephasing leaves eleven complex blocks. If every input instead has a unit effect, at least four [one-way replies](round63/phase/PROOF.md) from nonunit effects are required. The [two-plane exclusion](round63/local/PROOF.md) applies to arbitrary finite numbers of inputs and answers.
+
+The [joint model](round63/joint/PROOF.md) imposes positive weights, rank three and all complex Gram equalities on one 16×16 table. Two partial supports fail exact phase cancellation. The unrestricted solver run returned `unknown`. The interval remains **16 to 45**. [Report](round63/README.md) · [Exact replay](round63/verify_all.sh)
+
+## Round 64 · Double hits across overlapping blocks
+
+The [integer ratio test](round64/ratios/PROOF.md) propagates complex phase and magnitude equations on partial supports. With four inputs and four directions per input on both sides, in the absence of forced replies at least [12 of 16 blocks](round64/strips/PROOF.md) must retain nonreal amplitude ratios in any simultaneous choice of phases. The same proof limits one input against two to 12 zeros. Any two inputs against two have [at most 21 zeros out of 64](round64/overlap/PROOF.md). Independently rephased real measurements in Schmidt coordinates also face a stronger [coordinate restriction](round64/geometry/PROOF.md).
+
+When every measurement contains a unit effect, [509 of 514 remaining arrow profiles](round64/unit/PROOF.md) are excluded. The other five require at least two disjoint input pairs with plane-to-axis replies in both directions. Their realizability is unknown. The unrestricted interval remains **16 to 45**. [Report](round64/README.md) · [Exact replay](round64/verify_all.sh)
