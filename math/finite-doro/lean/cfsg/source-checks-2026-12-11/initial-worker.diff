@@ -1,0 +1,32 @@
+--- SourceReplay.lean
++++ SourceReplay.lean
+@@ -187,7 +187,6 @@
+     let mut skipped := 0
+     let mut thms := 0
+     let mut duplicates := 0
+-    let mut erased : Array Name := #[]
+     let mut axs := 0
+     for n in data.constNames, ci in data.constants do
+       unless n == ci.name && !cs.contains n do
+@@ -199,19 +198,10 @@
+         thms := thms + 1
+         -- The stock replay routine accepts duplicate generated theorems by
+         -- signature. Check their bodies as well, under fresh names below.
+-        if let some old := kernel.find? n then
+-          duplicates := duplicates + 1
+-          -- In public interfaces the kernel sees an exported theorem as an
+-          -- axiom. An independently generated theorem may have the same
+-          -- name. Retain the interface only for an identical signature,
+-          -- and check the target body under a fresh name below.
+-          if interfaces?.isSome && old.isAxiom then
+-            unless old.type == ci.type && old.levelParams == ci.levelParams do
+-              throw <| IO.userError s!"incompatible interface for duplicate {n} in {mod}"
+-            erased := erased.push n
++        if (kernel.find? n).isSome then duplicates := duplicates + 1
+     try
+       let before := kernel
+-      kernel ← kernel.replay (erased.foldl (fun acc n => acc.erase n) cs)
++      kernel ← kernel.replay cs
+       if duplicates > 0 then
+         for ci in data.constants do
+           if let .thmInfo th := ci then

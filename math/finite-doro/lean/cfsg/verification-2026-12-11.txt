@@ -1,0 +1,77 @@
+Finite Doro   |   11 December 2026   |   Selected verification output
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib  fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+TauCeti  d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+cfsg  b74053fde8c09f763d5537cedc5270ef8a8676b0
+Cache revision  b78a4e29973b8eaa19bd9f951f597338d80ff356
+
+SHA-256 digests
+3d9b94948a91d4e99531163b10025b753484a8d7e7781b2d757a5cc06646b67c  .lake/verification/modules.jsonl
+c9f9ae4367780cbc0a180e2f0714c087e177db50e69f9751226c5e1511425d07  scripts/upstream-index.txt
+87e7dcd496d690e7d86e609e3876a093be8add8f6037bc3a4c79734a86947b4b  scripts/upstream-tau.txt
+caf3c4ab51ed330d3f632694e535b87a42b5a5e246e4d9d3325c7047f34fc40b  ../DoroPilot/Statement.lean
+bdc3f07ea52447daf2e022523c5c8ebadf49cdd1a9d8ca9559df0538801e2dda  DoroIntegration.lean
+adc889e2067f027667262294a844ccf672a23d8d5c81a7685529b2ea30c01cfc  scripts/Full.lean
+774755cfe8dff0368537963ed48bb9c656411002fe6310d672df2d11b3e11d0c  scripts/CheckFull.lean
+b10e1433adc65fb77d6fda582db2c561dd2e0575b8dc3d53ad5b1fb7081d4e78  scripts/CheckCached.lean
+494d1082a9141d57d3c368c531f7a8986977c3cd6fa6694dc8aae9e7a8f76ff6  scripts/ElabFull.lean
+
+./scripts/verify-full.sh   |   build, kernel check and original final source
+
+Build completed successfully (30070 jobs).
+Signatures and 114 axiom checks passed.
+Build completed successfully (10885 jobs).
+Loading DoroIntegration
+Loading the two CFSG roots and their dependencies
+Building the kernel environment
+Loaded 68797 modules
+  CFSG modules: 46333
+  Certificates modules: 9441
+  TauCeti modules: 1272
+Doro.Imported.finiteDoro_of_catalogue depends on #[propext, Classical.choice, Quot.sound]
+Doro.FiniteDoro depends on #[]
+CFSG.HardMathSupport.Timmesfeld.Proving.sporadicOuterLeTwo_holds depends on #[propext, Classical.choice, Quot.sound]
+Doro.Checked.sporadic depends on #[propext, Classical.choice, Quot.sound]
+CFSG.classification_finite_simple_groups depends on #[propext, Classical.choice, Quot.sound]
+Doro.Checked.classification depends on #[propext, Classical.choice, Quot.sound]
+Doro.Imported.finiteDoro_of_full_cfsg depends on #[propext, Classical.choice, Quot.sound]
+Kernel checked Doro.Imported.finiteDoro_of_full_cfsg : Doro.FiniteDoro
+Pinned source CFSG/HardMathSupport/Timmesfeld/Proving/SporadicOuterLeTwo.lean SHA-256 afdaaaff6d276edc46b5d11115629229da7f3995c81c5e65f20278268a4d186b
+Elaborated CFSG.HardMathSupport.Timmesfeld.Proving.SporadicOuterLeTwo
+Pinned source CFSG/Statement.lean SHA-256 19cd521207c08ee503b970b949fa7c243df00d33550e82868c67e9c527bd2fb5
+Elaborated CFSG.Statement
+Loaded 73671 modules
+'CFSG.classification_finite_simple_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'CFSG.HardMathSupport.Timmesfeld.Proving.sporadicOuterLeTwo_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+'Doro.Imported.liebeck_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Doro.Imported.hall_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Doro.Imported.q0_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Doro.Imported.finiteDoro_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked both upstream proofs and all four conclusions in Full.lean.
+
+Stock Lean   |   clean build of local modules, then Full and a fresh import
+
+[188/188] built DoroIntegration
+'CFSG.classification_finite_simple_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFSG.HardMathSupport.Timmesfeld.Proving.sporadicOuterLeTwo_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Doro.Imported.liebeck_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.Imported.hall_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.Imported.q0_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.Imported.finiteDoro_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[189/189] built Full
+'Doro.Imported.finiteDoro_of_full_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope   |   Both upstream roots rechecked and rebuilt with compiled dependencies.
+The full transitive CFSG development was not replayed from source.

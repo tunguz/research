@@ -1,0 +1,22 @@
+name = "DoroPilot"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["DoroPilot"]
+# The pilot uses Lean's traditional file format alongside module-system Mathlib.
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+# no copyright headers in this pilot
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "DoroPilot"

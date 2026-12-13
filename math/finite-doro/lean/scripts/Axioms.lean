@@ -1,0 +1,626 @@
+import DoroPilot
+
+/-! Print the axioms each formalized result depends on.  Only Lean's three standard
+axioms (`propext`, `Classical.choice`, `Quot.sound`) should appear; no `sorryAx`.
+
+In a block header, "assuming Theorem 3.4" refers to the main result of the block; some of
+the helpers printed under it do not take the hypothesis `Q0`. -/
+
+#print axioms Doro.admissible_iff
+#print axioms Doro.admissible_iff_opNorm
+#print axioms Doro.translations_commute
+#print axioms Doro.tau_cube
+#print axioms Doro.quadratic
+#print axioms Doro.commS_le
+#print axioms Doro.dphi_zero
+#print axioms Doro.doublesign_core
+#print axioms Doro.doublesign
+#print axioms Doro.coord_mem_iff
+#print axioms Doro.coord_commutator
+#print axioms Doro.coord_two
+#print axioms Doro.two_support_core
+#print axioms Doro.commuting_map_is_translation
+-- Lemma 4.5 (core transfer)
+#print axioms Doro.coretransfer
+#print axioms Doro.commS_commS
+-- Lemma 4.4 (three frames)
+#print axioms Doro.exists_threePower_transl
+#print axioms Doro.threeframes
+-- Lemma 2.2 (sections) and passage to quotients
+#print axioms Doro.section_admissible
+#print axioms Doro.admissible_comap_iff
+-- Lemma 4.1 (simple mark), assuming Theorem 3.4 as the hypothesis `Q0`
+#print axioms Doro.simplemark
+-- Clifford-theory infrastructure
+#print axioms Doro.twist_isotypic
+#print axioms Doro.exists_fixed_of_pow
+-- Lemma 4.3 (two heads), assuming Theorem 3.4 as the hypothesis `Q0`
+#print axioms Doro.twoheads
+#print axioms Doro.twoheads_core
+#print axioms Doro.bmap_add
+#print axioms Doro.bmap_span
+#print axioms Doro.norm3_tau_of_mem
+-- Theorem 4.6 (survival), assuming Theorem 3.4 as the hypothesis `Q0`
+#print axioms Doro.survival
+#print axioms Doro.survival_cyclic
+#print axioms Doro.survival_step
+#print axioms Doro.survival_sub
+#print axioms Doro.admissible_tauFrame
+#print axioms Doro.le_commS_tauFrame
+-- Theorem 4.7 (first layer), assuming Theorem 3.4 as the hypothesis `Q0`
+#print axioms Doro.firstlayer_kernel
+#print axioms Doro.firstlayer_orbit
+#print axioms Doro.orbit_three
+#print axioms Doro.SimpleSQ.pass
+#print axioms Doro.kerSQ_all_of_transl
+#print axioms Doro.firstlayer_kernel_nogen
+-- Lemma 2.1, last assertion (S-conjugates of m)
+#print axioms Doro.quadratic_conj
+#print axioms Doro.conj_of_fixed
+#print axioms Doro.act_rc_sub
+#print axioms Doro.coe_closure_eq_S3elts
+-- Lemma 2.2, quotients through which the action factors, and normal sections
+#print axioms Doro.admissible_of_comap_eq
+#print axioms Doro.section_admissible_quot
+#print axioms Doro.isMulCommutative_map_mk'
+#print axioms Doro.RightRep.comap_descend
+#print axioms Doro.admissible_descend
+#print axioms Doro.section_admissible_descend
+#print axioms Doro.section_admissible_quot_descend
+-- Section 2 facts on `[G,S]`, `P_G(V)` and admissibility
+#print axioms Doro.commS_normal
+#print axioms Doro.commS_eq_closure_pair
+#print axioms Doro.commS_eq_closure_transl3
+#print axioms Doro.commS_stable
+#print axioms Doro.posCore_greatest
+#print axioms Doro.tr_conj_σ
+#print axioms Doro.map_tr
+#print axioms Doro.exists_fixed_of_threeGroup
+#print axioms Doro.admissible_sub
+#print axioms Doro.admissible_quot
+#print axioms Doro.admissible_mono
+#print axioms Doro.commS_subgroupOf_normal
+#print axioms Doro.posCoreAddSubgroup
+#print axioms Doro.act_rc_act
+-- Section 3, preamble (`vm = v` for `m ∈ M(G)` of order prime to three)
+#print axioms Doro.act_eq_self_of_coprime
+#print axioms Doro.act_eq_self_of_coprime_conj
+-- Lemma 3.1 (label support)
+#print axioms Doro.label_support
+#print axioms Doro.label_support_of_admissible
+#print axioms Doro.quadratic_sum
+#print axioms Doro.label_support_baseChange
+#print axioms Doro.RightRep.baseChange
+-- Lemma 3.2 (coprime normal subgroups)
+#print axioms Doro.coprime_normal
+#print axioms Doro.isSemisimpleModule_opRing
+#print axioms Doro.commS_fix_of_coprime
+#print axioms Doro.commutator_le_of_commS_le
+#print axioms Doro.commutator_fix_of_commS_fix
+#print axioms Doro.twist_eq_of_fixed
+#print axioms Doro.exists_fixed_mem
+#print axioms Doro.act_mem_sSup_diff
+#print axioms Doro.act_eq_of_mem_sSup
+#print axioms Doro.sSupIndep.le_sSup_diff
+#print axioms Doro.twistSet
+-- Section 6: the common kernel `Γ₀` of the constituents of `X`
+#print axioms Doro.constKer_normal
+#print axioms Doro.constKer_subgroupOf_normal
+#print axioms Doro.constKer_conj_ρ
+#print axioms Doro.constKer_conj_σ
+#print axioms Doro.constKer_unipotent
+#print axioms Doro.constKer_threeGroup
+#print axioms Doro.kerSQ_of_normal_threeGroup
+#print axioms Doro.constKer_kerSQ
+#print axioms Doro.constKer_kerSQ_rep
+-- Section 6: constituents inside `𝔾`-simple subquotients
+#print axioms Doro.exists_combined_container
+#print axioms Doro.kerSQ_imgSQ_iff
+#print axioms Doro.kerSQ_preSQ_iff
+#print axioms Doro.simpleSQ_imgSQ
+#print axioms Doro.simpleSQ_preSQ
+#print axioms Doro.isSemisimpleModule_of_combinedSimple
+#print axioms Doro.exists_simple_of_simpleSQ
+-- Section 6: passage to the coordinate model; only the kernel and support statements
+-- (from `orbit_coords` to `coordinate_model`) assume Theorem 3.4 as the hypothesis `Q0`
+#print axioms Doro.CoordMap.coordModel
+#print axioms Doro.dTriv_twist_ρ
+#print axioms Doro.dTriv_twist_σ
+#print axioms Doro.coordMap_isCoordMap
+#print axioms Doro.sigmaKer_eq_top
+#print axioms Doro.coordMap_range_eq_bot
+#print axioms Doro.orbit_coords
+#print axioms Doro.coordMap_eq_one_iff
+#print axioms Doro.coordMap_ker
+#print axioms Doro.coordMapRangeEquiv
+#print axioms Doro.coordMapRangeEquiv_mk
+#print axioms Doro.coordMap_ker_kerSQ
+#print axioms Doro.coordMap_ker_kerSQ_rep
+#print axioms Doro.support_le_one
+#print axioms Doro.coordinate_model
+-- Lemma 6.2 (no constituent has support of size two); `two_support` and `two_support_nogen`
+-- assume Theorem 3.4 as `Q0`, `two_support_simple` does not
+#print axioms Doro.two_support_simple
+#print axioms Doro.two_support
+#print axioms Doro.two_support_nogen
+-- Section 6: the induction on degrees; tensor products enter only through equivariant
+-- biadditive maps whose values generate (`BilinGen`); `support_step`, `support_degrees` and
+-- `constKer_kerSQ_degrees` assume Theorem 3.4 as `Q0`
+#print axioms Doro.act_sub_mem_prodSpan
+#print axioms Doro.exists_kerSQ_of_bilinGen
+#print axioms Doro.support_subset_union
+#print axioms Doro.card_support_le_two
+#print axioms Doro.DTriv.ker
+#print axioms Doro.ker_of_card_support_le_two
+#print axioms Doro.RightRep.tensor
+#print axioms Doro.bilinGen_tmul
+#print axioms Doro.bilinGen_of_tensor
+#print axioms Doro.support_step
+#print axioms Doro.support_degrees
+#print axioms Doro.constKer_kerSQ_degrees
+-- Section 6: the last lower-central factor and Theorem 1.1; `terminal_simple`,
+-- `terminal_minimal`, `tower_false` and `finiteDoro_of_tower` assume Theorem 3.4 as `Q0`,
+-- and `finiteDoro_of_tower` assumes Proposition 5.2 in the form of `Tower`
+#print axioms Doro.isCyclic_of_divisionRing
+#print axioms Doro.eq_one_of_pow_three
+#print axioms Doro.commute_of_dTriv
+#print axioms Doro.fixOn_of_commute
+#print axioms Doro.fixOn_of_support
+#print axioms Doro.terminal_simple
+#print axioms Doro.terminal_minimal
+#print axioms Doro.tower_false
+#print axioms Doro.finiteDoro_of_tower
+-- Proposition 5.2, group-theoretic part: for a finite group `G` with triality inside an
+-- ambient group generated by `G`, `ρ` and `σ`, and `t` with the inputs from the loop
+-- (`LoopInputs`), the lower central layers of `N = ⟨t^G⟩` form a `Tower`
+-- (`LoopInputs.tower`); `loopInputs_false` and `finiteDoro_of_loopInputs` assume Theorem 3.4
+-- as `Q0`, and `finiteDoro_of_loopInputs` assumes what the draft takes from the loop (`hloop`)
+#print axioms Doro.BilinGen.lift_surjective
+#print axioms Doro.BilinGen.lift_equivariant
+#print axioms Doro.BilinGen.char3
+#print axioms Doro.layerRep_mkL
+#print axioms Doro.layerRep_admissible
+#print axioms Doro.mkL_injective_of_eq_bot
+#print axioms Doro.exists_layer_ne_zero_of_ne_bot
+#print axioms Doro.commL_eq_zero_right
+#print axioms Doro.layerComm_mkL
+#print axioms Doro.bilinGen_layerComm
+#print axioms Doro.normalClosureIn_normal
+#print axioms Doro.closure_layerRep_mkL
+#print axioms Doro.char3_layer_zero
+#print axioms Doro.char3_layer
+#print axioms Doro.LoopInputs.pow_three_eq_one
+#print axioms Doro.LoopInputs.isNilpotent
+#print axioms Doro.LoopInputs.lcs_towerIndex_succ_eq_bot
+#print axioms Doro.LoopInputs.lcs_towerIndex_ne_bot
+#print axioms Doro.LoopInputs.nilpotencyClass_eq
+#print axioms Doro.LoopInputs.last_layer
+#print axioms Doro.LoopInputs.tower
+#print axioms Doro.LoopInputs.nonempty_tower
+#print axioms Doro.loopInputs_false
+#print axioms Doro.finiteDoro_of_loopInputs
+-- Proposition 5.2, loop algebra behind `center` and `fixed_σ` (no `Q0`):
+-- inverse properties, coincidence of nuclei, centralizer of `Mlt(L)`, reflection `j`,
+-- the odd-orbit block argument, and parametric transfer along injective embeddings
+#print axioms Doro.rc_eq_self_iff
+#print axioms Doro.eq_bot_of_fix_of_transitive
+#print axioms Doro.isBlock_orbit_of_norm
+#print axioms Doro.odd_card_orbit_of_odd_card
+#print axioms Doro.odd_card_orbit_of_isPGroup
+#print axioms Doro.Lperm_eq_one_iff
+#print axioms Doro.mem_inn_iff
+#print axioms Doro.mlt_isPretransitive
+#print axioms Doro.eq_bot_of_fix_one
+#print axioms Doro.eq_bot_of_fix_one_of_Lperm
+#print axioms Doro.commuting_right_is_leftTranslation
+#print axioms Doro.commuting_left_is_rightTranslation
+#print axioms Doro.commuting_map_mem_all_nuclei
+#print axioms Doro.mul_inv_cancel_left_of_ip
+#print axioms Doro.inv_mul_cancel_right_of_ip
+#print axioms Doro.inv_inv_of_ip
+#print axioms Doro.inv_mul_rev_of_ip
+#print axioms Doro.inv_mem_leftNucleus_of_ip
+#print axioms Doro.inv_mem_rightNucleus_of_ip
+#print axioms Doro.leftNucleus_subset_middleNucleus_of_ip
+#print axioms Doro.leftNucleus_subset_rightNucleus_of_ip
+#print axioms Doro.middleNucleus_subset_leftNucleus_of_ip
+#print axioms Doro.rightNucleus_subset_leftNucleus_of_ip
+#print axioms Doro.MoufangLoop.flexible
+#print axioms Doro.MoufangLoop.moufang_mirror
+#print axioms Doro.mul_loopInv
+#print axioms Doro.loopInv_mul
+#print axioms Doro.mul_loopInv_cancel_left
+#print axioms Doro.loopInv_mul_cancel_left
+#print axioms Doro.loopInv_mul_cancel_right
+#print axioms Doro.mul_loopInv_cancel_right
+#print axioms Doro.loopInv_eq_of_mul_eq_one_left
+#print axioms Doro.loopInv_mul_rev
+#print axioms Doro.mem_nucleus_of_left
+#print axioms Doro.mem_nucleus_of_middle
+#print axioms Doro.mem_nucleus_of_right
+#print axioms Doro.leftNucleus_eq_nucleus
+#print axioms Doro.middleNucleus_eq_nucleus
+#print axioms Doro.rightNucleus_eq_nucleus
+#print axioms Doro.loopInv_mem_nucleus
+#print axioms Doro.center_eq_singleton_of_nucleus
+#print axioms Doro.commuting_map_mem_center
+#print axioms Doro.eq_id_of_commutes_center
+#print axioms Doro.eq_id_of_commutes_right
+#print axioms Doro.eq_id_of_commutes_left
+#print axioms Doro.eq_id_of_commutes
+#print axioms Doro.centralizer_range_Rperm_eq_bot
+#print axioms Doro.centralizer_range_Lperm_eq_bot
+#print axioms Doro.centralizer_mlt_eq_bot_of_center
+#print axioms Doro.centralizer_mlt_eq_bot
+#print axioms Doro.eq_one_of_rc_mlt_eq_self_of_center
+#print axioms Doro.eq_one_of_rc_mlt_eq_self
+#print axioms Doro.center_mlt_eq_bot_of_center
+#print axioms Doro.center_mlt_eq_bot
+#print axioms Doro.center_of_embed
+#print axioms Doro.center_of_embed_of_nucleus
+#print axioms Doro.Lperm_eq_Rperm_iff
+#print axioms Doro.Lperm_inv
+#print axioms Doro.Rperm_inv
+#print axioms Doro.Lperm_mul_self_of_loopInv_eq
+#print axioms Doro.jperm_Lperm_jperm
+#print axioms Doro.jperm_Rperm_jperm
+#print axioms Doro.jperm_Lperm_jperm_inv
+#print axioms Doro.jperm_Rperm_jperm_inv
+#print axioms Doro.rc_Lperm_jperm
+#print axioms Doro.rc_Rperm_jperm
+#print axioms Doro.rc_Lperm_jperm_of_mem_commutant
+#print axioms Doro.rc_jperm_mem_mlt
+#print axioms Doro.jpermAut
+#print axioms Doro.jpermAut_mul_self
+#print axioms Doro.rc_eq_jperm_of_gens
+#print axioms Doro.apply_one_eq_one_of_rc_jperm_of_Lperm
+#print axioms Doro.apply_one_eq_one_of_rc_jperm
+#print axioms Doro.eq_bot_of_le_odd_card_orbit_of_rc_jperm
+#print axioms Doro.eq_bot_of_odd_card_orbit_of_rc_jperm
+#print axioms Doro.eq_bot_of_odd_card_orbit_of_Lperm_of_rc_jperm
+#print axioms Doro.eq_bot_of_odd_card_of_rc_jperm
+#print axioms Doro.eq_bot_of_isPGroup_of_rc_jperm
+#print axioms Doro.eq_bot_of_isPGroup_three_of_rc_jperm
+#print axioms Doro.eq_bot_of_le_isPGroup_of_rc_jperm
+#print axioms Doro.fixed_σ_of_embed
+-- Proposition 5.2, Glauberman's canonical triality on `Mlt(L)` (no `Q0`):
+-- `S₃` semidirect product, middle translations, `Autotopism L` with triality,
+-- left/right Moufang laws, `c³ ∈ Z(L)` and `c³ = 1`, `mltAuto L ≃* mlt L`, `canonRho`
+-- with generator uniqueness, `IsTriality`, `G = [G, S]`, and `hgen` in `Mlt(L) ⋊ S₃`
+#print axioms Doro.s3Perm_mem_S3elts
+#print axioms Doro.S3Frame.toPermHom
+#print axioms Doro.S3Frame.ofRightAut
+#print axioms Doro.s3Ext_finite
+#print axioms Doro.s3Ext_rc_inr
+#print axioms Doro.s3Ext_rc_ρ
+#print axioms Doro.s3Ext_rc_σ
+#print axioms Doro.s3Ext_ofRightAut_rc_ρ
+#print axioms Doro.s3Ext_ofRightAut_rc_σ
+#print axioms Doro.s3Ext_closure_eq_top
+#print axioms Doro.s3Ext_isTriality_of_triId
+#print axioms Doro.Mperm_one
+#print axioms Doro.Mperm_mem_mlt
+#print axioms Doro.mlt_hom_ext
+#print axioms Doro.Mperm_apply'
+#print axioms Doro.Mperm_eq_Rperm_mul_Lperm
+#print axioms Doro.Lperm_mul_Rperm_comm
+#print axioms Doro.Mperm_inv
+#print axioms Doro.rc_Mperm_jperm
+#print axioms Doro.autotopism_third_eq_one_spec
+#print axioms Doro.thirdProj_injective_of_middleNucleus
+#print axioms Doro.thirdProj_injective_iff_middleNucleus
+#print axioms Doro.autoRho
+#print axioms Doro.autoSigma
+#print axioms Doro.thirdProj_injective
+#print axioms Doro.thirdProj_injective_iff
+#print axioms Doro.autoRho_cube
+#print axioms Doro.autoSigma_sq
+#print axioms Doro.autoSigma_mul_autoRho_sq
+#print axioms Doro.MoufangLoop.moufang_left
+#print axioms Doro.MoufangLoop.moufang_right
+#print axioms Doro.autoL_mul_autoR
+#print axioms Doro.autoR_mul_autoL
+#print axioms Doro.autoRho_autoL
+#print axioms Doro.autoRho_autoR
+#print axioms Doro.autoRho_autoM_inv
+#print axioms Doro.autoSigma_autoL
+#print axioms Doro.autoSigma_autoR
+#print axioms Doro.autoSigma_autoM
+#print axioms Doro.autoSigma_eq_self_of_apply_one
+#print axioms Doro.exists_autoSigma_fixed_mul_autoL
+#print axioms Doro.auto_triId
+#print axioms Doro.auto_isTriality
+#print axioms Doro.Mperm_eq_Lperm_sq_of_mem_commutant
+#print axioms Doro.Lperm_pow_three_eq_Lperm_cube_and_mem_center
+#print axioms Doro.Lperm_pow_three_eq_Lperm_cube
+#print axioms Doro.cube_mem_center_of_mem_commutant
+#print axioms Doro.cube_mem_nucleus_of_mem_commutant
+#print axioms Doro.cube_eq_one_of_center
+#print axioms Doro.cube_left_eq_one_of_center
+#print axioms Doro.Lperm_pow_three_of_center
+#print axioms Doro.Mperm_eq_Lperm_inv_of_center
+#print axioms Doro.Lperm_pow_three_of_mem_commutant
+#print axioms Doro.cube_eq_one_of_mem_commutant
+#print axioms Doro.cube_left_eq_one_of_mem_commutant
+#print axioms Doro.Mperm_eq_Lperm_inv_of_mem_commutant
+#print axioms Doro.autoRho_mem_mltAuto
+#print axioms Doro.autoSigma_mem_mltAuto
+#print axioms Doro.map_thirdProj_mltAuto
+#print axioms Doro.mltAutoRho_cube
+#print axioms Doro.mltAutoSigma_sq
+#print axioms Doro.mltAutoSigma_mul_mltAutoRho_sq
+#print axioms Doro.mltAuto_triId
+#print axioms Doro.mltAuto_isTriality
+#print axioms Doro.mltAuto_le_commS
+#print axioms Doro.mltAuto_commS_eq
+#print axioms Doro.mltAutoEquiv
+#print axioms Doro.canonRho
+#print axioms Doro.jpermAut_Lperm_of_mem_commutant
+#print axioms Doro.mltAutoEquiv_mltAutoSigma
+#print axioms Doro.mltAutoEquiv_mltAutoRho
+#print axioms Doro.canonRho_Lperm
+#print axioms Doro.canonRho_Rperm
+#print axioms Doro.canonRho_Mperm_inv
+#print axioms Doro.canonRho_Mperm
+#print axioms Doro.eq_canonRho_of_gens
+#print axioms Doro.rc_eq_canonRho_of_gens
+#print axioms Doro.canonRho_cube
+#print axioms Doro.jpermAut_mul_canonRho_sq
+#print axioms Doro.canonRho_mul_jpermAut_sq
+#print axioms Doro.canon_triId_aut
+#print axioms Doro.canonRho_Lperm_of_mem_commutant
+#print axioms Doro.canonInl_injective
+#print axioms Doro.canonInl_range
+#print axioms Doro.canonInl_mem_canonG
+#print axioms Doro.mem_canonG_iff
+#print axioms Doro.canonInl_eq_one_iff
+#print axioms Doro.canonInl_Lperm_ne_one
+#print axioms Doro.canonG_finite
+#print axioms Doro.canonAmbient_finite
+#print axioms Doro.canon_rc_ρ
+#print axioms Doro.canon_rc_σ
+#print axioms Doro.canon_rc_Lperm_ρ
+#print axioms Doro.canon_rc_Rperm_ρ
+#print axioms Doro.canon_rc_Mperm_inv_ρ
+#print axioms Doro.canon_rc_Mperm_ρ
+#print axioms Doro.canon_rc_Lperm_σ
+#print axioms Doro.canon_rc_Rperm_σ
+#print axioms Doro.canon_rc_Mperm_σ
+#print axioms Doro.canon_rc_Lperm_ρ_of_mem_commutant
+#print axioms Doro.canon_rc_Lperm_σ_of_mem_commutant
+#print axioms Doro.canonInl_Lperm_pow_three_of_mem_commutant
+#print axioms Doro.canon_tr_Lperm_σ
+#print axioms Doro.canon_tr_Lperm_σ_rc_ρ
+#print axioms Doro.canon_tr_Lperm_σ_rc_ρ_sq
+#print axioms Doro.canon_isTriality
+#print axioms Doro.canon_le_commS
+#print axioms Doro.canon_commS_eq
+#print axioms Doro.canon_closure_eq_top
+#print axioms Doro.canon_center
+#print axioms Doro.canon_fixed_σ
+
+-- Lemma 5.1, the associator, the three-generator subloop, and containment in the 3-core
+#print axioms Doro.threeLoopAssociator_mem_center
+#print axioms Doro.loopAssociator_cube_of_commutant
+#print axioms Doro.mem_center_of_generator_tests
+#print axioms Doro.cubeStabilizer_isPGroup
+#print axioms Doro.inn_image_commutant_cube
+#print axioms Doro.isPGroup_of_three_generator_image
+#print axioms Doro.MoufangGeneration.finite_moufang_theorem
+#print axioms Doro.Lperm_loopPow
+#print axioms Doro.commute_Lperm_cube
+#print axioms Doro.CentralElement.proj_self
+#print axioms Doro.CentralElement.card_eq
+#print axioms Doro.CentralElement.translation_cube_of_associator
+#print axioms Doro.CentralElement.isPGroup_mlt_of_groupImage
+#print axioms Doro.isPGroup_threeMlt
+#print axioms Doro.card_threeGenerated
+#print axioms Doro.isPGroup_relativeMlt_of_mlt
+#print axioms Doro.conjugatePair_le_relativeMlt
+#print axioms Doro.isPGroup_conjugatePair_of_relative
+#print axioms Doro.isPGroup_normalClosure_of_conjugatePairs
+#print axioms Doro.isPGroup_normalClosure_mltLeft
+
+-- Theorem 1.1, assuming Theorem 3.4
+#print axioms Doro.finiteDoro_of_Q0
+
+-- Theorem 3.4, faithful reduction, component detection and classification inputs
+#print axioms Doro.primeCore_characteristic
+#print axioms Doro.faithfulQ0_iff_q0
+#print axioms Doro.eq_top_of_subnormal_pGroups_and_components
+#print axioms Doro.subnormal_le_primeCore
+#print axioms Doro.primeCore_le_center_fixed
+#print axioms Doro.zeroCore_of_components
+#print axioms Doro.zeroCore_of_solvable
+#print axioms Doro.subnormal_le_center_of_quasisimple
+#print axioms Doro.distinct_components_commute
+#print axioms Doro.frame_conjugates_commute
+#print axioms Doro.cube_translation_fixes_mark
+#print axioms Doro.perfect_lift_center
+#print axioms Doro.components_act_trivially
+#print axioms Doro.simpleModuloCenter_componentOrbit
+#print axioms Doro.centralQuotient_nonabelian_componentOrbit
+#print axioms Doro.simple_coprime_generates
+#print axioms Doro.Zorn.factor_into_projective_involutions
+#print axioms Doro.Zorn.paige_two_involutions
+#print axioms Doro.OrbitQuotient.commS_eq_of_moving
+#print axioms Doro.OrbitQuotient.product_translation_pow
+#print axioms Doro.OrbitQuotient.coordinate_model
+#print axioms Doro.OrbitQuotient.closure_eq_top_of_simple_model
+#print axioms Doro.OrbitQuotient.closure_eq_top_of_paige_model
+#print axioms Doro.OrbitQuotient.componentAlternative_of_models
+#print axioms Doro.OrbitQuotient.movingTrialityModels_of_classification
+#print axioms Doro.q0_of_movingTrialityModels
+#print axioms Doro.finiteDoro_of_movingTrialityModels
+#print axioms Doro.q0_of_movingOrbitClassification
+#print axioms Doro.finiteDoro_of_movingOrbitClassification
+#print axioms Doro.kernelZeroCore_of_faithfulImage
+#print axioms Doro.kernelZeroCore_of_solvableImage
+#print axioms Doro.kernelZeroCore_of_solvable
+#print axioms Doro.OrbitQuotient.movingOrbitClassification_of_simpleTriality
+#print axioms Doro.q0_of_simpleTrialityClassification
+#print axioms Doro.finiteDoro_of_simpleTrialityClassification
+
+-- Ordinary simple recognition, the nonsimple dichotomy and graph triality on the Paige loop
+#print axioms Doro.commutingAut_eq_one_of_perfect
+#print axioms Doro.false_of_splitting_perfect
+#print axioms Doro.TrialityFactors.simple_or_coordinate
+#print axioms Doro.Zorn.matrix_moufang
+#print axioms Doro.Zorn.paige_nucleus_eq_one
+#print axioms Doro.auto_translation_parameter
+#print axioms Doro.autoM_triality_product
+#print axioms Doro.D4.form_step
+#print axioms Doro.D4.closure_pinRoots
+#print axioms Doro.D4.pinned_related
+#print axioms Doro.D4.transitive_on_unit
+#print axioms Doro.D4.ker_restrictPaige
+#print axioms Doro.D4.center_eq_scalarSubgroup
+#print axioms Doro.D4.mem_center_iff_scalar
+#print axioms Doro.D4.negIdentity_eq_one_iff
+#print axioms Doro.realize_paige_graph_frame
+#print axioms Doro.D4.graphTriality_paige
+#print axioms Doro.D4.projectiveAut_ext
+#print axioms Doro.D4.graphTranslation_equiv
+#print axioms Doro.paige_of_pinned_graph
+#print axioms Doro.simpleTrialityClassification_of_liebeck
+#print axioms Doro.q0_of_liebeckRecognition
+#print axioms Doro.finiteDoro_of_liebeckRecognition
+#print axioms Doro.D4.diagonal_step
+#print axioms Doro.D4.pinWeight_cartan
+#print axioms Doro.D4.rootWeight_expansion
+#print axioms Doro.D4.diagramHom_injective
+#print axioms Doro.D4.align_graph_pair
+#print axioms Doro.D4.standardGraph
+#print axioms Doro.D4.PinnedGraph.translationMoufangLoop
+#print axioms Doro.D4.PinnedGraph.paigeIso
+#print axioms Doro.D4.PinnedGraph.paigeIso_one
+#print axioms Doro.D4.PinnedGraph.translation_mul_val
+#print axioms Doro.pinned_graph_of_recognition
+#print axioms Doro.HallTriality.cross_color_order
+#print axioms Doro.HallTriality.ambient_recognizable
+#print axioms Doro.HallTriality.standard_complement
+#print axioms Doro.HallTriality.frame_actionRange
+#print axioms Doro.splitRecognition_transport
+#print axioms Doro.liebeckRecognition_of_hall
+#print axioms Doro.q0_of_hallLiebeckRecognition
+#print axioms Doro.finiteDoro_of_hallLiebeckRecognition
+
+-- Recognition from classification and ordinary group tables
+#print axioms Doro.isPGroup_closure_of_nilpotent
+#print axioms Doro.CubicReflection.isPGroup_generated
+#print axioms Doro.reflection_closure_normal
+#print axioms Doro.isPGroup_closure_of_cubic_reflection
+#print axioms Doro.eq_one_of_cubic_reflection
+#print axioms Doro.AutomorphismTriality.exists_translation_cube_ne_one
+#print axioms Doro.AutomorphismTriality.cube_of_rotation_inner
+#print axioms Doro.AutomorphismTriality.rotation_outer
+#print axioms Doro.AutomorphismTriality.reflection_outer
+#print axioms Doro.AutomorphismTriality.cube_of_isConj
+#print axioms Doro.exists_involution_translation
+#print axioms Doro.AutomorphismTriality.moved_of_involution
+#print axioms Doro.exists_moved_involution
+#print axioms Doro.glaubermanZStar_of_isolated
+#print axioms Doro.simpleEvenOrder_of_odd_solvable
+#print axioms Doro.simpleInvolutionFusion_of_zStar
+#print axioms Doro.exists_involution_translation_of_fusion
+#print axioms Doro.exists_moved_involution_of_fusion
+#print axioms Doro.AutomorphismTriality.transport
+#print axioms Doro.AutomorphismTriality.abelian_image
+#print axioms Doro.AutomorphismTriality.rotation_commutator
+#print axioms Doro.AutomorphismTriality.rotation_mem_derived
+#print axioms Doro.AutomorphismTriality.three_dvd_outer_index
+#print axioms Doro.AutomorphismTriality.not_smallDiagonal
+#print axioms Doro.AutomorphismTriality.projective_of_moved_class
+#print axioms Doro.AutomorphismTriality.projective_of_tables
+#print axioms Doro.simpleGroupTable_of_classification
+#print axioms Doro.D4.field_pin_of_action
+#print axioms Doro.D4.toral_commute_twist
+#print axioms Doro.D4.field_commute_reflection
+#print axioms Doro.D4.field_commute_rotation
+#print axioms Doro.D4.field_commute
+#print axioms Doro.D4.OuterData.graph_field_inverts
+#print axioms Doro.D4.OuterData.normalize
+#print axioms Doro.D4.OuterData.diagonal_comm
+#print axioms Doro.D4.OuterData.diagonal_norm
+#print axioms Doro.D4.OuterData.correct_conjugator
+#print axioms Doro.LangData.conjugate
+#print axioms Doro.D4.graph_field_square
+#print axioms Doro.D4.graphFieldClasses_of_lang
+#print axioms Doro.D4.graphClassData_of_adjoint
+#print axioms Doro.D4.fixed_factorization_of_two_involutions
+#print axioms Doro.D4.graph_fixed_factorization
+#print axioms Doro.D4.align_standard_reflection
+#print axioms Doro.D4.class_cube
+#print axioms Doro.D4.field_twist_witness
+#print axioms Doro.D4.twisted_graph_involution
+#print axioms Doro.D4.graph_pair_conjugate
+
+-- The orthogonal group and the exact graph-class count
+#print axioms Doro.D4.signedSwap_formula
+#print axioms Doro.D4.signedSwap_pin
+#print axioms Doro.D4.graphReflection_lift
+#print axioms Doro.D4.projective_center_eq_bot
+#print axioms Doro.D4.atMostTwo_of_orthogonal
+#print axioms Doro.D4.elementary_det
+#print axioms Doro.D4.signedSwap_det
+#print axioms Doro.D4.elementary_signedSwap_det
+#print axioms Doro.D4.det_one_of_square_neg
+#print axioms Doro.D4.signedSwap_square_ne_neg
+#print axioms Doro.D4.rank_symmetry
+#print axioms Doro.D4.step_four_symmetries
+#print axioms Doro.D4.coset_rank_odd
+#print axioms Doro.D4.small_rank
+#print axioms Doro.D4.scaleBottom_normalize
+#print axioms Doro.D4.exists_symmetry
+#print axioms Doro.D4.IsSymmetry.same_coset
+#print axioms Doro.D4.exists_norm_in_ker
+#print axioms Doro.D4.exists_fixed_norm
+#print axioms Doro.D4.exists_unit_perp
+#print axioms Doro.D4.SymmetryWord.adjust
+#print axioms Doro.D4.orthogonalClasses_of_rank
+#print axioms Doro.D4.eichler_word
+#print axioms Doro.D4.extend_isometry
+#print axioms Doro.D4.orthogonalGeneration
+#print axioms Doro.D4.wittExtension
+#print axioms Doro.D4.wallForm_eval
+#print axioms Doro.D4.wallForm_symm
+#print axioms Doro.D4.wallForm_diag
+#print axioms Doro.D4.wallForm_nondegenerate
+#print axioms Doro.D4.wallForm_intertwine
+#print axioms Doro.D4.squareDet_iff_basis
+#print axioms Doro.D4.squareDet_augment
+#print axioms Doro.D4.wall_decomposition
+#print axioms Doro.D4.wallSpinor
+#print axioms Doro.D4.coset_squareDet
+#print axioms Doro.D4.oddFormClassification
+#print axioms Doro.D4.wallIsometry_of_forms
+#print axioms Doro.D4.orthogonalRankTable_of_forms
+#print axioms Doro.D4.orthogonalRankTable
+#print axioms Doro.D4.graph_classes
+#print axioms Doro.D4.graph_classes_exactly_two
+
+-- From the ordinary-group results to both versions of recognition and the loop theorem
+#print axioms Doro.HallTriality.action_of_recognizable
+#print axioms Doro.HallTriality.moving_of_recognizable
+#print axioms Doro.hallLiebeckRecognition_of_liebeck
+#print axioms Doro.hallLiebeckRecognition_iff_liebeck
+#print axioms Doro.AutomorphismTriality.identify_pair
+#print axioms Doro.liebeckRecognition_of_fusion
+#print axioms Doro.liebeckRecognition_of_tables
+#print axioms Doro.hallLiebeckRecognition_of_tables
+#print axioms Doro.q0_of_tables
+#print axioms Doro.finiteDoro_of_tables
+#print axioms Doro.splitD4Structure_of_lang
+#print axioms Doro.d4AutomorphismTables_of_structure
+#print axioms Doro.liebeckRecognition_of_cfsg_fusion
+#print axioms Doro.liebeckRecognition_of_cfsg
+#print axioms Doro.hallLiebeckRecognition_of_cfsg
+#print axioms Doro.q0_of_cfsg
+#print axioms Doro.finiteDoro_of_cfsg
+
+-- The rank-four split orthogonal group in the CFSG matrix convention
+#print axioms Doro.D4.orthogonalPerm_derived_eq
+#print axioms Doro.D4.statedOrthogonal_map
+#print axioms Doro.D4.statedOmega_map
+#print axioms Doro.D4.statedScalars_map
+#print axioms Doro.D4.statedProjectiveEquiv
