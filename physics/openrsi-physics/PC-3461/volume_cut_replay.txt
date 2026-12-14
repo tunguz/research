@@ -1,0 +1,122 @@
+PC-3461   Projected stationary points   13 December 2026
+Apple clang version 21.0.0 (clang-2100.4.1.1), arm64
+Proofs and commands in VOLUME_CUT.md, LARGE_X.md, SIX_STRIP.md
+and QUADRATIC_MODE.md. The calculations are outside Lean.
+
+All final grids completed. For volume_cut.py the 15 generated translation
+units matched the sources used for the interval runs byte for byte.
+Every required tile returned success. Overlapping sweeps were combined
+by key, requiring identical counts for repeated successful tiles.
+Trial steps include rejected boxes and do not count distinct solutions.
+
+Exploratory grids are excluded. In particular, a coarse band run hit
+a subdivision limit below t=3/32. The axis calculation covers this
+region. Coarse positive tiles hit work limits. The positive-split
+grid covers all three replaced boxes. The negative-split grid covers
+one bridge box, which also passed unsplit. Several broader pilots
+were retired once their required regions had independent coverage.
+No claim beyond the proved ranges depends on these pilots.
+
+Algebra, grid audit, record and generated source SHA-256 digests
+PASS affine equations, signs, fixed direction and shear
+PASS conversion at the first cut
+PASS regularized equations, directional powers and small-E cutoff
+PASS volume constraint, Taylor coefficients and conditional projection
+PASS sign tests, upper jet and small-volume cutoffs
+PASS grid margins and uniform quadratic threshold
+PASS grid coverage 17577 tiles
+PASS band {'tiles': 943, 'nodes': 2906202, 'attempts': 2799943, 'steps': 179193667, 'kept': 685752, 'drops': 671877, 'cuts': 106259} max depth 31
+PASS directions {'tiles': 726, 'nodes': 1139360, 'attempts': 1037058, 'steps': 69847387, 'kept': 205309, 'drops': 285301, 'cuts': 102302} max depth 30
+PASS positive {'tiles': 2277, 'nodes': 6077459, 'attempts': 3011704, 'steps': 93314104, 'kept': 294508, 'drops': 1147638, 'cuts': 1597722} max depth 31
+PASS scalar {'tiles': 16, 'nodes': 40534, 'attempts': 28347, 'steps': 269996, 'kept': 369, 'drops': 8784, 'cuts': 11122} max depth 30
+PASS negative {'tiles': 528, 'nodes': 849454, 'attempts': 785716, 'steps': 36825588, 'kept': 148243, 'drops': 213010, 'cuts': 63738} max depth 31
+PASS axis {'tiles': 8448, 'nodes': 741330, 'attempts': 656439, 'steps': 24546054, 'kept': 121495, 'drops': 173446, 'cuts': 79948} max depth 29
+PASS jets {'tiles': 16, 'nodes': 308936, 'attempts': 272497, 'steps': 2919325, 'kept': 5140, 'drops': 118821, 'cuts': 30515} max depth 32
+PASS positive-bridge {'tiles': 2280, 'nodes': 848836, 'attempts': 779685, 'steps': 34893970, 'kept': 198363, 'drops': 158447, 'cuts': 68748} max depth 30
+PASS negative-bridge {'tiles': 447, 'nodes': 455925, 'attempts': 353233, 'steps': 14501041, 'kept': 40996, 'drops': 84498, 'cuts': 102692} max depth 28
+PASS small-E {'tiles': 360, 'nodes': 360, 'attempts': 160, 'steps': 1247, 'kept': 0, 'drops': 160, 'cuts': 200} max depth 0
+PASS thin-scalar {'tiles': 16, 'nodes': 69226, 'attempts': 44596, 'steps': 457363, 'kept': 203, 'drops': 10731, 'cuts': 23687} max depth 29
+PASS thin-flow {'tiles': 1200, 'nodes': 158338, 'attempts': 117036, 'steps': 3800390, 'kept': 6726, 'drops': 31741, 'cuts': 41302} max depth 38
+PASS bridge-scalar {'tiles': 16, 'nodes': 12104, 'attempts': 6522, 'steps': 36656, 'kept': 72, 'drops': 1169, 'cuts': 4819} max depth 21
+PASS positive-split {'tiles': 48, 'nodes': 2147760, 'attempts': 2077704, 'steps': 71110331, 'kept': 146345, 'drops': 871903, 'cuts': 55656} max depth 30
+PASS negative-split {'tiles': 256, 'nodes': 548718, 'attempts': 509914, 'steps': 25373455, 'kept': 114610, 'drops': 121073, 'cuts': 38804} max depth 22
+Total {'tiles': 17577, 'nodes': 16304542, 'attempts': 12480554, 'steps': 557090574, 'kept': 1968131, 'drops': 3898599, 'cuts': 2327514}
+PASS missing, duplicate and corrupted record tests
+volume_cut_tiles.txt 2c2c9bbb961df2f41d6514562523da9846632898b087f69a1008336418c3a44b
+band 9457b88cd9bd8aa28906f11c8acc5a343e48b370a5c96343960d57199ac78314
+directions 9fe0358ac9fe876ff539622c08127ed3644e19dcf7e8f5655ab633e87b973741
+positive 14737fb8d88b07580fc39b77fbb67da77f825f350869fede06b7f7f98c44daf9
+scalar 09f15130c0a6b94cfc74c62d368ec4d362194633cc5e3d7ad65192796fca7154
+negative 9f9d0689dd53d119266b01ef9b0eb0383eb363dd1abf940e5794e986e3fd27e8
+axis fe56c5413e5bf775d44af7885b1fadb3cad84a48c7d5eccd27228fa9c34c0463
+jets d229f06e014f3c94f174c9ebcd25ded2a81d099ac50e268298c13cf270548475
+positive-bridge 401e5a471b57dd1c497c7f35dbe7520c09d791c93f36d96507ea9645b4ad93ec
+negative-bridge 7e412a6f3352f0bcc2825473dd2de5a77657c562f4ed6bfa7b795ea234f325cd
+small-E 01d7ee6396c970b8bd82697902234d3c3206841aa4a87556f6f5ab5734cd3c8b
+thin-scalar 04433d0c85eb86a8b7930906f1bbe2320f54b4e3bdb7d99dae102bd5c3a94446
+thin-flow fe6bed15e559626bc8fa65641d8a9334a53f613afddcfafe584803175976591b
+bridge-scalar 945d284cddd72ea7d2f80fc78f560d6d950f150ea17eb8fa21f4b544ba792daf
+positive-split 56cec51b6ed528aa331514d15fa881d55ef953c49ff1331f36e115def666a73a
+negative-split 230ad1c12a0df96b8663a2e27b308391ac60639dd97fc0218af509b743b61a3a
+
+Rebuilt volume solvers, one replay per variant matched exactly
+PASS band 0 1 121 91 626 435 29543 0 135 191 10
+PASS directions 1 1 122 88 574 465 35514 1 209 109 12
+PASS positive 2 12 3 1 2601 2537 35478 0 1238 63 14
+PASS scalar 3 1 3 4135 3162 39620 0 1160 908 28
+PASS negative 4 8 -1 1 2991 2181 39370 0 686 810 17
+PASS axis 5 3 8 1 2727 2246 35927 0 883 481 15
+PASS jets 6 1 2 1827 1377 9526 40 553 321 22
+PASS positive-bridge 7 8 4 0 1205 1157 35994 92 463 48 21
+PASS negative-bridge 8 7 0 0 2453 1641 35730 0 415 812 22
+PASS small-E 9 9 -19 0 1 1 11 0 1 0 0
+PASS thin-scalar 10 1 2 4559 3429 44663 103 1229 948 29
+PASS thin-flow 11 7 -1 1 3159 1691 35729 0 112 1468 17
+PASS bridge-scalar 12 1 0 6343 3139 19347 0 101 3071 15
+PASS positive-split 13 83 3 0 3689 3668 66140 0 1824 21 17
+PASS negative-split 14 47 3 2 1509 1006 41068 0 252 503 17
+
+Large-X companion grid
+a7ef48211cc85a2a4290aa81a0890605c6574b33e150805e5fd7a7b8a19fca64  large_x_tiles.txt
+PASS exact margins
+PASS grids and subdivisions
+Log audit only
+wide
+PASS physical flow 899 tiles 2539259 2306790 121336025 431427 606183 232469 max depth 36
+middle
+PASS physical flow 478 tiles 321992 221855 10262770 4173 56925 100137 max depth 38
+wide_cut
+PASS physical flow 64 tiles 635954 585480 29515185 122919 144616 50474 max depth 25
+middle_cut
+PASS physical flow 2 tiles 63654 45418 1504065 0 13592 18236 max depth 29
+
+Independent full run of verify_quadratic_mode.py
+PASS quadratic-mode margins
+PASS from 2^-7, 2032 cells 1522629 steps, leaves 66 55 35 19 627 340
+PASS from 2^-15, 1002 cells 999808 steps, leaves 0 0 0 0 269 272
+PASS 4772 boxes, 1642 early, Q slices radial 1033 face 8551 direct 42405 energy 9477
+PASS state domain
+PASS d 0.710 with 3717396 leaves 7434728 cells
+
+Independent full run of six_strip.py
+PASS scalar margins
+PASS canonical time gauge and central derivatives
+PASS corrected slow equations
+PASS germ comparison
+PASS post-germ moments
+PASS local moments
+PASS signed curvature
+PASS state domain
+PASS d 0.170 with 1745665 leaves 3491266 cells
+PASS polynomial
+PASS lower sign 35 cells
+PASS barrier, 4803 cells
+PASS enclosure M 8.8084, Y 6.10483, p 9.98483, E sqrt(d) 1.566
+PASS 831159 cells 89705 accepted 726849 germs
+bin 1 steps 6932396 cone 35085 exclusions 1777 depth 20
+bin 2 steps 9992354 cone 50841 exclusions 2889 depth 20
+bin 3 steps 4020977 cone 20014 exclusions 1424 depth 19
+bin 5 steps 2887321 cone 14274 exclusions 1144 depth 17
+bin 4 steps 4746572 cone 23553 exclusions 1878 depth 20
+bin 0 steps 17109051 cone 87730 exclusions 4151 depth 23
+PASS inner transversality, 231497 tangent tests, 13263 exclusions, 45688671 trial steps

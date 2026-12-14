@@ -1,12 +1,10 @@
-# Unverified draft on two simple axes at zero angular constant
+# Two simple axes at zero angular constant
 
-**Incomplete.** The finite covering in §5 has no completed replay.
-The endpoint test in an earlier numerical trial was incorrect.
-The corrected symbolic checks pass. The corrected interval run
-was stopped after the progress log reached 800 of 1063 tasks.
-None of the proposed counts or exclusions below should be used
-as an established result. The separate [interlacing proof](SIMPLE_ENDS.md)
-and [large-ratio theorem](SLOPE_ARCS.md) do not use this draft.
+**Computer-assisted proof.** The corrected symbolic tests and all
+1,063 interval tasks passed in the completed replay recorded in §7.
+The earlier numerical endpoint test was incorrect and its results
+are discarded. The claims below concern A–C and B–C. The case of
+[two C ends](DETACHED_CONNECTIVITY.md) requires a separate analysis.
 
 Consider the boundary problem of [SIMPLE_ENDS](SIMPLE_ENDS.md),
 with \(K=0,\ L>0\) inside, slopes \(1,\beta>0\) and a right
@@ -21,7 +19,7 @@ The order counts the interior zeros of \(W=G'''/G\), extended to
 the endpoints by the regular equation. At affine data count only
 regular resonances, using the order of the divided mode.
 
-**Proposed theorem.** For each integer \(n\ge0\) the complete ordered
+**Theorem.** For each integer \(n\ge0\) the complete ordered
 boundary list with \(g>0\) is as follows. Each entry gives
 **exactly one solution at every value of its parameter**.
 
@@ -51,7 +49,7 @@ sign at order one.
 Sections 1–5 give the transversality proof, including a finite
 [interval certificate](verify_simple_rays.cpp). Section 6 turns
 it into the exact list and attachment assertions. Section 7 gives
-the arithmetic and replay details. This draft is separate from the Lean theorems.
+the arithmetic and replay details. The interval and analytic arguments are outside Lean.
 
 ## 1. The shooting test
 
@@ -472,7 +470,7 @@ verified by the same propagation with vertex entrance
 disabled. The code checks the whole domain, with interval
 subdivision whenever the tests do not decide a box. The step
 limits and width or depth cutoffs are only reasons to retry
-a smaller box or fail certification. A successful replay in §7 would supply
+a smaller box or fail certification. The successful replay in §7 supplies
 the finite tests needed for radial transversality in §§1–4.
 
 ## 6. Counting and continuing the roots
@@ -647,7 +645,7 @@ from 1 through 64.
 python3 -B verify_face_identities.py
 python3 -B verify_simple_rays.py
 clang++ -std=c++20 -O3 -ffp-model=strict -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror -pthread verify_simple_rays.cpp -o /tmp/pc3461-simple
-/tmp/pc3461-simple 11
+/tmp/pc3461-simple 20
 ~~~
 
 Use assertions, IEEE binary64, nearest rounding, gradual
@@ -731,8 +729,27 @@ type, dyadic regular series and degree-13 flow proof as in
   succeed. Scheduling uses an atomic index, with each
   task writing only its own result.
 
-The interval replay is incomplete. It must finish every task and
-return a successful exit code to establish the coverage.
+On 12 December 2026 the replay above exited with status 0 on arm64
+with Apple Clang 21.0.0. The two Python checks also passed. The
+completed run visited 1,014,606 gate boxes, accepted 838 A+ exit
+boxes, and recorded 309 vertex entrances in 1,666,359,766 trial
+steps. All four pairs covered 232 sectors each.
+
+| Pair | Axis boxes visited | Propagated | Direct tangent tests |
+|---|---:|---:|---:|
+| 0 | 560,882 | 280,557 | 43,842 |
+| 1 | 662,438 | 330,700 | 48,564 |
+| 2 | 383,456 | 191,844 | 26,929 |
+| 3 | 3,556,976 | 1,773,203 | 73,038 |
+
+The checked source files had the following SHA-256 digests.
+
+~~~text
+00037f1f2841b9d29fe9f493c7cbc5f2f3a03eb63440d4cdfe43664998f3e33d  verify_simple_rays.cpp
+cf1d497c3b6946efc0f17b41dfcac74381a6ef5e319d40f9beea1b621efa73b3  verify_tail_faces.cpp
+27589d508f935f2eb8c706b3697922e792a97d231cf62f599ba3f6a82b1f046b  verify_simple_rays.py
+3a9e5c49cb6730273a1b14cea2269d474e67cfe7949ae49bb5b199f7f8038b57  verify_face_identities.py
+~~~
 
 The coverage and success tests determine acceptance. Subdivision
 counts may vary. No approximate root locations enter the proof.

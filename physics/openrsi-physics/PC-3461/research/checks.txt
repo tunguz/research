@@ -1,0 +1,54 @@
+python3 -B research/durkee_reall.py
+PASS  det(M) = [S(S-8)]^2 (S-24-40x)
+PASS  flat spectrum (3.30), simple downward zero for k>=3
+PASS  BF threshold polynomial and k=2 interval (3/7, 5/9)
+PASS  horizon Jacobi factor and equal-spin seed x = (n + 1)*(n + 6)/10 at k=n+3
+
+python3 -B research/physics_series.py
+n = 0 degree 4 coefficient 3683/1805895000 2.03943197140476052e-6
+n = 1 degree 3 coefficient -1/68318250 -1.46373772747399121e-8
+n = 2 degree 4 coefficient 8195852552/969078882167192671875 8.45736369125211292e-12
+n = 3 degree 3 coefficient -4304/2519345757003075 -1.70838003796663736e-12
+n = 4 degree 4 coefficient 33604010464/80715346149497895767806875 4.16327403239526834e-16
+n = 5 degree 3 coefficient -14848/13412465596504099125 -1.10702986659440653e-15
+
+python3 -B research/charge_audit.py
+PASS n=0 through degree 4: ODE, projection, area and both spins
+PASS n=1 through degree 3: ODE, projection, area and both spins
+PASS n=2 through degree 4: ODE, projection, area and both spins
+PASS n=3 through degree 3: ODE, projection, area and both spins
+PASS n=4 through degree 4: ODE, projection, area and both spins
+PASS n=5 through degree 3: ODE, projection, area and both spins
+
+python3 -B research/physics_transverse.py
+Trace, pure gauge, harmonic invariance and constant mode checks passed.
+No trace-free kernel for n = 0,...,48. First singular block at n=49, r=57.
+
+python3 -B research/census.py --mesh 1152 --jobs 6 --out census-replay
+Controls: 10 existing non-affine bracket centres and 6 homogeneous seeds
+Max control phase error 6.933e-09 radians
+Total lines, excluded by bounds, shots, unresolved, coarse crossings, fine crossings, accepted
+9381 381 16743252 0 33910 33912 33912
+Observed multiplicity on occupied (K,g,n) lines
+[(2, 16956)]
+Signs in increasing p order [((-1, -1), 5214), ((-1, 1), 11154), ((1, 1), 588)]
+Max absolute phase error, relative K discrepancy
+9.996009242210892e-18 1.8830687239714314e-17
+n   accepted   positive   negative   failed   observed levels
+0 3276 1037 2239 0 17
+1 4936 1671 3265 0 25
+2 5802 2104 3698 0 29
+3 6260 2306 3954 0 32
+4 6708 2548 4160 0 34
+5 6930 2664 4266 0 37
+First pass, polished, max midpoint L1 33730 33912 1.4984447683985497e-13
+Secondary test from g passed 1995 / 1995
+Secondary test from g_right passed 1955 / 1995
+Failures by order [('3', 2), ('4', 12), ('5', 26)]
+Failures by K [(0.0001, 20), (0.0003, 14), (0.001, 5), (0.002, 1)]
+All reversed shots, order discrepancies 0
+Max recovered axis discrepancy 4.101e-09
+Reverse max phase error, relative K discrepancy 1.4137124482876332e-05 0.0008700150207304765
+
+python3 -B research/census_brackets.py
+40 opposite-side pairs verified, total Taylor steps 23266

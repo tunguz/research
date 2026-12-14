@@ -1,0 +1,89 @@
+PC-3461   Projected stationary points in the compact interior   13 December 2026
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+The proof, arithmetic assumptions and commands are in COMPACT_FLOW.md,
+TRIJET.md, ALL_MODE.md and NEXT_STRIP.md.
+
+The final compact and jet covers total 5,924 tiles, 13,289,145 tree
+nodes, 6,763,328 leaves and 827,506,029 trial step checks. These totals
+include input exclusions and branches that were later subdivided.
+The totals describe the work performed. They are not solution counts.
+They omit the separate small-mode and strip replays below.
+
+The sweeps used the same strict compiler flags as middle_flow.compile_cpp.
+All included tiles completed the interval integrations or input exclusions.
+An exploratory 4z to 5z run hit its resource limit on 16 tiles.
+Only its complete 162-tile block at n = 114 to 119 enters the proof.
+The final calculation used the more flexible shear at n = 85 to 113,
+and split the region at X = 2 for n = 120 to 127. No failed tile is
+treated as an exclusion.
+
+All seven generated compact translation units were checked for equality
+after clang-format 23.1.5 against the sources used for the integrations.
+The final compact_flow driver sources were recompiled and 31 selected
+tiles rerun, including all 16 affected (j,n) pairs. For n >= 120 this
+checks the X <= 2 part. The complementary physical cover was rerun in
+full with compact_jets.py. The 228 trijet tiles were also rerun in full.
+All repeated counts matched. The six compact_flow grids have had one
+full integration each, with these selected repeats.
+
+SHA-256 of the generated sources for compact_flow.py (0 to 5)
+and compact_jets.py (6)
+0  f748fbda107434976c4e536a3800f06d80408609f69c65e80635be3037f1f328
+1  b32486e52a25f46efc9b891c780830c6f894a8b3959cfcaf2ad8c7956f62a213
+2  504d40feedfe1c326d434f1b22027864f0f8fa804402edceea35c1a0bd5eb133
+3  145e6d30ed550a11f98baa652217231a524cd43b72beb2dfffb1663dca7bdf5e
+4  f76c11b92c28db90e315d8f0541e137d4be7ddb6cdbab69fd859ca3a626362a9
+5  3b2cef35a01726a92c8788a890fc28656cbdb118d487fb524faba30545392a5a
+6  f61abcc9cdafb1717c8370ec38330e6236e15f5fa250665969f4e6a32fd688b5
+Physical trijet source  c15261a95697fbd08470d9c6f267e31618fe296d4888bcabd1ced3bf4f81d19a
+
+SHA-256 of the tile logs
+48356e55845bdf8b0c97f02ca754372f322f4313121016453890c0657587984c  compact_flow_tiles.txt
+d4ba084d4bc5b67557ff6607d2b5eb8e0646450f39a277be4afc9227825ce5da  compact_jets_tiles.txt
+8929014c30b10ebfe8d7b3b287daab15bf6373da3dc8c86ccb48abcc4e825771  trijet_tiles.txt
+
+Exact checks and audits with verify_compact_flow.py
+The four trijet lines list tiles, nodes, axis attempts, step checks,
+retained leaves, flow exclusions, input cuts and maximum depth.
+PASS both signs, shear and physical variations
+PASS angular widths, t and X thresholds and physical jet bounds
+PASS exact coverage of both tile grids
+Counts only, no integrations
+PASS main 1075 tiles 6785017 nodes 3437594 leaves 450312765 steps 30 max depth
+Decisions 1695860 transverse 1548289 flow exclusions 193445 input cuts
+PASS supplement 1161 tiles 62348 nodes 32335 leaves 2011021 steps 15 max depth
+Decisions 0 transverse 26517 flow exclusions 5818 input cuts
+PASS four 1075 tiles 482066 nodes 272208 leaves 21056924 steps 26 max depth
+Decisions 60921 transverse 100913 flow exclusions 110374 input cuts
+PASS five-middle 162 tiles 1079886 nodes 546423 leaves 63184187 steps 29 max depth
+Decisions 250430 transverse 260262 flow exclusions 35731 input cuts
+PASS five-upper 216 tiles 233306 nodes 119461 leaves 11462216 steps 22 max depth
+Decisions 38364 transverse 69824 flow exclusions 11273 input cuts
+PASS five-lower 783 tiles 1929526 nodes 996083 leaves 130770391 steps 27 max depth
+Decisions 437874 transverse 428144 flow exclusions 130065 input cuts
+PASS physical 1224 tiles 898692 nodes 449958 leaves 52963317 steps 30 max depth
+Decisions 244074 transverse 153672 flow exclusions 52212 input cuts
+PASS P upper bound 16 tiles 33530 29003 363999 0 12365 4408 max depth 27
+PASS scalar cut 16 tiles 54312 37500 604335 7696 10918 8550 max depth 47
+PASS small P 16 tiles 45298 38232 716300 0 16127 6530 max depth 46
+PASS physical flow 180 tiles 1685164 1657960 94060574 380240 435228 27204 max depth 30
+PASS rejected twelve malformed logs
+
+Small-mode replay with all_mode.py
+PASS continuation margins
+PASS 21508 axis bins
+PASS state domain
+PASS d 0.710 with 1807009 leaves 3613954 cells
+
+Upper strip replay with next_strip.py
+PASS canonical time gauge and central derivatives
+PASS corrected slow equations
+PASS germ comparison
+PASS post-germ moments
+PASS state domain
+PASS d 0.110 with 25738 leaves 51412 cells
+PASS polynomial
+PASS barrier, 939 cells
+PASS enclosure M 8.47287, Y 5.56121, p 8.98698, E sqrt(d) 1.48327
+PASS 774123 cells 70134 accepted 689054 germs
+PASS inner transversality, 144485 tangent tests, 14869 exclusions, 62008331 trial steps

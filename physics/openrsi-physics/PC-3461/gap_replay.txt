@@ -1,0 +1,62 @@
+PC-3461   Intermediate band   13 December 2026
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Replays with assertions enabled. See INTERMEDIATE.md for the dependency order.
+
+FLOOR.md, base and six extension rows combined
+1,170 starting boxes    4,930,988 nodes    113,673,340 flow states
+2,466,079 terminal boxes, all excluded
+
+small_mode.cpp
+PASS coarse 773 cells 553138 steps, leaves 45 39 0 2 180 126 0
+PASS wedge 2665 cells 4663854 steps, leaves 37 44 0 1 113 1156 0
+
+d_enlarged.py
+PASS earlier segment
+PASS angular energy and state
+PASS two half-line responses and angular derivative
+PASS enlarged normalized jet and first cut
+d_enlarged.cpp and d_enlarged_axis.cpp
+PASS 36694 checks 18411 leaves
+PASS 980 attempts, 167 transfers, 346 volume or slope rejections, 409 radial rejections
+
+gap_exterior.py and gap_strip.py
+Each bracket lists cells, series attempts, flow states, finite exclusions
+and boxes settled directly from the input. The last columns give maximum
+depth and maximum zero-based step index.
+PASS exterior 1020 [501952, 496927, 7247590, 246584, 4902] 22 29
+PASS strip 390 [3584320, 3445696, 71687601, 1653731, 138624] 24 41
+
+gap_bounds.py
+Each row lists initial boxes, cells, flow steps and maximum depth.
+PASS upper 390 1813508 71537334 18
+PASS lower 390 1178268 43196088 17
+
+gap.py
+Mode 0 tests fixed volume. Mode 1 tests fixed c. Mode 2 tests both.
+gap.py --source SHA256 121525310bc9e38455d35e6352920668cd05bbda0b320a311777337ddff57794
+t in [32/512,48/512]  mode 2  32 tiles  2935303 leaves  366065860 steps  max depth 26
+t in [48/512,64/512]  mode 2  32 tiles  793353 leaves  88376015 steps  max depth 23
+t in [64/512,256/512]  mode 0  576 tiles  1021345 leaves  63892572 steps  max depth 22
+t in [64/512,256/512]  mode 1  576 tiles  1029561 leaves  64767155 steps  max depth 22
+PASS  1216 tiles  no unresolved boxes
+Total terminal boxes 5779562
+Total steps 583101602
+
+Other generated C++ SHA256 digests
+bounds upper 67f590e303e883a509cc561ca0d36fdb91e9bc67f3b9d968dc508aaa227b0f1c
+bounds lower ee2fa0e089ec629c2c1316b3316149e235023137e209ab3ab0884d307293ae58
+exterior 04f647c88d749059e5ceb9797c77fe862720d7dd0fe9bd8b9401a604b368780a
+strip 359b31c3814374d937f4dcbf29aad913c67cf993e656e481ff572551dce6f0cb
+
+The main tile summary combines five batches. The first fixed-c batch
+used a dedicated entry point before the volume mode was added. The
+subsequent entry points selected the mode and X range by row. The
+final driver selects the same computations explicitly. The upper and
+lower volume inequalities also ran as separate batches.
+
+A preliminary run on a wider X interval reached its depth limit below
+X=5/8 on five low-t tiles. None of those five failures is counted as
+a success. The independent exterior exclusion covers that part of the
+domain. The entire first X interval of the final rows 32 through 47 was
+checked again starting at X=5/8. Every entry in the final tile set was
+required to return success with zero failed cells.

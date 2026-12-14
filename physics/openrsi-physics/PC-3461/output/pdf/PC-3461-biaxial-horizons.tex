@@ -1,0 +1,893 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.01in,bottom=1.02in,
+  headheight=15pt,headsep=15pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{183246}
+\definecolor{accent}{HTML}{006B67}
+\hypersetup{pdftitle={Rigidity and bifurcation of biaxial vacuum near-horizon geometries in five dimensions},
+ pdfsubject={Einstein equations on a spherical horizon section},colorlinks=true,
+ linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Biaxial vacuum near-horizon geometries}
+\fancyhead[R]{\sffamily\small\color{accent}Research draft\enspace / \enspace 14 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=7000 \clubpenalty=7000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\BH}{M_{\mathrm{BH}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\sffamily\small RESEARCH DRAFT\quad / \quad 14 DECEMBER 2026\par}
+\vspace{10pt}
+\noindent{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont
+Rigidity and bifurcation of biaxial vacuum\\near-horizon geometries in five dimensions\par}
+\vspace{9pt}
+\noindent\textbf{Abstract.}
+We study smooth nonstatic near-horizon geometries satisfying
+$\Ric(g_5)=\Lambda g_5$ whose compact sections have universal cover $S^3$
+and admit an effective two-torus of symmetries.
+For $\Lambda>0$ a weighted integral identity forces the Kerr--de Sitter
+family, including its allowed quotients. For every $\Lambda<0$ we construct
+infinitely many families of regular solutions that admit no local isometry
+to a Kerr--AdS throat, even on an open spacetime patch.
+The branches issue from homogeneous extremal horizons at an explicit sequence
+of Jacobi eigenvalues. We give a local bifurcation criterion along the full
+affine family and an implicit description of the negative-sign solutions
+by analytic matching. At fixed angular momenta the first new family has
+larger area than extremal Kerr--AdS near its bifurcation. The construction
+concerns the near-horizon equations
+alone and leaves open the existence of black-hole exteriors.
+
+\section{The question and the result}
+A degenerate Killing horizon determines a Riemannian metric $\gamma$ and a
+one-form $h$ on a spatial section $H$. In vacuum they satisfy
+\begin{equation}\label{eq:hor}
+ \Ric(\gamma)_{ab}=\tfrac12 h_a h_b-\nabla_{(a}h_{b)}+\Lambda\gamma_{ab}.
+\end{equation}
+The associated near-horizon metric in Gaussian null coordinates is
+\begin{equation}\label{eq:gn}
+ g_5=2\,\dd v\,\dd R+2R\,\dd v\,h+R^2 F\,\dd v^2+\gamma,\qquad
+ F=\Lambda+\tfrac12\big(|h|^2-\nabla_a h^a\big).
+\end{equation}
+Conversely \eqref{eq:hor} gives an Einstein metric \eqref{eq:gn}
+with a degenerate horizon at $R=0$ \cite{review}. Staticity means
+hypersurface orthogonality of the horizon generator $\partial_v$.
+
+Kunduri and Lucietti \cite{KL} reduced the biaxial equations to an orbit
+interval. They showed that every polynomial warp factor is affine for
+$\Lambda\ne0$ \cite[Sec.~5.4]{KL}. Lucietti \cite{Luc} conjectured that
+the affine solutions exhaust the locally spherical case for both signs.
+Our counterexamples for $\Lambda<0$ are necessarily non-polynomial.
+
+\begin{theorem}\label{th:main}
+Let $H$ be smooth, compact and connected with universal cover $S^3$.
+Suppose an effective $U(1)^2$ preserves $(\gamma,h)$ and the near-horizon
+metric is nonstatic.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For $\Lambda>0$ the lifted data are those of a degenerate
+five-dimensional Kerr--de Sitter horizon.
+\item For every $\Lambda<0$ there are smooth families on $S^3$ and on
+each compatible lens space for which no nonempty open subset of the
+five-metric is isometric to an open subset of any Kerr--AdS throat.
+\end{enumerate}
+\end{theorem}
+
+We prove the two assertions using the same scalar equation. The positive
+sign gives a sum of squares. The negative sign admits a regular eigenmode
+whose amplitude survives imposition of both axis conditions. Section~\ref{sec:inv}
+explains how spacetime curvature detects the distinction.
+
+\section{Reduction with a signed base curvature}\label{sec:red}
+We give details of the reduction \cite{KL,Luc}, since imposing a sign on
+the integration constant too early would omit part of the positive-$\Lambda$
+family. We take the angular generators in the Lie algebra of the torus.
+Their periods will be fixed by smoothness.
+
+\subsection{Volume coordinates}
+The section is orientable. A fixed-point-free deck transformation of $S^3$
+is homotopic to the antipodal map by normalizing the straight homotopy to it.
+Each stabilizer fixes the orbit tangent space pointwise and acts faithfully
+on the normal slice, by uniqueness of an isometry from its first jet.
+There is no fixed point of the full torus since $SO(3)$ has rank one.
+At a two-dimensional orbit the stabilizer is trivial by orientation, and
+at a circle orbit it acts as the full rotation group of the normal disk.
+The orbit space is a closed interval, since a torus bundle over a circle
+would have infinite fundamental group.
+
+Take an orthogonal section over the interior. Use a volume coordinate $x$
+and linear angular coordinates $\phi^i$ so that
+\[
+ \gamma=A^{-1}\dd x^2+H_{ij}\dd\phi^i\dd\phi^j,\qquad
+ A=\det H=|\dd x|^2,\qquad h=-u\,\dd x+\beta_i\dd\phi^i .
+\]
+Here $H_{ij}$ denotes the angular Gram matrix. Near an axis, in proper
+distance $\rho$, the squared length of the primitive collapsing generator
+is $\rho^2+O(\rho^4)$, its pairing with the other generator is $O(\rho^2)$
+and the other length has positive limit. By smooth rotation invariance
+these coefficients are smooth in $\rho^2$, as are the angular components
+of $h$. Its radial coefficient is $\rho$ times a smooth function of $\rho^2$.
+Since $|\dd x/\dd\rho|=\sqrt A$, the displacement from the endpoint is a
+smooth coordinate in $\rho^2$ with nonzero derivative there.
+Thus $A$ has simple zeros and $H_{ij},u,\beta_i$ are smooth up to the ends.
+An affine change of $x$ and a constant change of angular basis normalize
+the interval to $[-1,1]$.
+
+\subsection{The scalar equation}
+Choose $G>0$ with $G'/G=u$, put $Q=GA$ and write $B=H^{-1}H'$.
+The Christoffel blocks are $\Gamma^x_{xx}=-A'/(2A)$,
+$\Gamma^x_{ij}=-AH'_{ij}/2$ and $\Gamma^i_{xj}=B^i{}_j/2$.
+The Ricci blocks are $\Ric_{xi}=0$, $H^{-1}\Ric_{\rm ang}=-(AB)'/2$
+and $\Ric_{xx}=-A''/(2A)+\det B/2$.
+The mixed equation gives $\beta'=B^T\beta-u\beta$, so
+$e=G H^{-1}\beta$ is constant. Write $P=e^T H e$. The angular
+equation, its trace and the radial equation yield
+\begin{align}
+ (QB)'&=-2\Lambda G\,{\bf 1}-ee^TH/G,\qquad
+ (GA')'=-4\Lambda G-P/G,\label{eq:ang}\\
+ \det B&=2u'+u^2-(P/G^2+2\Lambda)/A .\label{eq:det}
+\end{align}
+Differentiation of $\det(QB)$ by the adjugate formula gives
+\[
+ 0=(Q^2\det B)' + Q\left[2\Lambda G A'/A+(P A'/A-P')/G\right]
+   =2Q(Q'''+6\Lambda G').
+\]
+The last equality uses \eqref{eq:det} and the trace in \eqref{eq:ang}.
+For a real constant $c$ we therefore obtain
+\begin{equation}\label{eq:q}
+ Q''=-2c-6\Lambda G,\qquad
+ P=G(QG'/G)'+2G(c+\Lambda G),\qquad F=P/G^2-c/G .
+\end{equation}
+If $e=0$, the change $R=Gr$ in \eqref{eq:gn} gives a warped product with
+hypersurface-orthogonal generator. Hence we may choose $e_1=e$ and a second
+generator $e_2$ preserving $\det H=A$. Put $\eta=\dd\phi^1+\omega\,\dd\phi^2$
+so the angular metric is $P\eta^2+(A/P)(\dd\phi^2)^2$. The $21$ and
+$11$ entries of \eqref{eq:ang} give a constant $k$ and
+\begin{equation}\label{eq:k}
+ GP^2\omega'=k,\qquad
+ K:=k^2=GP^2(QP'/P)'+2\Lambda G^2P^2+P^3 .
+\end{equation}
+Substitute $\det B=(P'/P)(A'/A-P'/P)-P^2(\omega')^2/A$ in
+\eqref{eq:det} and eliminate $\omega'$ using \eqref{eq:k}. We obtain
+\[
+ 0=(GP')'+\left(2G''-\frac{(G')^2}G\right)P
+   =\frac{G^2}{Q^2}\left[(Q^3G'''/G)'-10\Lambda Q^2G''\right].
+\]
+This is the required scalar equation
+\begin{equation}\label{eq:scalar}
+          (Q^3 G'''/G)'=10\Lambda Q^2G'' .
+\end{equation}
+
+Conversely take smooth $G,Q$ satisfying \eqref{eq:q} and \eqref{eq:scalar} with $G>0$ on the closed
+interval, $Q,P>0$ inside and $Q$ vanishing simply at both ends.
+The expression for $K$ in \eqref{eq:k} is constant. Indeed, differentiating
+it and eliminating $(GP')'$ and its derivative by the preceding identity
+leaves $PP'(P-P_0)+2P^2(P'-P_0')$, where $P_0$ is the expression in
+\eqref{eq:q}. For $K\ge0$ choose $k=\sqrt K$ and $\omega(0)=0$ by reflection
+and shear of the second generator. The trace and the two entries above
+recover \eqref{eq:ang}, since multiplying its residual by $H$ gives a
+symmetric matrix. The determinant calculation then gives \eqref{eq:det}.
+The fields are
+\begin{equation}\label{eq:recon}
+\begin{aligned}
+ \gamma&=\frac GQ\dd x^2+P\eta^2+\frac Q{GP}(\dd\phi^2)^2,
+ & h&=-\dd\log G+\frac PG\eta,\\
+ g_5&=G(2\,\dd v\,\dd r-cr^2\dd v^2)+\gamma+2rP\eta\,\dd v+r^2P\,\dd v^2 .
+\end{aligned}
+\end{equation}
+
+\subsection{The two axes}\label{sec:axes}
+Equal collapsing lines would leave an infinite fundamental group.
+A zero of $P$ at an axis means that $e_1$ collapses there. Then $P$ has
+a simple zero and \eqref{eq:k}, expanded without division by $P$, gives
+$K=0$. Conversely $K=0$ implies $\omega=0$ and one axis must have $P=0$.
+The other diagonal entry $D=Q/(GP)$ vanishes simply at the opposite axis
+and is smooth and positive at the first. By \eqref{eq:ang},
+$(Q D'/D)'=-2\Lambda G$. The integral of the left side is strictly
+negative by the signs of $Q'$ at the ends. Thus this case requires
+$\Lambda>0$. In particular $K>0$ and $P>0$ everywhere for $\Lambda<0$.
+
+For each end $I=\pm1$ the primitive generator of period $2\pi$ can be taken as
+\begin{equation}\label{eq:rod}
+ v_I=\begin{cases}
+ \displaystyle\frac{2G_I\sqrt{P_I}}{|Q'_I|}(-\omega_I e_1+e_2),&P_I>0,\\[5pt]
+ \displaystyle 2\sqrt{\frac{G_I}{Q'_I P'_I}}\,e_1,&P_I=0 .
+ \end{cases}
+\end{equation}
+For $K>0$ the function $\omega$ is strictly increasing, so these two
+generators are independent. For $K=0$ they are along the two coordinate
+circles. In either case take the single lattice spanned by $2\pi v_-$
+and $2\pi v_+$. Indeed $x-I=Q'_I\rho^2/(4G_I)+O(\rho^4)$ smoothly in
+$\rho^2$, by integration of the radial metric. Formula \eqref{eq:rod}
+makes $|v_I|^2=\rho^2+O(\rho^4)$, while the mixed angular term and $h(v_I)$
+are $O(\rho^2)$. For $P_I=0$ use the smooth ratio $Q/(GP)$ there.
+These are smooth disk tensors because $\rho^2\dd\theta$ and $\rho\,\dd\rho$
+are smooth Cartesian one-forms for the collapsing angle $\theta$.
+The remaining spacetime terms use $P\eta=\gamma(e_1,\cdot)$ and are smooth
+as well. The filling is $S^3$ via
+\[
+ z_1=\sqrt{(1+x)/2}\,e^{i\theta_-},\qquad
+ z_2=\sqrt{(1-x)/2}\,e^{i\theta_+},\qquad \partial_{\theta_I}=v_I .
+\]
+When $K>0$, $|\star_\gamma(h\wedge\dd h)|=\sqrt K/G^3$. When $K=0$,
+$h$ contains a nonzero multiple of $\rho^2\dd\theta$ to leading angular
+order at the zero of $P$. Thus $\dd h$ is nonzero somewhere in either case,
+which rules out staticity by Frobenius applied to \eqref{eq:gn}.
+
+\section{Rigidity and the Kerr identification}\label{sec:kerr}
+Multiplying \eqref{eq:scalar} by $G''$, integrating by parts, and using
+smoothness at the zeros of $Q$ gives
+\begin{equation}\label{eq:positive}
+ \int_{-1}^{1}\frac{Q^3}{G}(G''')^2\,\dd x+
+ 10\Lambda\int_{-1}^{1}Q^2(G'')^2\,\dd x=0 .
+\end{equation}
+If $\Lambda>0$, both integrands are nonnegative. The second yields $G''=0$
+throughout the interior. This uses no restriction on $c$.
+
+\subsection{Admissible affine profiles}
+For either sign write $G=m+ax$, $m>|a|$. With $\Delta=m^2-a^2$,
+equations \eqref{eq:q} and \eqref{eq:k} give
+\begin{align}
+ Q&=(1-x^2)(c+3\Lambda m+\Lambda ax),&
+ GP&=cG^2+(c+2\Lambda m)\Delta,\nonumber\\
+ P(\pm1)&=2m(c+\Lambda m\mp\Lambda a),&
+ K&=8m\Delta(c+2\Lambda m)((c+\Lambda m)^2-\Lambda^2a^2).
+ \label{eq:aff}
+\end{align}
+For $\Lambda>0$ the condition is $c+\Lambda m\ge\Lambda|a|$, excluding
+$a=0,\ c=-\Lambda m$. This suffices because $GP$ is monotone or constant
+and the linear factor of $Q$ is strictly positive. Equality gives the
+single-rotation boundary. For $\Lambda<0$ the condition is
+$c>|\Lambda|(3m+|a|)$ by the endpoint slopes of $Q$, and it implies $P,K>0$.
+
+\subsection{From a profile to a degenerate Kerr horizon}
+Here is an inverse parameter map that also covers $c=0$. Reverse $x$ if
+necessary to have $a\ge0$. Put $\lambda=\Lambda/4$, $s=a/m$, $t=c/m$ and
+\begin{equation}\label{eq:kmap}
+ Y=\frac{2(1-s^2)}{t+2\Lambda},\quad
+ M=\frac1{2(1-\lambda Y)},\quad u_1=M(1-s),\quad u_2=M(1+s).
+\end{equation}
+Choose horizon radius $r_+=\sqrt Y$ and rotations $a_i^2=Y(1/u_i-1)$.
+The inequalities above imply $Y>0$, $1-\lambda Y>0$ and $0<u_1\le u_2\le1$,
+as is seen from
+\[
+ 1-u_2=\frac{(1-s)[t+\Lambda(1-s)]}{2t+3\Lambda+\Lambda s^2},\qquad
+ \Xi_{1,2}=1+\lambda a_{1,2}^2=\frac{t+3\Lambda\pm\Lambda s}{2M(t+2\Lambda)}>0 .
+\]
+Choose $2\BH=V(Y)$ where $V(y)=(1-\lambda y)(y+a_1^2)(y+a_2^2)/y$.
+The multiple-root condition $V'(Y)=0$ is exactly
+$(1-\lambda Y)(u_1+u_2)=1$.
+
+For detail, use the Kerr--Schild coordinates of \cite[Sec.~2]{GLPP},
+with $(\mu_1,\mu_2)=(\sin\theta,\cos\theta)$ and radial variable $\varrho$.
+Let $\chi(\varrho)=\partial_\tau+\sum_i\Omega_i(\varrho)\partial_{\varphi_i}$
+where $\Omega_i=a_i(1-\lambda\varrho^2)/(\varrho^2+a_i^2)$. Denote the
+Kerr--Schild one-form by $\xi$ and put
+$U=\varrho^2+a_1^2\cos^2\theta+a_2^2\sin^2\theta$.
+For every time or angular coordinate vector $Z$, contraction gives
+\[
+ g(\chi(\varrho),Z)=\frac{2\BH-V(\varrho^2)}U\,\xi(\chi(\varrho))\xi(Z),
+ \qquad
+ \xi(\chi(\varrho))=\varrho^2\sum_i\frac{\mu_i^2}{\varrho^2+a_i^2}.
+\]
+The polar cross term vanishes. With co-rotating angles fixed, set
+$\varrho=r_++\epsilon r$, $\tau=v/\epsilon$ and let $\epsilon\to0$.
+The zero of order at least two yields a degenerate horizon and rotation vector
+$(-\Omega_i'(r_+))_i$. The coefficient $g_{vr}$ is
+$G_{\rm K}=u_1\sin^2\theta+u_2\cos^2\theta$. Writing $U_+=U|_{r_+}$ and
+$\Delta_\theta=1-\lambda Y+\lambda U_+$, the section has
+\[
+ \gamma_{\theta\theta}=U_+/\Delta_\theta,\qquad
+ \sqrt{\det\gamma}=
+ \frac{(Y+a_1^2)(Y+a_2^2)}{\sqrt Y\,\Xi_1\Xi_2}\sin\theta\cos\theta .
+\]
+Thus $x=\cos 2\theta$ is a normalized volume coordinate. We find
+\[
+ G_{\rm K}=M(1+sx),\qquad
+ Q_{\rm K}=4G_{\rm K}(1-x^2)\Delta_\theta/U_+
+          =M(1-x^2)(t+3\Lambda+\Lambda sx).
+\]
+These agree with the given $G,Q$ up to the common scale $M/m$.
+This freedom in $G$ rescales $e_1$ and inversely rescales $e_2$ and $r$.
+The reconstruction and primitive periods fix the cover up to isometry.
+Conversely the same computation gives affine $G_{\rm K}$ for every regular
+degenerate Kerr horizon. This proves the positive assertion of
+Theorem~\ref{th:main}, including the case of a flat two-dimensional base.
+
+\section{Nonlinear bifurcation for negative cosmological constant}
+Set $\Lambda=-1$ by choice of units. Integrating \eqref{eq:q} gives
+$c>3\,\mathrm{mean}(G)>0$, so use the freedom in $G$ to set $c=1$.
+The variable $W=G'''/G$ separates all affine solutions from the new branch.
+Equation \eqref{eq:scalar} and its derivative give
+\begin{equation}\label{eq:w}
+ QW'+3Q'W+10G''=0,\qquad (Q^4 W')'=(6-28G)Q^3 W .
+\end{equation}
+The constant on integrating the second equation back to the first must be
+fixed. It will determine $G''(0)$.
+
+\subsection{Where the branches start}
+Parametrize an affine solution by
+\[
+ G_0=(1-b)/3+bt x,\quad Q_0=bB,\quad B=(1-x^2)(1-tx),\qquad
+ |t|<1,\quad 0<b<(1+3|t|)^{-1}.
+\]
+Here $t$ is a tilt parameter, independent of the notation in
+\eqref{eq:kmap}. Define
+\begin{equation}\label{eq:eig}
+ \mathcal H_t w=-B^{-3}(B^4 w')'-\tfrac{14}3 B''w .
+\end{equation}
+Let $E_n(t)$, $n=0,1,\ldots$, be its successive eigenvalues in
+$L^2(B^3\dd x)$ with regular endpoints. Since
+$6-28G_0=-10/3-(14/3)bB''$, the equation linearized in $W$ is
+$\mathcal H_t w=10w/(3b)$.
+
+\begin{theorem}\label{th:branch}
+An admissible affine solution is a uniform limit of non-affine solutions
+exactly when $b=10/(3E_n(t))$ for some $n$. Near such a point, all
+non-affine solutions belong to a single analytic family in
+$(t,\eps)$ with $\eps=W(-1)$. For $\eps\ne0$ small, $G'''$ has precisely
+$n$ simple interior zeros and is nonzero at the endpoints.
+In particular, at $t=0$ the homogeneous starting values are
+\begin{equation}\label{eq:seed}
+ d_n=n(n+7),\qquad m_n=\frac{d_n+6}{3d_n+28},\qquad
+ G_0=m_n,\qquad Q_0=(1-3m_n)(1-x^2).
+\end{equation}
+\end{theorem}
+
+For the spectral assertions set $\dd s=\dd x/\sqrt B$ and $z=B^{7/4}w$.
+This is a unitary transformation to a finite interval with operator
+\[
+ -\partial_s^2+35\left(\frac{(B')^2}{16B}-\frac{B''}{12}\right).
+\]
+The potential is $35/(4\ell^2)+O(1)$ at distance $\ell$ from either end.
+Hardy's inequality gives form domain $H^1_0$ and compact resolvent.
+In $x$ the Frobenius exponents are $0,-3$. Only the regular solution is
+square integrable, and it has nonzero endpoint value. The weighted
+Wronskian gives simplicity. The $n$th mode has $n$ interior zeros by
+Sturm oscillation, or by continuation from $t=0$ since all zeros are
+simple and the regular endpoint solutions vary continuously.
+Indeed the form coefficients $B^4,B^3$ vary by locally uniform relative
+bounds and $B''$ varies uniformly, so min--max gives continuity.
+At $t=0$ the modes are Jacobi polynomials $P_n^{(3,3)}$ and
+$E_n(0)=d_n+28/3$, proving the formula for candidate seeds.
+
+\subsection{Solving simultaneously at both singular ends}
+Let $X=C([-1,1])$ with the uniform norm. Near $G_0$, solve
+$Q''=-2+6G$, $Q(\pm1)=0$. This affine map to $C^2$ preserves a positive
+lower bound on $Q/(1-x^2)$ in a sufficiently small neighborhood.
+For $w\in X$ put
+\begin{equation}\label{eq:avg}
+ R_w=(6-28G)w,\quad
+ \alpha=\frac{\int_{-1}^1 Q^3 R_w\,\dd x}{\int_{-1}^1 Q^3\,\dd x},\quad
+ T(x)=Q(x)^{-4}\int_{-1}^x Q^3(R_w-\alpha)\,\dd y .
+\end{equation}
+The subtraction ensures a bounded primitive at \emph{both} axes for
+every trial input. For $x\le0$ put $l(x)=Q(x)/(1+x)$ and
+$y_s=-1+s(1+x)$. Then
+\begin{equation}\label{eq:reg}
+ T(x)=l(x)^{-4}\int_0^1 s^3l(y_s)^3[R_w(y_s)-\alpha]\,\dd s .
+\end{equation}
+For $x\ge0$ use $l(x)=Q(x)/(1-x)$, $y_s=1-s(1-x)$ and the negative of
+the integral. The two formulas agree at zero by \eqref{eq:avg}. The
+quotient defining $l$ is an average of the derivative of $Q$ up to sign,
+a bounded operation from $C^{j+1}$ to $C^j$. Consequently $T$ depends
+analytically on $(G,w)$ from $X^2$ to $X$ by bounded linear operations,
+products and inversion away from zero. The formulas preserve $C^j$ for
+each $j$, with agreement in the interior by the original integral.
+
+Write $W=\eps w$, $w(-1)=1$. Take parameters $(t,\eps)$ and unknowns
+$(G,b,w)\in X\times\R\times X$. Define
+$D=-\eps[Q(0)T(0)+3Q'(0)w(0)]/10$. The three equations are
+\begin{equation}\label{eq:ift}
+\begin{aligned}
+ 0&=G(x)-(1-b)/3-bt x-\tfrac12Dx^2
+       -\tfrac{\eps}{2}\int_0^x(x-y)^2G(y)w(y)\,\dd y,\\
+ 0&=\alpha,\qquad
+ 0=w(x)-1-\int_{-1}^x T(y)\,\dd y .
+\end{aligned}
+\end{equation}
+At a candidate point let $p$ be the regular eigenfunction with $p(-1)=1$.
+Integrating its equation gives $\alpha=0$. Hence $(G_0,b,p)$ solves
+\eqref{eq:ift} at $\eps=0$. The derivative in the unknowns is the
+identity plus a compact operator. The scalar row and changes from the
+scalar unknown have finite rank, while integration in the last row factors
+through the compact embedding $C^1\hookrightarrow X$.
+
+For a kernel vector $(g,\beta,u)$ the first and scalar rows give
+$g=(-1/3+t x)\beta$, $\delta Q=B\beta$, $\delta\alpha=0$.
+Differentiate the last row, using that $\mathcal H_t$ is unchanged by
+this affine variation at fixed $t$. The result is
+\[
+ (\mathcal H_t-E_n)u=-\frac{10\beta}{3b^2}p,\qquad u(-1)=0 .
+\]
+The variation of \eqref{eq:reg} bounds $u'$ at both ends. Testing
+against $p B^3$ kills the left side by integration by parts, since $B^4$
+vanishes there. Thus $\beta=0$. Simplicity and $u(-1)=0$ force $u=0$,
+and then $g=0$. The Fredholm alternative gives a bounded inverse.
+
+The analytic implicit function theorem now yields solutions. Substitution
+in \eqref{eq:ift} raises regularity by at least one derivative at each
+step, giving smoothness through both axes and analytic dependence in each
+fixed $C^j$ norm. The second equation in \eqref{eq:w} holds by construction.
+The derivative of the left side of the first equation vanishes, and the
+choice $G''(0)=D$ fixes its value to zero. Thus the original equation holds.
+Positivity of $G,Q/(1-x^2),P,K$ persists by continuity and \eqref{eq:aff}.
+The nodal count follows from $C^1$ convergence of $w$ to $p$.
+
+For $n=t=0$ the eigenfunction is $1$ and $D_\eps=0$ at the seed.
+Differentiating $\alpha=0$ shows that the $Q_0^3$-weighted mean of
+$G_\eps$ vanishes. Consequently
+\begin{equation}\label{eq:first}
+ G=\frac3{14}+\frac{\eps x^3}{28}+O(\eps^2),\qquad
+ P=\frac{33}{98}+O(\eps),\qquad K=\frac{3267}{117649}+O(\eps).
+\end{equation}
+In particular $G'''>0$ on the entire closed interval for small $\eps>0$.
+
+\subsection{Local exhaustion}
+Suppose non-affine solutions converge uniformly to affine $G_0$.
+Normalize $U=W/\|W\|_\infty$. Integrating \eqref{eq:w} gives
+$\alpha(G,U)=0$ and $U'=T(G,U)$. Formula \eqref{eq:reg} bounds the
+derivatives uniformly. Any uniformly convergent subsequence of the
+normalized modes has a norm-one limit solving the regular eigenproblem,
+so resonance is necessary. Such subsequences exist by compactness.
+
+In fact $\|W\|_\infty\to0$. Otherwise on a subsequence bounded away from
+zero, $G'''/\|W\|_\infty$ converges to zero distributionally by the affine
+limit. The same quotient is $GU$ and has a nonzero uniform subsequential
+limit, a contradiction. Integrating three times and fixing the quadratic
+polynomial from values at $-1,0,1$ gives $C^3$ convergence. By simplicity
+$W/W(-1)\to p$ uniformly, and $W(-1)$ is nonzero eventually. Recover
+$b=1-3G(0)$, $t=G'(0)/b$, $\eps=W(-1)$. These functions and parameters
+solve \eqref{eq:ift} in its uniqueness neighborhood. This proves
+Theorem~\ref{th:branch}.
+
+\section{Distinguishing the five-metrics}\label{sec:inv}
+A non-affine expression in one coordinate need not distinguish two metrics.
+We give an intrinsic test and show why an isometry cannot evade it by
+moving the horizon.
+
+\subsection{A leaf invariant}
+On a Riemannian leaf define
+\[
+ \mathcal J_{\gamma}(f)=\dd|\nabla f|^2-(\Delta_\gamma f)\,\dd f,
+ \qquad \Delta_\gamma=\operatorname{div}_\gamma\nabla .
+\]
+This commutes with isometries and is quadratic under constant rescaling
+of $f$. For $f=f(x)$ the volume density is constant, so
+\begin{equation}\label{eq:invariant}
+ \mathcal J_\gamma(f)=\big[(A(f')^2)'-(Af')'f'\big]\,\dd x=A f'f''\,\dd x .
+\end{equation}
+When $K>0$, $|\star_\gamma(h\wedge\dd h)|^{-1/3}$ is proportional to $G$.
+Thus any pair isometry preserves the vanishing of $\mathcal J_\gamma(G)$.
+It vanishes on every Kerr throat. If it vanished on an open interval,
+$(G')^2$ would be constant there, forcing $G$ affine there. Since
+\eqref{eq:q} and \eqref{eq:scalar} are a nonsingular analytic ODE in the
+interior, $G$ would be affine throughout. This excludes local isometries
+of pairs between any non-affine solution and Kerr--AdS.
+
+\subsection{The curvature tensor determines the leaves}
+Let $V$ be tangent to the leaves of constant $(v,r)$ in \eqref{eq:recon},
+and let $B=V^\perp$. The base metric $2\,\dd v\,\dd r-cr^2\dd v^2$ has
+constant curvature. Its local orientation-preserving isometries change
+$r\,\dd v$ by a locally exact form $\dd\chi$, canceled by an angular
+translation $-\chi e_1$. At any base point take a boost fixing that point
+and choose $\chi$ to vanish there. Its lift fixes the whole leaf pointwise.
+The second fundamental form of the leaf takes values in the boost-fixed
+subspace of $B$, which is zero.
+
+Use $R(a,b,c,d)=g_5(a,R(c,d)b)$ with the commutator convention for
+curvature. For null vectors $\ell,n\in B$ with $\ell\cdot n=1$ define
+\[
+ D=R(\ell,n,n,\ell),\quad S(X,Y)=R(\ell,X,n,Y),\quad
+ 2T(X,Y)=S(X,Y)-S(Y,X)=R(\ell,n,X,Y)
+\]
+for $X,Y\in V$, using the first Bianchi identity. At $R=0$ in
+\eqref{eq:gn}, take $\ell=\partial_v$, $n=\partial_R$. The normal
+connection is $g_5(n,\nabla_X\ell)=-h(X)/2$, by differentiating the cross
+term of the metric. Total geodesicity and nullity give
+$\nabla_X\ell=-h(X)\ell/2$. Taking its curvature gives $T=\dd h/4$.
+The lifted base isometries transport this result to other leaves.
+
+\begin{lemma}\label{lem:boost}
+Where $T\ne0$, every nonzero infinitesimal pure boost preserving the curvature
+tensor has kernel $V$.
+\end{lemma}
+\begin{proof}
+The stabilizer algebra of curvature is invariant under the adjoint
+action of the lifted boosts. It therefore splits into weights $0,1,-1$,
+since the weight projections are polynomials in the adjoint generator.
+A weight-one skew map has the form
+$N\ell=0$, $Nn=-X$, $NU=p(U)\ell$, with $p(U)=\gamma(X,U)$ on $V$.
+Insert $N$ successively in the four slots of $R(\ell,n,n,U)$ and
+$R(n,X,Z,U)$. Infinitesimal invariance gives
+\[
+ 0=Dp(U)-S(X,U)-2T(X,U),\qquad
+ 0=-2p(X)T(Z,U)+p(Z)S(U,X)-p(U)S(Z,X).
+\]
+The first identity gives $S(U,X)=Dp(U)-4T(X,U)$. Setting $Z=X$ in the
+second yields $-6p(X)T(X,U)=0$. If $X\ne0$, first $T(X,\cdot)=0$ and
+then $T=0$, a contradiction. Interchanging $\ell,n$ also excludes
+weight minus one. Weight zero preserves both summands. A pure boost
+has real eigenvalues and rank two, so its skew restriction to positive
+definite $V$ vanishes and $V$ is its full kernel.
+\end{proof}
+
+For $K>0$ the twist makes $T$ nonzero everywhere. For the single-rotation
+case $\dd h\ne0$ on a dense open set by analyticity and the axis expansion.
+Pulling back a target boost by the differential of an isometry and applying
+Lemma~\ref{lem:boost} shows that the leaf distribution is preserved, by
+continuity throughout. The induced base map is locally independent of the
+leaf coordinates. Comparing the horizontal metrics $G\,g_{\rm base}$
+recovers $\dd_{\rm leaf}\log G$. Also the horizontal lifts are
+$\partial_v-r e_1,\partial_r$. Their bracket divided by horizontal area
+recovers $e_1/G$ up to one sign, and hence the angular part of $h$ up to
+that sign. Simultaneous inversion of both angles on the target corrects
+the sign and preserves every lattice. We have obtained a pair isometry.
+By \eqref{eq:invariant} this is impossible between a non-affine solution
+and Kerr. Scaling $g_5$ by $1/|\Lambda|$ restores any prescribed negative
+Einstein constant and proves the second assertion of Theorem~\ref{th:main}.
+
+\section{Parameters and compatible quotients}\label{sec:class}
+\subsection{A three-parameter test in the negative case}
+The preceding existence proof uses a neighborhood of an affine profile.
+We now give a separate implicit description valid for arbitrary amplitude.
+Keep $\Lambda=-1,c=1$ and specify a first axis. A change
+$y=\alpha(x-x_-)$, $Q_{\rm new}=\alpha^2 Q$ with $\alpha>0$ leaves the
+values of $G,P,K$ unchanged. Use it to put the first axis at zero with
+$Q'(0)=1$. The interval length is now unknown. Set
+\[
+ g=G(0),\quad p=P(0),\quad Z=(\log G,\log P),\quad
+ L=P/G,\quad J=K/(GP^2).
+\]
+In this subsection let $H_1=-2+2G+L$, $H_2=2G-L+J$ and
+$\mathbf H=(H_1,H_2)$. Then
+\begin{equation}\label{eq:flux}
+ Q''=C:=-2+6G,\qquad (Q Z')'=\mathbf H .
+\end{equation}
+For $(u,v)=Z'$ direct differentiation gives
+\begin{align*}
+ E&=Q'(2u+v)-Q(u^2+uv+v^2)-2H_1-H_2,\qquad (QE)'=0,\\
+ QW'+3Q'W+10G''&=-PE/(GQ).
+\end{align*}
+Smoothness at the first axis gives $E=0$, so this system suffices.
+At a maximum of $G$, including an endpoint, $H_1\le0$ implies $G<1$.
+Writing $m$ for the interval mean of $G$, the endpoint slopes give $m<1/3$.
+Integration gives $\langle L\rangle=2(1-m)$, $\langle J\rangle=2(1-2m)$.
+Applying H\"older to $K^{1/6}=G^{1/2}L^{1/3}J^{1/6}$ yields
+\begin{equation}\label{eq:kbound}
+ 0<g<1,\qquad p>0,\qquad
+ 0<K\le8m^3(1-m)^2(1-2m)<32/729 .
+\end{equation}
+
+\paragraph{Regular initial data.}
+At either axis use an inward coordinate $y$ with unit initial slope.
+For initial value $Z_0$ solve
+\begin{align*}
+ Q(y)&=y+\int_0^y(y-v)C(Z(v))\,\dd v,\\
+ Z(y)&=Z_0+\int_0^y
+ \frac{\int_0^u\mathbf H(Z(v),K)\,\dd v}{Q(u)}\,\dd u .
+\end{align*}
+On a fixed small ball of continuous functions about $Z_0$, $Q(y)/y=1+O(y)$,
+and its Lipschitz constant in the uniform norm is $O(|y|)$. The numerator
+divided by $u$ is bounded and uniformly Lipschitz. Thus the second line,
+with the first substituted, maps the ball into itself with contraction
+constant $O(\rho)$ on $[0,\rho]$. The identical estimates on a complex
+disk, integrating along radii, work for holomorphic functions continuous
+on its closure. The apparent singularity is removable. The estimates are
+uniform in a complex neighborhood of any fixed real parameters, since the
+sources are entire in $Z,K$. Uniform convergence of the iterates proves
+joint analyticity, and real uniqueness accounts for every smooth axis germ.
+
+\paragraph{One residual at the opposite axis.}
+Use $\dd s=\dd y/\sqrt Q$, $r=Q'/\sqrt Q$ and $z=\sqrt Q\,Z'=(f,b)$.
+These are independent of the positive coordinate scale. Equation
+\eqref{eq:flux} becomes
+\[
+ Z_s=z,\qquad r_s=C-r^2/2,\qquad z_s=\mathbf H-rz/2,\qquad
+ r(2f+b)-f^2-fb-b^2-2H_1-H_2=0 .
+\]
+Flow from $Z_0=(\log g,\log p)$ to $r=-N$ for an integer $N>4$,
+requiring $0<G<1$ along the way. The crossing is unique and transverse
+since $C<4$. At a regular inward axis the variable $\sigma=1/r^2=Q/(Q')^2$
+is $y+O(y^2)$. Thus at $r=N$ the inward germ maps its initial value
+$\widehat Z_0$ to $\widehat Z_0+O(N^{-2})$ analytically, with the same
+bound on the derivative of the correction. This map is invertible on
+each bounded convex parameter box for sufficiently large $N$.
+Take its inverse at the observed $Z$ and denote the resulting inward
+velocity by $\widehat z=(\widehat f,\widehat b)$.
+
+Require both velocities to have components of magnitude less than one.
+Where these operations are defined the analytic scalar test is
+\begin{equation}\label{eq:match}
+              b-f+\widehat b-\widehat f=0 .
+\end{equation}
+Indeed $z$ and $-\widehat z$ obey the same constraint at $r=-N$.
+On the line of fixed $b-f$ its directional derivative along $(1,1)$ is
+$3(r-f-b)<0$. Hence \eqref{eq:match} forces $z=-\widehat z$.
+Rescale the inward germ to match $Q$ at the section and reverse its
+direction. Interior uniqueness joins the two solutions. Conversely,
+a complete solution satisfies this test for every sufficiently large
+$N$ in a box containing its second axis data in the interior.
+Exhausting by boxes gives a countable set of charts. The test is
+necessary and sufficient and makes no claim of finite-time rejection
+for every unsuccessful triple.
+
+For accepted triples the Kerr condition has a simple form. Evaluation of
+\eqref{eq:flux} and differentiation of its first flux at zero give
+\[
+ G'(0)=p-2g(1-g),\qquad G''(0)=\frac{K}{2gp}-2(1-g)(p-g).
+\]
+If $G''(0)=0$, the first equation of \eqref{eq:w} gives $W(0)=0$.
+Integrating the second from zero bounds $|W'|$ near zero by a constant
+times $\sup_{[0,y]}|W|$, because $Q$ vanishes simply. This forces $W=0$
+locally and then everywhere. Consequently a profile is Kerr exactly when
+$K=4gp(1-g)(p-g)$.
+
+\subsection{Isometry classes}
+The lattice spanned by the two primitive collapsing directions gives the
+cover. By van Kampen the fundamental group is the full period lattice
+modulo this span. Keeping both circles primitive requires the projections
+of the finite group to both circles to be injective. These are exactly
+the free cyclic actions
+\[
+ (z_1,z_2)\longmapsto (\zeta z_1,\zeta^q z_2),\qquad
+ \zeta=e^{2\pi i/j},\quad j\ge1,\quad \gcd(j,q)=1 .
+\]
+Here $j=1$ denotes the cover. The weights refer to the signed generators
+in \eqref{eq:rod}. The group acts only on the compact section.
+
+Any pair isometry lifts to the covers. The effective tori are maximal in
+the compact group preserving the pair, since a three-torus would act freely
+on principal orbits and make the section a torus. Conjugacy of maximal
+tori on the quotient lets us make the isometry equivariant before lifting.
+The identity component of the lifted torus covers the torus and centralizes
+the deck group. On the cover a commuting deck map preserves both endpoints
+because the collapsing subgroups differ. It fixes the orbit coordinate
+and acts as an angular translation, constant by orthogonality. Thus the
+above list applies regardless of the initial choice of torus.
+
+The angular part of $h$ is co-closed. Uniqueness of its exact part fixes
+$G$ up to scale, which we remove by fixing its mean or by fixing $c=1$
+in the negative case. An equivariant isometry preserves normalized volume
+up to $x\mapsto\pm x$, and hence determines $Q=G|\dd x|^2$.
+The first generator $e_1=G(h+\dd\log G)^\sharp$ is intrinsic.
+Orthogonality at zero and the determinant fix $e_2$ up to sign.
+For $K>0$, $\omega'>0$ fixes this sign to be that of the interval map.
+Thus the rods are preserved or are swapped and both negated. In particular
+the only further identification for the negative case is
+\[
+ (g,p,K,j,q)\ \sim\ (G_+,P_+,K,j,q^{-1}\bmod j).
+\]
+The inversion goes with reversal of the profile. In the positive case
+use $(m,a,c)$ up to positive common scale, with $a$ changing sign under
+reversal. At $K=0$ the free sign of $e_2$ additionally permits
+$q\mapsto-q$. These possibilities are realized by the corresponding
+coordinate changes. A spacetime isometry on whole products maps each
+compact leaf onto an entire leaf by openness and compactness. Conversely
+a pair isometry extends by \eqref{eq:gn}. This proves the global
+identifications for these products without any choice of completion at
+infinity.
+
+\section{Comparison with homogeneous perturbations}\label{sec:pert}
+The homogeneous members are the equal-spin Myers--Perry--AdS throats
+\cite{BGKW}. A separate gravitational perturbation calculation contains
+the exact same sequence of radii as \eqref{eq:seed}. We explain both the
+agreement and a limitation in its interpretation.
+
+Let $L^2=-4/\Lambda$ and $\gamma_0$ be the unit round metric on $S^3$.
+For $G=m$, $c=1$, $\Lambda=-1$, substitute the primitive periods in
+\eqref{eq:recon}. With $\alpha=\tfrac12(1+x)\dd\theta_-
+-\tfrac12(1-x)\dd\theta_+$ the result is
+\[
+ \frac{\gamma}{L^2}=X(\gamma_0-\alpha^2)+2X(1+X)\alpha^2,
+ \qquad X=\frac{m}{1-3m}.
+\]
+Thus $X$ is the squared horizontal scale in AdS units. In the notation
+of Durkee and Reall \cite{DR} it is $r_+^2/L^2$, where their radial
+coordinate differs from the Kerr--Schild coordinate of Section~\ref{sec:kerr}.
+The first seed has $X=3/5$ and volume radius
+$(A_H/(2\pi^2))^{1/3}/L=(12\sqrt{3}/25)^{1/3}\simeq0.94030$.
+
+Consider the scalar-derived gravitational matrix of \cite[Eq.~(B.58)]{DR}
+for $N=1$, zero fibre Fourier number and harmonic index $\kappa\ge2$.
+Omit its last row and column as prescribed there. Put
+$M=r_+^2\mathcal O^{(2)}/L_2^2$, where $L_2$ is the AdS$_2$ radius,
+$S=4\kappa(\kappa+1)$, $D=S-8$ and $d=4+6X$.
+Using $r_+^2/L_2^2=4+12X$, $B^2/r_+^2=2(1+X)$ and
+$r_+^2/E^2=2+4X$ in their notation, expansion gives
+\begin{align*}
+ U(\mu)&=(S+16+24X-\mu)(D-\mu)-4Dd,\\
+ V(\mu)&=(S+24+32X-\mu)U(\mu)-12Sd(D-\mu),\\
+ \det(M-\mu I)&=U(\mu)V(\mu),\qquad
+ \det M=[S(S-8)]^2(S-24-40X).
+\end{align*}
+At $X_*=(S-24)/40$, $\mu=0$, we have $U=SD>0$,
+$V_\mu=-SD-12d(S+8+24X_*)<0$ and $V_X=-40SD<0$.
+For $\kappa\ge3$ a simple eigenvalue crosses zero downwards at positive
+$X_*$. For $\kappa=2$ the zero occurs only in the flat limit.
+For $\kappa=n+3$,
+\begin{equation}\label{eq:zeros}
+ S-24-40X=4[d_n+6-10X],\qquad
+ X_*=\frac{(n+1)(n+6)}{10}.
+\end{equation}
+The bracket is precisely the degree-$n$ eigenvalue of
+$\mathcal H_0-10/(3b)$ in \eqref{eq:eig}. This factorization compares
+the entire homogeneous family.
+
+The two separated weights $\tfrac12\pm\sqrt{\tfrac14+\mu/(4+12X)}$
+take values $1,0$ at the crossing. The Breitenlohner--Freedman bound is
+instead reached at $\mu/(4+12X)=-1/4$. Durkee and Reall
+\cite[Sec.~2.2.2]{DR} observe that their Weyl variable vanishes for
+deformations between near-horizon geometries. Thus \eqref{eq:zeros}
+alone cannot identify the perturbation with the tangent to the new
+branch or establish any dynamical instability.
+
+\section{Horizon area at fixed angular momenta}\label{sec:area}
+The angular integral $K$ is useful for the ODE. A physical comparison
+calls for fixing the two angular momenta separately. Work on the spherical
+cover with $\Lambda=-1$, $L=2$, interval $[-1,1]$ and positive spin
+conventions $m_-=v_-$, $m_+=-v_+$. Use the horizon Komar integrals
+\cite[Eq.~(32)]{review} and dimensionless charges
+\[
+ J_i=\frac1{16\pi G_5}\int_H h(m_i)\,\dd V_\gamma,\qquad
+ a_H=\frac{A_H}{2\pi^2 L^3},\qquad j_i=\frac{4G_5 J_i}{\pi L^3}.
+\]
+Here $G_5$ is Newton's constant. The entropy is $A_H/(4G_5)$.
+For $i=\pm1$ write
+\[
+ q_i=|Q'_i|,\quad l_i=2G_i\sqrt{P_i}/q_i,\quad
+ U=\int_{-1}^1 G\,\dd x=\frac{4-q_--q_+}6,\quad D=\omega_+-\omega_- .
+\]
+The charges depend only on endpoint data,
+\begin{equation}\label{eq:charges}
+ D=\frac{4(1-U)}{\sqrt K},\qquad
+ a_H=\frac{l_-l_+D}{2},\qquad j_i=\frac{a_H l_i D(q_i+2U)}4 .
+\end{equation}
+Indeed the absolute determinant of the primitive generators is $l_-l_+D$
+and the original volume density is one. At each axis
+\[
+ QB\longrightarrow
+ \begin{pmatrix}-k\omega&-\omega Q'-k\omega^2\\ k&Q'+k\omega\end{pmatrix}.
+\]
+Integrating the $22$ entry of \eqref{eq:ang} gives $kD=2U+q_-+q_+$.
+In the shear $\omega_-=0$ the first row gives
+$\int_{-1}^1 h(m_i)\,\dd x=l_iD(q_i+2U)$, proving \eqref{eq:charges}.
+All integrals on a quotient of order $j$ divide by $j$ for these same
+descended vector fields.
+
+\subsection{Matching Kerr at the same spins}
+Write $G=m+zx$ for Kerr. Substitution in \eqref{eq:charges} yields
+\begin{equation}\label{eq:kcharges}
+ a_K^2=\frac{2m(m^2-z^2)(1-2m)}{[(1-3m)^2-z^2]^2},\qquad
+ j_-^2=a_K^2\frac{(m-z)(1-2m)(1-m+z)}{(m+z)(1-3m+z)^2}
+\end{equation}
+and $j_+^2$ by reversing $z$. To see that the comparator is unique, put
+$X=m-z$, $Y=m+z$, $s=X+Y$, $p=XY$, $b=1-s-X$, $d=1-s-Y$.
+The domain is $X,Y,b,d>0$. At fixed $0<s<2/3$ the ratio
+$j_-^2/j_+^2=X^2(1-X)d^2/[Y^2(1-Y)b^2]$ strictly increases from zero
+to infinity with $X$, since $X,Y<1/2$. Direct differentiation gives
+\[
+ \det\frac{\partial(\log j_-^2,\log j_+^2)}{\partial(X,Y)}
+ =\frac{2[s(1-s)^2(3-2s)+p(1-s^2+p)]}{p(1-X)(1-Y)s(1-s)bd}>0 .
+\]
+Along any fixed ratio $j_+$ therefore increases with $s$. Its limits
+are zero and infinity as $s$ runs from $0$ to $2/3$, by \eqref{eq:kcharges}.
+Thus every positive pair determines a unique analytic Kerr comparator.
+
+\subsection{A local entropy difference}
+On $G'(0)=0$ use $\tau=W^{(n)}(0)/n!$, a local analytic amplitude since
+the Jacobi polynomial has nonzero leading coefficient. In particular
+$\tau=G'''(0)/G(0)$ at $n=0$ and $\tau=G''''(0)/G(0)$ at $n=1$.
+Our exact Taylor calculation gives
+\begin{equation}\label{eq:excess}
+ \frac{A_H}{A_K(J_-,J_+)}-1=
+ \begin{cases}
+ \displaystyle \frac{3683}{1805895000}\tau^4+O(\tau^6),& n=0,\\[4pt]
+ \displaystyle -\frac{1}{68318250}\tau^3+O(\tau^4),& n=1 .
+ \end{cases}
+\end{equation}
+Thus the first family has larger area on both sides near the seed.
+The second family has equal spins and the area comparison changes sign.
+Indeed reflection sends $W(x)$ to $-W(-x)$ and interchanges the two
+charges. By local uniqueness this makes the ratio even for even $n$ and
+the profile symmetric for odd $n$.
+
+Here are the finite rational operations giving \eqref{eq:excess}.
+Use ordinary Taylor coefficients in $\tau$, with $G_0=m_n$,
+$b=1-3m_n$, $Q_0=b(1-x^2)$, $W_0=0$. At step $r\ge1$ solve
+\[
+ b[(1-x^2)W_r''-8xW_r'+d_nW_r]
+ =-\sum_{i=1}^{r-1}(Q_i W_{r-i}''+4Q_i'W_{r-i}'+28G_i W_{r-i}).
+\]
+In descending monomials the diagonal is $b[d_n-j(j+7)]$. At $j=n$
+the right side fixes $G_{r-1}(0)$ for $r>1$, with coefficient
+$-(3d_n+28)$. The coefficient of $x^n$ in $W_r$ is $\delta_{r1}$.
+Polynomial solutions give the analytic family's Taylor coefficients since
+the only regular homogeneous freedom is the Jacobi mode. Integrate
+$G_r'''=(GW)_r$ with $G_r''(0)=-(QW'+3Q'W)_r(0)/10$, $G_r'(0)=0$ and
+leave $G_r(0)$ for the next step. Solve $Q_r''=6G_r$ with zero boundary
+values. Continue through the resonant row one degree beyond the desired
+order. At each axis use
+\[
+ P=Q'G'+2G(1-G),\quad P'=Q'(2G''-G'^2/G)+2GG',\quad
+ K=GPQ'P'-2G^2P^2+P^3 .
+\]
+Square \eqref{eq:charges} to keep arithmetic rational. At each degree
+solve the two linear equations for the next coefficients of $m,z$ in
+\eqref{eq:kcharges}, using the squared-spin Jacobian at the seed.
+The first nonzero coefficients of $a_H^2/a_K^2-1$ are $3683/902947500$
+and $-1/34159125$ respectively. Taking the square root gives
+\eqref{eq:excess}. The comparison fixes $L,G_5$ and both angular momenta.
+No asymptotic mass or thermodynamic stability follows from it.
+
+\section{Scope and reproducibility}
+The positive result is an explicit classification under biaxial symmetry.
+In the negative case, the matching equation describes the allowed profiles
+implicitly. Neither the number of its roots at prescribed data nor a census
+of its zero set is needed for the counterexample. The distinction from
+the homogeneous classification in \cite{BGKW} is that invariance under two
+commuting rotations allows the metric to vary along the orbit interval.
+A related bifurcation mechanism in a different theory occurs for static,
+electrically charged AdS horizons \cite{HKS}.
+
+The existence and non-isometry proofs above need no floating-point input.
+The accompanying Lean development gives an alternative contraction proof
+of non-affine data at $\Lambda=-1$ and $G'''(0)/G(0)=10^{-4}$, and proves
+the negation of the universal affine target in Physics Commons PC-003461.
+The comparison file is built by \texttt{lean/verify.py}. The geometric
+development includes the negative-sign isometry argument in
+\texttt{lean/CatalogFamily.lean}. The implicit-function proof here and the
+charge and spectral comparisons are written arguments. The scripts
+\texttt{physics\_series.py}, \texttt{charge\_audit.py} and
+\texttt{durkee\_reall.py} in the accompanying research directory check
+the Taylor recurrence, direct integration of the angular momentum densities
+and characteristic polynomial, respectively.
+
+A black-hole interpretation requires additional radial data. The transverse
+equation of Li and Lucietti \cite{LL} tests the first derivative away from
+the horizon. Even a smooth solution of that linear equation would leave
+higher-order compatibility, nonlinear existence and the boundary conditions
+at infinity to be established.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{review} H.~K. Kunduri and J. Lucietti,
+\emph{Classification of near-horizon geometries of extremal black holes},
+\arx{1306.2517}.
+\bibitem{KL} H.~K. Kunduri and J. Lucietti,
+\emph{A classification of near-horizon geometries of extremal vacuum black holes},
+\arx{0806.2051}.
+\bibitem{Luc} J. Lucietti,
+\emph{On the nonexistence of extreme anti-de Sitter black rings},
+\arx{1808.02727}.
+\bibitem{GLPP} G.~W. Gibbons, H. L\"u, D.~N. Page and C.~N. Pope,
+\emph{The general Kerr-de Sitter metrics in all dimensions},
+\arx{hep-th/0404008}.
+\bibitem{BGKW} E. Bahuaud, S. Gunasekaran, H.~K. Kunduri and E. Woolgar,
+\emph{Extreme 5-dimensional black holes with $SU(2)$-symmetric horizons},
+\arx{2409.00910}.
+\bibitem{DR} M. Durkee and H.~S. Reall,
+\emph{Perturbations of near-horizon geometries and instabilities of Myers--Perry black holes},
+\arx{1012.4805}.
+\bibitem{HKS} G.~T. Horowitz, M. Kolanowski and J.~E. Santos,
+\emph{A deformed IR: a new IR fixed point for four-dimensional holographic theories},
+\arx{2211.01385}.
+\bibitem{LL} C. Li and J. Lucietti,
+\emph{Transverse deformations of extreme horizons},
+\arx{1509.03469}.
+\end{thebibliography}
+\end{document}

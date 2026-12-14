@@ -1,0 +1,13 @@
+det gamma = 1
+residual[x,x] / (E/(2Q)) = 1
+residual[0,1] = 0
+residual[0,2] = 0
+residual[1,1] = 0
+residual[1,2] = 0
+residual[2,2] = 0
+(Q E)' on flow = 0
+fourth-order eq residual on flow = -(6*Lambda*G(x)**2*P(x)**2 + 4*c*G(x)*P(x)**2 - k**2 - G(x)*P(x)**2*Q(x)*u(x)**2 - G(x)*P(x)**2*Q(x)*u(x)*v(x) - G(x)*P(x)**2*Q(x)*v(x)**2 + 2*G(x)*P(x)**2*R(x)*u(x) + G(x)*P(x)**2*R(x)*v(x) - P(x)**3)*Q(x)/(G(x)**2*P(x))
+  ... divided by E: -P(x)*Q(x)/G(x)
+Q'' + 2c + 6 Lam G on flow = 0
+*(h^dh) = -k/G(x)**3
+ALL OK

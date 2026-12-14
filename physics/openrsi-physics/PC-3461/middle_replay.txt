@@ -1,0 +1,70 @@
+PC-3461 intermediate directions, 13 December 2026
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Generated middle_flow.cpp including shared routines, ignoring comments
+SHA-256 b99cfc0b0f6e6992c45f42ebb80d8f217f5f2959425272d40804fdeeb3857d5d
+
+Exterior and positive cone checks
+PASS potential monotonicity on 256 boxes
+PASS 0.80 0.20 0.40 0.75 2.80 6628 leaves 13000 cells
+PASS 0.45 0.09 0.45 0.75 5.00 349 leaves 442 cells
+PASS 0.60 0.14 0.45 0.75 4.00 765 leaves 1274 cells
+PASS 0.87 0.24 0.40 0.50 2.80 15988 leaves 31720 cells
+PASS 0.80 0.15 0.65 1.00 2.80 525 leaves 794 cells
+PASS 0.80 0.10 0.80 1.50 2.80 306 leaves 356 cells
+PASS monotonicity and asymptotic growth for the tapered cones
+PASS 0.89 0.38 0.16 0.45 2.80 17983 leaves 35710 cells
+PASS 0.89 0.35 0.16 0.60 2.80 6677 leaves 13098 cells
+PASS 0.89 0.30 0.16 0.75 2.80 1545 leaves 2834 cells
+PASS 0.89 0.24 0.16 1.00 2.80 507 leaves 758 cells
+PASS 0.89 0.20 0.16 1.50 2.80 421 leaves 586 cells
+PASS 0.85 0.33 0.16 0.55 2.80 2746 leaves 5236 cells
+PASS 0.85 0.28 0.16 0.75 2.80 1263 leaves 2270 cells
+PASS 0.80 0.25 0.16 0.75 2.80 967 leaves 1678 cells
+PASS 0.80 0.22 0.16 1.00 2.80 648 leaves 1040 cells
+PASS 0.80 0.17 0.16 1.50 2.80 387 leaves 518 cells
+PASS 0.70 0.19 0.16 1.00 3.50 886 leaves 1516 cells
+PASS 0.60 0.15 0.16 1.00 4.00 1680 leaves 3104 cells
+PASS 0.55 0.13 0.15 1.00 4.20 1550 leaves 2844 cells
+PASS 0.50 0.12 0.13 1.00 4.50 928 leaves 1600 cells
+PASS 0.45 0.10 0.12 1.00 5.00 910 leaves 1564 cells
+PASS 0.40 0.08 0.10 1.00 5.75 487 leaves 718 cells
+PASS 0.35 0.07 0.09 1.00 6.50 725 leaves 1194 cells
+PASS 0.30 0.06 0.07 1.00 7.60 622 leaves 988 cells
+PASS  7 exterior tiles  341565 leaves
+
+Two volume grids
+Independent split check of (15,6,0) 544203 leaves 72846251 flow tests
+t in [6/16,7/16]  30 tiles  635034 leaves  82855445 flow tests  max depth 26
+t in [7/16,8/16]  30 tiles  222121 leaves  27088425 flow tests  max depth 25
+t in [8/16,9/16]  104 tiles  893990 leaves  102652796 flow tests  max depth 24
+t in [9/16,10/16]  104 tiles  644737 leaves  70287344 flow tests  max depth 24
+t in [10/16,11/16]  104 tiles  557476 leaves  57905863 flow tests  max depth 23
+t in [11/16,12/16]  104 tiles  326152 leaves  31101420 flow tests  max depth 23
+t in [12/16,13/16]  104 tiles  243078 leaves  21849753 flow tests  max depth 22
+t in [13/16,14/16]  104 tiles  176291 leaves  15379347 flow tests  max depth 21
+t in [14/16,15/16]  104 tiles  133014 leaves  11039263 flow tests  max depth 20
+t in [15/16,16/16]  104 tiles  781203 leaves  61666608 flow tests  max depth 32
+PASS  892 tiles  no unresolved boxes
+4613096 leaves 481826264 flow tests
+
+Scalar, double-end, negative cone and upper-discriminant checks
+MID_RADIAL: curvature, convexity and integral identities verified
+PASS axis identity, double-end cancellation, energy and cut margins
+PASS affine curvature, exterior power conditions and grid margins
+PASS rough block and entry
+PASS small block, oscillator, amplification cut
+PASS energy iteration
+PASS slope estimates
+PASS linear response and strict variation of the angular integral
+PASS earlier incoming segment and both exit tests
+PASS tangent cone and contraction before the bridge test
+PASS fixed-c direction and normalized axis mode at the initial cut
+PASS 20 cells near m=0.4375
+PASS 20 cells near m=0.444444444
+PASS 1536 cells across [0.42,0.45]
+PASS local potential ranges
+PASS negative clip 0.800 0.125 68078 cells
+PASS negative clip 0.950 1.000 69254 cells
+PASS 192 potential boxes, including both limiting m values
+PASS axis bounds, angular energy and curvature bootstrap
+PASS weighted virial, linear response and both projection tests
