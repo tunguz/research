@@ -1,5 +1,7 @@
 # PC-3461 negative-Λ progress report, 12 December 2026
 
+> This is the earlier assessment. The [subsequent branch results](BRANCH_RESULTS.md) supersede the status of the order-six search and the interrupted two-axis replay and report the next certificates.
+
 **The all-order branch problem is still open.** The main advance is a
 formal classification of the geometries and of the components that
 meet Kerr in their closure. The distinction matters because a

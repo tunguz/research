@@ -1,0 +1,98 @@
+PC-3461   Projected tests at every angular constant   13 December 2026
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Assumptions and replay commands appear in UNIFORM_FLOW.md, ZERO_DIRECTION.md,
+ALL_CONE.md, ALL_D.md, ALL_D_P.md and ALL_RADIAL.md.
+
+Generated flow    SHA-256 f28d35374f773def81648c2067bca37e1d166daa3b16928d2b3c7b155ea8d9e1
+Per-tile records  SHA-256 75b90504e2da865140a8242bb74a9762a8b1479b225734de2dc56847cce67253
+PASS volume 1290 tiles 1091098 nodes 597149 leaves 57984324 steps 21 max depth
+PASS direction 1075 tiles 858496 nodes 500198 leaves 19455398 steps 20 max depth
+Volume decisions 236144 transverse 272527 flow exclusions 88478 input cuts
+Direction decisions 14763 transverse 274837 flow exclusions 210598 input cuts
+
+Steps count solver visits, including trials that end in subdivision.
+A transversality decision applies conditionally to any stable shot
+in the box. Its count does not measure the number of solutions.
+The log audit checks subdivision arithmetic only. The numbers here
+come from full runs including the interval integrations.
+
+Incoming tests
+PASS state domain
+PASS d 0.080 with 10737 leaves 21410 cells
+PASS d 0.100 with 11571 leaves 23078 cells
+PASS d 0.110 with 10349 leaves 20634 cells
+PASS d 0.120 with 25712 leaves 51360 cells
+PASS d 0.130 with 8508 leaves 16952 cells
+PASS d 0.150 with 16820 leaves 33576 cells
+PASS d 0.170 with 21166 leaves 42268 cells
+PASS d 0.190 with 26150 leaves 52236 cells
+PASS d 0.200 with 23678 leaves 47292 cells
+PASS d 0.210 with 15349 leaves 30634 cells
+PASS d 0.250 with 160955 leaves 321846 cells
+PASS d 0.250 with 50163 leaves 100262 cells
+PASS d 0.280 with 127403 leaves 254742 cells
+PASS d 0.300 with 375628 leaves 751192 cells
+
+Reverse comparison and transfer
+Axis C++ SHA-256 7ef0d8b80193c2cdd246147aabb3620831f546ad85f0e1fcb05dc0d05cf0b1fe
+PASS polynomial
+PASS barrier, 11389 cells
+PASS enclosure M 9.735, Y 7.97367, p 13.5996, E sqrt(d) 1.83313
+PASS 2403923 cells 206962 accepted 2086448 germs
+
+Single-cut exclusion
+PASS 256 face boxes, p upper -0.133418653
+
+Face P=0    C++ SHA-256 97cd558927e6a4686f9c627a7e34e1960bf95a9a2ba9d48bb44106abcedd3312
+PASS angular cone. Shifted |du| lower 0.00415400133, |dv|,|dw| upper 0.000772354769 0.000374075197
+PASS original A+ exit sections
+PASS 20 exclusion and 12 shifted tangent intervals
+PASS both P=0 sectors (150 angular intervals, 629830 accepted axis boxes, 44 A+ and 170 angular tests).
+
+Face D_0=0  C++ SHA-256 4431eaf512925ea538f5a3d3941def1e4b71f3291998c81ca14132e8be704ed0
+PASS A+ exit sections.
+PASS two fixed-direction sectors (134 angular intervals, 33104 accepted axis boxes, 15 A+ and 0 double-end tests).
+
+Independent wing bounds
+bounds 0.47101930[63] 0.86334674[178] 0.94012055[186]
+
+SHA-256 of standalone checkers and included C++ sources
+08a89218dbeb39c628421cfa3b60c3bc639bb41ece33e86bce73bde6aed31c91 all_cone.cpp
+97b7ca70765b03d9c789d802765ba26955e4b9cf0b0a1914d3054444b1a6efdc all_cone_reverse.cpp
+ee4dfe86644cd6c3e0488fdd5c0ba5a77387760e785d81d51615e7d7f0bfc2fe mid_cone.cpp
+c9343213d0fa7e5d5ee4b9764bd516d49efa60f91ef2f88d4967a0ac21695ab5 all_d_face.cpp
+522bbad3ca5a7d8b7d7b2f67471e5c3a5ad6e6f0371513a7c9542c660aaa284b all_d_p_vertex.cpp
+cf1d497c3b6946efc0f17b41dfcac74381a6ef5e319d40f9beea1b621efa73b3 verify_tail_faces.cpp
+d7edab96f07d3d0173a235d11d73aa78cfd52e032a83d0d6893ba71501bd3447 all_radial.cpp
+
+Independent exact checks and coverage audit
+PASS both polynomial cuts and volume thresholds
+PASS both pairs of face directions and weighted vertex margins
+PASS exact comparison of angular widths
+PASS exact angular and volume overlaps
+PASS volume 1290 tiles 1091098 nodes 597149 leaves 57984324 steps 21 max depth
+PASS direction 1075 tiles 858496 nodes 500198 leaves 19455398 steps 20 max depth
+
+Previous strip and uniform homogeneous end
+PASS 192 potential boxes, including both limiting m values
+PASS axis bounds, angular energy and curvature bootstrap
+PASS weighted virial, linear response and both projection tests
+PASS curvature of the affine graph and overlap with upper theorem
+PASS explicit search domain inequalities
+PASS inner transversality, 33712 tangent tests, 13970 exclusions, 18420062 trial steps
+PASS 192 potential boxes, including both limiting m values
+PASS axis bounds, angular energy and curvature bootstrap
+PASS weighted virial, linear response and both projection tests
+
+Extended strip, ALL_CONE.md section 7
+reverse C++ SHA-256 d269f7f320eaefe55be92748c6072ad068b7b210500ffff34569f10aff2e0d67
+axis C++ SHA-256 63925607e2aca372d5bc3d463116ba8fe95b91151682bd214f57f5e7005023f6
+inner C++ SHA-256 354dea5f3354f0a8f5aac705bb6a2aeb794355fb1d63e6f65f629abe522efa00
+PASS canonical time gauge and central derivatives
+PASS corrected slow equations
+PASS enlarged potential box
+PASS polynomial
+PASS barrier, 171 cells
+PASS enclosure M 8.39229, Y 5.40502, p 8.66056, E sqrt(d) 1.45494
+PASS 188569 cells 14630 accepted 165488 germs
+PASS inner transversality, 50062 tangent tests, 5058 exclusions, 24009661 trial steps

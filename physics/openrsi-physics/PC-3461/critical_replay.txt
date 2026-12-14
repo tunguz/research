@@ -1,0 +1,204 @@
+PC-3461 · Negative cosmological constant · 12 December 2026
+Verification output from the angular maxima and components study
+Python 3.9.6, SymPy 1.14.0, python-flint 0.6.0, Apple Clang 21.0.0
+Assertions enabled. The groups below collect separate runs.
+See CRITICAL_RESULTS.md for scope, assumptions and reproduction steps.
+
+========================================================================
+Low-order certificates and local Hessians
+========================================================================
+
+verify_even_orders.py
+PASS  four positive coefficient tests at all Legendre degrees l >= 5
+PASS  three degree-20 certificates for the full Legendre sum
+PASS  independent coefficients agree at n = 0, 2, 4, 6
+
+verify_maxima_orders.py 10 --jobs 3
+Order 10 identities, parameter bounds and exact polynomial data passed.
+Block 1 passed on 256 slabs (457444 visits).
+Block 2 passed on 256 slabs (143584 visits).
+Block 3 passed on 256 slabs (3724400 visits).
+Order 10, K = 16610323918848/378890468381881. All matrix tests passed (4325428 visits).
+
+verify_maxima_orders.py 6 --jobs 3
+Order 6 identities, parameter bounds and exact polynomial data passed.
+Block 1 passed on 256 slabs (136336 visits).
+Block 2 passed on 256 slabs (75372 visits).
+Block 3 passed on 256 slabs (1705366 visits).
+Order 6, K = 220655994048/5053913144281. All matrix tests passed (1917074 visits).
+
+verify_maxima_orders.py 8 --jobs 3
+Order 8 identities, parameter bounds and exact polynomial data passed.
+Block 1 passed on 256 slabs (230224 visits).
+Block 2 passed on 256 slabs (103276 visits).
+Block 3 passed on 256 slabs (1857178 visits).
+Order 8, K = 72947961639/1665944009858. All matrix tests passed (2190678 visits).
+
+verify_order_higher.py 4
+Order 4 identities, bounds and exact coefficient conversion verified.
+Higher-order block 1 passed (63810 visits).
+Higher-order block 2 passed (47646 visits).
+Higher-order block 3 passed (417852 visits).
+All order-4 inequalities proved (529308 visits).
+
+verify_order_length.py
+Length checks passed. L <= 190*n/39 + 2707/156, B > b_n/10.
+
+verify_order_phase.py
+Verified the phase inequalities on 5303 lower and 213 upper boxes.
+
+verify_order_two.py
+Order-two identities and exact coefficient conversion verified.
+Order-two block 1 passed (258946 visits).
+Order-two block 2 passed (1031898 visits).
+Order-two block 3 passed (318052 visits).
+Order-two block 4 passed (692840 visits).
+Order-two block 5 passed (767488 visits).
+Order-two block 6 passed (442982 visits).
+Order-two block 7 passed (2664682 visits).
+All order-two inequalities proved (6176888 visits).
+
+verify_order_zero_identities.py and compiled verify_order_zero.cpp
+Order-zero algebra and scalar constants verified. K_0 = 3267/117649.
+Order-zero inequality proved on all boxes (2812444 visits).
+
+========================================================================
+Phase estimates, maxima, topology and continuation
+========================================================================
+
+ads_biased_shoot.py --self-test
+Passed homogeneous, energy and six-component variational checks.
+
+verify_ads_biased_wings.py
+Verified bias, upper-pole, envelope, regular cut, and scalar moment formulas.
+
+verify_basis_moments.py
+l B0_l2 mean_abs rho_sup rho2_sup rho_l2 B0_sup
+15 6.267866751242 1.508451029207 0.444797916241 0.012416476909 0.042168543108 57.849342212854
+17 6.356441661326 1.497446865122 0.393562170847 0.009535083820 0.034485777248 64.847826619924
+19 6.436044400173 1.489720175845 0.353635930550 0.007547994573 0.028874628733 72.517445193730
+21 6.508133857870 1.484083489964 0.320898160758 0.006120903769 0.024630229088 79.948810826887
+23 6.573883593091 1.479843654925 0.293486679607 0.005061980993 0.021328650819 87.375481962751
+25 6.634235311896 1.476573427645 0.270231989675 0.004255612796 0.018701162036 94.681540502461
+27 6.689948828893 1.473997585219 0.250276198705 0.003628169554 0.016570015260 101.832101760410
+29 6.741642392432 1.471932232882 0.232977928752 0.003129421075 0.014813442426 109.024812317595
+31 6.789823783656 1.470250653050 0.218446677635 0.002726550804 0.013345525839 116.590068547966
+PASS odd l from 15 to 31, nu <= 5/2
+
+verify_basis_norms.py
+PASS normalized L2 maximum for i,j<=198 occurs at i=j=198
+PASS 1.896854954115 < maximum < 1.896854954116
+PASS sup norm < 0.3811*l for 59<=l<=201 and i,j<=l-3
+
+verify_diagram_strip.py
+K dagger = 44601362970794681607899695857632614226706911/1016077703108051516886221163797540971116232704 lies strictly between K58 and K59.
+Verified phase bounds on 511 G intervals and 4283 reciprocal-p boxes.
+Length < 0.54915 pi (n+1) + 5.642.
+n <= 55 contradicts the weighted mean length bound.
+n <= 57 contradicts the length bound of PHASE_LOWER.md.
+M_58 < K_hom((1-0.000854)/3) < K_59.
+
+verify_effective_even.py
+PASS mean and flux constants, Legendre inversion and quadratic length gap
+PASS phase coordinate, Riccati contraction and Jacobi basis bounds
+PASS final Rayleigh inequality, ratio <= 0.404038 rounded
+
+verify_effective_tail.py
+PASS uniform odd bound for n >= 199
+PASS diagonal 8889 worst bound 9930499377/10000000000 at n 15
+PASS quartic 30 worst bound 682174461/1250000000 at n 11
+
+verify_finite_even.py
+PASS all 94 even orders from 12 to 198 {'diagonal': 128, 'coarse': 2908, 'quartic': 16, 'shift': 2024}
+quartic upper bound 9637493001/10000000000 at n = 14 slab 8
+diagonal upper bound 1093566523/1250000000 at n = 12 slab 8
+
+verify_legendre_sums.py
+Bounds for nu <= 2.5
+Checking 94 odd degrees 15 to 201.
+PASS sum |h_j-ht_j| <= 0.3889105 (largest bound at l=15)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.7142995 (largest bound at l=15)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.7076411 (largest bound at l=15)
+PASS mean A ht'^2/F <= 0.8782932 (largest bound at l=15)
+Bounds for nu <= 2.25
+Checking 89 odd degrees 25 to 201.
+PASS sum |h_j-ht_j| <= 0.2609273 (largest bound at l=25)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.6374173 (largest bound at l=25)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6541355 (largest bound at l=25)
+PASS mean A ht'^2/F <= 0.6993076 (largest bound at l=25)
+Bounds for nu <= 2.14
+Checking 84 odd degrees 35 to 201.
+PASS sum |h_j-ht_j| <= 0.1993487 (largest bound at l=35)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.6070764 (largest bound at l=35)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6321347 (largest bound at l=35)
+PASS mean A ht'^2/F <= 0.6403316 (largest bound at l=35)
+Checking 82 odd degrees 39 to 201.
+PASS sum |h_j-ht_j| <= 0.1826462 (largest bound at l=39)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.5995830 (largest bound at l=39)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6303872 (largest bound at l=39)
+PASS mean A ht'^2/F <= 0.6268665 (largest bound at l=39)
+Checking 72 odd degrees 59 to 201.
+PASS sum |h_j-ht_j| <= 0.1302092 (largest bound at l=59)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.5781225 (largest bound at l=59)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6254419 (largest bound at l=59)
+PASS mean A ht'^2/F <= 0.5909708 (largest bound at l=59)
+
+verify_medium_phase.py
+PASS smoothed mean bound with coefficient 0.67 up to b = 0.0141
+PASS n >= 10  H/b_n > .821  (214 low G intervals, 1337 high reciprocal-p boxes)
+PASS n >= 12  H/b_n > .850  (233 low G intervals, 1595 high reciprocal-p boxes)
+PASS n >= 18  H/b_n > .904  (331 low G intervals, 4072 high reciprocal-p boxes)
+PASS n >= 26  H/b_n > .93  (385 low G intervals, 4166 high reciprocal-p boxes)
+PASS n >= 36  H/b_n > .952  (407 low G intervals, 4211 high reciprocal-p boxes)
+
+verify_odd_paths.py 1
+1 K [0.03849163513575257036640 +/- 4.96e-24] parallel [-1.3108e-5 +/- 2.01e-10] transverse [-0.0022499 +/- 3.79e-8] contraction test [1.1422e-17 +/- 4.79e-22]
+1 8 pieces, 208 nodes, worst test [0.0302247 +/- 1.59e-8]
+
+verify_odd_paths.py 3
+3 K [0.04276568038184674045189 +/- 7.85e-25] parallel [-6.8131e-8 +/- 1.10e-13] transverse [-5.9979e-5 +/- 3.08e-10] contraction test [1.5459e-14 +/- 4.79e-19]
+3 36 pieces, 1116 nodes, worst test [0.00844307 +/- 4.09e-9]
+
+verify_odd_peaks.py 23 19 15 11 7 3
+23 K [0.04389201621862342717189 +/- 1.30e-26] parallel [-5.2911e-16 +/- 4.50e-21] transverse [-4.5484e-10 +/- 4.59e-15] contraction test [1.8441e-11 +/- 3.43e-16]
+19 K [0.04388855072769876574745 +/- 3.14e-25] parallel [-4.4838e-15 +/- 2.92e-20] transverse [-1.7065e-9 +/- 1.02e-14] contraction test [6.7391e-9 +/- 4.73e-14]
+15 K [0.04387993742728046707599 +/- 3.21e-24] parallel [-5.8095e-14 +/- 3.14e-19] transverse [-8.3572e-9 +/- 4.53e-14] contraction test [3.6350e-9 +/- 2.24e-15]
+11 K [0.04385352629568867754114 +/- 1.17e-24] parallel [-1.4252e-12 +/- 4.30e-18] transverse [-6.1330e-8 +/- 1.86e-13] contraction test [4.2635e-7 +/- 2.55e-12]
+7 K [0.04373938470083627026545 +/- 4.65e-24] parallel [-1.0232e-10 +/- 1.84e-15] transverse [-9.0054e-7 +/- 2.10e-12] contraction test [1.3985e-7 +/- 1.48e-13]
+3 K [0.04276568038184674045189 +/- 7.85e-25] parallel [-6.8131e-8 +/- 1.10e-13] transverse [-5.9979e-5 +/- 3.08e-10] contraction test [1.5459e-14 +/- 4.79e-19]
+
+verify_odd_peaks.py 25 21 17 13 9 5 1
+25 K [0.04389296073211201456176 +/- 1.93e-24] parallel [-2.0477e-16 +/- 9.49e-22] transverse [-2.5297e-10 +/- 2.25e-15] contraction test [0.040233 +/- 3.09e-7]
+21 K [0.04389063505724991050892 +/- 4.76e-24] parallel [-1.4739e-15 +/- 1.70e-20] transverse [-8.5708e-10 +/- 3.71e-15] contraction test [3.5664e-10 +/- 5.25e-17]
+17 K [0.04388528580802368675050 +/- 2.10e-24] parallel [-1.5148e-14 +/- 1.51e-19] transverse [-3.6287e-9 +/- 8.46e-15] contraction test [2.2843e-7 +/- 3.31e-12]
+13 K [0.04387068224858787711399 +/- 2.19e-24] parallel [-2.6057e-13 +/- 1.40e-18] transverse [-2.1253e-8 +/- 4.52e-13] contraction test [5.6031e-8 +/- 1.32e-13]
+9 K [0.04381876730677754023249 +/- 3.12e-24] parallel [-1.0108e-11 +/- 6.03e-17] transverse [-2.0921e-7 +/- 6.78e-13] contraction test [2.8277e-6 +/- 2.68e-11]
+5 K [0.04352436523278948661312 +/- 1.07e-24] parallel [-1.7401e-9 +/- 4.01e-14] transverse [-5.4878e-6 +/- 6.09e-12] contraction test [6.1212e-11 +/- 7.16e-17]
+1 K [0.03849163513575257036640 +/- 4.96e-24] parallel [-1.3108e-5 +/- 2.01e-10] transverse [-0.0022499 +/- 3.79e-8] contraction test [1.1422e-17 +/- 4.79e-22]
+
+verify_phase_lower.py
+PASS smoothed weight, B <= b + b^3 log(1+4/b), length > 106.32 at K dagger
+
+verify_quartic.py
+PASS direct polynomial checks for all sorted tuples through index 3.
+PASS 9683 nonzero quartic terms through index 24.
+
+verify_stable_corridor.py
+PASS comparison bounds and K25 < 562917682741631/12824703626379264 < K26
+PASS canonical time gauge and central derivatives
+PASS corrected slow equations
+PASS potential derivative ranges by rational intervals
+PASS variation estimates and final coefficients
+PASS inner potential ranges by rational intervals
+PASS exterior exclusion, 4265115 cells, 441089 accepted inside, 3820367 scalar trials
+PASS inner transversality, 9376 tangent tests, 17838 exclusions, 3098135 trial steps

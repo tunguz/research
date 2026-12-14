@@ -1,6 +1,6 @@
 # PC-3461 · Biaxial vacuum horizons with a spherical universal cover
 
-**Proposed solution and independent review, 12 December 2026**
+**Proposed solution and independent review, updated 14 December 2026**
 
 **There are additional regular near-horizon geometries for every \(\Lambda<0\).** The example in [BRANCH.md](BRANCH.md) is the first of infinitely many bifurcations. For \(\Lambda>0\) the warp factor is necessarily affine, and the nonstatic solutions are Kerr–de Sitter throats and their compatible quotients.
 
@@ -14,6 +14,10 @@ This example uses the original note's normalization at the center. The general b
 
 The results below concern the [question in the local catalog](sources/PC-003461.json). They give an explicit classification for the positive sign, a local classification around *every* affine solution for the negative sign, and a global **implicit** description for the negative sign by a scalar matching equation in three real parameters. The global zero sets have not been enumerated. In particular there is no assertion that every non-affine solution continues to an affine one. No asymptotically AdS exterior is constructed.
 
+**Fixed first-axis data.** Take the normalized negative sign, put the left axis at \(x=0\) with \(Q_x(0)=1\), and prescribe \(G(0)=7/20,\ P(0)=91/200\). There is a non-Kerr geometry of **every** order with these same values. For each order the possible angular constants form a nonempty finite set. Its greatest member increases strictly with order and tends to \(0.04347525\). For sufficiently high orders there is only one member. The [proof](FIXED_AXIS.md) includes a two-dimensional range of data, [interval certificates](SHOT_EXAMPLES.md) and a [Lean proof of the order selection](lean/FixedAxis.lean) conditional on the open alternatives.
+
+**Isometries and extensions.** The [positive-sign audit](POSITIVE_AUDIT.md) converts weights in the original Kerr rotation planes to ordered axis labels and gives the isometry groups including the flat-base case. The [negative-sign audit](SPACETIME_AUDIT.md) proves continuation of local isometries on the simply connected complete spacetime and gives the exact obstruction to descending through each lens lattice. The original classification of compact-section data requires no choice of analytic completion.
+
 See [the negative-Λ status report](NEGATIVE_PROGRESS.md) for the geometric Lean verification, exact counts of components attached to Kerr and the remaining enumeration questions.
 
 ## Results at a glance
@@ -26,6 +30,7 @@ See [the negative-Λ status report](NEGATIVE_PROGRESS.md) for the geometric Lean
 | Could they be Kerr in different coordinates? | No, even allowing local five-dimensional isometries that move the horizon. | [Geometry and isometries](GEOMETRY.md) |
 | How are the angular periods fixed? | Two primitive collapsing circles determine the covering lattice. Finite enlargements give the lens spaces, with the identifications described below. | [Lens-space quotients and isometries](LENS_SPACES.md) |
 | What about large deformations? | A choice of first axis gives three real invariants. An analytic matching condition in these invariants is necessary and sufficient for a regular second axis. | [Global AdS parameter test](MATCHING.md) |
+| What if both first-axis values are fixed? | Finitely many constants per order. On an open region the eventual count is positive and odd. Near the upper homogeneous data it is one. | [Fixed axis values](FIXED_AXIS.md) |
 | How many solutions occur at fixed \(K\)? | Infinitely many for each \(0<K<32/729\). Fixing also the zero count gives a finite graph after adjoining the corresponding affine limits. | [Compactness and global paths](COMPACTNESS.md) |
 | What happens across all orders? | At fixed admissible \(K\) the component containing Kerr is the unique noncompact component. It has one end and countably infinite cycle rank. | [Fixed-\(K\) graph](BRANCH_TOPOLOGY.md#all-orders-together-at-fixed-k) |
 | How far do the branches continue? | At fixed slope constraint, either sign of amplitude reaches every smaller positive \(K\). At fixed zero count the smaller axis value of \(G\) tends to zero as \(K\to0\). | [Continuation and degeneration](CONTINUATION.md) |
@@ -104,7 +109,7 @@ This vanishes for \(\Psi\) on a twisting Kerr throat. Vanishing on an open inter
 
 [The verification for negative Λ](NEGATIVE.md) explains the normalization, smooth uniqueness at an axis and the correspondence with the original equations. For any accepted triple the warp is affine exactly when \(K=4gp(1-g)(p-g)\). Lean proves [the criterion and existence of triples violating it](lean/NegativeClassification.lean).
 
-Choose which axis comes first. For each \(0<K<32/729\), take \(0<g<1,\ p>0\) as the values of \(G,P\) at that axis. Retain exactly the triples passing [the scalar test (6)](MATCHING.md). This determines the entire normalized profile uniquely. A reversal of the profile exchanges the two axes. For the sphere this is the only remaining identification. For a lens quotient with weights \((1,q)\) modulo \(\ell\), reversal also sends \(q\) to \(q^{-1}\bmod\ell\).
+Choose which axis comes first. For each \(0<K<32/729\), take \(0<g<1,\ p>0\) as the values of \(G,P\) at that axis. Apply the guards in [the uniform shooting test](UNIFORM_SHOT.md). With \(d_0=K/(2gp)-2(1-g)(p-g)\), retain exactly the triples satisfying \(d_0\sin(\pi I)=0\). A single pair of sections at \(Q_x/\sqrt Q=\pm32\) works for all orders. The lifted phase \(I=n+1\) selects order \(n\), including its affine resonances. The [earlier scalar test (6)](MATCHING.md) is equivalent for acceptance. This determines the entire normalized profile uniquely. A reversal of the profile exchanges the two axes. For the sphere this is the only remaining identification. For a lens quotient with weights \((1,q)\) modulo \(\ell\), reversal also sends \(q\) to \(q^{-1}\bmod\ell\).
 
 For a non-affine profile put \(n=\#\{G'''=0\}\) in the interior. At fixed \(K,n\) there are only finitely many connected components before taking the reflection quotient. Write
 \[
@@ -114,7 +119,7 @@ For \(K<K_n\), two oriented affine resonances are joined by paths of non-affine 
 \[
   \lim_{n\to\infty} n^4(1-M_n/(32/729))=125/3.
 \]
-The [compactness and path argument](COMPACTNESS.md) and [branch topology proof](BRANCH_TOPOLOGY.md) also give finite fibers under any one of four first-axis measurements at fixed \(K,n\). [For variable \(K\)](BRANCH_TOPOLOGY.md#components-when-k-varies), one ordered non-affine component per order and sign has Kerr in its closure. Whether other components exist and the complete transition levels are open. The standalone counterexample is independent of them.
+The [compactness and path argument](COMPACTNESS.md) and [branch topology proof](BRANCH_TOPOLOGY.md) also give finite fibers under any one of four first-axis measurements at fixed \(K,n\). [For variable \(K\)](BRANCH_TOPOLOGY.md#components-when-k-varies), one ordered non-affine component per order and sign has Kerr in its closure. The [all-angle theorem](FULL_PROJECTION.md) excludes other components for sufficiently high orders. Its numerical cutoff, possible detached components at lower orders and the full low-order transition levels remain open. The standalone counterexample is independent of them.
 
 ## What was checked
 
@@ -130,6 +135,18 @@ python3 -B check_modes.py
 python3 -B check_geometry.py
 python3 -B check_flow.py
 ~~~
+
+The fixed-axis, endpoint and isometry checks also use python-flint 0.6 for the interval enclosures in the last command.
+
+~~~sh
+python3 -B uniform_shot.py
+python3 -B axis_transfer.py
+python3 -B check_positive_audit.py
+python3 -B spacetime_audit.py
+python3 -B shot_examples.py
+~~~
+
+For the [conditional shooting theorems](LEAN_PROJECTION.md#12-shooting-and-fixed-axis-values), run `python3 -B lean/verify_projection.py` with the pinned toolchain and Mathlib. This replay is independent of the registered benchmark.
 
 The [geometric classification](GLOBAL_VERIFICATION.md) can be reproduced with `python3 -B lean/verify_global.py` in the authorized environment.
 

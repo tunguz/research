@@ -2,6 +2,86 @@
 
 **The existence proof is complete.** Lean proves the existence of non-affine regular vacuum data at \(\Lambda=-1\) on \([-1,1]\). The proof has no unproved premises. Lean and Nanoda also accepted the exported proof and its dependencies. See the [mathematical argument](../EXISTENCE.md), [final Lean theorems](Existence.lean.inc), [compilation log](results/existence.txt) and [export replay log](results/export.txt).
 
+## Signed projection for negative Λ
+
+[FullProjection.lean](FullProjection.lean),
+[FullProjectionSection.lean](FullProjectionSection.lean) and
+[FullProjectionBand.lean](FullProjectionBand.lean) prove conditional
+results on uniqueness of the limiting shot and eventual regularity
+on a compact band. [PeakEnclosure.lean](PeakEnclosure.lean) proves
+the one-dimensional maximum and error bounds used in the finite
+calculation, conditional on the curvature and Taylor estimates.
+[EffectivePassage.lean](EffectivePassage.lean) and
+[EffectivePassageODE.lean](EffectivePassageODE.lean) derive the
+long-passage bound from the differential equations, nonnegativity,
+a bound on the radial variable, the energy integral estimate
+and a count of separated points.
+
+The order-five proofs in [FiveEntropy.lean](FiveEntropy.lean),
+[FiveProjection.lean](FiveProjection.lean), [FiveJacobi.lean](FiveJacobi.lean),
+[FiveWide.lean](FiveWide.lean) and [FiveAnnulus.lean](FiveAnnulus.lean)
+establish weighted entropy estimates, the numerical comparison and
+exclusion of the outer annulus. Under the stated profile and chart
+hypotheses, **Five.chartCapture** puts every candidate in the
+inner disk of radius .012. The external interval matrices,
+construction of the analytic chart and remaining geometric steps
+are described in [the global proof](../FIVE_GLOBAL.md).
+
+At order three [ThreeAnnulus.lean](ThreeAnnulus.lean) proves
+the annulus exclusion, [ThreePeak.lean](ThreePeak.lean) deduces
+global uniqueness from a local maximum, and [ThreeTopology.lean](ThreeTopology.lean)
+proves upper-level path connectivity, attachment and the angular
+range under stated assumptions. The [order-three proof](../THREE_GLOBAL.md)
+supplies the analytic inputs outside Lean.
+
+At order one [OneCap.lean](OneCap.lean) derives the mean and initial
+confinement estimates from the matrix signs and scalar inequalities.
+[OneCells.lean](OneCells.lean) and [OneCapCells.lean](OneCapCells.lean)
+verify two subdivisions with 88 and 154 leaves using kernel reduction.
+[OneBarrier.lean](OneBarrier.lean) gives the conditional variance
+bound. [StripAttachment.lean](StripAttachment.lean) proves the
+slope-based attachment deduction from a path and uniqueness, and
+a polynomial comparison of angular levels.
+
+At order zero [ZeroEntropy.lean](ZeroEntropy.lean) treats the
+zero-angular-constant obstruction and centered integral bound.
+[ZeroDisk.lean](ZeroDisk.lean) proves the conditional variance and
+degree-46 radius estimates. [ZeroWide.lean](ZeroWide.lean) verifies
+the mean and annulus deductions down to radius .116 for the larger
+interval, assuming the entrance and analytic bounds. See the
+[precise inputs](../LEAN_PROJECTION.md#9-order-zero).
+
+[OverlapSlope.lean](OverlapSlope.lean) proves the high-order
+curvature and rotation margins and the two-crossing theorem from
+the [stated analytic and lift hypotheses](../LEAN_PROJECTION.md#10-high-order-slope-counts).
+
+[AdjacentCaps.lean](AdjacentCaps.lean) verifies the
+[seed and exponential inequalities](../LEAN_PROJECTION.md#11-overlap-of-consecutive-orders)
+determining the first overlap of the reported intervals.
+
+[UniformShot.lean](UniformShot.lean) proves the lifted crossing and
+time estimates under the orbit hypotheses. [FixedAxis.lean](FixedAxis.lean)
+proves strict ordering of greatest roots from the open alternatives.
+See [the precise boundary](../LEAN_PROJECTION.md#12-shooting-and-fixed-axis-values).
+
+[The five endpoint modules](../LEAN_PROJECTION.md#13-endpoint-integral-equations)
+prove the contractions, holomorphy in the disk variable, the
+degree-62 tail bound and inverse recovery. [MiddleStep](MiddleStep.lean) and
+[MiddleContinue](MiddleContinue.lean) prove existence and error bounds
+for one polynomial flow step, including stability under changes to
+the initial point and amplitude.
+[MiddlePolynomial](MiddlePolynomial.lean) constructs and verifies
+the Taylor recurrence. [MiddleChain](MiddleChain.lean) joins
+certified steps into one unique trajectory on a finite grid under
+explicit numerical hypotheses. The numerical enclosures and joint
+analytic dependence remain outside this replay.
+
+The projection replay checks 252 declarations in 39 modules.
+The [scope and hypotheses](../LEAN_PROJECTION.md)
+explain the remaining analytic and geometric inputs. Run
+`python3 lean/verify_projection.py` from the parent folder to reproduce
+the [Lean and Nanoda checks](results/full_projection.txt).
+
 ## Main theorems
 
 | Lean declaration in the PC3461 namespace | Conclusion |

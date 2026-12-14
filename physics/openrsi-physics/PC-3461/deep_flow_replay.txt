@@ -1,0 +1,77 @@
+PC-3461   Projected stationary points   13 December 2026
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+The proofs and replay commands are in DEEP_FLOW.md, NEGATIVE_JETS.md,
+TAPERED_STRIP.md and SCALED_MODE.md. All computations are outside Lean.
+
+All five grids from deep_flow.py completed. The generated sources were
+byte-identical to the translation units used in the sweeps, and used the
+flags in middle_flow.compile_cpp. After rebuilding, 20 nontrivial tiles
+were replayed and matched exactly. The other three physical drivers and
+both independent proofs below were replayed in full. The number of step
+checks includes trials on boxes subsequently subdivided. The work counts
+do not count distinct shots. Different grids can overlap.
+
+The five grids use the following row order in deep_flow_tiles.txt.
+Case, three executable arguments, nodes, axis attempts, steps, transverse
+leaves, propagation exclusions, initial cuts, maximum depth. Cases 0 to 4
+are band, negative, positive, axis and corner respectively.
+
+Exact algebra, grid checks, counts and SHA-256 digests
+PASS affine equations, signs, fixed direction and shear
+PASS conversion at the first cut
+PASS regularized equations, directional powers and small-E cutoff
+PASS domain thresholds and rational margins
+PASS full parameter cover 13223 tiles
+PASS band {'tiles': 1161, 'nodes': 7851552, 'steps': 537886992, 'transverse': 1524725, 'excluded': 2228815, 'cuts': 212844} max depth 32
+PASS negative {'tiles': 667, 'nodes': 856568, 'steps': 72928966, 'transverse': 151311, 'excluded': 209883, 'cuts': 83098} max depth 25
+PASS positive {'tiles': 667, 'nodes': 644060, 'steps': 56578420, 'transverse': 116275, 'excluded': 161205, 'cuts': 47885} max depth 30
+PASS axis {'tiles': 8448, 'nodes': 209518, 'steps': 5098045, 'transverse': 16763, 'excluded': 51928, 'cuts': 40292} max depth 27
+PASS corner {'tiles': 2280, 'nodes': 3685182, 'steps': 18792494, 'transverse': 65944, 'excluded': 178418, 'cuts': 1599369} max depth 31
+Total {'tiles': 13223, 'nodes': 13246880, 'steps': 691284917, 'transverse': 1875018, 'excluded': 2830249, 'cuts': 1983488}
+PASS negative tests
+deep_flow_tiles.txt a0e01b51c6580f4ec2ae99996f5841bf16760530cae0e026663989b5013ed15b
+band 89fba2b85626a3b67430845e74e954938290849f1df20e7e7e41a52f0a40174a
+negative 048bddb1e3e1d66b4b473b80b56fef0b83ed9182d9db8632ed4367fc353f5937
+positive 63695b158c1fed181fb6bd26f0788c77861db9969085def94b18891c65db8704
+axis b48cf000ce33498157679e37af57ca8d2867456ad111fb1973810ede5a1973b3
+corner 059fbc7f9c27864dbedee7ebf70579e758996a27570df7d54cec71446824bc43
+
+negative_jets.py
+Log audit only
+PASS scalar 16 tiles 30618 23523 179260 1629 8812 4876 max depth 30
+PASS band 520 tiles 274884 243558 9168892 36039 70337 31326 max depth 29
+PASS outer 1240 tiles 563704 529572 25071402 98386 149954 34132 max depth 29
+e26f20d0ec66ee0fe5b56fddae97388adddaca8adaaa8d3bf8eb6de6a7708947  negative_jets_tiles.txt
+
+narrow_jets.py
+Log audit only
+PASS scalar cut 16 tiles 42830 33850 265660 2336 13038 6049 max depth 33
+PASS physical flow 2040 tiles 474914 430389 26688367 62527 131425 44525 max depth 40
+4b64b2938f78a161091ee56e23b221c1edaf99e5ed8faa8a54582a4771a11628  narrow_jets_tiles.txt
+
+cutoff_jets.py
+Log audit only
+PASS scalar cut 16 tiles 69702 57592 493826 3829 23357 7673 max depth 36
+PASS physical flow 1240 tiles 513850 467914 22553234 83718 127891 45936 max depth 31
+2485d8f6d200896733e725aaa6503dfdc6836df6fb8f3d88dd2d6c8a36b6bef5  cutoff_jets_tiles.txt
+
+Combined grids 18311 tiles 15217382 nodes 775705558 step checks
+
+Separate tapered strip replay
+PASS canonical time gauge and central derivatives
+PASS corrected slow equations
+PASS germ comparison
+PASS post-germ moments
+PASS state domain
+PASS d 0.150 with 370434 leaves 740804 cells
+PASS polynomial
+PASS barrier, 1211 cells
+PASS enclosure M 8.80925, Y 5.98405, p 9.7759, E sqrt(d) 1.54858
+PASS 666435 cells 61653 accepted 576742 germs
+PASS inner transversality, 424266 tangent tests, 53557 exclusions, 89605574 trial steps
+
+Separate scaled mode replay
+PASS scaled-mode margins
+PASS from 2^-7, 1226 cells 471636 steps, leaves 66 59 17 64 416 153
+PASS from 2^-18, 752 cells 493206 steps, leaves 0 0 0 14 258 203
+PASS 4356 boxes at w=1019/1024, radial exclusions 1089, direct tests 0, energy tests 3267

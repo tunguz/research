@@ -1,0 +1,92 @@
+PC-3461   Direction count on the interior angular band   13 December 2026
+Prerequisites and compiler options are in TUBE.md, section 7.
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+
+The new flow covers
+
+tube.py
+C++ SHA-256 bc147e1a51be3b08f27647a59e9d5657d0edd2bbeac743ff627126d9688a41c8
+formatted SHA-256 0216c04da2b4984a82f1fbc8c39c533455215ba05f958d5a0fd9972e8e6540b3
+PASS 570 tiles 185148 nodes 92859 leaves 10569836 steps 25 max depth
+terminal decisions [('good', 19637), ('exclusions', 60388), ('cut', 12834)]
+tube_d.py
+C++ SHA-256 3190cba0bb32b9d950813bac21231f15a77694733fa5ae53a680b016bd7575c2
+formatted SHA-256 84ff8fc381e3d8489d3696058d677f3ee37abc7b1cdb664e61dcedf3e4736a33
+PASS 252 tiles 1890516 nodes 945384 leaves 245530263 steps 42 max depth
+terminal decisions [('good', 295423), ('exclusions', 600683), ('cut', 49278)]
+
+The counts include all tested subboxes. Steps count visits in the
+flow solver, including work subsequently followed by subdivision.
+The first decision count is conditional transversality. The next
+two are a contradiction to stability and removal by the input tests.
+The logs list the tile coordinates, process exit code and counters.
+
+Both covers were run in full with strict compiler flags. Earlier
+pilot runs before correction of the quadratic derivative product
+bound are excluded. Each final batch used a separate process per tile.
+The generated sources were formatted for comparison with the executed
+sources using clang-format 23.1.5. Both comparisons were byte-identical.
+The saved logs use the tile order of the Python drivers.
+
+Fresh builds from the saved drivers reproduced all 570 tilted rows
+and 132 of the 252 ratio rows, including both angular endpoint bins
+for the four central tiles and all 124 side tiles. This was a partial
+second run of the ratio cover. Every repeated counter matched.
+
+The two log audits checked tile coverage and binary tree sizes. Both
+rejected missing and duplicate tiles, nonzero return codes and altered
+leaf totals. They do not verify the inequalities at individual leaves.
+
+Additional cut and mode computations
+
+cross_cone.cpp
+PASS state domain
+PASS R -0.77 with 79423 leaves 158782 cells
+PASS R -0.70 with 79234 leaves 158404 cells
+PASS R -0.62 with 71318 leaves 142572 cells
+PASS R -0.60 with 56795 leaves 113526 cells
+PASS R -0.59 with 118058 leaves 236052 cells
+PASS R -0.48 with 61614 leaves 123164 cells
+
+mode_wedge.cpp
+PASS -16 cells 918 steps 16556594
+PASS -15 cells 1002 steps 18636974
+PASS -14 cells 1142 steps 21628248
+PASS -13 cells 1390 steps 26815620
+PASS -12 cells 1144 steps 23000702
+PASS -11 cells 116 steps 1180974
+PASS -10 cells 30 steps 118404
+PASS -9 cells 16 steps 28568
+PASS -8 cells 4 steps 3301
+
+d_next_axis.cpp
+PASS 32594 attempts, 12325 transfers, 2034 volume or slope rejections, 2562 radial rejections
+
+d_next.py
+PASS entry, normalized variables and radial bounds
+PASS action at first crossing and global continuation
+PASS action iteration, initial derivatives and tails
+
+d_next.cpp (rounded diagnostics)
+PASS 124346 checks 62237 leaves
+I=[0.754327,1.46774]
+lead 2.8655559 x 1.8739084 theta 0.16394773 err 0.16645339 boundary 3.9120981e-05 2J 0.46311036 initial 0.023366093 margin 0.1747308
+lead 2.8669176 x 1.8495029 theta 0.1639021 err 0.16600126 boundary 2.2507979e-05 2J 0.52967956 initial 0.018606265 margin 0.13920302
+
+SHA-256 of drivers, source fragments, auxiliary checks and logs
+0229c7342c9bbf83fafadb110011428f9e895a27551af07d6bbdceb4c1afd8ef  tube.py
+d917af624b89e89d4bf24a7273fc3092af9bcbb2e4ba0b75d07f162aa8fcee44  tube_d.py
+cb49b9c1fb26dcf9366af5e528ee00b95c31e1025ef821fc4d306cb468b3e815  tube.cpp
+f4af805a761e8f7f3a8776ca63897b3ae97804ca10ae31f1872a80d450abc97a  tube_d.cpp
+8ee91175d3d14a3d613b52adc1862dadf472a3178a941fdb40daae25a9c813b6  tube_axis.cpp
+ec6686c6900e97debe516e2da1c3f66765abe5225befe9395d637ff241d44654  tube_cross.cpp
+346bb503c1ff5286f0941760fa1bb3166f9ca84fd0b2fc6fbce15aa536ea8ab2  tube_flow.cpp
+66ca9e3ca99c4be40df38e40f682f81611c83dfbff7af8d65b665123601defcd  cross_cone.cpp
+ee4dfe86644cd6c3e0488fdd5c0ba5a77387760e785d81d51615e7d7f0bfc2fe  mid_cone.cpp
+1587d38a547048f99a0e4260caed73a6b323f2232b158a4d8571a0159d16e353  mode_wedge.cpp
+4cb9eb39e74ee36c471d1be127778bc072beea3744b6a5c94e8a9c8211a1540f  d_next_axis.cpp
+cbdf8a687904dd6659a12d25c4ee8f9c998afd805c166eb847d96b73d2bbde67  d_next.cpp
+d63585d72bedf7650f79e7287d756faf3b2841df7c15530da2fb4f9de93a4b67  d_next.py
+ac02afcc93c21bd8ae1aa9108b62631943138313dcc3727b99a0dfbd21c295f2  d_bridge.py
+b0b8a21ddc0c9cba3b18255086a2dc98c81c0c736090d547ad68ef936523dede  tube_tiles.txt
+af7636e08b1d47ae01acb3553835e990a6fcece3ce6b2174b25695d77a0e9944  tube_d_tiles.txt

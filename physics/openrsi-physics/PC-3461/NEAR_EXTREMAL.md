@@ -2,6 +2,12 @@
 
 Use \(K_*=32/729\), and order-\(n\) profiles with the axes ordered and the affine resonances adjoined, as in [the mode bounds](BRANCH_TOPOLOGY.md). The fixed-\(K\) affine family itself is a separate interval, attached at the indicated resonances.
 
+The [effective upper strip](BOUNDED_CAP.md) now gives a numerical
+choice for the fiber statement. If \(K=8m^3(1-m)^2(1-2m)\)
+with \(m>1/3\), it suffices that
+\(0<3m-1\le\exp(-2\cdot10^{30})\). The proof below also selects
+a level between consecutive orders for its disk argument.
+
 **Theorem.** There exists \(K_0<K_*\), independent of the order, such that for \(K_0\le K<K_*\) **every** order-\(n\) fiber is
 \[
  \boxed{\quad

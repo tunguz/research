@@ -1,0 +1,154 @@
+Python 3.9.6 SymPy 1.14.0 python-flint 0.6.0
+
+$ python3 -B verify_diagram_strip.py
+K dagger = 44601362970794681607899695857632614226706911/1016077703108051516886221163797540971116232704 lies strictly between K58 and K59.
+Verified phase bounds on 511 G intervals and 4283 reciprocal-p boxes.
+Length < 0.54915 pi (n+1) + 5.642.
+n <= 55 contradicts the weighted mean length bound.
+n <= 57 contradicts the length bound of PHASE_LOWER.md.
+M_58 < K_hom((1-0.000854)/3) < K_59.
+
+$ python3 -B verify_phase_lower.py
+PASS smoothed weight, B <= b + b^3 log(1+4/b), length > 106.32 at K dagger
+
+$ python3 -B verify_medium_phase.py
+PASS smoothed mean bound with coefficient 0.67 up to b = 0.0141
+PASS n >= 10  H/b_n > .821  (214 low G intervals, 1337 high reciprocal-p boxes)
+PASS n >= 12  H/b_n > .850  (233 low G intervals, 1595 high reciprocal-p boxes)
+PASS n >= 18  H/b_n > .904  (331 low G intervals, 4072 high reciprocal-p boxes)
+PASS n >= 26  H/b_n > .93  (385 low G intervals, 4166 high reciprocal-p boxes)
+PASS n >= 36  H/b_n > .952  (407 low G intervals, 4211 high reciprocal-p boxes)
+
+$ python3 -B verify_effective_even.py
+PASS mean and flux constants, Legendre inversion and quadratic length gap
+PASS phase coordinate, Riccati contraction and Jacobi basis bounds
+PASS final Rayleigh inequality, ratio <= 0.404038 rounded
+
+$ python3 -B verify_legendre_sums.py
+Bounds for nu <= 2.5
+Checking 94 odd degrees 15 to 201.
+PASS sum |h_j-ht_j| <= 0.3889105 (largest bound at l=15)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.7142995 (largest bound at l=15)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.7076411 (largest bound at l=15)
+PASS mean A ht'^2/F <= 0.8782932 (largest bound at l=15)
+Bounds for nu <= 2.25
+Checking 89 odd degrees 25 to 201.
+PASS sum |h_j-ht_j| <= 0.2609273 (largest bound at l=25)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.6374173 (largest bound at l=25)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6541355 (largest bound at l=25)
+PASS mean A ht'^2/F <= 0.6993076 (largest bound at l=25)
+Bounds for nu <= 2.14
+Checking 84 odd degrees 35 to 201.
+PASS sum |h_j-ht_j| <= 0.1993487 (largest bound at l=35)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.6070764 (largest bound at l=35)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6321347 (largest bound at l=35)
+PASS mean A ht'^2/F <= 0.6403316 (largest bound at l=35)
+Checking 82 odd degrees 39 to 201.
+PASS sum |h_j-ht_j| <= 0.1826462 (largest bound at l=39)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.5995830 (largest bound at l=39)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6303872 (largest bound at l=39)
+PASS mean A ht'^2/F <= 0.6268665 (largest bound at l=39)
+Checking 72 odd degrees 59 to 201.
+PASS sum |h_j-ht_j| <= 0.1302092 (largest bound at l=59)
+PASS sup sqrt(A)|ht'| <= 14.3614268 (largest bound at l=201)
+PASS mean A ht'^2 <= 0.5781225 (largest bound at l=59)
+PASS sqrt(l) sup |rho| / P* <= 1.1083105 (largest bound at l=201)
+PASS l^2 sup |rho2| / P* <= 0.6254419 (largest bound at l=59)
+PASS mean A ht'^2/F <= 0.5909708 (largest bound at l=59)
+
+$ python3 -B verify_basis_norms.py
+PASS normalized L2 maximum for i,j<=198 occurs at i=j=198
+PASS 1.896854954115 < maximum < 1.896854954116
+PASS sup norm < 0.3811*l for 59<=l<=201 and i,j<=l-3
+
+$ python3 -B verify_quartic.py
+PASS direct polynomial checks for all sorted tuples through index 3.
+PASS 9683 nonzero quartic terms through index 24.
+
+$ python3 -B verify_finite_even.py
+PASS all 94 even orders from 12 to 198 {'diagonal': 128, 'coarse': 2908, 'quartic': 16, 'shift': 2024}
+quartic upper bound 9637493001/10000000000 at n = 14 slab 8
+diagonal upper bound 1093566523/1250000000 at n = 12 slab 8
+
+$ python3 -B verify_even_orders.py
+PASS  four positive coefficient tests at all Legendre degrees l >= 5
+PASS  three degree-20 certificates for the full Legendre sum
+PASS  independent coefficients agree at n = 0, 2, 4, 6
+
+$ python3 -B verify_affine_sign.py
+PASS affine fourth primitive
+PASS cubic variation and symmetric cube equation
+PASS parity reduction and both symmetric cube tests
+PASS ground-state test and weight inequalities
+
+$ python3 -B verify_angular_sweep.py
+PASS perturbed logarithmic budgets and length thresholds
+PASS mean-to-graph-norm estimates
+PASS exact even Möbius potential for all affine tilts
+PASS chart constants, radial derivative, width = 1e-44 / (lambda*l)^2
+PASS ratio chart and strict Hessian for the signed count table
+
+$ python3 -B verify_face_identities.py
+PASS axis identities, scaled equations and two block estimates.
+PASS double-end angular identities.
+
+$ python3 -B verify_simple_rays.py
+PASS reconstruction, energy, signs and Sturm equations
+PASS endpoint barriers, signed moment and variational growth
+PASS compact variables and short-time majorant
+PASS variable angular norm and cone through arbitrarily long passages
+
+$ python3 -B verify_connected_shots.py
+PASS relative flux, second derivatives, crossing time and chord integral.
+
+$ python3 -B verify_odd_rigidity.py
+PASS potential, kernel and preliminary gap estimates
+PASS projected coefficient > 9/10 starting at l = 200
+PASS projected coefficient > 99/100 starting at l = 1000
+PASS global confinement
+PASS phase input norms
+PASS explicit logarithmic gain bounds
+PASS independent exact diagonal tests, even l from 4 to 20 and l = 200
+
+$ python3 -B verify_odd_below.py
+PASS shifted mean and flux bounds
+PASS projected comparison for both parities
+PASS phase norms and lower-order exclusion on the smaller interval
+
+$ python3 -B verify_phase_chart.py
+PASS inverse sums
+PASS phase update and simple eigenvalue
+PASS projected fluxes
+PASS complex bound on angular constant
+PASS negative Hessian on radius 29/1000000
+PASS log slope ratio and normal rotation
+PASS 165 < l^9 log(M_n/K_n) < 225 at odd n >= 197
+
+$ python3 -B verify_phase_below.py
+PASS potential and index-shift bounds
+PASS flux source estimates
+PASS all input rows for l >= 200 at both parities
+PASS simultaneous coverage block
+
+$ python3 -B verify_angular_orders.py
+PASS seed boundaries, narrow bands, huge orders and unresolved low orders
+PASS independent order-197 queries and nested degree 3, 5 enclosures
+
+$ python3 -B odd_maximum.py 197 199 --degree 7
+order 197 degree 7
+log(M_n/K_n) [3.7356806417750652809e-19 +/- 7.87e-39]
+(n+3)^9 log(M_n/K_n) [191.26684885888334238 +/- 6.11e-18]
+M_n [0.043895746467572535116700648825532584852 +/- 5.38e-40]
+order 199 degree 7
+log(M_n/K_n) [3.4164366488484211003e-19 +/- 4.53e-39]
+(n+3)^9 log(M_n/K_n) [191.30913013271703455 +/- 3.19e-18]
+M_n [0.043895746511632897443180278707610551385 +/- 4.97e-40]
+PASS all commands
