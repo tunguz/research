@@ -27,12 +27,12 @@ A first-order transverse deformation is a perturbation scaling like r¹. In Durk
 - **The first branch lies on the small side of the resonance curve.** For each new solution the script finds the Kerr throat with the same two spins and evaluates σ = E₀(t) − 10/(3b) there. This is the eigenvalue of the resonant mode on that Kerr throat, up to a positive factor. It is positive for every amplitude tested, with σ/τ² → 0.010747. So the new solutions share their spins with Kerr throats that have *not* yet reached the bifurcation. In a standard pitchfork this is the side on which the bifurcating branch inherits the negative eigenvalue. That inference is heuristic and should be tested by computing the spectrum on the new branch.
 - **The Kerr throat already has a negative eigenvalue at every size.** For κ = 2 the determinant of (B.58) is −5898240x. At the first bifurcation, x = 3/5, the lowest κ = 2 eigenvalue is λ = −0.248.
 - **"Passes through order 48" is a statement about Kerr seeds.** The kernel at order 49 occurs because two unrelated sequences of sizes coincide there: the bifurcation sizes (n+1)(n+6)/10 and the sizes (r−2)(r+3)/12 at which a Kerr throat has a mode with λ = 2. Unique solvability near every other seed follows from invertibility at the seed. It says little about whether an exterior exists.
-- **The census samples 39 levels of K.** The largest gap between levels is 0.002, about 4.6% of the range, and the grid in g has spacing 1/200. A component smaller than that in either direction would be missed. The stationary-point search proposed beforehand was not carried out.
+- **The census samples 39 levels of K.** The largest gap between levels is 0.002, about 4.6% of the range, and the uniform part of the grid in g has spacing 1/200. An isolated component lying wholly between sampled levels or axis values could be missed. The stationary-point search proposed beforehand was not carried out.
 
 ## Smaller points
 
-- [literature.md](../../research/literature.md) lists arXiv:2512.10200 under Dunajski and Lucietti. Its author is Alex Colling.
-- Durkee and Reall's equation (3.12), as printed, does not give the value r₊²/E² = 2+4x used in the calculation. Their (B.8), together with (3.9) and (3.10), does. Cite (B.8).
+- The follow-up review corrected the attribution of arXiv:2512.10200 to Alex Colling in [literature.md](../../research/literature.md).
+- Durkee and Reall's equation (B.8), together with (3.9) and (3.10), gives r₊²/E² = 2+4x. The literature notes now cite (B.8) for this value.
 - The arXiv identifiers cited in the literature review and the draft were opened and match their titles. The one exception is hep-th/0404008, which I did not open.
 - The review archive [PC-3461-review.zip](../../output/PC-3461-review.zip) contains 37 files and no access-controlled task material, home-directory paths or email addresses.
 - I found no record of the referee pass mentioned in the hand-over note.
