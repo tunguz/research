@@ -1,6 +1,6 @@
-# PC-1816 · Consolidated results (as of 2026-12-12)
+# PC-1816 · Consolidated results (as of 2026-12-14)
 
-**[Assessment after Round 60](review/progress60/README.md).** The unrestricted interval is 16 to 45. The lower bound reaches 25 with either projective measurements on both sides or maximal entanglement, and 36 with both restrictions.
+**The unrestricted interval is now 25 to 45.** [Round 66](round66/README.md) proves that four inputs require twelve opposing inputs at every state for arbitrary finite qutrit measurements. With both maximal entanglement and projective measurements the lower bound is 36. The [assessment after Round 60](review/progress60/README.md) and earlier reports retain their historical conclusions.
 
 This page collects what the work in this folder has established about PC-1816, across all its rounds. Each round's own README has the details and the evidence.
 
@@ -8,16 +8,14 @@ The early assessment added all-state optima for three fixed configurations and a
 
 A review after round two re-checked the load-bearing claims and ran two families that no round had covered. Its rows are marked *review*; the probes and their logs are in [review/](review/README.md).
 
-**The problem.** Find the least question product |X|·|Y| of a two-player nonlocal game that two qutrits win perfectly with some quantum strategy (any state, any finite POVMs) and that no classical strategy wins. The record is 45, Cabello's 5×9 game. Beating it means one of these shapes:
+**The problem.** Find the least question product |X|·|Y| of a two-player nonlocal game that two qutrits win perfectly with some quantum strategy (any state, any finite POVMs) and that no classical strategy wins. The record is 45, Cabello's 5×9 game. The possible input counts below 45, up to exchanging players, are now
 
-| Alice settings m | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|
-| largest Bob count below 45, T(m) = ⌊44/m⌋ | 14 | 11 | 8 | 7 | 6 |
-| target shapes | 3×14 | 4×10, 4×11 | 5×8 | 6×7 | 7×6 |
+| Smaller input count | Possible opposing counts | Largest test needed |
+|---|---|---|
+| 5 | 5, 6, 7, 8 | 5×8 |
+| 6 | 6, 7 | 6×7 |
 
-(By symmetry, m ≥ 8 is the same as swapping the roles of the two parties.)
-
-That symmetry belongs to the problem, not to the computations in §2. Those fix one party's projective bases and leave the other party free, and until the review the fixed party was always the smaller one. A fixed party with 8–11 bases is a separate family: the free party must then manage with 5 settings (m = 8) or 4 (m = 9, 10, 11). With 12 or more fixed bases the free party would need 3, which §1 excludes.
+Duplicating inputs preserves a perfect support with no deterministic response. Excluding the two largest tests would establish 45. Results for fixed measurements in §2 still depend on which side is held fixed.
 
 **Answer so far: open.** No game with product below 45 has been found, and no impossibility proof covers the full space of strategies.
 
@@ -33,6 +31,7 @@ Labels:
 
 | Result | Label | Where |
 |---|---|---|
+| Four inputs force maximal entanglement and the four mutually unbiased bases, with at least twelve opposing measurements. Fewer inputs are impossible. | exact | [Round 66](round66/README.md) |
 | Pure states and rank-one effects suffice. A game exists iff some state marginal G admits Bob settings whose effects exclude every Alice word. | exact | [README](README.md) §2.1 |
 | State condition (i): any game has Schmidt amplitudes with s₁ < s₂ + s₃. In particular Schmidt rank 3 is required. | exact | [followup](followup/README.md), [attack](attack/README.md) §1.1 |
 | State condition (ii): s₁ < m·s₃ with m = \|X\| + \|Y\|. The follow-up proved it with 2m, and round two proved the constant 1. | exact | [round2](round2/README.md) §7 |
@@ -718,3 +717,7 @@ When every measurement contains a unit effect, [509 of 514 remaining arrow profi
 With any four-input player, [six integer comparisons](round65/purity/PROOF.md) give $3\operatorname{tr}(G^2)-1<0.003041$ and a span of at least eight real dimensions for the physical projectors of a rank-one refinement. Each answer must [hit at least two distinct opposing inputs](round65/purity/FILTER.md). At 4×4 the joint probability matrix has rank at least seven. With no ternary input [both players need a four-direction input](round65/general/PROOF.md).
 
 For four directions at each of the eight inputs, [all five profiles left by Round 64](round65/paired/PROOF.md) fail. Some input must have all traces below one and double hits forming disjoint pairs or a triangle. Without forced replies the twelve same-party input pairs must contain at least [56 witnessed collinear triples](round65/unforced/PROOF.md). The unrestricted 4×4 case is open and the interval remains **16 to 45**. [Report](round65/README.md) · [Exact replay](round65/verify_all.sh)
+
+## Round 66 · Unrestricted four-input rigidity
+
+The [conditional Gram inequality](round66/spectral/PROOF.md) and [integer comparison](round66/moments/PROOF.md) force the common marginal to be $I/3$ and all cross-list squared overlaps to be $1/3$. The four bases then require twelve individually forced opposing POVMs. This closes 4×4 through 4×11 for **all** shared two-qutrit states and finite POVMs and raises the unrestricted lower bound from **16 to 25**. The record is still 45. [Theorem and proof](round66/README.md) · [Exact replay](round66/verify_all.sh) · [Second expansion](round66/moments/crosscheck.py)

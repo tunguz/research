@@ -1,14 +1,14 @@
 # PC-1816 research archive
 
-**The unrestricted problem is open.** The minimum product of input counts for a perfect nonclassical two-qutrit game remains between **16 and 45** in this work. Cabello’s fixed five Alice measurements require nine Bob inputs. The five-input problem with both parties free remains open.
+**The unrestricted problem is open.** The minimum product of input counts for a perfect nonclassical two-qutrit game is now between **25 and 45** in this work. Cabello’s fixed five Alice measurements require nine Bob inputs. The five-input problem with both parties free remains open.
 
-[Round 65](pc1816-unrestricted-5x8/round65/README.md) excludes two classes of 4×4 strategies, including all five remaining four-outcome profiles with a unit effect on every input. The general 4×4 case remains open. The [replay guide](pc1816-unrestricted-5x8/round65/README.md#exact-checks) covers the new proofs and earlier prerequisites.
+[Round 66](pc1816-unrestricted-5x8/round66/README.md) proves that four inputs on either side require at least twelve on the other for arbitrary states and finite POVMs. This closes every four-input case below 45. To establish 45 it remains to exclude unrestricted **5×8 and 6×7**. See the [equality argument](pc1816-unrestricted-5x8/round66/moments/PROOF.md) and [replay instructions](pc1816-unrestricted-5x8/round66/README.md#checks-and-scope).
 
 Read the [three-page assessment of Rounds 51–60](PC-1816-Research-Assessment-Rounds-51-60.docx) or the [detailed assessment with proof links](pc1816-unrestricted-5x8/review/progress60/README.md). The [consolidated results](pc1816-unrestricted-5x8/RESULTS.md) include earlier searches, exact proofs and their scope.
 
 | Model | Lower bound | Evidence |
 |---|---:|---|
-| Arbitrary states and finite POVMs | 16 | [General reductions](pc1816-unrestricted-5x8/RESULTS.md#1-facts-valid-for-every-strategy) |
+| Arbitrary states and finite POVMs | 25 | [All-state four-input rigidity](pc1816-unrestricted-5x8/round66/README.md) |
 | Any state, both players projective | 25 | [Four inputs against three answers](pc1816-unrestricted-5x8/round53/README.md) |
 | Maximal entanglement, arbitrary finite POVMs | 25 | [Four-input rigidity](pc1816-unrestricted-5x8/round57/README.md) |
 | Maximal entanglement, both players projective | 36 | [Five inputs against seven](pc1816-unrestricted-5x8/round56/README.md) |
@@ -27,12 +27,12 @@ Two proofs exceed GitHub’s individual file size limit. The script joins their 
 
 ## Replaying selected results
 
-Use Python 3.9 or later with assertions enabled. The Round 60 count also needs a C++17 compiler. From this directory, run the following commands to check the two fixed-measurement results and the later constraints on four inputs.
+Use Python 3.9 or later with assertions enabled. From this directory, run the following commands to check the two fixed-measurement results and the four-input theorem.
 
 ```sh
 (cd pc1816-agent-kit && python3 -B replay.py)
 (cd pc1816-variable-state && python3 -B replay.py)
-(cd pc1816-unrestricted-5x8 && sh round60/verify_all.sh)
+(cd pc1816-unrestricted-5x8 && sh round66/verify_all.sh)
 ```
 
 See the individual round reports for other dependencies and longer enumerations. Integer replays check the computational steps. The analytic reductions require separate mathematical review.

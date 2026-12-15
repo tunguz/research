@@ -4,6 +4,8 @@
 
 *See the [assessment after Round 60](review/progress60/README.md), [consolidated results](RESULTS.md) and [early handoff](HANDOFF.md).*
 
+**Round 66.** Four inputs on either side require at least twelve on the other for every shared two-qutrit state and all finite POVMs. The unrestricted interval is now **25 to 45**. The remaining maximal cases below 45 are **5×8** and **6×7**. [Theorem and proof](round66/README.md) · [Exact replay](round66/verify_all.sh)
+
 **Round 12.** Cabello’s five bases exclude `5×8` at all states within projector distance `1/4000`. Eleven additional shared-ray types are excluded at maximal entanglement. The round also audits all 35 registry entries. [Results and standalone exact verifiers](round12/README.md)
 
 **The unrestricted five-by-eight problem remains open.** The results below describe the initial search and its fixed-Alice checks. Round 12 gives the current local exclusion and registry audit.
