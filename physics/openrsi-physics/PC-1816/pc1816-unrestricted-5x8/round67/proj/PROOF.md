@@ -1,0 +1,48 @@
+# Shared rays in the projective 5×8 case
+
+Take a pair of maximally entangled qutrits and projective measurements, with five inputs on Alice and at most eight on Bob. Refine each projective measurement to a basis and use the transpose and unitary of the shared state to identify the qutrit spaces. Zero probabilities are perpendicularities. Call an Alice direction **shared** when it occurs as a Bob direction, counting directions without multiplicity.
+
+**Theorem.** If the joint support contains no deterministic response, there must be **at least three distinct shared rays**. Among the shared rays there must be **at least two different unordered pairs of nonorthogonal rays**. These conditions hold for every basis refinement because a response on a refinement descends to the original measurements.
+
+In particular the shared rays cannot all come from a single Alice basis or from a single Bob basis. At least one nonorthogonal pair has a member perpendicular to a ray of a different Alice basis. Indeed [Round 59](../../round59/cross/PROOF.md) gives such a shared vertex $s$. If it is orthogonal to every other shared vertex, any nonorthogonal pair must include a member outside the Alice basis containing $s$. That member is itself perpendicular to $s$.
+
+Cabello's 5×9 construction has just three shared rays, all in one Alice basis, as one sees from the [control masks](../../review/progress60/unfinished/batchp.cpp) with signatures 3, 5 and 6. Thus the exclusion addresses a sharing pattern irrespective of the coordinates. It leaves 5×8 open for other shared sets and assumes both projectivity and maximal entanglement.
+
+## Reduction to colored diagrams
+
+An Alice word selects an answer at each of her five inputs. A Bob basis blocks the word if each of its three answers is perpendicular to some selected ray. If a word escapes all Bob inputs we may select an allowed answer independently at each, giving a deterministic response. Thus all 243 words have to be covered.
+
+[Round 58](../../round58/pin/PROOF.md) gives fifteen distinct Alice rays. Record the five basis triangles and just those perpendicularities between distinct bases with **at least one shared endpoint**. There is at least one such edge by Round 59. The diagram can omit other perpendicularities. Two disjoint bases have at most one perpendicular pair, by row and column orthogonality of their transition matrix. Also any two distinct rays have at most one common perpendicular ray. The [Round 56 diagram enumeration](../../round56/seven/PROOF.md#generating-alice-diagrams) therefore includes every such partial diagram. For fifteen vertices its generator chooses zero or one edge per basis pair and retains diagrams without four-cycles up to relabeling. It is valid on partial diagrams because these restrictions persist upon deleting edges.
+
+Write $S$ for the exact set of shared rays. It covers the recorded cross edges. All perpendicularities touching $S$ are recorded, so nonorthogonal pairs in $S$ can be counted exactly. Four or more distinct rays have at least two nonorthogonal pairs in dimension three. Otherwise after choosing the single nonorthogonal pair, the remaining two would both belong to its one-dimensional orthogonal complement. Four mutually orthogonal rays are impossible too. It remains to test $|S|\le2$ and $|S|=3$ with one member perpendicular to both others.
+
+The [verifier](check.cpp) enumerates the possible $S$ in every nonempty fifteen-vertex diagram. To identify equivalent colorings, label each vertex by its membership in $S$ and the subset of the **other bases** where it has an edge. Sort each basis and minimize the concatenation over basis permutations. These labels determine the entire colored diagram since each pair of bases has at most one edge, and the two vertices listing that pair are its endpoints. Only equal codes are identified.
+
+## Testing an exact shared set
+
+Enumerate three-mask Bob patterns as in the [one-basis and compatibility tests](../../round56/seven/PROOF.md). Each mask is the complete set of Alice vertices perpendicular to a Bob axis. If the axis is shared, its mask equals the recorded neighborhood of the corresponding vertex. Conversely any mask equal to such a neighborhood identifies that Alice vertex because it contains the other two members of its basis. This implication holds even for a vertex outside $S$ with possible unrecorded edges. Reject patterns identifying an axis outside $S$.
+
+A Bob basis blocking no original word cannot be needed. In this argument all eight inputs must be needed, since Round 56 excludes seven. Distinct members of a cover cannot have the same mask triple, which would duplicate the covered set. To generate each needed basis, choose its subset of Alice axes, require the recorded edges between them, then add fresh axes to make a triangle. An Alice basis containing one of those axes already has its incidences fixed. For every disjoint Alice basis with no prescribed incidence try none or exactly one perpendicularity to a fresh axis. Reject four-cycles. Extra Alice edges unknown to the diagram cannot invalidate the inclusion of any physical candidate in this list.
+
+Each word containing both endpoints of a recorded cross edge is blocked by **any** Bob basis containing a shared endpoint of that edge. That axis is perpendicular to the other chosen endpoint and its two companions are perpendicular to the shared endpoint. Delete all such words. In exchange require every member of $S$ to occur in a selected basis. Four identical copies of each requirement are used for integer weighting. There is room since one edge alone removes 27 words. Each pattern retains its other word hits and gains exactly the requirements of its shared axes. The new conditions are equivalent for covers with this exact set $S$. Removing any input from a physical cover must lose a requirement or a retained word, since otherwise the remaining seven inputs still cover the original words.
+
+## Cover search and replay
+
+Run `sh round67/proj/verify.sh` from the directory containing the rounds with a C++17 compiler. The script extracts the search routines of the [archived program](../../review/progress60/unfinished/batchp.cpp) without its driver. The new program replaces diagram selection, candidate filtering, compression and symmetry construction. It reads no archived search results.
+
+* A common pair of distinct Alice neighbors identifies a Bob axis uniquely, forcing identical signatures. Two bases with that common axis have disjoint complementary pairs unless coincident. A shared Alice neighbor of two complementary rays in the two bases must then be the common axis itself.
+* The [squared-overlap order tests](../../round56/seven/PROOF.md#comparing-overlaps-to-their-complements) use $x_{ab}=(1-x_{aj})(1-x_{bi})$ along $a\perp i\perp j\perp b$, where $x_{ab}=|a^*b|^2$. The archived geometry routine has the [Round 59 precaution](../../round59/cross/PROOF.md#exact-incidence-search) for unrecorded edges. A missing Alice–Alice edge alone certifies positive overlap only once an endpoint occurs as a Bob axis in the current selection. A missing edge between an Alice vertex and a fresh Bob vertex certifies positivity by the complete signature. Equal singleton signatures may represent the same ray.
+* As in the [weighted cover search](../../round56/seven/PROOF.md#exact-weighted-cover-search), give the current items strictly positive integer weights of total $T$. When $k$ bases remain, try every possible maximum-gain member of an irredundant completion. Its gain $z$ satisfies $kz\ge T$. Each other member has gain at least $\max(1,T-(k-1)z)$ and at most $z$, with ties resolved by increasing index. The search may reprice after restricting this list. Pricing with six bases left may discard a proved impossible candidate before computing gains. With four bases left the archived version can test total union and triple maximum coverage before its geometry test. With three left enumerate a first member covering at least one third, a second covering at least half the rest and any last member covering the remainder, including shorter completions.
+* The vertex permutations used in recursion preserve the five triples, the edges and membership in $S$. They act on the compressed items by permuting surviving words and the corresponding copies of each shared-axis requirement. The inherited search uses only maps fixing the prefix and preserving the current candidate list with its gains. It suffices to take the least possible index of a maximum-gain member under these maps.
+
+The search checks the original nine Cabello masks as a positive control. There are no time or branch cutoffs. A surviving cover, an invalid orbit count or a violated array bound checked by the program causes failure. The results below count only the new search. Its mathematical prerequisites are the earlier three theorems cited above.
+
+| Shared rays | Assignments before color symmetry | Orbits | Search nodes | Terminal cover tests |
+|---|---:|---:|---:|---:|
+| One | 5 | 4 | 5 | 0 |
+| Two | 124 | 57 | 27,781 | 0 |
+| Three with at most one nonorthogonal pair | 177 | 81 | 139,950 | 0 |
+
+No branch reached a terminal cover. Thus the integer gain bounds, prefix geometry, compatibility and direct checks of the final three inputs suffice for these 142 orbits. The earlier linear infeasibility calculations from the unfinished search play no role.
+
+The unresolved setting with exactly three shared rays has at least two nonorthogonal pairs. The argument also leaves four or more shared rays open. An exploratory extension allowing an isolated shared ray among four or more reached search limits, so it supplies no exclusion.

@@ -4,6 +4,10 @@
 
 *See the [assessment after Round 60](review/progress60/README.md), [consolidated results](RESULTS.md) and [early handoff](HANDOFF.md).*
 
+**Round 68.** The five input distributions must be affinely independent. A 5×8 example needs at least ten and nine distinct rays respectively, and a 6×7 example needs at least nine on each side. A direction appearing on all but two inputs has marginal population at most 1/5. Both sizes remain open. [Progress report](round68/README.md) · [Exact replay](round68/verify_all.sh)
+
+**Round 67.** A five-input party requires reduced-state purity below 0.4551 and a six-input party requires purity below 0.4731. At maximal entanglement the remaining cases require at least six independent projectors per side. Projective 5×8 at maximal entanglement also requires at least two nonorthogonal pairs of shared directions. [Results and proofs](round67/README.md) · [Exact replay](round67/verify_all.sh)
+
 **Round 66.** Four inputs on either side require at least twelve on the other for every shared two-qutrit state and all finite POVMs. The unrestricted interval is now **25 to 45**. The remaining maximal cases below 45 are **5×8** and **6×7**. [Theorem and proof](round66/README.md) · [Exact replay](round66/verify_all.sh)
 
 **Round 12.** Cabello’s five bases exclude `5×8` at all states within projector distance `1/4000`. Eleven additional shared-ray types are excluded at maximal entanglement. The round also audits all 35 registry entries. [Results and standalone exact verifiers](round12/README.md)

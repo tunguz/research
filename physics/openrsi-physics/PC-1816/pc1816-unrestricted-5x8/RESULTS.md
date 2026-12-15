@@ -1,6 +1,6 @@
 # PC-1816 · Consolidated results (as of 2026-12-14)
 
-**The unrestricted interval is now 25 to 45.** [Round 66](round66/README.md) proves that four inputs require twelve opposing inputs at every state for arbitrary finite qutrit measurements. With both maximal entanglement and projective measurements the lower bound is 36. The [assessment after Round 60](review/progress60/README.md) and earlier reports retain their historical conclusions.
+**The unrestricted interval is 25 to 45.** [Round 66](round66/README.md) proves that four inputs require twelve opposing inputs at every state for arbitrary finite qutrit measurements. [Round 67](round67/README.md) bounds the reduced-state purity in the remaining cases. [Round 68](round68/README.md) sharpens the distinct-ray and repeated-ray bounds. With both maximal entanglement and projective measurements the lower bound is 36. The [assessment after Round 60](review/progress60/README.md) and earlier reports retain their historical conclusions.
 
 This page collects what the work in this folder has established about PC-1816, across all its rounds. Each round's own README has the details and the evidence.
 
@@ -32,6 +32,9 @@ Labels:
 | Result | Label | Where |
 |---|---|---|
 | Four inputs force maximal entanglement and the four mutually unbiased bases, with at least twelve opposing measurements. Fewer inputs are impossible. | exact | [Round 66](round66/README.md) |
+| Five inputs require reduced-state purity below 0.4551 and Schmidt amplitude ratio above 0.3156. Six inputs require purity below 0.4731 and ratio above 0.2388. | exact | [Round 67](round67/state/PROOF.md) |
+| In 5×8 the five input distributions must be affinely independent. The two sides need at least ten and nine distinct rays, respectively. In 6×7 each needs nine or more. | exact | [Round 68](round68/covers/PROOF.md) |
+| A physical ray occurring on all but two inputs has marginal population at most 1/5. Equality requires spectrum (1,2,2)/5 and is excluded at five projective inputs. | exact | [Round 68](round68/pin/PROOF.md) |
 | Pure states and rank-one effects suffice. A game exists iff some state marginal G admits Bob settings whose effects exclude every Alice word. | exact | [README](README.md) §2.1 |
 | State condition (i): any game has Schmidt amplitudes with s₁ < s₂ + s₃. In particular Schmidt rank 3 is required. | exact | [followup](followup/README.md), [attack](attack/README.md) §1.1 |
 | State condition (ii): s₁ < m·s₃ with m = \|X\| + \|Y\|. The follow-up proved it with 2m, and round two proved the constant 1. | exact | [round2](round2/README.md) §7 |
@@ -721,3 +724,9 @@ For four directions at each of the eight inputs, [all five profiles left by Roun
 ## Round 66 · Unrestricted four-input rigidity
 
 The [conditional Gram inequality](round66/spectral/PROOF.md) and [integer comparison](round66/moments/PROOF.md) force the common marginal to be $I/3$ and all cross-list squared overlaps to be $1/3$. The four bases then require twelve individually forced opposing POVMs. This closes 4×4 through 4×11 for **all** shared two-qutrit states and finite POVMs and raises the unrestricted lower bound from **16 to 25**. The record is still 45. [Theorem and proof](round66/README.md) · [Exact replay](round66/verify_all.sh) · [Second expansion](round66/moments/crosscheck.py)
+
+## Round 67 · Necessary conditions at five and six inputs
+
+The [maximizing-word argument](round67/state/PROOF.md) gives upper bounds of 0.4551 and 0.4731 on reduced-state purity for five and six inputs respectively. The [two-sided reduction](round67/covers/PROOF.md) permits at most 37 and 64 rank-one slots at 5×8 or 46 and 55 at 6×7 in a reduced example. In every refinement the number of distinct rays on a side must exceed its projector span dimension by at least three.
+
+At maximal entanglement and nearby, the [real conic argument](round67/conic/PROOF.md) excludes projector spans of dimension at most five for arbitrary finite POVMs. With projectivity and maximal entanglement, [at least three rays must be shared](round67/proj/PROOF.md) at 5×8 and at least two pairs among them must be nonorthogonal. The [repeated eigenray exclusion](round67/pin/PROOF.md) permits arbitrary opposing POVMs but requires three prescribed Fourier bases and two weight-one occurrences of the same marginal eigenray. The unrestricted interval remains **25 to 45**. [Report](round67/README.md) · [Exact replay](round67/verify_all.sh)

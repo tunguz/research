@@ -4,6 +4,10 @@
 
 [Round 66](pc1816-unrestricted-5x8/round66/README.md) proves that four inputs on either side require at least twelve on the other for arbitrary states and finite POVMs. This closes every four-input case below 45. To establish 45 it remains to exclude unrestricted **5×8 and 6×7**. See the [equality argument](pc1816-unrestricted-5x8/round66/moments/PROOF.md) and [replay instructions](pc1816-unrestricted-5x8/round66/README.md#checks-and-scope).
 
+[Round 67](pc1816-unrestricted-5x8/round67/README.md) constrains the remaining cases. Reduced-state purity must be below **0.4551 at 5×8** and **0.4731 at 6×7**, regardless of the number of outcomes. At maximal entanglement both sides also need at least six independent projectors in every rank-one refinement.
+
+[Round 68 and progress report](pc1816-unrestricted-5x8/round68/README.md) proves that a 5×8 example needs at least ten distinct rays on the five-input side and nine on the other. At 6×7 both sides need at least nine. A ray repeated on all but two inputs has marginal population at most one fifth. The unrestricted interval remains unchanged.
+
 Read the [three-page assessment of Rounds 51–60](PC-1816-Research-Assessment-Rounds-51-60.docx) or the [detailed assessment with proof links](pc1816-unrestricted-5x8/review/progress60/README.md). The [consolidated results](pc1816-unrestricted-5x8/RESULTS.md) include earlier searches, exact proofs and their scope.
 
 | Model | Lower bound | Evidence |
