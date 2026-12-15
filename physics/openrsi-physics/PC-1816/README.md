@@ -2,6 +2,8 @@
 
 **The unrestricted problem is open.** The minimum product of input counts for a perfect nonclassical two-qutrit game remains between **16 and 45** in this work. Cabello’s fixed five Alice measurements require nine Bob inputs. The five-input problem with both parties free remains open.
 
+[Round 65](pc1816-unrestricted-5x8/round65/README.md) excludes two classes of 4×4 strategies, including all five remaining four-outcome profiles with a unit effect on every input. The general 4×4 case remains open. The [replay guide](pc1816-unrestricted-5x8/round65/README.md#exact-checks) covers the new proofs and earlier prerequisites.
+
 Read the [three-page assessment of Rounds 51–60](PC-1816-Research-Assessment-Rounds-51-60.docx) or the [detailed assessment with proof links](pc1816-unrestricted-5x8/review/progress60/README.md). The [consolidated results](pc1816-unrestricted-5x8/RESULTS.md) include earlier searches, exact proofs and their scope.
 
 | Model | Lower bound | Evidence |
