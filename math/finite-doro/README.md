@@ -1,8 +1,10 @@
 # The commutant of a finite Moufang loop with trivial nucleus
 
-Bojan Tunguz and J. D. Phillips · 13 December 2026
+Bojan Tunguz and J. D. Phillips
 
-- [Manuscript (PDF)](finite-doro.pdf) and [LaTeX source](finite-doro.tex).
+- [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.finite-moufang-loop-commutant) · 15 December 2026
+- [Rewritten manuscript (PDF)](finite-doro-rewrite.pdf), [LaTeX source](finite-doro-rewrite.tex) and [change log](REWRITE_CHANGES.md) · 14 December 2026
+- [Original manuscript (PDF)](finite-doro.pdf) and [LaTeX source](finite-doro.tex) · 13 December 2026
 - [Lean source and proof map](lean/README.md).
 - [Lean 4.36.0 integration and reproduction instructions](lean/cfsg/README.md).
 - [Final theorem](lean/cfsg/scripts/Full.lean) and [fresh-import statement check](lean/cfsg/scripts/CheckFull.lean).
@@ -21,8 +23,11 @@ The final theorem uses Lean 4.36.0. The standalone mathlib workspace at
 
 ## Reproduce
 
-For the paper, run `latexmk -pdf -interaction=nonstopmode -halt-on-error finite-doro.tex`
-with TeX Live or MacTeX. For Lean, first follow
+To build the preprint with TeX Live or MacTeX, run
+`latexmk -pdf -interaction=nonstopmode -halt-on-error finite-doro-rewrite.tex`.
+For the original manuscript, use `finite-doro.tex` instead.
+
+For Lean, first follow
 [the pinned setup](lean/cfsg/README.md#reproduce-the-checked-target) from
 `lean/cfsg/`, then run `./scripts/verify-full.sh --stock` for the full entry
 point and fresh-import check. The manifest pins the upstream libraries.
