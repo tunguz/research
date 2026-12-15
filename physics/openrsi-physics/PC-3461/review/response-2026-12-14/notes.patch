@@ -1,0 +1,34 @@
+--- a/research/literature.md
++++ b/research/literature.md
+@@ -14,5 +14,5 @@
+ | Kunduri and Lucietti, [2013 review](https://arxiv.org/pdf/1306.2517#page=29), immediately after Theorem 4.5 | The theorem covering spherical sections and lens quotients there concerns zero cosmological constant. The subsequent paragraph explicitly leaves the nonzero case open. |
+ | Lucietti, [On the nonexistence of extreme anti-de Sitter black rings](https://arxiv.org/pdf/1808.02727#page=5), final paragraph and [equations (4)–(9)](https://arxiv.org/pdf/1808.02727#page=3) | The theorem excludes ring topology. The separate conjecture on locally spherical sections proposes linear \(\Gamma\) for both signs. The counterexample addresses precisely its negative-sign part. When proving positive rigidity, justify a signed base constant \(c\) separately from the displayed \(C^2\) convention. |
+-| Dunajski and Lucietti, [Intrinsic rigidity of extremal horizons](https://arxiv.org/abs/2306.17512), and [Symmetries of extremal horizons](https://arxiv.org/pdf/2512.10200#page=27), concluding discussion | Intrinsic Killing symmetry is a major prior result. The sphere uniqueness result in the former concerns two-dimensional sections. A second commuting circle on general three-dimensional sections remains a separate assumption here. |
++| Dunajski and Lucietti, [Intrinsic rigidity of extremal horizons](https://arxiv.org/abs/2306.17512), and Alex Colling, [Symmetries of extremal horizons](https://arxiv.org/pdf/2512.10200#page=27), concluding discussion | Intrinsic Killing symmetry is a major prior result. The sphere uniqueness result in the former concerns two-dimensional sections. A second commuting circle on general three-dimensional sections remains a separate assumption here. |
+ | Bahuaud, Gunasekaran, Kunduri and Woolgar, [Theorem 1.1 and Appendix A](https://arxiv.org/pdf/2409.00910#page=13) | The homogeneous \(SU(2)\) result assumes a left-invariant metric. It governs the equal-spin seeds. Biaxial symmetry permits inhomogeneous profiles. |
+ | Horowitz, Kolanowski and Santos, [A deformed IR](https://arxiv.org/pdf/2211.01385#page=32), equation (2.23) and §5 | There is a close precedent for less symmetric branches at discrete critical sizes in AdS\(_5\). Their backgrounds are static and electrically charged. The rotating vacuum construction needs its own nonlinear argument. |
+@@ -25,5 +25,5 @@
+ This calculation uses the published matrix in Durkee and Reall, [Appendix B, equation (B.58)](https://arxiv.org/pdf/1012.4805#page=38), after eliminating the final row and column as directed after (B.60). I did not find the following factorization and identification with the horizon Jacobi equation stated in the sources examined.
+ 
+-Let \(\ell\) be the AdS\(_5\) radius, \(\Lambda=-4/\ell^2\), \(L_2\) the AdS\(_2\) radius and \(r_+\) the base radius **in their coordinates**. Take \(N=1\), fibre Fourier number zero and scalar harmonic degree \(\kappa\ge2\). Use [equations (3.9)–(3.12), (3.22)](https://arxiv.org/pdf/1012.4805#page=11), (B.8) and (B.39). Write
++Let \(\ell\) be the AdS\(_5\) radius, \(\Lambda=-4/\ell^2\), \(L_2\) the AdS\(_2\) radius and \(r_+\) the base radius **in their coordinates**. Take \(N=1\), fibre Fourier number zero and scalar harmonic degree \(\kappa\ge2\). Use [equations (3.9) and (3.10)](https://arxiv.org/pdf/1012.4805#page=11), (3.22), [(B.8)](https://arxiv.org/pdf/1012.4805#page=30) and (B.39). In particular (B.8) gives \(2r_+^2/E^2=\Lambda r_+^2+r_+^2/L_2^2=4+8x\). The final expression in (3.12) as printed is inconsistent with this normalization. Write
+ \[
+  x=r_+^2/\ell^2,\qquad S=4\kappa(\kappa+1),\qquad D=S-8,
+--- a/research/physics.md
++++ b/research/physics.md
+@@ -1,5 +1,5 @@
+ # Entropy, angular momenta and a test for smooth exterior data
+ 
+-**Research note, 14 December 2026.** At fixed angular momenta the first new branch has *more* horizon area than extremal Kerr–AdS close to the bifurcation. On the second branch the comparison changes sign. Orders 0 through 48 also pass a linear test for a smooth exterior. At order 49 the linear operator develops a kernel. These are local statements. The calculations below give no asymptotic mass, global exterior or stability conclusion.
++**Research note, 14 December 2026.** At matched angular momenta, the order-zero slice \(G'(0)=0\) has more horizon area than extremal Kerr–AdS near the seed. The full local order-zero family contains examples of both signs. On the order-one slice the comparison changes sign across the seed. These comparisons give no dynamical stability criterion. Orders 0 through 48 also pass a linear test for a smooth exterior. At order 49 the linear operator develops a kernel. These are local statements. The calculations below give no asymptotic mass, global exterior or stability conclusion.
+ 
+ Sections 1–3 and 5 are mathematical arguments with exact symbolic checks, conditional on the [analytic branches](../BIFURCATION.md) and the cited field equations. Section 4 gives separate numerical evidence. None of the new calculations in this note has been formalized in Lean.
+--- a/research/README.md
++++ b/research/README.md
+@@ -8,5 +8,5 @@
+ |---|---|
+ | [Literature review](literature.md) | The prior polynomial result, the precise conjecture, and the spectral correspondence. Priority remains unconfirmed. |
+-| [Physical calculations](physics.md) | Exact Taylor comparisons for orders 0–5, numerical examples and the separate linear transverse test through order 48. At order 49 the inverse used in that test fails. |
++| [Physical calculations](physics.md) | Exact Taylor comparisons for orders 0–5, numerical examples and the separate linear transverse test through order 48. The test uses invertibility at the homogeneous Kerr seeds. Its failure at order 49 does not preclude an exterior. |
+ | [Interactive atlas](census.html) and [methods](census.md) | Open the HTML locally. There are 39 sampled angular levels. The 33,912 plotted points are numerical candidates for ordered profiles. The finite search makes no global inference. |
+ | [Selected checks](checks.txt) | Local run output for the symbolic tests, full numerical census and interval follow-up on the 40 difficult cases. |

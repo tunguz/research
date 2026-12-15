@@ -1,0 +1,1595 @@
+Staged kernel replay in one build directory. 279 modules replayed on 14 December 2026, 75 added on 15 December. All source and witness hashes rechecked. Results ordered by dependency.
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+evans_witness.py SHA256 1bdb57c89cdaccf8a680af05d30a9482e829faf125c2ca378f6d6a15e5375071
+verify_evans.py SHA256 12d311836ec00c95ca018181fc7d87fa28243fc88031f7d0935571539fc58dbb
+evans_data/inner0.json.z SHA256 dba0a4ee8ac883b28e99397010eedc5c6c99366439f1b354288a3c2b6b174d85
+evans_data/inner1.json.z SHA256 39c61d63096f3ac0c115c51a4a351f6478227e63428f41a6d64c30ada722d875
+evans_data/outer0.json.z SHA256 8a17cb15de5729a1924b69f7c08b721c9bb264ef3e711b9bf5171f5ed42ea054
+evans_data/outer1.json.z SHA256 19ecb52df6bf976ce6f7da21b030f3f26991576c751d3072ee91a28d8a3e2e11
+EvansHorizon.lean SHA256 855b05e9fc4faac6fe4db7cdd0920ac67bee8cbdbf61622d9395fd0a9ab0dff3
+'PC3461.Evans.Horizon.six_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.P_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.K_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.W_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansHorizon
+EvansData.lean SHA256 ff21ce131db0c74e57525852277803adbd7c7ab65ce1b1ef329be24cd5ff9b1e
+PASS kernel replay EvansData
+EvansArbData.lean SHA256 7c5bd11cb36bfb3372b37ff7f578ec57a94223660d68793fe224e7b3dcb41097
+PASS kernel replay EvansArbData
+EvansJunction.lean SHA256 9413245af2efc6d55f13ea8f4c3313d3ac604abaeb0836de8f03a85a0df2ef1c
+'PC3461.Evans.Junction.gauge_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.constraints_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.tt_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.gauge_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.gauge_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.tt_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.tt_lift_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.tt_lift_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.tt_lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.tt_lift_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJunction
+EvansEinsteinSplit.lean SHA256 0d766ffbc47cf8262b5d3ebc2e1ec73d5a07ad6c480cca842b512313d3f83f1f
+'PC3461.Evans.Einstein.christoffel_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.christoffel_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.quadratic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.ric_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinSplit
+EvansLiteral.lean SHA256 c8d8aa5268672b1c700791493522a366e73e599dda54e1bc4c70a98786bbaf11
+PASS kernel replay EvansLiteral
+EvansVolterra.lean SHA256 fb6c2bcde67762ac7413d8672e6b383521334c90f812d3e363cf0945faabb3ed
+'PC3461.Evans.Volterra.Data.norm_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.unique_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.endpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.horizon_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.infinity_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansVolterra
+EvansTransfer.lean SHA256 66224706285390cf71baf920ea7fe96af6c3c3ea1bc3f5a9c83f46b741db4f43
+'PC3461.Evans.Transfer.gronwall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.panel_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.panel_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransfer
+EvansDigits.lean SHA256 60f2c66d3846838ef590f0948f68c333f928680c3cd86febe392834c2effc094
+'PC3461.Evans.Pack.word_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.fits_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDigits
+EvansCost.lean SHA256 0916fb5f7d69405e7896a56b242e80c470e9a2aed5a2315fed73d756dd406b3f
+'PC3461.Evans.Pack.Cost.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.Cost.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.Cost.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCost
+EvansHorizonJet.lean SHA256 615bbec9e11f79e653b91385ac6a9f0df4b89827495b094ea84eea5ba9fef0e6
+'PC3461.Evans.Horizon.P_M_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.no_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.W_M_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansHorizonJet
+EvansHorizonFlow.lean SHA256 c6fed5fedd73ea2829c2ce0648b77fd34e1a1038a2d055c1767617a965b6e21f
+'PC3461.Evans.Horizon.flow_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.flow_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.flow_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.flow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansHorizonFlow
+EvansProduct.lean SHA256 20d544863631ff57e34caae5d74e588bb9d0ab918b1a2aaba2d4b9e15d344937
+'PC3461.Evans.times_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.pre_bound' depends on axioms: [propext, Quot.sound]
+'PC3461.Evans.post_bound' depends on axioms: [propext, Quot.sound]
+'PC3461.Evans.lo_times' depends on axioms: [propext, Quot.sound]
+'PC3461.Evans.hi_times' depends on axioms: [propext, Quot.sound]
+'PC3461.Evans.lo_diag' depends on axioms: [propext, Quot.sound]
+'PC3461.Evans.hi_diag' depends on axioms: [propext, Quot.sound]
+'PC3461.Evans.lo_off' depends on axioms: [propext, Quot.sound]
+'PC3461.Evans.hi_off' depends on axioms: [propext, Quot.sound]
+PASS kernel replay EvansProduct
+EvansArbRows.lean SHA256 ff4c3e0a52303358fa6c00461aeeaea52e06cb1a2235c4efdc1e52362d916194
+'PC3461.Evans.Arb.inner_pos' depends on axioms: [propext]
+'PC3461.Evans.Arb.outer_pos' depends on axioms: [propext]
+'PC3461.Evans.Arb.inner_rows' depends on axioms: [propext]
+'PC3461.Evans.Arb.outer_rows' depends on axioms: [propext]
+PASS kernel replay EvansArbRows
+EvansIndices.lean SHA256 08f7314d25cda6859a1d2b657596ebf9d99c816f6ec6e99326a3cc8873363c10
+PASS kernel replay EvansIndices
+EvansConstraints.lean SHA256 40e6c2edd00b2df05abceeaebd18b3a23de046867dd46d663d9f28875c748b7b
+'PC3461.Evans.Junction.fullConstraints_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.constraints_of_Q_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Junction.fullConstraints_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansConstraints
+EvansJunctionInfinity.lean SHA256 0b5fc79bcbda95e0c2355641c91319aad0f4dfefa29ea18abf9e3077df68f209
+'PC3461.Evans.Infinity.indicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.seed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.left_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.solve_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.formal_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.parameterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.left_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJunctionInfinity
+EvansEinsteinVariation.lean SHA256 e8a272a6eb48b3390a69fc0ed4b8e04629fc026b8b706db5df0207beb045feb2
+'PC3461.Evans.Einstein.linearized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.inverse_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.mixed_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.gauss_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.tangential_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.solve_tangential' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinVariation
+EvansVolterraContinuity.lean SHA256 a43692e16295df4a78fe2ff86dfef59a2d681e6914998f406af3778ed2000aba
+'PC3461.Evans.Volterra.Data.change_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.change_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.solution_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.change_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.solution_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Data.endpoint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.horizon_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.infinity_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.horizon_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.infinity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansVolterraContinuity
+EvansVolterraODE.lean SHA256 7242369935303789e9faa515e57068727ad62fd3e8df27737931180729139c96
+'PC3461.Evans.Volterra.Input.source_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.horizon_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansVolterraODE
+EvansTransferExistence.lean SHA256 ce7b22aca0d87611bc580d442f59ec8d9203e3ece4bc699eabe3dfc403c0f2bb
+'PC3461.Evans.Transfer.linear_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.solution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.recurrence_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.recurrence_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.solution_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransferExistence
+EvansPacking.lean SHA256 f7b1540c66270764eb3a0f06c9602a38f4db7eeb768b8403636e1471e16c3b72
+'PC3461.Evans.Pack.decode_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.eval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPacking
+EvansHorizonSeries.lean SHA256 94bd1348ea996517b9196fb583a86b4de23bf30c96fcb1070a966b66ec597abe
+'PC3461.Evans.Horizon.solve_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.formal_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.regular_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.formal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.parameterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansHorizonSeries
+EvansHorizonKernel.lean SHA256 5ad1d574cbb6ce914712bb29f9290993f5ce569eb4549d74db21c84545547d52
+'PC3461.Evans.Horizon.envelope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.divided_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.horizon_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansHorizonKernel
+EvansSemigroup.lean SHA256 58f887dbfaea478f88cb2bfcbd3618740e58ecace1f239a0cfed9dcfc7582800
+'PC3461.Evans.Horizon.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansSemigroup
+EvansScale.lean SHA256 12dc8605a30b437fc7178c18c90aae327f45d1b4e5d683379199e83f18fc4e24
+'PC3461.Evans.Horizon.scale_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.inv_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScale
+EvansSigns.lean SHA256 e30a78fc9f0c0dc48a3f4d02d672a167fa07179b32dfdd1ed43c97a139c7d05d
+'PC3461.Evans.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.lower_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.upper_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansSigns
+EvansBianchi.lean SHA256 64dd22a2800942d71791fdce6ba71d61a6a1732557d3fbf8a75aeea33542429c
+'PC3461.Evans.Bianchi.densities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Bianchi.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansBianchi
+EvansJunctionODE.lean SHA256 d9fddeb15dd5be6c1fca14018bb2027023a3c5a1303b1eec99a3eeed816dd2fd
+'PC3461.Evans.Infinity.termwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.tail_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.radial_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJunctionODE
+EvansInfinityFlow.lean SHA256 468b01bf90441c76f9b3e8d521051b7a43c916c58f796622961e8849f47987b8
+'PC3461.Evans.Infinity.flow_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.flow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.flow_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.flow_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.flow_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.flow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.scale_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.flow_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansInfinityFlow
+EvansEinsteinKerr.lean SHA256 727fe1a059cadad18c25edb57e45380014759117c03a131b0bd6669ba0880f9f
+'PC3461.Evans.Einstein.metric_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.inverse_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.mixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.log_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.lapse_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.frame_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.coord_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.metric_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.metric_coord_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinKerr
+EvansInfinityDeriv.lean SHA256 2c309312b76763370d2c5bfc2b86329739b0559869c5341560183844ce2e21cf
+'PC3461.Evans.Volterra.Input.infinitySource_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.infinity_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Volterra.Input.infinity_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansInfinityDeriv
+EvansLinearFlow.lean SHA256 591a2351ffde6c9160fe9e7005ca0b7a4a7c6142206caf02d7c8cb3c4d785049
+'PC3461.Evans.Pack.linear_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLinearFlow
+EvansTransferContinuity.lean SHA256 32d6d35c9ce8c03625298a3c51d0c1cec16ab1e98db61ac8138e8ade45cd302a
+'PC3461.Evans.Transfer.sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.continuous_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.panel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransferContinuity
+EvansPackDerivative.lean SHA256 6e6e8f81148ca4707f98c55bc5256b4e3c0dbbd37de5342268e25f8a2f4f807d
+'PC3461.Evans.Pack.moments_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.derivAt_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPackDerivative
+EvansEncoding.lean SHA256 d5daf73f52cefcd11f1a24adae8dc3faaf2988fbebe7785581554a7030426ec5
+'PC3461.Evans.Symbol.read_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.zero_of_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEncoding
+EvansCorrection.lean SHA256 55d9bdd41f11bc7fbfd8ae99101d08ff9060a094bdabb67417094c3d6519d17c
+'PC3461.Evans.Horizon.correction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCorrection
+EvansScaleBound.lean SHA256 7027f823c6b2038652ae7275ebac7a0b7d3478ee79ba0388c9490de89415f4e1
+'PC3461.Evans.Horizon.scaledEnvelope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScaleBound
+EvansScaledFlow.lean SHA256 546625f708f4a1e629caada6106aab36cb4385d4fb5d5aaa86f94c3b10edb117
+'PC3461.Evans.Horizon.scaled_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.scaled_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.scaled_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.scaled_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.scaledEnvelope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScaledFlow
+EvansMatch.lean SHA256 a4115cf8e0ec29c5b5a987116eec7cb9fca6d92468a9403feef3857107850497
+'PC3461.Evans.complete_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.matching_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.recover_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.split_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.matched_of_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansMatch
+EvansGaugeBoxes.lean SHA256 5c1250340eaec5762750799f866c248aeca0b3ab06efae43901096850700e670
+'PC3461.Evans.w_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.w_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.gauge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.gauge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeBoxes
+EvansJunctionRational.lean SHA256 3380018f8e69f776ebebef082986b6c427c78d0778adce018ab422b3b61319a3
+'PC3461.Evans.Infinity.rational_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.analytic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Infinity.rational_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJunctionRational
+EvansEinsteinVelocity.lean SHA256 8314835b85d95eebb284c48ed64fb93510693f299778ea361c79d0516bf0eaca
+'PC3461.Evans.Einstein.ham_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.evolution_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.read_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.velocity_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinVelocity
+EvansPanel.lean SHA256 a93421cc16ac6ec8dd9bd6b948f22e43f42720d44c16b81253a51f707b589fdd
+'PC3461.Evans.Transfer.Panel.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.Panel.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.Panel.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.Panel.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.Panel.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.Panel.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transfer.Panel.error_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPanel
+EvansPackBounds.lean SHA256 73c190ef4ea265063476ec012c6a6fe034eb6145d45fff2e4f8b48f60b32fd5e
+'PC3461.Evans.Pack.Bound.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.Bound.deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.endpoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPackBounds
+EvansWord.lean SHA256 567c39c39c4c0259f5abc267f030ed4ca1253d02e42818b03737f5c86532f3c4
+'PC3461.Evans.Symbol.Word.Valid.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Word.Valid.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Word.Valid.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansWord
+EvansInfinityCollar.lean SHA256 068075ff20e5059177bbed49163dac60b02f65447f515cd86d37c9101837beb7
+'PC3461.Evans.Infinity.collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansInfinityCollar
+EvansHorizonODE.lean SHA256 4984bb0a5b7c442d6daae60b71a550bc04cf3e18f631f08dcfa22bb04608d2b0
+'PC3461.Evans.Horizon.collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansHorizonODE
+EvansInstability.lean SHA256 024f013651e97b34fcf7cc5ec29cbe20210cc559af61130cbbdd3e51c9756f09
+'PC3461.Evans.jets_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physical_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.time_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansInstability
+EvansEinsteinRadial.lean SHA256 1dbbab3bf3abfc59d27aecc2d81af0f4bedceca2b565706217666acb0dd9f645
+'PC3461.Evans.Einstein.W_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.move_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.coord_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.radial_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinRadial
+EvansPacket.lean SHA256 d046312edd95ab6d2a8e185527114a00edfd8d0189eb3ddb51b3b70a676bde51
+'PC3461.Evans.Pack.eval_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPacket
+EvansFactors.lean SHA256 8e3cb8e55104e72237b9978e5db8ac2d93836317efeb7decdd885b1c91e041c8
+'PC3461.Evans.Symbol.Den.mul_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Den.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFactors
+EvansScaledCollar.lean SHA256 f21735cd07fb063eff5c25a548f505a4fd1adc15176eab9dc8fe9bddaa3c0caa
+'PC3461.Evans.Horizon.scaled_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScaledCollar
+EvansDecay.lean SHA256 d92d134e52840867d879c3188ac96fdde610ba67af134d77d285f7673eeb1780
+'PC3461.Evans.Transport.gauge_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Transport.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDecay
+EvansEinsteinConfiguration.lean SHA256 d6a1cf21bb7ee0118871ae1e9e9d53ad8cdac9fe4f6bcf0663bbd10213bd5bd7
+'PC3461.Evans.Einstein.configuration_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Einstein.full_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinConfiguration
+EvansWitness.lean SHA256 613c35092f4aa04e5f4d5873f4ee53c7095d732b70de6d50d921fe16ec717c5a
+'PC3461.Evans.Pack.segment_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansWitness
+EvansScalar.lean SHA256 ef1b88ff125f1978c431c339bc7f1a4ee15760564e54afe77b1f678a36b4337c
+'PC3461.Evans.Symbol.Scalar.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Scalar.sound_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Scalar.val_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScalar
+EvansScaleContinuity.lean SHA256 ad7428b8a341eb3e48fe15b177af2297868b57a8a284d0aeb1a759fbc9b5bc61
+'PC3461.Evans.Horizon.scaledFlow_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.scaled_semigroup_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScaleContinuity
+EvansExterior.lean SHA256 b71bee77d2ebd77840e11a576e8326c1149239580eadd0f5e3964932c7954a75
+'PC3461.Evans.ingoing_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.normalizable_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.innerSeed_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.outerSeed_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.ExteriorEnds.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.kerr_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansExterior
+EvansPrefixes.lean SHA256 8696a4870af865861e023f591e8c6e6e248b7a54d1d0862d2fdaab658c8d8132
+'PC3461.Evans.Pack.inner_sizes' depends on axioms: [propext]
+'PC3461.Evans.Pack.outer_sizes' depends on axioms: [propext]
+PASS kernel replay EvansPrefixes
+EvansPacketReal.lean SHA256 751e3704cda6cf9014a242c315694679bcf21943f212bbb2e6a66abbf88a8a89
+'PC3461.Evans.Pack.proposal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.integer_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPacketReal
+EvansSampleI0.lean SHA256 3c3b202d2fabde7fe85c44a568e65e51478ca064c9bbac578e9333596b78a455
+'PC3461.Evans.Pack.EvansSampleI0.coarse' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0
+EvansSampleI1.lean SHA256 386cddacc763431b7de3a892074ef392e088e98ff7b029681c41ed37c04fb5bb
+'PC3461.Evans.Pack.EvansSampleI1.coarse' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1
+EvansSampleO0.lean SHA256 6282dc956412ebdbc48e9b350608fba56c62e52f5a942d85deda3467338f6882
+'PC3461.Evans.Pack.EvansSampleO0.coarse' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0
+EvansSampleO1.lean SHA256 1c10e38a59be4708a192d00b21b29c80c4b9f9d136f5f16055bed1689b35bf69
+'PC3461.Evans.Pack.EvansSampleO1.coarse' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1
+EvansRational.lean SHA256 462f9720ca7a77cd6b2c13f1aa8dc2842c5b9da6a6cb5d01038b914c6d318147
+'PC3461.Evans.Symbol.Fraction.apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Fraction.expr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRational
+EvansIntervals.lean SHA256 de80fa376e7be5b81b0409cf0a7a3235b270e1912fd90dbbb0fdc4e4fe38cb02
+'PC3461.Evans.Enclosure.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Enclosure.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Enclosure.fits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIntervals
+EvansGeometryMean.lean SHA256 7019151bb69475451e08c87e0b3e6c5afa569a10d17391bfbd2d92c946ae7e5a
+'PC3461.Evans.Geometry.mean_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.mean_rotation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Field.mean_d_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Field.mean_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGeometryMean
+EvansPacketSystem.lean SHA256 64d1bbe4f4aabbc17aa100c0d912bffd7da8a54b3206d82da6ef878b0de46a87
+'PC3461.Evans.Pack.Tracks.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.Tracks.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPacketSystem
+EvansBarrierI0.lean SHA256 f7151f3b007ce493b452df3208085241da577b2133011be874c4afa242093186
+'PC3461.Evans.Pack.safeI0' depends on axioms: [propext]
+PASS kernel replay EvansBarrierI0
+EvansSampleI0P0.lean SHA256 a3e576be493623f393b04d919db49877cd8b7b6d993b86ac7245fdb88c4d8685
+'PC3461.Evans.Pack.EvansSampleI0.piece0' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P0
+EvansSampleI0P1.lean SHA256 346b38659921c3e31c9aa90403598d7a1556662cc294d63887c8292c8fc64555
+'PC3461.Evans.Pack.EvansSampleI0.piece1' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P1
+EvansSampleI0P2.lean SHA256 31e13260da344d6e577b1407b64f0bd97b07b137f53963c313d31fcec4cca087
+'PC3461.Evans.Pack.EvansSampleI0.piece2' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P2
+EvansSampleI0P3.lean SHA256 9f7a576664ba4644d9fd274a4ded51c3fbc555c4fa0a0dec35aac5c88b95b49f
+'PC3461.Evans.Pack.EvansSampleI0.piece3' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P3
+EvansSampleI0P4.lean SHA256 e2c72e43f2ca2a6dad8d8ce542b81e143a337251ee9746941ea868e5ae365e00
+'PC3461.Evans.Pack.EvansSampleI0.piece4' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P4
+EvansSampleI0P5.lean SHA256 0c6490f7726ef81dc391971b04c14272e132e6e284d2b0b8c45abea263a355e6
+'PC3461.Evans.Pack.EvansSampleI0.piece5' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P5
+EvansSampleI0P6.lean SHA256 d8b3895643c3a7c8fff87f8f5a239397ee24f273e093479af683ef39cef9806b
+'PC3461.Evans.Pack.EvansSampleI0.piece6' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P6
+EvansSampleI0P7.lean SHA256 cab9dcc7633098f01a4d64285b7a5f4eb69ae7c7e807894ccb7f3cb95bb8cb5e
+'PC3461.Evans.Pack.EvansSampleI0.piece7' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P7
+EvansSampleI0P8.lean SHA256 92e8d6285efab5212baae5a82ba321d7af8c3d3e5c7e953e2051f2fdcf8cd828
+'PC3461.Evans.Pack.EvansSampleI0.piece8' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P8
+EvansSampleI0P9.lean SHA256 33da1e1c96a1ab0b148a8b083c165e3b0cc25caa80bdd770b90477d4e03628bc
+'PC3461.Evans.Pack.EvansSampleI0.piece9' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P9
+EvansSampleI0P10.lean SHA256 9a7691d48ded735fb82f2a106612bd8fe85309d31e4d856c3df360d2240dd0dd
+'PC3461.Evans.Pack.EvansSampleI0.piece10' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P10
+EvansSampleI0P11.lean SHA256 0aa9adb2bd3a4ca0b79846402d07657d63a55088761c27c1a01ffb7e42535efa
+'PC3461.Evans.Pack.EvansSampleI0.piece11' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P11
+EvansSampleI0P12.lean SHA256 562fea4b0f24110e20255974e35afec61bfc61c4657a3040b387661f7d4901c1
+'PC3461.Evans.Pack.EvansSampleI0.piece12' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P12
+EvansSampleI0P13.lean SHA256 5516169b101bba0509e65d085f6253efe2543a1b8ef343b66d32c8b46f94f7e0
+'PC3461.Evans.Pack.EvansSampleI0.piece13' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P13
+EvansSampleI0P14.lean SHA256 d001419b9ce3b2080578001bfb3a927e16abb4d9a39a6b20bc3061237735e2ed
+'PC3461.Evans.Pack.EvansSampleI0.piece14' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P14
+EvansSampleI0P15.lean SHA256 e16af69e0d824d5dc39f5b6ba2eaf3435f79cacf23eeac1224d5dbf6bfe5629e
+'PC3461.Evans.Pack.EvansSampleI0.piece15' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P15
+EvansSampleI0P16.lean SHA256 1464c33e5fffe9abd43fd4d0117358621abb52a7086941aa6b683ca3331f78e1
+'PC3461.Evans.Pack.EvansSampleI0.piece16' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P16
+EvansSampleI0P17.lean SHA256 00c22c82dd3e5543156a8cccb78975305b9f7aeb2ef1c116b272e60bf8094e85
+'PC3461.Evans.Pack.EvansSampleI0.piece17' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P17
+EvansSampleI0P18.lean SHA256 bbb91091e8e23b5b8efc398adec619777494a4b4ee5d16e6492eb391d4b2ca81
+'PC3461.Evans.Pack.EvansSampleI0.piece18' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0P18
+EvansBarrierI1.lean SHA256 ab41c6c9173d4e04f8553db3546fbd9207344cd3320774f2d64954da915288cf
+'PC3461.Evans.Pack.safeI1' depends on axioms: [propext]
+PASS kernel replay EvansBarrierI1
+EvansSampleI1P0.lean SHA256 76d32caec642ff683ef845a899d1c3e319d7c5adf3afdb06b9f9a3ee822af849
+'PC3461.Evans.Pack.EvansSampleI1.piece0' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P0
+EvansSampleI1P1.lean SHA256 99f85c5479eb03d5e9d83bb3f3b6c66bec7a356405e6098ed98a63a2eae95f49
+'PC3461.Evans.Pack.EvansSampleI1.piece1' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P1
+EvansSampleI1P2.lean SHA256 1c9c86c7b7781603d887523361b7268c526749d445701c233deb3a60dcce33fa
+'PC3461.Evans.Pack.EvansSampleI1.piece2' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P2
+EvansSampleI1P3.lean SHA256 dc8f780024a0297d863baf1520834dc89bc6ab40c429aca40bb176dbd04bbe99
+'PC3461.Evans.Pack.EvansSampleI1.piece3' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P3
+EvansSampleI1P4.lean SHA256 ab27dfdfc0c8fba79a19f64ed206aa2ddb15e6506edce5031c6859427153a40d
+'PC3461.Evans.Pack.EvansSampleI1.piece4' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P4
+EvansSampleI1P5.lean SHA256 bca03b778bd2c0711467b1e14abb219847e4c93379a3bca8dde290f3da606359
+'PC3461.Evans.Pack.EvansSampleI1.piece5' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P5
+EvansSampleI1P6.lean SHA256 6947be7522eabdca3b3af12ed78080a588d3d454ca7c1feed1c82a02808fca04
+'PC3461.Evans.Pack.EvansSampleI1.piece6' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P6
+EvansSampleI1P7.lean SHA256 a24f84fba8255d0dbf396b8fe9cbe286e5d0c6f7624847ac6f86c009d5dc29a8
+'PC3461.Evans.Pack.EvansSampleI1.piece7' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P7
+EvansSampleI1P8.lean SHA256 e59bb5c6a1f97d96ea8e5607a00880b39430960b3162c7839371961612baf0fe
+'PC3461.Evans.Pack.EvansSampleI1.piece8' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P8
+EvansSampleI1P9.lean SHA256 4c8e97a7ceeae7743edc6187ddc92d081834a9b09aee9fd836987791c952a2e9
+'PC3461.Evans.Pack.EvansSampleI1.piece9' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P9
+EvansSampleI1P10.lean SHA256 aa8167924452b5f7be8c7e2c799754cd524fd75c770a537cf2ba93438386dc5d
+'PC3461.Evans.Pack.EvansSampleI1.piece10' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P10
+EvansSampleI1P11.lean SHA256 e90c723123fb573474586f3c4bdb0434f988bdf7311f6eaefb5689348eea2ce2
+'PC3461.Evans.Pack.EvansSampleI1.piece11' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P11
+EvansSampleI1P12.lean SHA256 21d796b9f5230916829e731a5cfe6c85f47f71486c8fa63876ed2f5b86f9fe98
+'PC3461.Evans.Pack.EvansSampleI1.piece12' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P12
+EvansSampleI1P13.lean SHA256 9719f633387cc2b954267eb4fff3c08844fcbf177249915205037b7f3a4658ad
+'PC3461.Evans.Pack.EvansSampleI1.piece13' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P13
+EvansSampleI1P14.lean SHA256 170b26c61eabea8ff964d4e2124bef83cb06d3110020e36bd1a9a4507d9379f9
+'PC3461.Evans.Pack.EvansSampleI1.piece14' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P14
+EvansSampleI1P15.lean SHA256 963a915910b608d9c0890dacac63dbdbd12c3d0064107747fd34a0330a6707f2
+'PC3461.Evans.Pack.EvansSampleI1.piece15' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P15
+EvansSampleI1P16.lean SHA256 1d56c39040dcd2ed99c50515edb76df6d48a91686906eefda0a90ab772caeacc
+'PC3461.Evans.Pack.EvansSampleI1.piece16' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P16
+EvansSampleI1P17.lean SHA256 76d3bf7c8d89f60014d3478a6fbd9708dfbd1d6895303fd3cd9df01c90e633d2
+'PC3461.Evans.Pack.EvansSampleI1.piece17' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P17
+EvansSampleI1P18.lean SHA256 59f3a1e5fddb86fd2ab6bc48770c57319b8a670711b31f9322a8ccffe29248f9
+'PC3461.Evans.Pack.EvansSampleI1.piece18' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1P18
+EvansBarrierO0.lean SHA256 5db570378afbff868f593c5bf2db413ee166c3dedbb366f059ce41e8fbd68385
+'PC3461.Evans.Pack.safeO0' depends on axioms: [propext]
+PASS kernel replay EvansBarrierO0
+EvansSampleO0P0.lean SHA256 4e28566ea04c1ab88edc3c6c71b66bb336c92d861ee0c3f11ba370a56bfe1c44
+'PC3461.Evans.Pack.EvansSampleO0.piece0' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0P0
+EvansSampleO0P1.lean SHA256 a6eb58fb9d8e1cd372432d05cfbe946ef92abe24b579f001e6dd708c04de4232
+'PC3461.Evans.Pack.EvansSampleO0.piece1' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0P1
+EvansSampleO0P2.lean SHA256 edd02641e5a7968cfc7686623a0a10d4472b3add9a4633757b8d41fa28feb499
+'PC3461.Evans.Pack.EvansSampleO0.piece2' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0P2
+EvansSampleO0P3.lean SHA256 c8d9a7433009b438c618d97eecc3a2f8e2998cf55a5d8d5ab28c4dffaae8786f
+'PC3461.Evans.Pack.EvansSampleO0.piece3' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0P3
+EvansSampleO0P4.lean SHA256 ff1f11426bf3e0c8d023377d79947ce175b8ce54677421c8db60b94242ad665b
+'PC3461.Evans.Pack.EvansSampleO0.piece4' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0P4
+EvansSampleO0P5.lean SHA256 8bda89ff15778b28eaf574f891fd268b535d9ce80251e07ddea82958eaafac1f
+'PC3461.Evans.Pack.EvansSampleO0.piece5' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0P5
+EvansSampleO0P6.lean SHA256 77054373631a06997851ba63f72f8ec32d0853b61866be147180ea1d8a43169d
+'PC3461.Evans.Pack.EvansSampleO0.piece6' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0P6
+EvansBarrierO1.lean SHA256 27c5224f9e2027420dab61a986951f8535a3f4e6ea22429300dfe22240237b8a
+'PC3461.Evans.Pack.safeO1' depends on axioms: [propext]
+PASS kernel replay EvansBarrierO1
+EvansSampleO1P0.lean SHA256 6aa8615f234a4c6352e47fc4b50d5d0fde4bee7e21ad7aea3bfc98666cb5fd81
+'PC3461.Evans.Pack.EvansSampleO1.piece0' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1P0
+EvansSampleO1P1.lean SHA256 fc5bd4e634ed422e5764b19345d4cc6351e85bd4ff53faba37dbe332cb2d5bb3
+'PC3461.Evans.Pack.EvansSampleO1.piece1' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1P1
+EvansSampleO1P2.lean SHA256 a022ecfcd4789cccd236fb6d98c46e383c6b701001179d05cda58d378411836e
+'PC3461.Evans.Pack.EvansSampleO1.piece2' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1P2
+EvansSampleO1P3.lean SHA256 fceaf8bcacd8900c02732fb27db290224fd09857bc713d820855f12af4cbd16d
+'PC3461.Evans.Pack.EvansSampleO1.piece3' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1P3
+EvansSampleO1P4.lean SHA256 75197d0c37000b670c65c289600109a365e2a3c4686facfb7a5c0d27bb7ef746
+'PC3461.Evans.Pack.EvansSampleO1.piece4' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1P4
+EvansSampleO1P5.lean SHA256 982daf634ea861e4131e63418314671c087044df9b118dd139992331f3fee356
+'PC3461.Evans.Pack.EvansSampleO1.piece5' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1P5
+EvansSampleO1P6.lean SHA256 895a436762111ce0d717886d1befbb2f1f27947dffc5ab444dfe811cc66463ef
+'PC3461.Evans.Pack.EvansSampleO1.piece6' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1P6
+EvansPhysicalData.lean SHA256 386404307fa76b6887187e5ae5b19b36d4583e2d543460cf02eef4eef3a3028f
+'PC3461.Evans.Symbol.evolution_radial' depends on axioms: [propext]
+PASS kernel replay EvansPhysicalData
+EvansDisplacementData.lean SHA256 f882d02c8ca2b564769246fe86adb10e3816f9a5438003bfe0948d16b8501abf
+'PC3461.Evans.Symbol.disp_radial' depends on axioms: [propext]
+'PC3461.Evans.Symbol.shiftLaw_radial' depends on axioms: [propext]
+PASS kernel replay EvansDisplacementData
+EvansFunction.lean SHA256 06848f27e31c737780fdadbd69264b279ee4cbdf9db89eb31856eeaa95c7deeb
+'PC3461.Evans.Symbol.Function2.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Function2.v_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFunction
+EvansCodazziData.lean SHA256 023dc1d849884f37b39569f8d6da91d07f47a1aaa36af665f1444d874d644712
+'PC3461.Evans.Symbol.codazzi_radial' depends on axioms: [propext]
+PASS kernel replay EvansCodazziData
+EvansChain.lean SHA256 0e37d1e518858d42b7abc10442b69b91eb1384cb6abb33e77466be4e0f4badb9
+'PC3461.Evans.Chain.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Chain.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Leg.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Leg.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.matched_of_panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChain
+EvansGeometryRadial.lean SHA256 13e8899efe10dab8c21b8c5e8953ab4daf3a3a01553cd5d4924ef4db7ae78a64
+'PC3461.Evans.Geometry.dot_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Radial.mean_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Radial.mean_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Radial.normal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Radial.tangent_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Radial.derivative_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGeometryRadial
+EvansAbel.lean SHA256 26fda50bf270b56b7414c0e002f357678d122435bbfe51a908822a07ae5e9b8f
+'PC3461.Evans.Pack.prefix_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansAbel
+EvansLaunch.lean SHA256 836d99a740fcb21a08671204b300e86df50fc22435896a3d563b2234b52b97be
+'PC3461.Evans.Pack.low_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLaunch
+EvansDisplacementJunction.lean SHA256 e701333528d67c9fceb8b7ceb6aa9cddc08a3df5cbe63a58e4872ab67f011967
+'PC3461.Evans.Symbol.G_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDisplacementJunction
+EvansChart.lean SHA256 94d08503867c7164da28238aa49f275124f3d979d1207cc182c7f862cb7b6d42
+'PC3461.Evans.Symbol.met_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.metInv_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.orient_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChart
+EvansCodazziJunction.lean SHA256 293dbbcc1df4f10b6e5945a4ba180f9fcccc037661ec0f7d904b9727f5515df4
+'PC3461.Evans.Symbol.codazzi_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCodazziJunction
+EvansHandoff.lean SHA256 d443bcb27692e27ed5df19672ff3386fc3948bf1b5842f0a7316100f8897e32b
+'PC3461.Evans.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansHandoff
+EvansCollars.lean SHA256 7b68469aeac7f2ca1275afeb3b0af12b122dc576be2f2def0104df65c70ce263
+'PC3461.Evans.k_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.collar_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Trial.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Trial.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Trial.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCollars
+EvansGeometrySpatial.lean SHA256 43dc69cbb729f29b724d06827e0f6ae982cb0869c7b44607af3ab4b30c7e188c
+'PC3461.Evans.Geometry.metric_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.dmetric_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Radial.spatial_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Radial.spatial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGeometrySpatial
+EvansPrefixReal.lean SHA256 4f3bbd506862a270b2ee06acdcfebe01ff9e3d24b26811f4384f7057f20becb4
+'PC3461.Evans.Pack.Tracks.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.compare_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPrefixReal
+EvansFence.lean SHA256 d5ed3604268705424265a8d7d2e7fc40dbd2f50ad454c0c50db2c810e64f4520
+'PC3461.Evans.Pack.Fence.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFence
+EvansRicci.lean SHA256 b20be91f3b9069f3922270f7b7c1689cc12d30363641e9d8a11747b3c6c9fd39
+'PC3461.Evans.Symbol.add5_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRicci
+EvansWeighted.lean SHA256 9ba963f21e82035ba71e48c92da49116e41ac9b9778d4f137aae968cb76b1a7f
+'PC3461.Evans.Horizon.scaled_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.transport_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.power_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansWeighted
+EvansArb.lean SHA256 ba613de232940b4afc39e89fa827519864f97b783fd30e88e936b8cf10c605e9
+'PC3461.Evans.Arb.w_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.k_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.mono_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.eval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.C_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansArb
+EvansEndFamily.lean SHA256 10f8b90416f6533e7af06957c29d004ff5adc08c48f156a42b14f4b2ab45bbb0
+'PC3461.Evans.Family.flow_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Family.terminal_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Route.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Route.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.matched_of_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEndFamily
+EvansGeometryGauge.lean SHA256 f190ee0166c5f25b4eaee52353dcaa0135205f6cfa68d115d8550acfc45cb4e3
+'PC3461.Evans.Geometry.harmonic_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.seed_take_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.no_spatial_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.inner_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGeometryGauge
+EvansTrace.lean SHA256 162d28aadfcb4dfb793c1cb9c434fb73e01634cab7f8a39044a6f49d67dabd80
+'PC3461.Evans.Pack.trace_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.trace_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTrace
+EvansBarrier.lean SHA256 402a7ca2aef21bf962677a02aab31736472801e353f63feff5a2989b6bff8236
+'PC3461.Evans.Pack.envelope_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.fence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansBarrier
+EvansContraction19.lean SHA256 b8b5f02c7e9ee71d6823cdc2fcebe09d4578b15997b9c4014189d1a4d606cf26
+'PC3461.Evans.Symbol.contraction19' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction19
+EvansContraction7.lean SHA256 967ddba5d5580625fc92d1d4e73326a9c34a96cdf63e19aee0aa3af23460b9c4
+'PC3461.Evans.Symbol.contraction7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction7
+EvansContraction15.lean SHA256 d0fc0dda3834c69e4bbc6db35b10d606bf62f21a0de26630778e3b2e6cf298f5
+'PC3461.Evans.Symbol.contraction15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction15
+EvansContraction14.lean SHA256 0c07dbb916a4a11b6d66b207d057f2b7e71368aa0e1bc186bd1b4565398a07db
+'PC3461.Evans.Symbol.contraction14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction14
+EvansContraction18.lean SHA256 33992c781e5fde03c288fce095678949a398515bfc8982da9391192afec06d39
+'PC3461.Evans.Symbol.contraction18' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction18
+EvansContraction6.lean SHA256 936c5b490147f80f72cb72737a2ea2bd3d3379f89b077e0b7320083fa38c9152
+'PC3461.Evans.Symbol.contraction6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction6
+EvansContraction13.lean SHA256 f14feaf9e748ff87a85a84b4e3d2a087511c252ee1c16a3d6e3b79bd53bc531b
+'PC3461.Evans.Symbol.contraction13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction13
+EvansContraction1.lean SHA256 f2452d44d1309e270f40c60a213b23f267f75b076ebd8fa50ca705d4405fd0e2
+'PC3461.Evans.Symbol.contraction1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction1
+EvansContraction0.lean SHA256 d7a88f4d337791563bf75f8c5d01bdacae4e3162bfb355c2d2b03a3f03fcf672
+'PC3461.Evans.Symbol.contraction0' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction0
+EvansContraction12.lean SHA256 82ea34fce30119235526f3fdc21546ffd44273cf03ff79a55cb98c60e39b9983
+'PC3461.Evans.Symbol.contraction12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction12
+EvansContraction11.lean SHA256 60bc62a6c1c10a6396fb44fc2276d29cd55db34257b72932cb6ec08a2fd98ca4
+'PC3461.Evans.Symbol.contraction11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction11
+EvansContraction3.lean SHA256 efd235952fbef671133309ada150297a1d55ceb4807ac6f4077ddb40e5f49cec
+'PC3461.Evans.Symbol.contraction3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction3
+EvansContraction2.lean SHA256 e22af35074300aab810236c22624bbc014fc227a91bacee7bc83b46b3814acbb
+'PC3461.Evans.Symbol.contraction2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction2
+EvansContraction10.lean SHA256 c1a160012e2b493c914e2b15796d6772c7f6695ca19a1765506528dfe19bd7f3
+'PC3461.Evans.Symbol.contraction10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction10
+EvansContraction5.lean SHA256 7afd546d25899dfae383bfb44cd9705a1059e2c40776b055d0d3cbff2e65a2f9
+'PC3461.Evans.Symbol.contraction5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction5
+EvansContraction9.lean SHA256 d518be3a5fb197ea039fbf56824a722ea609cfb13a73b7fd33c5e010f48460d3
+'PC3461.Evans.Symbol.contraction9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction9
+EvansContraction17.lean SHA256 b8dfed424e3d714a863754b1ef2793c3dfdddcc0c51696e359ce165ed1b46a30
+'PC3461.Evans.Symbol.contraction17' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction17
+EvansContraction8.lean SHA256 9b744486f4222f7449264205ab0578dd0040b3feef011c52c39cb5b6ace64da4
+'PC3461.Evans.Symbol.contraction8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction8
+EvansContraction16.lean SHA256 facd9ec6970d53dd25ddf6710820d0b73690395ccd3f475c31921010ba444aee
+'PC3461.Evans.Symbol.contraction16' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction16
+EvansContractionBase.lean SHA256 dbf918a9c9692795d285bfb52c7f0be08dabfb6665b1649d4d48a048922c2240
+'PC3461.Evans.Symbol.contractionBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContractionBase
+EvansContraction4.lean SHA256 77883d92300176bf86b89101d2b945673817e4fefbe47e31ad34b5e25774ed13
+'PC3461.Evans.Symbol.contraction4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansContraction4
+EvansRecenter.lean SHA256 b3d5d6593ff4338b598e83902171e04d46ba55ec9c59cfafbd6d07044ecb9786
+'PC3461.Evans.Horizon.Irregular.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRecenter
+EvansArbMoment.lean SHA256 1321c11ad4bc9576dc23e150050b1eeee75c6f788787b335a93429e66a0d8d88
+'PC3461.Evans.Arb.w_over_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.C_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansArbMoment
+EvansGeometryChart.lean SHA256 9ad9fb408c6c7f853ead4ea631bcc3afa1c63966a818589a59683c24a3a4d234
+'PC3461.Evans.Geometry.metric_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.normal_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.mixed_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Chart.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.no_chart_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGeometryChart
+EvansStep.lean SHA256 1e2661b7cba2df40ee9ab3022bd7dda34c3cd7dfca8b289b96135513a8cd78a9
+'PC3461.Evans.Pack.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.ordinary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansStep
+EvansArbFamily.lean SHA256 6f34f4b209ba1b58ae94097e2362632cf7b98b383da941fe6e350286ad037917
+'PC3461.Evans.Arb.poly_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.f_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.f_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.den_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.C_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansArbFamily
+EvansAsymptotic.lean SHA256 83f76a96bb62e2194e1f5b0ed7314a2baba30d5ff917e64d1ccfac2201f259d1
+'PC3461.Evans.Horizon.Irregular.eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansAsymptotic
+EvansParameter.lean SHA256 d4de93507b82dc8dd79b4cf3168916a088bb30b0ae5cc590cd5e0f27d6297045
+'PC3461.Evans.Horizon.PF.at_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.PF.at_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansParameter
+EvansGeometryMode.lean SHA256 c8dd75d2fccc6c89f587cf367221661416613702498026666b77a8753305287c
+'PC3461.Evans.Geometry.kerr_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.compact_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.metric_from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.harmonic_from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.matched_non_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGeometryMode
+EvansWalk.lean SHA256 6aa39cf0c712d4e2328dabd9f56b5c8bfa695f9ca356756ded6a270e369abeaf
+'PC3461.Evans.Pack.Walk.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.Walk.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansWalk
+EvansForm.lean SHA256 149b0aed201d576540b1981bed9d52e0dc54ec87095a778032a0aad4b1ee5795
+'PC3461.Evans.Pack.Accurate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.Form.plus_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansForm
+EvansArbAssembly.lean SHA256 d224a0da33ba3c89ae1c59e57d7dff2475c63067b35744ddf6be2bae8d462adf
+'PC3461.Evans.Arb.quotient_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.PolynomialInput.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.PolynomialInput.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansArbAssembly
+EvansSmooth.lean SHA256 95f12aa50ba2e3ff5f8133068cca23c0e8477cab7bbcf70649395cd81b083edf
+'PC3461.Evans.Horizon.Irregular.cut_cont_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.cut_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.cut_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.Irregular.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansSmooth
+EvansArbArrays.lean SHA256 916f706d51f9d0f51a8db45fc4b846ead2e06069dabfdf6c4cc478e39427306d
+'PC3461.Evans.Arb.pf_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansArbArrays
+EvansPolyOps.lean SHA256 364ee0e5d2341faf6531d83eb0eda4cac7ab295f06edaa6fb785b2c30b9a9cba
+'PC3461.Evans.Horizon.PF.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.PF.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPolyOps
+EvansGeometrySmooth.lean SHA256 759d9b758f3513585135b3ee03ec6daff8f5f6a2d592f106307d8a2d27c504d7
+'PC3461.Evans.Geometry.Partial.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Components.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Vector.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Vector.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.no_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.matched_no_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGeometrySmooth
+EvansChartVerify.lean SHA256 33648aff8e153eef35628107fc8919374a479bf0576b66bc87ec9f9a0944a4e1
+'PC3461.Evans.Symbol.orient_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.metInv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.metInv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.met_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.met_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.met_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.orient_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChartVerify
+EvansSampleI0All.lean SHA256 8b3f90b1c69fbed7896497323ead1a3caeff11cc4b852fffc0b9e8bc767d9a5e
+'PC3461.Evans.Pack.EvansSampleI0.through18' depends on axioms: [propext]
+PASS kernel replay EvansSampleI0All
+EvansSampleI1All.lean SHA256 86dc25ece2e029d75461a7b4e884dce30e4e88992294c54a99f0db7e15b7ecc3
+'PC3461.Evans.Pack.EvansSampleI1.through18' depends on axioms: [propext]
+PASS kernel replay EvansSampleI1All
+EvansSampleO0All.lean SHA256 63a2ab8f5dc5e2b3f7432db6a4039dd09d7928797a76f18c14a5be1cfa0d39f3
+'PC3461.Evans.Pack.EvansSampleO0.through6' depends on axioms: [propext]
+PASS kernel replay EvansSampleO0All
+EvansSampleO1All.lean SHA256 f5d2337e591303d23780f8b4c11d1345647af71f03e619ebc76e0ed96794507b
+'PC3461.Evans.Pack.EvansSampleO1.through6' depends on axioms: [propext]
+PASS kernel replay EvansSampleO1All
+EvansSample.lean SHA256 d38393a95c05f3fabd53608589645fdacfc71254ca9546d66a2e5b7f60e06184
+'PC3461.Evans.Pack.low_accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.high_accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansSample
+EvansConstruct.lean SHA256 fbefefd5370a4430ca700ef1b8ffbef61de942d4cf1eb6cdec7cde54f5911486
+'PC3461.Evans.Horizon.innerSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.correct_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansConstruct
+EvansArbOuter.lean SHA256 27d2df0fa65bc09cdfb7583a468e9991c1cf22eee2e9e6ca1fb1660722f050bd
+'PC3461.Evans.Arb.outer_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.outer_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.outer_initial_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.outer_initial_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Arb.outer_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansArbOuter
+EvansChartDeriv.lean SHA256 aa7de54e73772998c7ce75a44381003037617f8ad4c1b6bc53ffc5487d24c9c0
+'PC3461.Evans.Symbol.slide_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.chart_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.chart_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChartDeriv
+EvansDifferentiate.lean SHA256 921fb18410c2ee6ef6ffb3de918735ebf9b09a48dabac5c980935c4303722ad4
+'PC3461.Evans.Symbol.Along.riemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Along.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDifferentiate
+EvansGrid.lean SHA256 5808730870a448a079452eb56093e7873a29845124f1867c5b3859c9be77a76b
+'PC3461.Evans.Pack.tail_pos' depends on axioms: [propext]
+'PC3461.Evans.Pack.head_pos' depends on axioms: [propext]
+PASS kernel replay EvansGrid
+EvansArbRegular.lean SHA256 2d8bac8d98ed143261a22d837adecd7c6aa29098675ca6a2f1ac57c46548ab58
+'PC3461.Evans.Arb.PolynomialInput.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansArbRegular
+EvansInner.lean SHA256 90261aa5b4ccc3ed1f7f9ff44b6128d3259919c0e4cc524a4a6d62127824ffc3
+'PC3461.Evans.Horizon.finished_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.trial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.inner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansInner
+EvansInverse.lean SHA256 f2e52c20b87616aa3c07e0a104b6afe3b2c64c64793f577e9f49e60d4485d29c
+'PC3461.Evans.Horizon.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Horizon.projector_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansInverse
+EvansMetricPencil.lean SHA256 7a3dd1579880b66429234e5f336dc37254dca7ccbcf3e335e8598cc6922518d6
+'PC3461.Evans.Symbol.Response.pencil_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Response.inverse_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Response.equation_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansMetricPencil
+EvansGridSystem.lean SHA256 47a22edd39bfc11235c5b47dedbc8b91d5cdd2799cfffe729888414b5e9287cf
+'PC3461.Evans.Pack.denForm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.headForm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.denominator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.tracked' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGridSystem
+EvansGridI1.lean SHA256 bb507e5e723f062eda9d3f899509cab90db85c910684593ce95001a2886c2c89
+'PC3461.Evans.Pack.gridI1' depends on axioms: [propext]
+PASS kernel replay EvansGridI1
+EvansGridO0.lean SHA256 9c681035c0c56f588a6dd67f63429e42aae5cf377e5892a11a9821a298ec755d
+'PC3461.Evans.Pack.gridO0' depends on axioms: [propext]
+PASS kernel replay EvansGridO0
+EvansGridO1.lean SHA256 b17f0204b453b46486fb9919fa4f0890783cf5a6eb02c7700f75e03057f5fbad
+'PC3461.Evans.Pack.gridO1' depends on axioms: [propext]
+PASS kernel replay EvansGridO1
+EvansGridI0.lean SHA256 a5d6dc7285e65938208b7c4cebbb1f3229b8c91c0f28c6dc918e9d4407f56e0b
+'PC3461.Evans.Pack.gridI0' depends on axioms: [propext]
+PASS kernel replay EvansGridI0
+EvansKerr.lean SHA256 2768503b309f7363d18e74feceab546aa30189d49ff19a66e5387e35ed36f94a
+'PC3461.Evans.column_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.horizon_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.infinity_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.kerr_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansKerr
+EvansConnection.lean SHA256 c7390276edbe426e2179f37d1b7a7d3d86f75f37c171004d31a0ae814fcde952
+'PC3461.Evans.Symbol.Tensor.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansConnection
+EvansKerrChart.lean SHA256 2ab7fc6feee5f21ffdce7b486839fd31961619a87b16b716ddba957730286844
+'PC3461.Evans.Symbol.Kerr.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Kerr.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Kerr.jac_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Kerr.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Kerr.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.kerr_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansKerrChart
+EvansJetMap.lean SHA256 940d6b644b38e7c304f14a312b16b6300ad1f28b086a5bc46767d0752b7ed28c
+'PC3461.Evans.Pack.flatten_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.correction_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJetMap
+EvansLeading.lean SHA256 ee37ac5e17961b481963e41b866f376d9d9f656a9f0dd76adbe54f2b09bd93c2
+'PC3461.Evans.Pack.generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.inner_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.outer_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLeading
+EvansStart.lean SHA256 94092ce2f1552c290d362197e71bdc98dd268c52296bd0f9b91cc271a8706191
+'PC3461.Evans.Pack.initial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.first_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansStart
+EvansGridLaunch.lean SHA256 65818d4e3048be7ec96d4dc8e2097785817c526d0c01ef27f2513cbaecacf752
+'PC3461.Evans.Pack.inner_launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.outer_launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.launch_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGridLaunch
+EvansGridEquation.lean SHA256 351701a59aaed28e76203edf0146d98b0a8dc5c66b58130ff7987f2aa4da7079
+'PC3461.Evans.Pack.act_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.collar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGridEquation
+EvansFinish.lean SHA256 057d4422795fd2b8135dd4ff3b8e6431dd28d1d89b0b89ac2a25e4cf39f5e3c1
+'PC3461.Evans.Pack.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFinish
+EvansOrdinary.lean SHA256 c1f5c5107502fe97a797bd03a1ff49d9c866e4f695aac08972faa39f915eb972
+'PC3461.Evans.Pack.motion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.motion_cont_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.continue_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansOrdinary
+EvansScaleTest.lean SHA256 fa11bd46f7dcef87a797ff08fbd291a1e9675051c972f9dda66ab1c61ec084c0
+'PC3461.Evans.Symbol.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScaleTest
+EvansProofO0.lean SHA256 6373c431f9d3c32d4f789687a03fee3b22718cb81486c81edff087b482ea0ae2
+'PC3461.Evans.Pack.provedO0' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansProofO0
+EvansProofI1.lean SHA256 6aede7b7a7b319d927276449515e1ba9a5303c348ca038690dc5224751259afe
+'PC3461.Evans.Pack.provedI1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansProofI1
+EvansProofI0.lean SHA256 4bd01d0d9949bab5cefd2bdbf2d41c0a87177a296bc6e4f04ed5dec2ad1f057e
+'PC3461.Evans.Pack.provedI0' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansProofI0
+EvansProofO1.lean SHA256 a671afa52d88a29651bb45da96c81e54fe523189da433f3b7514ac221ca1c3c5
+'PC3461.Evans.Pack.provedO1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansProofO1
+EvansShort.lean SHA256 24c35cc7704b0df6dc75990f1f452e5edbf46d08b2a15fa301e284ca0f85e31a
+'PC3461.Evans.Pack.short_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansShort
+EvansAlignment.lean SHA256 ac387ab171789f90a2bbfc2e12d3a4a9c69dc107298e69d6f7ede2e252f20054
+'PC3461.Evans.Symbol.poly_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansAlignment
+EvansScaledO.lean SHA256 78d9652c4798028239ee9331a1c7942830908ef76c70b11827120f158151e817
+'PC3461.Evans.Symbol.alignedO' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScaledO
+EvansScaledI.lean SHA256 bc497792a00b7892f7b86787e215afa748b52f1be620ce251ffc14a7372be8cb
+'PC3461.Evans.Symbol.alignedI' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansScaledI
+EvansMeasurements.lean SHA256 01f7c84862cc7cc761c54bc8e91222a1760dd36f2eaf1ef0e5aeac36051e102f
+'PC3461.Evans.Pack.Family.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.checked_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansMeasurements
+EvansCodazziDerivative.lean SHA256 747449bc12361a14418d3c063a1b4be4ee0e4e22d8678e2772bed66a50ad5212
+'PC3461.Evans.Symbol.param_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.den_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.fraction_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCodazziDerivative
+EvansJoin.lean SHA256 275478258dc291d2605ba8123bc4d46d1a2d23b282811c80801d0f7f341f74aa
+'PC3461.Evans.Pack.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.full_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.radial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Pack.radial_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJoin
+EvansCodazziTest.lean SHA256 04fac5a61195244f2918108286fc2719846c8e70ad0fabd9d4d7da2bb632565a
+'PC3461.Evans.Symbol.codazzi_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCodazziTest
+EvansDisplacementTest.lean SHA256 01c30f48ae926ffd3009c3c6f59738ca84fcd45d4aad8175f12fb468ab3481fb
+'PC3461.Evans.Symbol.displacement_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDisplacementTest
+EvansVerified.lean SHA256 98f1b4c845af55a91abc9fc8508358e7bf642434f72b830d3034f0aeeb621663
+'PC3461.Evans.coefficient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.verified_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.verified_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansVerified
+EvansCodazziLaw.lean SHA256 bd991213c9ad65fed8fb15ae5a7fdac03b9e441370734c34274cc2ba78f8e20c
+'PC3461.Evans.Symbol.codazzi_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.row_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.constraint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCodazziLaw
+EvansDisplacementLaw.lean SHA256 733030eca7bf58a65eb7739b93d926537445ca3c45d5bea14aa9ed2d67ec8bea
+'PC3461.Evans.Symbol.G_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.G_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDisplacementLaw
+EvansUnscale.lean SHA256 47ad9fe9f6e81e56cb43c01cff378b0f930a2329b4392c8810d1071e1c410589
+'PC3461.Evans.radialFactor_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.radial_diagonal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.radialOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalJet_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalJet_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansUnscale
+EvansCodazziPropagation.lean SHA256 6848ba613839e81f7e5e8d348c9447e64c9db298fab990a2298899e2b9c6efe0
+'PC3461.Evans.Symbol.density_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.vanish_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.propagate_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCodazziPropagation
+EvansDisplacementConstraints.lean SHA256 fc65e08b105af89a46220098965c84fd583325d09ab20c46f4dd8908669423c6
+'PC3461.Evans.Symbol.gauge_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDisplacementConstraints
+EvansUnscaleRegular.lean SHA256 d6782c74a6cb5cbf439807d8878a97af050fa2c645f6d59df5f4f9181f6014cd
+'PC3461.Evans.physicalSum_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.radial_coeff_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalJet_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansUnscaleRegular
+EvansChartWeights.lean SHA256 14b73a6880196e31a200d5b7fad55f7aaf60dd717d18b3abffaa02cd92f980b8
+'PC3461.Evans.Symbol.W_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.W_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.W_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.velocity_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.hessian_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.accel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChartWeights
+EvansUnscaleEnds.lean SHA256 4437ffffc829f564dc297982fbb81bc8a4d29643659b6c475e8d7b0232d3e7b8
+'PC3461.Evans.radial_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansUnscaleEnds
+EvansIngoingTime.lean SHA256 85679497a73438e2da4ec059294c243b2a66fcb930c6d9e993b764fd2956930e
+'PC3461.Evans.Future.speed_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.time_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.angle_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.cancel_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.weight_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingTime
+EvansChartJets.lean SHA256 f51c5bcd740f3b7be2cb20cfcf6d98136baaaaef22fa5075082c2580197dc814
+'PC3461.Evans.Symbol.Q_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.dQ_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.W_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.W_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.W_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.W_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChartJets
+EvansReflectEuler.lean SHA256 9b2aa33da9512d72575cbec6b3109b17591b6292c8e37a1e41e0a722a14069b7
+'PC3461.Evans.Reflect.euler_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectEuler
+EvansUnscaleGauge.lean SHA256 f5836a2505b80fe6f6acd18d7f80f007c392f7f64938be0f6d07722c0e266f2d
+'PC3461.Evans.physicalSum_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.innerResponse_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.innerResponse_no_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansUnscaleGauge
+EvansUnscaleFraction.lean SHA256 6f1fdd668e800212698e4f88be30dccabe72b8a5a82f0ef64ba90bc76c7def9e
+'PC3461.Evans.reverseVal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.radial_fraction_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.radial_fraction_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansUnscaleFraction
+EvansChartPath.lean SHA256 e57a215f022ec66d948a05a4d898940e7cc23341296da243646fb50c7a147b24
+'PC3461.Evans.Symbol.shifted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.shifted_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.shifted_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.path_g_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.path_d_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.path_dd_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.path_dd_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChartPath
+EvansLieChartVector.lean SHA256 76eaecfda795dd06ad5909fbc5fb8a1c008b75da192a4c9093eb59709b84992d
+'PC3461.Evans.Symbol.xi_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.xi_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLieChartVector
+EvansReflectSystem.lean SHA256 ce1e660372ffeddffc7697edd0d95d87f87106db05df7ce31ecc54341a090be6
+'PC3461.Evans.Reflect.smooth_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectSystem
+EvansFutureOrder.lean SHA256 14e52b088b777bd396d8b14b9a0349c21e3f0fb4918e78fc1d62903db067b254
+'PC3461.Evans.Future.order_le' depends on axioms: [propext]
+PASS kernel replay EvansFutureOrder
+EvansTransverseUnique.lean SHA256 0e1470f21f5fafa26c9d5d7aa8255f422fef8a590d0dbd68411756b6a46b2768
+'PC3461.Evans.radial_unique_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransverseUnique
+EvansUnscaleLimit.lean SHA256 080943b7d975a229d8f2f5e4130661e7b026396502c24ab893b7f0e1b1359995
+'PC3461.Evans.codazzi_proper' depends on axioms: [propext]
+'PC3461.Evans.codazzi_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansUnscaleLimit
+EvansConnectionDeriv.lean SHA256 f0da15f873959e0ecb2286a1886fe6755bce8e9f6dcf10441fc0c9357d4d2f5b
+'PC3461.Evans.Symbol.path_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Tensor.inv_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Tensor.gamma_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansConnectionDeriv
+EvansGenericWeights.lean SHA256 b6ec590c98c7bb49e45633ec76185111428d38d01b6631676e6ffa85a00d0964
+'PC3461.Evans.Symbol.solution_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.solution_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGenericWeights
+EvansLieChartTest.lean SHA256 7ea4a6b8a6e5fd96d29e1b2c00a198d8fd8d5ae1f607e95dcddf725aba9529da
+'PC3461.Evans.Symbol.lie_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLieChartTest
+EvansReflectState.lean SHA256 dbbe4e41363d29988e9546669509a1019378673c709565f52afa2681a8a44fea
+'PC3461.Evans.Reflect.motion_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.column_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectState
+EvansFutureColumn.lean SHA256 f2800e60005c61032aab4fd579aaefc9ab15469922e6f7f0714060819bdfcc75
+'PC3461.Evans.Future.Radial.smooth_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.Radial.smooth_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.Radial.raw_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFutureColumn
+EvansTransverseFlow.lean SHA256 e7efe50eac3cd9fe8f46026497b08bbe5c2df61befa5ec19ca6a0b6f04759188
+'PC3461.Evans.lapseShift_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.displacement_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.displacement_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransverseFlow
+EvansCodazziExact.lean SHA256 42352e5408285abae468bf71e8c7d0cb6df688ba7808ceec278f2f856486c119
+'PC3461.Evans.physicalSum_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.exact_plane_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.full_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCodazziExact
+EvansCoordinate.lean SHA256 587d1be641221a591a89cff3df9fb3697a7d127584d3b722c5338e0b3c76c4cf
+'PC3461.Evans.Symbol.coordinate_gamma_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.coordinate_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.regular_equation_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.equation_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCoordinate
+EvansGenericBridge.lean SHA256 c9bbe48dc7d7ec3cf3105df0a540e503cf4ad374f98b616877faf8c3aa8bc6e8
+'PC3461.Evans.Symbol.solution_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGenericBridge
+EvansGenericPath.lean SHA256 752eb9a3b36f4df9739b9aea95e3a9450a6a149dd0af0d7614775a947fa8e057
+'PC3461.Evans.Symbol.generic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.generic_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.generic_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.generic_g_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.generic_d_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.generic_dd_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.generic_dd_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGenericPath
+EvansLieChart.lean SHA256 b33e754acb39e709edd2ab46028238b1294509419567958b274abd1b139851e3
+'PC3461.Evans.Symbol.xi_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.lie_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.lie_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLieChart
+EvansFutureSplit.lean SHA256 e262956b69d287af93213683d1abb58150fb439b7b9a1c76fb4b37dab72afd26
+'PC3461.Evans.Future.Radial.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.Radial.split_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.Radial.split_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFutureSplit
+EvansTransverseResponse.lean SHA256 bbf9596e0a32c2984eb6e4733d5aa14bf0adcd11e57830a80c7f8214b18dc106
+'PC3461.Evans.movedJet_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.movedJet_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.movedJet_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.movedJet_hopf' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransverseResponse
+EvansJoined.lean SHA256 f6a1f25ea75decc64bcafda14f3fdd382400cc7d2d01fd91caf1565cd61e3ffc
+'PC3461.Evans.displacement_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedJet_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedJet_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedJet_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedJet_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedJet_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJoined
+EvansFieldEquation.lean SHA256 f6a23ef849b1d4db2a43ac49167e9013b5d285ebea6d4c26ef08f0dc0eac0996
+'PC3461.Evans.Symbol.curvature_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.full_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.field_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFieldEquation
+EvansFutureRadial.lean SHA256 5b08373f11547d5cf2ed0113009c8a00fca0a5b4ddfd28a990281f5f57292c0a
+'PC3461.Evans.Future.factor_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.radial_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFutureRadial
+EvansTransverseDecay.lean SHA256 7e36a634f3713e62542ee7771abb6a30b802cf2ca5e3da62bad39c276225a801
+'PC3461.Evans.compactRadius_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physicalSum_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.movedJet_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransverseDecay
+EvansJoinedGauge.lean SHA256 7fdd5e370f687fd01468377655ad9000d259c90b60ff99e845b38f45d05a9b8a
+'PC3461.Evans.joinedResponse_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedResponse_no_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJoinedGauge
+EvansDefect.lean SHA256 56fe5d90e1c2de58cee6fb55e6567d3435634c44e249befb9837630f3a2638fa
+'PC3461.Evans.Symbol.driver_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDefect
+EvansRecoverConstraints.lean SHA256 b7b21a69d42690d4f026328ee6cbefec4a69bd546a8e6c8319260917751c5ad7
+'PC3461.Evans.Symbol.constraintForm_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.recover_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.full_vacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRecoverConstraints
+EvansBoundaryLimit.lean SHA256 e34be0efd516ddd9f02039ba35a4815bcb349d5f1a78b23e013e5e8c2ab64901
+'PC3461.Evans.Symbol.boundary_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.boundary_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.outer_field_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansBoundaryLimit
+EvansTransverse.lean SHA256 9698b1b7ff9e87efb62aa346902272f0a319d32f89bc363f87abffac7f69b496
+'PC3461.Evans.physicalSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.plane_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.physical_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansTransverse
+EvansJoinedField.lean SHA256 7103940b462206c0c511532badcae9712fb47481f0150b87943ad794a0b7ad89
+'PC3461.Evans.joinedField_no_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedField_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joinedField_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJoinedField
+EvansPrincipalSymbol.lean SHA256 ae23cabfe2b8b275c1900df29e1fbfdcb29a37881a7d0abc5f75a98727eb850a
+'PC3461.Evans.Symbol.Tensor.bump_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.off_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPrincipalSymbol
+EvansOffShellLift.lean SHA256 b0dd5955731eb867006d144fe25c471202360aa115097ff158fb5c5bdda70d54
+'PC3461.Evans.Symbol.profile_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.profile_offShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.offShell_radial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansOffShellLift
+EvansOffShell.lean SHA256 2ca5ceca7e9238dc01645e1750ed0708db1291e863d0e740b3d7c245703b9db2
+'PC3461.Evans.Symbol.offShell_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.offShell_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansOffShell
+EvansRecoverAll.lean SHA256 7c771c3169ddfa9bd37dfba5ffd4f3dee961145056ec340907529df60b48e447
+'PC3461.Evans.Symbol.recover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRecoverAll
+EvansReflectData.lean SHA256 174ff140d782a79060b2421c9b4b88931539636f69a0e0de2f2985827dfc68a7
+'PC3461.Evans.Reflect.y_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.data_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.data_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.data_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectData
+EvansJoinedEquation.lean SHA256 85a27c7e801c4b595bf743e443b37c44cb583ba0aface33fb528a98bf3576876
+'PC3461.Evans.Symbol.regular_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.radial_field_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.joined_field_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.joined_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.joined_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.field_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJoinedEquation
+EvansReflectFrame.lean SHA256 6989cca4d78b89967ee8763065bb8bc00aeac0836f1b5fc749f4e3ae97f1ebac
+'PC3461.Evans.Reflect.smooth_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.smooth_tangential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.smooth_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectFrame
+EvansCutoffData.lean SHA256 846db4307af65c7563a85a6bfed4c7b2fe0030de1476eb6a928d79c1e14cb13a
+'PC3461.Evans.Symbol.cutoff_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_deriv_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffData
+EvansDefectEquation.lean SHA256 3b1826f1ad856b80be4c250267ff687f3dde0bd66adb9c26629cda09e7209fca
+'PC3461.Evans.Symbol.off_gamma_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.off_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.off_linearization' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDefectEquation
+EvansJoinedSmooth.lean SHA256 6d02a30fd95d23b8500af213cc222e36414634bee74235dc881aae5bab61229b
+'PC3461.Evans.Symbol.chart_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.background_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.orient_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.joinedField_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansJoinedSmooth
+EvansCutoffLie.lean SHA256 7cf700fdb0071de7f5bb1d73e0528650b13fa556e2e610c7766da7db708e7c4e
+'PC3461.Evans.Symbol.extraCoef_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cut_xi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffLie
+EvansLieBases.lean SHA256 ed82549dc660f6cbf9d77a94d473aebfedf510358537c18b92015e7bcdf65936
+'PC3461.Evans.Symbol.B0_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.B1_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.B2_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLieBases
+EvansEinsteinEquivalence.lean SHA256 5c0b35c6541ccda4bb94a63d6464174070cf81f8369790093915eeac0f7b0642
+'PC3461.Evans.Symbol.equation_forces_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.full_equation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.einstein_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinEquivalence
+EvansChartEinstein.lean SHA256 e82e85ac8e870af3c54212fd7341e2464d49e0d1785142ec41785f5b068d9cdc
+'PC3461.Evans.Symbol.chartPartial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.chartChristoffel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.chartEinstein_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansChartEinstein
+EvansCutoffSmooth.lean SHA256 f0043c7cc1aeced4084d7d75a7095edfe29e91a4268849bd496d6545756f3eb6
+'PC3461.Evans.Symbol.cutDisplacement_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoffField_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffSmooth
+EvansGaugeSymbol.lean SHA256 4ecc406384a182fa2b7ec4f70c27ffbd9282bfab4c431ba082c7690180f0cda2
+'PC3461.Evans.Symbol.row_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeSymbol
+EvansLieBasesProof.lean SHA256 618736339ab0fdd2260ad351e62f538d071a0257759e6217685109dd75fc1d13
+'PC3461.Evans.Symbol.B2_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.bases_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.lie_eq_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansLieBasesProof
+EvansGrowingField.lean SHA256 7659b39007add8df4276a274e09942dc416ad317d2a498c1234a852688628ed9
+'PC3461.Evans.physical_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.verified_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.GrowingField.profile_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.joined_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGrowingField
+EvansPolarFrame.lean SHA256 dc5bdb953e826c5e84dea25fb2e864d2adfc523a1ba66c019f1614ae065a23fd
+'PC3461.Evans.Symbol.Polar.radial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPolarFrame
+EvansGaugeCheck13.lean SHA256 21aa311c0ae13d2e91f16632e707af0d083ce2a7cbbad31c6d1c8fb78cb33bd6
+'PC3461.Evans.Symbol.pure13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck13
+EvansGaugeCheck5.lean SHA256 59395f6ac5e68f56086cb0c453994f9975d223e92630b7d8f7caabe1cf78eab1
+'PC3461.Evans.Symbol.pure5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck5
+EvansGaugeCheck9.lean SHA256 856a0dbe3a92d367511324421eca8751f8befb531b12a0285f08bf75ed8c1f0a
+'PC3461.Evans.Symbol.pure9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck9
+EvansGaugeCheck8.lean SHA256 a4fb1ee1e6366634479e3d1d29fbfdf8b9a74f91543099cf5845538835d30aeb
+'PC3461.Evans.Symbol.pure8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck8
+EvansGaugeCheck4.lean SHA256 4a24545127d7b9eab4ab430f867af291c1cfe9315b7fb4027953d04fd3850e0f
+'PC3461.Evans.Symbol.pure4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck4
+EvansGaugeCheck12.lean SHA256 57049d93bbe18e8f82a121aeead94f59b5fa15707d616b1b071f71937952090f
+'PC3461.Evans.Symbol.pure12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck12
+EvansGaugeCheck19.lean SHA256 e108e7d4fe279954de58050010a0b3c56cb658ff6e8fe4f66838f7bd930abe40
+'PC3461.Evans.Symbol.pure19' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck19
+EvansGaugeCheck15.lean SHA256 fa8e0b72a43bc77969c8061a6029d573ad4448597707ddf43dd04fc712f44b53
+'PC3461.Evans.Symbol.pure15' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck15
+EvansGaugeCheck3.lean SHA256 6582dc23af8312cef049c5065adff4c0cc944283f330499cf5c6e2a444a8102c
+'PC3461.Evans.Symbol.pure3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck3
+EvansGaugeCheck2.lean SHA256 a8debf96158ed384c4c6af59d58a3bcaa8f682ef43b3cdf23d498d38cf93a873
+'PC3461.Evans.Symbol.pure2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck2
+EvansGaugeCheck14.lean SHA256 675695fb9843958049a3fe9693cf8794fc6aba1e519cc14d9ff51fce89d411b5
+'PC3461.Evans.Symbol.pure14' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck14
+EvansGaugeCheck18.lean SHA256 93978989e44e1d13146442e111ca37df7d4c7d3f234b65b6f13b759d795136c5
+'PC3461.Evans.Symbol.pure18' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck18
+EvansGaugeCheck1.lean SHA256 2307722e7ca971cb5cc0d2e87ad8f97eaa9ba5f997967f17e3e254e2144f45f9
+'PC3461.Evans.Symbol.pure1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck1
+EvansGaugeCheck17.lean SHA256 732272bd004277026befed3c756058736cc91ea81c93620cd969f7acb51e4f9b
+'PC3461.Evans.Symbol.pure17' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck17
+EvansGaugeCheck16.lean SHA256 cd70c32740b24fa5f4a3a43214296c229519f7e936e7efd8cf98ab418f822171
+'PC3461.Evans.Symbol.pure16' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck16
+EvansGaugeCheck0.lean SHA256 c91bcc9bcbc455975e911de1c1155d7ec75c2c9dc3abc5c1eb15ac608d1cb0d0
+'PC3461.Evans.Symbol.pure0' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck0
+EvansGaugeCheck7.lean SHA256 36a7f39198417bc9a1c9c61936d5f2bb327735e2cb7e68e1d585665d86191ab0
+'PC3461.Evans.Symbol.pure7' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck7
+EvansGaugeCheck11.lean SHA256 0716fee243a62aa8995b3c0e8340cf0520f2da37ac604ad26cbddab74b6e5f4b
+'PC3461.Evans.Symbol.pure11' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck11
+EvansCoupled.lean SHA256 9c4ceaf3bf59ae63617afea82c4c00870113561a3f6ef37f66cb7bd304947e7d
+'PC3461.Evans.Symbol.Combined.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCoupled
+EvansGaugeCheck10.lean SHA256 eae84dae0ef9161e432644d0df4e42aec14a5a6a42b726e743ae04df517ae23e
+'PC3461.Evans.Symbol.pure10' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck10
+EvansGaugeCheck6.lean SHA256 2da420d2e7518e3171dd65b76a1588b8d6092b8b5d76f2523dee87dc32bd097e
+'PC3461.Evans.Symbol.pure6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeCheck6
+EvansFiveCoordinates.lean SHA256 1f1649ac6f38d1597ba22ba3883e5d00d4f127ef6300916017b2fd8885629a1b
+'PC3461.Evans.Symbol.kerrChart_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.solves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.chart_einstein_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansFiveCoordinates
+EvansPolarDisk.lean SHA256 3349eebb91980ec05fbd62afde6a0bd2ae87a62479c28512495e9deaede7eb50
+'PC3461.Evans.Symbol.Polar.disk_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.axis_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPolarDisk
+EvansCoupledPath.lean SHA256 86530bc96101b90ac06b3962f55b3ff0c8a37ce89634104c7be1facd3c9159af
+'PC3461.Evans.Symbol.mixed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.both_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.mixed_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCoupledPath
+EvansPolar.lean SHA256 7c4edc2faba5c76c35ffd6f17481e0fd440e94a41b3ca96c5dcb9f1fd1e9b2f3
+'PC3461.Evans.Symbol.Polar.base_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.axis_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPolar
+EvansGaugeJets.lean SHA256 68444573665cca74bcd51b2b847ef98d0db85925030fa635c07a5d4c7a9ed318
+'PC3461.Evans.Symbol.blockSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.gaugeField_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.block_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeJets
+EvansCovariance.lean SHA256 41543e740f99b5f1bb0e554028a5f46eab25c47aba8f7daa85a26b8d3271dc11
+'PC3461.Evans.Symbol.pure_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.gauge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.mixed_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCovariance
+EvansPolarChange.lean SHA256 068c3d431dca5da47d3769ea0876e01068dd59c39b0dd04e3ce3038846c313f4
+'PC3461.Evans.Symbol.Polar.angular_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPolarChange
+EvansGaugeDerivatives.lean SHA256 7ca04e7648ebccca26c4b979636c8f89366faa9a20452bcab75dde74a8755754
+'PC3461.Evans.Symbol.gauge_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.gauge_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeDerivatives
+EvansEinsteinVerified.lean SHA256 e62e4cebdb3802018034fd96225fcb61ce900f31f4196f164acf324f70b4de7d
+'PC3461.Evans.GrowingField.solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.GrowingField.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.GrowingField.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.GrowingField.punctured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.outer_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.outer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.verified_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansEinsteinVerified
+EvansCutoff.lean SHA256 fbeb84ad0bc7bbd60e2347bdc7b47fd9215f2d3f8b0a42d841514b1d01c00760
+'PC3461.Evans.Symbol.cutoff_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoff
+EvansIngoingChart.lean SHA256 44be47d9b963d373f1ef91f9c75cf2b97a4530063893320e178a62bea58440c6
+'PC3461.Evans.Future.left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.stationary_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.advanced_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.jac_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingChart
+EvansGaugeEquation.lean SHA256 0371e5bfc2557255aa53ad956babb1938c4dd59e58391c8424ea50d9ce094fef
+'PC3461.Evans.Symbol.moved_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.vacuum_with_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansGaugeEquation
+EvansCutoffOneForm.lean SHA256 5d2fa0a96cdb208dbf5d1b92d5aeb7ec7d0aad53efb03fac0cbe0350498b8d7e
+'PC3461.Evans.Symbol.Polar.lower_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.pushed_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.diskPairing_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffOneForm
+EvansReflectPull.lean SHA256 87bd1c9814bcd0addfabd7f4bf6ddcef0c3f1c3128765f848406e51d053c36f0
+'PC3461.Evans.Reflect.base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.outer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectPull
+EvansCutoffLogChart.lean SHA256 d96d901882872bb976c566acba32646342ff9ad22ca31807b3cbdd10dca9c43d
+'PC3461.Evans.Geometry.logPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.log_tangent_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffLogChart
+EvansIngoingFrame.lean SHA256 8bdd3c1aec35e09087469e778eabdcc80b2dbf97fa54d8c6236c63af3cbff7bd
+'PC3461.Evans.Future.frame_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.amplitudes_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.inner_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingFrame
+EvansCutoffDisk.lean SHA256 9e339fce9879a9bf7d7b001fb255d7e47724ecd92c206798ae039f9c83457d69
+'PC3461.Evans.Symbol.Polar.cutoff_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.cutoffDisk_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.cutoffDisk_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffDisk
+EvansReflect.lean SHA256 1d5ee36953d773f882a12c76f158b411564695b396080ecbbf9b748673d12e19
+'PC3461.Evans.Reflect.coefficient_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.reflecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.cutoff_reflecting' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflect
+EvansCutoffGenerator.lean SHA256 81db8b42630b35a4bec13c799261b58849361a31e2bd8025a722d5792edf2d11
+'PC3461.Evans.Geometry.Generator.coord_uu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Generator.coord_ui' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Generator.coord_ij' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffGenerator
+EvansIngoingMode.lean SHA256 3e7bbcb3d231076b6b5d48573f6f21d5c123843ad8e5b2452468224233cad727
+'PC3461.Evans.Future.pullback_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.mode_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingMode
+EvansCutoffPolarMatrix.lean SHA256 8184d7dea76899c1f7c19853bf9bf2563a852ff5be3c32a2590be86b0439ada4
+'PC3461.Evans.Symbol.Polar.diskJac_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.cutoff_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.diskTensor_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.diskTensor_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.Polar.diskTensor_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffPolarMatrix
+EvansReflectPolarFrame.lean SHA256 f0a8397622e6412f59a45d1d6328095bafb6c7901081b4fd2465602c3571744e
+'PC3461.Evans.Reflect.polarCoeff_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.polarExtension_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectPolarFrame
+EvansReflectChart.lean SHA256 cb54791edf61bf6dc0475a5dd0db004ca3f3aa38aac7798f4bf9b7b1af360a54
+'PC3461.Evans.Reflect.compact_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.physical_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.coordinate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.compact_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.physical_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.jac_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.Reflecting.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectChart
+EvansCutoffGauge.lean SHA256 02488226be28f6f3829a26b00813c32f218c78cf3e5a6a945bff3707e08d842a
+'PC3461.Evans.Symbol.compact_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Symbol.cutoff_no_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffGauge
+EvansIngoingMetric.lean SHA256 72b21d3948b9ba742120ee96bb3c3840865d18a9daaa220469e01deab8dc815d
+'PC3461.Evans.Future.metric_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.form_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.advanced_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.form_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.form_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.pullback_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.advanced_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingMetric
+EvansReflectPolar.lean SHA256 1925787028d38c643f3908ccc8f2d5741c0c05ce6ad87c3099221713ef6cd491
+'PC3461.Evans.Reflect.polar_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Reflect.polar_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansReflectPolar
+EvansCutoffPeriods.lean SHA256 4b662d0a0e53a55ea0ceff4dc3b66a831cf934e557577fad0eefeaffebd2df8a
+'PC3461.Evans.Geometry.hopf_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.hopf_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.Generator.generates_iff_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCutoffPeriods
+EvansIngoingOrientation.lean SHA256 2c329458a7cbcc196c749094575f9290849101a9c4a5d3c5d2ffb238d643f681
+'PC3461.Evans.Future.clock_timelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.tortoise_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.azimuth_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.clock_at_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.inward_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.null_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingOrientation
+EvansIngoingVerified.lean SHA256 d90cac9a5f142556cff5252764a4d4b23c0310c511cb661007dfa012f662ff28
+'PC3461.Evans.Future.smooth_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.smooth_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingVerified
+EvansResponseGrowth.lean SHA256 66bf3795ac9ca8bed56dfa658906bf34a43c36fc4f6bc2a72894596ccb6dae8f
+'PC3461.Evans.response_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.boundary_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.cutoff_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansResponseGrowth
+EvansCoverMap.lean SHA256 ebacc4979a07c362ae2c4467bde15813f26be256acb9f146dd06fd0bf0d70203
+'PC3461.Evans.Geometry.cover_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.cover_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.cover_product_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.cover_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansCoverMap
+EvansDescendPartial.lean SHA256 b09b64584da8f677a6bff817d216944be45eaf83b23999b9291508518c9ca18f
+'PC3461.Evans.Geometry.phase_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansDescendPartial
+EvansPeriodicChart.lean SHA256 16bba4e83ed0a364345d51486a9c82089e562ac63ff7e35f062acf1f55b9b98a
+'PC3461.Evans.Geometry.realPatch_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.periodic_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansPeriodicChart
+EvansIngoingCutoff.lean SHA256 7bc3d2799b655b7203ec93d21c137a66921b13ce8a49edb0a05278027003036c
+'PC3461.Evans.Future.pullback_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.smooth_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingCutoff
+EvansRealProfile.lean SHA256 895edb6d61abac32a850d636a27867e040b0586ae01afa04a4db71086e201f9c
+'PC3461.Evans.Geometry.profile_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.grad_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.partial_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRealProfile
+EvansIngoingPolar.lean SHA256 d1d26cadc83b035795cce3ad80d5cf0ccea9dc20ddf6d2de5c653a2161a86f9e
+'PC3461.Evans.Future.polar_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.polar_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.capMode_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.capMode_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingPolar
+EvansRealDirection.lean SHA256 2f99043273aeca196da022e4ea957f3dcde18b4c50794bb4706c51eab5f8ecb7
+'PC3461.Evans.Geometry.step_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRealDirection
+EvansIngoingCaps.lean SHA256 7391d7028a9aaab2dbf38287f66d29b611cc8e789f1f97430ead3ca144c03729
+'PC3461.Evans.Future.capMetric_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.polar_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingCaps
+EvansRealGenerator.lean SHA256 2765ebb2f0b23280b10b946baee6e7a11028795fc099825dc2d3630d563b174b
+'PC3461.Evans.Geometry.realComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.realGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRealGenerator
+EvansIngoingSeed.lean SHA256 c012e8ccce02d16fe13322259da362683501331f782f95afcfa1e6cea1f16f0b
+'PC3461.Evans.Future.horizon_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.spatial_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Future.horizon_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansIngoingSeed
+EvansExteriorVerified.lean SHA256 f3e4e0d3ad7fbae830bc87e434eacea6bc9807ead8f3ec1b6e9413381f86fb6f
+'PC3461.Evans.cutoff_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.cutoff_ingoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.boundary_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.exterior_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.verified_kerr_instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansExteriorVerified
+EvansRealLie.lean SHA256 a725988940a0282dfa2363d739c5a1a05b37e864e1044714581283bc76bfb873
+'PC3461.Evans.Geometry.physical_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.coordinate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.Geometry.exterior_no_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansRealLie
+EvansKerrInstability.lean SHA256 f1f8ca83c3ba9cb1441b29e3d3320677804d7e59f88cd8cf7d46731b5ceccb2c
+'PC3461.Evans.biaxial_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Evans.kerr_mode_instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay EvansKerrInstability
+PASS 877 axiom reports. All 354 proof modules kernel-replayed.
