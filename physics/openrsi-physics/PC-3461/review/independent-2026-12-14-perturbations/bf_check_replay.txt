@@ -1,0 +1,39 @@
+building the operator from the coordinate metric ...
+
+=== 1. validation on homogeneous sections against Durkee-Reall (B.58) ===
+m = 0.26923076923077  X = 1.4000000000  Hermitian defect 3.9e-14
+   lowest invariant eigenvalues (this code): [-2.4291140604e-01 -1.7776567757e-01  1.1845335129e-13  2.1697256738e-01
+  6.0066748639e-01  7.5760239165e-01  1.5089977473e+00  1.5739081161e+00]
+   lowest (B.58)/(4+12X), kappa = 2..8     : [-2.4291140604e-01 -1.7776567757e-01  3.6419547384e-16  2.1697256738e-01
+  6.0066748639e-01  7.5760239165e-01]
+   largest distance from the 20 lowest (B.58) values to my spectrum: 1.15e-12
+   sector (2,-2): lowest [-2.4291140604e-01 -1.7776567757e-01 -3.4114157462e-14  2.1697256738e-01]  Hermitian defect 1.1e-14
+   sector (1,-1): lowest [-2.4291140604e-01 -1.7776567757e-01  7.1117861120e-13  2.1697256738e-01]
+m = 0.26802678662712  X = 1.3680445027  Hermitian defect 7.1e-14
+   lowest invariant eigenvalues (this code): [-0.2408309758 -0.180556832   0.0152738755  0.2231731616  0.6368088513
+  0.7774585032  1.5078272884  1.6383446409]
+   lowest (B.58)/(4+12X), kappa = 2..8     : [-0.2408309758 -0.180556832   0.0152738755  0.2231731616  0.6368088513
+  0.7774585032]
+   largest distance from the 20 lowest (B.58) values to my spectrum: 1.50e-12
+   sector (2,-2): lowest [-0.2408309758 -0.180556832   0.0152738755  0.2231731616]  Hermitian defect 8.3e-15
+   sector (1,-1): lowest [-0.2408309758 -0.180556832   0.0152738755  0.2231731616]
+
+=== 2. the two order-one horizons (N = 40, 40 digits for the background) ===
+
+tau = -6: K = 0.0381073531370  max|E| = 6.8e-14  var K = 1.3e-15  G in [0.251157, 0.275330]
+   area 3.48227934034  spins 10.35771131771 10.35771131771
+   sector (0, 0)  lowest eigenvalue by degree: 12: -0.250467171634, 18: -0.250467180644, 24: -0.250467180644   (Hermitian defect 2.1e-13)   <-- claimed sector
+   sector (2, -2) lowest eigenvalue by degree: 12: -0.232702918052, 18: -0.232702918262, 24: -0.232702918262   (Hermitian defect 7.3e-15)
+   sector (1, -1) lowest eigenvalue by degree: 12: -0.246724691287, 18: -0.246724694307, 24: -0.246724694307   (Hermitian defect 9.2e-13)
+   claimed sector with 320 quadrature nodes: -0.250467180644
+   Kerr with the same spin: m = 0.26802678662712, X = 1.36804450, area ratio - 1 = 7.6921e-06
+   Kerr lowest eigenvalue in the same sector: -0.240830975822   (B.58 kappa=2: -0.180556832037)
+
+tau = +4: K = 0.0384511917775  max|E| = 2.0e-17  var K = 4.9e-19  G in [0.265355, 0.279110]
+   area 3.66023561473  spins 11.08841084536 11.08841084536
+   sector (0, 0)  lowest eigenvalue by degree: 12: -0.237939332455, 18: -0.237939332686, 24: -0.237939332686   (Hermitian defect 9.0e-14)
+   sector (2, -2) lowest eigenvalue by degree: 12: -0.250789084133, 18: -0.250789084149, 24: -0.250789084149   (Hermitian defect 2.4e-14)   <-- claimed sector
+   sector (1, -1) lowest eigenvalue by degree: 12: -0.243957298024, 18: -0.243957298106, 24: -0.243957298106   (Hermitian defect 9.3e-12)
+   claimed sector with 320 quadrature nodes: -0.250789084149
+   Kerr with the same spin: m = 0.26947633363258, X = 1.40666560, area ratio - 1 = -2.9640e-07
+   Kerr lowest eigenvalue in the same sector: -0.243311196531   (B.58 kappa=2: -0.177188519182)
