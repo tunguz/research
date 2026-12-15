@@ -2,6 +2,8 @@
 
 **14 December 2026 · PC-3461 · negative cosmological constant**
 
+**Signs relative to zero.** The [first-branch sign map](zero_sign/README.md) compares the small invariant mode on two non-Kerr horizons and Kerr at the same spins. The horizon with positive small eigenvalue has the least area locally. The [deformed-boundary calculation](../exterior/driven/README.md) distinguishes these solutions by the external source they require.
+
 **Follow-up.** The [metric reconstruction study](../reconstruction/README.md) takes the two certified modes below through the linearized Einstein equations, canonical energy and several timelike end conditions. The scope statements here describe the spectral calculation alone.
 
 Two regular order-one non-Kerr solutions have a gravitational angular eigenvalue below the effective AdS₂ Breitenlohner–Freedman (BF) bound. At one solution an invariant perturbation suffices. At the other, a perturbation varying around the two circles in opposite directions gives the violation. **The extremal Kerr throat with the same two angular momenta stays above the bound in the corresponding sectors in both comparisons.** We also find an analytic example arbitrarily near the order-four Kerr seed.

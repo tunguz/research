@@ -2,6 +2,16 @@
 
 **14 December 2026 · Research notes for independent review**
 
+**Exact Kerr control.** The [computer-assisted proof](kerr_evans/README.md) establishes a growing biaxial gravitational mode on extremal equal-spin Kerr–AdS₅ at $s=7/5$. Its rate is approximately $0.00282020163615$ in the round boundary clock. An [independent radial calculation](kerr_master/README.md) reproduces it. A [variational calculation](kerr_variation/README.md) finds smooth compact initial data of negative canonical energy.
+
+**Global perturbations.** The [targeted search for biaxial growth](qnm_invariant/README.md) finds numerical evidence that the slow Kerr mode continues to three non-Kerr exteriors. The [global spectrum calculation](qnm/README.md) also finds a separate rotating instability on those examples and on the Kerr control. The earlier [damped frequencies](qnm/damped.csv) remain part of the spectrum. The deformed examples lack a continuum existence proof. Nonlinear stability remains open.
+
+**Numerical exteriors.** The [finite-amplitude calculation](finite/README.md) matches a smooth horizon collar to a deformed boundary. It includes saved metrics, an independent outward integration, [stationary perturbations at fixed source](fixedsource/README.md) and [short-time gravitational waves](finite/pulse.md). The evidence is numerical and leaves continuum existence and stability open.
+
+**Deformed boundary.** The [driven exterior calculation](driven/README.md) allows the conformal metric to change. The smooth response requires a varying lapse and spatial geometry in addition to rotation. The exterior equations admit a formal solution in amplitude at three seeds. The induced rotation is computed through second order at the first two. Convergence remains open.
+
+## Einstein-static boundary
+
 The answer for the two individual non-Kerr horizons remains open. The main result here is an obstruction to constructing such black holes by smooth bifurcation from equal-spin extremal Kerr–AdS₅. It concerns stationary, biaxial vacuum solutions with a smooth degenerate horizon and the standard Einstein-static conformal boundary on the spherical cover. It is independent of the [time-dependent perturbation study](../reconstruction/README.md).
 
 The [nonlinear boundary value calculation](nonlinear/README.md) and [additional branch search](nonlinear/branches/README.md) found three numerical solutions at a chosen cut for each finite example. All six have curvature jumps. A [conditional nonlinear obstruction](nonlinear/branches/obstruction.md) excludes exteriors with sufficiently suppressed transverse rotation. The [near-Kerr estimate](nonlinear/branches/quadratic.md) handles certain sequences without assuming differentiable dependence on a parameter.
