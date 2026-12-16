@@ -1,0 +1,39 @@
+census rows: 33912
+
+--- angular levels at which each order and sign may occur
+order 0: no profile at K >= 0.027769041811                                 tested   3276  violations 0  smallest margin 2.78e-05  re-integrated: {'confirmed': 5}
+order 1: no profile at K > 0.038491635136                                  tested   4936  violations 0  smallest margin 5.93e-06  re-integrated: {'confirmed': 5}
+order 2: no profile at K >= 0.041607871738                                 tested   5802  violations 0  smallest margin 4.16e-05  re-integrated: {'confirmed': 5}
+order 3: no profile at K > 0.042765680382                                  tested   6260  violations 0  smallest margin 2.17e-07  re-integrated: {'confirmed': 5}
+order 1: only the negative sign at K >= K_1 = 0.038479769968               tested    132  violations 0  smallest margin 5.93e-06  re-integrated: {'confirmed': 5}
+order 3: only the negative sign at K >= K_3 = 0.042765246721               tested     32  violations 0  smallest margin 2.17e-07  re-integrated: {'confirmed': 5}
+
+--- signs of inward W at the two axes
+order 0: inward signs at the two axes differ                               tested   3276  violations 0  smallest margin 0.000349  re-integrated: {'confirmed': 5}
+order 1: inward signs at the two axes agree                                tested   4936  violations 0  smallest margin 0.000139  re-integrated: {'confirmed': 5}
+order 2: inward signs at the two axes differ                               tested   5802  violations 0  smallest margin 0.000164  re-integrated: {'confirmed': 5}
+order 3: inward signs at the two axes agree                                tested   6260  violations 0  smallest margin 2.46e-05  re-integrated: {'confirmed': 3, 'unresolved': 2}
+
+--- one circle per level: every occupied line of fixed g meets it in two points per sign pair
+order 0: points per occupied (K, g) line: {2: 1638}
+order 1: points per occupied (K, g) line: {2: 2468}
+order 2: points per occupied (K, g) line: {2: 2901}
+order 3: points per occupied (K, g) line: {2: 3130}
+
+--- order zero, end with inward W > 0 (ORDER_ZERO_CONNECTIVITY.md, section 1 and case 3)
+p > g, D < 2p, g < 1/2, q < 2/3, w < 16                                    tested   3276  violations 0  smallest margin 0.000905  re-integrated: {'confirmed': 5}
+if 128g < 1 and 44 < 128q < 58 then 24/32 < w < 27/32                      tested    113  violations 0  smallest margin 0.0191    re-integrated: {'confirmed': 5}
+the same exclusion on the wider strip 44 < 128q < 62                       tested    158  violations 0  smallest margin 0.00891   re-integrated: {'confirmed': 5}
+
+--- order one, positive sign (positive_orders/README.md, section 5)
+at either end p > g, D < 2p, g < 1/2, q < 2/3                              tested   3342  violations 0  smallest margin 0.00152   re-integrated: {'confirmed': 5}
+
+--- order two, end with inward W > 0 (order_two/README.md, last four subregions)
+if g < 1/4096 and 50 <= 128q <= 54 then K/g < 10/29                        tested      0  violations 0  smallest margin n/a       re-integrated: {}
+
+--- order three, 0 < K <= 1/128 (order_three/README.md, scope and quantitative bounds)
+some end has 8K/3 < g < 32K/3, 128g < 9, 26 < 128q < 124, 11/16 < w < 15/16 tested   2002  violations 0  smallest margin 0.0353    re-integrated: {'confirmed': 5}
+    (both ends satisfy the bounds on 14 of the 2002 profiles; the proof needs one)
+for K <= 1/512 some end has 43 < 128q < 118                                tested   1084  violations 0  smallest margin 8         re-integrated: {'confirmed': 5}
+
+statements violated by a census solution: 0
