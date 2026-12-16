@@ -28,10 +28,29 @@ research/detached/slope_counts/verify.py -> exit 0 in 39s
 research/detached/slope_counts/integer_check.py -> exit 0 in 45s
 zero_attachment.py -> exit 0 in 0s
 zero_blocks.py -> exit 0 in 1s
+research/detached/verify_zero_faces.py -> exit 0 in 540s
+research/detached/verify_zero_ratio.py -> exit 0 in 1s
+research/detached/verify_zero_strip.py -> exit 0 in 350s
 research/detached/positive_orders/verify_one.py --jobs 8 -> exit 0 in 912s
+research/detached/positive_orders/verify_positive.py --jobs 8 -> exit 0 in 1276s
+research/detached/positive_orders/verify_negative.py --jobs 8 -> exit 0 in 191s
+research/detached/positive_orders/next_verify.py --jobs 8 -> exit 0 in 1089s
+research/detached/positive_orders/verify_sections.py --jobs 8 -> exit 0 in 378s
+research/detached/order_two/connectivity.py --jobs 8 -> exit 0 in 9234s, 1389 PASS lines, last line "PASS order-two covers for 0 < K < K_2 (full replay)"
 
-Still running when this file was committed (every record produced so far matched the saved one):
-research/detached/order_two/connectivity.py --jobs 8
-research/detached/order_three/connectivity.py --jobs 8
-research/detached/positive_orders/verify_positive.py, verify_negative.py, next_verify.py, verify_sections.py --jobs 8
-research/detached/verify_zero_faces.py, verify_zero_ratio.py, verify_zero_strip.py
+Order three, fresh integration in pieces. The driver runs a joining step, five stages (reversal, positive,
+negative, middle, next43), the record totals and four closing scripts, and stops at the first one that fails.
+Started as one command it ran into the three-hour limit I had set and was stopped inside the fifth stage, so
+that stage and the closing scripts were run on their own:
+research/detached/order_three/connectivity.py --jobs 8 -> stopped by my limit at 10800s. Joining step and stages one to four complete (37 PASS lines, no failure). Stage five had run for an hour without a failure.
+research/detached/order_three/next43.py --jobs 20 -> exit 0 in 8933s, 105 PASS lines, including "PASS full order-three comparison below 1/1024, both signs"
+five_jacobi.py --order 3 --jobs 4 -> exit 0 in 8s
+three_operators.py -> exit 0 in 0s
+all_attachment.py -> exit 0 in 2s
+three_wide.py -> exit 0 in 64s
+The record totals read saved files only and passed in the records-only run listed above. Every part of the
+order-three driver has therefore passed, but no single run printed its last line,
+"PASS joined order-three angular covers (full replay)".
+
+The first version of this file was committed while orders two and three, four order-one scripts and three
+order-zero scripts were still running. All of them have now finished. No command returned a failure.
