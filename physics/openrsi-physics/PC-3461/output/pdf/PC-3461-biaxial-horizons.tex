@@ -9,7 +9,7 @@
  linkcolor=accent,urlcolor=accent,citecolor=accent}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{ink}Biaxial vacuum near-horizon geometries}
-\fancyhead[R]{\sffamily\small\color{accent}Research draft\enspace / \enspace 14 December 2026}
+\fancyhead[R]{\sffamily\small\color{accent}Research draft\enspace / \enspace 15 December 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parindent}{1.2em}
@@ -30,7 +30,7 @@
 \numberwithin{equation}{section}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\color{accent}\sffamily\small RESEARCH DRAFT\quad / \quad 14 DECEMBER 2026\par}
+\noindent{\color{accent}\sffamily\small ANONYMOUS RESEARCH DRAFT\quad / \quad 15 DECEMBER 2026\quad / \quad UNREFEREED\par}
 \vspace{10pt}
 \noindent{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont
 Rigidity and bifurcation of biaxial vacuum\\near-horizon geometries in five dimensions\par}
@@ -43,13 +43,14 @@ For $\Lambda>0$ a weighted integral identity forces the Kerr--de Sitter
 family, including its allowed quotients. For every $\Lambda<0$ we construct
 infinitely many families of regular solutions that admit no local isometry
 to a Kerr--AdS throat, even on an open spacetime patch.
-The branches issue from homogeneous extremal horizons at an explicit sequence
-of Jacobi eigenvalues. We give a local bifurcation criterion along the full
-affine family and an implicit description of the negative-sign solutions
-by analytic matching. At fixed angular momenta the first new family has
-larger area than extremal Kerr--AdS near its bifurcation. The construction
-concerns the near-horizon equations
-alone and leaves open the existence of black-hole exteriors.
+An explicit sequence of Jacobi eigenvalues gives bifurcations from
+homogeneous extremal horizons. We characterize local bifurcation along
+the affine family and give an implicit classification for $\Lambda<0$ by
+analytic matching. Near the first seed we compare each solution with
+extremal Kerr--AdS at the same two angular momenta. The area difference
+is positive on the equal-spin curve away from the seed and takes both
+signs in the full local family. This comparison leaves the stability
+and global realization of the new throats undecided.
 
 \section{The question and the result}
 A degenerate Killing horizon determines a Riemannian metric $\gamma$ and a
@@ -68,9 +69,12 @@ hypersurface orthogonality of the horizon generator $\partial_v$.
 
 Kunduri and Lucietti \cite{KL} reduced the biaxial equations to an orbit
 interval. They showed that every polynomial warp factor is affine for
-$\Lambda\ne0$ \cite[Sec.~5.4]{KL}. Lucietti \cite{Luc} conjectured that
-the affine solutions exhaust the locally spherical case for both signs.
-Our counterexamples for $\Lambda<0$ are necessarily non-polynomial.
+$\Lambda\ne0$ \cite[Sec.~5.4]{KL}. The question remained open for
+spherical sections and their lens quotients
+\cite[after Theorem~4.5]{review}. Lucietti \cite[final paragraph]{Luc}
+conjectured that the affine solutions exhaust the locally spherical case
+for both signs. Our counterexamples for $\Lambda<0$ are necessarily
+non-polynomial.
 
 \begin{theorem}\label{th:main}
 Let $H$ be smooth, compact and connected with universal cover $S^3$.
@@ -701,13 +705,14 @@ coordinate differs from the Kerr--Schild coordinate of Section~\ref{sec:kerr}.
 The first seed has $X=3/5$ and volume radius
 $(A_H/(2\pi^2))^{1/3}/L=(12\sqrt{3}/25)^{1/3}\simeq0.94030$.
 
-Consider the scalar-derived gravitational matrix of \cite[Eq.~(B.58)]{DR}
-for $N=1$, zero fibre Fourier number and harmonic index $\kappa\ge2$.
-Omit its last row and column as prescribed there. Put
+In \cite[Eq.~(B.58)]{DR}, take $N=1$, zero fibre Fourier number and
+$\kappa\ge2$. Omit the last row and column as prescribed after (B.60).
+Write
 $M=r_+^2\mathcal O^{(2)}/L_2^2$, where $L_2$ is the AdS$_2$ radius,
 $S=4\kappa(\kappa+1)$, $D=S-8$ and $d=4+6X$.
-Using $r_+^2/L_2^2=4+12X$, $B^2/r_+^2=2(1+X)$ and
-$r_+^2/E^2=2+4X$ in their notation, expansion gives
+By \cite[Eqs.~(3.9), (3.10), (3.22), (B.8)]{DR}, $r_+^2/L_2^2=4+12X$,
+$B^2/r_+^2=2(1+X)$ and $2r_+^2/E^2=\Lambda r_+^2+r_+^2/L_2^2=4+8X$.
+Expansion gives
 \begin{align*}
  U(\mu)&=(S+16+24X-\mu)(D-\mu)-4Dd,\\
  V(\mu)&=(S+24+32X-\mu)U(\mu)-12Sd(D-\mu),\\
@@ -799,8 +804,9 @@ Our exact Taylor calculation gives
  \displaystyle -\frac{1}{68318250}\tau^3+O(\tau^4),& n=1 .
  \end{cases}
 \end{equation}
-Thus the first family has larger area on both sides near the seed.
-The second family has equal spins and the area comparison changes sign.
+On this zero-slope slice the order-zero area excess is positive for
+both signs of small nonzero $\tau$. On the order-one slice the spins
+are equal and the area comparison changes sign.
 Indeed reflection sends $W(x)$ to $-W(-x)$ and interchanges the two
 charges. By local uniqueness this makes the ratio even for even $n$ and
 the profile symmetric for odd $n$.
@@ -830,37 +836,178 @@ solve the two linear equations for the next coefficients of $m,z$ in
 \eqref{eq:kcharges}, using the squared-spin Jacobian at the seed.
 The first nonzero coefficients of $a_H^2/a_K^2-1$ are $3683/902947500$
 and $-1/34159125$ respectively. Taking the square root gives
-\eqref{eq:excess}. The comparison fixes $L,G_5$ and both angular momenta.
-No asymptotic mass or thermodynamic stability follows from it.
+\eqref{eq:excess}. Each comparison fixes $L,G_5$ and both angular momenta.
+The matched pair of spins can vary from one point on the branch to the next.
 
+
+\subsection{The area difference changes sign near the first seed}
+We now allow the central slope to vary. For order zero let
+$u=G'(0)$ and $\tau=W(0)=G'''(0)/G(0)$. These are analytic coordinates
+on the bifurcating family near $m_0=3/14$. Indeed $u=bt$ and
+$\tau=\eps w(0)$ in \eqref{eq:ift}, with $b=5/14$ and $w(0)=1$ at the
+seed. Reflection replaces $(u,\tau)$ by $(-u,-\tau)$ and exchanges
+the two angular momenta. Each geometry is compared with the Kerr
+geometry having its own ordered pair of spins.
+
+\begin{proposition}
+On $u=\alpha\tau$, for each fixed real $\alpha$ as $\tau\to0$, one has
+\begin{equation}\label{eq:tilted}
+ \frac{A_H}{A_K(J_-,J_+)}-1
+ =\left(\frac{3683}{1805895000}-\frac{13\alpha}{123750}\right)\tau^4
+ +O(\tau^6).
+\end{equation}
+Hence both signs occur arbitrarily near the same homogeneous horizon.
+\end{proposition}
+\begin{proof}
+In the recurrence of the previous subsection replace $G_1'(0)=0$ by
+$G_1'(0)=\alpha$. The first terms are
+$G_1=\alpha x+x^3/28$, $W_1=1$. For clarity we give an alternative
+finite prescription using the undifferentiated equations.
+At degree $k\ge1$ write $W_k=\delta_{k1}+\sum_{j=1}^{3(k-1)}v_jx^j$ and
+\[
+ G_k''=D_k+\int_0^x(GW)_k\,\dd y,\qquad
+ 10G_k''+(QW'+3Q'W)_k=0 .
+\]
+Equate polynomial coefficients in the second equality, solving for $v_j$,
+$D_k$ and, for $k>1$, $G_{k-1}(0)$. The degree bound follows by induction
+from $\deg G_i\le3i$ and $\deg Q_i\le3i+2$. The differentiated equation
+has the triangular system already described, and the constant row restores
+the undifferentiated equation. Solve through $k=5$ to determine $G_4(0)$.
+
+For direct integration without radicals put $f'=1/(GP^2)$,
+$L_i=4G_i^2 P_i/(Q'_i)^2$ at the axes $i=\pm1$, with subscripts on
+$G_i,P_i,Q'_i,f_i$ here denoting endpoint values. Then
+\[
+ a_H^2=L_-L_+K(f_+-f_-)^2/4,\qquad
+ j_i^2=\frac{a_H^2 L_i K}{16}
+ \left[\int_{-1}^1\frac PG(f-f_i)\,\dd x\right]^2 .
+\]
+Insert the Taylor polynomials, expanding reciprocals at their constant
+terms. Matching the squared spins in \eqref{eq:kcharges} gives
+\begin{align*}
+ m&=\frac3{14}+
+ \left(-\frac{7\alpha^2}{45}+\frac{14\alpha}{825}
+              -\frac{22091}{105945840}\right)\tau^2+O(\tau^4),\\
+ z&=\left(\alpha+\frac3{140}\right)\tau+O(\tau^3),\\
+ a_H^2/a_K^2&=1+\left(\frac{3683}{902947500}
+              -\frac{13\alpha}{61875}\right)\tau^4+O(\tau^6).
+\end{align*}
+The last line uses the matched $m,z$ through degree four. Odd powers
+of the area ratio vanish by reflection. Taking the positive square root
+gives \eqref{eq:tilted}. The leading coefficient is positive at $\alpha=0$
+and negative at $\alpha=3/100$. It vanishes at
+$\alpha=40513/2086812$, where the quartic term gives no sign.
+\end{proof}
+
+\paragraph{Equal spins.}
+The condition $J_-=J_+$ is equivalent to $z=0$ by the unique Kerr match.
+Since $z=u+3\tau/140+O((|u|+|\tau|)^3)$, there is an analytic equal-spin
+curve $u=-3\tau/140+O(\tau^3)$. The expansion in \eqref{eq:tilted}
+is uniform for bounded $\alpha$ by joint analyticity. Consequently the
+relative area excess on this curve is
+$53269\,\tau^4/12415528125+O(\tau^6)$. Thus the zero-slope slice and the
+equal-spin curve are distinct, even though both have positive excess.
+
+\paragraph{Which side of the resonance?}
+On the matched Kerr profile define $b_K=1-3m$, $t_K=z/b_K$ and
+$\sigma=E_0(t_K)-10/(3b_K)$ using \eqref{eq:eig}. At $t=0$ the
+eigenfunction normalized at the centre is $1$ and its first correction
+is $7x/2$. The coefficient of $t$ in the operator is
+$x(1-x^2)\partial_x^2+4(1-3x^2)\partial_x-28x$.
+Applied to the correction it gives $14-140x^2$, with mean $-14/9$
+in weight $(1-x^2)^3$. Simplicity, analytic dependence and reflection
+therefore give $E_0(t)=28/3-14t^2/9+O(t^4)$. Substituting the matched
+parameters yields
+\begin{equation}\label{eq:side}
+ \sigma=\left(\frac{181543}{16891875}
+             -\frac{2548\alpha}{1375}\right)\tau^2+O(\tau^4).
+\end{equation}
+On $u=0$ the comparator is below resonance in $m$ at fixed $t_K$.
+At $\alpha=1/100$ the resonance difference has reversed sign while
+the area excess remains positive. The two tests therefore give distinct
+information. The operator defining $\sigma$ is a stationary orbit
+operator evaluated on Kerr. Its sign does not establish the spectrum
+or stability of the non-affine geometry. In particular an area increase
+alone gives no thermodynamic preference or evidence for a regular exterior.
 \section{Scope and reproducibility}
-The positive result is an explicit classification under biaxial symmetry.
-In the negative case, the matching equation describes the allowed profiles
-implicitly. Neither the number of its roots at prescribed data nor a census
-of its zero set is needed for the counterexample. The distinction from
-the homogeneous classification in \cite{BGKW} is that invariance under two
-commuting rotations allows the metric to vary along the orbit interval.
-A related bifurcation mechanism in a different theory occurs for static,
-electrically charged AdS horizons \cite{HKS}.
+For $\Lambda>0$ the classification under biaxial symmetry is explicit.
+For $\Lambda<0$, Section~\ref{sec:class} characterizes the allowed data
+and their isometries by an analytic matching condition.
+Theorem~\ref{th:branch} describes all branches \emph{near the affine family}.
+We leave open the global component count, possible components disjoint
+from Kerr even in their closure, and the complete diagram of angular
+levels. The second circle symmetry is an assumption throughout.
+Unlike the homogeneous setting of \cite{BGKW}, two commuting rotations
+allow variation along the orbit interval. A related bifurcation in a
+different theory occurs for static, electrically charged AdS horizons
+\cite{HKS}.
 
 The existence and non-isometry proofs above need no floating-point input.
 The accompanying Lean development gives an alternative contraction proof
 of non-affine data at $\Lambda=-1$ and $G'''(0)/G(0)=10^{-4}$, and proves
 the negation of the universal affine target in Physics Commons PC-003461.
-The comparison file is built by \texttt{lean/verify.py}. The geometric
-development includes the negative-sign isometry argument in
-\texttt{lean/CatalogFamily.lean}. The implicit-function proof here and the
-charge and spectral comparisons are written arguments. The scripts
-\texttt{physics\_series.py}, \texttt{charge\_audit.py} and
-\texttt{durkee\_reall.py} in the accompanying research directory check
-the Taylor recurrence, direct integration of the angular momentum densities
-and characteristic polynomial, respectively.
+The comparison script \texttt{lean/verify.py} requires authorized access
+to the original task definitions. Separate Lean developments prove the
+positive orbit classification and realize a non-affine witness on each
+compatible lens quotient at negative $\Lambda$.
+See \texttt{lean/PositiveClassification.lean} and
+\texttt{lean/CatalogFamily.lean}. The analytic bifurcation proof and the
+charge and spectral comparisons here are written arguments.
+
+The scripts \texttt{physics\_series.py}, \texttt{charge\_audit.py} and
+\texttt{durkee\_reall.py} in \texttt{research/} check the Taylor recurrence,
+direct integration of the angular momentum densities and characteristic
+polynomial, respectively. The directory \texttt{review/response-2026-12-14/}
+contains \texttt{area\_sign.py}, an independent polynomial calculation of
+\eqref{eq:tilted} and \eqref{eq:side}, and the block check in the appendix.
 
 A black-hole interpretation requires additional radial data. The transverse
 equation of Li and Lucietti \cite{LL} tests the first derivative away from
 the horizon. Even a smooth solution of that linear equation would leave
 higher-order compatibility, nonlinear existence and the boundary conditions
-at infinity to be established.
+at infinity to be established. Our results here concern near-horizon
+geometries. A separate Lean proof in \texttt{lean/EvansKerrInstability.lean}
+establishes a growing mode of an extremal Kerr--AdS exterior. The
+stability of the non-affine solutions is a different question.
+
+\appendix
+\section{A check on the homogeneous transverse operator}
+This comparison concerns the Kerr seeds only. Let $T$ denote the
+trace-free five-component block obtained from the first transverse
+equation \cite[Eq.~(22)]{LL} in the invariant tensor basis of the
+accompanying physics note, Section~5. With $\kappa\ge2$ put
+\[
+ l=\kappa(\kappa+1),\quad t=1+2X,\quad b^2=t+1,\quad H^2=2t,\quad
+ d=b^2+H^2,\quad v=l-2,\quad a=4+12X .
+\]
+Compare $T$ with $\widetilde M=(M-2aI)/8$ from Section~\ref{sec:pert}.
+Both have the following block form, with dimensions $1,2,2$,
+\[
+ \begin{pmatrix} A&r&0\\ u&CI&R\\0&W&EI\end{pmatrix},
+ \qquad A=\frac{l+t+3}2,\quad C=\frac{l+2}2,\quad E=\frac{l-3t-1}2 .
+\]
+Here $A,C,E$ are local matrix entries. For $T$ the blocks are
+\[
+ r=l(-H,b),\quad u=\tfrac34(-H,b)^T,\quad
+ R=\tfrac v4\begin{pmatrix}-H&b\\-b&-H\end{pmatrix},\qquad
+ W=\begin{pmatrix}-H&-b\\ b&-H\end{pmatrix}.
+\]
+They obey $ru=3ld/4$ and $RW=vdI/4$. The same identities for
+$\widetilde M$ follow from \cite[Eqs.~(B.39), (B.58)]{DR} using
+$|\xi r_+^2/L_2^2|^2=d$. For either matrix choose $B$ with columns $u$
+and a nonzero vector in $\ker r$. The basis change
+$\operatorname{diag}(1,B,R^{-1}B)$ is invertible and reduces the four
+blocks to $(3ld/4,0)$, $(1,0)^T$, $I$, $vdI/4$, respectively.
+Thus $T$ and $\widetilde M$ are similar. The check is implemented in
+\texttt{block\_check.py}.
+
+An eigenvalue $\nu$ of $T$ corresponds algebraically to
+$\lambda=2+8\nu/a$ of the separated operator. In particular, at
+$n=49$, $X=275$, the transverse kernel is at $\kappa=57$,
+$\lambda=2$, whereas the bifurcation occurs at $\kappa=52$,
+$\lambda=0$. The two angular harmonics differ. This comparison neither
+reconstructs perturbed metrics nor decides whether a nonlinear exterior
+exists. It gives no spectrum on a non-affine background.
 
 \begin{thebibliography}{9}
 \small

@@ -1,6 +1,6 @@
 # Negative Λ · Finite orders and the connectivity cutoff
 
-**14 December 2026.** The [order-one proof](ONE_GLOBAL.md)
+**15 December 2026.** The [order-one proof](ONE_GLOBAL.md)
 establishes \(M_1=C_1\) and uniqueness. This completes **all 98**
 odd maxima left in [the earlier assessment](GLOBAL_PEAKS.md).
 We can now determine which orders and signs occur at every
@@ -10,8 +10,21 @@ below resonance.
 
 The [all-angle theorem](FULL_PROJECTION.md) gives signed connectivity
 for sufficiently high orders. Its numerical cutoff remains unknown.
-At lower orders the extra components, if any, must lie below the
-intervals in §2. No detached component has been found. The lower
+The [order-zero proof](ORDER_ZERO_CONNECTIVITY.md) now excludes
+detachment at every positive level and gives the full angular diagram.
+The [order-one proof](research/detached/positive_orders/README.md)
+now gives the full angular diagram for both signs and excludes all
+detached components at this order.
+At [order two](research/detached/order_two/README.md) each sign is
+path connected and has one open arc per level on \(0<K<K_2\).
+At [order three](research/detached/order_three/README.md) the same
+count holds on \(0<K<K_3\). Both signed loci are path connected.
+The [last 43 squares](research/detached/order_three/next43.md)
+complete the comparison at arbitrarily small positive levels.
+The [reflection argument](research/detached/positive_orders/symmetric.md)
+also counts the reflection-fixed profiles at \(n=1,3,5,7,9\)
+for every positive \(K\). At orders four and above extra components, if any,
+lie below the intervals in §2. No detached component has been found. The lower
 transition diagrams remain incomplete. The [fixed-level formula](FULL_PROJECTION.md#counting-components-with-kerr-included)
 now isolates the remaining count in the completed fibers below
 the certified intervals.
@@ -21,7 +34,7 @@ Both counting tables now hold for **every order** at least on
 widens both intervals at 187 orders and the [slope proof](OVERLAP_SLOPE.md)
 extends the prescribed-ratio counts from order 197. The
 [order-three interval](THREE_WIDE.md) is 22 times wider in \(\log K\).
-Section 2 gives the exact onset of overlap of neighboring intervals.
+Section 2 gives all overlaps of neighboring angular intervals.
 Section 4 adds explicit estimates at both axes and a distance test
 for attachment near tilted affine profiles. The new Lean deductions
 in §5 concern curvature, crossings and the adjacent-order inequalities.
@@ -57,8 +70,8 @@ and \(512/511\). The latter condition concerns the limit only.
 The [small-level results](CONNECTIVITY.md#1-which-low-orders-are-settled-near-zero)
 exclude detachment for all sufficiently small positive \(K\)
 through order eleven, with an unknown width.
-At order zero [the variance bound](ZERO_BLOCKS.md) requires
-\(\max G-\min G>.0734\) throughout any detached component.
+At order zero the [one-end test](ORDER_ZERO_CONNECTIVITY.md)
+removes the need for a small-level cutoff.
 
 ## 1. Global endpoints and order selection
 
@@ -119,24 +132,43 @@ of a given sign below resonance are a separate question.
 
 ## 2. Angular transitions and detachment
 
-For \(n=0,1,2,4,6\) use the rational cutoffs \(L_n=K_n(1-w_n)\).
+For \(n=0,1,2,3,4,6\) use the rational cutoffs \(L_n=K_n(1-w_n)\).
 At all other orders use \(L_n=K_n\exp(-w_n)\).
-In the order-one notes the wider of the two certified intervals
-uses the notation \(L'_1\).
-The last column specifies the width where the counts also hold
-with prescribed endpoint slope ratio.
+The last column specifies the width below resonance for the
+prescribed endpoint slope ratio. At order zero there is also a
+lower interval of unknown width.
 
 | Order | \(w_n\) for angular counts | Width for slope counts |
 |---|---|---|
-| \(0\) | \(1/160\) | Same |
-| \(1\) | \(3b_1^2/500\) | Same |
-| \(2\) | \(b_2^2/80\) | Same |
-| \(3\) | \(11 b_3^2/5000=11/696200\) | Same |
+| \(0\) | \(1\) (all positive levels) | \(3/4\) |
+| \(1\) | \(1\) (all positive levels) | \(3b_1^2/500\) |
+| \(2\) | \(1\) (all positive levels) | \(b_2^2/80\) |
+| \(3\) | \(1\) (all positive levels) | \(11/696200\) in \(\log K\) |
 | \(4\) | \(b_4^2/1000\) | Same |
 | \(6\) | \(b_6^2/2500\) | Same |
 | \(5\) and all \(n\ge7\) | \(10^{-5}b_n^2\) | Same |
 
-The [order-zero diagram](ZERO_SCHUR.md) starts at
+At order zero \(L_0=0\). The [full angular proof](ORDER_ZERO_CONNECTIVITY.md)
+uses an interval cover and a quadratic estimate on variations near
+the second axis. The [Legendre continuation](research/detached/slope_counts/local.md)
+covers \(K_0/4\le K<K_0\) for every prescribed ratio. At every
+positive level the [slope counts](research/detached/zero_strip.md)
+are complete on \(7/25\le\beta=k_R/k_L\le25/7\), including every
+ratio on the order-zero resonance curve. The [continued fraction](research/detached/zero_ratio.md)
+puts the limiting larger-to-smaller affine ratio at \(3.43324926898649\ldots\).
+With the same-sign quadrant settled, any undetermined counts require
+\(K<K_0/4,\ |\log\beta|>\log(25/7)\) and \(W\log\beta<0\).
+The [limiting arcs](research/detached/zero_faces.md) give the same
+table for sufficiently small positive \(K\), with no explicit width.
+
+The [previous upper-quarter proof](research/detached/slope_counts/README.md) reached
+\(3K_0/4\) for every prescribed ratio.
+
+The [previous slope interval](research/detached/zero_band.md) started at
+\(323433/11764900=99K_0/100\). Fourteen comparisons in 226 mean
+intervals and a [radial derivative bound](research/detached/zero_radial.md)
+increase the certified width by 60%. The
+[preceding interval](ZERO_SCHUR.md) starts at
 \(519453/18823840=159K_0/160\). Eleven comparisons, a larger
 complex chart and degree-80 estimates increase the width below
 resonance by 25% over the preceding result.
@@ -147,13 +179,32 @@ entropy and warp error put all candidates within radius .18 in
 the mean and angular constant reduce this to .116, where curvature
 and normal rotation give the counts. The width below resonance
 is 90 times that of [the earlier interval](ZERO_DISK.md).
-The [order-one extension](ONE_WIDE.md) triples the width below
+
+At order one \(L_1=0\). Below the [upper intervals](research/detached/positive_orders/README.md)
+use the [single-end argument](research/detached/positive_orders/negative.md)
+for negative sign and the [two-ended comparison](research/detached/positive_orders/sections.md)
+for positive sign. The last comparison handles \(0<K\le1/1024\)
+without estimating the length of the middle portion of the profile.
+
+The [earlier order-one slope proof](ONE_WIDE.md) triples the width below
 resonance in \(K\) by estimating a second moment in phase
 coordinates and using a degree-59 Taylor bound. Its exact lower
-endpoint is \(5021146473/130516915360\).
+endpoint is \(L'_1=5021146473/130516915360\).
+
+At order two \(L_2=0\). The [angular proof](research/detached/order_two/continuation.md)
+uses the positive inward end down to \(1/128\) and the negative inward
+end from there to \(1/256\). Below that level, the central flux
+selects the end. For [negative inward mode](research/detached/order_two/axis.md)
+all 14,336 squares pass after two supplements. For [positive inward
+mode](research/detached/order_two/pos_flux.md) four small regions
+require additional work. A [comparison at the first
+zero](research/detached/order_two/pinch.md) supplements the second-zero
+test and closes all four. The entire angular proof at this order uses
+a free endpoint slope ratio and is outside Lean.
+
 The [order-two phase moment](TWO_MOMENT.md) uses three retained
 entropy estimates, a chart in the first and fifth warp coefficients
-and a negative quadratic bound on the mean. The cutoff is now
+and a negative quadratic bound on the mean. The prescribed-slope cutoff remains
 \(332173981728/7984925229121\). This multiplies the width of
 [the previous diagram](TWO_DISK.md) by \(5/2\).
 At [orders four and six](EVEN_DISK.md), the variance chart,
@@ -166,7 +217,13 @@ orders 0, 2, 4 and 6 by factors exceeding \(10^{38}\).
 At order three the [new chart](THREE_WIDE.md) retains both warp
 coefficients in volume measure and gives both tables down to
 \(K_3\exp(-11/696200)\). The proof reuses the order-three matrix
-check and strengthens the entropy and flux bounds.
+check and strengthens the entropy and flux bounds. For angular
+counts alone the [fine flux cover](research/detached/order_three/lowest.md),
+the [middle-zero orientation](research/detached/order_three/middle.md)
+and the [positive](research/detached/order_three/positive.md) and
+[negative](research/detached/order_three/negative.md) interval covers
+together with the [last comparison](research/detached/order_three/second43after.md)
+give \(L_3=0\). The slope cutoff remains \(L'_3=K_3\exp(-11/696200)\).
 The [order-five comparison](FIVE_JACOBI.md) excludes competitors
 throughout the interval previously established only on the attached
 disk. The [six even certificates](DETACH_FINITE.md) complete the
@@ -183,9 +240,10 @@ estimate](OVERLAP_SLOPE.md) increase both earlier widths by a factor
 of \(10^7\). The latter uses the curvature only in directions
 orthogonal to the gradient of the log ratio.
 
-Over \(K\ge L_n\), the completed space is one disk. Its unique
-critical point is a nondegenerate maximum. Deleting the resonances
-gives the following table.
+Restrict to positive \(K\ge L_n\). The completed space is one disk,
+open at orders zero through three because \(K=0\) is excluded. Its unique critical
+point is a nondegenerate maximum. Deleting the resonances gives the
+following table.
 
 | Angular level at this order | Non-affine fiber |
 |---|---|
@@ -203,10 +261,18 @@ order lies strictly below \(L_n\).
 
 ### Exact overlap of neighboring intervals
 
-For these particular cutoffs the following alternatives are sharp.
+Orders zero and one overlap on \((0,K_0)\), with one arc per sign
+at **each** order. Orders one and two overlap on \((0,K_1)\)
+below the order-one resonance, so all three orders have this count
+on \((0,K_0)\). The order-two count continues across the
+order-one peak. Orders two and three overlap on \((0,K_2)\),
+so all four have one arc per sign on \((0,K_0)\).
+The prescribed-slope intervals at orders zero through three remain
+separated since \(K_0<L'_1,\ M_1<L'_2,\ K_2<L'_3\).
+For the remaining angular cutoffs the following alternatives are sharp.
 \[
  \begin{array}{ll}
- M_n<L_{n+1} & 0\le n\le1\,499\,997,\\
+ M_n<L_{n+1} & 3\le n\le1\,499\,997,\\
  L_{n+1}<K_n & n\ge1\,499\,998.
  \end{array}
 \]
@@ -223,8 +289,8 @@ Thus \(M_n<K_{n+1}(1-w_{n+1})\le L_{n+1}\).
 In the second case \(K_{n+1}/K_n-1<w_{n+1}\), which implies
 \(\log(K_{n+1}/K_n)<w_{n+1}\).
 
-The [polynomial verifier](adjacent_caps.py) checks the first
-seven cases directly. For \(10\le\ell\le1\,500\,000\)
+The [polynomial verifier](adjacent_caps.py) checks \(n=0,1,2\) separately
+and \(n=3,\ldots,6\) directly. For \(10\le\ell\le1\,500\,000\)
 it takes the numerator and denominator of
 \(d-w_{n+1}-225/\ell^9\) after cancellation, of degrees 33 and 37.
 For each degree \(D\) polynomial \(p\), every coefficient of
@@ -234,7 +300,7 @@ both polynomials for \(w_{n+1}-(K_{n+1}/K_n-1)\), of degrees
 20 and 24, have strictly positive coefficients after shifting
 the variable by \(1\,500\,001\). See [the replay](adjacent_caps_replay.txt).
 The [Lean proof](LEAN_PROJECTION.md#11-overlap-of-consecutive-orders)
-independently verifies the inequalities, including the exponentials.
+independently verifies the large-order inequalities, including the exponentials.
 
 For \(n\ge197\) and \(K\ge K_n\), the [spacing estimate](THRESHOLD_OVERLAP.md)
 also guarantees the tables through order
@@ -304,8 +370,8 @@ an odd maximum has the point fiber in the mathematical table.
 At a rational \(0<K<32/729\) it also reports **the entire range**
 of orders \(i\) satisfying \(L_i\le K<K_i\). Each of these orders
 has one open arc of each sign. To see that this is an interval
-of integers, note that \(L_i\) increases strictly to \(32/729\).
-For the first indices use the strict separations in §2. From
+of integers, note that \(L_i\) increases to \(32/729\), strictly from
+order three onwards. Use \(L_0=L_1=L_2=L_3=0<L_4\) and the strict separations in §2. From
 order seven onward both \(K_i\) and the exponential factor increase.
 Starting at the last seed not exceeding the input (index \(-1\) if
 there is none), the calculator doubles the index increment and
@@ -316,7 +382,11 @@ exponential endpoint uses rational bounds for the logarithm. At
 of both signs is known but this interval test gives no exact count.
 
 ~~~sh
-python3 -B angular_orders.py 519453/18823840 --order 0
+python3 -B angular_orders.py 1/1000 --order 0
+python3 -B angular_orders.py 1/1000000 --order 1
+python3 -B angular_orders.py 1/1000000 --order 2
+python3 -B research/detached/zero_ratio.py 1/400 3
+python3 -B angular_orders.py 323433/11764900 --order 0
 python3 -B angular_orders.py 332173981728/7984925229121 --order 2
 python3 -B angular_orders.py 5021146473/130516915360 --order 1
 python3 -B angular_orders.py 0.03849
@@ -451,6 +521,10 @@ component. It leaves open the existence of such a component.
 
 Run from this directory with Python 3, assertions enabled, SymPy
 and python-flint. The matrix checks require a C++17 compiler.
+The [order-two](research/detached/order_two/README.md#reproduce-the-checks)
+and [order-three](research/detached/order_three/README.md#reproduce-the-checks)
+commands below check records. To repeat their integrations use <code>--jobs 8</code>
+in place of <code>--records-only</code> with C++20 Clang.
 The replays used SymPy 1.14.0 and python-flint
 0.6.0. Use fresh output paths for the two comparisons.
 
@@ -458,6 +532,8 @@ The replays used SymPy 1.14.0 and python-flint
 python3 -B threshold_overlap.py
 python3 -B overlap_slope.py
 python3 -B adjacent_caps.py
+python3 -B research/detached/order_two/connectivity.py --records-only
+python3 -B research/detached/order_three/connectivity.py --records-only
 python3 -B effective_axis.py
 python3 -B effective_affine.py
 python3 -B effective_band.py
@@ -471,6 +547,19 @@ python3 -B zero_attachment.py
 python3 -B zero_disk.py
 python3 -B zero_wide.py
 python3 -B zero_schur.py
+python3 -B research/detached/verify_zero.py --jobs 16
+python3 -B research/detached/positive_orders/verify_one.py --jobs 16
+python3 -B research/detached/positive_orders/verify_negative.py --jobs 16
+python3 -B research/detached/positive_orders/verify_positive.py --jobs 16
+python3 -B research/detached/positive_orders/next_verify.py --jobs 16
+python3 -B research/detached/positive_orders/verify_sections.py --jobs 16
+python3 -B research/detached/positive_orders/verify_symmetric.py --jobs 16
+python3 -B research/detached/slope_counts/verify.py
+python3 -B research/detached/slope_counts/integer_check.py
+python3 -B research/detached/verify_zero_faces.py --jobs 16
+python3 -B research/detached/verify_zero_strip.py --jobs 10
+python3 -B research/detached/verify_zero_ratio.py
+python3 -B research/detached/slope_counts/local.py --jobs 4
 python3 -B zero_range.py
 python3 -B zero_blocks.py
 python3 -B two_disk.py
@@ -604,6 +693,11 @@ estimates, and the order-three annulus, global maximum and attachment
 deductions under stated hypotheses. They also cover two order-one
 error certificates, conditional mean and variance bounds, and the
 deduction of attachment from a path and slope uniqueness.
+The [Lean slope proofs](lean/ZERO_SLOPE.md) verify the six-state growth
+argument and direct log-ratio estimates under explicit endpoint and
+interval hypotheses. The [fixed-slope Lean proofs](lean/ZERO_CONE.md) cover the variation
+bounds and panel coverage used at order zero. The adaptive interval
+enclosures and global identification of the flow remain outside Lean.
 The [order-zero results](LEAN_PROJECTION.md#9-order-zero) include
 the integral comparison and radius deductions for the earlier
 interval, and the degree-62 mean and annulus deductions for the

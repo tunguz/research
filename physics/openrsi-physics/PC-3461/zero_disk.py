@@ -14,7 +14,7 @@ def rfrom(e):
     return y - (y(1) + y(-1)) / 2 - X * (y(1) - y(-1)) / 2
 
 
-def line(tilt, d, *, with_mean=False):
+def line(tilt, d, *, with_mean=False, with_fields=False):
     E = [ZERO]
     W = [ONE]
     D = [ZERO]
@@ -81,6 +81,8 @@ def line(tilt, d, *, with_mean=False):
             )
         return P(r)
 
+    if with_fields:
+        return K, log(ap) - log(a), E, W
     if with_mean:
         return K, log(ap) - log(a), P([mean(e) for e in E])
     return K, log(ap) - log(a)

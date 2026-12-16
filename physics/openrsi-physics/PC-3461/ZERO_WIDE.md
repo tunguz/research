@@ -1,7 +1,7 @@
 # Order zero down to 199/200 of resonance
 
-The [degree-80 extension](ZERO_SCHUR.md) now gives both counting
-tables down to \(159K_0/160\).
+The [order-zero derivative proof](research/detached/zero_band.md) now gives both counting
+tables down to \(99K_0/100\).
 
 Use ordered axes, \(\Lambda=-1, c=1\), and averages in \(dx/2\) on
 \([-1,1]\). In the notation of [the disk proof](ZERO_DISK.md), put

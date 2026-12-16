@@ -1,5 +1,9 @@
 # A quantitative interior limit over the entire angular range
 
+The [dyadic estimates](research/detached/general/phase.md#5-effective-orders-for-interior-control)
+give this interior comparison for \(n\ge2\cdot10^{10}/\epsilon\),
+with at most \(6\cdot10^9/\epsilon\) omitted zeros.
+
 Use the notation and hypotheses of [the effective passage theorem](EFFECTIVE_BAND.md).
 Set \(c=2\sqrt{3m-1}\). In these coordinates the limiting trajectories
 in [the translation argument](FIXED_K_TAIL.md#1-the-middle-of-a-long-profile)

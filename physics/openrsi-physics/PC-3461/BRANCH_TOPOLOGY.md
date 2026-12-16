@@ -251,7 +251,7 @@ At the homogeneous order-zero seed \(K=K_0\), the angular constant restricted to
    \left(11160240 u^2+393120 u\epsilon+8221\epsilon^2\right)
    +O\big((|u|+|\epsilon|)^3\big). \tag{11}
 \]
-Thus for \(K\) just below \(K_0\) there is a whole connected component homeomorphic to a circle in the compactified order-zero graph. Its two affine points separate two open non-affine arcs, interchanged by reflection. At \(K=K_0\) the seed is isolated in this graph. The [global bound](ORDER_ZERO.md) proves \(M_0=K_0\). The [degree-80 proof](ZERO_SCHUR.md) gives the complete fiber down to \(K=159K_0/160\).
+Thus for \(K\) just below \(K_0\) there is a whole connected component homeomorphic to a circle in the compactified order-zero graph. Its two affine points separate two open non-affine arcs, interchanged by reflection. At \(K=K_0\) the seed is isolated in this graph. The [global bound](ORDER_ZERO.md) proves \(M_0=K_0\). The [order-zero derivative proof](ORDER_ZERO_CONNECTIVITY.md) gives the complete fiber for every \(0<K<K_0\).
 
 Here is the coefficient calculation. Restrict to \(u=a\epsilon\) for arbitrary real \(a\). Set \(m=3/14,\ b=5/14,\ A=1-x^2\), and write \(G=m+\epsilon g_1+\epsilon^2g_2+\cdots,\ Q=bA+\epsilon Q_1+\epsilon^2Q_2+\cdots,\ w=1+\epsilon v+\cdots\), with \(W=\epsilon w\). At first order \(g_1'''=m,\ g_1''(0)=0\), and projection of the mode equation on the constant seed mode gives \(\int_{-1}^1 A^3g_1=0\). Hence
 \[

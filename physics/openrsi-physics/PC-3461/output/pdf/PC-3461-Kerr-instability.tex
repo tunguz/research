@@ -1,0 +1,340 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=.96in,bottom=.97in,
+  headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{153145}
+\definecolor{accent}{HTML}{006A69}
+\hypersetup{pdftitle={A biaxial growing mode of extremal equal-spin Kerr-AdS in five dimensions},
+ pdfsubject={A verified linear vacuum metric perturbation with fixed conformal data},
+ colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}A biaxial growing mode of extremal Kerr--AdS$_5$}
+\fancyhead[R]{\sffamily\small\color{accent}Local draft\enspace / \enspace 15 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{accent}\sffamily\small ANONYMOUS LOCAL DRAFT\quad / \quad 15 DECEMBER 2026\par}
+\vspace{10pt}
+\noindent{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont
+A biaxial growing mode of extremal\\equal-spin Kerr--AdS in five dimensions\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+We exhibit an exponentially growing gravitational mode of the extremal
+equal-spin Kerr--AdS$_5$ exterior at squared base radius $7/5$ in AdS units.
+The mode preserves both rotations and the conformal boundary metric.
+Its growth rate in the nonrotating clock is about $0.00282020$.
+In the corresponding neutral $j=2$ harmonic the lowest effective
+near-horizon eigenvalue is about $-0.177766$, above the
+Breitenlohner--Freedman threshold. A real determinant matches solutions
+from the two singular ends modulo residual gauge transformations.
+The accompanying Lean proof certifies the crossing, the linearized
+Einstein equations, regularity and exclusion of pure gauge.
+
+\section{Statement and scope}
+Set the AdS radius to one, so $\Ric(g)=-4g$. Use the nonrotating time
+$T$ and the radius $R$ multiplying the Fubini--Study base in the
+equal-spin metric of Cardoso et al.~\cite{C}. Put $X=R_+^2$.
+
+\begin{theorem}
+At extremality with $X=7/5$ there exists a real smooth biaxial metric
+perturbation $h$ solving $D_g(\Ric+4\,\mathrm{id})[h]=0$ on the exterior,
+with time dependence $e^{\sigma T}$, where
+\[
+ 0.00282020163615369383<\sigma<0.00282020163615369385 .
+\]
+It is smooth at both axes and up to the future horizon from the exterior
+in advanced coordinates. With $\rho=1/R$, its compactified variation
+is $\rho^2 h=\rho^4 C$ in boundary coordinates, with $C$ smooth and
+$C|_{\rho=0}$ nonzero somewhere. No $C^1$ vector field with the physical
+angular periods generates $h$ on a full angular collar of the horizon.
+\end{theorem}
+
+The frequency in the convention $e^{-i\omega T}$ is $\omega=i\sigma$.
+The time to grow by a factor $e$ lies in $(354.584,354.585)$.
+The construction uses the neutral scalar-derived \emph{gravitational}
+harmonic with base degree $j=\kappa=2$. Reflecting here means fixed
+conformal Dirichlet data. We make no independent flux assertion.
+
+General instability of this spacetime follows already from
+Green et al.~\cite[Thm.~1]{G}. The horizon generator
+$K=\partial_T+\Omega_H\partial_\Psi$ has boundary norm squared
+$-1+\Omega_H^2=5/14>0$, hence is spacelike somewhere outside.
+Their negative-energy data obstruct settling. The question addressed here
+is whether a particular \emph{rotation-invariant} harmonic admits an
+exponentially growing exterior solution with a specified rate.
+
+The main difficulty is that a radial gauge regular at one end can
+obscure regularity at the other. We propagate two five-dimensional
+spaces of data, imposing the full constraints on each, and match their
+jets up to a transported gauge displacement. We then construct one
+representative with both endpoint conditions. The proof establishes
+growth of a spatial component at a fixed exterior point and of a
+coefficient of the normalizable response at infinity.
+
+\newpage
+\section{Exterior equations and the angular sector}
+Let $x=R^2$, $y=x-X$, $c=\cos\theta$, $v=1-c^2$ and
+$\eta=\dd\Psi+c\,\dd\phi/2$. In the nonrotating frame
+\begin{align*}
+g&=-\frac{\Delta}{B}\dd T^2+\frac{\dd R^2}{\Delta}
+ +\frac{x}{4}\left(\frac{\dd c^2}{v}+v\,\dd\phi^2\right)
+ +xB(\eta-\Omega\,\dd T)^2,\\
+\Delta&=\frac{y^2(y+1+3X)}{x^2},\quad
+ B=1+\frac{X^2(1+2X)}{x^2},\quad
+ \Omega=\frac{2X^2(1+X)\Omega_H}{x^2B},\quad
+ \Omega_H=\sqrt{19/14}.
+\end{align*}
+The phases $\Psi\pm\phi/2$ have period $2\pi$. The double zero at
+$y=0$ fixes the extremal end. Write $\tau=\Omega_H T$,
+$\psi=\Psi-\tau$, $u=\log y$, $w=\sigma/\Omega_H$ and
+\[
+ \theta^0=(y/x)\dd\tau,\qquad \theta^1=\eta-\Omega\,\dd T,\qquad
+ g=N^2\dd u^2+\gamma,\qquad N^2=\frac{x}{4(y+1+3X)} .
+\]
+We first work in radial gauge $h_{u\alpha}=0$ on each side of a
+junction. Write $h=x e^{w\tau}\mathcal H(Q)$ in the coframe
+$(\theta^0,\theta^1,\dd c,\dd\phi)$, where the ten functions $Q_i$ depend on
+$y$ alone. With $Y=(3c^2-1)/2$ and $J=3/2$, take
+\begin{align*}
+(\mathcal H_{00},\mathcal H_{01},\mathcal H_{11})&=Y(Q_0,Q_1,Q_4),\\
+(\mathcal H_{02},\mathcal H_{03},\mathcal H_{12},\mathcal H_{13})
+ &=3c(Q_2,vQ_3,Q_5,vQ_6),\\
+(\mathcal H_{22},\mathcal H_{23},\mathcal H_{33})
+ &=(YQ_7/v+JQ_8,\ JvQ_9,\ vYQ_7-Jv^2Q_8).
+\end{align*}
+The identity $-4(vY')'=24Y$ identifies the base harmonic. Its
+gradients, duals and trace-free Hessian supply the other entries.
+The Hopf charge and base azimuthal weight both vanish. This assignment
+of $j$ follows from the explicit ansatz. The final formal theorem
+expresses its symmetry through the two angle translations.
+
+\paragraph{Reduction.}
+Let $F=\delta(\Ric+4g)$, $n=N^{-1}\partial_u$ and
+$A=\tr_\gamma F_{\rm tan}-F_{nn}$. Evolve
+$F_{\rm tan}=(A/6)\gamma$. With a dot denoting $\partial_u$, this gives
+\[
+ \ddot Q=C_1(y,w)Q+B_1(y,w)\dot Q,\qquad
+ \mathcal C(y,w)\binom{Q}{\dot Q}=0 .
+\]
+To reconstruct the tables, compute $\delta\Gamma^a{}_{bc}=
+\frac12g^{ad}(\nabla_b h_{cd}+\nabla_c h_{bd}-\nabla_d h_{bc})$ in the
+coordinate basis and form
+$F_{ij}=\nabla_a\delta\Gamma^a{}_{ij}-\nabla_j\delta\Gamma^a{}_{ia}+4h_{ij}$.
+Extract the ten tangential accelerations in the displayed coframe
+after differentiating its moving entries. The second equation lists the four mixed and one normal constraints.
+The coefficient tables are rational and regular for $y>0$.
+The trace-adjusted tensor $E=F-g\tr_g F/2$ has $E_{\rm tan}=0$.
+Its divergence first conserves $N\sqrt{|\det\gamma|}\,E^u{}_i$,
+then $\sqrt{|\det\gamma|}\,E_{nn}$ once the mixed components vanish.
+
+The formal reduction differentiates the inverse and Christoffel
+symbols of $g+\varepsilon h$ in all five real coordinates. For arbitrary
+$C^2$ profiles, the 25 residuals are linear combinations of the five
+constraints and ten acceleration errors. Evaluation at $c=1/2$
+recovers all fifteen errors. The converse identities hold for every
+$-1<c<1$. Thus the projected equations suffice throughout this chart.
+
+\newpage
+\section{Solutions at the two singular ends}
+\paragraph{Future horizon.}
+Choose advanced coordinates by
+\[
+ \dd r_*=\frac{\sqrt B}{\Delta}\dd R,\quad
+ \dd V=\Omega_H(\dd T+\dd r_*),\qquad
+ \dd\psi_{\rm in}=\dd\Psi+\Omega\,\dd r_*-\dd V .
+\]
+The advanced metric has positive $V,y$ cross coefficient and a regular
+angular coframe. At fixed $V$, $T\to+\infty$ as $y\downarrow0$.
+For
+\[
+ k=w\sqrt{2793/16900},\quad \beta=685k/2184,\quad
+ p=e^{-k/y}y^\beta,\qquad U=p^{-1}\binom{Q}{y\dot Q/(k+y)},
+\]
+the combination $e^{w\tau}p$ is $e^{wV}$ times a smooth nonvanishing
+factor. The equation becomes $y^2U'=M(y)U$ with $M$ analytic at zero.
+For $M=\sum M_i y^i$, let $L=I+M_0/k$ and $P=L^4(I+L)/2$.
+Direct identities give $L^6=L^4$, $P^2=P$, $\tr P=5$ and $PM_1P=0$.
+The range of $P$ is $\ker M_0$. With $c_0$ in this kernel the recursion
+\[
+ -M_0 c_n=\sum_{i=1}^n M_i c_{n-i}-(n-1)c_{n-1}
+\]
+determines $(I-P)c_n$. Projecting the next equation fixes $nPc_n$.
+The first four rows of $P$ vanish, as does the first entry of $c_1$.
+Thus $Q_0/p$ carries two powers of $y$, and $Q_i/p$ one for $i=1,2,3$.
+These cancel the simple pole of each occurrence of $\theta^0$.
+
+\paragraph{Infinity.}
+For $z=1/y$ use $U=z^{-2}(Q,\dot Q)^t$. The system $zU'=M(z)U$
+has leading blocks $M_0=\left(\begin{smallmatrix}-2I&-I\\0&0\end{smallmatrix}\right)$.
+Set $U(0)=(q,-2q)^t$ with boundary tensor transverse and traceless.
+The trace and divergence equations leave five independent amplitudes.
+Every $nI-M_0$ is invertible for $n\ge1$. The resulting response has
+the stated $\rho^4$ falloff, smooth and even in $\rho$. These leading
+conditions kill the weighted constraint limits at infinity. At the
+other end $p$ suppresses every power on fixed stationary slices. The
+conservation laws therefore impose all five constraints on both families.
+
+\paragraph{Realization of the series.}
+We require actual solutions continuous in $\sigma$ on the closed bracket.
+Scale $t=y/(8\cdot10^{-6})$ or $t=16z$ and write the scaled operator as
+$b t^2\partial_t$ or $t\partial_t$, respectively, with $b=8\cdot10^{-6}$.
+In diagonally scaled variables, subtracting a degree-$d$ trial gives a remainder equation that
+has forcing $O(t^{d+1})$ and perturbation norm at most $\eta t$.
+Integrating from zero against the frozen matrix flow gives the following
+bounds in the norm $\sup_{0<t\le1}t^{-d}\|e(t)\|$ for the remainder $e$.
+\[
+\begin{array}{lcccc}
+\toprule
+ &d &\text{flow bound } K&\eta\ \text{bound}&\text{contraction bound}\\
+\midrule
+\text{Horizon}&130&37/5&68\cdot10^{-6}&K\eta/(bd)<1/2\\
+\text{Infinity}&116&1&10.3&K\eta/d<1/2\\
+\bottomrule
+\end{array}
+\]
+The inner kernel is $\exp(M_0(1/r-1/t)/b)\,\dd r/(br^2)$.
+The outer one is $\exp(M_0\log(t/r))\,\dd r/r$. Uniform contraction
+gives continuous terminal data. Higher corrections improve the same
+remainder to every order. Differentiation costs at most two powers per
+step at the horizon. This proves smoothness without assuming convergence
+of the horizon series.
+\newpage
+\section{Matching, certification and exclusion of gauge}
+
+At $y=1$ form the $20\times15$ matrix $[\,A_{\rm in}\ A_{\rm out}\ G\,]$
+of jets $(Q,\dot Q)$. Each end contributes five independent columns.
+The five columns of $G$ come from radial-gauge displacements
+$\xi=U_*\partial_u+V_*$, with $V_*$ tangential. The radial Lie equations give
+\[
+ \partial_u(NU_*)=0,\qquad \dot V_*=-N^2\gamma^{-1}\dd_{\rm tan}U_* .
+\]
+Use the scalar harmonic for $U_*$, time and fibre displacements, and
+the gradient and dual gradient for base displacements. These values at
+the junction determine the transport. All columns satisfy the constraints.
+Their five constraint equations have an invertible minor in entries
+$0,1,2,5,9$ of $\dot Q$. Deleting those rows gives a real square matrix
+$H(\sigma)$. Any dependence of its columns holds in all twenty rows.
+
+\paragraph{Certified sign change.}
+The end solutions and ordinary linear propagation make $H$ continuous.
+At each bracket endpoint the proof checks integer centres $Z_\pm$ with
+\[
+ \big|10^{40}(H_\pm)_{ij}-(Z_\pm)_{ij}\big|\le 2
+ \qquad(1\le i,j\le15).
+\]
+For the solution columns this uses polynomial residuals on 19 intervals
+from the horizon and seven from infinity per trajectory. Comparison
+inequalities control the continuous solutions through the terminal
+scaled error $2\cdot10^{-43}$. The gauge entries are algebraic.
+Apply common integer left and right transformations to $10^{40}H_\pm$,
+then flip one row at the upper rate. In both boxes the resulting diagonal
+entries exceed $10^{87}$ and off-diagonal absolute values are bounded
+by $2\cdot10^{85}$. These inequalities include a transformed
+entrywise uncertainty of at most $10^{80}$, from row and column
+multipliers bounded entrywise by $10^{43}$ and $10^{28}$ and the two
+sums of length fifteen. The segment to the identity stays strictly diagonally
+dominant. Both transformed determinants are positive. Undoing the row
+flip gives $\det H_-\det H_+<0$. A zero lies strictly inside the bracket.
+
+\paragraph{Physical matching.}
+Neither end plane meets the gauge plane nontrivially. Indeed, radial
+transport and endpoint decay first force $NU_*=0$ using
+\[
+ (\Lie_\xi g)_{\psi\psi}=y\big(1-X^2(1+2X)/x^2\big)U_*
+\]
+for invariant displacements. Then $V_*$ is independent of $u$. At the
+inner end the spatial Lie entries are rational in $y$ for fixed time
+and angles. Superpolynomial decay forces them to vanish, contradicting
+a nonzero spatial seed. At infinity a tangential displacement must
+preserve the boundary cylinder, which rules out a nonzero separated
+Killing generator of positive rate. The leading data are injective.
+The dependence thus uses both end amplitudes nontrivially.
+
+The transported displacement gives equality of jets at the junction
+after a Lie correction. ODE uniqueness yields a smooth joined field.
+Adding $\Lie_{\chi\xi}g$ with $\chi=0$ for $y\le1$ and $\chi=1$ for
+$y\ge2$ restores the signed outer representative. The proof verifies
+the radial terms from $\dd\chi$ in the full equation and the tensor
+overlaps in both polar disks. Finally a general periodic $C^1$ generator
+could be averaged over the two circles. The inner argument above
+applies pointwise in time to its average, without imposing any endpoint
+bound on the generator. This proves the theorem.\hfill$\square$
+
+\newpage
+\section{What the near-horizon comparison tests}
+
+Use the neutral scalar-gravitational block of Durkee and Reall
+\cite[(B.58) and discussion after (B.60)]{D}, with $N=1$, $m=0$,
+$\kappa=2$. Remove the absent mixed tensor harmonic and use (B.8) for
+the curvature normalization. Write $\lambda$ for the effective
+near-horizon eigenvalue, $\mu=(4+12X)\lambda$, $S=24$, $D=S-8$,
+$d=4+6X$, $F=D+32(1+X)$ and $G=D+24(1+X)$.
+The rescaled characteristic determinant factors as $QP$ with
+\[
+ Q=(G-\mu)(D-\mu)-4Dd,\qquad
+ P=(F-\mu)Q-12Sd(D-\mu).
+\]
+For $\mu\le0$, $Q\ge Q(0)=384$ and
+$(P/Q)'=-1-12Sd((D-\mu)^2+4Dd)/Q^2<0$. Since $P(0)<0$ for
+$X>0$, there is precisely one negative root. At the effective
+Breitenlohner--Freedman (BF) threshold $\lambda=-1/4$,
+\[
+ P(-1-3X)=(9-21X)\big(576-24(10X+14)-15(3X+1)^2\big).
+\]
+The violation interval is therefore $3/7<X<5/9$. At $X=7/5$ the root
+satisfies $2197\lambda^3-19266\lambda^2+26039\lambda+5250=0$ and
+\[
+ -0.17776567757221252317 <\lambda< -0.17776567757221252316 .
+\]
+This eigenvalue belongs to a throat problem. The global growth rate
+comes from a second boundary condition far from that throat.
+Durkee and Reall \cite[\S3.4]{D} expressly contemplated a broader range
+for neutral instability. The sufficient criterion in
+\cite[Thm.~4(i)]{H} cannot be triggered by this block at this size.
+No assertion of stability of the throat follows. The superradiant onset
+plots in \cite[\S7]{C} concern other harmonic families, and their
+horizon exponent (7.33) uses a simple root.
+
+\paragraph{Verification and limitations.}
+The accompanying source tree contains the hypothesis-free theorem
+\texttt{PC3461.Evans.kerr\_mode\_instability}. Run
+\texttt{python3 -B lean/verify\_evans.py} with the pinned Lean 4.35.0
+and Mathlib build. The kernel replay checks the integer witnesses and
+reports only the standard axioms of proposition extensionality, choice
+and quotient soundness. The auxiliary numerical searches and ball
+calculations are outside the proof. The separate
+\texttt{KerrThroatBF.lean} checks the typed five equations at $X=7/5$.
+Their transcription and physical identification require human review.
+The exterior theorem concerns explicit coordinate charts and at least
+one linear mode. It leaves multiplicity, nonlinear evolution and
+non-Kerr exteriors open.
+
+\begingroup
+\small
+\begin{thebibliography}{4}\setlength\itemsep{1pt}
+\bibitem{C} V.~Cardoso, O.~J.~C.~Dias, G.~S.~Hartnett, L.~Lehner and J.~E.~Santos.
+Holographic thermalization, quasinormal modes and superradiance in Kerr--AdS.
+\arx{1312.5323}.
+\bibitem{D} M.~Durkee and H.~S.~Reall.
+Perturbations of near-horizon geometries and instabilities of Myers--Perry black holes.
+\arx{1012.4805}.
+\bibitem{G} S.~R.~Green, S.~Hollands, A.~Ishibashi and R.~M.~Wald.
+Superradiant instabilities of asymptotically anti-de Sitter black holes.
+\arx{1512.02644}.
+\bibitem{H} S.~Hollands and A.~Ishibashi.
+Instabilities of extremal rotating black holes in higher dimensions.
+\arx{1408.0801}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,5 +1,8 @@
 # Order zero through 159/160 of the maximum
 
+The [centered variance and derivative proof](research/detached/zero_band.md)
+extends both counting tables down to \(99K_0/100\).
+
 Work with the ordered axes, \(\Lambda=-1,\ c=1\), and averages in
 \(dx/2\) on \([-1,1]\). Set
 \[

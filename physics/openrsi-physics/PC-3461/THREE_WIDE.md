@@ -14,7 +14,9 @@ identified maximum. The [angular table](THREE_GLOBAL.md) and the
 hold with this lower endpoint. In particular, for \(L\le K<K_3\)
 the two affine points cut each completed circle into one open arc
 of each sign. Every profile here belongs to a component meeting
-Kerr in closure. The component counts for \(0<K<L\) remain open.
+Kerr in closure. The [later angular proof](research/detached/order_three/README.md)
+extends the free-ratio table to every positive level. The prescribed
+slope result here retains the cutoff \(L\).
 
 The main changes from [the previous proof](THREE_VOLUME.md)
 are a smaller shift of the mean, a sharper flux estimate and a

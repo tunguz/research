@@ -1,6 +1,6 @@
 # Order three · The global maximum and upper transition diagram
 
-The [order-three extension](THREE_WIDE.md) now gives both counting tables down to \(K_3\exp(-11/696200)\).
+The [order-three extension](THREE_WIDE.md) gives both counting tables down to \(K_3\exp(-11/696200)\). The [angular proof](research/detached/order_three/README.md) with the endpoint ratio free covers every positive level.
 
 Take ordered axes on \([-1,1]\), \(\Lambda=-1,\ c=1\).
 Write \(b=5/59,\ m=18/59,\ K_3=8m^3(1-m)^2(1-2m)\) and
@@ -29,8 +29,8 @@ We have the strict rational bounds
 
 The [prescribed slope-ratio counts](PHASE_COUNTS.md#counts-when-the-slope-ratio-is-also-prescribed)
 also hold over \(K\ge L_3\). All profiles here lie in components
-whose closures meet Kerr as \(K\) varies. Any detached component
-at order three would lie entirely below \(L_3\).
+whose closures meet Kerr as \(K\) varies. The [later comparison](research/detached/order_three/next43.md)
+excludes detached components below \(L_3\) as well.
 
 ## Why no other component can supply a higher peak
 

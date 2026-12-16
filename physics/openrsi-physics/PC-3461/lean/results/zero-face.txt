@@ -1,0 +1,99 @@
+PASS matrix C matches all 36 C++ entries
+PASS matrix E matches all 36 C++ entries
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+ZeroConeSchur.lean SHA256 8bec08cd03c5990b83403153d7ccc2d1ddffaef8e5e2674e101949c63871026b
+'PC3461.Projection.Zero.Cone.sound5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeSchur
+ZeroConeVertices.lean SHA256 4c43fba95fe246c917ff4f94cb885c729258a03e3f0cf019b3634bda68e3d15a
+'PC3461.Projection.Zero.Cone.checked' does not depend on any axioms
+'PC3461.Projection.Zero.Cone.vertex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeVertices
+ZeroConeMatrix.lean SHA256 39e4bbf1b5c0c1148a307f90329d3ce31b3ab8eabe10eeba6436649ae144fa76
+'PC3461.Projection.Zero.Cone.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeMatrix
+ZeroConeGrowth.lean SHA256 bce5b794ae8bd44d992557ec77334f1dcbdcd3e65f17f637b4a955f5db8db1a4
+'PC3461.Projection.Zero.Cone.energy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Variation.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.OnRay.exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.OnRay.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeGrowth
+ZeroConeForward.lean SHA256 f2f90a7bac724a65809c531516c910100a5c5d32ee0e209460d88dae26cc4c44
+'PC3461.Projection.Zero.Cone.Return.acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.u_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.a_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.v_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.t_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeForward
+ZeroConeCap.lean SHA256 45aeb378a156c430d94a8707815a8c3cc09f8180d00400389e4427f2970cc3fd
+'PC3461.Projection.Zero.Cone.Linear.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Cap.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.cap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.fixed_slope_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeCap
+ZeroConeCorrect.lean SHA256 699b86066443de2683f0d5cfe2a7660c0fffff17ffe4800942411ae3004911ca
+'PC3461.Projection.Zero.Cone.Elapsed.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.terminal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeCorrect
+ZeroFaceSchur.lean SHA256 68b2f409523ddf4cc82a2a01b415da46e98f6697e5da0b920e8a91b74a3e4987
+'PC3461.Projection.Zero.Face.sound6' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFaceSchur
+ZeroFaceVertices.lean SHA256 181ae8aa3b2091c0cb0e0d2046cbed705132dc81b2dda0264e118fd2563eae55
+'PC3461.Projection.Zero.Face.checkedC' does not depend on any axioms
+'PC3461.Projection.Zero.Face.checkedE' does not depend on any axioms
+PASS kernel replay ZeroFaceVertices
+ZeroFaceScore.lean SHA256 468f025ee120c17f54c3462fe55ff289e3bb50daf46404f98c47bdf6851c3b09
+'PC3461.Projection.Zero.Face.vertex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFaceScore
+ZeroFaceMatrix.lean SHA256 6ad8954052523991ea34595010ca62026c904fc985bb7432f941666fa694b030
+'PC3461.Projection.Zero.Face.tile_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.tile_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFaceMatrix
+ZeroFaceBoxes.lean SHA256 f9f40a62bd6d290d905f7de36d5a774ee272a4787d048d252b8d1aee87fcaa35
+'PC3461.Projection.Zero.Face.positiveC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.positiveE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Box.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFaceBoxes
+ZeroFaceForward.lean SHA256 1040e1390ab399842eef384006025f768712b4374992c06c7aea8e36a2daeb5b
+'PC3461.Projection.Zero.Face.Return.early_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Return.late_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Return.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Return.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFaceForward
+ZeroFaceGrowth.lean SHA256 f99868ba0907615ca4ebc00304827c9791787ee0a8c2e7531c8683dfc6e59b65
+'PC3461.Projection.Zero.Face.energy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Linear.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Linear.exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.FixedCap.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.cap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFaceGrowth
+ZeroFacePlane.lean SHA256 2e37856fc487134079acd70357048c1b96ccb6e57bbd94309a1d4e4d5456a1dc
+'PC3461.Projection.Zero.Face.Gram.strict_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Gram.original_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Gram.original_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Gram.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.plane_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFacePlane
+ZeroFacePosition.lean SHA256 63711d13d81cf15a556ef4be63e20bba8cb229ed68a4f5cfee9a70225fce0b62
+'PC3461.Projection.Zero.Face.gp_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.gp_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.s_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.position_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.position_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.sixth_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.fixed_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFacePosition
+ZeroFaceCorrect.lean SHA256 cc9e9ae4ba62b36971a6c8563b204650c8f81f96673dd0d2c1b981e0e618aa34
+'PC3461.Projection.Zero.Face.corrected_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.Elapsed.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Face.terminal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroFaceCorrect
+PASS 33 new results across 10 modules
+Exporting PC3461.Projection.Zero.Face.sound6 PC3461.Projection.Zero.Face.checkedC PC3461.Projection.Zero.Face.checkedE PC3461.Projection.Zero.Face.vertex_pos PC3461.Projection.Zero.Face.tile_pos PC3461.Projection.Zero.Face.tile_growth PC3461.Projection.Zero.Face.positiveC PC3461.Projection.Zero.Face.positiveE PC3461.Projection.Zero.Face.Box.positive PC3461.Projection.Zero.Face.Return.early_barrier PC3461.Projection.Zero.Face.Return.late_barrier PC3461.Projection.Zero.Face.Return.comparison PC3461.Projection.Zero.Face.Return.box PC3461.Projection.Zero.Face.energy_deriv PC3461.Projection.Zero.Face.Linear.growth PC3461.Projection.Zero.Face.Linear.exponential_bound PC3461.Projection.Zero.Face.FixedCap.limit PC3461.Projection.Zero.Face.cap_obstruction PC3461.Projection.Zero.Face.Gram.strict_det PC3461.Projection.Zero.Face.Gram.original_det PC3461.Projection.Zero.Face.Gram.original_left PC3461.Projection.Zero.Face.Gram.positive PC3461.Projection.Zero.Face.plane_test PC3461.Projection.Zero.Face.gp_deriv PC3461.Projection.Zero.Face.gp_time PC3461.Projection.Zero.Face.s_deriv PC3461.Projection.Zero.Face.position_deriv PC3461.Projection.Zero.Face.position_rate PC3461.Projection.Zero.Face.sixth_row PC3461.Projection.Zero.Face.fixed_position PC3461.Projection.Zero.Face.corrected_five PC3461.Projection.Zero.Face.Elapsed.correct PC3461.Projection.Zero.Face.terminal_test
+Exported bytes 107462493
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

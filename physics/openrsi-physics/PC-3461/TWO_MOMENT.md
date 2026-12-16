@@ -13,7 +13,12 @@ critical point is the homogeneous maximum at \(K_2\). For
 \(L\le K<K_2\) every fiber is a circle with two affine marks.
 Their removal gives one open arc of each sign, exchanged by
 reflection. There are no non-affine profiles at or above \(K_2\).
-Every detached order-two component must lie below \(L\).
+
+The [full angular proof](research/detached/order_two/README.md)
+extends the marked circles to all \(0<K<K_2\) and rules out every
+detached component at this order. The prescribed-slope
+table below still uses \(L\), written \(L'_2\) in the
+[summary of cutoffs](FINITE_PROGRESS.md).
 
 Write \(J=\log(k_R/k_L)\) for the log ratio of the inward slopes
 of \(Q\), \(r_a>0\) for its positive affine value and \(r_*\)

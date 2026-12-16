@@ -18,8 +18,8 @@ the additional sheet is regular throughout this strip.
 This proves the positive-sign entry left open by the
 [previous small-level count](SMALL_K_COUNTS.md). In particular
 every putative detached component of either sign at order one
-is compact in the open angular range. The result leaves open
-whether any such compact component exists.
+is compact in the open angular range. The [full angular diagram](research/detached/positive_orders/README.md)
+now excludes such components by a separate argument.
 
 There are also conclusions for **every** order. Consider the
 limiting problem at \(K=0\) with two C axes. At a C axis all

@@ -2,6 +2,12 @@
 
 **The existence proof is complete.** Lean proves the existence of non-affine regular vacuum data at \(\Lambda=-1\) on \([-1,1]\). The proof has no unproved premises. Lean and Nanoda also accepted the exported proof and its dependencies. See the [mathematical argument](../EXISTENCE.md), [final Lean theorems](Existence.lean.inc), [compilation log](results/existence.txt) and [export replay log](results/export.txt).
 
+The [local replacement statement](SignCriterion.lean) combines the two signs in one theorem. For every nonzero Λ the universal affineness claim holds exactly when Λ is positive. See the [logical scope](../FORMAL_SCOPE.md#proposed-replacement-for-the-registered-target) and [replay log](results/sign-criterion.txt). Run `python3 -B lean/verify_negative.py --sign` to rebuild its dependencies starting with the original challenge definitions.
+
+## Positive cosmological constant
+
+The [intrinsic proof guide](POSITIVE_GLOBAL.md) explains the reduction to normalized orbit data in [the global theorem](PositiveGlobalResult.lean). It covers the static alternative, both axes, lens labels and a pullback in five regular coordinates. For two normalized rotating profiles, [the local comparison](PositiveGlobalMaps.lean) proves that isometry of the interior metric and one-form is equivalent to equality of the two dimensionless parameters. The [quotient comparison](PositiveGlobalPeriods.lean) tests the constructed map on the full period lattices.
+
 ## Kerr exterior instability
 
 The [Kerr proof guide](EVANS.md) covers the separate linear instability
@@ -17,6 +23,12 @@ in explicit coordinate charts. This result concerns linear mode instability.
 Run `python3 -B lean/verify_evans.py` from the PC-3461 directory.
 
 ## Signed projection for negative Λ
+
+The [order-zero variation proofs](ZERO_CONE.md) cover the matrix bounds,
+direct return estimate and parameter cover. The [prescribed-slope
+proofs](ZERO_SLOPE.md) add the six-coordinate matrix and growth argument
+for long returns, and a sharper direct estimate for the log slope.
+The full interval integrations and global count remain outside Lean.
 
 [FullProjection.lean](FullProjection.lean),
 [FullProjectionSection.lean](FullProjectionSection.lean) and

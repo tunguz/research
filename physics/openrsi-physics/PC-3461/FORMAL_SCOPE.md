@@ -6,6 +6,35 @@
 at every interior point. This is the precise conflict with the registered conclusion.
 The [Lean audit](lean/README.md) gives the precise logical dependencies and [compiler transcript](lean/results/existence.txt).
 
+## Proposed replacement for the registered target
+
+**Local proposal, 15 December 2026. No submission has been made.** Keep
+the original orbit data, interval, regularity and vacuum predicates.
+For each fixed \(\Lambda\ne0\), let \(A(\Lambda)\) mean that for every
+interval and all regular spherical data satisfying those equations
+at that value of \(\Lambda\), the warp is affine on the closed interval.
+The proposed theorem is
+\[
+             A(\Lambda)\ \Longleftrightarrow\ \Lambda>0 .
+\]
+
+[The Lean statement and proof](lean/SignCriterion.lean) put the
+universal quantifier over solutions **inside** the equivalence.
+For each negative \(\Lambda\) a single non-affine solution suffices
+to disprove \(A(\Lambda)\). Affine Kerr solutions still exist there.
+Placing the quantifier outside would incorrectly rule them out.
+The proof combines [positive affineness](lean/PositiveReduction.lean)
+and [existence at each negative value](lean/NegativeClassification.lean).
+This proposal leaves the original classification up to isometry as
+a separate question.
+
+With the authorized challenge set up as in the [Lean guide](lean/README.md),
+run `python3 -B lean/verify_negative.py --sign` from the project
+root. The [local verification log](lean/results/sign-criterion.txt)
+records the fresh comparison build and the replay of
+`PC3461.affineness_iff_positive`. Changing the target would require
+a new benchmark version. The V1 files and its checker are unchanged.
+
 ## What the checker asks
 
 I compared the [Physics Commons task PC-003461](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/dae5be249ad02623ba54ac2201d97532e498ae38/tasks/PC-003461)

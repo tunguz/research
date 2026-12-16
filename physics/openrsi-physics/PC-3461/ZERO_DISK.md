@@ -1,7 +1,7 @@
 # Order zero · Exact counts on the enlarged attachment interval
 
-**Extension.** The [degree-80 argument](ZERO_SCHUR.md) gives the full
-angular and prescribed-slope counts down to \(159K_0/160\).
+**Extension.** The [order-zero derivative proof](research/detached/zero_band.md) gives the full
+angular and prescribed-slope counts down to \(99K_0/100\).
 [Lean deductions](LEAN_PROJECTION.md#9-order-zero) cover selected
 steps of the earlier argument below.
 
