@@ -1,0 +1,31 @@
+PC-3461   Finite-order comparison   16 December 2026
+Full replays of the regional solvers. Each tree was checked for a
+successful exit, original input key and one more leaf than internal nodes.
+These are numerical certificates used with the written proofs.
+
+case, roots, nodes, cone leaves, exclusions, trial steps, max depth
+poly, 1700, 5520894, 856238, 1905059, 279710389, 26
+slab X, 5360, 2191498, 109243, 989186, 54615721, 18
+slab K, 5360, 2272562, 139707, 999254, 58535036, 18
+
+SHA-256 of generated solver sources
+slab K 12a8fedec0dd4fc69f399dcb7f510238b5f3561f5abbb13a182eda1578e526d6
+slab X 244db402463b2c2857d35f15d86c7ad62a09cf20ed19fa5209a93ea52f33fcff
+poly B 11888a9be04bde96f2bb41210507133e6b08b0048cff16ed81cec65d20d18176
+poly L b6a9d65424c27e4233f27eaad10d4285e403476f2e555d09105333ee7e2f7252
+poly U 5841876821d524b922907d215172023b97865f87a50085e48b755c88572d277e
+poly W fe659269307a2324bafbcacceae193d24cf2dece16b316a811b3c5894dcbe439
+poly X f880604a9401b8fc3c4b5218f54210ff658b7555fc6111a4f696c72586386316
+poly Z 1066cde09a269f0555edc5464095fe290c3dfb539b698db24bef55a79db21c70
+
+Additional finite corridor, vertex and jet checks
+hi-outer PASS exterior exclusion, 853173 cells, 146485 accepted inside, 704703 scalar trials
+hi-inner PASS inner transversality, 10854 tangent tests, 3289 exclusions, 5778812 trial steps
+lo-inner PASS inner transversality, 9376 tangent tests, 17838 exclusions, 3098135 trial steps
+lo-outer PASS exterior exclusion, 4265115 cells, 441089 accepted inside, 3820367 scalar trials
+PASS total 128 Counter({'steps': 8847172, 'nodes': 95728, 'excluded': 24425, 'cones': 23503}) 17
+PASS jets 0 Counter({'steps': 363999, 'nodes': 33530, 'germs': 29003, 'rejected': 12365, 'raw': 4408})
+PASS jets 1 Counter({'steps': 2919325, 'nodes': 308936, 'germs': 272497, 'rejected': 118821, 'raw': 30515, 'retained': 5140})
+
+Separate all-angle search with --depth 4 (incomplete, exit code 2)
+897 domain exclusions, 8990 open leaves. No numerical global threshold.

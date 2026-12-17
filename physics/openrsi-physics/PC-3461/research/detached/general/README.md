@@ -13,6 +13,183 @@ question concerns the entire signed locus **as \(K\) varies**.
 Repeated hits can belong to a single connected component.
 The first order where detachment is still possible is four.
 
+## An all-order test using Kerr at the same slopes
+
+The [comparison theorem](structural_slope.md) uses
+\(F=\tfrac23\log(K/K_{\rm aff}^{\sqrt2})\) with ordered axes.
+Every detached component has a local maximum of \(F\). At each
+fixed order the [boundary exclusions](structural_slope.md#5-excluding-the-boundary-at-every-order)
+confine all local maxima to a compact part of the non-affine
+interior and give finitely many maximum values. The argument
+uses no large-order cutoff. The compact part can depend on the
+order and its size is unknown.
+
+**The two-direction curvature test can pass strictly.** An
+[interval proof at order four](hessian_census.md) gives a regular
+interior stationary point of \(F\) at \(K\simeq4.71485\cdot10^{-5}\)
+with negative definite Hessian in \((\ell,h)\). A [separate order
+check](hessian_nodal.md) proves the negative left sign and counts
+four interior zeros. The component of this example is undetermined.
+The [symmetric examples](hessian_symmetry.md) at orders 1, 3, 5, 7,
+9 and 11 are certified saddles.
+
+The [large-order proof](hessian_vertex.md) constructs strict local
+maxima **on the Kerr-connected component** at every sufficiently
+large order, for each fixed multiplier \(1<\gamma<2\). It identifies
+the two leading terms of \(K_{\rm aff}\) when the small slope and
+\(K\) go to zero together. Thus even a strict maximum cannot
+distinguish a detached component.
+
+The [modified comparison](hessian_tilt.md) subtracts
+\(\tfrac23\log(h(1-h))\) from \(F\). It retains the necessary
+maximum on each detached component and removes the maxima just
+constructed. [New results on the modified comparison](#the-modified-comparison)
+leave the global exclusion open.
+
+Replay the two interval proofs with python-flint 0.6.0 and the
+symbolic checks with SymPy, with Python assertions enabled. The
+order-four verifier includes the independent nodal check.
+
+~~~sh
+python3 -B research/detached/general/hessian_census.cert.py
+python3 -B research/detached/general/hessian_symmetry.py
+python3 -B research/detached/general/hessian_vertex.py
+python3 -B research/detached/general/hessian_tilt.py
+~~~
+
+## The modified comparison
+
+For \(F_1=\frac23\log(K/(K_{\rm aff}^{\sqrt2}h(1-h)))\) the
+following exclusions concern maxima on the **full matching surface**.
+
+* [Explicit upper band](tilt_direct.md). Write \(l=n+3\),
+  \(b=10/(3l(l+1)-8)\), and \(K_n\) for the homogeneous resonance.
+  At **every order**, \(K\ge K_n\exp(-10^{-5}b^2)\) has no
+  non-affine local maximum. There is one stationary point, a
+  symmetric saddle, for odd \(n\ge15\), and none otherwise.
+* [Uniform upper limit](tilt_top.md). There is a single upper
+  neighborhood of \(32/729\) free of maxima across all orders.
+  Together with [compact interior bands](hessian_tilt.md#3-a-compact-angular-band),
+  this forces \(K\to0\) along any sequence of maxima with \(n\to\infty\).
+* [Small-\(K\) reduction](tilt_zero.md). Such a sequence can
+  approach only finitely many critical points of three one-variable
+  slope offsets. The [continuous interval proof](tilt_offset.md)
+  certifies 4,602 intervals and proves a family of asymmetric
+  saddles at all sufficiently large orders. It uses
+  [the first volume cut](tilt_cap.md) and [terminal estimates](tilt_tail.md).
+* [Finite profiles](tilt_search.md). Four asymmetric saddles
+  are certified at orders 2 through 5. At order 2 both pure
+  coordinate second derivatives are negative and the mixed
+  derivative makes the determinant negative.
+* [Completed offset signs](ends.md). The B minimum is unique on
+  the entire row and both C curves have strictly signed derivatives.
+  Near \(t=1\) the [singular estimate](ends_double.md) gives
+  \((t-1)B_\pm'(t)>1/10\) through distance \(2^{-20}\).
+  This proves exclusion of maxima in a common small-\(K\) interval
+  at every order and at **all** angular levels for sufficiently
+  high orders. The [count argument](ends.md#3-consequences-for-counts-at-prescribed-slope-ratio)
+  gives one C–C profile per sign and ratio at high order.
+
+### Order four
+
+**Every possible interior maximum of \(F_1\) at order four has a
+representative in a [verified cover of 87,645 closed boxes](four_exhaust.md#additional-test-for-order-four-maxima).**
+The [box list](four_candidates.txt.gz) is in initial data for
+one end. It includes singular matches and both signs. The argument
+does not assume the match belongs to a previously observed family.
+The outstanding step is to prove that the matches in those boxes
+either belong to the verified graphs or cannot be maxima.
+
+* **Upper strip.** [Complete capture](four_capture.md) holds for
+  \(K\ge K_4(1-1/16384)\), where \(K_4=45375/1048576\). No
+  non-affine stationary point occurs there. On each level strictly
+  below the peak in the strip there is one maximum and one minimum
+  of \(F_1\) per sign on the slice. Their derivatives with respect
+  to \(\log K\) are below \(-11\) and above \(2/5\), respectively.
+* **Both ends.** The [two-end restrictions](four_localize.md)
+  hold at every order. At the [flux-selected end](four_exhaust.md)
+  of every order \(n\ge4\), \(2K<g<32K\). For \(0<K\le1/128\)
+  this improves to \(8K/3<g<32K/3\), with \(p>1/20,\ D>11/128\).
+  In particular only \(g\) can vanish at that end as \(K\to0\).
+* **Lengths.** With slopes \(a+h=1\), the [spectral phase test](four_length.md)
+  gives \(\ell>3/2+(a-h)^2/4\) in the volume coordinate at every
+  \(n\ge4\). For order four, 86,808 of the remaining boxes have
+  \(K>3/4096\) on any selected match and therefore
+  [proper length below 290](four_length.md#6-explicit-time-bounds-for-the-order-four-search).
+  The other 837 reach the face \(g=0\). All these counts concern
+  necessary conditions, with no assertion of existence in a box.
+* **Stationarity.** The [response and flux tests](four_length.md#1-a-consequence-for-possible-maxima)
+  constrain a first variation at every smooth stationary point
+  and at [singular maxima with indefinite angle Hessian](four_localize.md#2-a-supporting-field-at-singular-points).
+  For singularities with semidefinite angle Hessian the earlier
+  [supporting plane test](four_analytic.md) still applies.
+
+The [two verified graphs](four_patch.md) at smaller \(K\) exclude
+full local maxima on specific families of **both signs**. On
+the negative graph, one stationary point is present. It is the
+known asymmetric saddle. Each graph also contains a verified
+merger of a maximum and a minimum on fixed-\(K\) slices, one
+near \(K=0.00076568\) and one near \(0.00609873\). Both graphs
+reach the small-\(K\) Kerr-attached locus. The proof gives local
+uniqueness of these graphs and permits other matches at the
+same \((G_L,K)\).
+
+The [limiting slice derivative](four_search.md#2-three-possible-limiting-derivatives-at-each-fixed-order)
+has modulus greater than \(1/8\) at sufficiently small \(K\) for
+each fixed order \(n\ge2\) on the regular locus with \(dK\ne0\).
+The cutoff is existential. The order-four and order-five numerical
+searches in that note do not establish completeness.
+
+The compact interior at the remaining finite orders still requires
+a separate argument, including singular matches. The high-order
+cutoff for the modified comparison is existential.
+These are written and computer-assisted results outside Lean.
+Replay from the problem directory with SymPy, python-flint 0.6.0
+and a C++20 compiler. The ends driver includes the central offset
+calculation.
+
+~~~sh
+python3 -B research/detached/general/tilt_direct.py
+python3 -B research/detached/general/tilt_zero.py
+python3 -B research/detached/general/tilt_tail.py
+python3 -B research/detached/general/ends.py --jobs 8
+python3 -B research/detached/general/tilt_search.cert.py
+python3 -B research/detached/general/four_patch.py --jobs 12 --link
+python3 -B research/detached/general/four_band.py
+python3 -B research/detached/general/four_search_peak.py
+python3 -B research/detached/general/four_analytic.py
+python3 -B research/detached/general/four_capture.py
+python3 -B research/detached/general/four_capture_slice.py
+python3 -B research/detached/general/four_localize.py
+python3 -B research/detached/general/four_length.py --jobs 16
+python3 -B research/detached/general/four_exhaust.py --jobs 16 --lower
+python3 -B research/detached/general/four_exhaust.py --jobs 16 --order-four
+~~~
+
+### Earlier tests
+
+* [Two-axis test](structural_degree.md) gives an integral with a strictly
+  positive weight that must vanish and a mixed derivative inequality.
+* [Jacobi formula](structural_jacobi.md) computes the Hessian of
+  the return from first variations and gives a cubic sign at
+  maxima. Four numerical stationary points fail the combined test.
+* [Scalar spectral criterion](structural_sturm.md) removes interior
+  poles and gives a finite Legendre matrix test for each noncritical
+  profile. [The degree must grow](structural_sturm.md#8-a-structural-limitation-on-any-fixed-truncation)
+  on some families of increasing order.
+
+The original finite-profile examples below use floating-point
+checks. To replay the algebra and diagnostics with
+SymPy, NumPy and SciPy, run from the problem directory.
+
+~~~sh
+python3 -B research/detached/general/structural_slope.py
+python3 -B research/detached/general/structural_degree.py
+python3 -B research/detached/general/structural_jacobi.py
+python3 -B research/detached/general/structural_sturm.py
+python3 -B research/detached/general/structural_sturm_probe.py
+~~~
+
 ## The single derivative at fixed initial curvature
 
 Choose the left end by \(g_L|W_L|\ge g_R|W_R|\) in unit inward
@@ -20,7 +197,9 @@ coordinates. Vary only \(G'_L\), keeping \(G_L,G''_L\) fixed.
 The [connectivity criterion](equal_switch.md#1-a-single-derivative-sufficient-for-connectivity)
 asks for a nonzero return derivative on every selected non-affine
 match, including both choices at a tie. The predicted sign is
-\(W_R\mathcal D<0\). This remains **open**.
+\(W_R\mathcal D<0\). The [limiting sign proof](scale_upper.md)
+gives this sign uniformly for every sufficiently large order.
+The numerical cutoff and the all-order version remain **open**.
 
 * [Uniform localization](curvature_zero.md) confines every possible
   failure to \(\lvert\log(k_R/k_L)-(n+1)\pi\gamma/\omega\rvert\le C\).
@@ -34,11 +213,13 @@ match, including both choices at a tie. The predicted sign is
   A negative value there would force selected zeros at every
   sufficiently high order at the same level. A zero of the finite
   derivative by itself would not prove detachment.
-* In the \(K\to0,\ n\to\infty\) limit, interval proofs cover
-  [the entire \(g=0\) face](curvature_zero.md#4-the-entire-stable-face-with-vanishing-initial-warp)
-  and [parts of both \(g>0\) faces](curvature_transverse.md#3-coverage).
-  These statements concern the limiting stable caps. The width
-  of their extension to finite orders and positive \(K\) is unknown.
+* The zero-level argument covers
+  [the entire \(g=0\) face](curvature_zero.md#4-the-entire-stable-face-with-vanishing-initial-warp),
+  [the middle of both \(g>0\) faces](curvature_transverse.md#3-coverage)
+  and [positive levels near their four ends](slope_faces.md).
+  These estimates and [the double-end limit](slope_double.md#2-uniformity-as-the-initial-curvature-vanishes)
+  give a full small-\(K\) interval for the half-line test. There is
+  no numerical order cutoff from this result.
 * [Finite-profile comparison](curvature_comparison.md) gives two
   cap estimates and a sufficient three-equation test on the middle
   interval. The integrand itself can be strictly negative on a
@@ -51,49 +232,109 @@ match, including both choices at a tie. The predicted sign is
   The scan cannot establish a uniform sign.
 
 These are written and computer-assisted proofs outside Lean.
-Even an affirmative solution of the limiting inequality would
-still leave the finite orders below the resulting threshold.
+The high-order result leaves finitely many orders to check, with
+no explicit upper bound on those orders.
+
+## Effective order bounds
+
+The [extended interval proof](accelerate_band.md) gives the full
+ordered diagram at \(21/512\le K<32/729\) for
+\(n\ge10^{5\cdot10^{15}}\). The [previous upper argument](effective_band.md)
+supplies the count at the top. The wider interval follows by
+continuation using the new angular calculation.
+
+At \(n\ge43\cdot10^{18}\) the projection is regular throughout
+\(0<K\le7/16384\), with no component count established on that
+interval. For the all-angle threshold the remaining regularity
+search has
+\[
+  7/16384<K<21/512,\quad 1/512<g<1/2,\quad
+  \min(P,D)>1/512,\quad P+D>7/16 .
+\]
+The [single-chart search](accelerate_band.md#4-a-single-chart-for-the-remaining-search)
+uses the [pressure estimate and mask](accelerate_guards.md),
+[small-jet exclusions](accelerate_faces.md) and
+[adaptive sum charts](accelerate_adaptive.md).
+It preserves the [termination proof](effective_search.md).
+The full numerical cutoff is unknown.
 
 ## The limiting half-line inequality
 
-**Open globally.** Write \(g=G(0),\ S=-G_{xx}(0),\
-P=G_x(0)+2g(1-g),\ D=K/(2gP)\), \(K=8m^3(1-m)^2(1-2m)\),
-\(\gamma^2=3m-1,\ 1/3<m<1/2,\ t=g^2P/(2m^3(1-m))\).
-The target is \(X\Phi\ge0\) with \(X=\partial_P+2(1-g)\partial_D\).
-Here stability means convergence of the spatial ODE to \(E_+\).
+**Strictly positive on the entire angular range.** Write
+\(g=G(0),\ S=-G_{xx}(0),\ P=G_x(0)+2g(1-g),\ D=K/(2gP)\),
+\(K=8m^3(1-m)^2(1-2m)\), \(\gamma^2=3m-1,\ 1/3<m<1/2\),
+\(t=g^2P/(2m^3(1-m))\).
+The [full angle proof](scale_upper.md) gives \(X\Phi>0\)
+with \(X=\partial_P+2(1-g)\partial_D\) for every regular stable
+half-line at \(0<K<32/729\). Stability here means convergence
+of the spatial ODE to \(E_+\).
 
-The [two-point theorem](halfline_order.md) makes the weak sign
-equivalent to uniqueness of a regular stable half-line with prescribed
-\(g,S\), allowing \(K\) to vary. It gives a test for failure using
-two finite integrations and no derivative. On 2,310 fixed lines
-the interval solver certified 512 existence brackets and found no
-reversal at the tested slopes. The [existence and uniqueness region](halfline_order.md#5-a-region-of-existence-and-uniqueness)
-uses \(b=g+S/(2(1-g))\). For \(S\ne0\) there is at least one
-solution if \(0<b<g(4-6g)\) and at most one if \(g^2b\ge7/128\).
+The [two-point theorem](halfline_order.md) makes even the weak
+sign equivalent to uniqueness with \(g,S\) prescribed and \(K\)
+free. Strict positivity also rules out all multiple zeros.
+For \(S\ne0\) the [signed table](slope_degree.md) therefore gives
+the actual count, zero or one. At \(S=0\) the only solution is
+constant and requires \(1/3<g<1/2\). The stable graph on each
+nonconstant sign depends analytically on the prescribed pair.
+The [region of solvable pairs](slope_degree.md#4-the-region-of-prescribed-data)
+is contractible and is an open rectangle in suitable coordinates
+on each sign of \(S\) separately.
+The [small-warp](slope_faces.md#3-exact-existence-for-small-prescribed-warp)
+and [small-curvature](slope_double.md) results also give the full
+existence intervals and limiting angular profiles there.
 
-Each row below independently implies the **strict** sign. These
-are written or computer-assisted results outside Lean.
+The first row gives the global result. The others are earlier regional tests. These
+are written or computer-assisted results outside Lean. The low
+angular cutoff here concerns the limiting half-lines. The numerical
+order threshold for finite matches is a separate problem.
 
 | Angular condition | Initial data | Proof |
 |---|---|---|
+| All \(K\) | All regular stable shots | [Four-direction cover](scale_upper.md) |
+| All \(K\) | \(g\ge1/3,\ S>0\) | [Six upper tiles and algebra](slope_upper.md) |
+| All \(K\) | \(g\ge2/5,\ S\ge-g(1-g)\) and seven other regions | [Rational bounds](slope_upper.md#3-extending-the-result-across-the-sign-change) |
+| All \(K\) | \(\lvert S\rvert\le 2\cdot10^{-6}\gamma^4\), or \(\lvert S\rvert\le7.83\cdot10^{-11}\) | [Quadratic curvature transfer](interior_curvature.md) |
+| All \(K\) | \(g\ge10921/32768\) | [Upper warp and angular calculation](below_warp.md) |
+| \(K\le5/128\) | \(g\ge1/4\) | [Upper warp table](below_warp.md) |
+| All \(K\) | \(P\le\max(1/4,g+1/32),\ D\ge1/2\) or \(S\le-7/32\) | [Lower pressure and initial warp gap](band_lower.md) |
+| All \(K\) | \(P\ge1/2,\ D\le35/256\) or \(S+g\ge1/2\) | [Upper pressure](band_pressure.md) |
+| All \(K\) | \(g+P+D\le3/4+g^2/4\) | [Jet sum](band_axis.md) |
+| All \(K\) | \(g\le1/16\) | [Four first variations](finite_angle.md) |
+| All \(K\) | Four strips and 36 smaller rectangles in \(g,P\) | [Finite transport](finite_transport.md) |
+| All \(K\) | \(b/g\notin(1/2,2)\) or \(S\notin(-13/64,17/64)\) | [Prescribed ratios](band_ratio.md) |
+| \(0<K\le7/512\) | All stable shots | [Angular bound](finite_angle.md) |
+| All \(K\) | \(P+D\le1/4\) | [Small sum](contact_interval.md#5-extension-to-the-middle-of-the-warp-range) |
 | All \(K\) | \(-\log t\le\gamma^2/10000\) | [Analytic comparison](halfline_comparison.md) |
-| \(0<\gamma\le121/4096\) | All stable shots | [Upper strip](halfline_comparison.md#5-the-whole-upper-strip) |
+| \(0<\gamma\le81/1024\) | All stable shots | [Extended upper strip](contact_upper.md) |
 | \(0<K\le2934855/67108864\) | \(t\ge13/16\) | [Regular-axis grid](halfline_interval.md#3-regular-axis-interval-coverage) |
 | \(0<K\le675/16384\) | \(t\ge7/16\) | [Same grid, including additional bands](halfline_interval.md#3-regular-axis-interval-coverage) |
 | All \(K\) | \(g^2P\ge7/128\) | [Consequence of the two rectangles](halfline_order.md#5-a-region-of-existence-and-uniqueness) |
-| All \(K\) | \(\min(g+P,g+D,P+D)\le2^{-24}\) | [Three vertex passages](halfline_vertex.md) |
+| All \(K\) | \(\min(g+P,g+D)\le1/128\) | [Three extended vertex regions](contact_interval.md) |
 
 ![Regular-axis tiles and the full upper strip for the positive half-line derivative](halfline_coverage.png)
 
-The [plot](halfline_coverage.py) shows sufficient conditions in
+The [plot](halfline_coverage.py) shows the regular grid and expanded upper strip in
 \((K,t)\), with \(A=2m^3(1-m)\). Its gray area includes parameters
 that may admit no stable shot. The percentages measure only the
 length of the angular interval conditional on the indicated \(t\).
 
-Thus a negative example must lie below the volume thresholds and
-outside the vertex regions. The double-end estimates and limiting
-face results above also apply, with some neighborhood widths still
-unknown. A separate [scalar comparison and numerical search](halfline_search.md)
+The [contact localization](slope_contact.md#7-inside-the-polynomial-band)
+confines every hypothetical nonpositive crossing to a polynomial band.
+[Four variations](finite_angle.md) exclude the required angle at low
+warp, [the middle calculation](scale_angle.md) reaches \(9/32\),
+and the [varying-width incoming cone](scale_reduce.md) enables
+[continuous coverage of the last two tiles in warp](scale_upper.md).
+In particular no simultaneous first and second derivative zero exists.
+
+For direct control of the second fundamental form, the
+[early stable graph](finite_tail.md) and [finite transport](finite_transport.md)
+give bounds on four strips and 36 smaller rectangles. The larger
+[negative](scale_blocks.md) and [positive](scale_shear.md) blocks
+give bounds of 118.700 and 109.837 for every unit tangent on their
+respective graphs. A numerical curvature bound over the entire
+surrounding rectangle has not been proved.
+
+A separate [scalar comparison and numerical search](halfline_search.md)
 found \(X\Phi>0\) numerically in 20,635 retained cases at 82 angular
 levels. It left 357 attempts inconclusive.
 

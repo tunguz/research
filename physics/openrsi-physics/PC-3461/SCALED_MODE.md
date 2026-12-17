@@ -217,7 +217,10 @@ The remaining ones use only the following enclosures for \(m\).
   \(\Delta=G^3L-f(s)\le0\) and, when \(R\le1\),
   \(p+(81/64)\Delta/(G^3L)\le0\). These follow by
   replacing \(f(m)\) by the larger \(f(s)\) in the volume
-  and slope tests.
+  and slope tests. For the full range of \(m\) the slope test
+  follows from the [variable-coefficient pressure proof](research/detached/general/accelerate_guards.md#1-a-pressure-bound-throughout-the-angular-range).
+  The constant-coefficient argument alone needs
+  \(3m-1<(81/64)(17/64)\).
 * If \(\xi<0,\ R<0\), use
   \[
   R+\frac B2 H+\sqrt{r/2}\sqrt{a/r}\left(

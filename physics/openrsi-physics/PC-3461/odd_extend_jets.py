@@ -33,9 +33,9 @@ def phase_gradient(p):
     return t, c
 
 
-def line(n, degree, tilt, *, ratio=False):
+def line(n, degree, tilt, *, ratio=False, with_mean=False):
     # Formal series on a line. Confinement and curvature are separate tests.
-    assert n >= 0 and degree >= 2
+    assert n >= 0 and degree >= 2 and not (ratio and with_mean)
     l = n + 3
     lam = l * (l + 1)
     energy = Q(3 * lam - 8, 3)
@@ -48,6 +48,8 @@ def line(n, degree, tilt, *, ratio=False):
     J = Pl.derivative().derivative().derivative()
     F, U, v, j, Ef, Ev, Ej, B, N, grad, a, V, R = [[ZERO] for _ in range(13)]
     t = [ONE]
+    if with_mean:
+        x, density = [X], [ZERO]
     W = [J]
     k, delta, tau = [[Q(0)] for _ in range(3)]
     inv = [Q(1)]
@@ -114,8 +116,15 @@ def line(n, degree, tilt, *, ratio=False):
             )
             == 0
         )
-        # log(k_R/k_L) = integral of t_X/t on [-1,1].
-        yield 2 * mean(g) if ratio else k[r] / b
+        if with_mean:
+            # The zeroth and first volume moments of E=(exp(bF)-1)/b.
+            primitive = t[r].integral()
+            x.append(primitive - primitive(-1))
+            density.append(Ef[r] + cross(r, t, Ef))
+            yield k[r] / b, mean(density[r]), mean(X * density[r] + cross(r, x, density))
+        else:
+            # log(k_R/k_L) = integral of t_X/t on [-1,1].
+            yield 2 * mean(g) if ratio else k[r] / b
 
 
 def frac(q):

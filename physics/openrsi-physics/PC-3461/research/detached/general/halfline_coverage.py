@@ -21,7 +21,7 @@ def main():
     for n, j in grid:
         bounds[n] = min(j, bounds.get(n, 32))
     assert set(grid) == {(i, j) for i, m in bounds.items() for j in range(m, 32)}
-    strip = angular((1 + Q(11, 64) ** 4) / 3)
+    strip = angular((1 + Q(18, 64) ** 4) / 3)
     ink, light, sea, blue = "#132E44", "#F1F4F5", "#00796B", "#305D9C"
     fig, (full, zoom) = plt.subplots(1, 2, figsize=(11.6, 4.8), width_ratios=(1.55, 1))
     fig.subplots_adjust(top=0.78, left=0.068, right=0.976, bottom=0.22, wspace=0.17)
@@ -92,7 +92,7 @@ def main():
     zoom.set_xticks(range(2, 8), [r"$10^{-%d}$" % i for i in range(2, 8)])
     zoom.set_xlabel(r"Gap to the upper limit  $1-K/K_{\max}$", color=ink, labelpad=8)
     zoom.text(
-        6.27,
+        5.48,
         0.61,
         "All initial\nvolumes",
         color="white",
@@ -102,7 +102,7 @@ def main():
         size=11,
     )
     zoom.text(
-        3.94,
+        2.92,
         0.57,
         "Upper end\non a log scale",
         color=ink,
@@ -111,9 +111,9 @@ def main():
         size=11,
     )
     zoom.annotate(
-        r"$2.857\times10^{-6}$",
+        r"$1.4724\times10^{-4}$",
         xy=(x(strip), 0.25),
-        xytext=(3.91, 0.22),
+        xytext=(2.89, 0.22),
         color=ink,
         ha="center",
         arrowprops=dict(arrowstyle="->", color=ink),
@@ -122,7 +122,7 @@ def main():
     fig.text(
         0.045,
         0.041,
-        "The near-homogeneous estimate is too thin to show. The three small-jet tests need a third coordinate.",
+        "The chart shows the volume and angular bounds. The warp, curvature and jet bounds need a third coordinate.",
         color=ink,
         size=9.5,
     )

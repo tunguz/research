@@ -1,5 +1,37 @@
 # Testing for detached components by varying the angular constant
 
+The [all-order comparison with Kerr](general/structural_slope.md)
+gives a single necessary test. Every detached component contains
+a local maximum of \(K/K_{\rm aff}^{\sqrt2}\), where \(K_{\rm aff}\)
+is computed at the same two slopes. At every fixed order, these
+maxima can occur only on a compact subset of the non-affine
+interior. The [finite-profile tests](general/README.md#an-all-order-test-using-kerr-at-the-same-slopes)
+give first and second derivative conditions there. A [strict
+interior maximum at order four](general/hessian_census.md) passes
+both conditions. [Further strict maxima](general/hessian_vertex.md)
+occur on Kerr-connected components at every sufficiently large
+order. Thus the test alone cannot settle connectivity. The
+[modified comparison](general/README.md#the-modified-comparison)
+eliminates these examples. It has [no maxima near the top](general/tilt_top.md)
+across all orders. The [three limiting curves](general/ends.md)
+now exclude maxima in a common small-\(K\) interval at every order.
+Together the estimates exclude maxima throughout the angular range
+for sufficiently large orders. There is no numerical order cutoff.
+The first unresolved order for connectivity remains four.
+
+At [order four](general/README.md#order-four), every possible maximum
+of the modified comparison has a representative in
+[87,645 boxes of initial data](general/four_exhaust.md#additional-test-for-order-four-maxima).
+Only 837 reach the face \(g=0\). The [length bounds](general/four_length.md)
+give a finite integration time on every positive angular band.
+The [upper strip](general/four_capture.md) excludes stationary points
+on the top \(1/16384\) of the angular range. The [two verified
+families](general/four_patch.md) at smaller angular constants include
+the known saddle and two mergers of fixed-level extrema. It remains
+to exclude maxima in the boxes outside the certified families.
+The [supporting plane criterion](general/four_analytic.md)
+also applies to singular matches at any order.
+
 The [integral response rule](general/README.md) holds near
 [every affine resonance](general/jacobi_sign.md) and fails
 [at order eight](general/reversal.md). The counterexample has
@@ -11,15 +43,25 @@ give a new single-derivative criterion and a modified pair of
 moments, with [two order-four interval checks](general/equal_switch.md).
 
 For the [single derivative at fixed initial curvature](general/README.md#the-single-derivative-at-fixed-initial-curvature),
-a [uniform slope bound](general/curvature_zero.md) now confines
-potential failures to a band of unknown width. One
-[weak inequality on stable half-lines](general/curvature_extremes.md#4-a-single-limiting-inequality-for-uniform-high-order-positivity)
-is equivalent to the criterion at every sufficiently large order.
-The [two-point theorem](general/halfline_order.md) makes the same
-inequality equivalent to uniqueness for fixed \(G(0),G_{xx}(0)\)
-as \(K\) varies. The [explicit positive regions](general/README.md#the-limiting-half-line-inequality)
-leave part of the limiting problem and the full finite-order
-criterion open.
+the [full angle proof](general/scale_upper.md) establishes strict
+positivity on every regular limiting half-line with \(0<K<32/729\).
+The [signed count](general/slope_degree.md) now gives exact
+zero-or-one multiplicities at prescribed \(g=G(0),S=-G_{xx}(0)\),
+with \(K\) free. The [high-order transfer](general/curvature_extremes.md#4-a-single-limiting-inequality-for-uniform-high-order-positivity)
+gives the selected derivative sign at every sufficiently high order
+uniformly in \(K\). The [extended regional bounds](general/accelerate_band.md)
+give the full angular diagram at \(21/512\le K<32/729\) for
+\(n\ge10^{5\cdot10^{15}}\). The separate lower interval
+\(0<K\le7/16384\) has regular projection for \(n\ge43\cdot10^{18}\).
+Its component count and the [intermediate calculation](general/accelerate_band.md#4-a-single-chart-for-the-remaining-search)
+remain open.
+
+The proof excludes the required angle of a
+[curvature witness](general/bend_normal.md) throughout the jet band.
+Separate [negative](general/scale_blocks.md) and [positive](general/scale_shear.md)
+blocks bound the absolute normal curvature for all unit tangents.
+These results are computer-assisted outside Lean. The general
+finite-order question is still open starting at order four.
 
 The exploratory search found **one crossing per order on each of
 7,656 rays** at orders 0–5. All eight grid cells flagged for a

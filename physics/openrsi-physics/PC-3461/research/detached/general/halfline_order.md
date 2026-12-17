@@ -17,13 +17,12 @@ Use \(0<K<32/729,\ 0<g<1,\ P,D>0\). The stable end here is
    half-line, including its value of \(K\).
 3. The ordered test in §2 below never has a strict reversal.
 
-In particular **a pair of distinct regular stable half-lines with
-the same \(G(0),G_{xx}(0)\) would refute the weak sign conjecture**.
-If the conjecture fails there is an open set of such pairs of
-initial values, with at least two distinct slopes over each point
-of that open set. The [finite-time test](#3-finite-witnesses-without-computing-the-limiting-graph)
-uses only the two initial-value solutions. The [last section](#5-a-region-of-existence-and-uniqueness)
-proves uniqueness on an explicit region. Global uniqueness remains open.
+The [continuous angle proof](scale_upper.md) now proves the
+stronger strict sign everywhere. Thus all three statements hold.
+The [signed count](slope_degree.md) gives exact multiplicities.
+The finite tests below and the contact localization in
+[the subsequent reduction](slope_contact.md) are ingredients of
+that argument.
 
 ## 1. A global signed residual and its terminal sign
 

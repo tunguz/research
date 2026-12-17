@@ -32,10 +32,10 @@ In particular there are only finitely many detached components
 in total and only finitely many orders at which extra changes of
 fiber topology could occur. The [uniform passage bound](EFFECTIVE_BAND.md)
 and [interior limit estimate](EFFECTIVE_CORE.md) quantify one part
-of the long-profile argument. [The effective upper strip](BOUNDED_CAP.md)
-now covers every order for \(\sqrt{3m-1}\le\exp(-10^{30})\),
-with \(m\) the upper homogeneous root. The proof gives no effective
-\(N\) over the full angular range.
+of the long-profile argument. [The effective upper interval](research/detached/general/effective_band.md)
+now covers \(7/160\le K<32/729\) at \(n\ge10^{5\cdot10^{15}}\).
+The [all-angle algorithm](research/detached/general/effective_search.md)
+has a termination proof, with the full computation outstanding.
 It does **not** rule out a detached component at a particular lower
 order. [The Lean modules](LEAN_PROJECTION.md) verify the signed
 graph argument of §2 and the compact-band argument of §3, given

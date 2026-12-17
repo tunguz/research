@@ -5,7 +5,10 @@ order, each sign has exactly one connected non-affine component
 with the axes ordered. Both closures meet Kerr. The
 [all-angle proof](FULL_PROJECTION.md) also gives the complete
 angular transition table at these orders. The cutoff in order
-is unknown. The proofs below also give signed connectivity at
+is unknown over the whole interval. The
+[regional cutoff](research/detached/general/effective_band.md)
+\(n\ge10^{5\cdot10^{15}}\) suffices for the entire diagram on
+\(7/160\le K<32/729\). The proofs below also give signed connectivity at
 orders **zero through three** for every positive angular level where
 the sign occurs. Only finitely many detached components are possible
 in total. The first order where one could occur is four.
@@ -30,11 +33,16 @@ The [uniform phase estimate](research/detached/general/phase.md)
 also bounds the phase error independently of order and angular
 constant on the central interval.
 
-For the fixed-curvature derivative, the [limiting inequality](research/detached/general/README.md#the-limiting-half-line-inequality)
-is now equivalent to uniqueness of the stable half-line at fixed
-\(G(0),G_{xx}(0)\) with \(K\) free. The [finite-time test](research/detached/general/halfline_order.md)
-and interval estimates prove this uniqueness on an explicit region.
-Uniform validity over all positive levels and initial data remains open.
+For the fixed-curvature derivative,
+[the continuous angle proof](research/detached/general/scale_upper.md)
+gives strict positivity on all regular limiting half-lines.
+The [signed count](research/detached/general/slope_degree.md)
+is the exact zero-or-one count with \(G(0),G_{xx}(0)\) prescribed
+and \(K\) free. The [transfer theorem](research/detached/general/curvature_extremes.md#4-a-single-limiting-inequality-for-uniform-high-order-positivity)
+gives the selected derivative sign for all sufficiently high orders
+with one nonexplicit cutoff. This gives another proof of eventual
+signed connectivity. The new limiting theorem and interval
+computations are outside Lean.
 
 The [second finite-order search](research/detached/README.md) varies
 the angular constant along rays of fixed \(g,D/(p+D)\). A single
@@ -112,22 +120,29 @@ and [high-order slope argument](OVERLAP_SLOPE.md). The
 attachment test for arbitrary tilt at every positive \(K\), keeping
 \(K\) fixed below resonance. The [axis estimates](EFFECTIVE_AXIS.md)
 bound the error in the squared oval equation near the upper endpoint.
-The [midpoint proof](BOUNDED_CAP.md) and
-[long regime](LONG_CAP.md) now give all the angular fiber
-counts and exclude detachment throughout
-\(0<\sqrt{3m-1}\le\exp(-10^{30})\), where \(m\) is the upper
-homogeneous root. For \(n\ge10^{5\cdot10^{29}}\) the
-[marked disk argument](BOUNDED_CAP.md#7-a-uniform-order-bound-on-a-larger-strip)
-extends the conclusion to \(\sqrt{3m-1}\le\exp(-10^{16})\).
-For the remaining band, the [incoming cut argument](CUT_TRANSVERSALITY.md)
-shows that a failure of regularity would force both the residual
-and its derivative along the axis surface to be exponentially small.
-The [finite vertex proof](FINITE_VERTICES.md) shows that two of
-the three jets at the smaller-slope axis must exceed \(2^{-41}\)
-and fixes the incoming trim at 5. The remaining test can use
-ordinary derivatives in two of those jets on a bounded time
-interval. A uniform numerical lower bound is still missing.
-An order cutoff valid down to zero remains open.
+The [upper endpoint proof](research/detached/general/effective_top.md)
+gives the angular diagram and excludes detachment throughout
+\(0<\sqrt{3m-1}\le\exp(-10^{16})\) at every order, where \(m\)
+is the upper homogeneous root. The
+[finite comparison](research/detached/general/effective_shadow.md)
+controls the errors in transferring a successful cone test once
+\(n(3m-1)\ge10^6(2.1\cdot10^{13}+2100\log\mathcal M)\) with
+\(\mathcal M=10^{220}(3m-1)^{-5}\). The
+[two corridors](research/detached/general/effective_corridor.md)
+and [direct angular calculation](research/detached/general/effective_band.md#2-the-direct-angular-calculation)
+supply these tests through \(K=7/160\). At \(n\ge4\cdot10^{21}\)
+the projection is already regular on
+\(7/160\le K\le.04388928436\). Counting the fibers uses a higher
+order bound to reach an interval of known counts.
+
+For lower angular levels the [vertex exclusion](FINITE_VERTICES.md)
+and [finite raw bounds](research/detached/general/effective_zero.md)
+give a compact search in three charts. The
+[termination proof](research/detached/general/effective_search.md)
+includes the \(K=0\) faces and uses fixed-level transversality.
+The [depth-four trial](research/detached/general/effective_enclosures.md#4-replay-and-limits)
+left 8,990 leaves unresolved. No all-angle numerical cutoff follows
+from this trial.
 
 At order zero the [variance estimate](ZERO_BLOCKS.md) excludes
 detachment whenever \(\operatorname{sd}(G)\le3/98\). In particular

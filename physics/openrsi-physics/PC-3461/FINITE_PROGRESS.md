@@ -9,7 +9,11 @@ fiber and slope-ratio counts on an explicit interval extending
 below resonance.
 
 The [all-angle theorem](FULL_PROJECTION.md) gives signed connectivity
-for sufficiently high orders. Its numerical cutoff remains unknown.
+for sufficiently high orders. Its numerical cutoff remains unknown
+over the full angular range. The
+[regional result](research/detached/general/effective_band.md)
+gives the completed disk and all angular counts on
+\(7/160\le K<32/729\) at \(n\ge10^{5\cdot10^{15}}\).
 The [order-zero proof](ORDER_ZERO_CONNECTIVITY.md) now excludes
 detachment at every positive level and gives the full angular diagram.
 The [order-one proof](research/detached/positive_orders/README.md)
@@ -55,14 +59,14 @@ Set
 Let \(M_n\) denote the supremum of \(K\) over **all** non-affine
 profiles of this order, including any detached components.
 
-Combining the [upper strip](BOUNDED_CAP.md) with the uniform cap
+Combining the [upper strip](research/detached/general/effective_top.md) with the uniform cap
 bound gives the following necessary conditions on every detached
 point of order \(n\), and on every additional angular transition,
 \[
  K<\min\{K_{\rm cut},K_n\exp(-10^{-5}b_n^2)\}.
 \]
 Here \(K_{\rm cut}=8m^3(1-m)^2(1-2m)\) at
-\(m=(1+\exp(-2\cdot10^{30}))/3\). Use the stronger lower bounds
+\(m=(1+\exp(-2\cdot10^{16}))/3\). Use the stronger lower bounds
 in §2 when available. At a C–C limit of detached points of
 one fixed order the [extended radial tests](CC_ORDER_ELEVEN.md)
 require both ratios \(\lambda_i\) strictly between \(511/512\)
@@ -457,12 +461,11 @@ The [axis estimate](EFFECTIVE_AXIS.md) bounds the rescaled height and
 warp uniformly over the entire interval for \(0<\gamma\le10^{-16}\).
 For \(0<\gamma\le10^{-320}\) it gives the squared oval equation at
 both axes up to \(10^{60}\gamma^{1/4}\), with a correction for
-the minimum height. It allows short profiles. For the much smaller range \(0<\gamma\le\exp(-10^{30})\)
-the [long-case estimates](LONG_CAP.md) and
-[bounded-case proof](BOUNDED_CAP.md) supply the derivatives
-and exclude all additional angular critical points and all
-detached profiles, at every order. This gives the full angular
-diagram in that strip. The separate prescribed-slope counts are
+the minimum height. It allows short profiles. For \(0<\gamma\le\exp(-10^{16})\)
+the [updated long and bounded cases](research/detached/general/effective_top.md)
+exclude all additional angular critical points and all detached
+profiles at every order. This gives the full angular diagram in
+that strip. The separate prescribed-slope counts are
 only claimed on their previously certified ranges.
 
 The [warp crossing theorem](WARP_CROSSING.md) gives
@@ -716,17 +719,14 @@ inclusion hypotheses. The construction of the charts,
 interval matrix positivity, derivation of the required analytic
 inputs and global geometric arguments still require external proofs.
 
-The [all-angle theorem](FULL_PROJECTION.md) gives an eventual
-order bound. Its numerical evaluation needs effective estimates
-for the small-\(K\) strip and the compact matching neighborhoods
-up to the [upper strip with a uniform bound](BOUNDED_CAP.md#7-a-uniform-order-bound-on-a-larger-strip).
-For \(n\ge10^{5\cdot10^{29}}\) the remaining numerical estimates
-need only handle \(\gamma>\exp(-10^{16})\).
-The [finite vertex test](FINITE_VERTICES.md) excludes all three
-corners where two axis jets are at most \(2^{-41}\). It reduces
-the [incoming cut estimate](CUT_TRANSVERSALITY.md) to ordinary
-partial derivatives with respect to two nonvanishing jets over a
-bounded interval. The lower bound required in §5 remains unknown. No lower-order detached
+The [finite comparison](research/detached/general/effective_shadow.md)
+and [angular slab](research/detached/general/effective_band.md)
+reduce the remaining numerical cutoff calculation to \(0<K<7/160\).
+The [three-chart search](research/detached/general/effective_search.md)
+computes a sufficient order from its deepest accepted leaves if the
+whole cover is run. Its [numerical trial](research/detached/general/effective_enclosures.md#4-replay-and-limits)
+left 8,990 open leaves. The proof of termination gives no runtime
+bound. No lower-order detached
 component has been found. Excluding all such components
 and counting the lower angular fibers at all exceptional orders
 remain open.

@@ -85,6 +85,7 @@ Integrating \(Q_{xx}=6G-2\) at \(x=.95\) gives
 **Two passes.** In the reference coordinates
 \(\xi=v/r^2-1,\ \kappa=\lambda/r^3\), use equations (2) of
 [the preceding proof](SCALED_MODE.md) with \(w=rx\).
+For the pressure test use the [full-range bound](research/detached/general/accelerate_guards.md#1-a-pressure-bound-throughout-the-angular-range).
 The [first checker](quadratic_mode.cpp) excludes the following
 closed regions subject to the necessary axis tests above.
 

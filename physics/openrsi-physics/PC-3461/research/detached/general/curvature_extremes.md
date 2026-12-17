@@ -267,7 +267,8 @@ eventually, a contradiction.
 
 This proof needs no strictly positive lower bound for \(X\Phi\)
 on A or B. It uses the strict result on the zero-warp face C,
-where \(XK\) tends to zero. The equivalent stable inequality on
-the positive angular interval remains to be proved. Even a
-proof of that inequality would leave the size of the threshold
-and the finite set of lower orders to investigate.
+where \(XK\) tends to zero. The [four-direction proof](scale_upper.md)
+now gives strict positivity throughout the positive angular
+interval. The [finite comparison](effective_band.md) gives
+explicit regional bounds. The all-angle numerical threshold
+and the remaining lower orders still need investigation.
