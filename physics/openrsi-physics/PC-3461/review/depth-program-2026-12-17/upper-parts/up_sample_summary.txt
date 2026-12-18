@@ -1,0 +1,19 @@
+Certified sample of the upper parts (eps_n >= 1e-2).  Every 'certified' row is a CERTIFIED
+existence and local-uniqueness statement for a tile of relative half-width 1e-6 around a
+sampled point of an Experiment 2 fiber; 'order n' means the certified zero count of Y is n+1.
+
+n   levels  points  certified  order=n  plan-fail  K range of certified enclosures      levels with a certified point
+4      24     384        351      349         23  [0.0346207982, 0.0432591728]  24 of 24
+5      23     368        332      329         22  [0.0388770247, 0.0435179585]  23 of 23
+6      21     336        299      299         17  [0.0414092882, 0.0436572656]  21 of 21
+7      21     336        287      287         28  [0.0422331904, 0.0437377180]  21 of 21
+8      21     336        269      269         47  [0.0427479125, 0.0437868502]  21 of 21
+9      21     336        251      251         65  [0.0431255901, 0.0438182454]  21 of 21
+10     21     336        230      230         85  [0.0433613182, 0.0438390772]  21 of 21
+11     19     304        209      209         76  [0.0435560715, 0.0438533439]  19 of 19
+12     19     304        182      181        102  [0.0436363883, 0.0438633837]  19 of 19
+
+Failure reasons other than mesh planning are 'not inside' (Krawczyk inclusion failed at this tile
+size); all but one of them are the exact Kerr vertex points (eL = 0, chart (uL, c)).  Mesh-planning
+failures occur on the deepest, most asymmetric profiles.  Zero-count failures (certified but order
+not decided) are tiles where a zero of Y could not be separated from a step end at bisection depth 22.

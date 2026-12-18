@@ -1,0 +1,24 @@
+# Radial box-size proxy l_r = (dTheta/dr)/|d2Theta/dr2| / R, at samples with Theta > Theta_c + 0.05
+# and depth >= 1e-3 (the bulk, the part a certified computation would cover). Quantiles over all
+# samples of the level, and the number of radial boxes per ray if each box has width l_r/4.
+K=0.0001 gam=0.707 l_r quantiles 1%=0.000418 10%=0.0421 50%=0.223 ; radial boxes per ray: median 59, max 561
+K=0.001 gam=0.703 l_r quantiles 1%=0.0009 10%=0.0524 50%=0.203 ; radial boxes per ray: median 50, max 186
+K=0.005 gam=0.685 l_r quantiles 1%=0.00165 10%=0.0567 50%=0.189 ; radial boxes per ray: median 38, max 116
+K=0.01 gam=0.661 l_r quantiles 1%=0.00237 10%=0.057 50%=0.182 ; radial boxes per ray: median 34, max 191
+K=0.015 gam=0.635 l_r quantiles 1%=0.00267 10%=0.0568 50%=0.17 ; radial boxes per ray: median 33, max 128
+K=0.02 gam=0.605 l_r quantiles 1%=0.00188 10%=0.0559 50%=0.167 ; radial boxes per ray: median 33, max 107
+K=0.025 gam=0.571 l_r quantiles 1%=0.0021 10%=0.0334 50%=0.175 ; radial boxes per ray: median 36, max 159
+K=0.03 gam=0.529 l_r quantiles 1%=0.00318 10%=0.0365 50%=0.176 ; radial boxes per ray: median 35, max 101
+K=0.034 gam=0.486 l_r quantiles 1%=0.00335 10%=0.0415 50%=0.177 ; radial boxes per ray: median 31, max 137
+K=0.037 gam=0.445 l_r quantiles 1%=0.00133 10%=0.0244 50%=0.192 ; radial boxes per ray: median 36, max 148
+K=0.0384 gam=0.421 l_r quantiles 1%=0.00333 10%=0.04 50%=0.192 ; radial boxes per ray: median 29, max 167
+K=0.0384857 gam=0.419 l_r quantiles 1%=0.00345 10%=0.041 50%=0.191 ; radial boxes per ray: median 29, max 155
+K=0.0395 gam=0.399 l_r quantiles 1%=0.00345 10%=0.0494 50%=0.187 ; radial boxes per ray: median 28, max 96
+K=0.041 gam=0.360 l_r quantiles 1%=0.0019 10%=0.038 50%=0.193 ; radial boxes per ray: median 31, max 103
+K=0.0425 gam=0.301 l_r quantiles 1%=0.00137 10%=0.0307 50%=0.193 ; radial boxes per ray: median 35, max 93
+K=0.0433 gam=0.244 l_r quantiles 1%=0.000901 10%=0.0247 50%=0.186 ; radial boxes per ray: median 40, max 90
+K=0.0436 gam=0.205 l_r quantiles 1%=0.00158 10%=0.0373 50%=0.195 ; radial boxes per ray: median 33, max 81
+K=0.04375647983 gam=0.170 l_r quantiles 1%=0.00138 10%=0.0339 50%=0.194 ; radial boxes per ray: median 34, max 83
+K=0.04381156477 gam=0.150 l_r quantiles 1%=0.000791 10%=0.0245 50%=0.194 ; radial boxes per ray: median 40, max 79
+K=0.04387921087 gam=0.100 l_r quantiles 1%=0.000592 10%=0.0222 50%=0.196 ; radial boxes per ray: median 42, max 81
+K=0.0438936107 gam=0.060 l_r quantiles 1%=0.00026 10%=0.018 50%=0.2 ; radial boxes per ray: median 44, max 172

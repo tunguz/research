@@ -1,0 +1,124 @@
+Replays for the sixth review pass, 17 December 2026
+Scratch snapshot of the project taken at 08:08 EST, without the access-controlled task files.
+Python 3.9.6, SymPy 1.14.0, python-flint 0.6.0, Apple Clang 21. Format: command -> exit code, seconds.
+Commands run from the project root unless the script name has no folder, in which case from research/detached/general.
+The --jobs values are mine and differ from the ones quoted in the notes.
+
+Order-four proof drivers:
+research/detached/general/four_exhaust.py --jobs 12 --order-four -> exit 0 in 48s
+research/detached/general/four_exhaust.py --jobs 8 --lower -> exit 0 in 110s
+research/detached/general/four_length.py --jobs 6 -> exit 0 in 25s
+research/detached/general/four_localize.py -> exit 0 in 12s
+research/detached/general/four_capture.py -> exit 0 in 65s
+research/detached/general/four_capture_slice.py -> exit 0 in 34s
+research/detached/general/four_band.py -> exit 0 in 26s
+research/detached/general/four_search_peak.py -> exit 0 in 0s
+research/detached/general/four_analytic.py -> exit 0 in 1s
+research/detached/general/four_patch.py --jobs 4 --link -> exit 0 in 537s
+
+The log of four_exhaust.py --order-four ends with
+  retained 87645 unresolved 0
+  PASS exact integer checks on 87645 leaves in 8212 squares
+  Leaves touching g=0: 837
+  PASS regenerated the recorded order-four cover byte for byte
+
+Other drivers quoted in the new notes (95 commands, one per script and option set):
+accelerate_adaptive.py --jobs 4 -> exit 0 in 299s
+accelerate_band.py --algebra -> exit 0 in 0s
+accelerate_band.py --benchmark --jobs 4 -> exit 0 in 13s
+accelerate_band.py --jobs 4 -> exit 0 in 4116s
+accelerate_search.py -> exit 0 in 1s
+effective_ends.py -> exit 0 in 1s
+effective_transfer.py -> exit 0 in 0s
+finite_vertices.py --replay --jobs 4 -> exit 0 in 87s
+research/detached/general/accelerate_faces.py --algebra -> exit 0 in 1s
+research/detached/general/accelerate_faces.py --jobs 4 -> exit 0 in 611s
+research/detached/general/accelerate_guards.py --replay --jobs 4 -> exit 0 in 127s
+research/detached/general/accelerate_guards.py -> exit 0 in 2s
+research/detached/general/band_axis.py --jobs 4 -> exit 0 in 285s
+research/detached/general/band_contact.py --jobs 4 -> exit 0 in 307s
+research/detached/general/band_lower.py --jobs 3 -> exit 0 in 500s
+research/detached/general/band_lower.py --part algebra -> exit 0 in 0s
+research/detached/general/band_pressure.py --jobs 3 -> exit 0 in 559s
+research/detached/general/band_ratio.py --jobs 4 -> exit 0 in 685s
+research/detached/general/band_width.py --jobs 4 -> exit 0 in 627s
+research/detached/general/below_warp.py --jobs 4 -> exit 0 in 340s
+research/detached/general/below_warp.py --sample -> exit 0 in 6s
+research/detached/general/bend_energy.py -> exit 0 in 1s
+research/detached/general/bend_normal.py -> exit 0 in 0s
+research/detached/general/bend_radial.py -> exit 0 in 3s
+research/detached/general/bend_tail.py -> exit 0 in 0s
+research/detached/general/contact_geometry.py -> exit 0 in 0s
+research/detached/general/contact_germ.py -> exit 0 in 0s
+research/detached/general/contact_interval.py --jobs 2 -> exit 0 in 244s
+research/detached/general/contact_middle.py --jobs 2 -> exit 0 in 395s
+research/detached/general/contact_small.py -> exit 0 in 0s
+research/detached/general/contact_upper.py -> exit 0 in 3s
+research/detached/general/core_graph.py --jobs 4 -> exit 0 in 528s
+research/detached/general/core_pressure.py --jobs 2 -> exit 0 in 917s
+research/detached/general/core_radial.py --jobs 2 -> exit 0 in 456s
+research/detached/general/effective_band.py --jobs 4 -> exit 0 in 397s
+research/detached/general/effective_corridor.py --jobs 5 -> exit 0 in 18s
+research/detached/general/effective_enclosures.py --depth 4 -> exit 2 in 50s
+research/detached/general/effective_enclosures.py -> exit 0 in 0s
+research/detached/general/effective_germ.py -> exit 0 in 0s
+research/detached/general/effective_interior.py -> exit 0 in 0s
+research/detached/general/effective_shadow.py --jobs 4 -> exit 0 in 998s
+research/detached/general/effective_top.py -> exit 0 in 0s
+research/detached/general/effective_zero.py --jets --jobs 4 -> exit 0 in 20s
+research/detached/general/effective_zero.py --jobs 4 -> exit 0 in 23s
+research/detached/general/ends.py --jobs 8 -> exit 0 in 350s
+research/detached/general/ends_bridge.py --jobs 5 -> exit 0 in 242s
+research/detached/general/ends_double.py -> exit 0 in 1s
+research/detached/general/ends_passage.py --jobs 4 -> exit 0 in 91s
+research/detached/general/ends_vertex.py -> exit 0 in 6s
+research/detached/general/finite_angle.py --jobs 4 -> exit 0 in 92s
+research/detached/general/finite_angle.py --quick --jobs 3 -> exit 0 in 9s
+research/detached/general/finite_probe.py --resample --jobs 2 -> exit 0 in 49s
+research/detached/general/finite_probe.py -> exit 0 in 38s
+research/detached/general/finite_tail.py -> exit 0 in 0s
+research/detached/general/finite_tiles.py --jobs 4 -> exit 0 in 4s
+research/detached/general/finite_transport.py --jobs 6 -> exit 0 in 147s
+research/detached/general/four_search.py 4 --mergers -> exit 0 in 3s
+research/detached/general/four_search.py 4 --small -> exit 0 in 18s
+research/detached/general/halfline_interval.py --jobs 6 -> exit 0 in 247s
+research/detached/general/halfline_vertex.py --part entry --jobs 4 -> exit 0 in 173s
+research/detached/general/halfline_vertex_check.py -> exit 0 in 1s
+research/detached/general/hessian_census.cert.py -> exit 0 in 51s
+research/detached/general/hessian_census.py -> exit 0 in 1s
+research/detached/general/hessian_nodal.py -> exit 0 in 1s
+research/detached/general/hessian_symmetry.py -> exit 0 in 16s
+research/detached/general/hessian_tilt.py --example -> exit 0 in 2s
+research/detached/general/hessian_tilt.py -> exit 0 in 1s
+research/detached/general/interior_axis.py --jobs 4 -> exit 0 in 517s
+research/detached/general/interior_corner.py --jobs 3 -> exit 0 in 810s
+research/detached/general/interior_curvature.py -> exit 0 in 22s
+research/detached/general/interior_faces.py --jobs 2 -> exit 0 in 212s
+research/detached/general/interior_geometry.py -> exit 0 in 274s
+research/detached/general/interior_warp.py --jobs 2 -> exit 0 in 1123s
+research/detached/general/scale_angle.py --algebra -> exit 0 in 0s
+research/detached/general/scale_angle.py --jobs 4 -> exit 0 in 704s
+research/detached/general/scale_blocks.py --jobs 4 -> exit 0 in 339s
+research/detached/general/scale_flow_check.py -> exit 0 in 0s
+research/detached/general/scale_shear.py --jobs 4 -> exit 0 in 251s
+research/detached/general/scale_upper.py --all --algebra -> exit 0 in 0s
+research/detached/general/scale_upper.py --all --jobs 4 -> exit 0 in 1026s
+research/detached/general/scale_witness.py --jobs 4 -> exit 0 in 208s
+research/detached/general/slope_comparison.py -> exit 0 in 0s
+research/detached/general/slope_degree.py -> exit 0 in 2s
+research/detached/general/slope_faces.py --jobs 3 -> exit 0 in 35s
+research/detached/general/slope_upper.py --jobs 3 -> exit 0 in 8s
+research/detached/general/structural_jacobi.py -> exit 0 in 3s
+research/detached/general/structural_slope.py -> exit 0 in 3s
+research/detached/general/structural_sturm.py -> exit 0 in 0s
+research/detached/general/structural_sturm_probe.py -> exit 0 in 1s
+research/detached/general/tilt_direct.py -> exit 0 in 14s
+research/detached/general/tilt_offset.py --jobs 4 -> exit 0 in 291s
+research/detached/general/tilt_search.cert.py -> exit 0 in 176s
+research/detached/general/tilt_search.cert.py 4 -> exit 0 in 46s
+research/detached/general/tilt_search.py --survey -> exit 0 in 17s
+research/detached/general/tilt_tail.py -> exit 0 in 0s
+
+94 of 95 finished commands returned 0.
+effective_enclosures.py --depth 4 returns 2 by design: its log ends "INCOMPLETE. No all-angle threshold." with
+8,990 open boxes, the figure given in effective_enclosures.md.

@@ -1,0 +1,162 @@
+## 1. Census solutions (60 per order, random, seed 1)
+order | shots ok | max |I(0) - (n+1)| | max |lambda_n| | max |lambda_n|/(lambda_{n+1} - lambda_n) | lambda_{n-1} < 0 < lambda_{n+1} | K range
+0 | 60/60 | 7.2e-08 | 2.4e-14 | 7.4e-15 | True | 1e-04-0.0260
+1 | 60/60 | 9.0e-07 | 8.3e-14 | 4.3e-14 | True | 1e-04-0.0385
+2 | 60/60 | 1.1e-05 | 4.7e-13 | 3.7e-13 | True | 1e-04-0.0400
+3 | 60/60 | 3.9e-05 | 6.5e-12 | 6.2e-12 | True | 1e-04-0.0427
+4 | 60/60 | 1.6e-04 | 8.2e-12 | 1.0e-11 | True | 1e-04-0.0432
+5 | 60/60 | 5.5e-03 | 1.5e-10 | 2.1e-10 | True | 1e-04-0.0435
+
+## 2-3. Finite-difference eigenvalues and monotonicity of I(lambda)
+K=0.0001 ray 0.1778 rho/R=0.3 I=0.5331 S=3.285 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting 4.78651639   finite differences 4.78651167   diff 4.7e-06
+   n=1  shooting 11.85215405   finite differences 11.85212185   diff 3.2e-05
+   n=2  shooting 20.66875194   finite differences 20.66863949   diff 1.1e-04
+K=0.0001 ray 0.1778 rho/R=0.9 I=1.5330 S=5.321 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -0.37330741   finite differences -0.37330834   diff 9.2e-07
+   n=1  shooting 2.36359590   finite differences 2.36359116   diff 4.7e-06
+   n=2  shooting 5.72461770   finite differences 5.72460101   diff 1.7e-05
+   n=3  shooting 9.80836406   finite differences 9.80832175   diff 4.2e-05
+K=0.0001 ray 0.1778 rho/R=0.999 I=3.5330 S=11.448 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -1.86730255   finite differences -1.86730272   diff 1.7e-07
+   n=1  shooting -0.68238539   finite differences -0.68238596   diff 5.7e-07
+   n=2  shooting -0.35426998   finite differences -0.35427109   diff 1.1e-06
+   n=3  shooting 0.42805339   finite differences 0.42805158   diff 1.8e-06
+   n=4  shooting 1.47742956   finite differences 1.47742592   diff 3.6e-06
+   n=5  shooting 2.58016573   finite differences 2.58015865   diff 7.1e-06
+K=0.0001 ray 3.4939 rho/R=0.3 I=0.5333 S=3.238 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting 5.15828205   finite differences 5.15827709   diff 5.0e-06
+   n=1  shooting 12.39983336   finite differences 12.39979940   diff 3.4e-05
+   n=2  shooting 21.45745872   finite differences 21.45733995   diff 1.2e-04
+K=0.0001 ray 3.4939 rho/R=0.9 I=2.5336 S=6.439 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -3.34138640   finite differences -3.34138750   diff 1.1e-06
+   n=1  shooting -0.14359917   finite differences -0.14360315   diff 4.0e-06
+   n=2  shooting 2.49945978   finite differences 2.49944997   diff 9.8e-06
+   n=3  shooting 5.32304202   finite differences 5.32301996   diff 2.2e-05
+   n=4  shooting 8.59257156   finite differences 8.59252734   diff 4.4e-05
+K=0.0001 ray 3.4939 rho/R=0.999 I=5.5330 S=13.633 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -4.58031685   finite differences -4.58031874   diff 1.9e-06
+   n=1  shooting -2.28613529   finite differences -2.28613559   diff 3.0e-07
+   n=2  shooting -1.09652883   finite differences -1.09652922   diff 3.9e-07
+   n=3  shooting -0.73962748   finite differences -0.73963066   diff 3.2e-06
+   n=4  shooting -0.28561262   finite differences -0.28561526   diff 2.6e-06
+   n=5  shooting 0.66284461   finite differences 0.66284095   diff 3.7e-06
+   n=6  shooting 1.61323612   finite differences 1.61322929   diff 6.8e-06
+   n=7  shooting 2.62350762   finite differences 2.62349648   diff 1.1e-05
+K=0.02 ray 0.1778 rho/R=0.3 I=0.5338 S=4.755 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting 0.57044431   finite differences 0.57044320   diff 1.1e-06
+   n=1  shooting 3.99199286   finite differences 3.99198534   diff 7.5e-06
+   n=2  shooting 8.25331259   finite differences 8.25328633   diff 2.6e-05
+K=0.02 ray 0.1778 rho/R=0.9 I=2.5335 S=7.392 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -1.23158092   finite differences -1.23158107   diff 1.5e-07
+   n=1  shooting -0.16052243   finite differences -0.16052356   diff 1.1e-06
+   n=2  shooting 1.56909446   finite differences 1.56909022   diff 4.2e-06
+   n=3  shooting 3.68010232   finite differences 3.68009122   diff 1.1e-05
+   n=4  shooting 6.16190084   finite differences 6.16187721   diff 2.4e-05
+K=0.02 ray 0.1778 rho/R=0.999 I=5.5335 S=14.943 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -2.19926217   finite differences -2.19926221   diff 3.4e-08
+   n=1  shooting -1.92365835   finite differences -1.92365844   diff 9.1e-08
+   n=2  shooting -1.38767018   finite differences -1.38767043   diff 2.6e-07
+   n=3  shooting -0.98738698   finite differences -0.98738753   diff 5.5e-07
+   n=4  shooting -0.47180373   finite differences -0.47180502   diff 1.3e-06
+   n=5  shooting 0.19719191   finite differences 0.19718943   diff 2.5e-06
+   n=6  shooting 0.97205992   finite differences 0.97205561   diff 4.3e-06
+   n=7  shooting 1.83401193   finite differences 1.83400494   diff 7.0e-06
+K=0.02 ray 3.4939 rho/R=0.3 I=0.5341 S=4.625 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting 0.86287365   finite differences 0.86287243   diff 1.2e-06
+   n=1  shooting 4.45528727   finite differences 4.45527892   diff 8.3e-06
+   n=2  shooting 8.94605939   finite differences 8.94603019   diff 2.9e-05
+K=0.02 ray 3.4939 rho/R=0.9 I=1.5349 S=5.817 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -0.60141163   finite differences -0.60141212   diff 4.9e-07
+   n=1  shooting 1.68075937   finite differences 1.68075601   diff 3.4e-06
+   n=2  shooting 4.53389610   finite differences 4.53388432   diff 1.2e-05
+   n=3  shooting 7.95867616   finite differences 7.95864641   diff 3.0e-05
+K=0.02 ray 3.4939 rho/R=0.999 I=8.5335 S=19.021 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -4.32866486   finite differences -4.32866497   diff 1.1e-07
+   n=1  shooting -3.28832441   finite differences -3.28832501   diff 6.0e-07
+   n=2  shooting -2.28876627   finite differences -2.28876700   diff 7.3e-07
+   n=3  shooting -1.98889090   finite differences -1.98889122   diff 3.2e-07
+   n=4  shooting -1.73559025   finite differences -1.73559098   diff 7.3e-07
+   n=5  shooting -1.26699005   finite differences -1.26699140   diff 1.3e-06
+   n=6  shooting -0.81037862   finite differences -0.81038059   diff 2.0e-06
+   n=7  shooting -0.29010044   finite differences -0.29010350   diff 3.1e-06
+   n=8  shooting 0.29154566   finite differences 0.29154114   diff 4.5e-06
+   n=9  shooting 0.93111742   finite differences 0.93111093   diff 6.5e-06
+   n=10  shooting 1.62669358   finite differences 1.62668455   diff 9.0e-06
+K=0.0425 ray 0.1778 rho/R=0.3 I=3.5345 S=10.513 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -2.50517084   finite differences -2.50517089   diff 4.8e-08
+   n=1  shooting -1.79043508   finite differences -1.79043540   diff 3.2e-07
+   n=2  shooting -0.91649660   finite differences -0.91649772   diff 1.1e-06
+   n=3  shooting 0.13898135   finite differences 0.13897851   diff 2.8e-06
+   n=4  shooting 1.37303928   finite differences 1.37303333   diff 5.9e-06
+   n=5  shooting 2.78437217   finite differences 2.78436115   diff 1.1e-05
+K=0.0425 ray 0.1778 rho/R=0.9 I=6.5344 S=15.756 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -2.88895364   finite differences -2.88895365   diff 9.0e-09
+   n=1  shooting -2.58818025   finite differences -2.58818032   diff 6.4e-08
+   n=2  shooting -2.19020366   finite differences -2.19020388   diff 2.2e-07
+   n=3  shooting -1.72526938   finite differences -1.72526993   diff 5.5e-07
+   n=4  shooting -1.18013767   finite differences -1.18013884   diff 1.2e-06
+   n=5  shooting -0.55291031   finite differences -0.55291249   diff 2.2e-06
+   n=6  shooting 0.15498248   finite differences 0.15497876   diff 3.7e-06
+   n=7  shooting 0.94272254   finite differences 0.94271660   diff 5.9e-06
+   n=8  shooting 1.80975695   finite differences 1.80974793   diff 9.0e-06
+K=0.0425 ray 0.1778 rho/R=0.999 I=15.5344 S=30.924 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -3.04635452   finite differences -3.04635453   diff 4.7e-10
+   n=1  shooting -2.98460690   finite differences -2.98460691   diff 3.4e-09
+   n=2  shooting -2.89412296   finite differences -2.89412297   diff 1.3e-08
+   n=3  shooting -2.77895448   finite differences -2.77895451   diff 3.4e-08
+   n=4  shooting -2.64106585   finite differences -2.64106592   diff 7.4e-08
+   n=5  shooting -2.48207080   finite differences -2.48207094   diff 1.4e-07
+   n=6  shooting -2.29682723   finite differences -2.29682748   diff 2.5e-07
+   n=7  shooting -2.08821976   finite differences -2.08822015   diff 3.9e-07
+   n=8  shooting -1.86565313   finite differences -1.86565372   diff 6.0e-07
+   n=9  shooting -1.62232330   finite differences -1.62232418   diff 8.7e-07
+   n=10  shooting -1.35781424   finite differences -1.35781548   diff 1.2e-06
+   n=11  shooting -1.07215740   finite differences -1.07215910   diff 1.7e-06
+   n=12  shooting -0.76545890   finite differences -0.76546118   diff 2.3e-06
+   n=13  shooting -0.43782870   finite differences -0.43783170   diff 3.0e-06
+   n=14  shooting -0.08934561   finite differences -0.08934949   diff 3.9e-06
+   n=15  shooting 0.27994702   finite differences 0.27994209   diff 4.9e-06
+   n=16  shooting 0.66995380   finite differences 0.66994761   diff 6.2e-06
+   n=17  shooting 1.08062857   finite differences 1.08062090   diff 7.7e-06
+K=0.0425 ray 3.4939 rho/R=0.3 I=3.5345 S=10.321 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -2.47977098   finite differences -2.47977103   diff 5.3e-08
+   n=1  shooting -1.72791683   finite differences -1.72791717   diff 3.5e-07
+   n=2  shooting -0.82597764   finite differences -0.82597884   diff 1.2e-06
+   n=3  shooting 0.26636702   finite differences 0.26636397   diff 3.0e-06
+   n=4  shooting 1.54541573   finite differences 1.54540934   diff 6.4e-06
+   n=5  shooting 3.00897834   finite differences 3.00896648   diff 1.2e-05
+K=0.0425 ray 3.4939 rho/R=0.9 I=6.5350 S=15.068 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -2.90006071   finite differences -2.90006073   diff 1.7e-08
+   n=1  shooting -2.56573795   finite differences -2.56573803   diff 8.8e-08
+   n=2  shooting -2.10121734   finite differences -2.10121760   diff 2.5e-07
+   n=3  shooting -1.63916974   finite differences -1.63917038   diff 6.4e-07
+   n=4  shooting -1.04720695   finite differences -1.04720833   diff 1.4e-06
+   n=5  shooting -0.35786170   finite differences -0.35786429   diff 2.6e-06
+   n=6  shooting 0.41938509   finite differences 0.41938064   diff 4.4e-06
+   n=7  shooting 1.28366267   finite differences 1.28365555   diff 7.1e-06
+   n=8  shooting 2.23461430   finite differences 2.23460349   diff 1.1e-05
+K=0.0425 ray 3.4939 rho/R=0.999 I=20.5344 S=39.799 h=0.0025: I(lambda) increasing on 400 points: True
+   n=0  shooting -3.55036786   finite differences -3.55036788   diff 2.3e-08
+   n=1  shooting -3.24552471   finite differences -3.24552474   diff 3.3e-08
+   n=2  shooting -3.08119994   finite differences -3.08119997   diff 3.0e-08
+   n=3  shooting -3.02668638   finite differences -3.02668641   diff 3.0e-08
+   n=4  shooting -2.95403088   finite differences -2.95403093   diff 4.6e-08
+   n=5  shooting -2.85341871   finite differences -2.85341877   diff 5.9e-08
+   n=6  shooting -2.73389501   finite differences -2.73389510   diff 9.3e-08
+   n=7  shooting -2.64274864   finite differences -2.64274882   diff 1.7e-07
+   n=8  shooting -2.50904389   finite differences -2.50904410   diff 2.1e-07
+   n=9  shooting -2.32681037   finite differences -2.32681074   diff 3.7e-07
+   n=10  shooting -2.17990937   finite differences -2.17990985   diff 4.7e-07
+   n=11  shooting -1.99859352   finite differences -1.99859417   diff 6.4e-07
+   n=12  shooting -1.82006781   finite differences -1.82006866   diff 8.5e-07
+   n=13  shooting -1.62504852   finite differences -1.62504963   diff 1.1e-06
+   n=14  shooting -1.41647414   finite differences -1.41647558   diff 1.4e-06
+   n=15  shooting -1.19510263   finite differences -1.19510445   diff 1.8e-06
+   n=16  shooting -0.96092707   finite differences -0.96092935   diff 2.3e-06
+   n=17  shooting -0.71388969   finite differences -0.71389251   diff 2.8e-06
+   n=18  shooting -0.45370791   finite differences -0.45371136   diff 3.4e-06
+   n=19  shooting -0.18187366   finite differences -0.18187785   diff 4.2e-06
+   n=20  shooting 0.10299294   finite differences 0.10298791   diff 5.0e-06
+   n=21  shooting 0.40110347   finite differences 0.40109748   diff 6.0e-06
+   n=22  shooting 0.71109047   finite differences 0.71108338   diff 7.1e-06

@@ -1,0 +1,56 @@
+Replays for the fifth review pass, 16 December 2026
+Scratch snapshot of the project taken at 08:06 EST, without the access-controlled task files.
+Python 3.9.6, SymPy 1.14.0, python-flint 0.6.0, Apple Clang 21, pinned Lean 4.35.0. Format: command -> exit code, seconds.
+
+Lean, on the scratch copy:
+lean/verify_kerr_throat.py -> exit 0 in 63s
+lean/verify_zero_direct.py -> exit 0 in 71s
+lean/verify_zero_strip.py -> exit 0 in 132s
+lean/verify_zero_cone.py -> exit 0 in 56s
+lean/verify_zero_face.py -> exit 0 in 97s
+
+Lean, from the project folder (uses the authenticated comparison build):
+lean/verify_negative.py --sign -> exit 0, 71 axiom reports, PC3461.affineness_iff_positive on propext, Classical.choice, Quot.sound
+lean/verify_positive_global.py -> exit 0 in 194s, 59 axiom reports, kernel replay of PositiveGlobalResult and PositiveGlobalPeriods, Lean and Nanoda accept the export
+
+Interval proofs, on the scratch copy (project drivers, fresh integration unless marked records-only):
+research/detached/verify_zero.py -> exit 0 in 970s
+research/detached/order_two/connectivity.py --records-only -> exit 0 in 18s
+research/detached/order_three/connectivity.py --records-only -> exit 0 in 10s
+research/detached/positive_orders/verify_one.py --records-only -> exit 0 in 0s
+research/detached/positive_orders/verify_positive.py --records-only -> exit 0 in 0s
+research/detached/positive_orders/verify_negative.py --records-only -> exit 0 in 1s
+adjacent_caps.py -> exit 0 in 5s
+verify_angular_orders.py -> exit 0 in 47s
+angular_orders.py 1/1000000 --order 2 -> exit 0 in 0s
+angular_orders.py 1/200000 --order 3 -> exit 0 in 0s
+research/detached/slope_counts/verify.py -> exit 0 in 39s
+research/detached/slope_counts/integer_check.py -> exit 0 in 45s
+zero_attachment.py -> exit 0 in 0s
+zero_blocks.py -> exit 0 in 1s
+research/detached/verify_zero_faces.py -> exit 0 in 540s
+research/detached/verify_zero_ratio.py -> exit 0 in 1s
+research/detached/verify_zero_strip.py -> exit 0 in 350s
+research/detached/positive_orders/verify_one.py --jobs 8 -> exit 0 in 912s
+research/detached/positive_orders/verify_positive.py --jobs 8 -> exit 0 in 1276s
+research/detached/positive_orders/verify_negative.py --jobs 8 -> exit 0 in 191s
+research/detached/positive_orders/next_verify.py --jobs 8 -> exit 0 in 1089s
+research/detached/positive_orders/verify_sections.py --jobs 8 -> exit 0 in 378s
+research/detached/order_two/connectivity.py --jobs 8 -> exit 0 in 9234s, 1389 PASS lines, last line "PASS order-two covers for 0 < K < K_2 (full replay)"
+
+Order three, fresh integration in pieces. The driver runs a joining step, five stages (reversal, positive,
+negative, middle, next43), the record totals and four closing scripts, and stops at the first one that fails.
+Started as one command it ran into the three-hour limit I had set and was stopped inside the fifth stage, so
+that stage and the closing scripts were run on their own:
+research/detached/order_three/connectivity.py --jobs 8 -> stopped by my limit at 10800s. Joining step and stages one to four complete (37 PASS lines, no failure). Stage five had run for an hour without a failure.
+research/detached/order_three/next43.py --jobs 20 -> exit 0 in 8933s, 105 PASS lines, including "PASS full order-three comparison below 1/1024, both signs"
+five_jacobi.py --order 3 --jobs 4 -> exit 0 in 8s
+three_operators.py -> exit 0 in 0s
+all_attachment.py -> exit 0 in 2s
+three_wide.py -> exit 0 in 64s
+The record totals read saved files only and passed in the records-only run listed above. Every part of the
+order-three driver has therefore passed, but no single run printed its last line,
+"PASS joined order-three angular covers (full replay)".
+
+The first version of this file was committed while orders two and three, four order-one scripts and three
+order-zero scripts were still running. All of them have now finished. No command returned a failure.

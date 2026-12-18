@@ -1,0 +1,51 @@
+Replays of the executing agent's own scripts on a scratch copy of the project (no access-controlled task files).
+Python 3.13, SymPy 1.14.0, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0, python-flint 0.9.0, one BLAS thread. Format: folder|command -> exit code, seconds.
+
+lean|audit_evans.py -> exit 0 in 2s
+research/exterior/kerr_evans|exact.py -> exit 0 in 19s
+research/exterior/kerr_evans|check_lean_horizon.py -> exit 0 in 0s
+research/exterior/kerr_evans|check_lean_junction.py -> exit 0 in 3s
+research/exterior/kerr_evans|check_einstein_velocity.py -> exit 0 in 3s
+research/exterior/kerr_evans|lean_arb.py -> exit 0 in 2s
+research/exterior/kerr_evans|check_lean_trials.py -> exit 1 in 0s
+research/exterior/kerr_evans|lean_boxes.py -> exit 1 in 0s
+research/exterior/kerr_evans|evans.py -> exit 0 in 63s
+research/exterior/kerr_master|derive.py -> exit 0 in 2s
+research/exterior/kerr_master|endpoints.py -> exit 0 in 1s
+research/exterior/kerr_master|transfer.py -> exit 0 in 0s
+research/exterior/kerr_master|shoot.py -> exit 0 in 20s
+research/exterior/kerr_master|crosscheck.py -> exit 0 in 5s
+research/exterior/kerr_variation|certify.py -> exit 0 in 1s
+research/exterior/kerr_variation|tensor_check.py -> exit 0 in 3s
+research/exterior/kerr_admissibility|endpoints.py -> exit 0 in 1s
+research/exterior/kerr_master|taylor.py --order 43 --step .32 --iterations 3 --initial .00282020163615369384 --w 40 --U 24 --bits 192 -> exit 0 in 74s
+research/spectrum/zero_sign|exact.py -> exit 0 in 11s
+research/spectrum/zero_sign|check.py -> exit 0 in 49s
+research/spectrum/zero_sign|independent.py -> exit 0 in 41s
+research/exterior/source_shape|source_check.py -> exit 0 in 2s
+research/exterior/source_shape|fg_check.py -> exit 0 in 2s
+research/exterior/driven|linear_check.py -> exit 0 in 3s
+research/exterior/driven|second.py -> exit 0 in 11s
+research/exterior/driven|tilt.py -> exit 0 in 11s
+research/exterior/deformed|source.py -> exit 0 in 5s
+research/exterior/finite|validate_finite.py -> exit 0 in 10s
+research/exterior/qnm_invariant|verify.py -> exit 0 in 1s
+research/exterior/qnm_axis|verify.py -> exit 0 in 4s
+research/exterior/qnm_energy|check.py -> exit 0 in 0s
+research/exterior/qnm_throat|derive.py -> exit 0 in 1s
+research/exterior/qnm_throat|certify.py -> exit 0 in 2s
+research/exterior/qnm|verify_modes.py -> exit 0 in 8s
+research/exterior/qnm_kerr|verify.py -> exit 0 in 6s
+research/exterior/global_driven|audit.py -> exit 0 in 15s
+research/exterior/outward|outward_checks.py -> exit 0 in 1s
+
+The two failures are a guard comparing two enclosures of 8e-6 that python-flint 0.9.0 builds differently.
+With Python 3.9.6 and python-flint 0.6.0, the versions the notes record:
+research/exterior/kerr_evans|lean_boxes.py -> exit 0 in 71s (output identical to lean/results/evans-boxes.txt)
+research/exterior/kerr_evans|check_lean_trials.py -> exit 0 in 1s
+
+Earlier classification proofs, kernel replay in Lean and Nanoda from the project folder:
+lean/verify_positive.py -> exit 0, 27 axiom reports, 140s
+lean/verify_negative.py -> exit 0, 70 axiom reports, 112s
+lean/verify_lens.py -> exit 0, 89 axiom reports, 140s
+lean/verify_projection.py -> exit 0, 252 axiom reports, 301s (scratch copy)

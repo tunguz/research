@@ -1,0 +1,293 @@
+# End asymptotics, f = 0.60. FLOATING POINT.
+# Near the stable curve: A = (R - r) dTheta/dr / (omega/(pi gamma)), all rays except those grazing A_dbl
+#   (FD error <= 20 %); predicted to lie in [1/lambda, lambda], lambda = sqrt(10 m)/omega (frame 1 ripple,
+#   see rp_deepend); per depth bin eps in [lo, hi): count, 1st and 99th percentile of A.
+# Near the centre: |D - (g.e + r e.H.e)| / (|g.e| + r |e.H.e|) per bin of r/R: median, max.
+K=0.0001 gam=0.707 band [1/lambda, lambda] = [0.6128, 1.6319]
+   eps [1e-01,1e+00) n=   32 A p1=0.2463 p99=1.4394
+   eps [1e-02,1e-01) n=  563 A p1=0.1925 p99=2.1017
+   eps [1e-03,1e-02) n=  708 A p1=0.5903 p99=3.2304
+   eps [1e-04,1e-03) n=  585 A p1=0.7185 p99=1.7935
+   eps [1e-05,1e-04) n=  682 A p1=0.6159 p99=1.5881
+   eps [1e-06,1e-05) n=  577 A p1=0.6726 p99=1.5686
+   eps [1e-07,1e-06) n=  719 A p1=0.6188 p99=1.5275
+   eps [1e-08,1e-07) n=  645 A p1=0.6480 p99=1.5825
+   eps [1e-09,1e-08) n=  669 A p1=0.6151 p99=1.4815
+   eps [1e-10,1e-09) n=  163 A p1=0.6653 p99=1.6402
+   centre rho [1e-04,1e-03) median rel err 6.15e-07, max 9.05e-05
+   centre rho [1e-03,3e-03) median rel err 2.27e-05, max 5.09e-04
+   centre rho [3e-03,1e-02) median rel err 1.74e-04, max 2.18e-03
+   centre rho [1e-02,2e-02) median rel err 1.23e-03, max 8.90e-03
+K=0.001 gam=0.703 band [1/lambda, lambda] = [0.6165, 1.6221]
+   eps [1e-01,1e+00) n=   11 A p1=0.9225 p99=1.3178
+   eps [1e-02,1e-01) n=  356 A p1=0.4124 p99=1.6040
+   eps [1e-03,1e-02) n=  701 A p1=0.6218 p99=2.5322
+   eps [1e-04,1e-03) n=  605 A p1=0.6947 p99=1.4503
+   eps [1e-05,1e-04) n=  694 A p1=0.6191 p99=1.6571
+   eps [1e-06,1e-05) n=  566 A p1=0.7163 p99=1.6319
+   eps [1e-07,1e-06) n=  705 A p1=0.6156 p99=1.4428
+   eps [1e-08,1e-07) n=  620 A p1=0.6638 p99=1.4648
+   eps [1e-09,1e-08) n=  695 A p1=0.6182 p99=1.5218
+   eps [1e-10,1e-09) n=  163 A p1=0.9212 p99=1.6120
+   centre rho [1e-04,1e-03) median rel err 4.97e-07, max 2.55e-04
+   centre rho [1e-03,3e-03) median rel err 1.42e-05, max 9.27e-04
+   centre rho [3e-03,1e-02) median rel err 1.10e-04, max 2.86e-03
+   centre rho [1e-02,2e-02) median rel err 7.60e-04, max 8.08e-03
+K=0.005 gam=0.685 band [1/lambda, lambda] = [0.6333, 1.5790]
+   eps [1e-02,1e-01) n=  190 A p1=0.4784 p99=1.8738
+   eps [1e-03,1e-02) n=  658 A p1=0.5832 p99=2.0404
+   eps [1e-04,1e-03) n=  634 A p1=0.6790 p99=1.6718
+   eps [1e-05,1e-04) n=  703 A p1=0.6371 p99=1.5875
+   eps [1e-06,1e-05) n=  593 A p1=0.6522 p99=1.6171
+   eps [1e-07,1e-06) n=  672 A p1=0.6573 p99=1.3802
+   eps [1e-08,1e-07) n=  623 A p1=0.6400 p99=1.5090
+   eps [1e-09,1e-08) n=  608 A p1=0.6364 p99=1.5635
+   eps [1e-10,1e-09) n=  162 A p1=0.7247 p99=1.0862
+   centre rho [1e-04,1e-03) median rel err 4.71e-07, max 1.32e-04
+   centre rho [1e-03,3e-03) median rel err 8.47e-06, max 7.19e-04
+   centre rho [3e-03,1e-02) median rel err 6.46e-05, max 2.93e-03
+   centre rho [1e-02,2e-02) median rel err 4.75e-04, max 9.44e-03
+K=0.01 gam=0.661 band [1/lambda, lambda] = [0.6555, 1.5256]
+   eps [1e-02,1e-01) n=  118 A p1=0.5790 p99=1.8946
+   eps [1e-03,1e-02) n=  621 A p1=0.6592 p99=1.6387
+   eps [1e-04,1e-03) n=  625 A p1=0.7103 p99=1.6311
+   eps [1e-05,1e-04) n=  690 A p1=0.6623 p99=1.4794
+   eps [1e-06,1e-05) n=  651 A p1=0.6818 p99=1.5098
+   eps [1e-07,1e-06) n=  636 A p1=0.6968 p99=1.4799
+   eps [1e-08,1e-07) n=  692 A p1=0.6574 p99=1.4081
+   eps [1e-09,1e-08) n=  639 A p1=0.6639 p99=1.4987
+   eps [1e-10,1e-09) n=  163 A p1=0.9241 p99=1.3507
+   centre rho [1e-04,1e-03) median rel err 3.42e-07, max 2.93e-04
+   centre rho [1e-03,3e-03) median rel err 5.88e-06, max 1.18e-03
+   centre rho [3e-03,1e-02) median rel err 4.62e-05, max 3.80e-03
+   centre rho [1e-02,2e-02) median rel err 3.18e-04, max 1.08e-02
+K=0.015 gam=0.635 band [1/lambda, lambda] = [0.6793, 1.4721]
+   eps [1e-02,1e-01) n=   85 A p1=0.7578 p99=1.7378
+   eps [1e-03,1e-02) n=  606 A p1=0.7096 p99=1.3308
+   eps [1e-04,1e-03) n=  621 A p1=0.7419 p99=1.5252
+   eps [1e-05,1e-04) n=  656 A p1=0.6868 p99=1.4375
+   eps [1e-06,1e-05) n=  691 A p1=0.6996 p99=1.2665
+   eps [1e-07,1e-06) n=  619 A p1=0.7267 p99=1.4379
+   eps [1e-08,1e-07) n=  642 A p1=0.6810 p99=1.4490
+   eps [1e-09,1e-08) n=  700 A p1=0.6935 p99=1.2426
+   eps [1e-10,1e-09) n=  163 A p1=0.8270 p99=1.2543
+   centre rho [1e-04,1e-03) median rel err 2.48e-07, max 1.68e-04
+   centre rho [1e-03,3e-03) median rel err 4.91e-06, max 8.82e-04
+   centre rho [3e-03,1e-02) median rel err 3.75e-05, max 3.47e-03
+   centre rho [1e-02,2e-02) median rel err 2.62e-04, max 1.15e-02
+K=0.02 gam=0.605 band [1/lambda, lambda] = [0.7053, 1.4178]
+   eps [1e-02,1e-01) n=   61 A p1=0.8951 p99=1.5176
+   eps [1e-03,1e-02) n=  595 A p1=0.7437 p99=1.2136
+   eps [1e-04,1e-03) n=  664 A p1=0.7160 p99=1.4327
+   eps [1e-05,1e-04) n=  623 A p1=0.7393 p99=1.4011
+   eps [1e-06,1e-05) n=  648 A p1=0.7484 p99=1.3294
+   eps [1e-07,1e-06) n=  663 A p1=0.7079 p99=1.3795
+   eps [1e-08,1e-07) n=  626 A p1=0.7355 p99=1.3923
+   eps [1e-09,1e-08) n=  621 A p1=0.7454 p99=1.3999
+   eps [1e-10,1e-09) n=  162 A p1=0.7613 p99=1.1685
+   centre rho [1e-04,1e-03) median rel err 4.39e-07, max 2.91e-04
+   centre rho [1e-03,3e-03) median rel err 1.69e-05, max 1.29e-03
+   centre rho [3e-03,1e-02) median rel err 1.24e-04, max 4.47e-03
+   centre rho [1e-02,2e-02) median rel err 7.83e-04, max 1.32e-02
+K=0.025 gam=0.571 band [1/lambda, lambda] = [0.7345, 1.3615]
+   eps [1e-02,1e-01) n=   47 A p1=0.7705 p99=1.1911
+   eps [1e-03,1e-02) n=  560 A p1=0.7994 p99=1.2749
+   eps [1e-04,1e-03) n=  655 A p1=0.7444 p99=1.3361
+   eps [1e-05,1e-04) n=  647 A p1=0.7766 p99=1.3288
+   eps [1e-06,1e-05) n=  643 A p1=0.7630 p99=1.3384
+   eps [1e-07,1e-06) n=  657 A p1=0.7389 p99=1.3408
+   eps [1e-08,1e-07) n=  666 A p1=0.7590 p99=1.2436
+   eps [1e-09,1e-08) n=  653 A p1=0.7360 p99=1.3382
+   eps [1e-10,1e-09) n=  163 A p1=0.9532 p99=1.3567
+   centre rho [1e-04,1e-03) median rel err 2.94e-06, max 6.28e-04
+   centre rho [1e-03,3e-03) median rel err 7.11e-05, max 1.89e-03
+   centre rho [3e-03,1e-02) median rel err 4.49e-04, max 5.37e-03
+   centre rho [1e-02,2e-02) median rel err 2.19e-03, max 1.46e-02
+K=0.03 gam=0.529 band [1/lambda, lambda] = [0.7683, 1.3015]
+   eps [1e-02,1e-01) n=   35 A p1=0.8046 p99=0.9891
+   eps [1e-03,1e-02) n=  513 A p1=0.8699 p99=1.1976
+   eps [1e-04,1e-03) n=  664 A p1=0.7794 p99=1.2789
+   eps [1e-05,1e-04) n=  659 A p1=0.8052 p99=1.2398
+   eps [1e-06,1e-05) n=  644 A p1=0.7734 p99=1.2855
+   eps [1e-07,1e-06) n=  673 A p1=0.7966 p99=1.1729
+   eps [1e-08,1e-07) n=  661 A p1=0.7702 p99=1.2844
+   eps [1e-09,1e-08) n=  628 A p1=0.8036 p99=1.2827
+   eps [1e-10,1e-09) n=  163 A p1=0.7912 p99=1.1272
+   centre rho [1e-04,1e-03) median rel err 4.57e-06, max 5.07e-04
+   centre rho [1e-03,3e-03) median rel err 1.03e-04, max 1.79e-03
+   centre rho [3e-03,1e-02) median rel err 5.75e-04, max 5.46e-03
+   centre rho [1e-02,2e-02) median rel err 2.58e-03, max 1.53e-02
+K=0.034 gam=0.486 band [1/lambda, lambda] = [0.8008, 1.2487]
+   eps [1e-02,1e-01) n=   20 A p1=0.9658 p99=1.0992
+   eps [1e-03,1e-02) n=  518 A p1=0.8102 p99=1.1003
+   eps [1e-04,1e-03) n=  642 A p1=0.8486 p99=1.2256
+   eps [1e-05,1e-04) n=  668 A p1=0.8079 p99=1.2160
+   eps [1e-06,1e-05) n=  635 A p1=0.8395 p99=1.2369
+   eps [1e-07,1e-06) n=  664 A p1=0.8030 p99=1.2290
+   eps [1e-08,1e-07) n=  641 A p1=0.8324 p99=1.2337
+   eps [1e-09,1e-08) n=  658 A p1=0.8025 p99=1.2318
+   eps [1e-10,1e-09) n=  163 A p1=0.8061 p99=1.1095
+   centre rho [1e-04,1e-03) median rel err 4.80e-06, max 4.62e-04
+   centre rho [1e-03,3e-03) median rel err 1.17e-04, max 1.73e-03
+   centre rho [3e-03,1e-02) median rel err 6.26e-04, max 5.32e-03
+   centre rho [1e-02,2e-02) median rel err 2.76e-03, max 1.51e-02
+K=0.037 gam=0.445 band [1/lambda, lambda] = [0.8307, 1.2039]
+   eps [1e-02,1e-01) n=   15 A p1=0.9584 p99=1.0189
+   eps [1e-03,1e-02) n=  476 A p1=0.8358 p99=1.1903
+   eps [1e-04,1e-03) n=  662 A p1=0.8761 p99=1.1288
+   eps [1e-05,1e-04) n=  645 A p1=0.8376 p99=1.1940
+   eps [1e-06,1e-05) n=  648 A p1=0.8580 p99=1.1836
+   eps [1e-07,1e-06) n=  664 A p1=0.8336 p99=1.1894
+   eps [1e-08,1e-07) n=  643 A p1=0.8572 p99=1.1831
+   eps [1e-09,1e-08) n=  657 A p1=0.8323 p99=1.1953
+   eps [1e-10,1e-09) n=  163 A p1=0.8651 p99=1.0897
+   centre rho [1e-04,1e-03) median rel err 4.15e-06, max 7.99e-04
+   centre rho [1e-03,3e-03) median rel err 6.88e-05, max 1.66e-03
+   centre rho [3e-03,1e-02) median rel err 4.83e-04, max 4.85e-03
+   centre rho [1e-02,2e-02) median rel err 2.66e-03, max 1.34e-02
+K=0.0384 gam=0.421 band [1/lambda, lambda] = [0.8472, 1.1804]
+   eps [1e-02,1e-01) n=   11 A p1=0.9562 p99=1.0081
+   eps [1e-03,1e-02) n=  463 A p1=0.8529 p99=1.1701
+   eps [1e-04,1e-03) n=  651 A p1=0.8843 p99=1.1398
+   eps [1e-05,1e-04) n=  661 A p1=0.8531 p99=1.1701
+   eps [1e-06,1e-05) n=  661 A p1=0.8509 p99=1.1562
+   eps [1e-07,1e-06) n=  649 A p1=0.8733 p99=1.1707
+   eps [1e-08,1e-07) n=  637 A p1=0.8490 p99=1.1703
+   eps [1e-09,1e-08) n=  652 A p1=0.8648 p99=1.1603
+   eps [1e-10,1e-09) n=  163 A p1=0.8490 p99=1.1069
+   centre rho [1e-04,1e-03) median rel err 2.29e-06, max 4.94e-04
+   centre rho [1e-03,3e-03) median rel err 3.83e-05, max 7.32e-04
+   centre rho [3e-03,1e-02) median rel err 2.99e-04, max 3.26e-03
+   centre rho [1e-02,2e-02) median rel err 1.87e-03, max 1.12e-02
+K=0.0384857 gam=0.419 band [1/lambda, lambda] = [0.8483, 1.1789]
+   eps [1e-02,1e-01) n=   11 A p1=0.9576 p99=1.0107
+   eps [1e-03,1e-02) n=  462 A p1=0.8539 p99=1.1674
+   eps [1e-04,1e-03) n=  652 A p1=0.8847 p99=1.1376
+   eps [1e-05,1e-04) n=  657 A p1=0.8538 p99=1.1680
+   eps [1e-06,1e-05) n=  661 A p1=0.8518 p99=1.1542
+   eps [1e-07,1e-06) n=  652 A p1=0.8693 p99=1.1661
+   eps [1e-08,1e-07) n=  637 A p1=0.8502 p99=1.1699
+   eps [1e-09,1e-08) n=  651 A p1=0.8747 p99=1.1613
+   eps [1e-10,1e-09) n=  163 A p1=0.8487 p99=1.0590
+   centre rho [1e-04,1e-03) median rel err 2.20e-06, max 1.93e-03
+   centre rho [1e-03,3e-03) median rel err 3.68e-05, max 8.27e-04
+   centre rho [3e-03,1e-02) median rel err 2.89e-04, max 3.21e-03
+   centre rho [1e-02,2e-02) median rel err 1.82e-03, max 1.12e-02
+K=0.0395 gam=0.399 band [1/lambda, lambda] = [0.8620, 1.1601]
+   eps [1e-02,1e-01) n=    7 A p1=1.0047 p99=1.0233
+   eps [1e-03,1e-02) n=  453 A p1=0.8730 p99=1.1533
+   eps [1e-04,1e-03) n=  658 A p1=0.8667 p99=1.1107
+   eps [1e-05,1e-04) n=  646 A p1=0.8839 p99=1.1490
+   eps [1e-06,1e-05) n=  637 A p1=0.8662 p99=1.1471
+   eps [1e-07,1e-06) n=  647 A p1=0.8919 p99=1.1405
+   eps [1e-08,1e-07) n=  656 A p1=0.8639 p99=1.1474
+   eps [1e-09,1e-08) n=  647 A p1=0.8634 p99=1.1533
+   eps [1e-10,1e-09) n=  162 A p1=0.8942 p99=1.1453
+   centre rho [1e-04,1e-03) median rel err 1.03e-06, max 1.12e-03
+   centre rho [1e-03,3e-03) median rel err 1.96e-05, max 8.74e-04
+   centre rho [3e-03,1e-02) median rel err 1.58e-04, max 3.02e-03
+   centre rho [1e-02,2e-02) median rel err 1.09e-03, max 1.09e-02
+K=0.041 gam=0.360 band [1/lambda, lambda] = [0.8861, 1.1286]
+   eps [1e-03,1e-02) n=  424 A p1=0.8867 p99=1.1264
+   eps [1e-04,1e-03) n=  655 A p1=0.8866 p99=1.1204
+   eps [1e-05,1e-04) n=  659 A p1=0.8898 p99=1.0997
+   eps [1e-06,1e-05) n=  646 A p1=0.9167 p99=1.1165
+   eps [1e-07,1e-06) n=  653 A p1=0.8885 p99=1.1234
+   eps [1e-08,1e-07) n=  650 A p1=0.8877 p99=1.1199
+   eps [1e-09,1e-08) n=  645 A p1=0.9093 p99=1.1211
+   eps [1e-10,1e-09) n=  163 A p1=0.8864 p99=1.0075
+   centre rho [1e-04,1e-03) median rel err 3.95e-06, max 3.34e-04
+   centre rho [1e-03,3e-03) median rel err 7.13e-05, max 1.09e-03
+   centre rho [3e-03,1e-02) median rel err 4.96e-04, max 4.24e-03
+   centre rho [1e-02,2e-02) median rel err 2.79e-03, max 1.34e-02
+K=0.0425 gam=0.301 band [1/lambda, lambda] = [0.9190, 1.0882]
+   eps [1e-03,1e-02) n=  378 A p1=0.9003 p99=1.0621
+   eps [1e-04,1e-03) n=  658 A p1=0.9194 p99=1.0787
+   eps [1e-05,1e-04) n=  648 A p1=0.9320 p99=1.0797
+   eps [1e-06,1e-05) n=  656 A p1=0.9225 p99=1.0835
+   eps [1e-07,1e-06) n=  652 A p1=0.9216 p99=1.0806
+   eps [1e-08,1e-07) n=  652 A p1=0.9205 p99=1.0825
+   eps [1e-09,1e-08) n=  646 A p1=0.9202 p99=1.0840
+   eps [1e-10,1e-09) n=  163 A p1=0.9299 p99=1.0234
+   centre rho [1e-04,1e-03) median rel err 3.49e-05, max 3.24e-04
+   centre rho [1e-03,3e-03) median rel err 2.80e-04, max 1.16e-03
+   centre rho [3e-03,1e-02) median rel err 1.27e-03, max 4.33e-03
+   centre rho [1e-02,2e-02) median rel err 4.47e-03, max 1.39e-02
+K=0.0433 gam=0.244 band [1/lambda, lambda] = [0.9460, 1.0571]
+   eps [1e-03,1e-02) n=  327 A p1=0.9261 p99=1.0477
+   eps [1e-04,1e-03) n=  650 A p1=0.9329 p99=1.0481
+   eps [1e-05,1e-04) n=  649 A p1=0.9460 p99=1.0518
+   eps [1e-06,1e-05) n=  650 A p1=0.9472 p99=1.0533
+   eps [1e-07,1e-06) n=  650 A p1=0.9477 p99=1.0522
+   eps [1e-08,1e-07) n=  646 A p1=0.9477 p99=1.0522
+   eps [1e-09,1e-08) n=  646 A p1=0.9474 p99=1.0550
+   eps [1e-10,1e-09) n=  162 A p1=0.9618 p99=1.0451
+   centre rho [1e-04,1e-03) median rel err 2.81e-05, max 8.52e-04
+   centre rho [1e-03,3e-03) median rel err 3.52e-04, max 2.08e-03
+   centre rho [3e-03,1e-02) median rel err 1.35e-03, max 5.79e-03
+   centre rho [1e-02,2e-02) median rel err 4.31e-03, max 1.60e-02
+K=0.0436 gam=0.205 band [1/lambda, lambda] = [0.9615, 1.0401]
+   eps [1e-03,1e-02) n=  287 A p1=0.9382 p99=1.0314
+   eps [1e-04,1e-03) n=  654 A p1=0.9466 p99=1.0322
+   eps [1e-05,1e-04) n=  652 A p1=0.9606 p99=1.0357
+   eps [1e-06,1e-05) n=  652 A p1=0.9632 p99=1.0375
+   eps [1e-07,1e-06) n=  652 A p1=0.9631 p99=1.0366
+   eps [1e-08,1e-07) n=  652 A p1=0.9630 p99=1.0364
+   eps [1e-09,1e-08) n=  653 A p1=0.9625 p99=1.0379
+   eps [1e-10,1e-09) n=  163 A p1=0.9724 p99=1.0392
+   centre rho [1e-04,1e-03) median rel err 6.42e-06, max 5.54e-04
+   centre rho [1e-03,3e-03) median rel err 1.09e-04, max 1.89e-03
+   centre rho [3e-03,1e-02) median rel err 6.67e-04, max 5.69e-03
+   centre rho [1e-02,2e-02) median rel err 3.08e-03, max 1.60e-02
+K=0.04375647983 gam=0.170 band [1/lambda, lambda] = [0.9733, 1.0274]
+   eps [1e-03,1e-02) n=  259 A p1=0.9434 p99=1.0166
+   eps [1e-04,1e-03) n=  647 A p1=0.9500 p99=1.0218
+   eps [1e-05,1e-04) n=  650 A p1=0.9709 p99=1.0253
+   eps [1e-06,1e-05) n=  648 A p1=0.9752 p99=1.0245
+   eps [1e-07,1e-06) n=  649 A p1=0.9743 p99=1.0258
+   eps [1e-08,1e-07) n=  648 A p1=0.9740 p99=1.0253
+   eps [1e-09,1e-08) n=  648 A p1=0.9744 p99=1.0262
+   eps [1e-10,1e-09) n=  162 A p1=0.9775 p99=1.0207
+   centre rho [1e-04,1e-03) median rel err 9.75e-06, max 1.51e-03
+   centre rho [1e-03,3e-03) median rel err 1.18e-04, max 1.96e-03
+   centre rho [3e-03,1e-02) median rel err 6.78e-04, max 5.84e-03
+   centre rho [1e-02,2e-02) median rel err 3.07e-03, max 1.63e-02
+K=0.04381156477 gam=0.150 band [1/lambda, lambda] = [0.9792, 1.0213]
+   eps [1e-03,1e-02) n=  241 A p1=0.9551 p99=1.0113
+   eps [1e-04,1e-03) n=  649 A p1=0.9549 p99=1.0158
+   eps [1e-05,1e-04) n=  652 A p1=0.9776 p99=1.0198
+   eps [1e-06,1e-05) n=  652 A p1=0.9798 p99=1.0198
+   eps [1e-07,1e-06) n=  652 A p1=0.9805 p99=1.0196
+   eps [1e-08,1e-07) n=  652 A p1=0.9798 p99=1.0204
+   eps [1e-09,1e-08) n=  652 A p1=0.9797 p99=1.0202
+   eps [1e-10,1e-09) n=  163 A p1=0.9911 p99=1.0171
+   centre rho [1e-04,1e-03) median rel err 4.68e-05, max 4.35e-03
+   centre rho [1e-03,3e-03) median rel err 3.08e-04, max 2.10e-03
+   centre rho [3e-03,1e-02) median rel err 1.25e-03, max 6.02e-03
+   centre rho [1e-02,2e-02) median rel err 4.09e-03, max 1.65e-02
+K=0.04387921087 gam=0.100 band [1/lambda, lambda] = [0.9907, 1.0094]
+   eps [1e-03,1e-02) n=  195 A p1=0.9607 p99=1.0004
+   eps [1e-04,1e-03) n=  640 A p1=0.9594 p99=1.0062
+   eps [1e-05,1e-04) n=  650 A p1=0.9864 p99=1.0079
+   eps [1e-06,1e-05) n=  648 A p1=0.9906 p99=1.0087
+   eps [1e-07,1e-06) n=  648 A p1=0.9911 p99=1.0090
+   eps [1e-08,1e-07) n=  648 A p1=0.9911 p99=1.0088
+   eps [1e-09,1e-08) n=  648 A p1=0.9891 p99=1.0110
+   eps [1e-10,1e-09) n=  162 A p1=0.9860 p99=1.0203
+   centre rho [1e-04,1e-03) median rel err 2.11e-04, max 3.50e-02
+   centre rho [1e-03,3e-03) median rel err 3.85e-04, max 2.15e-03
+   centre rho [3e-03,1e-02) median rel err 1.39e-03, max 6.08e-03
+   centre rho [1e-02,2e-02) median rel err 4.26e-03, max 1.66e-02
+K=0.0438936107 gam=0.060 band [1/lambda, lambda] = [0.9966, 1.0034]
+   eps [1e-03,1e-02) n=  151 A p1=0.9696 p99=0.9951
+   eps [1e-04,1e-03) n=  634 A p1=0.9621 p99=1.0002
+   eps [1e-05,1e-04) n=  655 A p1=0.9885 p99=1.0021
+   eps [1e-06,1e-05) n=  653 A p1=0.9960 p99=1.0031
+   eps [1e-07,1e-06) n=  652 A p1=0.9967 p99=1.0032
+   eps [1e-08,1e-07) n=  652 A p1=0.9957 p99=1.0049
+   eps [1e-09,1e-08) n=  652 A p1=0.9649 p99=1.0388
+   eps [1e-10,1e-09) n=  163 A p1=0.8969 p99=1.0747
+   centre rho [1e-04,1e-03) median rel err 2.02e-03, max 3.34e-01
+   centre rho [1e-03,3e-03) median rel err 4.40e-04, max 2.81e-03
+   centre rho [3e-03,1e-02) median rel err 1.49e-03, max 6.15e-03
+   centre rho [1e-02,2e-02) median rel err 4.44e-03, max 1.67e-02

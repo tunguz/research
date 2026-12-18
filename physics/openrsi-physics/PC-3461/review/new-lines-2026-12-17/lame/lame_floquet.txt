@@ -1,0 +1,49 @@
+# FLOATING POINT (arb Weierstrass functions at 120 bits used as floating values; ODE by scipy DOP853 rtol 1e-12), produced by lame_floquet.py
+F1 d0 = -0.50: g2 - 1/12 = 0.0e+00, g3 - d0(d0^2-3)/432 = 0.0e+00
+F1   |12 wp(r + w2) - q_Jacobi| <= 1.7e-36, |-12 (zeta(r + w2) - zeta(w2)) - J_Jacobi| <= 4.4e-16 (9 points)
+F2 d0 = -0.50: band edges E0..E6 = -1.048877 -0.964725 -0.503982 -0.000000 0.085352 1.214725 1.217507
+F2   Delta at the edges = +2.000000000 -2.000000000 -2.000000000 +2.000000000 +2.000000000 -2.000000000 -2.000000000
+F2   E = 0 is edge E3 (lower edge of gap 2: (E3, E4) = (-0.000000, 0.085352)); gap widths: 4.607e-01 8.535e-02 2.783e-03
+F2   dDelta/dE(0): ODE FD 1.038897178, formula (16/5)(4-d0^2)R0'^2 = 1.038897177
+F2   scan of 3000 E-values in [E0-0.5, E6+25]: points with |Delta| > 2 outside the predicted gaps: 0; max |Delta| above E6: 1.999999887 (closed gaps touch 2)
+F3 d0 = -0.50, E = -1.0068: wp(a_j) = 0.14715+0j, 0.077248+0j, -0.023038+0j; signs (1, -1, 1) solve the equation (rel. err of propagated (psi, psi') 8.1e-13; other sign classes 1.2e+00); multiplier closed form -0.1485520929+0.9889045837j, nearest ODE multiplier differs by 6.3e-13; Delta ODE -0.2971041857
+F3 d0 = -0.50, E = -0.7344: wp(a_j) = -0.094045+0j, 0.12046+0.041161j, 0.12046-0.041161j; signs (1, 1, 1) solve the equation (rel. err of propagated (psi, psi') 2.3e-13; other sign classes 4.8e-01); multiplier closed form -4.245997623+4.877597643e-35j, nearest ODE multiplier differs by 5.6e-13; Delta ODE -4.4815135342
+F3 d0 = -0.50, E = +0.0427: wp(a_j) = 0.16074+0j, -0.11184+0j, -0.057435+0j; signs (1, -1, 1) solve the equation (rel. err of propagated (psi, psi') 1.2e-13; other sign classes 1.4e-01); multiplier closed form 1.158053247+0j, nearest ODE multiplier differs by 1.5e-13; Delta ODE 2.0215713992
+F3 d0 = -0.50, E = +4.2175: wp(a_j) = -0.77381+0j, -0.034847+0.63115j, -0.034847-0.63115j; signs (1, 1, -1) solve the equation (rel. err of propagated (psi, psi') 1.2e-12; other sign classes 1.0e+00); multiplier closed form -0.4527091177+0.8916582612j, nearest ODE multiplier differs by 1.2e-12; Delta ODE -0.9054182355
+F3 d0 = -0.50, E = -1.7489: wp(a_j) = 0.30886+0j, 0.020458+0.21834j, 0.020458-0.21834j; signs (1, 1, 1) solve the equation (rel. err of propagated (psi, psi') 3.3e-13; other sign classes 2.0e+01); multiplier closed form 290.3826333-8.738384511e-34j, nearest ODE multiplier differs by 4.7e-11; Delta ODE 290.3860769902
+F4 d0 = -0.50, E = -1.7489 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -0.9999999999 -0.9999999992
+F4 d0 = -0.50, E = -0.7344 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000
+F4 d0 = -0.50, E = +0.0427 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000
+F4 d0 = -0.50, E = +1.2161 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: 0.9999999999 1.0000000000 0.9999999999 1.0000000001 1.0000000000 1.0000000001 0.9999999999
+F1 d0 = 0.30: g2 - 1/12 = 0.0e+00, g3 - d0(d0^2-3)/432 = 0.0e+00
+F1   |12 wp(r + w2) - q_Jacobi| <= 2.6e-36, |-12 (zeta(r + w2) - zeta(w2)) - J_Jacobi| <= 9.0e-36 (9 points)
+F2 d0 = 0.30: band edges E0..E6 = -1.190416 -1.182926 -0.153108 -0.000000 0.409189 1.032926 1.084335
+F2   Delta at the edges = +2.000000000 -2.000000000 -2.000000000 +2.000000000 +2.000000000 -2.000000000 -2.000000000
+F2   E = 0 is edge E3 (lower edge of gap 2: (E3, E4) = (-0.000000, 0.409189)); gap widths: 1.030e+00 4.092e-01 5.141e-02
+F2   dDelta/dE(0): ODE FD 16.049101721, formula (16/5)(4-d0^2)R0'^2 = 16.049101717
+F2   scan of 3000 E-values in [E0-0.5, E6+25]: points with |Delta| > 2 outside the predicted gaps: 0; max |Delta| above E6: 1.999999993 (closed gaps touch 2)
+F3 d0 = 0.30, E = -1.1867: wp(a_j) = 0.12366+0j, 0.080701+0j, 0.032978+0j; signs (1, -1, 1) solve the equation (rel. err of propagated (psi, psi') 5.4e-11; other sign classes 1.5e+00); multiplier closed form -0.01173723837+0.9999311162j, nearest ODE multiplier differs by 2.6e-11; Delta ODE -0.0234744767
+F3 d0 = 0.30, E = -0.6680: wp(a_j) = -0.12454+0j, 0.12907+0.080976j, 0.12907-0.080976j; signs (1, 1, 1) solve the equation (rel. err of propagated (psi, psi') 3.7e-13; other sign classes 1.6e+00); multiplier closed form -42.13712338+8.644563659e-34j, nearest ODE multiplier differs by 1.5e-11; Delta ODE -42.1608554176
+F3 d0 = 0.30, E = +0.2046: wp(a_j) = 0.13606+0j, -0.14738+0j, -0.029591+0j; signs (1, -1, 1) solve the equation (rel. err of propagated (psi, psi') 1.4e-13; other sign classes 4.0e-01); multiplier closed form 2.910134183+4.378683255e-35j, nearest ODE multiplier differs by 3.0e-13; Delta ODE 3.2537609500
+F3 d0 = 0.30, E = +4.0843: wp(a_j) = -0.75026+0j, -0.033301+0.61068j, -0.033301-0.61068j; signs (1, 1, -1) solve the equation (rel. err of propagated (psi, psi') 9.8e-13; other sign classes 9.7e-01); multiplier closed form -0.9195037034-0.3930813395j, nearest ODE multiplier differs by 9.9e-13; Delta ODE -1.8390074068
+F3 d0 = 0.30, E = -1.8904: wp(a_j) = 0.32788+0j, 0.025103+0.23953j, 0.025103-0.23953j; signs (1, 1, 1) solve the equation (rel. err of propagated (psi, psi') 6.1e-13; other sign classes 9.4e+01); multiplier closed form 2621.219375+0j, nearest ODE multiplier differs by 7.2e-10; Delta ODE 2621.2197567597
+F4 d0 = 0.30, E = -1.8904 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000002 -1.0000000027 -1.0000000881
+F4 d0 = 0.30, E = -0.6680 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000
+F4 d0 = 0.30, E = +0.2046 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000
+F4 d0 = 0.30, E = +1.0586 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000
+F1 d0 = 0.70: g2 - 1/12 = 0.0e+00, g3 - d0(d0^2-3)/432 = 0.0e+00
+F1   |12 wp(r + w2) - q_Jacobi| <= 3.1e-36, |-12 (zeta(r + w2) - zeta(w2)) - J_Jacobi| <= 6.7e-16 (9 points)
+F2 d0 = 0.70: band edges E0..E6 = -1.237465 -1.236838 -0.033480 -0.000000 0.601216 0.886838 1.019730
+F2   Delta at the edges = +2.000000002 -2.000000001 -2.000000000 +2.000000000 +2.000000000 -2.000000000 -2.000000000
+F2   E = 0 is edge E3 (lower edge of gap 2: (E3, E4) = (-0.000000, 0.601216)); gap widths: 1.203e+00 6.012e-01 1.329e-01
+F2   dDelta/dE(0): ODE FD 106.008709071, formula (16/5)(4-d0^2)R0'^2 = 106.008709024
+F2   scan of 3000 E-values in [E0-0.5, E6+25]: points with |Delta| > 2 outside the predicted gaps: 0; max |Delta| above E6: 1.999999764 (closed gaps touch 2)
+F3 d0 = 0.70, E = -1.2372: wp(a_j) = 0.10297+0j, 0.082769+0j, 0.061691+0j; signs (1, -1, 1) solve the equation (rel. err of propagated (psi, psi') 7.5e-10; other sign classes 1.4e+00); multiplier closed form -0.001092367102+0.9999994034j, nearest ODE multiplier differs by 3.6e-10; Delta ODE -0.0021847335
+F3 d0 = 0.70, E = -0.6352: wp(a_j) = -0.13489+0j, 0.13096+0.090024j, 0.13096-0.090024j; signs (1, 1, 1) solve the equation (rel. err of propagated (psi, psi') 5.2e-13; other sign classes 4.0e+00); multiplier closed form -341.5105611+7.006196791e-33j, nearest ODE multiplier differs by 1.0e-10; Delta ODE -341.5134892724
+F3 d0 = 0.70, E = +0.3006: wp(a_j) = -0.15623+0j, 0.12367+0j, -0.027562+0j; signs (-1, 1, 1) solve the equation (rel. err of propagated (psi, psi') 4.1e-13; other sign classes 5.3e-01); multiplier closed form 10.12049235+1.522762443e-34j, nearest ODE multiplier differs by 2.7e-12; Delta ODE 10.2193017701
+F3 d0 = 0.70, E = +4.0197: wp(a_j) = -0.73877+0j, -0.03259+0.6007j, -0.03259-0.6007j; signs (1, 1, -1) solve the equation (rel. err of propagated (psi, psi') 1.1e-12; other sign classes 1.0e+00); multiplier closed form 0.9449031356-0.327350064j, nearest ODE multiplier differs by 1.1e-12; Delta ODE 1.8898062711
+F3 d0 = 0.70, E = -1.9375: wp(a_j) = 0.33423+0j, 0.026633+0.24649j, 0.026633-0.24649j; signs (1, 1, 1) solve the equation (rel. err of propagated (psi, psi') 9.4e-13; other sign classes 5.0e+02); multiplier closed form 39831.77846+0j, nearest ODE multiplier differs by 2.8e-08; Delta ODE 39831.7784884891
+F4 d0 = 0.70, E = -1.9375 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000002 -1.0000000099 -1.0000010682
+F4 d0 = 0.70, E = -0.6352 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 0.9999999999 0.9999999966
+F4 d0 = 0.70, E = +0.3006 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000 -1.0000000000
+F4 d0 = 0.70, E = +0.9533 (in a gap): G(r,r)/[F(wp;B)/sqrt(P7(B))] at 7 points of a period: 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000 1.0000000000

@@ -1,0 +1,63 @@
+1. ratio of successive gaps in P(0) on lines of fixed (K, g, sign); median [10%, 90%]
+   K          predicted  lines   orders 1,2,3          orders 2,3,4          orders 3,4,5
+   0.0001     0.198      200   0.208 [0.062, 0.268]  0.219 [0.169, 0.273]  0.199 [0.164, 0.211]
+   0.0003     0.198      196   0.208 [0.071, 0.267]  0.220 [0.170, 0.272]  0.190 [0.164, 0.211]
+   0.001      0.201      192   0.212 [0.092, 0.269]  0.222 [0.173, 0.270]  0.202 [0.165, 0.214]
+   0.002      0.204      188   0.219 [0.112, 0.276]  0.225 [0.176, 0.271]  0.205 [0.165, 0.217]
+   0.004      0.212      182   0.232 [0.138, 0.302]  0.232 [0.183, 0.281]  0.213 [0.169, 0.225]
+   0.006      0.219      178   0.246 [0.158, 0.416]  0.220 [0.189, 0.303]  0.220 [0.173, 0.233]
+   0.008      0.227      172   0.260 [0.182, 0.524]  0.228 [0.197, 0.342]  0.229 [0.181, 0.241]
+   0.01       0.235      166   0.275 [0.208, 0.699]  0.236 [0.206, 0.403]  0.237 [0.190, 0.249]
+   0.012      0.244      158   0.291 [0.240, 0.821]  0.244 [0.216, 0.498]  0.246 [0.200, 0.258]
+   0.014      0.253      152   0.306 [0.264, 0.876]  0.253 [0.227, 0.585]  0.255 [0.213, 0.267]
+   0.016      0.262      148   0.325 [0.277, 0.928]  0.263 [0.238, 0.722]  0.265 [0.227, 0.276]
+   0.018      0.272      140   0.345 [0.291, 0.934]  0.272 [0.251, 0.851]  0.276 [0.243, 0.285]
+   0.02       0.283      132   0.368 [0.300, 0.933]  0.284 [0.268, 0.988]  0.288 [0.260, 0.352]
+   0.022      0.294      124   0.391 [0.311, 0.902]  0.295 [0.285, 1.119]  0.300 [0.278, 0.447]
+   0.024      0.307      118   0.406 [0.320, 0.854]  0.308 [0.304, 1.113]  0.313 [0.297, 0.646]
+   0.026      0.320      110   0.426 [0.330, 0.796]  0.331 [0.321, 1.100]  0.327 [0.322, 0.861]
+   0.027741   0.333      174   0.435 [0.348, 0.753]  0.354 [0.336, 1.322]  0.339 [0.337, 1.102]
+   0.028      0.335      100   0.431 [0.338, 0.735]  0.358 [0.337, 1.067]  0.341 [0.338, 1.175]
+   0.03       0.351       90   0.430 [0.345, 0.663]  0.385 [0.354, 0.960]  0.357 [0.354, 1.445]
+   0.032      0.369       78   0.427 [0.349, 0.583]  0.413 [0.372, 0.848]  0.374 [0.372, 1.577]
+   0.034      0.391       66   0.417 [0.290, 0.491]  0.436 [0.312, 0.726]  0.395 [0.392, 1.533]
+   0.036      0.416       48   0.382 [0.245, 0.428]  0.456 [0.269, 0.610]  0.421 [0.416, 1.363]
+   0.038      0.447       22   0.284 [0.177, 0.371]  0.450 [0.265, 0.508]  0.528 [0.446, 1.107]
+   0.038441   0.455       36   0.236 [0.138, 0.326]  0.410 [0.282, 0.506]  0.608 [0.455, 0.909]
+   lines used: 3170 of 5785 (one solution of each order 1 to 5, gaps of one sign)
+
+profiles joined with the recorded node count: 33912 of 33912
+
+2. is each order a single-valued surface over (r, l)?  A level curve is compared with the next
+   lower level by interpolation in r; a point counts as a crossing if it lies below by more than
+   three times the local interpolation error.
+   order 0 family e: 17 levels,  1899 points tested, level pairs with a crossing: 15   first: K 0.0001 -> 0.0003, 8 points, near r = -1.23
+   order 1 family +: 25 levels,  4062 points tested, level pairs with a crossing: 11   first: K 0.022 -> 0.024, 4 points, near r = 1.57
+   order 1 family -: 24 levels,  1883 points tested, level pairs with a crossing: 3   first: K 0.004 -> 0.006, 40 points, near r = 2.34
+   order 2 family e: 29 levels,  3833 points tested, level pairs with a crossing: 1   first: K 0.0003 -> 0.001, 9 points, near r = -2.79
+   order 3 family +: 32 levels,  5685 points tested, level pairs with a crossing: 1   first: K 0.042722 -> 0.042765, 3 points, near r = -0.01
+   order 3 family -: 31 levels,  2652 points tested, level pairs with a crossing: 0
+   order 4 family e: 34 levels,  4490 points tested, level pairs with a crossing: 0
+   order 5 family +: 37 levels,  6358 points tested, level pairs with a crossing: 0
+   order 5 family -: 36 levels,  3142 points tested, level pairs with a crossing: 0
+
+3. length at equal slopes (r = 0), by order and family
+   K = 0.0003  0e 1.2513   1+ 1.3129   1- 2.0016   2e 2.0082   3+ 2.0089   3- 2.0104   4e 2.0081   5+ 2.0074   5- 2.0074
+   K = 0.002   0e 1.2591   1+ 1.4276   1- 2.0126   2e 2.0562   3+ 2.0626   3- 2.0513   4e 2.0561   5+ 2.0515   5- 2.0507
+   K = 0.01    0e 1.2976   1+ 1.7413   1- 2.0811   2e 2.3127   3+ 2.3621   3- 2.4188   4e 2.3405   5+ 2.3050   5- 2.3032
+   K = 0.02    0e 1.3520   1+ 2.0879   1- 2.1858   2e 2.7224   3+ 2.9047   3- 3.0178   4e 2.9199   5+ 2.8139   5- 2.8121
+   K = 0.03    1+ 2.4337   1- 2.3355   2e 3.2656   3+ 3.7998   3- 3.8904   4e 4.0282   5+ 3.9019   5- 3.9228
+   K = 0.038   1+ 2.6273   1- 2.5592   2e 3.8179   3+ 5.0123   3- 4.9092   4e 5.8273   5+ 6.2485   5- 6.2579
+
+4. two points of one level curve within 0.2% of the range in (r, l) but more than 5% apart in the
+   endpoint values (U_left, U_right)
+   order 0 family e:  3276 points, pairs:   0  
+   order 1 family +:  6530 points, pairs:   0  
+   order 1 family -:  3342 points, pairs:  18  K=0.0001 near r=-2.7; K=0.0003 near r=-2.7
+   order 2 family e:  5802 points, pairs:  32  K=0.0001 near r=-3.0; K=0.0003 near r=4.2; K=0.001 near r=4.1
+   order 3 family +:  7908 points, pairs:  12  K=0.0001 near r=-4.5
+   order 3 family -:  4612 points, pairs:  28  K=0.0001 near r=-5.9; K=0.0003 near r=-5.9; K=0.001 near r=-5.8
+   order 4 family e:  6708 points, pairs:  41  K=0.0001 near r=-6.3; K=0.0003 near r=7.4; K=0.001 near r=7.3
+   order 5 family +:  8532 points, pairs:  14  K=0.0001 near r=-7.8
+   order 5 family -:  5328 points, pairs:  28  K=0.0001 near r=-9.2; K=0.0003 near r=-9.2; K=0.001 near r=-9.0
+

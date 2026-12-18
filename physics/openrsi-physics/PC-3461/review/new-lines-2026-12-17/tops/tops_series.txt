@@ -1,0 +1,152 @@
+# Reduced equation on the reflection-fixed line of odd seeds: Gamma(0,y) = sum gamma_r y^r, y = sqrt(2l+1) Z.
+# Exact rational coefficients (PHASE_CHART.md section 7 recursion, odd_maximum.py); diagnostics FLOATING POINT.
+
+n=1 l=4 D=60  K_n=0.038479769968109365836
+  gamma_1=0.248435774751564 closed form=0.248435774751564  A_1=dGamma/dZ=0.7453073243  l^2.5 A_1=23.849834 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.54794844  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.022519629  l^9 log(M/K_n)=81.3579248  M_n^(2)=0.038491714243344118139
+  certified M_n=0.038491635135752570366  l^9 log(M_n/K_n)=80.81916985  rel. error of the window M-K_n at degree 2: 0.006667
+  signs of gamma_1..: +---------------------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 2.44307, 2.4033, 2.38458;  fit: y_c=2.32471 (Z_c=0.77490), alpha=1.513
+  degree-60: y*=0.06688474468 M_n^(D)=0.03849163513575257036640496  (M^(D)-M)/(M-K_n)=1.13e-38
+    y=0.2325 (Z=0.0775, y/y_c=0.1): tau-tau_n partial sums deg 30, 60: 0.044084808, 0.044084808
+    y=0.5812 (Z=0.1937, y/y_c=0.25): tau-tau_n partial sums deg 30, 60: 0.52203092, 0.52203092
+    y=1.1624 (Z=0.3875, y/y_c=0.5): tau-tau_n partial sums deg 30, 60: 2.6877995, 2.6877995
+    y=1.7435 (Z=0.5812, y/y_c=0.75): tau-tau_n partial sums deg 30, 60: 7.6569654, 7.6570083
+    y=2.0922 (Z=0.6974, y/y_c=0.9): tau-tau_n partial sums deg 30, 60: 13.896289, 13.92128
+    y=2.2550 (Z=0.7517, y/y_c=0.97): tau-tau_n partial sums deg 30, 60: 19.413092, 19.870159
+
+n=3 l=6 D=44  K_n=0.042765246721455057278
+  gamma_1=0.0843013789968539 closed form=0.0843013789968539  A_1=dGamma/dZ=0.3039529446  l^2.5 A_1=26.803066 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.34388474  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.009298675  l^9 log(M/K_n)=102.2809296  M_n^(2)=0.042765680758301156601
+  certified M_n=0.042765680381846740452  l^9 log(M_n/K_n)=102.1922185  rel. error of the window M-K_n at degree 2: 0.0008681
+  signs of gamma_1..: +---------------------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 4.8064, 4.67079, 4.62258;  fit: y_c=4.46732 (Z_c=1.23901), alpha=1.491
+  degree-44: y*=0.0334829733 M_n^(D)=0.04276568038184674045188922  (M^(D)-M)/(M-K_n)=1.21e-37
+    y=0.4467 (Z=0.1239, y/y_c=0.1): tau-tau_n partial sums deg 22, 44: 0.21687752, 0.21687752
+    y=1.1168 (Z=0.3098, y/y_c=0.25): tau-tau_n partial sums deg 22, 44: 1.5511766, 1.5511766
+    y=2.2337 (Z=0.6195, y/y_c=0.5): tau-tau_n partial sums deg 22, 44: 7.0571459, 7.057146
+    y=3.3505 (Z=0.9293, y/y_c=0.75): tau-tau_n partial sums deg 22, 44: 19.258345, 19.259993
+    y=4.0206 (Z=1.1151, y/y_c=0.9): tau-tau_n partial sums deg 22, 44: 34.336092, 34.545957
+    y=4.3333 (Z=1.2018, y/y_c=0.97): tau-tau_n partial sums deg 22, 44: 46.978234, 48.862376
+
+n=5 l=8 D=40  K_n=0.043524327037667218394
+  gamma_1=0.0381436098036071 closed form=0.0381436098036071  A_1=dGamma/dZ=0.1572701322  l^2.5 A_1=28.468935 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.28309608  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.0048292454  l^9 log(M/K_n)=117.8090733  M_n^(2)=0.043524365240987755762
+  certified M_n=0.043524365232789486613  l^9 log(M_n/K_n)=117.783792  rel. error of the window M-K_n at degree 2: 0.0002146
+  signs of gamma_1..: +---------------------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 9.24221, 7.26792, 5.84027;  fit: y_c=5.74776 (Z_c=1.39404), alpha=2.869
+  degree-40: y*=0.01990504281 M_n^(D)=0.04352436523278948661311894  (M^(D)-M)/(M-K_n)=-7.62e-36
+    y=0.5748 (Z=0.1394, y/y_c=0.1): tau-tau_n partial sums deg 20, 40: 0.29744885, 0.29744885
+    y=1.4369 (Z=0.3485, y/y_c=0.25): tau-tau_n partial sums deg 20, 40: 1.9941544, 1.9941544
+    y=2.8739 (Z=0.6970, y/y_c=0.5): tau-tau_n partial sums deg 20, 40: 8.7912166, 8.7912168
+    y=4.3108 (Z=1.0455, y/y_c=0.75): tau-tau_n partial sums deg 20, 40: 23.319945, 23.321673
+    y=5.1730 (Z=1.2546, y/y_c=0.9): tau-tau_n partial sums deg 20, 40: 40.09459, 40.232735
+    y=5.5753 (Z=1.3522, y/y_c=0.97): tau-tau_n partial sums deg 20, 40: 52.891877, 53.85741
+
+n=7 l=10 D=36  K_n=0.043739379051408770045
+  gamma_1=0.0203645846150104 closed form=0.0203645846150104  A_1=dGamma/dZ=0.09332225049  l^2.5 A_1=29.511087 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.25679754  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.0028702532  l^9 log(M/K_n)=129.1705994  M_n^(2)=0.043739384701250946085
+  certified M_n=0.043739384700836270265  l^9 log(M_n/K_n)=129.1611188  rel. error of the window M-K_n at degree 2: 7.34e-5
+  signs of gamma_1..: +-----------------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 23.3052, 3.326, 4.06043;  fit: y_c=5.14850 (Z_c=1.12349), alpha=10.431
+  degree-36: y*=0.01315169652 M_n^(D)=0.04373938470083627026544535  (M^(D)-M)/(M-K_n)=1.28e-35
+    y=0.5149 (Z=0.1123, y/y_c=0.1): tau-tau_n partial sums deg 18, 36: 0.19568278, 0.19568278
+    y=1.2871 (Z=0.2809, y/y_c=0.25): tau-tau_n partial sums deg 18, 36: 1.280829, 1.280829
+    y=2.5743 (Z=0.5617, y/y_c=0.5): tau-tau_n partial sums deg 18, 36: 5.4156524, 5.4156524
+    y=3.8614 (Z=0.8426, y/y_c=0.75): tau-tau_n partial sums deg 18, 36: 13.23013, 13.230147
+    y=4.6337 (Z=1.0111, y/y_c=0.9): tau-tau_n partial sums deg 18, 36: 20.480721, 20.481448
+    y=4.9940 (Z=1.0898, y/y_c=0.97): tau-tau_n partial sums deg 18, 36: 24.829124, 24.832659
+
+n=9 l=12 D=32  K_n=0.043818766137176370792
+  gamma_1=0.012115592689236 closed form=0.012115592689236  A_1=dGamma/dZ=0.06057796345  l^2.5 A_1=30.218144 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.24286901  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.0018647556  l^9 log(M/K_n)=137.7279728  M_n^(2)=0.043818767306813351492
+  certified M_n=0.043818767306777540232  l^9 log(M_n/K_n)=137.7237559  rel. error of the window M-K_n at degree 2: 3.062e-5
+  signs of gamma_1..: +-------------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 49.3022, 33.4161, 2.45538;  fit: y_c=8.83705 (Z_c=1.76741), alpha=-3.094
+  degree-32: y*=0.009323347732 M_n^(D)=0.04381876730677754023248689  (M^(D)-M)/(M-K_n)=5.47e-35
+    y=0.8837 (Z=0.1767, y/y_c=0.1): tau-tau_n partial sums deg 16, 32: 0.50040924, 0.50040924
+    y=2.2093 (Z=0.4419, y/y_c=0.25): tau-tau_n partial sums deg 16, 32: 3.2602525, 3.2602525
+    y=4.4185 (Z=0.8837, y/y_c=0.5): tau-tau_n partial sums deg 16, 32: 14.581933, 14.582041
+    y=6.6278 (Z=1.3256, y/y_c=0.75): tau-tau_n partial sums deg 16, 32: 42.509721, 42.79565
+    y=7.9533 (Z=1.5907, y/y_c=0.9): tau-tau_n partial sums deg 16, 32: 87.818629, 104.91148
+    y=8.5719 (Z=1.7144, y/y_c=0.97): tau-tau_n partial sums deg 16, 32: 134.69092, 245.478
+
+n=11 l=14 D=30  K_n=0.04385352598926289674
+  gamma_1=0.00778045540187373 closed form=0.00778045540187373  A_1=dGamma/dZ=0.04189903461  l^2.5 A_1=30.727279 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.23454573  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.0012904283  l^9 log(M/K_n)=144.3708298  M_n^(2)=0.043853526295693157837
+  certified M_n=0.043853526295688677541  l^9 log(M_n/K_n)=144.368719  rel. error of the window M-K_n at degree 2: 1.462e-5
+  signs of gamma_1..: +-----------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 0.932944, 59.3841, 1.66637;  fit: y_c=2.91221 (Z_c=0.54078), alpha=27.411
+  degree-30: y*=0.00694901588 M_n^(D)=0.04385352629568867754113883  (M^(D)-M)/(M-K_n)=6.21e-34
+    y=0.2912 (Z=0.0541, y/y_c=0.1): tau-tau_n partial sums deg 15, 30: 0.045259628, 0.045259628
+    y=0.7281 (Z=0.1352, y/y_c=0.25): tau-tau_n partial sums deg 15, 30: 0.29227588, 0.29227588
+    y=1.4561 (Z=0.2704, y/y_c=0.5): tau-tau_n partial sums deg 15, 30: 1.1915032, 1.1915032
+    y=2.1842 (Z=0.4056, y/y_c=0.75): tau-tau_n partial sums deg 15, 30: 2.7295156, 2.7295156
+    y=2.6210 (Z=0.4867, y/y_c=0.9): tau-tau_n partial sums deg 15, 30: 3.9809855, 3.9809856
+    y=2.8248 (Z=0.5246, y/y_c=0.97): tau-tau_n partial sums deg 15, 30: 4.6550618, 4.6550619
+
+n=15 l=18 D=28  K_n=0.043879937393218933724
+  gamma_1=0.00375643152140407 closed form=0.00375643152140407  A_1=dGamma/dZ=0.02284948091  l^2.5 A_1=31.409253 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.22546059  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.00070412426  l^9 log(M/K_n)=153.975861  M_n^(2)=0.043879937427280616087
+  certified M_n=0.043879937427280467076  l^9 log(M_n/K_n)=153.9751874  rel. error of the window M-K_n at degree 2: 4.375e-6
+  signs of gamma_1..: +---------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 197.533, 0.750941, 0.940783;  fit: y_c=2.46058 (Z_c=0.40452), alpha=31.949
+  degree-28: y*=0.004282992424 M_n^(D)=0.0438799374272804670759868  (M^(D)-M)/(M-K_n)=7.4e-33
+    y=0.2461 (Z=0.0405, y/y_c=0.1): tau-tau_n partial sums deg 14, 28: 0.025638487, 0.025638487
+    y=0.6151 (Z=0.1011, y/y_c=0.25): tau-tau_n partial sums deg 14, 28: 0.16396226, 0.16396226
+    y=1.2303 (Z=0.2023, y/y_c=0.5): tau-tau_n partial sums deg 14, 28: 0.6636795, 0.6636795
+    y=1.8454 (Z=0.3034, y/y_c=0.75): tau-tau_n partial sums deg 14, 28: 1.508371, 1.508371
+    y=2.2145 (Z=0.3641, y/y_c=0.9): tau-tau_n partial sums deg 14, 28: 2.1869931, 2.1869931
+    y=2.3868 (Z=0.3924, y/y_c=0.97): tau-tau_n partial sums deg 14, 28: 2.549333, 2.549333
+
+n=21 l=24 D=26  K_n=0.04389063505453950575
+  gamma_1=0.00162038465298471 closed form=0.00162038465298471  A_1=dGamma/dZ=0.01134269257  l^2.5 A_1=32.006948 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.21935422  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.00034966536  l^9 log(M/K_n)=163.141307  M_n^(2)=0.043890635057249913476
+  certified M_n=0.043890635057249910509  l^9 log(M_n/K_n)=163.1411284  rel. error of the window M-K_n at degree 2: 1.095e-6
+  signs of gamma_1..: +-------------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 0.280473, 0.391662, 0.500671;  fit: y_c=14.15632 (Z_c=2.02233), alpha=-6.505
+  degree-26: y*=0.002447653461 M_n^(D)=0.04389063505724991050891524  (M^(D)-M)/(M-K_n)=1.14e-32
+    y=1.4156 (Z=0.2022, y/y_c=0.1): tau-tau_n partial sums deg 13, 26: 0.66512046, 0.66512046
+    y=3.5391 (Z=0.5056, y/y_c=0.25): tau-tau_n partial sums deg 13, 26: 4.2969868, 4.2969871
+    y=7.0782 (Z=1.0112, y/y_c=0.5): tau-tau_n partial sums deg 13, 26: 19.612873, 19.619971
+    y=10.6172 (Z=1.5167, y/y_c=0.75): tau-tau_n partial sums deg 13, 26: 62.923651, 68.174769
+    y=12.7407 (Z=1.8201, y/y_c=0.9): tau-tau_n partial sums deg 13, 26: 143.42955, 334.38101
+    y=13.7316 (Z=1.9617, y/y_c=0.97): tau-tau_n partial sums deg 13, 26: 224.98554, 1195.6722
+
+n=31 l=34 D=24  K_n=0.04389445192922316646
+  gamma_1=0.000581044642182782 closed form=0.000581044642182782  A_1=dGamma/dZ=0.00482651929  l^2.5 A_1=32.533541 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.21538632  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=0.00014882529  l^9 log(M/K_n)=171.8712456  M_n^(2)=0.043894451929347418235
+  certified M_n=0.04389445192934741821  l^9 log(M_n/K_n)=171.8712107  rel. error of the window M-K_n at degree 2: 2.033e-7
+  signs of gamma_1..: +-----------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 1483.18, 994.854, 0.237524;  fit: y_c=0.34640 (Z_c=0.04170), alpha=73.035
+  degree-24: y*=0.001236235364 M_n^(D)=0.04389445192934741820979962  (M^(D)-M)/(M-K_n)=-1.21e-31
+    y=0.0346 (Z=0.0042, y/y_c=0.1): tau-tau_n partial sums deg 12, 24: 0.00026187012, 0.00026187012
+    y=0.0866 (Z=0.0104, y/y_c=0.25): tau-tau_n partial sums deg 12, 24: 0.0017122028, 0.0017122028
+    y=0.1732 (Z=0.0209, y/y_c=0.5): tau-tau_n partial sums deg 12, 24: 0.0069498518, 0.0069498518
+    y=0.2598 (Z=0.0313, y/y_c=0.75): tau-tau_n partial sums deg 12, 24: 0.015714008, 0.015714008
+    y=0.3118 (Z=0.0375, y/y_c=0.9): tau-tau_n partial sums deg 12, 24: 0.022665893, 0.022665893
+    y=0.3360 (Z=0.0405, y/y_c=0.97): tau-tau_n partial sums deg 12, 24: 0.026344902, 0.026344902
+
+n=51 l=54 D=22  K_n=0.043895539988393860914
+  gamma_1=0.000147508066400046 closed form=0.000147508066400046  A_1=dGamma/dZ=0.001540029426  l^2.5 A_1=32.99996 (limit 130 sqrt2/(sqrt3 pi)=33.786861)
+  Z^2 coefficient (2l+1)gamma_2=-16.21298577  (limit -160/pi^2=-16.211389)
+  quadratic: Z*=4.7493702e-5  l^9 log(M/K_n)=180.1788056  M_n^(2)=0.043895539988395886638
+  certified M_n=0.043895539988395886638  l^9 log(M_n/K_n)=180.1788018  rel. error of the window M-K_n at degree 2: 2.149e-8
+  signs of gamma_1..: +---------------------
+  ratio |g_r/g_r+1| at r=D/2, 3D/4, D-1: 0.0508484, 4290.04, 0.0900725;  fit: y_c=0.24535 (Z_c=0.02350), alpha=75.885
+  degree-22: y*=0.0004958487888 M_n^(D)=0.04389553998839588663820981  (M^(D)-M)/(M-K_n)=-2.0e-28
+    y=0.0245 (Z=0.0024, y/y_c=0.1): tau-tau_n partial sums deg 11, 22: 8.5922754e-5, 8.5922754e-5
+    y=0.0613 (Z=0.0059, y/y_c=0.25): tau-tau_n partial sums deg 11, 22: 0.00055059216, 0.00055059216
+    y=0.1227 (Z=0.0118, y/y_c=0.5): tau-tau_n partial sums deg 11, 22: 0.0022205009, 0.0022205009
+    y=0.1840 (Z=0.0176, y/y_c=0.75): tau-tau_n partial sums deg 11, 22: 0.0050098264, 0.0050098264
+    y=0.2208 (Z=0.0212, y/y_c=0.9): tau-tau_n partial sums deg 11, 22: 0.0072208063, 0.0072208063
+    y=0.2380 (Z=0.0228, y/y_c=0.97): tau-tau_n partial sums deg 11, 22: 0.008390541, 0.008390541

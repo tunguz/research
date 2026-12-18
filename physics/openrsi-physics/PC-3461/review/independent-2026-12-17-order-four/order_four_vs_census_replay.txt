@@ -1,0 +1,31 @@
+census rows 33912, boxes 87645 in 8212 squares
+two-end enclosure, every order, both ends                                  tested  67824   violations 0 
+order four: the two ends have opposite signs of d on 6708 of 6708 rows
+
+profiles joined with the recorded node count: 33912 of 33912  (unjoined 0, other node count 0)
+by order: {0: 3276, 1: 4936, 2: 5802, 3: 6260, 4: 6708, 5: 6930}
+worst mismatch 3.8e-10; rows with more than one maximum of U: 0; ties in the selection: 0
+
+K below the Kerr value at the same slopes and length, every order          tested  33912   violations 0   smallest ratio 1.0000000002
+selected-end bounds (1), order >= 4                                        tested  13638   violations 0 
+selected-end bounds (2), order >= 4 and K <= 1/128                         tested   4016   violations 0 
+2K < g < 32K and p, D > 1/136 at the selected end, order >= 4              tested  13638   violations 0 
+normalized length > 3/2 + (a-h)^2/4, order >= 4                            tested  13638   violations 0   smallest margin 0.2512
+order four below the strip: selected end in a listed box                   tested   6708   violations 0 
+order four: Q'/sqrt Q <= 401/200 beyond proper distance 4                  tested   6708   violations 0   largest 1.28099
+order four: proper length below both time bounds                           tested   6708   violations 0   largest length 16.60, smallest slack 61.4
+order four, K > 3/4096: proper length below 290                            tested   5964   violations 0 
+
+what the same tests say about other solutions
+  order 0:  3276 rows; selected end in a listed box  2728; bounds (1) hold  3231; length bound holds   436
+  order 1:  4936 rows; selected end in a listed box  4607; bounds (1) hold  4870; length bound holds  4732
+  order 2:  5802 rows; selected end in a listed box  5797; bounds (1) hold  5802; length bound holds  5802
+  order 3:  6260 rows; selected end in a listed box  6260; bounds (1) hold  6260; length bound holds  6260
+  order 4:  6708 rows; selected end in a listed box  6708; bounds (1) hold  6708; length bound holds  6708
+  order 5:  6930 rows; selected end in a listed box  6930; bounds (1) hold  6930; length bound holds  6930
+order four: the other end also lies in a listed box on 3873 of 6708 rows
+distinct boxes holding a census solution: 1141 of 87645; of the 837 boxes on the face g = 0: 24
+order-four rows by K: 744 with K <= 3/4096, of which 744 have the selected end in a face box
+order-four rows in the range of the certified graph: 75 of 6708 (1086 rows have K <= 8/4096)
+
+total violations: 0
