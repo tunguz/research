@@ -13,6 +13,10 @@ Rigor labels used below:
 - The full collar statement is **not proved at any K**.
 - What is proved is the crux: a passage lemma near E₊ whose constants do not depend on the passage time, and hence not on the order. It is a WRITTEN ARGUMENT whose constants are CERTIFIED. It holds for **every K ∈ [10⁻⁶, 0.034]** (229 K-intervals, all checks pass).
 - The lemma shows that in the deep part of every normal family the exit-section phase I_mid is strictly monotone in the depth. One bound serves all orders. It replaces the hand estimates of research/detached/general/effective_shadow.md (Chebyshev bound ≈10¹³, Gronwall factor e^{15000H}) in the deep regime.
+
+  *(Reviewer correction, after [the radial-phase study](../../new-lines-2026-12-17/radial-phase/README.md), §4.2 and §7, finding 7: the lemma is stated for I_mid, the exit-section phase. That phase is a depth only along these normal families. Along rays from c(K) across the whole region it decreases on most rays (see the reviewer note under "The real phase I" in [the depth-experiments README](../../depth-experiments-2026-12-17/README.md)). To serve the radial chart, or the superlevel statement S(K) of the radial-phase study, the lemma must be restated for a mid-section phase.*
+
+  *With the section at the half-time point, the mean angle of the two directions is stationary through the passage near E₊. The radial-phase study finds the slope in log depth inside an explicit band [1/λ, λ]·ω/(πγ), with 1/λ = ω/√(10m) ≥ 0.61. That band would take the place of the exit-chart hypothesis H1. Its derivation there is a leading-order argument, checked in floating point to three digits. The restated lemma has not been written or certified. The certified constants below are unaffected.)*
 - Two further finite hypotheses would turn the lemma into the graph property for all orders n ≥ n₁(K):
   - (H1) a bound on the gradient of the exit chart;
   - (H2) an entrance check for the normal families.
@@ -203,7 +207,7 @@ What is not given by the lemma is the number of orders that fall into D_σ: this
 **H1 (`exit_float.py`, `exit_float.json`).**
 - The exit chart was computed on the exit face at K = 10⁻⁶, 10⁻⁴, 0.004, 0.01, 0.02, 0.026, 0.03 and 0.034. At each K: 3 values of x, 4 radii × 24 angles in ξ, central differences.
 - max|∂ₓϑ| = 8.5–13.2 and max‖∇_ξϑ‖ = 15.5–21.7, largest at K = 0.034. The budget (20, 33) is therefore met with factor 1.5.
-- h_R comes from the long-double right-end series of `exp1_shoot.cpp`.
+- h_R comes from the right-end series of `exp1_shoot.cpp`, in double precision. *(Reviewer correction: this said "long-double". The code declares `long double`, which is the 64-bit double on the arm64 machine used; see [the radial-phase study](../../new-lines-2026-12-17/radial-phase/README.md), §7, finding 1. The arb checks of §3.2 are unaffected.)*
 - A certified version could take h_R's derivative from UNIFORM_SHOT §2 (holomorphic in the data on the polydisk (5), with |h + 10/3| < 0.2) by Cauchy estimates. Backward transport from the cut contracts the regular cone by about 10⁻⁶–10⁻⁹, so even a crude bound suffices.
 
 **H2 (`entrance_float.py`, `entrance_summary.txt`).**
@@ -233,7 +237,7 @@ What is not given by the lemma is the number of orders that fall into D_σ: this
 
 ## 4. What remains, with cost estimates
 
-The costs assume a C++ validated Taylor integrator with variational equations, about 20 ms per box-shot of about 20 time units. This is about 100 × the 0.2 ms long-double shot of Experiment 1. That integrator does not exist yet for this system. Writing it, or adapting Astra's `tilt_offset.cpp`/`ends_passage.hpp` style of disk-polynomial arithmetic, is about 1–2 days. With arb in Python, multiply all costs below by 10–50.
+The costs assume a C++ validated Taylor integrator with variational equations, about 20 ms per box-shot of about 20 time units. This is about 100 × the 0.2 ms double-precision shot of Experiment 1 (declared `long double`, which is double on this machine). That integrator does not exist yet for this system. Writing it, or adapting Astra's `tilt_offset.cpp`/`ends_passage.hpp` style of disk-polynomial arithmetic, is about 1–2 days. With arb in Python, multiply all costs below by 10–50.
 
 | # | task | what is needed | estimated cost |
 |---|---|---|---|

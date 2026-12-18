@@ -94,7 +94,7 @@ where Δτ_q(tol) is the largest tabulated Δτ up to which the fibers are conve
 
 The breakdown of Experiment 2's comparison with the limit near the peak is the offset τ_peak(n) − 15/4 ≈ −0.6 b_n. It is not a failure of the quadratic chart. Experiment 2 already notes that peak alignment removes it.
 
-**Caveat.** This is not the constant c_* of the theorem. That constant comes from the radius of a contraction and from a capture argument, and neither was computed. The numbers above say only where the geometric conclusions of that theorem hold, and with what accuracy the quadratic model describes the fibers. A certified c_* would need the analytic chart radius, which is still open.
+**Caveat.** This is not the constant c_* of the theorem. That constant comes from the radius of a contraction and from a capture argument, and neither was computed. The numbers above say only where the geometric conclusions of that theorem hold, and with what accuracy the quadratic model describes the fibers. A certified c_* would need the analytic chart radius, which is still open. *(Reviewer correction, after [the tops study](../../new-lines-2026-12-17/tops/README.md), §2 and §6 item 1: partly stale. The notes already have explicit certified chart radii: PHASE_CHART.md, R₀ = 1/200 for odd n ≥ 197; ODD_EXTEND.md, R = 0.019 for 13 ≤ n ≤ 196. They also have a complete-fibre window K ≥ K_n e^{−10⁻⁵b²} at every order (FINITE_PROGRESS.md, FINITE_WIDE.md, THRESHOLD_OVERLAP.md). That is an explicit c_* ≥ 10⁻⁵b²l⁴ ≈ 1.1·10⁻⁴ at every order. What is missing is a window about 3·10⁴ times longer, to reach the c_* proxy of 17–33 above. The limiting part is capture, not the chart radius alone.)*
 
 ### 1.3 The a priori region for order four (FLOATING-POINT bookkeeping)
 

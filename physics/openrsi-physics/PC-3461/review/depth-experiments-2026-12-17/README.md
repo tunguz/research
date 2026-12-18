@@ -5,7 +5,7 @@ The [strategy note](../strategy-2026-12-17-beyond-orders/README.md) (section 5, 
 1. the transversality margin of the stable surface at ten values of K, which predicts how deep the collar of idea A must reach, with the stop rule "if ε₀ < 10⁻⁴, idea A does not reach order four";
 2. the upper parts of orders 4 to 12 in the scaled variables near K_* = 32/729, and how fast they converge to their limit, with the stop rule "if slowly, the honest result is the bulk theorem plus an explicit list of what remains".
 
-Both were run. Everything here is double or long-double floating point. Nothing is certified.
+Both were run. Everything here is double-precision floating point. Nothing is certified. *(Reviewer correction, after [the radial-phase study](../new-lines-2026-12-17/radial-phase/README.md), §7, finding 1: this said "double or long-double". The C++ shooter declares `long double`, but on the arm64 machine used here that type is the 64-bit IEEE double (53-bit mantissa), so everything in this folder is double precision. The shooter's tolerances of 10⁻¹⁹ (relative) and 10⁻²¹ cannot be met in double precision, so those loops stop at their iteration caps. The accuracies reported below are consistent with double precision, and no conclusion changes.)*
 
 ## The two verdicts
 
@@ -45,13 +45,13 @@ Both were run. Everything here is double or long-double floating point. Nothing 
 
 For each K, from shots out of a regular axis with unit slope and data A = (log g, log p):
 
-1. **The stable curve.** This is the zero set of Φ: the axis data whose shot tends to the upper homogeneous state E₊. Points were located by bisection in long double on the finite witness of [halfline_order.md](../../research/detached/general/halfline_order.md) §3. Escape (G²P > 2m³(1−m)) means Φ > 0. Return (U_s < 0 or r < −2) means Φ < 0. The curve was continued from the homogeneous shot A_hom = (log m, log 2m(1−m)) along both directions.
+1. **The stable curve.** This is the zero set of Φ: the axis data whose shot tends to the upper homogeneous state E₊. Points were located by bisection in double precision (the code's `long double`; see the correction at the top) on the finite witness of [halfline_order.md](../../research/detached/general/halfline_order.md) §3. Escape (G²P > 2m³(1−m)) means Φ > 0. Return (U_s < 0 or r < −2) means Φ < 0. The curve was continued from the homogeneous shot A_hom = (log m, log 2m(1−m)) along both directions.
 2. **The gradient of Φ on the curve.** It comes from the variational equations along the stable shot (below).
 3. **A real phase I(A)** on the return side, whose level sets I = n + 1 are exactly the order-n solutions. It was sampled along the normal of every curve point at 57 distances d = 10⁻¹⁴ … 1, with its gradient by central differences.
 4. **The order-n sets for n = 1 … 14.** Each was located on every normal by bisection on I = n + 1.
 5. **A census check.** Every census solution at these levels was tested.
 
-The shots use the polynomial s-system of [UNIFORM_SHOT.md](../../UNIFORM_SHOT.md) (6), in (r, G, A = G_s, u = q²G_xx, v = −q³W) with ds = dx/√Q. It is integrated by a Taylor method of order 28 in long double. The axis germ is a power series of order 40. A shot costs about 0.2 ms. A few million shots were used.
+The shots use the polynomial s-system of [UNIFORM_SHOT.md](../../UNIFORM_SHOT.md) (6), in (r, G, A = G_s, u = q²G_xx, v = −q³W) with ds = dx/√Q. It is integrated by a Taylor method of order 28 in double precision (declared `long double`, which is the 64-bit double on this machine). The axis germ is a power series of order 40. A shot costs about 0.2 ms. A few million shots were used.
 
 ### Normalizations and choices
 
@@ -61,6 +61,8 @@ The shots use the polynomial s-system of [UNIFORM_SHOT.md](../../UNIFORM_SHOT.md
   - the regular right direction (32, h_R) of UNIFORM_SHOT, transported back by the linear mode equation to the exit section l·(X − E₊) = −10⁻³ after the return witness.
 
   Both are measured in the coordinates S⁻¹(u, v) in which the linearization at E₊ is a rotation at rate ω. The integer levels are unchanged. With this phase the real depth ε(A) = exp(−πγI/ω) satisfies ε/d = constant to 0.2 % for 10⁻¹¹ ≤ d ≤ 10⁻³ (exit levels 10⁻² and 3·10⁻² give 1–5 % ripples). For shallow shots that reach the cut before the exit section, the UNIFORM_SHOT phase is used.
+
+  *(Reviewer correction, after [the radial-phase study](../new-lines-2026-12-17/radial-phase/README.md), §2.2 and §7, finding 4: this phase is a depth only inside the tube of normals used here. Along rays from the lower homogeneous point c(K), across the whole region inside the stable curve, it decreases between consecutive samples on 38–100 % of the rays, typically 60–90 % (21 levels, 420 rays each; [rp_compare.txt](../new-lines-2026-12-17/radial-phase/rp_compare.txt), which the reviewer replayed identically). The radial-phase study attributes this to the fallback to the UNIFORM_SHOT phase for shallow shots. For work on the whole region, use a mid-section phase: Θ of the radial-phase study or It of [the counterexample search](../new-lines-2026-12-17/counterexample/README.md) §2. Both have the same integer levels as this one.)*
 - **Φ_N (second normalization).** Φ_N = −μ_I(σ)·d, in normal coordinates (σ = arclength along the curve, d = normal distance on the return side). μ_I(σ) = lim ε/d at the curve, the median over 10⁻¹¹ ≤ d ≤ 10⁻⁶. Φ_N has the same zero set as Φ, and on it the same gradient as −ε. In this normalization c_∞ ≡ 1 and c_n = μ_I d_n/ε_n on the order-n set.
 - **c_n and B.** c_n is any smooth function with Φ + ε_n c_n = 0 exactly on the order-n set. I extend it off that set constant along the normals. B(n_b) is the largest derivative of log c_n along the order-n sets for n_b ≤ n ≤ 14, both signs. The criterion |∇Φ| > B|Φ| then holds wherever |Φ_N| < μ_I/B. So δ = min_σ μ_I/B, ε₀ = δ/max c_n, and n₀ is the smallest n_b with ε_{n_b} ≤ ε₀(n_b). The same was done in Φ~ (c~_n = μ~ d_n/ε_n). Cross-order differences of c_n are not used: they measure the dependence on n, not the A-gradient at fixed n, and they grow without bound as d_n → 0.
 - **Domain.**
@@ -244,7 +246,7 @@ With the working tolerance R ≤ 0.1, the limit is within tolerance from **n₁ 
 
 **Not reliable, or not tested:**
 - **The measure h.** It is a quadrature of my implementation of h = ⟨ηv⟩ (phase map, reference m_n, η = √(2l+1) P_l). A different but equivalent normalization of the fast mode would change the O(1/l) level-error measure, though not the slope or U observables.
-- **The tolerance.** It is a judgement based on a two-dimensional projection. The rigorous chart radius is unknown.
+- **The tolerance.** It is a judgement based on a two-dimensional projection. The rigorous chart radius is unknown. *(Reviewer correction, after [the tops study](../new-lines-2026-12-17/tops/README.md), §2 and §6 item 1: partly stale. The notes give explicit certified radii near the peaks: R₀ = 1/200 for odd n ≥ 197 (PHASE_CHART.md) and R = 0.019 for 13 ≤ n ≤ 196 (ODD_EXTEND.md). They also give a complete-fibre window, Δτ ≤ 10⁻⁵, at every order. These reach far less than this experiment's tolerance needs: the missing factor is about 3·10⁴ in Δτ, and capture, not the radius alone, is what limits it.)*
 - **The fits.** They use n = 5 to 12 only. The rates are effective exponents and may drift.
 - **What was not tested.**
   - Whether other components exist at these levels. I followed only the component through the Kerr vertices, or through the symmetric peak.
@@ -273,7 +275,7 @@ With the working tolerance R ≤ 0.1, the limit is within tolerance from **n₁ 
 
 | file | content |
 |---|---|
-| `exp1_shoot.cpp` | the shot: axis germ, Taylor integrator, witness, real phase, variational equations (C++, long double) |
+| `exp1_shoot.cpp` | the shot: axis germ, Taylor integrator, witness, real phase, variational equations (C++, declared `long double`, which is double precision on arm64) |
 | `exp1_depth.py` | traces the stable curve, its gradient and the normal samples of the phase |
 | `exp1_levels.py` | locates the order-n sets on every normal by bisection |
 | `exp1_census.py`, `exp1_census.txt` | census validation |

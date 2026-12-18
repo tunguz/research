@@ -1,0 +1,77 @@
+# K n | sector rays with one crossing | min log kappa (full / sector) | rot of merged polygon (max turn) | expected (+1 even, 0 odd) | verdict
+K=1e-05    n= 0 | 600/600 |   -4.64 /   -4.69, max   4.69, tip gap 3.3e-04 | +1.00 (3.03) | +1 | resolved, agrees
+K=1e-05    n= 1 | 600/600 |   -6.17 /   -6.16, max   6.19, tip gap 3.3e-02 | -0.00 (3.04) | +0 | tip not resolved
+K=1e-05    n= 2 | 600/600 |   -6.86 /   -7.98, max   8.02, tip gap 4.5e-02 | +1.00 (3.14) | +1 | tip not resolved
+K=1e-05    n= 3 | 600/600 |   -6.73 /   -8.92, max   9.59, tip gap 6.7e-01 | -0.00 (3.14) | +0 | tip not resolved
+K=1e-05    n= 4 | 600/600 |   -7.25 /   -9.84, max  11.25, tip gap 1.4e+00 | +1.00 (3.14) | +1 | tip not resolved
+K=1e-05    n= 5 | 600/600 |   -6.67 /  -11.11, max  12.86, tip gap 1.7e+00 | -0.00 (3.14) | +0 | tip not resolved
+K=1e-05    n= 6 | 600/600 |   -0.78 /  -11.76, max  14.48, tip gap 2.7e+00 | +1.00 (3.14) | +1 | tip not resolved
+K=1e-05    n= 7 | 600/600 |    1.82 /  -12.68, max  16.10, tip gap 3.4e+00 | +1.00 (3.14) | +0 | tip not resolved
+K=1e-05    n= 8 | 600/600 |    3.55 /  -13.92, max  17.73, tip gap 3.8e+00 | +0.00 (3.14) | +1 | tip not resolved
+K=1e-05    n= 9 | 600/600 |    5.19 /  -17.01, max  19.35, tip gap 2.3e+00 | +1.00 (3.14) | +0 | tip not resolved
+K=1e-05    n=10 | 600/600 |    6.82 /  -16.97, max  20.97, tip gap 4.0e+00 | +1.00 (3.14) | +1 | tip not resolved
+K=0.0001   n= 0 | 600/600 |   -3.29 /   -3.54, max   3.54, tip gap 6.1e-04 | +1.00 (1.31) | +1 | resolved, agrees
+K=0.0001   n= 1 | 600/600 |   -4.36 /   -5.03, max   5.03, tip gap 1.0e-03 | +0.00 (2.66) | +0 | resolved, agrees
+K=0.0001   n= 2 | 600/600 |   -5.15 /   -6.86, max   6.86, tip gap 3.4e-04 | +1.00 (3.13) | +1 | resolved, agrees
+K=0.0001   n= 3 | 600/600 |   -6.32 /   -8.42, max   8.43, tip gap 9.5e-03 | -0.00 (3.14) | +0 | resolved, agrees
+K=0.0001   n= 4 | 600/600 |   -7.43 /  -10.05, max  10.08, tip gap 3.2e-02 | +1.00 (3.14) | +1 | tip not resolved
+K=0.0001   n= 5 | 600/600 |   -8.33 /  -11.64, max  11.69, tip gap 5.3e-02 | -0.00 (3.14) | +0 | tip not resolved
+K=0.0001   n= 6 | 600/600 |   -8.36 /  -13.07, max  13.32, tip gap 2.4e-01 | +1.00 (3.14) | +1 | tip not resolved
+K=0.0001   n= 7 | 600/600 |   -1.25 /  -13.73, max  14.94, tip gap 1.2e+00 | +0.00 (3.14) | +0 | tip not resolved
+K=0.0001   n= 8 | 600/600 |    1.68 /  -13.92, max  16.56, tip gap 2.6e+00 | +0.00 (3.14) | +1 | tip not resolved
+K=0.0001   n= 9 | 600/600 |    3.44 /  -16.65, max  18.18, tip gap 1.5e+00 | +0.00 (3.14) | +0 | tip not resolved
+K=0.0001   n=10 | 600/600 |    5.09 /  -17.60, max  19.80, tip gap 2.2e+00 | +1.00 (3.14) | +1 | tip not resolved
+K=0.001    n= 0 | 600/600 |   -2.36 /   -2.36, max   2.38, tip gap 2.5e-02 | +1.00 (1.33) | +1 | tip not resolved
+K=0.001    n= 1 | 600/600 |   -3.84 /   -3.86, max   3.86, tip gap 3.4e-04 | -0.00 (1.72) | +0 | resolved, agrees
+K=0.001    n= 2 | 600/600 |   -5.25 /   -5.66, max   5.66, tip gap 3.2e-04 | +1.00 (2.97) | +1 | resolved, agrees
+K=0.001    n= 3 | 600/600 |   -7.11 /   -7.22, max   7.22, tip gap 2.7e-04 | -0.00 (3.12) | +0 | resolved, agrees
+K=0.001    n= 4 | 600/600 |   -7.75 /   -8.85, max   8.85, tip gap 6.7e-05 | +1.00 (3.14) | +1 | resolved, agrees
+K=0.001    n= 5 | 600/600 |  -10.43 /  -10.42, max  10.45, tip gap 2.9e-02 | -0.00 (3.14) | +0 | tip not resolved
+K=0.001    n= 6 | 600/600 |  -11.17 /  -11.79, max  12.06, tip gap 2.7e-01 | +1.00 (3.14) | +1 | tip not resolved
+K=0.001    n= 7 | 600/600 |  -10.67 /  -13.66, max  13.66, tip gap 1.3e-03 | +0.00 (3.14) | +0 | resolved, agrees
+K=0.001    n= 8 | 600/600 |   -1.40 /  -15.21, max  15.27, tip gap 6.2e-02 | +1.00 (3.14) | +1 | tip not resolved
+K=0.001    n= 9 | 600/600 |    1.61 /  -15.97, max  16.87, tip gap 9.0e-01 | +1.00 (3.14) | +0 | tip not resolved
+K=0.001    n=10 | 600/600 |    3.36 /  -16.24, max  18.48, tip gap 2.2e+00 | +1.00 (3.14) | +1 | tip not resolved
+K=0.004    n= 0 | 600/600 |   -1.67 /   -1.53, max   1.67, tip gap 5.8e-05 | +1.00 (0.91) | +1 | resolved, agrees
+K=0.004    n= 1 | 600/600 |   -3.10 /   -3.06, max   3.10, tip gap 1.1e-03 | +0.00 (1.95) | +0 | resolved, agrees
+K=0.004    n= 2 | 600/600 |   -4.76 /   -4.81, max   4.81, tip gap 3.3e-05 | +1.00 (1.60) | +1 | resolved, agrees
+K=0.004    n= 3 | 600/600 |   -6.30 /   -6.32, max   6.32, tip gap 1.7e-04 | +0.00 (2.96) | +0 | resolved, agrees
+K=0.004    n= 4 | 600/600 |   -7.34 /   -7.90, max   7.90, tip gap 6.7e-04 | +1.00 (3.11) | +1 | resolved, agrees
+K=0.004    n= 5 | 599/600 |   -8.58 /   -9.44, max   9.44, tip gap 2.1e-04 | -0.00 (3.14) | +0 | tip not resolved
+K=0.004    n= 6 | 599/600 |  -10.66 /  -11.00, max  11.00, tip gap 9.2e-04 | +1.00 (3.14) | +1 | tip not resolved
+K=0.004    n= 7 | 599/600 |  -11.20 /  -12.50, max  12.55, tip gap 4.8e-02 | -0.00 (3.14) | +0 | tip not resolved
+K=0.004    n= 8 | 599/600 |  -10.43 /  -13.98, max  14.11, tip gap 1.3e-01 | +1.00 (3.14) | +1 | tip not resolved
+K=0.004    n= 9 | 599/600 |   -0.09 /  -14.86, max  15.66, tip gap 8.0e-01 | +1.00 (3.14) | +0 | tip not resolved
+K=0.004    n=10 | 599/600 |    2.08 /  -14.94, max  17.21, tip gap 2.3e+00 | +0.00 (3.14) | +1 | tip not resolved
+K=0.01     n= 0 | 600/600 |   -1.15 /   -1.08, max   1.15, tip gap 3.6e-05 | +1.00 (0.28) | +1 | resolved, agrees
+K=0.01     n= 1 | 600/600 |   -2.49 /   -2.45, max   2.49, tip gap 5.9e-05 | -0.00 (0.71) | +0 | resolved, agrees
+K=0.01     n= 2 | 600/600 |   -4.02 /   -4.03, max   4.03, tip gap 1.7e-06 | +1.00 (0.43) | +1 | resolved, agrees
+K=0.01     n= 3 | 600/600 |   -5.43 /   -5.44, max   5.44, tip gap 4.8e-05 | +0.00 (1.91) | +0 | resolved, agrees
+K=0.01     n= 4 | 600/600 |   -6.88 /   -6.91, max   6.91, tip gap 9.0e-06 | +1.00 (2.83) | +1 | resolved, agrees
+K=0.01     n= 5 | 600/600 |   -8.35 /   -8.35, max   8.35, tip gap 2.0e-04 | -0.00 (3.10) | +0 | resolved, agrees
+K=0.01     n= 6 | 600/600 |   -9.68 /   -9.81, max   9.81, tip gap 8.4e-04 | +1.00 (3.14) | +1 | resolved, agrees
+K=0.01     n= 7 | 600/600 |  -10.72 /  -11.25, max  11.25, tip gap 4.2e-03 | +0.00 (3.14) | +0 | resolved, agrees
+K=0.01     n= 8 | 600/600 |  -11.77 /  -12.69, max  12.70, tip gap 6.5e-03 | +1.00 (3.14) | +1 | resolved, agrees
+K=0.01     n= 9 | 600/600 |  -11.97 /  -14.15, max  14.15, tip gap 1.2e-03 | -0.00 (3.14) | +0 | resolved, agrees
+K=0.01     n=10 | 600/600 |  -10.19 /  -15.60, max  15.60, tip gap 1.8e-03 | +1.00 (3.14) | +1 | resolved, agrees
+K=0.02     n= 0 | 600/600 |   -0.65 /   -0.64, max   0.65, tip gap 5.6e-06 | +1.00 (0.26) | +1 | resolved, agrees
+K=0.02     n= 1 | 600/600 |   -1.84 /   -1.83, max   1.84, tip gap 1.4e-05 | +0.00 (0.25) | +0 | resolved, agrees
+K=0.02     n= 2 | 600/600 |   -3.10 /   -3.10, max   3.10, tip gap 1.2e-06 | +1.00 (0.23) | +1 | resolved, agrees
+K=0.02     n= 3 | 600/600 |   -4.34 /   -4.34, max   4.34, tip gap 2.3e-05 | +0.00 (0.30) | +0 | resolved, agrees
+K=0.02     n= 4 | 600/600 |   -5.61 /   -5.62, max   5.62, tip gap 1.3e-05 | +1.00 (1.75) | +1 | resolved, agrees
+K=0.02     n= 5 | 600/600 |   -6.88 /   -6.88, max   6.88, tip gap 3.0e-08 | +0.00 (2.76) | +0 | resolved, agrees
+K=0.02     n= 6 | 600/600 |   -8.12 /   -8.14, max   8.14, tip gap 1.9e-05 | +1.00 (3.09) | +1 | resolved, agrees
+K=0.02     n= 7 | 599/600 |   -9.40 /   -9.40, max   9.40, tip gap 2.4e-05 | -0.00 (3.14) | +0 | tip not resolved
+K=0.02     n= 8 | 599/600 |  -10.44 /  -10.67, max  10.67, tip gap 6.5e-04 | +1.00 (3.13) | +1 | tip not resolved
+K=0.02     n= 9 | 599/600 |  -10.96 /  -11.93, max  11.93, tip gap 2.1e-03 | -0.00 (3.14) | +0 | tip not resolved
+K=0.02     n=10 | 599/600 |  -10.60 /  -13.19, max  13.19, tip gap 1.6e-04 | +1.00 (3.14) | +1 | tip not resolved
+K=0.038    n= 1 | 600/600 |   -0.28 /   -0.28, max   0.28, tip gap 2.9e-06 | +0.00 (1.01) | +0 | resolved, agrees
+K=0.038    n= 2 | 600/600 |   -1.21 /   -1.21, max   1.21, tip gap 6.1e-06 | +1.00 (0.45) | +1 | resolved, agrees
+K=0.038    n= 3 | 600/600 |   -1.99 /   -1.99, max   1.99, tip gap 9.8e-06 | +0.00 (0.25) | +0 | resolved, agrees
+K=0.038    n= 4 | 600/600 |   -2.76 /   -2.76, max   2.76, tip gap 5.1e-07 | +1.00 (0.24) | +1 | resolved, agrees
+K=0.038    n= 5 | 600/600 |   -3.55 /   -3.55, max   3.55, tip gap 7.8e-07 | -0.00 (0.31) | +0 | resolved, agrees
+K=0.038    n= 6 | 600/600 |   -4.35 /   -4.35, max   4.35, tip gap 2.6e-06 | +1.00 (0.92) | +1 | resolved, agrees
+K=0.038    n= 7 | 600/600 |   -5.15 /   -5.15, max   5.15, tip gap 2.6e-06 | -0.00 (1.83) | +0 | resolved, agrees
+K=0.038    n= 8 | 600/600 |   -5.96 /   -5.96, max   5.96, tip gap 5.9e-06 | +1.00 (2.72) | +1 | resolved, agrees
+K=0.038    n= 9 | 600/600 |   -6.76 /   -6.76, max   6.76, tip gap 1.7e-07 | +0.00 (3.00) | +0 | resolved, agrees
+K=0.038    n=10 | 600/600 |   -7.56 /   -7.56, max   7.56, tip gap 1.0e-06 | +1.00 (3.09) | +1 | resolved, agrees

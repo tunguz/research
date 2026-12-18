@@ -1,0 +1,16 @@
+# exact symbolic identities (sympy), produced by lame_symbolic.py
+S1  q'' - (q^2-1)/2 for q = 12 wp : -(12*g2 - 1)/2   -> zero iff g2 = 1/12
+S1  first integral (21) forces g3 = d0*(d0**2 - 3)/432 ; remaining P-coefficients: [0]
+S1  discriminant g2^3 - 27 g3^2 = -(d0 - 2)*(d0 - 1)**2*(d0 + 1)**2*(d0 + 2)/6912
+S1  roots of 4x^3 - x/12 - g3 (times 12): -4*(-P + d0)*(P**2 + P*d0 + d0**2 - 3)   i.e. q in {d0, (-d0 +- sqrt(12 - 3 d0^2))/2}
+S2  wp'' ' - 12 wp wp' = 0
+S3  y2'' - 12 wp y2 = 0
+S3  Y'' - q Y for the closed form Y = (-d0**3 + 3*d0 + q**3 - 3*q - 3*qp**2)/(d0**4 - 5*d0**2 + 4)  ; after the first integral qp^2 = q^3/3 - q + d0 - d0^3/3: 0
+S3  Y(0) = 1 , Y'(0) = 0
+S3  Wronskian Y q'' - Y' q' (using the first integral) = (d0 - 1)*(d0 + 1)/2
+S4  F(wp; B) = -B**3/225 - B*P**2/5 + B*g2/15 + P**3 + P*(2*B**2/75 - g2/4) - g3/4
+S4  P7 depends on wp? False
+S4  P7(B) = -B*(-16*B**6 + 504*B**4*g2 - 2376*B**3*g3 - 4185*B**2*g2**2 + 36450*B*g2*g3 + 3375*g2**3 - 91125*g3**2)/202500
+S4  P7(B) at g2 = 1/12 : B*(1024*B**6 - 2688*B**4 + 152064*B**3*g3 + 1860*B**2 - 194400*B*g3 + 5832000*g3**2 - 125)/12960000
+S4  P7(B) at g2 = 1/12, g3 = g3(d0) : B*(16*B**2 - 8*B*d0 + 5*d0**2 - 20)*(256*B**4 + 128*B**3*d0 - 16*B**2*d0**2 - 352*B**2 + 40*B*d0**3 - 280*B*d0 + 25*d0**4 - 50*d0**2 + 25)/51840000
+S5  P7 in the Jacobi eigenvalue h (up to a positive factor): -(h - 4*m - 4)*(h**2 - 10*h*m - 4*h + 9*m**2 + 24*m)*(h**2 - 4*h*m - 10*h + 24*m + 9)*(h**2 - 10*h*m - 10*h + 9*m**2 + 78*m + 9)/(207360000*(m**2 - m + 1)**(7/2))

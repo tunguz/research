@@ -1,0 +1,25 @@
+# Integer levels Theta = n + 1 (the order-n sets) along rays, f = 0.60. FLOATING POINT.
+# Every crossing with depth >= 1e-6 was located by regula falsi; D = dTheta/dr there (Richardson).
+# cross: number of refined crossings; neg: crossings with D <= 0; multi: (ray, level) pairs with more than
+# one sample bracket (a second crossing); then per level n+1: min over rays of eta_int = D (r_{n+2} - r_n)/2.
+c     K=0.0001 gam=0.707 Tc=0.16217 cross=1265 unresolved=49 neg=1 multi=0  [1: 2.09] [2: -0.786] [3: 0.187] [4: 0.265] [5: 0.564]
+c     K=0.001 gam=0.703 Tc=0.25890 cross=1265 unresolved=55 neg=0 multi=0  [1: 1.61] [2: 0.595] [3: 0.0239] [4: 0.508] [5: 0.379]
+c     K=0.005 gam=0.685 Tc=0.39181 cross=1267 unresolved=53 neg=0 multi=0  [1: 1.21] [2: 0.644] [3: 0.518] [4: 0.513] [5: 0.454]
+c     K=0.01 gam=0.661 Tc=0.49968 cross=1479 unresolved=61 neg=0 multi=0  [1: 0.969] [2: 0.708] [3: 0.567] [4: 0.547] [5: 0.498] [6: 0.586]
+c     K=0.015 gam=0.635 Tc=0.60385 cross=1490 unresolved=50 neg=0 multi=0  [1: 0.766] [2: 0.781] [3: 0.621] [4: 0.587] [5: 0.544] [6: 0.466]
+c     K=0.02 gam=0.605 Tc=0.72345 cross=1702 unresolved=58 neg=0 multi=0  [1: 0.558] [2: 0.872] [3: 0.682] [4: 0.63] [5: 0.627] [6: 0.535] ... deeper levels min 0.42
+c     K=0.025 gam=0.571 Tc=0.88114 cross=1713 unresolved=47 neg=0 multi=0  [1: 0.248] [2: 1.03] [3: 0.75] [4: 0.68] [5: 0.671] [6: 0.615] ... deeper levels min 0.54
+c     K=0.03 gam=0.529 Tc=1.12304 cross=1706 unresolved=54 neg=0 multi=0  [2: 1.25] [3: 0.833] [4: 0.741] [5: 0.735] [6: 0.707] [7: 0.632] ... deeper levels min 0.477
+c     K=0.034 gam=0.486 Tc=1.43545 cross=1927 unresolved=53 neg=0 multi=0  [2: 0.859] [3: 0.932] [4: 0.801] [5: 0.798] [6: 0.78] [7: 0.684] ... deeper levels min 0.554
+c     K=0.037 gam=0.445 Tc=1.77455 cross=2154 unresolved=46 neg=0 multi=0  [2: 0.428] [3: 1.08] [4: 0.857] [5: 0.858] [6: 0.832] [7: 0.74] ... deeper levels min 0.634
+c     K=0.0384 gam=0.421 Tc=1.98612 cross=2364 unresolved=56 neg=0 multi=0  [2: 0.072] [3: 1.37] [4: 0.892] [5: 0.891] [6: 0.86] [7: 0.767] ... deeper levels min 0.574
+c     K=0.0384857 gam=0.419 Tc=2.00104 cross=2300 unresolved=56 neg=78 multi=156  [3: 1.46] [4: 0.894] [5: 0.893] [6: 0.862] [7: 0.77] [8: 0.688] ... deeper levels min 0.575
+c     K=0.0395 gam=0.399 Tc=2.20535 cross=2363 unresolved=57 neg=0 multi=0  [3: 1.17] [4: 0.93] [5: 0.92] [6: 0.885] [7: 0.794] [8: 0.727] ... deeper levels min 0.619
+c     K=0.041 gam=0.360 Tc=2.68399 cross=2800 unresolved=60 neg=0 multi=0  [3: 0.564] [4: 1.05] [5: 0.969] [6: 0.926] [7: 0.842] [8: 0.793] ... deeper levels min 0.742
+c     K=0.0425 gam=0.301 Tc=3.69482 cross=3231 unresolved=69 neg=0 multi=0  [4: 0.578] [5: 1.12] [6: 0.992] [7: 0.908] [8: 0.878] [9: 0.869] ... deeper levels min 0.686
+c     K=0.0433 gam=0.244 Tc=5.08135 cross=3674 unresolved=66 neg=0 multi=0  [6: 1.4] [7: 0.991] [8: 0.954] [9: 0.93] [10: 0.939] [11: 0.933] ... deeper levels min 0.714
+c     K=0.0436 gam=0.205 Tc=6.48918 cross=4350 unresolved=50 neg=0 multi=0  [7: 0.836] [8: 1.07] [9: 0.979] [10: 0.975] [11: 0.966] [12: 0.937] ... deeper levels min 0.835
+c     K=0.04375647983 gam=0.170 Tc=8.30665 cross=5211 unresolved=69 neg=0 multi=0  [9: 1.06] [10: 1.05] [11: 1.01] [12: 0.969] [13: 0.962] [14: 0.954] ... deeper levels min 0.809
+c     K=0.04381156477 gam=0.150 Tc=9.72633 cross=5867 unresolved=73 neg=0 multi=0  [10: 0.564] [11: 1.13] [12: 1.01] [13: 0.989] [14: 0.972] [15: 0.976] ... deeper levels min 0.859
+c     K=0.04387921087 gam=0.100 Tc=15.79431 cross=8495 unresolved=85 neg=0 multi=0  [16: 0.47] [17: 1.13] [18: 1.03] [19: 1] [20: 0.997] [21: 0.993] ... deeper levels min 0.93
+c     K=0.0438936107 gam=0.060 Tc=27.95130 cross=13746 unresolved=114 neg=0 multi=0  [28: 0.206] [29: 1.23] [30: 1.03] [31: 1.01] [32: 1] [33: 1] ... deeper levels min 0.973
