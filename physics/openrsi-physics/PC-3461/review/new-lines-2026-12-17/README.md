@@ -129,5 +129,5 @@ The studies' bulk data (census grids, ray files, sectors: about 2 GB) lived in a
 
 ## 8. Where the work lives
 
-- The review passes up to the depth program are on branch claude/pc-3461-exterior-review, open as pull request 8 of this repository. A snapshot branch is open as pull request 9. Neither had been merged into main when this was written.
-- This folder, the helper script and the reviewer corrections of 17–18 December were written after that branch's last commit. Check git status before assuming they are committed.
+- The review passes up to the depth program were on branch `claude/pc-3461-exterior-review` (pull request #8), and the research snapshot was on `claude/pc-3461-connectivity-snapshot` (pull request #9).
+- **Frozen on 18 December 2026:** this folder, `dump_census_profiles.py`, and the 17–18 December reviewer corrections were committed to `claude/pc-3461-exterior-review` (`6539489`), and both PR #9 and PR #8 were merged cleanly into `main`. See [SUBMISSION.md](../../SUBMISSION.md) for the frozen deliverables, OpenPhysics-Bench `affineness_iff_positive` submission brief, and manuscript checklist.
