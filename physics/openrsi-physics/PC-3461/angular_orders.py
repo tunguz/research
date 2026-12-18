@@ -1,6 +1,7 @@
 """Certified non-affine order ranges at a rational angular level K.
 
-Use ordered axes and Lambda=-1, c=1. See FINITE_PROGRESS.md for scope.
+Use ordered axes and Lambda=-1, c=1. Counts allow all endpoint slope
+ratios at the specified angular level. See FINITE_PROGRESS.md for scope.
 Exact fractions by default. An optional Taylor refinement uses python-flint.
 """
 
@@ -14,6 +15,12 @@ if not __debug__:
     raise RuntimeError("Use assertions.")
 
 LIMIT = Q(32, 729)
+# All K>0 at order one. See research/detached/positive_orders/sections.md.
+ONE_ANGULAR_CUTOFF = Q(0)
+# All K>0 at order two. See research/detached/order_two/README.md.
+TWO_ANGULAR_CUTOFF = Q(0)
+# All K>0 at order three. See research/detached/order_three/README.md.
+THREE_ANGULAR_CUTOFF = Q(0)
 # Independent strict shooting brackets, checked against the peak table.
 ONE_LOW = Q("0.03849163513575257036639")
 ONE_HIGH = Q("0.03849163513575257036641")
@@ -69,15 +76,15 @@ def log_ratio_bounds(ratio, pairs):
 
 
 def cap_width(n):
-    """Certified width below K_n. Multiplicative at 0, 1, 2, 4, 6."""
+    """Angular counts only. Multiplicative at 0, 1, 2, 3, 4, 6."""
     if n == 0:
-        return Q(1, 160)
+        return Q(1)  # Every positive level below K_0. See ORDER_ZERO_CONNECTIVITY.md.
     if n == 1:
-        return 3 * b(n) ** 2 / 500
+        return Q(1)  # The non-affine comparison extends to arbitrarily small K.
     if n == 2:
-        return b(n) ** 2 / 80
+        return 1 - TWO_ANGULAR_CUTOFF / seed(2)
     if n == 3:
-        return 11 * b(n) ** 2 / 5000
+        return 1 - THREE_ANGULAR_CUTOFF / seed(3)
     if n == 4:
         return b(n) ** 2 / 1000
     if n == 6:
@@ -89,8 +96,10 @@ def cap_width(n):
 
 def in_cap(K, n):
     """Test the certified interval exactly, refining logarithms as needed."""
+    if K <= 0:
+        return False
     width = cap_width(n)
-    if n in (0, 1, 2, 4, 6):
+    if n in (0, 1, 2, 3, 4, 6):
         return K >= seed(n) * (1 - width)
     return width is not None and above_cutoff(K, seed(n), width)
 
@@ -164,7 +173,7 @@ def high_odd(K, n, degree):
 
 
 def fiber(K, n, degree=0):
-    """Return proven counts or bounds only. The input K must be positive."""
+    """Count angular components at K > 0, with the slope ratio free."""
     K = Q(K)
     if K <= 0 or n < 0 or degree < 0 or degree == 1:
         raise ValueError("Use K>0, n>=0, and degree zero or at least two.")
@@ -179,13 +188,13 @@ def fiber(K, n, degree=0):
 
 
 def last_covered(K):
-    """Greatest n with L_n <= K, or -1 below all the certified intervals."""
+    """Last order covered by a resonance interval. The first four start at zero."""
     K = Q(K)
     if not 0 < K < LIMIT:
         raise ValueError("Use 0 < K < 32/729.")
     left = adjacent(K)
     step = 1
-    # L_n increases to LIMIT, see FINITE_PROGRESS.md section 2.
+    # L_n is nondecreasing with limit LIMIT, see FINITE_PROGRESS.md section 2.
     while in_cap(K, left + step):
         step *= 2
     right = left + step
@@ -233,7 +242,7 @@ if __name__ == "__main__":
         action="append",
         type=int,
         default=[],
-        help="also check the fiber of this order",
+        help="also check the angular fiber of this order, allowing all slope ratios",
     )
     cli.add_argument(
         "--degree",

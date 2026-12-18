@@ -1,8 +1,8 @@
 # PC-3461 review response and verification record
 
-**14 December 2026. Local revision for discussion.**
+**Review of 14 December 2026, updated 15 December 2026.**
 
-The [revised manuscript](../../output/pdf/PC-3461-biaxial-horizons-revision.pdf) and [source](../../output/pdf/PC-3461-biaxial-horizons-revision.tex) are separate from the 13-page version in [PR 4](https://github.com/tunguz/research/pull/4). The earlier statement that the work was local described the state before the later instruction to publish. This revision has no assigned author. Authorship and any submission require separate decisions.
+The [current manuscript](../../output/pdf/PC-3461-biaxial-horizons.pdf) and [LaTeX source](../../output/pdf/PC-3461-biaxial-horizons.tex) incorporate the corrections below. The [14 December review PDF](../../output/pdf/PC-3461-biaxial-horizons-revision.pdf) and [its source](../../output/pdf/PC-3461-biaxial-horizons-revision.tex) preserve the version examined here. The 13-page draft in [PR 4](https://github.com/tunguz/research/pull/4) is superseded. The manuscript remains anonymous and unrefereed.
 
 ## Main correction
 
@@ -19,7 +19,7 @@ The leading coefficient vanishes at \(\alpha=40513/2086812\). No sign at that sp
 
 ## Other review findings
 
-- The [proposed notes patch](notes.patch) attributes [Symmetries of extremal horizons](https://arxiv.org/abs/2512.10200) to Alex Colling and uses [Durkee and Reall (B.8)](https://arxiv.org/pdf/1012.4805#page=30) for the normalization. It also corrects the entropy and exterior summaries. The original repository notes and archive are unchanged.
+- The [historical notes patch](notes.patch) attributes [Symmetries of extremal horizons](https://arxiv.org/abs/2512.10200) to Alex Colling and uses [Durkee and Reall (B.8)](https://arxiv.org/pdf/1012.4805#page=30) for the normalization. It also corrects the entropy and exterior summaries. The [literature review](../../research/literature.md) and [physics note](../../research/physics.md) now incorporate these corrections. The patch records the proposed edits against the earlier files.
 - The determinants in the follow-up agree for a structural reason. [Symbolic block reduction](block_check.py) verifies similarity of the homogeneous five-component transverse matrix \(T\) and \((M-2aI)/8\) for \(\kappa\ge2\), with \(a=4+12X\). At order 49 the transverse kernel and the bifurcation occur at different harmonics. Appendix A compares the two operators. The algebra does not supply metric reconstruction, a perturbation spectrum on the new family, or an exterior.
 - [The sample check](sample_brackets.py) reproduced the stratified sample indices and checked every row against the published [table](../../research/census_roots.csv.gz). All 120 rounded input triples were reconciled with the printed follow-up sample. The row numbers in [the result](sample_brackets.csv) start at one after the CSV header. None of the sampled rows belonged to the 40 earlier reverse-check discrepancies.
 - Keeping \(g,K\) at their exact binary64 values and centering \(p\) at the sum of its high and low words gave opposite open-side tests for \(p\pm10^{-20}\) in all 120 cases, including the 28 unresolved in double precision. The run used 64,398 verified Taylor steps. The initial amplitude is strictly increasing in \(p\) on the admissible domain, so matching nonzero endpoint signs persist across each bracket. Existence in each bracket uses the [open-side partition](../../NODAL_DOMAINS.md#2-two-open-sets-for-each-order). This uses the project's interval routines. It does not prove uniqueness, exclude unsampled profiles or constitute another census.
@@ -28,7 +28,7 @@ The leading coefficient vanishes at \(\alpha=40513/2086812\). No sign at that sp
 
 This record was reconstructed from the session messages. The earlier referee pass was an internal AI-agent reading. No external expert has reviewed the draft through this process. The agent checked the angular-integral derivative, fixed-spin Kerr Jacobian, some Taylor and harmonic calculations, and identified wording issues about multiple roots, nonzero boosts, endpoint regularity and the flat-limit crossing. The agent also identified the order-49 kernel. The 13-page draft incorporated these points. Neither that review nor the subsequent spot-checks establish priority or journal-level peer review.
 
-The 15-page revision adds the tilted order-zero calculation and spectral comparison. They are written and symbolic arguments outside Lean. The non-affine perturbation spectrum remains uncomputed. No stationary-point search or extension of the connectivity work was performed.
+The 15-page revision adds the tilted order-zero calculation and spectral comparison. They are written and symbolic arguments outside Lean. The calculations in this review did not address the non-affine perturbation spectrum or the connectivity question. Later work on perturbations is recorded in the [research guide](../../research/README.md).
 
 ## Replay
 
@@ -39,7 +39,7 @@ python3 -B review/response-2026-12-14/area_sign.py
 python3 -B review/response-2026-12-14/block_check.py
 python3 -B review/response-2026-12-14/area_numerical.py
 python3 -B review/response-2026-12-14/sample_brackets.py
-tectonic output/pdf/PC-3461-biaxial-horizons-revision.tex
+tectonic output/pdf/PC-3461-biaxial-horizons.tex
 ~~~
 
 The scripts read the published project files and do not require the local follow-up review folder. The sample check rewrites its CSV in this directory.

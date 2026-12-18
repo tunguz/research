@@ -2,6 +2,8 @@
 
 **Computer-assisted existence result · 14 December 2026 · Lean verification updated 15 December 2026**
 
+Read the [short paper](../../../output/pdf/PC-3461-Kerr-instability.pdf), its [source](../../../output/pdf/PC-3461-Kerr-instability.tex) and the [comparison with prior work](literature.md). The [Lean guide](../../../lean/EVANS.md) covers the exterior proof and the separate near-horizon eigenvalue calculation. This example concerns Kerr. It leaves nonlinear stability and the fate of the non-Kerr candidates open.
+
 Set the AdS radius to one. On the exact equal-spin extremal Kerr–AdS₅ exterior with $s=r_+^2=7/5$, the linearized vacuum Einstein equations admit a real, non-gauge perturbation proportional to $e^{\sigma T}$, invariant under both rotations, in base angular degree $j=2$. It is smooth up to the future horizon from the exterior in ingoing coordinates and normalizable with the round conformal boundary metric held fixed. In the nonrotating boundary clock,
 $$
  0.00282020163615369383 < \sigma < 0.00282020163615369385 .

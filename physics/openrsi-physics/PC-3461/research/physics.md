@@ -1,6 +1,6 @@
 # Entropy, angular momenta and a test for smooth exterior data
 
-**Research note, 14 December 2026.** At fixed angular momenta the first new branch has *more* horizon area than extremal Kerr–AdS close to the bifurcation. On the second branch the comparison changes sign. Orders 0 through 48 also pass a linear test for a smooth exterior. At order 49 the linear operator develops a kernel. These are local statements. The calculations below give no asymptotic mass, global exterior or stability conclusion.
+**Research note, revised 15 December 2026.** Near the first bifurcation the order-zero slice \(G'(0)=0\) has more area than extremal Kerr–AdS at the same two angular momenta. The equal-spin curve also has an excess. Other nearby solutions have a deficit. These comparisons give no dynamical stability criterion. A separate linear test for a smooth exterior uses invertibility at the homogeneous Kerr seeds through order 48. At order 49 its operator has a kernel, which does not rule out an exterior. The calculations here determine no asymptotic mass or global exterior.
 
 Sections 1–3 and 5 are mathematical arguments with exact symbolic checks, conditional on the [analytic branches](../BIFURCATION.md) and the cited field equations. Section 4 gives separate numerical evidence. None of the new calculations in this note has been formalized in Lean.
 
@@ -61,7 +61,7 @@ strictly increases from zero to infinity with \(X\), since \(X,Y<1/2\). Direct d
 \]
 Thus along any fixed spin ratio, \(j_+\) strictly increases with \(s\). The endpoint limits are zero and infinity, respectively, since \(X,Y\to0\) at one end and \(X,Y\to1/3\), \(b,d\to0\) at the other. This proves uniqueness, existence and analytic dependence. In what follows each comparison uses the same \(L,G_5,J_-,J_+\). The ODE constant \(K\) is free to differ.
 
-## 3. Exact fixed-spin entropy differences
+## 3. Entropy differences at matched spins
 
 On the central slice \(G'(0)=0\) use \(W=G'''/G\), \(\tau=W^{(n)}(0)/n!\) at order \(n\). The Jacobi polynomial at first order has degree \(n\) and nonzero top coefficient. Thus \(\tau\) is a valid local analytic coordinate, by the [branch theorem, §§2–3](../BIFURCATION.md). At orders zero and one it equals \(G'''(0)/G(0)\) and \(G''''(0)/G(0)\), respectively. In particular,
 \[
@@ -99,6 +99,17 @@ Use \(G_r'''=(GW)_r\), \(G_r''(0)=-(QW'+3Q'W)_r(0)/10\), \(G_r'(0)=0\) and leave
 The program checks the two values of \(K\) coincide. Use (1) squared to keep all coefficients rational. Solve for the Kerr Taylor coefficients one order at a time by the fixed nonsingular Jacobian of the squared spins at \((m_0,0)\). The script checks equality of both spins squared and vanishing of every lower coefficient of \(a_H^2/a_K^2-1\). Halving the first nonzero coefficient gives the table.
 
 [A separate polynomial check](charge_audit.py) verifies the undifferentiated orbit equation, projects the next equation onto the Jacobi mode to test the last undetermined constant, and integrates both Komar densities directly. All six Taylor expansions agree with the endpoint formulas through the stated degrees. It uses the same input profiles.
+
+### Varying the central slope at order zero
+
+The first row of the table concerns one slice of a two-parameter family. Write \(u=G'(0)\) and compare each solution on \(u=\alpha\tau\) with its own Kerr counterpart at the same two angular momenta. The spins may vary along the path. For fixed \(\alpha\),
+\[
+ \frac{S}{S_K(J_-,J_+)}-1 =
+ \left(\frac{3683}{1805895000}-\frac{13\alpha}{123750}\right)\tau^4+O(\tau^6).
+\]
+The coefficient is positive at \(\alpha=0\) and negative at \(\alpha=3/100\). At \(\alpha=40513/2086812\) it vanishes, so the quartic term gives no sign. Equal spins select \(u=-3\tau/140+O(\tau^3)\), giving a relative excess of \(53269\tau^4/12415528125+O(\tau^6)\). Thus equal spins and zero central slope describe different curves.
+
+See [the manuscript, §8.3](../output/pdf/PC-3461-biaxial-horizons.pdf), the [independent rational calculation](../review/response-2026-12-14/area_sign.py) and its [exact coefficients](../review/response-2026-12-14/exact.txt). The calculation also tests the location of the matched Kerr solution relative to its resonance. Neither that sign nor the area comparison establishes which branch is dynamically preferred.
 
 ## 4. Numerical comparison away from the seed
 
@@ -177,6 +188,8 @@ Run from the PC-3461 directory with Python, SymPy, NumPy and mpmath. The checks 
 ~~~sh
 python3 -B research/physics_series.py
 python3 -B research/charge_audit.py
+python3 -B review/response-2026-12-14/area_sign.py
+python3 -B review/response-2026-12-14/block_check.py
 python3 -B research/physics_transverse.py
 python3 -B research/physics.py 32 48 > research/physics.csv
 ~~~

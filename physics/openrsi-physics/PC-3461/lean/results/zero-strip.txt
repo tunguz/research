@@ -1,0 +1,60 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+ZeroDirectRows.lean SHA256 1aa7a24db1e8f8191a2e14d9d3c251e14e18858d3ab303ec9fb9579322b0eabd
+'PC3461.Projection.Zero.Direct.Box.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Box.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Box.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectRows
+ZeroDirectReturn.lean SHA256 376affaccde4e0946e25a071e5965636bf958a97799d0d5e4c11e79c544e84ab
+'PC3461.Projection.Zero.Direct.Ray.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Ray.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Ray.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Ray.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectReturn
+ZeroDirectJacobian.lean SHA256 ba52183634301c6a2f248ed3ec62167607cc6fd1c3fddf4add796abdbc515c8f
+'PC3461.Projection.Zero.Direct.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectJacobian
+ZeroDirectBounds.lean SHA256 2e2c5dfcf16864b49a654d6c721ae2ef3f8cc2c7659368da72011200669188ce
+'PC3461.Projection.Zero.Direct.Background.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Background.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Background.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectBounds
+ZeroStripRows.lean SHA256 7b02c8e0458c3bf71a1d7a2f810b047126b69590e2c50edc4788aaedf379eab1
+'PC3461.Projection.Zero.Strip.Box.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Box.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Box.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroStripRows
+ZeroStripReturn.lean SHA256 457b3edd4d9bfa497ac754e5000e772063fa7e9ccb242ea5509ee06bc7c3a379
+'PC3461.Projection.Zero.Strip.Ray.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Ray.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroStripReturn
+ZeroStripGrowth.lean SHA256 bab0fe0d285ac5391cca9784ebcb6de78858ba68b111d7a8c76930064c2271ec
+'PC3461.Projection.Zero.Strip.Segment.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroStripGrowth
+ZeroStripPrimitive.lean SHA256 3b47e3a7b1d7f4232758ca93ae50d279ff3203a64de022ec058e636fef1ead83
+'PC3461.Projection.Zero.Strip.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.warp_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.warp_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroStripPrimitive
+ZeroStripSlope.lean SHA256 0d885f0a7a92774b7c6171bf4d8081e53ab30bb7c4555b6acfd90e20f626de6f
+'PC3461.Projection.Zero.Strip.Segment.compare_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.slope_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroStripSlope
+ZeroStripFree.lean SHA256 5272f363b50918e13fce339de625cb991829769d642d8ab681cfe2e8bef762f9
+'PC3461.Projection.Zero.Strip.Column.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Column.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.exclude_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Strip.Segment.free_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroStripFree
+PASS 20 new results across 6 modules
+Exporting PC3461.Projection.Zero.Strip.Box.rate PC3461.Projection.Zero.Strip.Box.bound PC3461.Projection.Zero.Strip.Box.rows PC3461.Projection.Zero.Strip.Ray.tangent PC3461.Projection.Zero.Strip.Ray.obstruction PC3461.Projection.Zero.Strip.tangent PC3461.Projection.Zero.Strip.Segment.mode PC3461.Projection.Zero.Strip.Segment.rows PC3461.Projection.Zero.Strip.Segment.growth PC3461.Projection.Zero.Strip.envelope PC3461.Projection.Zero.Strip.Segment.warp_rate PC3461.Projection.Zero.Strip.Segment.warp_change PC3461.Projection.Zero.Strip.Segment.compare_log PC3461.Projection.Zero.Strip.Segment.log_error PC3461.Projection.Zero.Strip.Segment.coefficients PC3461.Projection.Zero.Strip.Segment.slope_test PC3461.Projection.Zero.Strip.Column.triangle PC3461.Projection.Zero.Strip.Column.locate PC3461.Projection.Zero.Strip.Segment.exclude_column PC3461.Projection.Zero.Strip.Segment.free_slope
+Exported bytes 100775992
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

@@ -3,7 +3,9 @@
 Run python3 -B lean/verify_negative.py from PC-3461. The base proof is
 rebuilt first. Classification modules and exports stay in a fresh private
 directory, with no access to old classification builds via LEAN_PATH.
+Add --sign to include the proposed two-sign affineness criterion.
 """
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from graphlib import CycleError, TopologicalSorter
 from hashlib import sha256
@@ -47,10 +49,10 @@ CORE = {
 }
 
 
-def build_levels(directory):
+def build_levels(directory, root=MODULE):
     """Follow the local imports of the final module back to Comparison."""
     graph = {}
-    pending = [MODULE]
+    pending = [root]
     while pending:
         name = pending.pop()
         if name in graph:
@@ -102,7 +104,8 @@ def audit_reports(outputs):
     return sorted(targets)
 
 
-def build_and_check(directory):
+def build_and_check(directory, *, sign=False):
+    root = "SignCriterion" if sign else MODULE
     shutil.copyfile(OFFICIAL / "audit/Comparison.olean", directory / "Comparison.olean")
     os.environ["LEAN_PATH"] += os.pathsep + str(directory)
 
@@ -115,19 +118,26 @@ def build_and_check(directory):
 
     outputs = {}
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for level in build_levels(directory):
+        for level in build_levels(directory, root):
             for module, output in zip(level, pool.map(compile_module, level)):
                 print(output, end="", flush=True)
                 outputs[module] = output
     targets = audit_reports(outputs)
-    log = checked(["leanchecker", "--verbose", MODULE], directory)
-    if "replaying " + MODULE not in log:
-        raise SystemExit("Missing kernel replay of " + MODULE)
-    print("PASS  kernel replay of " + MODULE, flush=True)
-    replay(directory, MODULE, targets)
+    if sign and "PC3461.affineness_iff_positive" not in targets:
+        raise SystemExit("Missing affineness criterion")
+    for module in dict.fromkeys((MODULE, root)):
+        log = checked(["leanchecker", "--verbose", module], directory)
+        if "replaying " + module not in log:
+            raise SystemExit("Missing kernel replay of " + module)
+        print("PASS  kernel replay of " + module, flush=True)
+    replay(directory, root, targets)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sign", action="store_true",
+                        help="also check the proposed replacement statement for both signs")
+    args = parser.parse_args()
     print("Rechecking challenge definitions, statement and base module", flush=True)
     base = checked([sys.executable, "-B", "lean/verify.py"], HERE.parent)
     if "PASS  kernel replay of local proofs" not in base:
@@ -138,7 +148,7 @@ def main():
     print("Comparison.lean SHA256", sha256((audit / "Comparison.lean").read_bytes()).hexdigest(),
           flush=True)
     with TemporaryDirectory(dir=audit) as directory:
-        build_and_check(Path(directory))
+        build_and_check(Path(directory), sign=args.sign)
 
 
 if __name__ == "__main__":

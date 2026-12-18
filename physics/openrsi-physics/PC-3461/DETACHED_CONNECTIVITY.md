@@ -56,6 +56,13 @@ sign. For **each** allowed pair the following hold.
    Four analytic functions give exact signed counts in the middle strip outside
    \(O(K+e^{-cn})\) neighborhoods of finitely many limiting offsets.
 
+**Update on items 5–7.** The [completed derivative signs](research/detached/general/ends.md#3-consequences-for-counts-at-prescribed-slope-ratio)
+remove the exception in item 5. At every sufficiently high order
+the C–C line has one profile per sign for every real \(r\), with
+no critical point of the ratio. In the positive-\(K\) middle strip
+the C rows each contribute one solution and B has exactly one
+minimum. Row A requires separate analysis.
+
 These statements use the [exterior uniqueness certificate](EXTERIOR_COUNT.md)
 and the [large-ratio theorem](SLOPE_ARCS.md). They are independent of
 the finite-order calculation for A–C and B–C. Sections 6–8 also use the

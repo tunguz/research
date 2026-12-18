@@ -1,0 +1,51 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+ZeroConeSchur.lean SHA256 8bec08cd03c5990b83403153d7ccc2d1ddffaef8e5e2674e101949c63871026b
+'PC3461.Projection.Zero.Cone.sound5' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeSchur
+ZeroConeVertices.lean SHA256 4c43fba95fe246c917ff4f94cb885c729258a03e3f0cf019b3634bda68e3d15a
+'PC3461.Projection.Zero.Cone.checked' does not depend on any axioms
+'PC3461.Projection.Zero.Cone.vertex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeVertices
+ZeroConeMatrix.lean SHA256 39e4bbf1b5c0c1148a307f90329d3ce31b3ab8eabe10eeba6436649ae144fa76
+'PC3461.Projection.Zero.Cone.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeMatrix
+ZeroConeGrowth.lean SHA256 bce5b794ae8bd44d992557ec77334f1dcbdcd3e65f17f637b4a955f5db8db1a4
+'PC3461.Projection.Zero.Cone.energy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Variation.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.OnRay.exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.OnRay.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeGrowth
+ZeroConeForward.lean SHA256 f2f90a7bac724a65809c531516c910100a5c5d32ee0e209460d88dae26cc4c44
+'PC3461.Projection.Zero.Cone.Return.acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.u_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.a_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.v_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Return.t_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeForward
+ZeroConeCap.lean SHA256 45aeb378a156c430d94a8707815a8c3cc09f8180d00400389e4427f2970cc3fd
+'PC3461.Projection.Zero.Cone.Linear.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Cap.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.cap_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.fixed_slope_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeCap
+ZeroConeCorrect.lean SHA256 699b86066443de2683f0d5cfe2a7660c0fffff17ffe4800942411ae3004911ca
+'PC3461.Projection.Zero.Cone.Elapsed.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.terminal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeCorrect
+ZeroConeCover.lean SHA256 d834b1141e4c8043ec4385bc01c67526e3470aacbb38f2f3eadaf58ce5f2a7c5
+'PC3461.Projection.Zero.Cone.Jet.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.radial_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.ridge_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.Terminal.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Cone.one_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroConeCover
+Exporting PC3461.Projection.Zero.Cone.sound5 PC3461.Projection.Zero.Cone.checked PC3461.Projection.Zero.Cone.vertex_pos PC3461.Projection.Zero.Cone.box PC3461.Projection.Zero.Cone.positive PC3461.Projection.Zero.Cone.energy_deriv PC3461.Projection.Zero.Cone.Variation.growth PC3461.Projection.Zero.Cone.OnRay.exponential_bound PC3461.Projection.Zero.Cone.OnRay.unbounded PC3461.Projection.Zero.Cone.Return.acceleration PC3461.Projection.Zero.Cone.Return.barrier PC3461.Projection.Zero.Cone.Return.u_upper PC3461.Projection.Zero.Cone.Return.a_upper PC3461.Projection.Zero.Cone.Return.v_upper PC3461.Projection.Zero.Cone.Return.t_upper PC3461.Projection.Zero.Cone.Linear.ray PC3461.Projection.Zero.Cone.Cap.limit PC3461.Projection.Zero.Cone.cap_obstruction PC3461.Projection.Zero.Cone.fixed_slope_test PC3461.Projection.Zero.Cone.Elapsed.correct PC3461.Projection.Zero.Cone.terminal_test PC3461.Projection.Zero.Cone.Jet.bounds PC3461.Projection.Zero.Cone.radial_cover PC3461.Projection.Zero.Cone.panels PC3461.Projection.Zero.Cone.ridge_cover PC3461.Projection.Zero.Cone.Terminal.success PC3461.Projection.Zero.Cone.one_end
+Exported bytes 103406798
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

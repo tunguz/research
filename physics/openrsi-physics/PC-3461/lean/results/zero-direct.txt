@@ -1,0 +1,27 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+ZeroDirectRows.lean SHA256 1aa7a24db1e8f8191a2e14d9d3c251e14e18858d3ab303ec9fb9579322b0eabd
+'PC3461.Projection.Zero.Direct.Box.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Box.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Box.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectRows
+ZeroDirectReturn.lean SHA256 376affaccde4e0946e25a071e5965636bf958a97799d0d5e4c11e79c544e84ab
+'PC3461.Projection.Zero.Direct.Ray.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Ray.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Ray.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Ray.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectReturn
+ZeroDirectJacobian.lean SHA256 ba52183634301c6a2f248ed3ec62167607cc6fd1c3fddf4add796abdbc515c8f
+'PC3461.Projection.Zero.Direct.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectJacobian
+ZeroDirectBounds.lean SHA256 2e2c5dfcf16864b49a654d6c721ae2ef3f8cc2c7659368da72011200669188ce
+'PC3461.Projection.Zero.Direct.Background.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Background.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC3461.Projection.Zero.Direct.Background.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel replay ZeroDirectBounds
+Exporting PC3461.Projection.Zero.Direct.Box.rows PC3461.Projection.Zero.Direct.Box.rate PC3461.Projection.Zero.Direct.Box.expand PC3461.Projection.Zero.Direct.Ray.control PC3461.Projection.Zero.Direct.Ray.upper PC3461.Projection.Zero.Direct.Ray.tangent PC3461.Projection.Zero.Direct.Ray.obstruction PC3461.Projection.Zero.Direct.jacobian PC3461.Projection.Zero.Direct.Background.ratio PC3461.Projection.Zero.Direct.Background.box PC3461.Projection.Zero.Direct.Background.tangent
+Exported bytes 88846913
+Lean default kernel accepts the solution
+leanchecker exit code 0
+nanoda_bin exit code 0
+PASS  exported declarations replayed in Lean and Nanoda

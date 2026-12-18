@@ -1,5 +1,9 @@
 # An effective long passage at every angular constant
 
+The [uniform phase estimate](research/detached/general/phase.md)
+uses the passage bounds below to give a phase error bounded
+independently of both order and angular constant on \(I\).
+
 Work at \(0<K<32/729\), with ordered axes and a regular mode of
 order \(n\), including affine resonances. Use the upper homogeneous
 root \(m\in(1/3,1/2)\), \(\gamma=\sqrt{3m-1}\),

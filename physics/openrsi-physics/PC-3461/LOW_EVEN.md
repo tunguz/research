@@ -1,8 +1,8 @@
 # Wider transition intervals at orders 0, 2, 4 and 6
 
-**Extensions.** The [order-zero proof](ZERO_SCHUR.md) and
+**Extensions.** The [order-zero derivative proof](research/detached/zero_band.md) and
 [order-two proof](TWO_MOMENT.md) now give both counting tables down
-to \(159K_0/160\) and \(K_2(1-b_2^2/80)\), respectively.
+to \(99K_0/100\) and \(K_2(1-b_2^2/80)\), respectively.
 The [order-four and order-six proof](EVEN_DISK.md) extends both
 tables to \(K_4(1-b_4^2/1000)\) and \(K_6(1-b_6^2/2500)\).
 

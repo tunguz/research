@@ -1,5 +1,9 @@
 # A long interval at the natural scale for every angular constant
 
+The [dyadic estimates](research/detached/general/phase.md#5-effective-orders-for-interior-control)
+give this comparison for \(n\gamma\ge4\cdot10^9\), with at most
+\(10^9/\gamma\) omitted zeros.
+
 Use the [passage notation](EFFECTIVE_BAND.md), including the upper
 homogeneous root \(m\), \(\gamma=\sqrt{3m-1}\), \(X=\log(G/m)\),
 \(h=U_0-U\), \(v=X_s\), \(p=-h_s\), \(r=Q_x/\sqrt Q\). Write

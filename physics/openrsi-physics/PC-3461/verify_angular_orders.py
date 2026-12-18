@@ -4,6 +4,9 @@ from fractions import Fraction as Q
 from math import factorial
 from angular_orders import (
     LIMIT,
+    ONE_ANGULAR_CUTOFF,
+    TWO_ANGULAR_CUTOFF,
+    THREE_ANGULAR_CUTOFF,
     ONE_LOW,
     ONE_HIGH,
     THREE_LOW,
@@ -58,14 +61,14 @@ for n in [*range(401), 1001, 10**18, 10**18 + 1]:
         )
         assert fiber(k * (1 + Q(226, (n + 3) ** 9)), n) == "empty"
     if n == 0:
-        width = Q(1, 160)
+        width = Q(1)
     elif n == 1:
-        width = 3 * b(1) ** 2 / 500
+        width = 1 - ONE_ANGULAR_CUTOFF / seed(1)
     elif n == 2:
-        width = b(n) ** 2 / 80
+        width = 1 - TWO_ANGULAR_CUTOFF / k
     elif n == 3:
-        width = Q(11, 696200)
-        assert width == 11 * b(n) ** 2 / 5000
+        width = 1 - THREE_ANGULAR_CUTOFF / k
+        assert 11 * b(n) ** 2 / 5000 == Q(11, 696200) < width
     elif n in (5, 8, 10, 12):
         width = b(n) ** 2 / 10**5
         assert fiber(k * (1 - width / 2), n - 1) == "empty"
@@ -84,12 +87,13 @@ for n in [*range(401), 1001, 10**18, 10**18 + 1]:
         width = b(n) ** 2 / 10**5
     assert cap_width(n) == width >= b(n) ** 2 / 10**5
     assert fiber(k * (1 - width / 2), n) == "one open arc of each sign"
-    assert "unresolved" in fiber(k * (1 - 2 * width), n)
+    if n >= 4:
+        assert "unresolved" in fiber(k * (1 - 2 * width), n)
     if n and n % 2 == 0:
         thin = Q(1, 10**44 * ((n + 3) ** 2 * (n + 4)) ** 2)
         assert fiber(k * (1 - thin / 2), n - 1) == "empty"
 # Adaptive comparison reaches both sides of each lower angular boundary.
-for n in (3, 5, *range(7, 201), 10**18):
+for n in (5, *range(7, 201), 10**18):
     w = cap_width(n)
     # Consecutive Taylor sums straddle the true lower cutoff.
     above = sum((-w) ** j / factorial(j) for j in range(9))
@@ -102,8 +106,8 @@ print("PASS uniform angular width, order-three extension and two-sided cutoff te
 # Widths of the larger chart can span consecutive resonances.
 for n in (1_599_997, 10**18 - 1):
     assert fiber(seed(n), n + 1) == "one open arc of each sign"
-assert last_covered(seed(0) / 2) == -1
-assert last_covered(Q(650133, 23529800)) == 0
+assert last_covered(seed(0) / 2) == 3
+assert last_covered(Q(650133, 23529800)) == 3
 assert describe(Q(650133, 23529800), orders=(0,)) == describe(Q(650133, 23529800))
 assert last_covered(seed(1_499_997)) == 1_499_997
 assert last_covered(seed(1_499_998)) == 1_499_999
@@ -115,7 +119,7 @@ for n in (3_500_000, 10**18):
     assert fiber(k, end) == "one open arc of each sign"
     assert "unresolved" in fiber(k, end + 1)
     assert f"Orders {n + 1} through {end} — one open arc of each sign." in describe(k)
-print("PASS first neighboring overlap and complete ranges of certified two-arc counts")
+print("PASS persistent neighboring overlap and complete ranges of certified two-arc counts")
 for n, (a, bnd) in maximum_table().items():
     assert bnd - a < Q(1, 10**27)
     assert fiber(a, n) == "one negative circle" and fiber(bnd, n) == "empty"
@@ -165,38 +169,105 @@ for n in (-1, 0, 2):
     else:
         raise AssertionError("Invalid odd order accepted")
 print("PASS 98 strict odd maximum brackets and all upper intervals")
-cut0 = seed(0) * Q(159, 160)
-assert cut0 == Q(519453, 18823840)
-assert last_covered(cut0) == 0
-assert last_covered(cut0 - Q(1, 10**50)) == -1
+cut0 = seed(0) * Q(99, 100)
+assert cut0 == Q(323433, 11764900)
+assert fiber(Q(519453, 18823840), 0) == "one open arc of each sign"
 assert fiber(Q(650133, 23529800), 0) == "one open arc of each sign"
 assert fiber(Q(6533637, 235298000), 0) == "one open arc of each sign"
-assert "unresolved" in fiber(cut0 - Q(1, 10**50), 0)
+assert ONE_ANGULAR_CUTOFF == 0
+eps = Q(1, 10**80)
+old_lower = Q(1, 1024)
+for k in (
+    eps**2, old_lower / 2, old_lower - eps, old_lower, old_lower + eps, Q(1, 256), Q(1, 128),
+    cut0 - Q(1, 10**50), cut0, seed(0) - eps,
+):
+    assert fiber(k, 0) == fiber(k, 1) == "one open arc of each sign"
+    assert last_covered(k) == 3
+    assert fiber(k, 2) == "one open arc of each sign"
+    assert describe(k, orders=(0, 1)) == describe(k) == [
+        "Every order from 0 occurs with both signs.",
+        "Orders 0 through 3 — one open arc of each sign.",
+    ]
+for k in (Q(1, 1000), Q(1, 1025), Q(1, 65537), Q(1, 10**100)):
+    assert fiber(k, 0) == fiber(k, 3) == "one open arc of each sign"
+    assert last_covered(k) == 3
+for k in (seed(0), seed(0) + eps, seed(1) - eps):
+    assert last_covered(k) == 3
+    assert describe(k) == [
+        "Every order from 1 occurs with both signs.",
+        "Orders 1 through 3 — one open arc of each sign.",
+        "Order 0 — empty.",
+    ]
+print("PASS full order-zero angular interval and exact overlap with order one")
 assert fiber(cut0, 0) == "one open arc of each sign"
 assert fiber(seed(0), 0) == "empty"
-cut2 = seed(2) * (1 - b(2) ** 2 / 80)
-assert cut2 == Q(332173981728, 7984925229121)
-assert last_covered(cut2) == 2
-assert last_covered(cut2 - Q(1, 10**50)) == 1
-assert fiber(Q(332211039552, 7984925229121), 2) == "one open arc of each sign"
-assert "unresolved" in fiber(cut2 - Q(1, 10**50), 2)
-assert fiber(cut2, 2) == "one open arc of each sign"
-assert ONE_HIGH < cut2 and fiber(cut2, 1) == "empty"
+old_cut2 = seed(2) * (1 - b(2) ** 2 / 80)
+assert old_cut2 == Q(332173981728, 7984925229121)
+assert TWO_ANGULAR_CUTOFF == 0
+assert seed(0) < seed(1) < ONE_HIGH < old_cut2 < seed(2)
+assert last_covered(seed(1)) == 3
+for k in (old_cut2, Q(332211039552, 7984925229121), seed(2) - eps):
+    assert fiber(k, 2) == "one open arc of each sign"
+    assert fiber(k, 1) == "empty"
+# Check both sides of the new small-level comparisons and band boundaries.
+for k in (eps**3, Q(1, 10000), Q(1, 8192), Q(1, 380), Q(1, 256), Q(1, 128), Q(1, 64)):
+    for x in (k - eps**4, k, k + eps**4):
+        assert last_covered(x) == 3
+        assert all(fiber(x, n) == "one open arc of each sign" for n in range(4))
+        assert "Orders 0 through 3 — one open arc of each sign." in describe(x)
+for k in (Q(1, 32), old_cut2):
+    for x in (k - eps, k, k + eps):
+        assert fiber(x, 2) == "one open arc of each sign"
+for k in (Q(0), -eps):
+    try:
+        fiber(k, 2)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Nonpositive K accepted at order two")
+assert fiber(seed(2) + eps, 2) == "empty"
 assert fiber(seed(2), 2) == "empty"
-print("PASS enlarged rational cutoffs at orders 0, 1, 2, 4 and 6")
-cut = seed(1) * (1 - 3 * b(1) ** 2 / 500)
+print("PASS full order-two angular range and rational cutoffs at orders 4 and 6")
+assert THREE_ANGULAR_CUTOFF == 0
+for k in (Q(0), -eps):
+    try:
+        fiber(k, 3)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Nonpositive K accepted at order three")
+for k in (eps, Q(21175, 2**37), *(Q(1, 2**d) for d in range(23, 5, -1)),
+          Q(3, 128), Q(7, 256), Q(1, 32), Q(5, 128), seed(2), seed(3) - eps):
+    for x in (k - eps, k, k + eps):
+        if 0 < x < seed(3):
+            assert "unresolved" in fiber(x, 4)
+            assert last_covered(x) == 3
+            assert fiber(x, 3) == "one open arc of each sign"
+assert fiber(seed(3), 3) == "one negative open arc"
+assert fiber(seed(3) + eps, 3) == "one negative circle"
+print("PASS full order-three angular range, internal joins and resonance")
+cut = seed(1) * (1 - cap_width(1))
+assert cut == ONE_ANGULAR_CUTOFF
+old_cut = seed(1) * (1 - 3 * b(1) ** 2 / 500)
 a, bnd = maximum_table()[1]
-assert cut == Q(5021146473, 130516915360)
+assert old_cut == Q(5021146473, 130516915360)
+assert fiber(old_cut - eps, 1) == fiber(old_cut, 1) == "one open arc of each sign"
 assert fiber(Q(".038475"), 1) == "one open arc of each sign"
-assert seed(0) < cut < seed(1) < ONE_LOW < a < bnd < ONE_HIGH < seed(2)
-assert "unresolved" in fiber(cut - Q(1, 10**40), 1)
-assert fiber(cut, 1) == "one open arc of each sign"
+assert cut < seed(0) < old_cut < seed(1) < ONE_LOW < a < bnd < ONE_HIGH < seed(2)
+for invalid in (cut - eps, cut):
+    try:
+        fiber(invalid, 1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("K=0 and negative inputs must stay outside the theorem")
+assert fiber(cut + eps, 1) == "one open arc of each sign"
 assert fiber(seed(1), 1) == "one negative open arc"
 assert fiber(Q(".03849"), 1) == fiber(ONE_LOW, 1) == "one negative circle"
 assert fiber(ONE_HIGH, 1) == fiber(seed(2) - Q(1, 10**14), 1) == "empty"
 assert fiber((9 * a + bnd) / 10, 1, 70) == "one negative circle"
 assert fiber((a + 9 * bnd) / 10, 1, 70) == "empty"
-print("PASS global order-one maximum, rational cutoff and degree-70 refinement")
+print("PASS global order-one maximum, all positive lower levels and degree-70 refinement")
 assert "negative circle" in fiber(Q(".0427656"), 3)
 assert fiber(Q(".04"), 1) == "empty"
 assert fiber(seed(10) - Q(1, 10**12), 9) == "empty"

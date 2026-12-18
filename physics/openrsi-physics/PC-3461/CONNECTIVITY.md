@@ -1,17 +1,118 @@
 # General connectivity of the negative-Λ solutions
 
-**Status on 14 December 2026.** For every sufficiently high
+**Status on 16 December 2026.** For every sufficiently high
 order, each sign has exactly one connected non-affine component
 with the axes ordered. Both closures meet Kerr. The
 [all-angle proof](FULL_PROJECTION.md) also gives the complete
 angular transition table at these orders. The cutoff in order
-is unknown. Only finitely many detached components are possible
-in total. We have neither found one nor excluded every one.
+is unknown over the whole interval. The
+[regional cutoff](research/detached/general/effective_band.md)
+\(n\ge10^{5\cdot10^{15}}\) suffices for the entire diagram on
+\(7/160\le K<32/729\). The proofs below also give signed connectivity at
+orders **zero through three** for every positive angular level where
+the sign occurs. Only finitely many detached components are possible
+in total. The first order where one could occur is four.
+
+The [universal integral sign](research/detached/general/README.md)
+fails. A [certified order-eight example](research/detached/general/reversal.md)
+has three or more solutions on one fixed \(g,D/p\) ray and a
+strictly reversed sign on a middle crossing. [High-order reversals](research/detached/general/limit_sign.md)
+occur on the Kerr-attached family itself. A positive integral
+representation holds locally [near every admissible affine resonance](research/detached/general/jacobi_sign.md).
+The [original two moments](research/detached/general/support.md)
+also vanish at strict local maxima on attached profiles. The
+[adaptive endpoint analysis](research/detached/general/README.md#adaptive-endpoint-tests)
+proves the larger-slope sign rule throughout an upper angular
+strip of unknown width. A [single derivative at fixed warp and second derivative](research/detached/general/equal_switch.md)
+would suffice for connectivity with a different endpoint choice.
+The [modified moment test](research/detached/general/moment_obstruction.md)
+works at sufficiently high orders on each compact interior angular
+band, with [a unique switch and two peaks](research/detached/general/selected_shape.md)
+per sign there. The general finite-order exclusions remain open.
+The [uniform phase estimate](research/detached/general/phase.md)
+also bounds the phase error independently of order and angular
+constant on the central interval.
+
+For the fixed-curvature derivative,
+[the continuous angle proof](research/detached/general/scale_upper.md)
+gives strict positivity on all regular limiting half-lines.
+The [signed count](research/detached/general/slope_degree.md)
+is the exact zero-or-one count with \(G(0),G_{xx}(0)\) prescribed
+and \(K\) free. The [transfer theorem](research/detached/general/curvature_extremes.md#4-a-single-limiting-inequality-for-uniform-high-order-positivity)
+gives the selected derivative sign for all sufficiently high orders
+with one nonexplicit cutoff. This gives another proof of eventual
+signed connectivity. The new limiting theorem and interval
+computations are outside Lean.
+
+The [second finite-order search](research/detached/README.md) varies
+the angular constant along rays of fixed \(g,D/(p+D)\). A single
+directional derivative on a level of \(K\) gives a sufficient
+exclusion test even where the ray projection folds. The [one-end argument](research/detached/README.md#only-one-end-needs-to-pass-the-test)
+reduces the required check to one presentation of each non-affine
+solution. At even orders only one sign needs testing. The scan found
+one crossing per order 0–5 on 7,656 rays and no additional stationary
+point. Sampling does not prove the required derivative bound.
+
+**At order zero the [one-end criterion holds throughout the positive angular range](ORDER_ZERO_CONNECTIVITY.md).**
+With \(K_0=3267/117649\), every \(0<K<K_0\) gives one completed
+circle. The two affine marks split it into an open arc of each sign,
+each approaching Kerr at that same \(K\). Only the homogeneous mark
+remains at \(K_0\). No order-zero component is detached. The
+computer-assisted proof combines a [radial estimate](research/detached/zero_radial.md),
+an [interval cover](research/detached/zero_angular.md) and a
+[fixed-slope variation](research/detached/zero_slope_cone.md) on the
+[last narrow region](research/detached/zero_ridge.md).
+The [Lean replay](lean/ZERO_CONE.md) covers several analytic estimates
+and the panel cover. The adaptive integrations and global proof remain
+outside Lean.
+
+**At order one the [full angular diagram](research/detached/positive_orders/README.md)
+excludes detachment for both signs.** At every \(0<K<K_1\)
+there is exactly one open arc of each sign. For the [negative
+sign](research/detached/positive_orders/negative.md) one selects
+an axis by flux. The [positive-sign proof](research/detached/positive_orders/sections.md)
+compares a single variation from both axes across an interval
+of unrestricted length. These calculations are outside Lean.
+The [choice of initial axis](research/detached/positive_orders/axis_warp.md)
+gives a warp strictly below \(7/8\) at one end at every order.
+The bound improves to \(3/4\) below.
+At \(n=3,5,7,9\) the [reflection-fixed count](research/detached/positive_orders/symmetric.md)
+excludes a detached component containing any reflection-fixed profile
+at any positive level. A component could still be exchanged with another
+component by reflection or be invariant without a fixed point.
+
+**The [order-two result](research/detached/order_two/README.md)
+excludes detachment at every positive level.** For each \(0<K<K_2\)
+the two affine marks divide the completed circle into one arc of
+each sign. Below the [two intermediate bands](research/detached/order_two/continuation.md)
+the central flux selects an end. The [negative inward case](research/detached/order_two/axis.md)
+uses two supplements to cover its last 66 squares. In the [positive
+inward case](research/detached/order_two/pos_flux.md) the [first-zero
+comparison](research/detached/order_two/pinch.md) settles the four
+remaining subregions. Transport on compact positive bands then gives
+path connectivity for each ordered sign with free endpoint slope ratio.
+
+**At [order three](research/detached/order_three/README.md) there are no detached components.**
+There is one arc of each sign for \(0<K<K_3\). Here the
+inward signs at the two axes agree. In the [middle-zero calculation](research/detached/order_three/middle.md)
+the sign of \(Q_x\) at the second mode zero selects the axis for
+the one-end test. On the [lower band](research/detached/order_three/lowest.md)
+and near resonance a [flux test](research/detached/order_three/reversal.md)
+selects the axis. The latter choice gives \(g<3/4\) and
+[\(g^2<2^{30}K\)](research/detached/order_three/reversal_jets.md)
+at every non-affine order. At order three on \(0<K\le1/128\) the
+[new bounds](research/detached/order_three/flux.md) give \(8K/3<g<32K/3\)
+and \(g<9/128\) in this orientation. The [last 43 squares](research/detached/order_three/next43.md)
+touch \(g=0\). For the last two columns it suffices to treat
+the negative sign. A [second-node comparison](research/detached/order_three/second43.md)
+and a [later high sample](research/detached/order_three/second43after.md)
+allow this comparison all the way to arbitrarily small positive \(K\).
+The order-three angular proof is outside Lean.
 
 The [finite-order results](FINITE_PROGRESS.md) exclude detachment
 in explicit upper angular intervals at every order, including
-[order zero](ZERO_SCHUR.md), [order one](ONE_WIDE.md) and
-[order two](TWO_MOMENT.md), as well as [orders four and six](EVEN_DISK.md).
+[order zero](ORDER_ZERO_CONNECTIVITY.md), [order one](research/detached/positive_orders/README.md) and
+[order two](research/detached/order_two/README.md), [order three](research/detached/order_three/README.md) and [orders four and six](EVEN_DISK.md).
 Both counting tables now apply at every order at least for
 \(K\ge K_n\exp(-10^{-5}b_n^2)\) by the [wider finite intervals](FINITE_WIDE.md)
 and [high-order slope argument](OVERLAP_SLOPE.md). The
@@ -19,22 +120,29 @@ and [high-order slope argument](OVERLAP_SLOPE.md). The
 attachment test for arbitrary tilt at every positive \(K\), keeping
 \(K\) fixed below resonance. The [axis estimates](EFFECTIVE_AXIS.md)
 bound the error in the squared oval equation near the upper endpoint.
-The [midpoint proof](BOUNDED_CAP.md) and
-[long regime](LONG_CAP.md) now give all the angular fiber
-counts and exclude detachment throughout
-\(0<\sqrt{3m-1}\le\exp(-10^{30})\), where \(m\) is the upper
-homogeneous root. For \(n\ge10^{5\cdot10^{29}}\) the
-[marked disk argument](BOUNDED_CAP.md#7-a-uniform-order-bound-on-a-larger-strip)
-extends the conclusion to \(\sqrt{3m-1}\le\exp(-10^{16})\).
-For the remaining band, the [incoming cut argument](CUT_TRANSVERSALITY.md)
-shows that a failure of regularity would force both the residual
-and its derivative along the axis surface to be exponentially small.
-The [finite vertex proof](FINITE_VERTICES.md) shows that two of
-the three jets at the smaller-slope axis must exceed \(2^{-41}\)
-and fixes the incoming trim at 5. The remaining test can use
-ordinary derivatives in two of those jets on a bounded time
-interval. A uniform numerical lower bound is still missing.
-An order cutoff valid down to zero remains open.
+The [upper endpoint proof](research/detached/general/effective_top.md)
+gives the angular diagram and excludes detachment throughout
+\(0<\sqrt{3m-1}\le\exp(-10^{16})\) at every order, where \(m\)
+is the upper homogeneous root. The
+[finite comparison](research/detached/general/effective_shadow.md)
+controls the errors in transferring a successful cone test once
+\(n(3m-1)\ge10^6(2.1\cdot10^{13}+2100\log\mathcal M)\) with
+\(\mathcal M=10^{220}(3m-1)^{-5}\). The
+[two corridors](research/detached/general/effective_corridor.md)
+and [direct angular calculation](research/detached/general/effective_band.md#2-the-direct-angular-calculation)
+supply these tests through \(K=7/160\). At \(n\ge4\cdot10^{21}\)
+the projection is already regular on
+\(7/160\le K\le.04388928436\). Counting the fibers uses a higher
+order bound to reach an interval of known counts.
+
+For lower angular levels the [vertex exclusion](FINITE_VERTICES.md)
+and [finite raw bounds](research/detached/general/effective_zero.md)
+give a compact search in three charts. The
+[termination proof](research/detached/general/effective_search.md)
+includes the \(K=0\) faces and uses fixed-level transversality.
+The [depth-four trial](research/detached/general/effective_enclosures.md#4-replay-and-limits)
+left 8,990 leaves unresolved. No all-angle numerical cutoff follows
+from this trial.
 
 At order zero the [variance estimate](ZERO_BLOCKS.md) excludes
 detachment whenever \(\operatorname{sd}(G)\le3/98\). In particular
@@ -125,8 +233,9 @@ value of \(\delta\).
 | 11 | One fixed point in each | [Twelve derivative zeros](CC_ORDER_ELEVEN.md) |
 
 For each of these orders a detached component would therefore
-have to be **compact** in the positive non-affine locus. This
-does not settle global connectivity even at order zero.
+have to be **compact** in the positive non-affine locus. At
+orders zero through three the full angular proofs above exclude those
+compact components as well.
 
 The lower end leads to the C–C boundary problem at
 \(K=0\), where \(Q,G,P\) all vanish simply at both axes.

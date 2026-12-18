@@ -2,6 +2,8 @@
 
 **Status on 15 December 2026.** [`PC3461.Evans.kerr_mode_instability`](EvansKerrInstability.lean) proves the existence of a non-gauge growing mode of extremal equal-spin Kerr–AdS₅ at $r_+^2=7/5$ with AdS radius one. The theorem takes no hypotheses. A single perturbation solves the linearized vacuum equations in the exterior, is smooth at both axes and up to the future horizon from outside, and preserves the round conformal boundary metric. The proof uses explicit coordinate charts. The [written argument](../research/exterior/kerr_evans/README.md) and the [original near-horizon counterexample](README.md) are separate.
 
+The [five-page note](../output/pdf/PC-3461-Kerr-instability.pdf) and [literature review](../research/exterior/kerr_evans/literature.md) distinguish this mode from previously known instability results. The [separate angular proof](KerrThroatBF.lean) starts from five scalar equations at the same size. It reduces the nonpositive real spectrum of this block to a cubic and isolates its only negative root strictly above $-1/4$. Run `python3 -B lean/verify_kerr_throat.py` from the project root to reproduce the [kernel transcript](results/kerr-throat.txt). Identification of these equations with the published angular operator is a written step. The exterior theorem does not depend on this comparison.
+
 ## What to read first
 
 | Question | Lean entry point | Scope |

@@ -1,11 +1,19 @@
 # PC-3461 research package
 
-**14 December 2026 · Draft for review**
+**15 December 2026 · Local research drafts**
 
-Start with the [paper](../output/pdf/PC-3461-biaxial-horizons.pdf) or its [LaTeX source](../output/pdf/PC-3461-biaxial-horizons.tex). Sections 1–6 give the sign-dependent result, local bifurcations and isometry rules. Sections 7–8 compare the perturbation spectrum and the horizon area at fixed angular momenta. The negative-sign classification is implicit. No exterior solution is claimed.
+Start with the [paper](../output/pdf/PC-3461-biaxial-horizons.pdf) or its [LaTeX source](../output/pdf/PC-3461-biaxial-horizons.tex). Sections 1–6 give the sign-dependent result, local bifurcations and isometry rules. Sections 7–8 compare the perturbation spectrum and the horizon area at fixed angular momenta. At order zero, the equal-spin curve and the slice $G'(0)=0$ both have an area excess near the seed. Other nearby solutions have a deficit. See the [calculation and review record](../review/response-2026-12-14/README.md). This leaves stability open. The negative-sign classification is implicit. No exterior solution is claimed in this paper.
+
+For the independent Kerr result, see the [short note](../output/pdf/PC-3461-Kerr-instability.pdf), [TeX](../output/pdf/PC-3461-Kerr-instability.tex) and [literature review](exterior/kerr_evans/literature.md). Earlier work covers instability without fixing this harmonic. The specific result here is an exponentially growing neutral mode with a certified rate. Priority for that result is unconfirmed.
 
 | Material | What to check |
 |---|---|
+| [Intrinsic positive-Λ reduction](../lean/POSITIVE_GLOBAL.md) | Static alternative, lens model, free-orbit pullback, and both directions of the local isometry test for horizon pairs. |
+| [Second search for detached families](detached/README.md) | Numerical sweeps at orders 0–5 and the [computer-assisted order-zero proof](../ORDER_ZERO_CONNECTIVITY.md). For every \(0<K<K_0\), each sign gives one arc approaching Kerr at fixed \(K\). See also the [partial Lean verification](../lean/ZERO_CONE.md). |
+| [Order one](detached/positive_orders/README.md) and [reflection symmetry](detached/positive_orders/symmetric.md) | Order-one angular counts at all levels for [positive](detached/positive_orders/sections.md) and [negative](detached/positive_orders/negative.md) signs. Complete counts for reflection-fixed profiles at orders 1, 3, 5, 7 and 9. |
+| [Order two](detached/order_two/README.md) | One open arc per sign on \(0<K<K_2\). The [negative inward proof](detached/order_two/axis.md) and [positive inward proof](detached/order_two/pos_flux.md) with the [first-zero comparison](detached/order_two/pinch.md) exclude all detached components. |
+| [Order three](detached/order_three/README.md) | One open arc per sign on \(0<K<K_3\) with free ratio. The [last 43 squares](detached/order_three/next43.md), [middle-zero proof](detached/order_three/middle.md) and upper bands exclude all detached components at this order. |
+| Order-zero prescribed slopes | [All levels](detached/zero_strip.md) for \(7/25\le k_R/k_L\le25/7\). [Every ratio](detached/slope_counts/local.md) from \(K_0/4\) upwards and [near zero](detached/zero_faces.md). [Calculator](detached/zero_ratio.md) and [Lean estimates](../lean/ZERO_SLOPE.md). |
 | [Kerr instability proof](exterior/kerr_evans/README.md) | A growing biaxial mode on the exact extremal equal-spin Kerr–AdS₅ seed at $s=7/5$. Includes a [Lean proof in exterior and endpoint charts](../lean/EVANS.md), [independent shooting](exterior/kerr_master/README.md) and a [negative-energy certificate](exterior/kerr_variation/README.md). |
 | [Biaxial instability search](exterior/qnm_invariant/README.md) | Numerical evidence for continuation to three non-Kerr exteriors. Includes a matched-spin comparison, complex frequency counts and a [separate angular certificate](exterior/qnm_throat/README.md). |
 | [Global gravitational modes](exterior/qnm/README.md) | Numerical growing rotating modes and damped biaxial modes with a fixed conformal metric and an ingoing extremal horizon. Includes [Kerr controls](exterior/qnm_kerr/charged.md) and gauge checks. |
@@ -33,12 +41,17 @@ python3 -B research/durkee_reall.py
 python3 -B research/physics_series.py
 python3 -B research/charge_audit.py
 python3 -B research/physics_transverse.py
+python3 -B review/response-2026-12-14/area_sign.py
+python3 -B review/response-2026-12-14/block_check.py
 python3 -B research/physics.py 32 48 > physics-replay.csv
 python3 -B research/census.py --mesh 1152 --jobs 6 --out census-replay
 python3 -B research/census_brackets.py
+python3 -B research/detached/search.py --jobs 8
 tectonic output/pdf/PC-3461-biaxial-horizons.tex
 ~~~
 
 The bracket check uses the saved reverse sample. The two numerical replay commands write to new paths for comparison with [the charge data](physics.csv) and [the census table](census_levels.csv). Floating-point results can vary by platform. Exact calculations check consequences of the stated equations. They do not independently verify the derivation of every equation from geometry.
 
-The review archive includes the files needed for these checks and selected background notes. Some links in the older background notes refer to the larger project. The Lean build and access-controlled original task are separate. The analytic paper stands on its own. The [Kerr mode theorem](../lean/EvansKerrInstability.lean) includes matching, the field equations, the gauge exclusion and both endpoint conditions. The other spectral, area and transverse computations remain outside Lean.
+The [review archive](../output/PC-3461-review.zip) contains the main horizon paper, scripts for these checks and selected background notes. Run `python3 -B research/package_review.py` from the full checkout to rebuild it. The separate Kerr paper, the broader project, Lean builds and access-controlled task files are outside the archive. Some links in these notes refer to that larger project.
+
+For the separate Kerr checks, follow the [Lean proof guide](../lean/EVANS.md). The [exterior theorem](../lean/EvansKerrInstability.lean) includes matching, field equations, the gauge exclusion and both endpoint conditions. The [throat calculation](../lean/KerrThroatBF.lean) checks the algebra of the stated angular equations at one size. The tilted area calculation, transverse test and numerical scans remain outside Lean.

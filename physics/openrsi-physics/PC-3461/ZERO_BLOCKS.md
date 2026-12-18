@@ -1,5 +1,10 @@
 # Order-zero attachment from a larger warp disk
 
+The [radial derivative argument](research/detached/zero_radial.md)
+now proves angular regularity throughout this disk away from its
+center and gives [both counting tables](research/detached/zero_band.md)
+down to \(99K_0/100\).
+
 Use ordered axes, \(\Lambda=-1,\ c=1\) and uniform averages on
 \([-1,1]\). The coordinate change to \([0,1]\) preserves those
 averages. The slope difference scales by a fixed positive factor.
