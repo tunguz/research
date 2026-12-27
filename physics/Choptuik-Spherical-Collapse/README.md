@@ -2,7 +2,7 @@
 
 **Bojan Tunguz · TabulAI · bojan@tabul.ai · 26 December 2026**
 
-[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.scalar-collapse-bondi-mass-threshold) · [DOI 10.83249/cmmy-xs58](https://doi.org/10.83249/cmmy-xs58) · [BibTeX](CITATION.bib)
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.scalar-collapse-bondi-mass-threshold) · [DOI 10.83249/cmmy-xs58](https://doi.org/10.83249/cmmy-xs58) · [Zenodo dataset v1.0.0](https://doi.org/10.5281/zenodo.25686155) · [BibTeX for both records](CITATION.bib)
 
 [Read the full paper](Submission/choptuik-spherical-threshold.pdf) · [Download the LaTeX source](Submission/choptuik-latex.zip) · [Abstract and metadata](Submission/metadata.txt)
 
@@ -48,6 +48,8 @@ TeX resources and font versions can affect the rendered comparison. These checks
 
 ## Numerical evidence and code
 
-The [replay guide](Replay/README.md) explains how to check the saved evidence, rebuild the supplements, redraw the figures and run the numerical programs. The [article check](Replay/prepare.py) requires only the source tree and two reference tables from [Reiterer and Trubowitz](https://arxiv.org/abs/1203.3766v1). The larger checks use separate data archives containing 95,698 numerical inputs.
+The [replay guide](Replay/README.md) explains how to check the saved evidence, rebuild the supplements, redraw the figures and run the numerical programs. The [article check](Replay/prepare.py) requires only the source tree and two reference tables from [Reiterer and Trubowitz](https://arxiv.org/abs/1203.3766v1). The [Zenodo archive](https://zenodo.org/records/25686155) contains all 95,698 numerical inputs. The compact ZIP (217 MB) suffices for the short replay. Full input verification also requires the 6.59 GB proposals ZIP. Download both to a directory outside this checkout. Use the [archived checksums](ZENODO.sha256) to verify the three ZIPs and the data README.
+
+The [archived replay code](https://github.com/tunguz/research/tree/3fb5ac357f1b0dfe7c3980ef5133a6661d0ff2c9/physics/Choptuik-Spherical-Collapse/Replay) matches the code in the data deposit. Cite the [paper](https://doi.org/10.83249/cmmy-xs58) for the arguments and the [dataset](https://doi.org/10.5281/zenodo.25686155) for the versioned evidence.
 
 See the [verification record](Replay/README.md#what-was-checked-for-this-release) for the checks run on this distribution and the limits of those checks. The [license notice](Replay/NOTICE.md) covers the data, documentation and software. The Python tools in `tools/` also use [Apache License 2.0](Replay/LICENSE-APACHE-2.0.txt).
