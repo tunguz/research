@@ -1,0 +1,1969 @@
+% This article compiles without external figures, bibliography or code.
+% The finite arithmetic can also be checked with check_certificate.py.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.32in,textheight=8.88in,
+            top=1.09in,headheight=14pt,headsep=19pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142F44}
+\definecolor{link}{HTML}{00655F}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,
+  urlcolor=link,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\newcommand{\byline}{Bojan Tunguz}
+\newcommand{\affiliation}{TabulAI}
+\newcommand{\authoremail}{bojan@tabul.ai}
+\hypersetup{
+  pdftitle={Spontaneous magnetization in the cubic Ising model from a single ordinary coefficient},
+  pdfauthor={\byline},
+  pdfsubject={A uniform limit theorem for the high-field polynomials},
+  pdfkeywords={Ising model, spontaneous magnetization, high-field expansion, Lee-Yang zeros, coefficient asymptotics}}
+\urlstyle{same}
+
+\newcommand{\paperdate}{26 December 2026}
+\newcommand{\shorttitle}{Spontaneous magnetization from a single ordinary coefficient}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}\shorttitle}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=6000
+\clubpenalty=6000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Pal}{\operatorname{Pal}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\coef}[1]{[#1]}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\asinh}{arsinh}
+\DeclareMathOperator{\acosh}{arcosh}
+\DeclareMathOperator{\atanh}{artanh}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Bin}{Bin}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexagon}[1]{\href{https://hexagonmath.org/pdf/#1}{Hexagon #1}}
+\newcommand{\zenodo}[1]{\href{https://zenodo.org/records/#1}{Zenodo #1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink}Spontaneous magnetization in the cubic Ising model\\[3pt]
+   from a single ordinary coefficient\par}
+  \vspace{10pt}
+  {\large\byline\par}
+  \vspace{2pt}
+  {\normalsize\affiliation\enspace\textperiodcentered\enspace
+   \href{mailto:\authoremail}{\texttt{\authoremail}}\par}
+  \vspace{6pt}
+  {\small\paperdate\par}
+\end{center}
+
+\begin{abstract}
+At order $n$ in the high-field expansion of the simple cubic Ising
+ferromagnet, let $a_{n,k}$ be the coefficient of $Y^k$ in the integer
+polynomial $\Pal_n(Y)$. We prove that
+$2a_{n,k}/\bigl(\binom{2n}{n}\binom{n+k-1}{k}\bigr)$ converges uniformly
+in $k$ to the spontaneous magnetization at $\e^{-4K}=k/(n+k)$.
+The error is $O(n^{-1/10}(1+\log n)^{2/5})$, including at the transition.
+Li, Li, Qi and Sun recover the magnetization from the value of the
+polynomial. Wang recovers it from a Bernstein coefficient in
+$1-\e^{-2K}$. We express that coefficient as a conditional average of
+the ordinary entries. To recover an individual entry we prove a
+complex-temperature bound for the activity zeros and use it to control
+Cauchy inversion. The proof requires no sign assumption on $a_{n,k}$
+and no critical scaling hypothesis.
+\end{abstract}
+
+\section{The ordinary-coefficient limit}\label{sec:intro}
+
+Consider spins $\sigma_x\in\{-1,1\}$ on $\Z^3$ with finite-volume weights
+proportional to
+\[
+  \exp\!\left(K\sum_{\langle x,x'\rangle}\sigma_x\sigma_{x'}
+                   +h\sum_x\sigma_x\right).
+\]
+Each nearest-neighbour edge occurs once. The coupling $K\ge0$ and field
+$h$ are dimensionless. Write $m(K,h)$ for the infinite-volume
+magnetization per site at $h>0$, and put
+\[
+       y=\e^{-4K},\qquad M(y)=m(K,0^+)=\lim_{h\downarrow0}m(K,h).
+\]
+Thus the volume limit comes first. We take $M(0)=1$ and $M(1)=0$.
+
+The high-field polynomials $P_n=\Pal_n$ are determined by
+\begin{equation}\label{eq:series}
+  \frac{m(K,h)}{\tanh h}
+     =1+2\sum_{n\ge1}P_n(y)
+             \left(\frac{(1-y)\sech^2 h}{4}\right)^n .
+\end{equation}
+We derive this expansion and the integer polynomial property in
+Section~\ref{sec:rows}. Use the signed ordinary coefficients
+\begin{equation}\label{eq:entry}
+  a_{n,k}=\coef{Y^k}P_n(Y),\quad
+  C_n=\frac12\binom{2n}{n},\quad d_{n,k}=\binom{n+k-1}{k},\quad
+  B_{n,k}=\frac{a_{n,k}}{C_n d_{n,k}} .
+\end{equation}
+Here $n\ge1$, $k\ge0$, and $a_{n,k}=0$ for $k>2n$. For each $K>0$ our
+formula reads
+\begin{equation}\label{eq:formula}
+ \boxed{\displaystyle
+  m(K,0^+)=\lim_{n\to\infty}
+    \frac{2a_{n,k_n}}{\binom{2n}{n}\binom{n+k_n-1}{k_n}},
+   \qquad k_n=\left\lfloor\frac{n}{\e^{4K}-1}\right\rfloor .}
+\end{equation}
+
+\newpage
+The same approximation works when the coupling changes with $n$.
+For $0\le y<1$ set $k_n(y)=\lfloor ny/(1-y)\rfloor$ and
+$r_{n,k}=k/(n+k)$. Define the uniform response to a positive field by
+\begin{equation}\label{eq:modulus}
+   \Delta(h)=\sup_{K\ge0}\bigl(m(K,h)-m(K,0^+)\bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $A_1,A_2<\infty$ such that, for every $n\ge1$,
+\begin{equation}\label{eq:main}
+ \sup_{0\le y<1}\abs{B_{n,k_n(y)}-M(y)}
+   \le A_1\Delta(n^{-1/2})
+   \le A_2\,n^{-1/10}(1+\log n)^{2/5}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:grid}
+ \sup_{k\ge0}\abs{B_{n,k}-M(r_{n,k})}
+       =O\!\left(n^{-1/10}(1+\log n)^{2/5}\right).
+\end{equation}
+\end{theorem}
+
+Indeed $k_n(r_{n,k})=k$. Continuity of $M$ also gives
+$B_{n,k}\to M(y)$ along every sequence with $k/(n+k)\to y$.
+In particular the conclusion holds for sequences approaching the
+critical temperature from either side. On a compact interval where
+$M$ is strictly positive the corresponding integers are eventually
+positive. The theorem leaves their signs at arbitrary finite orders open.
+
+\subsection{Which coefficient is being taken?}\label{sec:literature}
+
+The high-field moment polynomials go back to Bessis, Drouffe and
+Moussa~\cite{BDM}. In Moussa's notation $x=\e^{-2K}$ and
+$\pi_n(x^2)=P_n(x^2)$ for $n\ge1$ \cite[Eq.~(43)]{Moussa}.
+We use the normalization of Li, Li, Qi and Sun~\cite{LLQS}.
+Their equation (1.2) uses $a_{n,k}$ as in~\eqref{eq:entry}. The symbol
+$b_{n,k}$ in their Appendix~B, equation (B.8), denotes the least
+nonnegative residue modulo $2^{9n}$. One must recover the signed
+representative before using~\eqref{eq:formula}.
+
+\paragraph{Li, Li, Qi and Sun.}
+Their Theorem~4.5 computes an individual $a_{n,k}$ at finite order.
+Their magnetization limit is a separate result. Put
+\begin{equation}\label{eq:beta}
+ c_n=4^{-n}\binom{2n}{n},\qquad
+ \beta_n(y)=\frac{(1-y)^n}{C_n}P_n(y).
+\end{equation}
+The $n$th moment in \cite[Eq.~(7.6)]{LLQS} equals $c_n\beta_n(y)$.
+Since $\sqrt{\pi n}\,c_n\to1$, their Corollary~7.2 gives
+$\beta_n(y)\to M(y)$ for each fixed $0<y\le1$. For $0\le y<1$ we
+can write this value as a weighted average,
+\begin{equation}\label{eq:NB}
+  \beta_n(y)=\sum_{k\ge0}d_{n,k}(1-y)^ny^k B_{n,k}
+            =\E B_{n,L},\qquad \E L=\frac{ny}{1-y}.
+\end{equation}
+The weights are negative-binomial probabilities. In \eqref{eq:formula}
+we take the entry at the integer part of their mean. The same weights
+and nodes $k/(n+k)$ appear in the approximation operators of
+Meyer-K\"onig and Zeller~\cite{MKZ}. In that setting a fixed function
+is sampled at the nodes. Here the array being averaged changes with $n$.
+
+\paragraph{Wang.}
+Let $p=1-\sqrt y$ and write the polynomial in $p$ in the Bernstein basis
+of degree $6n$,
+\begin{equation}\label{eq:W}
+ \beta_n((1-p)^2)=\sum_{j=0}^{6n}\binom{6n}{j}p^j(1-p)^{6n-j}W_{n,j}.
+\end{equation}
+These are the entries denoted by $b_{n,j}$ in Wang~\cite[Eqs.~(1.1)--(1.3)]{Wang}.
+His Theorem~1.1 gives weak convergence of the distributions with
+these cumulative probabilities to the law with distribution function
+$p\mapsto M((1-p)^2)$. Continuity makes the convergence
+$W_{n,\lfloor6np\rfloor}\to M((1-p)^2)$ uniform on $[0,1]$.
+His Proposition~11.1 gives a quantitative comparison in the interior.
+Thus Wang already recovers the magnetization from one integer per order.
+Wang develops the cubic version of Hou's planar Bernstein
+construction~\cite[Theorem~4.1 and Proposition~4.3]{Hou}.
+Xu~\cite{Xu} studies the same ranks in a critical window.
+For other results on the evaluated moments see
+Hou~\cite{HouMoment}, H\"ubner~\cite{Hubner} and Ma~\cite{Ma}.
+
+Our result concerns the coefficients of the quotient $P_n$ in the
+original variable $Y$. Section~\ref{sec:bases} shows explicitly how
+one $W_{n,j}$ averages many $B_{n,k}$ and why the two convergence
+questions are different.
+
+\subsection{Idea of the proof}
+
+For $Y=r\e^{\ii\theta}$ the factor $(1-Y)^{-n}$ in the inversion of
+\eqref{eq:beta} supplies a decay factor
+\[
+  D(Y)^{-n},\qquad D(Y)=\frac{|1-Y|}{1-|Y|}.
+\]
+We must retain some of this decay after bounding the growth of the
+high-field moments at complex temperatures. The key estimate is a
+zero-free disk for the magnetic activity $z=\e^{-2h}$ in finite sets
+with plus exterior. Its radius is at least
+\[
+    \exp\!\left(-2\eta\acosh\sqrt{D(Y)}\right),
+      \qquad |Y|<1,\qquad \eta=0.99 .
+\]
+The strict inequality $\eta<1$ leaves room for the coefficient integral.
+Section~\ref{sec:transfer} uses this margin on smooth groups of magnetic
+frequencies. The real-variable bound for each group comes from the
+positive measure left after removing a uniform component of mass $M(y)$
+from the Lee--Yang measure. This proves the first inequality of
+\eqref{eq:main}.
+
+Section~\ref{sec:zeros} proves the disk estimate, including the finite
+rational inequalities it needs. The second inequality of~\eqref{eq:main}
+uses a separate field estimate, proved in Appendix~\ref{app:field}.
+For convergence alone one can instead use continuity of the
+magnetization as explained in Section~\ref{sec:continuity}.
+
+\section{How the two arrays are related}\label{sec:bases}
+
+Set $u=p/(1-p)$. Multiplying \eqref{eq:W} by $(1+u)^{6n}$ gives
+\begin{equation}\label{eq:wang}
+ W_{n,j}=\frac{\coef{u^j}\,[u(2+u)]^n
+                 \sum_{k=0}^{2n} a_{n,k}(1+u)^{4n-2k}}
+                  {C_n\binom{6n}{j}} .
+\end{equation}
+This is Wang's change of basis \cite[Sec.~1.4]{Wang}.
+In particular his integer $C_{n,j}$ is twice the numerator in
+\eqref{eq:wang}. The following experiment identifies the weights in
+this linear transformation. Conditioning Bernoulli trials on their
+total is a familiar interpretation of the Bernstein basis
+\cite[proof of Proposition~3]{NP}. Here the trials come in pairs.
+
+\begin{proposition}[A conditional average]\label{prop:pair}
+Arrange $6n$ slots into $3n$ successive pairs. Mark a uniformly chosen
+$j$-subset of the slots. A pair is occupied if at least one of its slots
+is marked. Count the empty pairs before the $n$th occupied pair, and
+call this number $L$. If the $n$th occupied pair never occurs, put
+$L=\infty$ and $B_{n,\infty}=0$. Then
+\begin{equation}\label{eq:pair}
+ W_{n,j}=\E_j B_{n,L},\qquad
+ \Prob_j(L=k)=\frac{d_{n,k}}{\binom{6n}{j}}\,
+     \coef{u^j}[u(2+u)]^n(1+u)^{4n-2k}
+        \quad(0\le k\le 2n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $L=k$, the $(n+k)$th pair must be occupied. Choose the $k$ empty
+pairs among the preceding $n+k-1$ pairs. Each of the $n$ occupied pairs
+contributes $2u+u^2$ to the generating function counting marks, and
+the remaining $4n-2k$ slots are unrestricted. Division by the number
+of $j$-subsets gives the probability. Equation~\eqref{eq:entry} now
+turns \eqref{eq:wang} into the expectation.
+
+Equivalently, mark the slots independently with probability $0<p<1$.
+Conditioning on the total number of marks gives the experiment above.
+Before conditioning, the pairs are independently empty with probability
+$(1-p)^2=y$. Thus the unconditional count has the law in~\eqref{eq:NB}
+with the tail past $2n$ sent to $\infty$. This leaves its expectation
+of $B_{n,L}$ unchanged.
+\end{proof}
+
+\paragraph{An exact example.}
+At $n=2$, the polynomial is $P_2(Y)=3+6Y+9Y^2+8Y^3+7Y^4$.
+Take $y=1/3$, so $k_2(y)=1$ and $\lfloor12(1-\sqrt y)\rfloor=5$.
+The table gives the three linear functionals on the same row.
+The negative-binomial law has additional mass $13/729$ on the zero
+extension.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Column $k$ & $0$ & $1$ & $2$ & $3$ & $4$\\
+\midrule
+Normalized entry $B_{2,k}$ & $1$ & $1$ & $1$ & $2/3$ & $7/15$\\
+\midrule
+$729$ times the weights in \eqref{eq:NB} & $324$ & $216$ & $108$ & $48$ & $20$\\
+$792$ times the weights in \eqref{eq:pair} & $344$ & $292$ & $132$ & $24$ & $0$\\
+Weights in \eqref{eq:formula} & $0$ & $1$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently
+\[
+   \beta_2(1/3)=\frac{2068}{2187},\qquad
+   W_{2,5}=\frac{98}{99},\qquad B_{2,1}=1.
+\]
+
+Figure~\ref{fig:weights} shows the same three choices at a higher
+order. The two averages have appreciable mass near the chosen column,
+while its individual weight in each average is small.
+
+\begin{figure}[!htb]
+\centering
+\definecolor{uncond}{HTML}{2C4A86}
+\definecolor{cond}{HTML}{007969}
+\definecolor{atom}{HTML}{AA4A18}
+\setlength{\unitlength}{1pt}
+\footnotesize
+% The y coordinates are cumulative probabilities multiplied by 116.
+% Plot a vertical jump at the integer and a horizontal step of width 7.
+\newcommand{\cdfstep}[4]{%
+  {\color{#1}%
+  \put(#2,#3){\rule{.85pt}{\dimexpr#4pt-#3pt+.85pt\relax}}%
+  \put(#2,#4){\rule{7.6pt}{.85pt}}}}
+\newcommand{\cdfrow}[3]{%
+  \edef\xx{\number\numexpr7*#1-53\relax}%
+  \cdfstep{uncond}{\xx}{\prevA}{#2}%
+  \cdfstep{cond}{\xx}{\prevB}{#3}%
+  \ifodd#1\relax\else
+   {\color{cond}\put(\number\numexpr\xx+4\relax,#3){\circle*{2.9}}}%
+  \fi
+  \def\prevA{#2}\def\prevB{#3}}
+\begin{picture}(448,140)(0,-19)%
+  \color{ink}%
+  {\color{ink!17}\linethickness{.3pt}%
+    \multiput(31,0)(0,29){5}{\line(1,0){280}}%
+    \multiput(31,0)(35,0){9}{\line(0,1){116}}}%
+  \put(24,0){\makebox(0,0)[r]{$0$}}%
+  \put(24,29){\makebox(0,0)[r]{$0.25$}}%
+  \put(24,58){\makebox(0,0)[r]{$0.50$}}%
+  \put(24,87){\makebox(0,0)[r]{$0.75$}}%
+  \put(24,116){\makebox(0,0)[r]{$1$}}%
+  \put(31,-10){\makebox(0,0){$12$}}%
+  \put(66,-10){\makebox(0,0){$17$}}%
+  \put(101,-10){\makebox(0,0){$22$}}%
+  \put(136,-10){\makebox(0,0){$27$}}%
+  \put(171,-10){\makebox(0,0){$32$}}%
+  \put(206,-10){\makebox(0,0){$37$}}%
+  \put(241,-10){\makebox(0,0){$42$}}%
+  \put(276,-10){\makebox(0,0){$47$}}%
+  \put(311,-10){\makebox(0,0){$52$}}%
+  \put(326,-10){\makebox(0,0){$k$}}%
+  % BEGIN CDF
+  \def\prevA{0.025}\def\prevB{0.002}%
+  \cdfrow{12}{0.056}{0.007}%
+  \cdfrow{13}{0.116}{0.017}%
+  \cdfrow{14}{0.225}{0.038}%
+  \cdfrow{15}{0.415}{0.084}%
+  \cdfrow{16}{0.727}{0.173}%
+  \cdfrow{17}{1.217}{0.339}%
+  \cdfrow{18}{1.952}{0.629}%
+  \cdfrow{19}{3.008}{1.112}%
+  \cdfrow{20}{4.470}{1.879}%
+  \cdfrow{21}{6.420}{3.043}%
+  \cdfrow{22}{8.930}{4.731}%
+  \cdfrow{23}{12.059}{7.080}%
+  \cdfrow{24}{15.840}{10.214}%
+  \cdfrow{25}{20.276}{14.237}%
+  \cdfrow{26}{25.338}{19.204}%
+  \cdfrow{27}{30.962}{25.116}%
+  \cdfrow{28}{37.055}{31.903}%
+  \cdfrow{29}{43.498}{39.424}%
+  \cdfrow{30}{50.156}{47.479}%
+  \cdfrow{31}{56.885}{55.822}%
+  \cdfrow{32}{63.544}{64.183}%
+  \cdfrow{33}{70.002}{72.297}%
+  \cdfrow{34}{76.143}{79.925}%
+  \cdfrow{35}{81.874}{86.877}%
+  \cdfrow{36}{87.128}{93.020}%
+  \cdfrow{37}{91.861}{98.287}%
+  \cdfrow{38}{96.055}{102.668}%
+  \cdfrow{39}{99.711}{106.206}%
+  \cdfrow{40}{102.849}{108.981}%
+  \cdfrow{41}{105.502}{111.093}%
+  \cdfrow{42}{107.713}{112.655}%
+  \cdfrow{43}{109.530}{113.778}%
+  \cdfrow{44}{111.003}{114.561}%
+  \cdfrow{45}{112.181}{115.092}%
+  \cdfrow{46}{113.111}{115.442}%
+  \cdfrow{47}{113.837}{115.667}%
+  \cdfrow{48}{114.397}{115.806}%
+  \cdfrow{49}{114.823}{115.890}%
+  \cdfrow{50}{115.145}{115.939}%
+  \cdfrow{51}{115.384}{115.967}%
+  % END CDF
+  {\color{atom}\linethickness{1.2pt}%
+   \put(31,0){\line(1,0){140}}%
+   \put(171,0){\line(0,1){116}}%
+   \put(171,116){\line(1,0){140}}}%
+  \put(330,106){\makebox(0,0)[l]{\textbf{Weight at $k=32$}}}%
+  {\color{uncond}\put(330,86){\rule{16pt}{.85pt}}}%
+  \put(352,86){\makebox(0,0)[l]{Li et al.}}%
+  \put(352,74){\makebox(0,0)[l]{$5.74\%$}}%
+  {\color{cond}\put(330,55){\rule{16pt}{.85pt}}\put(338,55){\circle*{3}}}%
+  \put(352,55){\makebox(0,0)[l]{Wang}}%
+  \put(352,43){\makebox(0,0)[l]{$7.21\%$}}%
+  {\color{atom}\put(330,24){\rule{16pt}{1.2pt}}}%
+  \put(352,24){\makebox(0,0)[l]{Ordinary entry}}%
+  \put(352,12){\makebox(0,0)[l]{$100\%$}}%
+\end{picture}
+\caption{Cumulative weight assigned to columns $0$ through $k$ at
+$n=64$, $y=1/3$. Equations~\eqref{eq:NB} and~\eqref{eq:pair} give
+two distributions over the same row, the second at rank $j=162$.
+The ordinary formula puts all its weight on column $32$. The legend
+gives the size of the jump there, rounded to two decimal places.}
+\label{fig:weights}
+\end{figure}
+
+\subsection{What passes through the averaging operation}
+
+The conditioning identity also compares the limits. For a degree-$2n$
+polynomial with arbitrary real coefficients use \eqref{eq:entry},
+\eqref{eq:beta} and \eqref{eq:W} to define the two arrays. Set
+$y_j=(1-j/(6n))^2$.
+
+\begin{proposition}\label{prop:forward}
+If $F$ is continuous on $[0,1]$, vanishes on $[2/3,1]$, and
+$\sup_{k\ge0}|B_{n,k}-F(r_{n,k})|\to0$, then
+$\max_{0\le j\le 6n}|W_{n,j}-F(y_j)|\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $T$ be the index of the $n$th occupied pair, taking $T=3n$ on
+failure, and let $X=1-n/T$. On success $X=r_{n,L}$, and on failure
+$F(X)=F(2/3)=0$. Hence $W_{n,j}-\E_j F(X)$ tends to zero uniformly.
+
+The fraction $E_m$ of empty pairs among the first $m$ has mean
+\[
+  z_j=\frac{(6n-j)(6n-j-1)}{6n(6n-1)}=y_j+O(1/n)
+\]
+and variance at most $1/(4m)$. Indeed, conditioning on one empty
+pair can only decrease the chance that a second pair is empty.
+For $0\le a<2/3$ put $m=\lfloor n/(1-a)\rfloor$. Then
+\[
+ X\le a\ \Longrightarrow\ E_m\le 1-\frac{n}{m}\le a,\qquad
+ X>a\ \Longrightarrow\ E_m\ge 1-\frac{n-1}{m}\ge a .
+\]
+Apply Chebyshev's inequality at $a=\min(z_j,2/3)\pm t$,
+omitting impossible tails. This yields
+\[
+    \Prob_j\bigl(|X-\min(z_j,2/3)|>t\bigr)\le \frac1{2nt^2}.
+\]
+The conclusion follows from uniform continuity and the vanishing
+of $F$ on $[2/3,1]$.
+\end{proof}
+
+For the Ising model the vanishing condition follows already from the
+elementary high-temperature estimate in Section~\ref{sec:continuity}.
+Thus Theorem~\ref{thm:main} also implies Wang's uniform rank limit.
+The converse from that limit alone fails even under strong positivity
+assumptions.
+
+\begin{proposition}\label{prop:separation}
+There are two sequences of degree-$2n$ polynomials with strictly
+positive integer coefficients for which both Bernstein rows are
+nondecreasing from zero to one and converge uniformly to the same
+continuous function of $j/(6n)$. Their maximum entrywise difference
+is exponentially small in $n$. Yet at $k=n/2$ the two ordinary
+normalized entries differ by a quantity tending to $1/10$ along
+multiples of eight. One ordinary array converges uniformly on the
+grid and the other fails to converge at $y=1/3$.
+\end{proposition}
+
+The construction in Appendix~\ref{app:example} also gives the same
+limit for the two evaluated rows. Indeed, if $J\sim\Bin(6n,p)$,
+\eqref{eq:W} gives $\beta_n((1-p)^2)=\E W_{n,J}$. The two evaluations
+therefore differ by at most the maximum difference of the Bernstein
+entries. Both converge uniformly to $F((1-p)^2)$, where
+$p\mapsto F((1-p)^2)$ is the common rank limit. To see this, replace
+$W_{n,J}$ by $F((1-J/(6n))^2)$ with uniformly vanishing error. Use
+uniform continuity and $\Var(J/(6n))\le1/(24n)$.
+
+These examples are artificial. They show that even joint knowledge
+of the two limits, integrality of the original entries and monotonicity
+of the Bernstein ranks leaves the ordinary limit undetermined. We now
+turn to the extra structure of the Ising polynomials.
+
+\clearpage
+\section{The field expansion and its real-variable bounds}\label{sec:rows}
+
+\subsection{Activity coefficients and stabilization}
+
+Let $\Lambda$ be either a finite subset of $\Z^3$ with all exterior
+spins fixed plus, or a cubic torus of side at least three. Write
+$V=|\Lambda|$. After dividing the partition function by the weight of
+the all-plus configuration the polynomial is
+\begin{equation}\label{eq:gas}
+   Q_\Lambda(z,Y)=\sum_{S\subseteq\Lambda}z^{|S|}Y^{|\partial S|/2},
+   \qquad u_j^\Lambda(Y)=\frac{j}{V}\coef{z^j}\log Q_\Lambda(z,Y).
+\end{equation}
+Here $S$ is the set of minus spins, $z=\e^{-2h}$, and $\partial S$ is
+the set of edges with exactly one end in $S$. In the plus case it
+includes all edges to the exterior. Thus
+$|\partial S|/2=3|S|-|E(S)|$, with $E(S)$ the internal edges. The
+logarithm in \eqref{eq:gas} is the formal series at $z=0$. Its
+coefficient $u_j^\Lambda$ has degree at most $3j$ in $Y$.
+
+\begin{lemma}\label{lem:stabilize}
+For $j\ge1$ the polynomial $u_j^\Lambda$ on a torus of side $>2j$ is
+independent of the side length. Denote it by $u_j$. It has integer
+coefficients. Along increasing plus cubes, $u_j^\Lambda\to u_j$
+coefficientwise.
+\end{lemma}
+
+\begin{proof}
+Replace $z^{|S|}$ by $\prod_{i\in S}z_i$. A monomial in the logarithm
+has connected support. Indeed, suppress the variables outside the
+support. If it is disconnected, the remaining polynomial factors over
+its components, so its logarithm has no such mixed monomial.
+At total degree $j$ at most $j$ sites occur. Applying
+$z_i\partial_{z_i}$ to the logarithm marks one site in this support.
+After setting all $z_i=z$, the mean over the marked site at order $j$
+is $u_j^\Lambda$.
+
+On a torus of side $>2j$ every such rooted support lifts uniquely
+with its edges to the lattice, since its sites can be reached from
+the root in at most $j-1$ steps. Torus transitivity identifies the
+mean with one marked series. That series is the quotient of the sum
+restricted to $i\in S$ by $Q_\Lambda$, whose constant term is one.
+Formal division proves integrality. In a plus cube the marked
+coefficient agrees with the lattice value at distance at least $j$
+from the exterior. The remaining fraction of sites tends to zero,
+and for fixed $j$ there are only finitely many local patterns.
+\end{proof}
+
+\subsection{The real part of the magnetization}\label{sec:realpart}
+
+We need a lower bound on the angular distribution of the Lee--Yang
+zeros. We give the finite-graph proof. Its induction is patterned on
+the interpolation between deletion and pinning in Ding, Song and
+Sun~\cite[Sec.~2, (2.6)--(2.10)]{DSS}.
+
+\begin{lemma}\label{lem:half}
+On a finite graph with nonnegative couplings, let the complex site
+fields be $x+\ii t$ with $x\ge0$ and $t$ real. Suppose that $x$ is
+positive somewhere in every component of the positive-coupling
+graph. The partition function is nonzero and at every site $o$,
+\begin{equation}\label{eq:half}
+             \re m_o(x+\ii t)\ge m_o(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work on a connected component. Induct first on the number of vertices
+and then on the number of positive real parts. Choose $v$ with
+$x_v>0$. Let $A,B$ be the partition sums with $\sigma_v$ fixed to
+$+1,-1$, respectively, omitting the field factor at $v$. Use $A_o,B_o$
+for the sums with $\sigma_o$ inserted, including $A_v=A$, $B_v=-B$.
+Superscript $0$ denotes zero phases. Every component left by deleting
+$v$ has a neighbour of $v$, hence a strictly positive real field after
+pinning it plus. Induction gives
+\[
+       A\ne0,\qquad \re(A_o/A)\ge A_o^0/A^0.
+\]
+For a single vertex this holds with $A=1$. Put
+$w=\e^{-2x_v-2\ii t_v}$, $q=B/A$ and
+$F_o(u)=(A_o+uB_o)/(A+uB)$. The magnetization is $F_o(w)$ whenever
+$1+wq\ne0$, and $F_v(w)=(1-wq)/(1+wq)$.
+
+If $x_v$ is the only positive real part, spin flip gives
+$B=\overline A$ and $B_o=-\overline{A_o}$. Then $|q|=1$, so there
+is no zero, and $\re F_v(w)\ge\tanh x_v$. With $d=A_o/A$,
+\[
+ F_o(w)=\ii\im d+(\re d)F_v(w).
+\]
+The real number $d^0$ is a nonnegative zero-field pair correlation.
+Thus $\re F_o(w)\ge d^0\tanh x_v=m_o(x)$.
+
+Otherwise let $x'$ be $x$ with $x_v$ set to zero. The inner induction
+applies at $x'$ for every phase at $v$. We have $m_v(x')>0$ by
+retaining a positive-coupling path to a positive field and using the
+Griffiths inequalities~\cite{GKS}. Put $q_0=B^0/A^0$. On $|u|=1$,
+\[
+ \re F_v(u)=\frac{1-|q|^2}{|1+uq|^2}\ge m_v(x')
+                         =\frac{1-q_0}{1+q_0}>0 .
+\]
+Taking the minimum shows $|q|\le q_0<1$. In particular there is
+no pole on the closed unit disk. By induction on its boundary and
+the harmonic minimum principle in its interior,
+$\re F_o(u)\ge m_o(x')$ on this disk.
+
+Set $\rho=|w|$ and define
+\[
+ \alpha=\frac{\rho(1+q_0)}{1+\rho q_0},\qquad
+ u=\frac{w}{\alpha-(1-\alpha)wq}.
+\]
+Here $0<\alpha<1$ and $|u|\le1$ since
+$\alpha-(1-\alpha)\rho q_0=\rho$. Direct substitution yields
+\[
+ F_o(w)=(1-\alpha)F_o(0)+\alpha F_o(u).
+\]
+At zero phases the same identity holds with $w=\rho$ and $u=1$.
+The lower bounds for the two real parts therefore give
+$\re F_o(w)\ge (1-\alpha)A_o^0/A^0+\alpha m_o(x')=m_o(x)$.
+\end{proof}
+
+\subsection{The moment identity}
+
+At real $y\in(0,1]$ all activity zeros of a torus lie on the unit
+circle by Lee--Yang~\cite{LeeYang}, or by Lemma~\ref{lem:half} and
+spin inversion. Denote the empirical probability measure of their
+angles by $\mu_y^\Lambda$. It is symmetric under
+$\theta\mapsto-\theta$. Factoring the polynomial gives
+\begin{equation}\label{eq:root}
+ u_j^\Lambda(y)=-\int\cos(j\theta)\,\dd\mu_y^\Lambda(\theta),\qquad
+ m_\Lambda(K,h)=1-\frac{2z}{V}\frac{\partial_z Q_\Lambda}{Q_\Lambda}
+    =1-2\sum_{j\ge1}u_j^\Lambda(y)z^j.
+\end{equation}
+By Lemma~\ref{lem:stabilize} all Fourier coefficients converge, hence
+the measures converge weakly to a probability $\mu_y$ on the circle.
+Also $|u_j^\Lambda(y)|\le1$, so the series and all its field derivatives
+converge locally uniformly for $\re h>0$ as the tori grow. The limit
+is the bulk magnetization. Indeed, at real $h>0$ periodic and free log
+partition functions per site differ by a surface term, and the corresponding
+pressure series has coefficients $u_j^\Lambda/j$ after subtraction
+of $3K+h$. At positive field one can differentiate the limit term
+by term. Equivalently, the same series is obtained on plus cubes
+by Lemma~\ref{lem:stabilize} and the zero-free unit disk there.
+For those cubes each missing neighbour adds a real field $K$ at its
+endpoint, so Lemma~\ref{lem:half} applies. The limiting spatial average
+on plus cubes equals the one-site mean in the infinite plus state.
+Indeed, by boundary monotonicity the mean at any site whose radius-$L$
+cube is contained in the volume lies between the infinite plus mean
+and the central mean of a radius-$L$ plus cube. Average, send the
+volume to infinity at fixed $L$, then let $L\to\infty$. At $y=0$
+take $\mu_0$ uniform and $m=1$, consistent with $u_j(0)=0$.
+
+Write $\tau(\dd\theta)=\dd\theta/(2\pi)$,
+$\lambda(\theta)=\cos^2(\theta/2)$ and
+\[
+   \mathcal P_{2h}(\theta)
+   =\frac{1-\e^{-4h}}{|1-\e^{-2h+\ii\theta}|^2}
+   =\frac{\tanh h}{1-\lambda(\theta)\sech^2h}\qquad(h>0).
+\]
+Equation~\eqref{eq:root} and symmetry give
+\begin{equation}\label{eq:poisson}
+  m(K,h)=\int \mathcal P_{2h}(\theta)\,\dd\mu_y(\theta).
+\end{equation}
+At common field $h+\ii\phi/2$, the real part of the magnetization
+is the same Poisson convolution evaluated at $\phi$. By
+Lemma~\ref{lem:half} it is at least $m(K,h)$ for every $\phi$.
+Integrating against a nonnegative continuous function with respect
+to $\tau$ and sending $h\downarrow0$ gives
+\begin{equation}\label{eq:residual}
+    \nu_y:=\mu_y-M(y)\tau\ \ge0,\qquad
+    \int \mathcal P_{2h}\,\dd\nu_y=m(K,h)-M(y).
+\end{equation}
+Here we used the approximate identity property of the Poisson kernel.
+This subtraction is useful in the ordered phase, where $\mu_y$ itself
+has a nonzero uniform component.
+
+\begin{proposition}\label{prop:identity}
+For $n\ge1$ the polynomial $P_n$ in~\eqref{eq:series} has integer
+coefficients, degree at most $2n$ and $P_n(0)=C_n$. With
+$h_{n,j}=\binom{2n}{n+j}/\binom{2n}{n}$ for $0\le j\le n$,
+\begin{align}
+ \beta_n(Y)&=1-2\sum_{j=1}^n h_{n,j}u_j(Y),\label{eq:activity}\\
+ c_n\beta_n(y)&=\int\lambda(\theta)^n\,\dd\mu_y(\theta).
+                                                  \label{eq:moment}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Expand \eqref{eq:poisson} after dividing by $\tanh h$, using
+$s=\sech^2h<1$. The coefficient of $s^n$ is the integral in
+\eqref{eq:moment}. Expanding $\cos^{2n}(\theta/2)$ in Fourier modes
+gives the same integral as $c_n$ times the right side of
+\eqref{eq:activity}. Thus the proposed numerator for $P_n$ is
+\begin{equation}\label{eq:quotient}
+  (1-Y)^nP_n(Y)=C_n-\sum_{j=1}^n\binom{2n}{n+j}u_j(Y).
+\end{equation}
+This agrees with \cite[Eqs.~(4.34)--(4.35)]{LLQS}, whose $G_j$
+equals $-u_j$.
+
+To prove divisibility work on a torus of side $>2n$, on which all the
+coefficients just used have stabilized. With $p_-=z/(1+z)$, take each
+site independently in $S$ with probability $p_-$. Then
+\[
+   \frac{Q_\Lambda(z,Y)}{(1+z)^V}=\E_{p_-}Y^{|\partial S|/2}.
+\]
+Its coefficient of $(Y-1)^l$ is the expectation of
+$\binom{|\partial S|/2}{l}$. It is a polynomial in $p_-$ of degree at
+most $2l$, since each edge involves two sites. Complementation makes
+it symmetric about $p_-=1/2$, hence of degree at most $l$ in
+$s=4p_-(1-p_-)$. Taking the logarithm preserves this degree bound
+at order $l$, as does applying $(\tanh h)^{-1}\partial_h=-2s\partial_s$.
+After division by $V$ the result of that operation is
+$m_\Lambda/\tanh h-1$. Its $s^n$ coefficient therefore vanishes to
+order at least $n$ at $Y=1$. By the finite-torus Fourier expansion
+and stabilization this coefficient is exactly $2\cdot4^{-n}$ times
+the right side of \eqref{eq:quotient}.
+
+The right side of \eqref{eq:quotient} is an integer polynomial of
+degree at most $3n$. Dividing by $(1-Y)^n$ leaves an integer polynomial
+of degree at most $2n$. Evaluation at zero gives $C_n$. The resulting
+polynomial identities hold also at complex $Y$.
+\end{proof}
+
+For example, $u_1(Y)=Y^3$ and $u_2(Y)=6Y^5-7Y^6$ by counting a
+single site and adjacent pairs in \eqref{eq:gas}. Equation~\eqref{eq:quotient}
+gives $P_1(Y)=1+Y+Y^2$ and the $P_2$ of Section~\ref{sec:bases}.
+
+\paragraph{A finite prescription.}
+Take the torus $\Lambda$ of side $2n+1$ and let $Q_\Lambda^o$ be
+the sum in \eqref{eq:gas} restricted to $S$ containing a fixed site
+$o$. Then
+\begin{equation}\label{eq:finite}
+ a_{n,k}=C_nd_{n,k}-\coef{z^nY^k}
+   \frac{(1+z)^{2n}\,Q_\Lambda^o(z,Y)}
+        {(1-Y)^n\,Q_\Lambda(z,Y)} .
+\end{equation}
+Indeed $\coef{z^j}(Q_\Lambda^o/Q_\Lambda)=u_j$ for $1\le j\le n$ by
+Lemma~\ref{lem:stabilize}, and
+$\binom{2n}{n-j}=\binom{2n}{n+j}$ in \eqref{eq:quotient}. The
+denominator has constant term one, so formal division truncated at
+$z^n$ and $Y^k$ suffices. This formula specifies the integer directly
+from a finite graph. It makes no claim of computational efficiency.
+
+\subsection{Real estimates and the role of continuity}\label{sec:continuity}
+
+Throughout, $C,c>0$ denote constants that may change from line to line.
+We write $f\lesssim g$ for $f\le Cg$ and $f\asymp g$ for two-sided
+bounds. Put $s_n=\sqrt n$ and $\Delta_n=\Delta(1/s_n)$. On
+$|\theta|\le\pi$ we have
+\begin{equation}\label{eq:pcomp}
+ \mathcal P_{2/s_n}(\theta)\asymp\frac{s_n}{1+s_n^2\theta^2},
+ \qquad 0\le \frac{\lambda(\theta)^n}{c_n}
+       \le C s_n\e^{-cn\theta^2}\le C'\mathcal P_{2/s_n}(\theta).
+\end{equation}
+These follow from the formula for the Poisson kernel,
+$\sin(|\theta|/2)\ge|\theta|/\pi$ and $c_n\asymp1/s_n$.
+Since $\int\lambda^n\dd\tau=c_n$, \eqref{eq:residual} gives
+\begin{equation}\label{eq:rowreal}
+     0\le\beta_n(y)-M(y)
+       =c_n^{-1}\int\lambda^n\,\dd\nu_y\le C\Delta_n.
+\end{equation}
+At $K=0$ the spins are independent, so
+$\Delta_n\ge\tanh(1/s_n)\ge c/s_n$.
+
+We record the elementary high-temperature bound used below. For
+$K\le1/6$ expand the torus weights in $\tanh K$ and attach one
+additional vertex (the ghost) by bonds of strength $h$ to represent
+the field. The magnetization is the pair correlation with this
+vertex. Every high-temperature subgraph with these two odd vertices
+contains a simple path between them. Removing a chosen path leaves
+an even subgraph, whose sum is bounded by the full even sum in the
+denominator. A path with $l\ge1$ lattice edges has at most
+$6\cdot 5^{l-1}$ possible prefixes of that length, followed by one
+ghost edge. Include also the direct ghost edge to get
+\begin{equation}\label{eq:highT}
+ m(K,h)\le\tanh h\left(1+\frac{6\tanh K}{1-5\tanh K}\right)
+       \le 7h .
+\end{equation}
+In particular $M(y)=0$ on $[2/3,1]$.
+
+For clarity about dependencies, $\Delta(h)\to0$ already follows from
+the continuity theorem of Aizenman, Duminil-Copin and Sidoravicius
+\cite[Corollary~1.5]{ADCS}. Their plus-state magnetization equals the
+positive-field limit. Indeed, ferromagnetic monotonicity bounds the
+positive-field plus value from below by the zero-field plus value
+and from above by a fixed plus box at field $h$. Send $h$ to zero
+and then exhaust the lattice. At the endpoint $y=0$, delete the
+vertical bonds and use a square-lattice layer with plus boundary.
+The probability of a minus spin at the origin is bounded for large $K$
+by $C\sum_{l\ge4}l\,3^l\e^{-2Kl}$. A surrounding contour of length $l$
+crosses a fixed ray within $l$ steps, has at most three continuations
+per step, and flipping its interior gives the factor $\e^{-2Kl}$.
+Thus $M$ is continuous on $[0,1]$. For $h>0$ continuity in $y$
+follows from \eqref{eq:root} and normal convergence. Monotonicity
+in $h$ and Dini's theorem now give the assertion.
+Appendix~\ref{app:field} proves a quantitative bound independently
+and also implies continuity by uniform convergence.
+
+\clearpage
+\section{Recovering an ordinary coefficient}\label{sec:transfer}
+
+For $|Y|<1$ define
+\begin{equation}\label{eq:G}
+ \ell(Y)=\log D(Y),\qquad
+ G(Y)=2\acosh\sqrt{D(Y)},\qquad
+ D(Y)=\frac{|1-Y|}{1-|Y|}.
+\end{equation}
+We first state the complex estimate that will be proved in
+Section~\ref{sec:zeros}. Only the bound on $u_j$ is needed for
+coefficient extraction.
+
+\begin{theorem}[Complex temperature]\label{thm:complex}
+Let $\Lambda$ be any nonempty finite subset of $\Z^3$ with plus
+exterior. With $\eta=0.99$, for every $|Y|<1$ one has
+\begin{equation}\label{eq:complex}
+ |u_j^\Lambda(Y)|\le \exp(\eta jG(Y))\quad(j\ge1),\qquad
+ Q_\Lambda(z,Y)\ne0\quad\text{if}\quad |z|<\exp(-\eta G(Y)).
+\end{equation}
+Consequently $|u_j(Y)|\le\exp(\eta jG(Y))$.
+\end{theorem}
+
+\subsection{The available exponent}
+
+Write
+\[
+  I(t)=(1+t)\log(1+t)+(1-t)\log(1-t),\qquad 0\le t\le1,
+\]
+with $0\log0=0$. We have $I(t)\ge t^2$ by $I''(t)\ge2$, and
+\begin{equation}\label{eq:dual}
+ \max_{0\le t\le1}\{tG(Y)-I(t)\}
+       =2\log\cosh(G(Y)/2)=\ell(Y).
+\end{equation}
+Indeed $I'(t)=2\atanh t$, so the maximum occurs at
+$t=\tanh(G(Y)/2)$. This exact equality explains the need for a
+strict constant in \eqref{eq:complex}. The binomial weights $h_{n,j}$
+contribute approximately $\exp(-nI(j/n))$, while inversion on the
+circle $|Y|=r$ supplies $\exp(-n\ell(Y))$. The choice $\eta=1$
+would exhaust both factors at the maximizer.
+
+There is also a useful comparison with the complex bound obtained
+from Bernstein positivity in \cite[Theorem~8.1 and its proof]{Wang}.
+For $w=t\e^{\ii\phi}$, $Y=w^2$ and $\Lambda_w=|1-w|+|w|$, taking
+absolute values in \eqref{eq:W} costs a factor $\Lambda_w^{6n}$ against
+the real row at $p=|1-w|/\Lambda_w$. At fixed $0<t\le\sqrt{2/3}$,
+\begin{equation}\label{eq:wangcompare}
+ \lim_{\phi\to0}\frac{6\log\Lambda_w}{\ell(w^2)}
+      =\frac{3(1-t)(1+t)^2}{2t}>1 .
+\end{equation}
+Indeed $\Lambda_w=1+t\phi^2/(2(1-t))+O(\phi^4)$ and
+$\ell(w^2)=2t^2\phi^2/(1-t^2)^2+O(\phi^4)$. The ratio on the right
+decreases and still exceeds one at $\sqrt{2/3}$. At an ordered
+temperature the real row has a positive limit. The absolute-value
+estimate by itself thus gives insufficient decay even near the
+positive saddle. We work with the activity frequencies in
+\eqref{eq:activity} instead.
+
+\subsection{Localizing the magnetic frequencies}
+
+Fix $b=1.001$. Choose a smooth nonincreasing function $\psi$ equal
+to one on $[0,1]$ and zero on $[b,\infty)$. For $a=1,b,b^2,\ldots$ put
+\[
+ g_a(j)=\psi(j/(ba))-\psi(j/a),\qquad
+ T_a(Y)=-2\sum_{j\ge1}g_a(j)h_{n,j}u_j(Y),
+\]
+where $h_{n,j}=0$ for $j>n$. The support lies in $a<j<b^2a$.
+The initial group $T_{\rm init}(Y)=-2h_{n,1}u_1(Y)$ has scale $1$.
+We sum only over nonempty groups, with the initial group counted
+separately and included in $\sum_a$. Telescoping gives
+$\beta_n(Y)=1+\sum_a T_a(Y)$. All scales satisfy $a\le n$.
+The dependence on $n$ is suppressed. For each group define
+\begin{equation}\label{eq:group}
+ E_a=\exp(-0.999\,n I(a/n)),\qquad
+ L_a=E_a\max\{a/s_n,s_n/a\}\Delta_n .
+\end{equation}
+
+\begin{lemma}\label{lem:block}
+Writing $T_a=-2\sum_{j\ge1}c_j u_j$, one has
+\begin{equation}\label{eq:realT}
+ \sup_{0\le y\le1}|T_a(y)|\le C L_a,\qquad
+ \sum_{j\ge1}|c_j|\le C a E_a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Extend the coefficients by zero to all integers, and let
+$\nabla c_j=c_{j+1}-c_j$. We first show
+\begin{equation}\label{eq:difference}
+   \sum_j|\nabla^i c_j|\le C a^{1-i}E_a,\qquad i=0,2 .
+\end{equation}
+The initial term and bounded scales satisfy these estimates directly
+since $n I(a/n)$ is bounded there. On the whole range $j\le n$,
+\[
+     h_{n,j}\le (2n+1)\exp(-nI(j/n)).
+\]
+This follows by bounding $\binom{2n}{n+j}$ by
+$4^n\exp(-nI(j/n))$ using a binomial probability, and the central
+coefficient from below by $4^n/(2n+1)$. For $a>n/(2b^2)$ the
+additional factor $n a^2$ is absorbed by
+$\exp(0.001\,n I(a/n))$, since $nI(a/n)\ge a^2/n\gtrsim n$.
+The trivial bound $\|\nabla^2 c\|_1\le4\|c\|_1$ then suffices,
+including the cutoff at $j=n$.
+
+For $a\le n/(2b^2)$, Stirling's inequalities give
+$h_{n,j}\le C\exp(-nI(j/n))$ on the support. For $j$ of order $a$
+the identity
+\[
+    h_{n,j+1}/h_{n,j}=(n-j)/(n+j+1)
+\]
+has right side $1+O(a/n)$, with first difference $O(1/n)$.
+Thus first and second differences of $h_{n,j}$ are bounded by
+$Ch_{n,j}a/n$ and $Ch_{n,j}(a^2/n^2+1/n)$, respectively.
+Shifting $j$ by at most two places near the support changes the
+bounds by a constant factor, since $I'$ is bounded on $[0,3/4]$ for the indices in question
+once $n$ is large.
+The cutoff has differences of order $i$ bounded by $C_i a^{-i}$.
+The product rule and the $O(a)$ possible indices now give
+\[
+ \sum_j|\nabla^i c_j|
+     \le C a^{1-i}(1+a^2/n)^2\exp(-nI(a/n)),\qquad i=0,2.
+\]
+Absorb the polynomial factor using $nI(a/n)\ge a^2/n$ to prove
+\eqref{eq:difference}.
+
+Two summations by parts give, for $|\theta|\le\pi$,
+\[
+ \left|2\sum_j c_j\cos(j\theta)\right|
+  \le C E_a\frac{a}{1+a^2\theta^2}
+  \le C E_a\max\{a/s_n,s_n/a\}\mathcal P_{2/s_n}(\theta).
+\]
+For the first inequality use \eqref{eq:difference} both directly
+and after multiplying the exponential sum by $(1-\e^{-\ii\theta})^2$.
+The second follows from \eqref{eq:pcomp}. This kernel has zero
+$\tau$-mean, so in the integral for $T_a$ the measure $\mu_y$ may
+be replaced by $\nu_y$. Its positivity and \eqref{eq:residual}
+give the first estimate in \eqref{eq:realT}.
+\end{proof}
+
+\subsection{Preserving the real bound at complex temperatures}
+
+The map
+\begin{equation}\label{eq:strip}
+   X=x+\ii v,\qquad w=\tanh(X/2),\qquad Y=w^2
+\end{equation}
+takes $|v|<\pi/2$ onto the unit disk in $w$. In particular,
+\begin{equation}\label{eq:stripid}
+ |Y|=\frac{\cosh x-\cos v}{\cosh x+\cos v},\quad
+ D(Y)=\sec v,\quad G(Y)=\mathcal G(|v|),
+ \qquad \mathcal G(v)=2\acosh\sqrt{\sec v}.
+\end{equation}
+The right derivative of $\mathcal G$ at zero is $\sqrt2$.
+The strip coordinate makes the growth estimate independent of $x$.
+For related harmonic estimates on lattice-system expansions see
+Lebowitz and Penrose~\cite[Sec.~III]{LP}.
+
+\begin{lemma}\label{lem:interpolate}
+Assume Theorem~\ref{thm:complex}. For every group and $|Y|<1$,
+\begin{equation}\label{eq:complexT}
+            |T_a(Y)|\le C L_a\exp(0.995\,aG(Y)).
+\end{equation}
+For $S_a(w)=T_a(w^2)$ and $|w|\le\sqrt{3/4}$,
+\begin{equation}\label{eq:derivative}
+  |S_a''(w)|\le C a^2 L_a\exp(0.995\,aG(w^2)),
+  \qquad \sup_{0\le r\le3/4}|T_a'(r)|\le C a^2L_a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\Delta_n\ge c/s_n$, we have $L_a\ge c E_a/a$.
+The termwise estimate from \eqref{eq:complex} and \eqref{eq:realT} is
+\[
+   |T_a(Y)|\le C a^2 L_a \exp(\eta b^2aG(Y)).
+\]
+The extra factor $a^2$ would spoil the error bound at real temperatures.
+Choose a fixed $0<d<\pi/2$ small enough that
+$\mathcal G(v)/(\sqrt2 v)$ lies in $[0.999,1.001]$ for $0<v\le d$.
+On $0\le v\le d$ apply the three-lines theorem to the bounded
+holomorphic function $X\mapsto T_a(\tanh^2(X/2))$, using
+\eqref{eq:realT} on the real axis and the termwise estimate at height $d$.
+This gives
+\[
+  \log\frac{|T_a(Y)|}{C L_a}
+      \le \frac{v}{d}\bigl(2\log a+\eta b^2a\mathcal G(d)\bigr).
+\]
+Since $\eta b^2(1.001/0.999)<0.994$, the second term is at most
+$0.994\,a\mathcal G(v)$. The first is at most
+$0.001\,a\mathcal G(v)+O(1)$, using $\log a=o(a)$.
+For $v\ge d$ absorb $a^2$ directly by the strict gap between
+$\eta b^2$ and $0.995$. Reflection covers $v<0$.
+
+The function $G(w^2)$ is Lipschitz on each compact subdisk, by
+\eqref{eq:stripid} and $X=2\atanh w$. On a circle of radius
+$\delta/a$ about $w$, for a fixed sufficiently small $\delta>0$,
+the exponent in \eqref{eq:complexT} changes by $O(1)$.
+Cauchy's estimate gives the first bound in \eqref{eq:derivative}.
+For the second, use $S_a'(0)=0$ and integrate $S_a''$ on the real
+segment from zero to $\sqrt r$ before dividing by $2\sqrt r$.
+This also controls the limit at zero.
+\end{proof}
+
+\subsection{Inversion and rounding}\label{sec:invert}
+
+For a polynomial $T$ let
+\[
+   \mathcal B_{n,k}T=
+     \frac{\coef{Y^k}(1-Y)^{-n}T(Y)}{d_{n,k}} .
+\]
+It fixes constants and $\mathcal B_{n,k}\beta_n=B_{n,k}$.
+For $k\ge1$ set $r=r_{n,k}$, $Y_\theta=r\e^{\ii\theta}$ and
+$\pi_{n,k}=d_{n,k}r^k(1-r)^n$. Cauchy's formula gives
+\begin{equation}\label{eq:cauchy}
+ |\mathcal B_{n,k}T|\le\frac{1}{2\pi\pi_{n,k}}
+       \int_{-\pi}^{\pi}\e^{-n\ell(Y_\theta)}|T(Y_\theta)|\,\dd\theta .
+\end{equation}
+For $r\le3/4$ we have uniformly
+\begin{equation}\label{eq:stirling}
+ \pi_{n,k}\asymp\frac{1-r}{\sqrt{nr}},\qquad
+ \ell(Y_\theta)=\frac12\log\left(1+
+         \frac{4r\sin^2(\theta/2)}{(1-r)^2}\right)\ge c r\theta^2 .
+\end{equation}
+The first estimate is Stirling's bound applied to
+$d_{n,k}=(1-r)\binom{n+k}{k}$, valid also when $k$ stays bounded.
+
+\begin{lemma}\label{lem:inversion}
+For $0\le y\le3/4$ and $k=k_n(y)$ each group satisfies
+\begin{equation}\label{eq:errorT}
+ \abs{\mathcal B_{n,k} T_a-T_a(y)}
+  \le C\Delta_n\,\frac{a^2}{n}\max\{a/s_n,s_n/a\}
+        \exp(-0.004\,n I(a/n)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $k\ge1$, put $x=\sqrt r$, $w=x\e^{\ii\theta/2}$ and abbreviate
+$T=T_a$, $S=S_a$. Evenness in $w$ permits a uniform Taylor estimate
+at small radii. Along the circular arc from $x$ to $w$,
+\[
+ T(Y_\theta)-T(r)-T'(r)(Y_\theta-r)
+   =\int_x^w(w-\zeta)S''(\zeta)\,\dd\zeta-T'(r)(w-x)^2 .
+\]
+The arc has length $x|\theta|/2$ and
+$G(\zeta^2)\le G(Y_\theta)$ on it. By Lemma~\ref{lem:interpolate}
+the remainder is bounded by
+\[
+       C a^2 L_a r\theta^2\exp(0.995\,aG(Y_\theta)).
+\]
+The factor $r$ here compensates for the wider angular range at small
+radius. Inserting the bound into \eqref{eq:cauchy}, use
+\eqref{eq:dual} with $t=a/n$ to obtain
+\begin{align}
+ &-n\ell(Y_\theta)+0.995\,aG(Y_\theta)-0.999\,nI(a/n)\notag\\
+ &\hspace{35mm}\le -0.005\,n\ell(Y_\theta)-0.004\,nI(a/n).
+ \label{eq:reserve}
+\end{align}
+The normalized angular integral of $r\theta^2$ against this remaining
+decay costs at most
+\[
+      C\sqrt{nr}\int_{-\pi}^\pi r\theta^2\e^{-c n r\theta^2}\,\dd\theta
+       \le C'/n
+\]
+by \eqref{eq:stirling}. This proves \eqref{eq:errorT} for the remainder.
+
+The linear term is exact,
+\[
+  \mathcal B_{n,k}(Y-r)=\frac{k}{n+k-1}-r=\frac{r}{n+k-1}.
+\]
+Thus its contribution is at most $C a^2 L_a/n$. Finally,
+$0\le y-r<1/n$, so \eqref{eq:derivative} gives the same bound for
+$|T(y)-T(r)|$. When $k=0$ the extraction is evaluation at zero and
+only the rounding bound is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $y\le3/4$ sum \eqref{eq:errorT}. With $t=a/s_n$ the sum after
+division by $C\Delta_n$ is bounded by
+\[
+       \sum_a\max(t,t^3)\e^{-0.004t^2}
+\]
+since $I(a/n)\ge(a/n)^2$. The scales form a geometric progression.
+For $t\le1$ sum $t$ and for $t>1$ use exponential decay. The bound
+is uniform in $n$, including the initial group. Consequently
+$|B_{n,k_n(y)}-\beta_n(y)|\le C\Delta_n$.
+Combine this with \eqref{eq:rowreal}. For $3/4<y<1$ the selected
+entry is zero by the degree bound, and $M(y)=0$ by \eqref{eq:highT}.
+This proves the first inequality in \eqref{eq:main} subject only to
+Theorem~\ref{thm:complex}. The second follows from
+Theorem~\ref{thm:response} below with $h=n^{-1/2}$.
+\end{proof}
+
+\clearpage
+\section{A zero-free disk at complex temperature}\label{sec:zeros}
+
+We prove Theorem~\ref{thm:complex}. All terminating decimals used in the
+proof specify exact rational numbers. Fix $\Lambda$ with plus exterior
+and $j\ge1$. Put
+\[
+        f(w)=\frac1j\log|u_j^\Lambda(w^2)|.
+\]
+This is subharmonic, with value $-\infty$ allowed at zeros. Conjugation
+reduces the problem to the closed upper half of the unit disk.
+If $Q_\Lambda(\,\cdot\,,Y)$ has no zeros for $|z|<\e^{-H}$, then
+$f(w)\le H$ at $Y=w^2$. Indeed $u_j^\Lambda$ is minus the sum of
+the inverse $j$th powers of the activity zeros of $Q_\Lambda$ divided
+by $|\Lambda|$, and $\deg_z Q_\Lambda\le|\Lambda|$.
+Conversely, a bound $f(w)\le H$ for every $j$ makes
+\[
+   |\Lambda|\sum_{j\ge1}u_j^\Lambda(Y)\frac{z^j}{j}
+\]
+converge for $|z|<\e^{-H}$. Its exponential agrees with $Q_\Lambda$
+near zero and hence throughout this disk.
+
+On the real diameter $f\le0$ by Lemma~\ref{lem:half}, using the extra
+fields at the boundary. At $Y=0$ the plus polynomial is simply one.
+Our next two estimates supply boundary data on an inner semicircle
+and the unit semicircle. The first uses the geometry of the cubic
+lattice. The second only needs the maximum degree six.
+
+\subsection{The inner disk by bond percolation}\label{sec:inner}
+
+\begin{lemma}\label{lem:inner}
+For $R=0.17$ and $F=0.235$ one has $f(w)\le F$ whenever $|w|^2\le R$.
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+ q=0.563,\quad \delta=0.026,\quad P=1-q^3,\quad D_0=1+q+q^2,
+ \qquad \tau_0=\frac{\sqrt R}{1-\delta},\quad z_0=(1-\delta)P.
+\]
+In independent bond percolation on $\Z^3$ with closed probability
+$q$, let $\mathcal C_o$ be the open component of $o$. For a connected
+set $S\ni o$ of $l$ sites with $b=|\partial S|$, we claim
+\begin{equation}\label{eq:perc}
+   \Prob(\mathcal C_o=S)\ge q^bP^{l-1}D_0^{-(b-6)/4}.
+\end{equation}
+
+Order the sites starting at $o$ so that every subsequent site has
+between one and three earlier neighbours. To construct such an order,
+remove a non-cut vertex of degree at most three other than $o$ and
+place it last. For a nonsingleton with no cut vertex, one of its
+two lexicographic extremes works. Each extreme has at most one
+neighbour in each coordinate direction pair. If there is a cut vertex
+$v$, take a component of $S\setminus\{v\}$ not containing $o$, and
+adjoin $v$ to it. By induction in this smaller graph with prescribed
+start $v$, a suitable last vertex exists. It retains its degree in
+$S$, and its removal leaves $S$ connected. This proves the assertion
+by recursion.
+
+Require every boundary bond closed and, for each site after the
+first, at least one bond to an earlier neighbour open. These conditions
+use disjoint sets of bonds. For $m=1,2,3$ earlier neighbours,
+\[
+      1-q^m\ge P D_0^{-(3-m)/2}.
+\]
+There is equality at $m=1,3$ and the middle inequality follows from
+$(1+q)^2\ge D_0$. Summing the $m$'s counts $3l-b/2$ internal edges.
+This proves \eqref{eq:perc}.
+
+We next induct on the allowed set $\Lambda$ at $|Y|=R$,
+$|z|\le z_0$. For every $o\in\Lambda$ we show
+\begin{equation}\label{eq:indratio}
+   \left|\frac{Q_\Lambda}{Q_{\Lambda\setminus\{o\}}}-1\right|
+       \le\delta .
+\end{equation}
+The empty polynomial is one. In the numerator of the difference,
+fix the occupied component $S$ of $o$. With $N[S]$ denoting $S$ and
+its neighbours, its contribution is
+\[
+ z^lY^{b/2}\frac{Q_{\Lambda\setminus N[S]}}
+                      {Q_{\Lambda\setminus\{o\}}}.
+\]
+There are at most $l-1+b$ single-site deletions in the ratio. By the
+induction hypothesis each costs at most $(1-\delta)^{-1}$ in modulus.
+This bounds the contribution by $z_0P^{l-1}\tau_0^b$.
+
+For $1\le l\le5$ the number of possible $S$ is at most
+$6^{l-1}T_l$, where $(T_1,\dots,T_5)=(1,1,2,5,14)$ counts rooted
+ordered tree shapes. A spanning tree with one of six directions
+assigned to each edge determines the embedded set. Also
+$b/2\ge m_l$, where $(m_1,\dots,m_5)=(3,5,7,8,10)$, and
+$b\ge22$ for $l\ge6$. Here are details of the edge counts.
+The cubic lattice is bipartite and two distinct sites have at most
+two common neighbours. For $l=1,\ldots,6$ the respective upper
+bounds on internal edges are $0,1,2,4,5,7$. For a bipartition of
+sizes $2$ and $l-2$ there are at most $l$ edges. In the $3+3$ case,
+eight edges would contain a $K_{2,3}$. For $l\ge7$ let
+$A_{12},A_{13},A_{23}$ be the indicator matrices of the three
+coordinate projections of $S$. Cauchy--Schwarz gives
+\[
+ l\le\sum_{x,y,z}A_{12}(x,y)A_{13}(x,z)A_{23}(y,z)
+     \le\|A_{12}\|_{\rm F}\|A_{13}\|_{\rm F}\|A_{23}\|_{\rm F},
+\]
+where $\|\cdot\|_{\rm F}$ is the Frobenius norm. Each projected point
+gives at least two boundary bonds on its line. Arithmetic--geometric
+mean yields $b\ge6l^{2/3}>20$ and $b$ is even.
+
+For the larger sets divide $P^{l-1}\tau_0^b$ by the lower bound
+in \eqref{eq:perc}. Since $\tau_0^4D_0<q^4$, the resulting upper bound
+$(\tau_0/q)^bD_0^{(b-6)/4}$ decreases with $b$. The events
+$\{\mathcal C_o=S\}$ are disjoint. The total bound in
+\eqref{eq:indratio} is therefore at most
+\begin{equation}\label{eq:innerslack}
+  z_0\left[\sum_{l=1}^5(6P)^{l-1}T_l\tau_0^{2m_l}
+                   +D_0^4(\tau_0/q)^{22}\right]<0.0252<\delta .
+\end{equation}
+Both numerical inequalities follow by substitution of the rationals
+above. In particular \eqref{eq:indratio} gives nonvanishing.
+Since $z_0\sum_{i=0}^4 F^i/i!>1$, we have $z_0>\e^{-F}$.
+This proves the bound on $|w|^2=R$. The maximum modulus principle
+for the polynomial $u_j^\Lambda(w^2)$ fills the disk.
+\end{proof}
+
+\subsection{The outer circle by vertex deletion}
+
+\begin{lemma}\label{lem:outer}
+For $w=\e^{\ii\phi}$, $0\le\phi\le\pi$, write $s=\sin\phi$ and
+\begin{equation}\label{eq:outer}
+ d=12s+\sqrt{25+144s^2},\quad
+ T=\asinh\sqrt{sd},\quad J=\asinh\sqrt{s/d},\qquad L(s)=T+5J .
+\end{equation}
+Then $f(w)\le L(s)$.
+\end{lemma}
+
+\begin{proof}
+At $s=0$ the real-diameter bound applies. For $s>0$ set $W=1/Y$,
+so $|W|=1$ and $|1-W|=2s$. Write the gas in~\eqref{eq:gas} with
+site activities $zY^3$ and a factor $W$ for every edge with two
+occupied ends. Allow arbitrary site activities of modulus at most
+$\e^{-T-5J}$ on any induced subgraph. For a site $i$ let $\rho_i$
+be the sum with $i$ occupied divided by the sum with $i$ empty.
+We claim the partition function is nonzero and
+\[
+       |\rho_i|\le \e^{-T+(\deg i-5)J}<1 .
+\]
+Indeed $T>J$ and the degree is at most six.
+
+Induct on the number of sites, starting from the empty graph.
+To calculate $\rho_i$, delete $i$, multiply each of its neighbours'
+activities successively by $W$, and multiply the ratio of the final
+to initial partition functions by the activity of $i$. The moduli
+of the updated activities do not change. Before each update the
+neighbour ratio $a$ satisfies $|a|\le\e^{-T}$ by induction, since
+its remaining degree is at most five. The update factor
+$(1+Wa)/(1+a)$ maps this disk to a disk with centre and radius
+\[
+     \frac{1-W\e^{-2T}}{1-\e^{-2T}},\qquad
+     \frac{|1-W|\e^{-T}}{1-\e^{-2T}}=\frac{s}{\sinh T}=\sinh J .
+\]
+The centre has modulus $\cosh J$, so each factor has modulus at most
+$\e^J$. This proves the ratio estimate. The partition function with
+$i$ empty is nonzero by induction, and multiplication by $1+\rho_i$
+preserves nonvanishing. As $|zY^3|=|z|$ the lemma follows.
+\end{proof}
+
+\subsection{A harmonic majorant on a half-annulus}
+
+Use the branches at zero and set
+\[
+   A=4.2,\qquad B=0.275,\qquad
+   U(w)=\im\bigl(A\arcsin w-Bw\sqrt{1-w^2}\bigr).
+\]
+The choice of $U$ gives a tractable upper bound on $L$ and lets
+us subtract the first two odd powers on the inner boundary.
+
+\begin{lemma}\label{lem:outercomparison}
+On the upper unit semicircle,
+\begin{equation}\label{eq:U}
+   U(w)=A\asinh\sqrt s-B(2s-1)\sqrt{s(1+s)}\ \ge L(s).
+\end{equation}
+Also $L(s)\le L(1)<3.31$.
+\end{lemma}
+
+\begin{proof}
+Write $w=\sin(\xi+\ii\omega)$ with $|\xi|\le\pi/2$, $\omega\ge0$.
+For $|w|=1$ we have $\cos^2\xi=\sinh^2\omega=s$,
+which gives the expression in \eqref{eq:U}. For $s>0$ the function
+$T+5\asinh(s/\sinh T)$ is stationary in $T$ at \eqref{eq:outer}.
+Indeed
+\[
+       \sinh^2 T\,(\sinh^2T+s^2)=25s^2(1+\sinh^2T).
+\]
+Consequently $L'(s)=5/\sqrt{\sinh^2T+s^2}>0$.
+Set $m_s=A-B(8s^2+4s-1)$. Differentiating gives
+\begin{equation}\label{eq:outerder}
+  2\sqrt{s(1+s)}\,\frac{\dd}{\dd s}(U-L)
+       =m_s-10\sqrt{\frac{1+s}{13s+\sqrt{25+144s^2}}}.
+\end{equation}
+This expression starts positive and ends negative, by
+$(A+B)^2>20$ and $0<A-11B<\sqrt{200/26}$.
+Each interior zero is a root of
+\[
+  P(s)=(25+144s^2)m_s^4-\bigl(100(1+s)-13s m_s^2\bigr)^2.
+\]
+In ascending order, $(1+t)^{10}P(t/(1+t))$ has seven positive
+coefficients followed by four negative ones. Descartes' rule gives at most one
+root in $0<s<1$. Thus $U-L$ is minimized at an endpoint. At zero
+it vanishes. At one we have
+\[
+    L(1)=\asinh 5+5\asinh(1/5)<3.31<A\asinh 1-B\sqrt2=U(\ii).
+\]
+The elementary bounds used here are detailed in
+Section~\ref{sec:tangents}.
+\end{proof}
+
+On $\sqrt R<|w|<1$, $\im w>0$, define
+\begin{align}
+  T_k^*(w)&=\frac{R^k}{1-R^k}\im(-w^{-k}-w^k),\notag\\
+  H(w)&=U(w)-0.11\im w-3.75T_1^*(w)-0.8375T_3^*(w)
+       +\frac{2F}{\pi}\arg\frac{w-\sqrt R}{w+\sqrt R}.
+     \label{eq:H}
+\end{align}
+The argument lies in $(0,\pi/2)$ and $H$ is harmonic. We claim
+\begin{equation}\label{eq:Hmaj}
+                         f(w)\le H(w).
+\end{equation}
+
+On the outer circle $T_k^*=0$. Concavity of $\arctan$ gives
+\[
+ \frac{2F}{\pi}\arctan\frac{2\sqrt R\,\im w}{1-R}
+     \ \ge\ \frac{4F}{\pi}\arctan(\sqrt R)\im w\ \ge\ 0.11\im w ,
+\]
+using $\arctan\sqrt R\ge\sqrt R(1-R/3)$.
+Lemmas~\ref{lem:outer} and~\ref{lem:outercomparison} apply.
+
+On the inner semicircle $T_k^*(w)=\im(w^k)$ and the argument term
+equals $F$. The analytic function defining $U$ has first two
+coefficients $A-B=3.925$ at $w$ and $A/6+B/2=0.8375$ at $w^3$.
+At $w^{2l+1}$, $l\ge2$, the coefficient times $2l+1$ is
+\[
+  4^{-l}\binom{2l}{l}
+   \left(A+B\frac{2l+1}{2l-1}\right)\le\frac{3A+5B}{8}<\frac95 ,
+\]
+since both factors decrease. The bound
+$|\im(w^{2l+1})|\le(2l+1)R^l\im w$ shows that the tail costs at
+most $9R^2\im w/(5(1-R))$. As
+$3.925-0.11-3.75>9R^2/(5(1-R))$, we obtain $H\ge F$ there.
+
+On both real segments $H=0$. At the two inner corners the argument
+term stays nonnegative, the other terms tend to zero and
+$\limsup f\le0$ by upper semicontinuity. The outer corners follow
+by continuity of $H$ and upper semicontinuity of $f$.
+The subharmonic maximum principle proves~\eqref{eq:Hmaj}.
+
+\subsection{Five horizontal lines}\label{sec:certificate}
+
+Return to the strip \eqref{eq:strip}. Fix $0<v<\pi/2$ and put
+$b=\tan(v/2)$, $r=|w|^2$. Use a real parameter $z_*\in[0,1]$
+along the horizontal line, given by
+\begin{equation}\label{eq:param}
+ z_*^2=\frac{1-r}{1-b^2},\qquad
+ r=1-(1-b^2)z_*^2,\qquad a=\im w=bz_*^2,\qquad t=b^2z_*^2 .
+\end{equation}
+Indeed $w=(\sinh x+\ii\sin v)/(\cosh x+\cos v)$, so
+$r\ge b^2$ and $a=b(1-r)/(1-b^2)$. Writing
+$w=\sin(\xi+\ii\omega)$ as before gives $\sinh^2\omega=t$ and
+$\cos^2\xi=z_*^2$ by using $r=\sin^2\xi+\sinh^2\omega$ and
+$a=\cos\xi\sinh\omega$. Thus
+\[
+  U=A\asinh\sqrt t-B(2z_*^2-1)\sqrt{t(1+t)},\qquad
+  \im(w^3)=(3r-4a^2)a .
+\]
+
+We use the rational functions
+\begin{align}
+  g_k&=\frac{R^k(1-r^k)}{r^k(1-R^k)},\notag\\
+  V_b(z_*)&=bz_*\left[A(1-t/6+3t^2/40)
+               -B(2z_*^2-1)(1+t/2)+Bt^2/8\right]\notag\\
+       &\quad-a\left[0.11+3.75g_1+0.8375g_3(3r-4a^2)\right].
+                                                    \label{eq:upper}
+\end{align}
+Since $T_k^*=g_k\im(w^k)$, the expression in \eqref{eq:upper}
+bounds $H$ from above before the argument term. We used the
+alternating series of $\asinh\sqrt t$ through $t^{5/2}$ and
+$|\sqrt{1+t}-1-t/2|\le t^2/8$, valid for $0\le t\le1$.
+For $r>R$ the remaining term is bounded by
+\[
+   \frac{2F}{\pi}\arctan\frac{2\sqrt R\,a}{r-R}
+       \le \min\left(F,\frac{0.1235\,a}{r-R}\right)
+\]
+because $4F\sqrt R/\pi<0.1235$.
+
+We claim $f(\tanh((x+\ii v)/2))\le H_b$ for the following five
+heights $v=2\arctan b$. The entries $m,e$ specify intervals in $z_*$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{\qquad}rrrrr@{}}
+\toprule
+   &&&&\multicolumn{5}{c}{Scaled minima on successive intervals}\\
+\cmidrule(l){5-9}
+$b$ & $H_b$ & $m$ & $e$ & $1$ & $2$ & $3$ & $4$ & last\\
+\midrule
+$0.20$ & $0.5525$ & $0.883$ & $0.930$ & $59141$ & $2224$ & $7$   & $7$   & $111$\\
+$0.35$ & $0.987$  & $0.885$ & $0.973$ & $119265$& $6589$ & $108$ & $108$ & $1138$\\
+$0.50$ & $1.457$  & $0.910$ & $1$     & $195090$& $14480$& $588$ & $354$ & $2227$\\
+$0.65$ & $1.987$  & $1$     & $1$     & $261277$& $18772$& $585$ & $585$ & ---\\
+$0.80$ & $2.610$  & $1$     & $1$     & $219$   & ---    & ---   & ---   & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each row $H_b>F$, $r(m)>R$ and $r(e)>0$, with $r(e)\le R$
+when $e<1$. For $r\le R$ use Lemma~\ref{lem:inner}. For $r>R$
+it suffices, by \eqref{eq:Hmaj}, to check
+\begin{align}
+  \mathcal A_b(z_*)&=r^3\big[(r-R)(H_b-V_b(z_*))-0.1235a\big]>0,
+      &&0\le z_*\le m,\label{eq:polya}\\
+  \mathcal B_b(z_*)&=r^3(H_b-V_b(z_*)-F)>0,
+      &&m\le z_*\le e,\quad m<e.\label{eq:polyb}
+\end{align}
+Multiplication by $r^3$ clears the denominators. The respective
+degree bounds for $\mathcal A_b$ and $\mathcal B_b$ are 14 and 12.
+For \eqref{eq:polya} split $[0,m]$ at $m/2,3m/4,7m/8$ in the first
+four rows, and use $[0,m]$ as a single interval in the fifth.
+The last column of the table is for \eqref{eq:polyb} without a split.
+
+Here are explicit instructions to verify all entries. For an interval
+$[c,d]$ and $P(z_*)=\sum_{l=0}^{D}p_l z_*^l$ with the indicated
+degree bound $D$, form the coefficients
+\begin{equation}\label{eq:binomtest}
+ \begin{split}
+  q_i&=\coef{s^i}(1+s)^D P\left(\frac{c+ds}{1+s}\right)\\
+     &=\sum_{l=0}^{D}p_l\sum_{j=0}^l
+       \binom lj c^{l-j}d^j\binom{D-l}{i-j},\qquad 0\le i\le D ,
+ \end{split}
+\end{equation}
+with out-of-range binomials zero. Each reported integer equals
+$\lfloor10^6\min_i q_i\rfloor$ by substitution in
+\eqref{eq:param}--\eqref{eq:binomtest}. For instance in the third
+interval of the first row the minimum is $q_{14}=\mathcal A_b(7m/8)$ and lies
+between $7.58\cdot10^{-6}$ and $7.59\cdot10^{-6}$.
+There are $17\cdot15+3\cdot13=294$ coefficients in all.
+Their positivity proves both inequalities on the entire indicated
+intervals, including the right endpoints by $q_D=P(d)$.
+The same formula at $c=0,d=1,D=10$ gives the eleven signs used
+after \eqref{eq:outerder}.
+
+\subsection{Interpolation up to the boundary of the strip}\label{sec:tangents}
+
+Append $(b,H_b)=(0,0)$ and $(1,3.31)$ using the diameter bound
+and Lemmas~\ref{lem:outer}--\ref{lem:outercomparison}. On the
+closed strip $0\le\im X\le\pi/2$ the holomorphic function
+$u_j^\Lambda(\tanh^2(X/2))$ is bounded, since its argument stays
+in the closed unit disk. The three-lines theorem bounds $f$ by
+the linear interpolant of the heights $H_b$ in the variable
+$v=2\arctan b$ between consecutive lines.
+
+On $0\le v<\pi/2$, the function $\mathcal G(v)$ in
+\eqref{eq:stripid} is convex since
+$\mathcal G'(v)=\sqrt{1+\cos v}/\cos v$ increases, with the right
+derivative understood at zero. The tangent to $0.99\mathcal G$ at
+$v_p=2\arctan p$ is
+\begin{equation}\label{eq:tangent}
+  \mathcal L_p(v)=0.99\left[
+     2\atanh\sqrt{\frac{2p^2}{1+p^2}}
+     +\frac{\sqrt{2(1+p^2)}}{1-p^2}(v-v_p)\right].
+\end{equation}
+For each affine piece we use one tangent. The last two columns give
+$\lfloor10^4(\mathcal L_p(2\arctan b)-H_b)\rfloor$ at the respective
+endpoints. The first entry is exactly zero.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Left $b$ & Right $b$ & $p$ & Left margin & Right margin\\
+\midrule
+$0$    & $0.20$ & $0$    & $0$    & $2$\\
+$0.20$ & $0.35$ & $0.28$ & $40$   & $90$\\
+$0.35$ & $0.50$ & $0.42$ & $59$   & $41$\\
+$0.50$ & $0.65$ & $0.56$ & $66$   & $37$\\
+$0.65$ & $0.80$ & $0.68$ & $312$  & $278$\\
+$0.80$ & $1$    & $0.80$ & $1447$ & $5469$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since a tangent lies below a convex function, the interpolant is at
+most $0.99\mathcal G(v)$. This proves \eqref{eq:complex} for all
+finite plus sets. Lemma~\ref{lem:stabilize} gives the bulk assertion,
+completing the proof of Theorem~\ref{thm:complex}.
+
+\paragraph{Rational checks of elementary functions.}
+To reproduce the table and the outer inequalities, enclose square
+roots by adjacent multiples of $10^{-12}$ by squaring. Use the first
+48 and 49 terms of the alternating series for $\arctan x$ at
+$0\le x\le0.8$. For $2\arctan 1=\pi/2$ use
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with the same series. For
+$0\le x<1$ use
+\[
+ 0\le \atanh\sqrt x-\sqrt x\sum_{i=0}^{N-1}\frac{x^i}{2i+1}
+        \le\frac{\sqrt x\,x^N}{(2N+1)(1-x)}.
+\]
+Take $N=48$, except $N=256$ for
+$\asinh 5=\atanh\sqrt{25/26}$. For the two other endpoint values
+$\asinh(1/5)$ and $\asinh 1$ use $x=1/26$ and $1/2$ respectively.
+For example, these bounds put the smallest positive tangent margin
+between $0.0002357$ and $0.0002358$. The proof needs only the finite
+inequalities specified above. The source package includes
+\texttt{check\_certificate.py} for checking them with exact rational
+arithmetic.
+
+
+\appendix
+\section{The uniform response to a positive field}\label{app:field}
+
+\begin{theorem}\label{thm:response}
+There is a constant $C$ such that
+\[
+   0\le\Delta(h)\le C h^{1/5}\bigl(\log(\e/h)\bigr)^{2/5}
+      \qquad(0<h\le1).
+\]
+\end{theorem}
+
+For this estimate the distinction between the constant Fourier mode
+and the other modes matters. We work on even tori and take the volume
+limit at fixed positive field. The ingredients are switching of random
+currents, the two-copy identities in \cite[(2.10), Theorem~9.2 and
+the proof of Lemma~14.1]{Huang}, and Gaussian domination. We give
+the finite-volume arguments, including a variance estimate that
+suffices for our application. We use no conclusions about a scaling
+limit.
+
+\subsection{A decomposition using a ghost vertex}
+
+On the cubic torus $V=(\Z/N\Z)^3$, with $N\ge4$ even, write
+\[
+ m_N=\langle\sigma_0\rangle_{N,h},\qquad
+ \Gamma_N(i,j)=\Cov_{N,h}(\sigma_i,\sigma_j),\qquad
+ \chi_N=\partial_h m_N=\sum_{j\in V}\Gamma_N(0,j).
+\]
+For now $h>0$ and $K>0$. Adjoin a vertex $g$ to obtain a graph $F$.
+Give each edge to $g$ coupling $h$ and each lattice edge coupling $K$.
+There is no further field. Conditioning on $\sigma_g=1$ gives the law
+on $V$ at field $h$. In particular the correlation between $i$ and $g$
+is $m_N$.
+
+On an induced subgraph $A$ a current assigns nonnegative integers
+$n_e$ to the edges, has weight $\prod_e J_e^{n_e}/n_e!$ for the given
+couplings $J_e$, and has sources at vertices of odd total incident
+multiplicity. Write $Z_A$ for the sum of weights with no sources and
+$Z_A^{ij}$ for the sum with marks $i,j$, cancelling repeated marks in
+pairs. A vacuum current has no sources. Expansion of each interaction
+and summation of spin signs give
+\[
+ Z_A=2^{-|A|}\sum_\sigma \exp\left(\sum_{e=xy\text{ in }A}
+          J_e\sigma_x\sigma_y\right),\qquad
+   Z_A^{ij}/Z_A=\langle\sigma_i\sigma_j\rangle_A .
+\]
+Connectivity is through edges of positive multiplicity. We identify a
+vertex set with its induced graph and count an isolated vertex as a
+component.
+
+For $i,j\in T\subseteq V$ let $L_T^{ij}$ be the mass of currents on $T$
+with marks $i,j$ in which every vertex is connected to $i$. Define
+\[
+     w_{ij}(T)=L_T^{ij}\frac{Z_{F\setminus T}}{Z_F}.
+\]
+Two facts about these nonnegative weights will be used,
+\begin{align}
+ h\sum_{j,T}w_{ij}(T)&\le m_N,\label{eq:mass}\\
+ \Gamma_N(i,j)&=\sum_T w_{ij}(T)D(T),\label{eq:miss}
+\end{align}
+where $D(T)$ is the probability that $g$ is disconnected from $T$
+in the union of independent vacuum currents on $F\setminus T$ and $F$.
+In each sum $T$ must contain both marks.
+
+To prove \eqref{eq:mass}, take the sector with marks $i,g$ on $F$.
+Remove the ghost edges and let $T$ be the component of $i$ on the
+lattice. Retain only currents with a single unit of multiplicity from
+$T$ to $g$. Its real endpoint $j$ and $T$ are unique. Removing this
+unit leaves a connected current with marks $i,j$ on $T$ and a vacuum
+on $F\setminus T$. The unit contributes the factor $h$, giving
+\eqref{eq:mass} upon division by $Z_F$.
+
+For \eqref{eq:miss} take a current with marks $i,j$ and an independent
+vacuum, both on $F$. The mass for which $j$ is connected to $g$ in
+their union is $Z_F^{ig} Z_F^{jg}$ by switching
+\cite[Lemma~2.2]{ADCS}. Indeed, for fixed total multiplicities label
+the edge copies. Each allocation to the two currents carries the same
+weight after division by the factorials of the total multiplicities.
+Choose a path from $j$ to $g$ using the union alone and exchange the
+two colours along it. The resulting source sets force the connection,
+so the operation is a bijection. On the complementary event the first
+component of $i$ is a set $T\subseteq V$ containing $j$, also when
+$i=j$. Its exterior current is a vacuum on $F\setminus T$. A path from
+$g$ to $T$ can be stopped at its first entrance, so the first current
+inside $T$ is irrelevant to this event. Dividing by $Z_F^2$ proves
+\eqref{eq:miss}. In particular,
+\begin{equation}\label{eq:chi}
+       \Gamma_N(i,j)\ge0,\qquad h\chi_N\le m_N\le1 .
+\end{equation}
+
+\subsection{Bounding a missed connection by a spin variance}
+
+For any probability vector $b$ supported on $T$ we claim
+\begin{equation}\label{eq:test}
+     m_N D(T)\le\sqrt{\Var_{N,h}(b\cdot\sigma)}.
+\end{equation}
+Let $p_S$ and $q_S$ be the probabilities that the component of $g$ is
+exactly $S$ in two independent vacuum currents, respectively both on
+$F$ and both on $F\setminus T$. Set $q_S=0$ if $S$ meets $T$.
+Writing $U_S$ for the mass of two vacua on $S$ with connected union,
+we obtain
+\[
+ D(T)=\sum_{\substack{S\ni g\\ S\cap T=\varnothing}}
+ \frac{U_S\,Z_{F\setminus S}Z_{F\setminus(S\cup T)}}
+      {Z_F Z_{F\setminus T}}
+     =\sum_{S\ni g}\sqrt{p_S q_S}.
+\]
+Indeed every edge leaving $S$ has multiplicity zero in both currents,
+and the two exterior factors are squared in the respective unmixed laws.
+
+For a spin configuration $u$ on $T$ write $P_\pm(u)$ for its
+probability on $F$ given $\sigma_g=\pm1$, and $P_{F\setminus S}(u)$
+for its probability in the zero-field graph with $S$ deleted.
+We need the identity
+\begin{equation}\label{eq:two}
+ P_+(u)P_-(u)=
+ \sum_{\substack{S\ni g\\S\cap T=\varnothing}}
+           p_S P_{F\setminus S}(u)^2.
+\end{equation}
+Take two independent spin samples $\sigma,\sigma'$ on $F$. Insert
+$1-\sigma_g\sigma'_g$ in the expectation and require
+$\sigma+\sigma'=2u$ on $T$. Conditioning on the two ghost signs
+gives the left side. To calculate the same expectation put
+$s=(\sigma+\sigma')/2$ and $t=(\sigma-\sigma')/2$. At each vertex just
+one of $s,t$ is a nonzero sign. The interaction on $xy$ in the
+exponent becomes $2J_{xy}(s_xs_y+t_xt_y)$. Upon expansion, all edges
+of a connected component have the same type. The insertion $2t_g^2$
+forces the component $S$ of the ghost to have type $t$, so it misses
+$T$. For fixed connected internal multiplicities of total size $l$,
+summing signs gives zero unless all degrees are even. With even degrees
+the internal weight, including normalized spin counting and the
+insertion, is
+\[
+          2^{l-|S|+1}\prod_{e\text{ in }S} J_e^{n_e}/n_e! .
+\]
+This is exactly the weight of two vacuum currents with the prescribed
+union. Among labelled edge copies choose a spanning tree, colour all
+copies off the tree freely and determine the tree colours from the
+leaves by parity. This also covers $S=\{g\}$. The complement has two
+independent copies with the imposed values on $T$. Thus the factor
+for $S$ after normalization is $U_S Z_{F\setminus S}^2/Z_F^2=p_S$,
+which proves \eqref{eq:two}.
+
+Insert $\sum_u P_{F\setminus S}(u)=1$ in the sum for $D(T)$ on sets
+disjoint from $T$. Cauchy--Schwarz in $S$ and \eqref{eq:two} give
+\[
+        D(T)\le\sum_u\sqrt{P_+(u)P_-(u)}.
+\]
+Now $2m_N\le |b\cdot u-m_N|+|b\cdot u+m_N|$. Multiply by the square
+root in this sum. Cauchy--Schwarz in $u$, using $P_+$ for the first
+squared deviation and $P_-$ for the second, proves \eqref{eq:test}
+by spin reversal. The variance on the right is in the original spin
+law. The vector $b$ may therefore be chosen separately for each $T$.
+
+
+\subsection{The infrared bound and the constant mode}
+
+Let $\mathcal L$ be the torus Laplacian, with
+$a^\top\mathcal L a=\sum_{\langle i,j\rangle}(a_i-a_j)^2$,
+and let $\mathcal L^+$ denote its inverse on mean-zero vectors,
+extended by zero on constants. Gaussian domination
+\cite{FSS} (see also \cite[Theorem~5.6]{Biskup}) implies, for real $b$,
+\begin{equation}\label{eq:infrared}
+ \Var_{N,h}(b\cdot\sigma)
+   \le K^{-1} b^\top\mathcal L^+ b+
+          N^{-3}\chi_N\left(\sum_i b_i\right)^2 .
+\end{equation}
+Here is a proof in the presence of the uniform field. Consider the
+shifted partition sum
+\[
+   Z(a)=\sum_\sigma\exp\left(-\frac K2
+      \sum_{\langle i,j\rangle}(\sigma_i+a_i-\sigma_j-a_j)^2
+         +h\sum_i\sigma_i\right).
+\]
+It attains its maximum modulo constant shifts, since it tends to zero
+as $\|a\|\to\infty$ on the mean-zero subspace. Choose a maximizer with
+the fewest edges on which the shifts disagree. If such an edge exists,
+cut through it and the opposite parallel bond plane. Let $a^+,a^-$
+be obtained by reflecting each half in turn onto the other. Then
+$Z(a)^2\le Z(a^+)Z(a^-)$.
+Indeed, after identification by reflection the cross edges give a
+product of positive definite kernels $\exp(-K(u-v)^2/2)$ on the
+boundary variables $\sigma_i+a_i$. Positivity follows from the
+Gaussian Fourier transform, and Cauchy--Schwarz applied to the two
+half sums yields the inequality. The field term is preserved. Both
+reflections must maximize $Z$. Their total number of disagreements is
+strictly less than twice the minimum, since the crossing disagreements
+are erased. Thus $Z(a)\le Z(0)$.
+
+For $\sum_i f_i=0$ solve $K\mathcal L a=-f$. Expanding the square gives
+\[
+ \langle \e^{f\cdot\sigma}\rangle_{N,h}
+ \le \exp\left(\frac{f^\top\mathcal L^+ f}{2K}\right).
+\]
+The second variation at zero bounds the variance in mean-zero
+directions. Translation invariance makes the constant mode orthogonal
+to these directions for the covariance form and gives the variance
+$\chi_N/N^3$ for the spatial average. This proves \eqref{eq:infrared}.
+
+At fixed $h>0$ the constant term in \eqref{eq:infrared} vanishes in
+the limit for fixed finitely supported $b$, by \eqref{eq:chi}.
+The entries of $\mathcal L^+$ at displacement $x$ converge to
+\[
+  \mathcal D(x)=\int_{[-\pi,\pi]^3}
+          \frac{\e^{\ii k\cdot x}}{2\sum_{\alpha=1}^3(1-\cos k_\alpha)}
+                 \frac{\dd^3 k}{(2\pi)^3},
+       \qquad |\mathcal D(x)|\le\frac{C}{1+\|x\|_\infty}.
+\]
+Indeed the torus Fourier sum omits $k=0$, and the contribution of
+$0<|k|\le\epsilon$ is $O(\epsilon)$ by counting mesh points in shells
+and using the quadratic lower bound for the denominator. For the decay,
+take $|x_1|=\|x\|_\infty=d$ and put
+$\cosh\alpha=1+\sum_{l=2}^3(1-\cos k_l)$. For $(k_2,k_3)\ne(0,0)$ the Fourier coefficient at
+$d$ of $1/(2(\cosh\alpha-\cos k_1))$ is
+$\e^{-d\alpha}/(2\sinh\alpha)$ by the geometric series. Since
+$\alpha\asymp |(k_2,k_3)|$, radial integration in the two remaining
+variables gives the bound.
+
+\subsection{Short and long connections}
+
+\begin{proof}[Proof of Theorem~\ref{thm:response}]
+Fix $K\ge1/6$, $h>0$ and an integer $R\ge1$. Use torus distance in the
+supremum norm and let $N>4R$. In the cube $B$ of radius $R$ about zero
+each displacement of length at most $R$ occurs at least $(R+1)^3$
+times among ordered pairs. By nonnegativity, \eqref{eq:infrared}
+applied to $\one_B$ and the Green function bound,
+\[
+ \limsup_{N\to\infty}\sum_{\|j\|_\infty\le R}\Gamma_N(0,j)
+   \le\limsup_{N\to\infty}
+         \frac{\Var_{N,h}(\sum_{i\in B}\sigma_i)}{(R+1)^3}
+   \le \frac{C R^2}{K}.
+\]
+Here $\sum_{\|x\|_\infty\le 2R}|\mathcal D(x)|\le C R^2$.
+
+If $\|j\|_\infty>R$, every $T$ of positive weight in \eqref{eq:miss}
+contains a path from zero to $j$. It visits sites $x_l$ of distances
+$l=0,\ldots,R$. Put equal mass on one site per shell. There are only
+finitely many such lists for fixed $R$, independent of large $N$.
+Using \eqref{eq:test} and taking the maximum over their vectors $b$
+before summing, we get
+\[
+ h\sum_{\|j\|_\infty>R}\Gamma_N(0,j)
+ \le \frac{h}{m_N}\sum_{j,T}w_{0j}(T)
+                 \max_b\sqrt{\Var_{N,h}(b\cdot\sigma)}
+ \le\max_b\sqrt{\Var_{N,h}(b\cdot\sigma)}
+\]
+by \eqref{eq:mass}. Here $m_N>0$ already follows from the term
+$j=i$, $T=\{i\}$ in that bound. The squared right side has limit superior at most
+\[
+    \frac{C}{K(R+1)^2}\sum_{l,l'=0}^R\frac1{1+|l-l'|}
+       \le\frac{C'\log(\e R)}{K R}
+\]
+by \eqref{eq:infrared} and the reverse triangle inequality.
+Normal convergence in \eqref{eq:root} gives
+$\chi_N\to\chi(K,h)=\partial_h m(K,h)$. Consequently
+\[
+      h\chi(K,h)\le C\left(\frac{hR^2}{K}
+                +\sqrt{\frac{\log(\e R)}{KR}}\right).
+\]
+For $0<h\le1$ take $R=\lceil h^{-2/5}(\log(\e/h))^{1/5}\rceil$.
+This yields $h\chi(K,h)\le C h^{1/5}(\log(\e/h))^{2/5}$.
+Integrate $\chi(K,t)$ from a positive lower endpoint to $h$ and let
+the endpoint decrease to zero. The substitution $t=hu$ gives the
+same bound up to the finite factor
+$\int_0^1u^{-4/5}(\log(\e/u))^{2/5}\dd u$.
+For $0\le K\le1/6$ use \eqref{eq:highT}. The estimates are uniform
+in $K$, as required.
+\end{proof}
+
+
+\section{What the Bernstein averages can conceal}\label{app:example}
+
+\begin{proof}[Proof of Proposition~\ref{prop:separation}]
+For $0\le k\le 2n$ put
+\[
+    v_k=\left\lfloor C_n\min\left(1,\frac{2n+1-k}{2n-1}\right)
+                  \right\rfloor,\qquad
+    R_n(Y)=\sum_{k=0}^{2n} d_{n,k}v_kY^k,\qquad v_{2n+1}=0 .
+\]
+Since $C_n\ge 2n-1$, all displayed coefficients are positive integers.
+The normalized entries $v_k/C_n$, extended by zero beyond the degree,
+approximate $F(r_{n,k})$ uniformly to $O(1/n)$, where
+\[
+ F(y)=\max\left(0,1-\frac{y}{2(1-y)}\right)\quad(y<1),\qquad F(1)=0 .
+\]
+Indeed $F(r_{n,k})=\max(0,1-k/(2n))$. Proposition~\ref{prop:forward}
+gives uniform convergence of the Bernstein rows to $F((1-p)^2)$.
+
+On sufficiently large multiples of eight let $m=n/4$ and put
+\[
+  \widetilde R_n(Y)=R_n(Y)+A Y^m(1-Y)^n,\qquad
+  A=\left\lfloor\frac{C_n d_{n,2m}}{10\binom{n}{m}}\right\rfloor .
+\]
+Leave all other rows unchanged. On $m\le k\le m+n$ the absolute
+normalized increments are proportional to $\binom{n}{k-m}/d_{n,k}$.
+The ratio of consecutive terms is
+\[
+    \frac{(n-k+m)(k+1)}{(k-m+1)(n+k)} .
+\]
+The numerator minus the denominator is $m(n+2k+1)-2k(k+1)$,
+decreasing on this range from a positive value, with values $3m$ and
+$-3m$ at $2m-1$ and $2m$. Thus the maximum is at $2m$, where the
+increment is positive because $m$ is even. It is at most $1/10$ and
+tends to $1/10$ by Stirling's formula. The base entries on the affected
+range are at least $3/8-O(1/n)$, so all coefficients remain positive
+integers. Since $k_n(1/3)=2m$ on this subsequence, the modified array
+fails to converge there.
+
+We check monotonicity of both Bernstein rows. Write $Y=(1-p)^2$.
+After factoring out $2(1-p)(1-Y)^{n-1}/C_n$, the derivative in $p$
+of $(1-Y)^n R_n(Y)/C_n$ and its perturbation are respectively
+\[
+  \sum_{k=0}^{2n}(n+k)d_{n,k}(v_k-v_{k+1})Y^k,\qquad
+  A\left(2nY^m(1-Y)^n-mY^{m-1}(1-Y)^{n+1}\right).
+\]
+The summand for $k=m-1$ absorbs the negative part, since eventually
+\[
+     (n+m-1)d_{n,m-1}(v_{m-1}-v_m)>mA .
+\]
+Indeed $v_{m-1}-v_m\sim C_n/(2n)$ and Stirling's formula gives
+\[
+    \lim d_{n,m-1}^{1/n}=\frac{5^{5/4}}4
+      >\frac{3^{9/4}}8=\lim (A/C_n)^{1/n}.
+\]
+The absorption leaves a nonnegative multiple of $Y^{m-1}$ and a term
+$mA Y^{m-1}(1-(1-Y)^{n+1})$. Expand the last parenthesis as
+$Y\sum_{l=0}^n(1-Y)^l$. Both $Y$ and $1-Y$ have nonnegative
+degree-two Bernstein coefficients in $p$. Products preserve this
+property at the sum of the degrees, and multiplication by powers of
+$p+(1-p)$ permits degree elevation. The expressions after factoring
+have degree at most $4n$ in $p$ in these representations. Restoring
+the common factor therefore gives nonnegative Bernstein coefficients
+of degree $6n-1$ for both derivatives. By differentiation of
+\eqref{eq:W} these are $6n$ times the successive differences of the
+rows. The endpoints are zero and one by evaluation.
+
+Finally, the change in the evaluated polynomial is
+$(A/C_n)Y^m(1-Y)^{2n}$, whose maximum occurs at $Y=1/9$ and has
+$n$th root tending to $8/3^{9/4}<1$. Its Bernstein coefficients are
+nonnegative. Each is at most $6n+1$ times that maximum, since $j$ is
+a mode of $\Bin(6n,j/(6n))$. This proves the exponential bound and
+hence the common uniform limit. For example, at $n=64$ the displayed
+perturbation changes the normalized ordinary entry at $k=32$ by more
+than $0.099$, while the largest Bernstein change occurs at
+$j=256$ and is less than $8\cdot10^{-13}$ by \eqref{eq:wang}.
+\end{proof}
+
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.22em plus .1em minus .1em}
+\small
+
+\bibitem{BDM}
+J.~D. Bessis, J.~M. Drouffe and P. Moussa.
+Positivity constraints for the Ising ferromagnetic model.
+\emph{J. Phys. A: Math. Gen.} \textbf{9} (1976), 2105--2124.
+\doi{10.1088/0305-4470/9/12/015}.
+
+\bibitem{Moussa}
+P. Moussa.
+\href{https://www.numdam.org/item/AIHPA_1983__38_4_309_0.pdf\#page=9}{Probl\`eme
+diophantien des moments et mod\`ele d'Ising}.
+\emph{Ann. Inst. H. Poincar\'e A} \textbf{38} (1983), 309--348.
+Earlier version in
+\href{https://www.numdam.org/article/RCP25_1982__30__1_0.pdf\#page=11}{\emph{RCP~25,
+Strasbourg} \textbf{30} (1982), exp.~1, 1--41}.
+
+\bibitem{LLQS}
+J. Li, Y. Li, Y. Qi and H.-Y. Sun.
+An exact solution to the three-dimensional Ising model: the arithmetic
+construction.
+Preprint (2026), \arxiv{2612.31314v1}.
+
+\bibitem{MKZ}
+W. Meyer-K\"onig and K. Zeller.
+Bernsteinsche Potenzreihen.
+\emph{Studia Math.} \textbf{19} (1960), 89--94.
+\doi{10.4064/sm-19-1-89-94}.
+
+\bibitem{Wang}
+Y. Wang.
+Integer thresholds and the Lee--Yang edge of the cubic Ising model.
+Preprint (25 December 2026), \hexagon{2612.07776v1}.
+
+\bibitem{Hou}
+X.-J. Hou.
+\href{https://raw.githubusercontent.com/certainpineapple/Ising-in-a-field/c03c196590d1fe884257690859237d558f2b5201/output/pdf/positive-en.pdf}{Coefficient
+inequalities at strong field for Ising ferromagnets}.
+Manuscript (19 December 2026).
+
+\bibitem{Xu}
+S. Xu.
+The critical window for integer thresholds in the cubic Ising model.
+Preprint (26 December 2026), \zenodo{25649138}.
+
+\bibitem{HouMoment}
+X.-J. Hou.
+\href{https://raw.githubusercontent.com/certainpineapple/Ising-in-a-field/eb61532bcdf5b2300a62928953d787f7e755a0e6/output/pdf/interval-en.pdf}{Two-sided
+bounds on the Ising critical point from one magnetization coefficient}.
+Manuscript (20 December 2026).
+
+\bibitem{Hubner}
+K. H\"ubner.
+Uniform absolute convergence of high-field expansions for cubic Ising
+spin correlations.
+Preprint (2026), \hexagon{2612.05622v1}.
+
+\bibitem{Ma}
+Q. Ma.
+Spontaneous magnetization as an explosion probability in the Ising
+model.
+Preprint (2026), \zenodo{25586767}.
+
+\bibitem{NP}
+\c{S}. Nacu and Y. Peres.
+Fast simulation of new coins from old.
+\emph{Ann. Appl. Probab.} \textbf{15} (2005), 93--115.
+\arxiv{math/0309222}.
+
+\bibitem{DSS}
+J. Ding, J. Song and R. Sun.
+A new correlation inequality for Ising models with external fields.
+\emph{Probab. Theory Related Fields} \textbf{186} (2023), 477--492.
+\doi{10.1007/s00440-022-01132-1}.
+
+\bibitem{GKS}
+D.~G. Kelly and S. Sherman.
+General Griffiths' inequalities on correlations in Ising ferromagnets.
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\doi{10.1063/1.1664600}.
+
+\bibitem{LeeYang}
+T.~D. Lee and C.~N. Yang.
+Statistical theory of equations of state and phase transitions.
+II. Lattice gas and Ising model.
+\emph{Phys. Rev.} \textbf{87} (1952), 410--419.
+\doi{10.1103/PhysRev.87.410}.
+
+\bibitem{ADCS}
+M. Aizenman, H. Duminil-Copin and V. Sidoravicius.
+Random currents and continuity of Ising model's spontaneous magnetization.
+\emph{Commun. Math. Phys.} \textbf{334} (2015), 719--742.
+\doi{10.1007/s00220-014-2093-y}.
+
+\bibitem{LP}
+J.~L. Lebowitz and O. Penrose.
+Analytic and clustering properties of thermodynamic functions and
+distribution functions for classical lattice and continuum systems.
+\emph{Commun. Math. Phys.} \textbf{11} (1968), 99--124.
+\doi{10.1007/BF01645899}.
+
+\bibitem{Huang}
+\emph{Construction of the three-dimensional Ising conformal field theory}.
+Manuscript contributed by Tzu Chen Huang (2026),
+\hexagon{2612.02399v2}.
+
+\bibitem{FSS}
+J. Fr\"ohlich, B. Simon and T. Spencer.
+Infrared bounds, phase transitions and continuous symmetry breaking.
+\emph{Commun. Math. Phys.} \textbf{50} (1976), 79--95.
+\doi{10.1007/BF01608557}.
+
+\bibitem{Biskup}
+M. Biskup.
+Reflection positivity and phase transitions in lattice spin models.
+In \emph{Methods of Contemporary Mathematical Statistical Physics},
+Lecture Notes in Mathematics, Springer (2009), 1--86.
+\doi{10.1007/978-3-540-92796-9_1}.
+
+\end{thebibliography}
+\end{document}
+
