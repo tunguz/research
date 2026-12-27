@@ -1,0 +1,45 @@
+# A spherical threshold for scalar collapse and the final Bondi mass
+
+**Bojan Tunguz · TabulAI · bojan@tabul.ai · 26 December 2026**
+
+[Read the full paper](Submission/choptuik-spherical-threshold.pdf) · [Download the LaTeX source](Submission/choptuik-latex.zip) · [Abstract and metadata](Submission/metadata.txt)
+
+This paper studies the threshold of black hole formation for a spherically symmetric massless scalar field. For one specified family of smooth Cauchy data, it relates the unstable mode of the critical solution to two-sided bounds on the final Bondi mass after accretion. Theorem 1.1 and hypotheses H1–H4 state the scope of the results.
+
+The article occupies pages 1–92. All six proof supplements are included in the same 236-page PDF.
+
+## Supplements
+
+The linked PDFs are reading copies of the current pages. Each retains the original page numbers, bookmarks, web links and links within that supplement. For navigation between parts of the paper, use the complete manuscript.
+
+| Part | Pages | Reading copy | LaTeX |
+|---|---:|---|---|
+| S1 | 93–119 | [Local dynamics and the converse for retained profiles](Supplements/S1-graph.pdf) | [graph.tex](LaTeX/supplements/graph.tex) |
+| S2 | 120–144 | [From polynomial bounds to a uniform nonlinear induction](Supplements/S2-transfer.pdf) | [transfer.tex](LaTeX/supplements/transfer.tex) |
+| S3 | 145–153 | [Enclosing the first marginal sphere](Supplements/S3-trapping.pdf) | [trapping.tex](LaTeX/supplements/trapping.tex) |
+| S4 | 154–187 | [Exterior flux, completeness and the final mass](Supplements/S4-mass.pdf) | [mass.tex](LaTeX/supplements/mass.tex) |
+| S5 | 188–207 | [Dispersion, decay and geodesic completeness](Supplements/S5-dispersion.pdf) | [dispersion.tex](LaTeX/supplements/dispersion.tex) |
+| S6 | 208–236 | [Spacelike data and both Cauchy inclusions](Supplements/S6-cauchy.pdf) | [cauchy.tex](LaTeX/supplements/cauchy.tex) |
+
+## Build and verify
+
+The [main source](LaTeX/paper.tex) uses inline bibliographies. The source tree and ZIP both include all six supplements, 13 PDF illustrations and their TeX labels. Run the following commands from the directory containing this README.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS
+mkdir -p build
+tectonic --keep-logs -o build LaTeX/paper.tex
+~~~
+
+Tectonic 0.17.0 produced the reference build. The output is `build/paper.pdf`. When using the source ZIP, extract it and run `tectonic paper.tex` at its root.
+
+### Optional PDF checks
+
+With Python 3.11 or newer, pypdf 6.7.5, Poppler and Tectonic installed, the first command builds the ZIP in a temporary directory. It compares the text, rendered pages, bookmarks and links with the supplied PDF. The second recreates the six reading copies in a new directory.
+
+~~~sh
+python3 -B tools/check-typesetting.py
+python3 -B tools/extract-supplements.py build/reading-copies
+~~~
+
+TeX resources and font versions can affect the rendered comparison. These checks cover typesetting and file integrity. The numerical audit and its assumptions are described in the manuscript. The large computational inputs and original audit archives are stored separately and are unnecessary for compiling the paper.

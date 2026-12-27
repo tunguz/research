@@ -1,0 +1,613 @@
+\section{Stage 1. The analytic echo and the choice of clock}\label{sec:rt}
+
+\subsection{The joint ball and the selected equations}
+
+We reconstruct the solution of Reiterer and Trubowitz \cite{RT} from
+the two dyadic tables in the \href{https://arxiv.org/src/1203.3766v1}{version 1 source archive}.
+The quantitative issue is to control all four
+fields \emph{jointly} with the scale at the weights used by the return
+calculation. Denote the coarse and refined pairs by
+$(\nu_A,\omega_A)$ and $(\nu_B,\omega_B)$, respectively. The repository
+directory \artifact{output/verification/inputs/rt} contains
+\artifact{RefA.dat} and \artifact{RefAplusB.dat.xz}. The refined
+pair uses the entire decompressed second table. The letter $\nu$ denotes
+the scale called $\mu$ in \cite{RT}. We reserve $\mu$ for a multiplier.
+
+Write $t_*=65/64,\ R_*=5/4,\ c_j=2-\delta_{j0}$. In RT coordinates
+$(\tau,\xi)$ a field has expansion and norm
+\[
+ \sum_{m,n\ge0}c_mc_n T_n(\xi)\Re(v_{mn}e^{im\tau/2}),\qquad
+ \|v\|_\theta=\sum_{m,n\ge0}c_mc_n(\theta t_*)^m(\theta R_*)^n
+             (|\Re v_{mn}|+|\Im v_{mn}|).
+\]
+Here $T_n$ is a Chebyshev polynomial and $128/129\le\theta\le1$.
+Omitted subscripts mean $\theta=1$. Take real zeroth time modes,
+even $m$ in fields 1 through 3, odd $m$ in field 4, and only odd
+$n$ in field 1. Use the sum of the four norms. Replace
+$\Re v_{4,1,0}$ in the domain by a scalar variation $\lambda$, with
+norm $|\lambda|$, fixing that field coordinate to zero in the solution
+and in its variations. The range
+keeps the full field coordinate. These are real weighted $\ell^1$
+spaces. Even Laurent extension in radial degree and conjugate
+reflection in time turn multiplication into convolution, of norm at
+most one by submultiplicativity of the weights and the complex
+component sum norm. The Laurent series converges absolutely for
+$|\Im\tau|\le2\log t_*$ and $\xi=(z+z^{-1})/2$ with
+$R_*^{-1}\le|z|\le R_*$ at the endpoint weight. This follows
+from $2T_n(\xi)=z^n+z^{-n}$.
+
+\begin{proposition}\label{prop:rt-local}
+Under the numerical enclosures specified below there is a unique
+gauged solution of the selected equations in the closed joint ball of
+radius $\varepsilon=2^{-277}$ about the refined table. It satisfies
+\[
+ |\nu-\nu_B|+\|\omega-\omega_B\|<2^{-286}.
+\]
+It solves the remaining equations and yields an analytic spherical
+spacetime at the center and through the past cone. The optical and
+log-radius half-periods are $L=2\pi$ and $T$, respectively, with
+\[
+ |\nu-.16830707896345|<10^{-14},\qquad
+ |T-1.72272620111391|<10^{-14}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\omega=(a,B_-,C_-,F_-)=(a,b+c,d+e,f+g)$, the three pairs
+being even and odd radial parts in that order. Define $B_+=-P_\xi B_-$
+for reflection $P_\xi$ and similarly for $C,F$. For $\sigma=\pm1$
+let $D_\sigma=\sigma\partial_\tau+\nu(1+\sigma\xi)\partial_\xi$.
+For clarity, in the next display only put
+$(b',B',c',f',F')=(B_\sigma,B_{-\sigma},C_\sigma,F_\sigma,F_{-\sigma})$,
+$H'=(a-b'-B')^2/4$. The residuals in order $1,2,2\sharp,3,4$ are
+\[
+ \Omega^\sigma=\xi(D_\sigma+\sigma\nu)
+ \begin{pmatrix}a\\ B'\\ b'\\ C_{-\sigma}\\ F'\end{pmatrix}
+ +\nu\begin{pmatrix}2a\\a+b'+B'\\2(b'-c')\\-a\\f'+F'\end{pmatrix}
+ +\xi\begin{pmatrix}
+ H'-b'(a+B')+c'(a+b'-B')-(f')^2\\
+ H'-2b'B'\\ b'(2c'-b')-(f')^2\\
+ b'B'-H'-f'F'\\-f'B'-F'b'
+ \end{pmatrix}.
+\]
+Since $P_\xi\Omega^+=-\Omega^-$, select
+$((\Omega^+_1-\Omega^-_1)/2,\Omega^+_2,\Omega^+_3,\Omega^+_4)$
+and divide by $\xi$. The potentially singular terms have odd numerators.
+The selected system becomes
+\[
+ \mathcal A(\nu,\omega)=(J_\nu+\nu G)\omega+\mathcal B(\omega,\omega)=0,
+ \qquad G\omega=\xi^{-1}(0,a+2c,-a,2g).
+\]
+Here $J_\nu=\partial_\tau+\nu((1+\xi)\partial_\xi+1)$ with odd
+projection in row one. The symmetric $\mathcal B$ polarizes
+\[
+ \left((b-d)a-2be+2fg,\quad a^2/4-ac+2b^2-c^2,\quad
+ f^2-g^2-b^2-a^2/4+ac,\quad 2(bf-cg)\right).
+\]
+For the constraint pair $w=(z,h)$ of the first two field types,
+without a gauge or parameter variation, set
+\[
+ G^\sharp w=(0,z/\xi),\qquad
+ \mathcal B^\sharp(\omega,w)=
+ \begin{pmatrix}
+ (b-d)z-(a/2+e)h_e+(b+d)h_o\\
+ (a/2-c)z+(2b-c-a/2)h
+ \end{pmatrix},
+\]
+where $h_e,h_o$ are its even and odd parts. Summing absolute output
+multipliers for each pair of sectors and maximizing over the first
+gives lists $(1,3,1,1/2,1,1,1)$ and $(1,2,3)$, so both bilinear
+norms are at most 3.
+
+\paragraph{Transport bounds.}
+At $\nu_A=722873400/2^{32}$ put $J=J_{\nu_A}$ and
+$\dot J=\partial_\nu J_\nu$. On a time row $m$ let
+$(T_h v)_n=v_{n+h}$ with stride $h=2$ on field one and $h=1$
+otherwise. Put $q=(R_*\theta)^{-1}$. The shift norm is at most
+$q^h$. For odd numerators division by $\xi$ is
+$2T_1(I+T_2)^{-1}$ by coefficient matching. Thus
+$\|G\|\le K_1=4q/(1-q^2)$ and $\|G^\sharp\|\le K_1/2$.
+Subtracting the next transport row removes the derivative suffix,
+giving
+\[
+ (I-T_h)J=D+ET_h,\qquad
+ D_n=\nu_A(n+1)+im/2,\qquad E_n=\nu_A(n+h-1)-im/2 .
+\]
+Since $|E_n/D_n|\le1$, the Neumann series for
+$(I+D^{-1}ET_h)^{-1}D^{-1}(I-T_h)$ converges. Pair $\dot J$ with
+the inverse before estimating. In fact on frequency $m$, for
+$\alpha=m/2$,
+\[
+ \nu_AJ^{-1}\dot J=I-i\alpha J^{-1}.
+\]
+In a column of radial degree $N$, the first entries of $J^{-1}$ are
+$1/D_N$ and, if $N\ge h$, $-2\nu_A N/(D_ND_{N-h})$.
+Further entries propagate by $-E_n/D_n$. For $\nu_A J^{-1}\dot J$
+the diagonal has modulus at most one, and the second entry has
+modulus at most $2N/(2N+2-h)\le1$ by
+\[
+ |(x+i\alpha)(y+i\alpha)|^2=(xy-\alpha^2)^2+\alpha^2(x+y)^2
+\]
+with $x=\nu_A(N+1),\ y=\nu_A(N+1-h)$. Multiplicities do not increase
+during the descent. With $c=99/70>\sqrt2$ to convert complex modulus
+to the real component norm, we obtain
+$\|J^{-1}\dot J\|_\theta\le K_2(\theta)=c/(\nu_A(1-q))$.
+
+We also have the exact norm $\|J^{-1}\|_\theta=j=1/\nu_A$.
+Indeed for $m\ge8$ the differenced forcing starts at denominators of
+modulus at least four. For $N\ge16$ bound the first two entries separately
+and sum the second one's descendants. The respective bounds are
+\[
+ \frac{c(1+q^h)}{4(1-q^h)},\qquad
+ \frac c{\nu_A}\left(\frac1{17}
+ +\frac{32}{17(17-h)}\frac{q^h}{1-q^h}\right).
+\]
+In the second bound both prefactors decrease with $N$ beyond 16.
+For the remaining $160$ lines use rational back substitution in the
+original equation with derivative suffix
+$2\nu_A\sum_{k=n+h,n+2h,\ldots}k v_k$.
+At the worst ratio $q=129/160$ the maximizing $(m,N)$ for fields
+one, two and four are $(0,3),(0,0),(1,5)$ respectively, and field
+three uses the same operator as two. The component bounds $j_f$,
+including both tails, can be taken as
+$(4.383,j,j,5.499)$, by \artifact{rt-reconstruction/join/transport.py}.
+The $(0,0)$ column of field two realizes $j$ at every width.
+
+The operators extend by density. Derivatives alone have polynomial costs,
+absorbed at any strictly smaller admissible width. Applying the identities
+to truncations and passing through intermediate widths gives the transport
+identities coefficientwise. In particular $J^{-1}\mathcal A=0$ suffices.
+
+\paragraph{Full polynomial residual.}
+The coarse fields have size $41\times101$ with denominator $2^{70}$.
+The refined fields have size $450\times1350$ with denominator $2^{650}$.
+The computation in \artifact{rt-independent/residual} gives
+\begin{align*}
+ b_*&=|\nu_B-\nu_A|\le43\,2^{-40},&
+ z_*&=\|\omega_B-\omega_A\|<2.1687\cdot10^{-8},\\
+ f_*&=\|\mathcal A(\nu_B,\omega_B)\|<15312135\,2^{-320},&
+ \|\omega_A\|&<14.426 .
+\end{align*}
+For the displacement we also subtract the two zero-extended tables
+on their common dyadic lattice in \artifact{rt-reconstruction/join/gaps.py}.
+In the same field order the four residual norms are bounded separately by
+the entries of
+\[
+ (F_1,F_2,F_3,F_4)=
+ 2^{-320}(1644339.33,2789640.17,5843455.64,5034699.10).
+\]
+We retain these separate charges when applying the inverse. The
+polynomial residual and the construction of the inverse are distinct
+computations, joined by comparing the raw table identities and each
+of the four norms.
+For the quadratic term multiply by four, fold each signed index by
+its parity and restore the extra shift when both factors are odd.
+The folded output lies in $[-449,449]\times[-1349,1349]$, so cyclic
+products of lengths $1024,4096$ have no aliasing. For each of 22
+distinct moduli $p=k2^{32}+1<2^{62}$, the test
+$(3^k)^{2^{31}}=-1\bmod p$ forces every prime divisor to exceed
+$2^{32}$, proving primality. Recover real and imaginary parts from
+opposite time partners using the order-four root. If $M$ is the
+unweighted absolute integer mass of the extended input, $24M^2$
+bounds each output part by the polynomial coefficients. The product
+of the moduli exceeds $48M^2$, giving a unique signed lift. The linear
+terms, descending division recurrence and the weighted sums then use
+integer arithmetic. These checks cover the whole product support.
+
+\paragraph{Finite columns and the infinite complement.}
+Set
+\begin{align*}
+ U(\lambda,v)&=v+J^{-1}\big[\lambda(\dot J+G)\omega_A+
+                       \nu_A Gv+2\mathcal B(\omega_A,v)\big],\\
+ U^\sharp w&=w+J^{-1}\big[\nu_A G^\sharp w+
+                          \mathcal B^\sharp(\omega_A,w)\big].
+\end{align*}
+In normalized real coordinates use a candidate $V=\operatorname{diag}(X,I)$
+with finite square $X$ on $m<M,n<N$. The scalar replaces only the
+specified low domain slot. For either system write $U$ for its operator
+and $H$ for the additional diagonal row factors. The following upper
+bounds are for the real column sums of $H(I-UV)H^{-1}$ and the ordinary
+inverse norm. Both column calculations keep all output modes.
+\begin{center}\small
+\begin{tabular}{@{}lrcrrrr@{}}
+\toprule
+System & $(M,N)$ & $H$ & Low columns & Low defect & High defect & $\|U^{-1}\|$\\
+\midrule
+Primary & $(58,174)$ & $(20,60,6,25)$ & $34\,887$ & .457786 & .924048 & 318.797\\
+Constraint & $(26,78)$ & $(1,1)$ & $2\,925$ & .513365 & .794832 & 13.054\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are the verification inequalities behind the table. For low
+inputs $m<M,n<N$ all outputs have $m'<M+40,n'<N+100$, by the coarse
+support and downward transport. The two rectangular matrices have
+$93\,297$ and $17\,355$ rows. For an input sector and derivative
+kernel $C$, the two time partners at output $(s,k)$ contribute
+\[
+ P_\pm=C_{s\mp m,k-n}+\mathbf1_{n>0}C_{s\mp m,k+n}.
+\]
+Use $P_++\mathbf1_{m>0}P_-$ or $i(P_+-P_-)$ for real or imaginary
+input, with the division shifts on the original frequency. For the
+parameter column the forcing is $(\dot J+G)\omega_A$, with no identity
+term. For a field column the scaled line is
+\[
+ D_k u_k+\sigma E_k u_{k+h}=f_k-\sigma f_{k+h},\qquad
+ \sigma=R_*^{-h}
+\]
+at frequency $s$. The integer solver in
+\artifact{rt-reconstruction/finite} stores forcing on a $2^{-48}$
+lattice. The error of each of at most four signed images is at most
+$1+2^{-13}$ per part. Indeed the scaled stencil has magnitude below
+$2^{49}$ per part, and the reflected weight factor is rounded within
+$2^{-62}$ between two half-unit roundings. The combined error in modulus
+is less than six units. An approximate line is checked by charging the
+two forcing errors and the local division and rounding errors. A source
+error at $k$ propagates down with total component cost at most
+$\sqrt2/[(1-\sigma)|D_k|]$ times its modulus.
+
+More directly, for $D_0=2^{50}$ let $P$ be the resulting integer
+matrix and $\eta_\ell$ the proposed column budgets. A separate
+calculation in \artifact{rt-reconstruction/oracle} verifies
+\[
+ \sum_k H_k|U_{k\ell}-P_{k\ell}/D_0|\le\eta_\ell/D_0
+\]
+for all $37\,812$ columns, including the scalar, a total of
+$3\,305\,615\,814$ real entries. It forms the primary derivative
+from the signed equations by polarization, uses
+$2T_kT_n=T_{k+n}+T_{|k-n|}$, divides odd polynomials by $\xi$ by
+long division and solves the undifferenced transport by rational
+back substitution. The largest ratios to the respective budgets are
+below $.05382$ and $.03771$ over the two systems.
+
+Let $G_0=2^{20}$ and round $P/G_0$ to an integer matrix $P'$.
+Charge $r_\ell=\sum_k H_k|P_{k\ell}-G_0P'_{k\ell}|$.
+For a proposed low column $Xe_i=q_i/2^{p_i}$ and inclusion
+$\iota$ into all rows, a valid defect bound $d_i$ is
+\[
+ \frac{\|H(G_0P'q_i-D_0\,2^{p_i}\iota e_i)\|_1+
+        \sum_\ell(r_\ell+\eta_\ell)|(q_i)_\ell|}
+      {D_0\,2^{p_i}H_i}.
+\]
+This is the triangle inequality with all terms kept as integers
+until the last division. Traversal by columns and reverse traversal
+by rows agree on all three charges. The preflight sum
+$\sum_\ell|(q_i)_\ell|\max_k|P'_{k\ell}|<2^{63}$ bounds every
+signed partial dot product. Identity subtraction and weighted costs
+use widened integers. Only the choice of $q_i$ depends on a
+floating-point factorization.
+
+For high inputs, $V$ is the identity. Work first in $m<800,n<2400$
+and retain odd division shifts down through 121. In one parity box
+let $m,n$ vary by $\delta m,\delta n$ about their midpoints. For
+a proposed line $v$ at fixed offsets from the input, add to the
+midpoint residual the drift
+\[
+ \nu_A|\delta n|\,B(v_k+\sigma v_{k+h})+
+ \tfrac12|\delta m|\,B(v_k-\sigma v_{k+h}),\qquad
+ B(x+iy)=\max(|x|,|y|)+\tfrac5{12}\min(|x|,|y|).
+\]
+The chord estimate for $\sqrt{1+t^2}$ on $[0,1]$ proves
+$B(z)\ge|z|$. Use $B$ also on the midpoint residual and add
+the two forcing errors, each at most four units of $2^{-48}$ before
+the stride factor. Use singleton radial boxes through $n=122$ and
+include the radial mirror. With a lower bound on $|D_k|$ divide the
+total residual cost by that bound to get $e_k^*$. Propagate the
+modulus error by $\rho_k=e_k^*+\sigma\rho_{k+h}$, rounding up at each
+step. Charge $|v_k|_1+(17/12)\rho_k$ before multiplicities.
+Test the next stride below the last retained shift with zero trial
+wherever it exists. The remaining homogeneous tail then costs at
+most $(17/12)\sigma\rho_{\rm last}/(1-\sigma)$.
+Time conjugacy pays for the negative input partner, retaining
+both signs of output. The two tilings use $6\,454$ and $2\,446$
+boxes. Marking all admissible high indices by sector verifies
+coverage of $6\,679\,113$ and $2\,873\,475$ real columns.
+
+For an input outside this rectangle, the first differenced forcing
+has either $|s|\ge760$ or $k+1\ge2278$. Hence a row with weighted
+forcing norm $C$ costs at most
+\[
+ \frac{17(1+\sigma)C}{12(1-\sigma)\min(380,2278\nu_A)} .
+\]
+This uses the denominator only at the start of each descent.
+For omitted division shifts use denominator $\nu_A$ and forcing
+$2\nu_A|\gamma_0|R_*^{-123}/(1-R_*^{-2})$ for a numerator multiplier
+$\gamma_0$. Add the omitted cost to the larger of the finite and far
+bounds in each sector. The exact box bounds and the independent
+tail calculation are in \artifact{rt-reconstruction/exterior} and
+\artifact{rt-reconstruction/join/high.py}. These estimates use the
+coarse table alone. The earlier tiling in
+\artifact{rt-independent/exterior} provides a separate comparison.
+
+The uniform defect gap proves $UV$ invertible. Thus $V$ is injective
+and hence bijective by its square finite block, so $U$ is invertible.
+To obtain the last column of the table put $Y=\|U^{-1}H^{-1}\|$,
+$v_i=\|Ve_i\|/H_i$ and $M_0=\sup_i v_i/(1-d_i)$. Expanding
+$U^{-1}=V+U^{-1}(I-UV)$ gives
+\[
+ \|U^{-1}e_i\|/H_i\le v_i+d_iY\le M_0+d_i(Y-M_0).
+\]
+If $Y>M_0$, the supremum would be strictly less than $Y$. Thus
+$Y\le M_0$. Reuse this same $M_0$ on a second pass. For each
+input field $f$ take
+\[
+ L_f=\sup_{i\in f}H_i(v_i+d_iM_0),\qquad
+ \|U^{-1}u\|\le\sum_f L_f\|u_f\| .
+\]
+Keep each low column paired with its own defect and take
+$v_i=1/H_i$ on the complement. The primary $L_f$ are bounded by
+$(104.639406,318.796586,34.060909,145.224295)$.
+The table gives the maximum over input fields, in the ordinary norm.
+
+\paragraph{Contraction and width.}
+Let $D_*=\dot J+G$ and $\Delta=\omega_B-\omega_A$. After subtracting
+the coarse derivative, the residual at $(\nu_B+\lambda,\omega_B+v)$
+is
+\[
+ \mathcal A(\nu_B,\omega_B)+\lambda D_*\Delta+
+ (\nu_B-\nu_A)D_*v+2\mathcal B(\Delta,v)+
+ \lambda D_*v+\mathcal B(v,v).
+\]
+Apply $-U^{-1}J^{-1}$ to this expression. At $\theta=1$ put
+$C=K_2+jK_1$, let $L_0$ bound the primary inverse and set
+\[
+ a_0=\varepsilon^{-1}\sum_f L_f j_f F_f,\quad
+ \ell=L_0\max(Cz_*,b_*C+6jz_*),\qquad k=L_0\max(C,6j).
+\]
+At joint norm $s$ the map is bounded by
+$a_0\varepsilon+\ell s+ks^2/2$ since the polarized quadratic has
+norm at most $k/2$ in this sum norm. Using $L_0=318.797$ and $C\le94.83$ with the
+displayed component bounds gives
+\[
+ a_0<.001279,\qquad \ell+k\varepsilon<.000656,\qquad
+ a_0+\ell+k\varepsilon/2<.001935 .
+\]
+Thus the map is a contraction of the closed joint ball into itself.
+At its fixed point $s^2\le\varepsilon s$ gives
+$s/\varepsilon\le a_0/(1-\ell-k\varepsilon/2)<.001280<1/512$.
+This proves the $2^{-286}$ bound. The total residual alone, using
+$a_0=L_0jf_*/\varepsilon$, would give $s<2^{-285}$. The rational
+comparison is in \artifact{rt-reconstruction/join/certificate.json}.
+For compatibility we keep the larger $\varepsilon$ in every
+downstream application.
+
+For the differentiated constraints use $u=128/129$ and
+$\theta=1-2^{-36}$. The sharp candidate has norm at most
+$V_0\theta^{-102}$ with $V_0=1751943559/134217728$ its endpoint
+bound. The sharp low indices give degree at most $24+77=101$,
+so the exponent 102 is conservative for $0<\theta<1$.
+At $u$ bound the defect by
+\[
+ C_0=1+V_0u^{-102}[1+j(\nu_A K_1(u)/2+3\|\omega_A\|)] .
+\]
+Each normalized absolute entry at width $v$ is proportional to
+$v^d$ with $d$ an integer, hence convex. Sum the chord inequalities
+over finite sets of outputs and pass to the limit. Writing $\eta_0$
+for the full sharp defect at one gives the corrected bound
+\begin{align*}
+ &\eta_0+\frac{1-\theta}{1-u}C_0\\
+ &\quad +V_0\theta^{-102}
+ [(b_*+\varepsilon)(K_2(\theta)+jK_1(\theta)/2)
+                  +3j(z_*+\varepsilon)]<.794852 .
+\end{align*}
+The last line charges the change from the coarse to the true fields.
+One may use $\eta_0=.794832$ and the displayed gap bounds. The square-block
+argument proves injectivity at this strictly smaller width. There is
+no corresponding loss in the joint correction estimate.
+
+\paragraph{The omitted equations.}
+After selection put $z=\Omega_1^+=\Omega_1^-$, odd by reflection,
+and $h=\Omega^-_{2\sharp}$. Then $\Omega^\sigma_{2\sharp}=h_o-\sigma h_e$.
+The two residuals have even time modes and belong to the smaller space.
+They solve
+\[
+ (J_\nu+\nu G^\sharp)w+\mathcal B^\sharp(\omega,w)=0,\qquad w=(z,h).
+\]
+For a reproducible verification, form
+\begin{align*}
+ T_1&=\tfrac{\xi}{2}\big[(D_++\nu)\Omega^-_1-(D_--\nu)\Omega^+_1\big],\\
+ T_2&=\xi\big[(D_++\nu)\Omega^-_{2\sharp}-(D_--\nu)\Omega^+_2\big].
+\end{align*}
+Use $[D_-,D_+]=\nu(D_-+D_+)$. For each $T_i$ and each of the ten
+residuals $r$, let $q_r$ be its distinct leading first derivative.
+Direct expansion gives $T_i-\sum_r(\partial_{q_r}T_i)r/\xi=0$,
+with the mixed second derivatives cancelling. Inserting the surviving
+residuals and dividing by $\xi$ gives the displayed homogeneous system.
+These polynomial identities are checked in
+\artifact{rt-independent/geometry/tensors.py}. Sharp injectivity
+now gives $w=0$.
+
+\paragraph{Metric and clock.}
+The even frame coefficient $A_*=\nu+\xi(a-B_--B_+)/2$ satisfies
+$D_\sigma A_*=A_*(B_\sigma-C_\sigma)$ by subtracting rows 2 and
+$2\sharp$ from row 1. Addition of the two equations yields positivity
+by integration from $A_*(\tau,0)=\nu>0$. The forms specified by
+$D_\sigma\zeta=C_\sigma+\sigma\nu$ and $D_\sigma\phi=F_\sigma$
+are closed by the differences of rows 3 and 4. Integrate on the
+simply connected strip and normalize by $\zeta(0,0)=0$,
+$\phi(L,0)=-\phi(0,0)$. The primitives are even in $\xi$. Define
+\[
+ ds_4^2=e^{-2\zeta}\left[-d\tau^2+
+ (d\xi/\nu-\xi\,d\tau)^2+(\xi/A_*)^2d\Omega^2\right].
+\]
+For instance let $S=\Omega^-+\Omega^+$, $E=\operatorname{Ric}-2d\phi^2$
+in the frame $\partial_\tau+\nu\xi\partial_\xi,\nu\partial_\xi$
+and $A_*/\xi$ times an angular unit frame of the round sphere.
+Differentiation before restriction to the equator gives
+\begin{align*}
+ 2\xi E_{00}&=-S_2+S_{2\sharp}-S_3,&
+ 2\xi E_{11}&=S_1+S_3,\\
+ 2\xi E_{01}&=\Omega_1^+-\Omega_1^-+\Omega_3^+-\Omega_3^-,&
+ 4\xi E_{22}&=4\xi E_{33}=S_1+S_2-S_{2\sharp}.
+\end{align*}
+The mixed angular entries vanish and
+$2\xi e^{-2\zeta}\Box\phi=S_4$. Thus the field equations hold.
+For Cartesian coordinates $X$ of radius $\xi$ put
+$Q=(A_*-\nu)/\xi^2$, even and analytic. The spatial frame
+$A_*\partial_i-QX_i X^j\partial_j$ has eigenvalues $\nu,A_*,A_*$.
+Its sum of squares minus the square of
+$\partial_\tau+\nu X^j\partial_j$, multiplied by $e^{2\zeta}$,
+gives the inverse metric through the regular center.
+The Bernstein ellipse reaches $|\xi|<41/40$ on the real axis.
+
+Put $u_0=-(1+\xi)e^{-\nu\tau},\ v_0=-(1-\xi)e^{-\nu\tau}$ and
+$\ell_0=e^{\nu\tau-\zeta}/\nu$. The strip $0<\xi<41/40$ maps to
+$u_0<0,\ u_0<v_0<-u_0/81$, and the radial metric is
+$-\ell_0^2du_0\,dv_0$. For $r=\xi e^{-\zeta}/A_*$ the angular equation
+gives $(rr_{u_0})_{v_0}=(rr_{v_0})_{u_0}=-\ell_0^2/4$. Integration
+from the axis gives $r_{u_0}<0<r_{v_0}$ inside the cone. These signs
+persist at $v_0=0$, retaining the positive integral over
+$[u_0,u_0/2]$ in the second inequality before taking the limit.
+Parity and the primitive normalizations give $\phi(\tau+L)=-\phi(\tau)$
+and a constant increment $T$ in $\zeta$. The coefficient
+$\Im(F_-)_{1,0}>.2349$ even after subtracting
+$\varepsilon/(2t_*)$, so the common field period is $4\pi$. Since
+$D_-\log r=\nu/\xi-B_-$, on the cone this yields
+\[
+ T=L(\nu-\langle B_-(\cdot,1)\rangle)
+  =L(\nu-\langle C_-(\cdot,0)\rangle),
+\]
+where brackets denote the period mean. The second identity follows
+at the axis. The joint allowance bounds the error of either mean
+formula for $T$ by $L\varepsilon$. Intersect the two enclosures.
+The pullback by $(u_0,v_0)\mapsto\rho(u_0,v_0)$, $\rho=e^{-\nu L}$,
+scales the metric by $e^{-2T}$. At $(\tau,\xi)=(0,0)$ scalar
+curvature is $-2F_-(0,0)^2<-.20489$ by the axis sum with error
+$\varepsilon$ on $F_-$. Its magnitude grows by $e^{2T}$ each echo.
+
+For a direct clock enclosure the reference speed is the real part
+of a polynomial of degree at most 224 in $e^{i\tau}$. Sample each
+quadrant by quarter rotations of $(1-t^2+2it)/(1+t^2)$ for
+$t=j/1024$, $0\le j<1024$. The omitted endpoint is the first
+sample of the next quadrant, cyclically. Each Horner step costs below
+two units of $2^{-650}$, propagated by unit rotations. The angular
+gap is at most $2/1024$, so the interpolation error is bounded by
+the absolute second derivative mass divided by $2\cdot1024^2$.
+Including the joint correction gives
+$.247098<\nu-B_-(\tau,1)<.300881$. These bounds and the zero rows
+for $T$ are recorded in \artifact{rt-independent/geometry/certificate.json}.
+\end{proof}
+
+\illustrate{clocks}{Two scales in a half echo.}{%
+In null coordinates the triangles shrink by
+\(\rho=e^{-\nu L}\simeq0.347\) towards the accumulation point.
+The physical radius shrinks by \(e^{-T}\simeq0.179\).
+The right panel shows the clock speed on the reference cone
+over one optical period \(L=2\pi\), starting at the rising turn.
+Its mean (dashed) gives \(T/L\).}
+
+\subsection{Physical wave and optical coordinates}
+
+Let $du/du_0=\ell_0(u_0,u_0)>0$ so $u$ is central proper time,
+denoted by $U$ in the global argument. With $\psi=\phi/\sqrt2$, the
+radial metric becomes $-g\bar g\,du^2-2g\,du\,dr$ where
+\[
+ g=\frac{\ell_0^2}{2(du/du_0)r_{v_0}},\qquad
+ \bar g=-\frac{2r_{u_0}}{du/du_0},\qquad g(u,0)=\bar g(u,0)=1 .
+\]
+The constraints and scalar equation for $h=(r\psi)_r$ are
+\[
+ (r\bar g)_r=g,\qquad(\log g)_r=2r\psi_r^2,\qquad
+ 2h_u=\bar g h_r+r\bar g_r\psi_r .
+\]
+An incoming generator satisfies $R_u=-\bar g(u,R)/2$. Set
+$s=\log(R_0/R)$, $y=r/R$, $w=h_y$ and
+$A_i v(y)=\int_0^1 t^iv(ty)\,dt$. On the core $0\le y\le1$,
+\begin{gather}
+ n=\psi_y=A_1w,\quad g=\exp(2y^2A_1(n^2)),\quad
+ G=g/(A_0g)(1),\qquad b=A_0G,\notag\\
+ [\partial_s+(y-b)\partial_y]w=(2b_y-1)w+\mathcal R,\qquad
+ \mathcal R=2yn^3G-3b_y n . \label{eq:local-wave}
+\end{gather}
+Indeed $h_s=(b-y)w+yb_y n$. Use $yn_y=w-2n$, $G_y=2yn^2G$,
+$b_y=yS$, $S=2A_2(n^2G)$ and $b_{yy}=2n^2G-2S$ to differentiate.
+Every $n_y$ in $\mathcal R_y$ carries a factor $y$. The averaging
+rule $(A_i v)^{(j)}=A_{i+j}v^{(j)}$ and integration to the axis
+therefore give analytic maps $b:C^i\to C^{i+2}$ and
+$\mathcal R:C^i\to C^{i+1}$ even for $i=0$. We use the maximum
+of the sup norms of derivatives through order $i$.
+
+Conversely choose one scalar shift, integrate
+$h_s(s,0)=b(s,0)w(s,0)$, then $h_y=w$. The residual of the
+$h_s$ equation has zero derivative and zero axial value.
+Recover $\psi=A_0h$, $du/ds=2R/(A_0g)(1)$. To check the last
+constraint put $B=\bar g$, $p=\psi_r$, $l=\psi_u$, $a=(\log g)_u$,
+$D=(B_r+2rBp^2)/2$ and $E=\operatorname{Ric}-4d\psi^2$.
+The scalar equation yields $2l_r=(Bp)_r+2(Bp-l)/r$ and
+$l=(Bp+A_0(Bp))/2$. The base connection has entries
+\[
+ \Gamma^u_{uu}=a-D,\qquad \Gamma^r_{ur}=D,\qquad
+ \Gamma^r_{rr}=2rp^2,\qquad \Gamma^r_{uu}=(B_u-Ba)/2+BD
+\]
+and their symmetric partners. The radial equations give $E_{rr}=0$
+and zero angular components. Also $a_r=4rpl_r$ gives
+$E_{ur}=D_r-a_r+2D/r-4lp=0$. Consequently
+\[
+ rE_{uu}=B_u-Ba-4rl(l-Bp),\quad
+ (r^2E_{uu})_r=4rl[r(Bp)_r-2rl_r+2(Bp-l)]=0 .
+\]
+Boundedness of the first right side at the axis proves $E_{uu}=0$.
+
+For a classical $C^1$ wave the preceding identities give $p,l\in C^1$.
+To justify $g,B\in C^2$, integrate
+$4rpl_r=(rBp^2)_r+(3B+rB_r)p^2-4pl$ to obtain $a$ using only
+$C^1$ integrands. At an interior axial point take $k(t)=p(t,0)^2$
+and use $u=t-r+r^3 k_r^{\rm av}(t)/9$ where
+$k_r^{\rm av}(t)=\int\chi(z)k(t-rz)\,dz$ for a smooth compactly
+supported mollifier of mass one. Derivatives of positive total order
+$j\le3$ of the scaled kernel integrate to zero, so the corresponding
+derivatives of the average cost $o(r^{-j})$ by continuity.
+The change has the cubic jets obtained by freezing $k$.
+Substituting $g=1+kr^2+o(r^2)$ and $B=1+kr^2/3+o(r^2)$ gives
+\[
+ g_{tt}=-1-4kr^2/3+o(r^2),\qquad g_{tr}=o(r^2),\qquad
+ g_{rr}=1+2kr^2/3+o(r^2).
+\]
+The first and second radial derivatives of the remainders are
+$o(r)$ and $o(1)$ by the continuous jets. The mixed time derivatives
+extend since the constant and linear radial jets are time independent.
+Multiplication of $g_{tr}$ by $X_i/r$ and of $g_{rr}-1$ by
+$X_iX_j/r^2$ thus gives a $C^2$ metric in Cartesian coordinates
+$|X|=r$. Since $p=l$ at the axis, the scalar likewise extends in
+$C^2$. See \artifact{chain-audit/stage3.md} for the reconstruction check.
+
+\paragraph{Optical phase.}
+On the background cone use $x=v_0/u_0$, zero at the generator and
+one at the axis, with $t$ the RT time at the generator. Then
+$\xi=(1-x)/(1+x)$, $\tau=t-\nu^{-1}\log(1+x)$ and
+$\partial_x=-D_+/(\nu(1+x))$. Write hats for evaluation at
+$(\tau,-\xi)$. Since $D_+\log r=\nu/\xi+\widehat B_-$ and
+$D_+\phi=-\widehat F_-$, we get
+\[
+ \begin{gathered}
+ h_2=\widehat B_-/[\nu(1+x)],\qquad
+ Y=(1-x)\exp\!\left(-\int_0^x h_2(t,z)\,dz\right),\quad J=-Y_x>0,\\
+ \psi_Y=-\widehat F_-/[\sqrt2\,\nu(1+x)J],\qquad
+ c=ds/dt=\nu-B_-(t,1)>0 .
+ \end{gathered}
+\]
+In particular the radial formula uses reflection and the clock uses
+the unreflected value. At the axis $w=2\psi_Y$, so the rising zero
+corresponds to the falling zero $u_*$ of $F_-(\cdot,0)$.
+In \artifact{trial-independent/phase.py} the reference trace uses all
+modes with $T_n(0)=\cos(n\pi/2)$. Charge $\varepsilon$ in value and
+$64\varepsilon$ in derivative by $m/2\le64t_*^m$. The 384-bit
+integer evaluation of $e^{it/2}$ on $[0,8]$ uses degree 128 and
+bounds each power through 450 within $2^{24-384}$, including rounding.
+On $[1/4,3/8]$ the trace has opposite endpoint signs and derivative
+below $-.9787$, using the second derivative mass times the half-width.
+On $[3/8,1/4+L]$ cells of width $1/16$ with the first derivative
+mass give a maximum below $-.0178$. Anti-periodicity gives the
+opposite turn and excludes all others modulo $2L$. Bisection gives
+the rising cone time $u_*+\log(2)/\nu$ between $4.4219874778161759$
+and $4.4219874778161760$. The enclosures in the sequel use the full
+bracket, with its width charged. For the trial chart,
+\artifact{trial-reconstruction/rays/build.py} isolates the same unique
+zero again from the dyadics and encloses the shifted time between
+$4.4219874778161759380075709027270345634930$ and
+$4.4219874778161759380075709027270345634931$. The separate
+\artifact{spectral-reconstruction/rays/README.md} construction uses
+the same trace and orientation. Uniqueness and these sign tests
+identify the common turn. Overlapping numerical brackets alone
+would not suffice. Put $\rho=e^{-\nu L}$,
+$q_0=e^T\rho^2$ and reset $t=s=0$ at this rising turn.

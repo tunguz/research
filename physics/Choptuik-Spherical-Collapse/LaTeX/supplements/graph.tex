@@ -1,0 +1,2125 @@
+% Collected by assemble.py from paper/stage3_graph/.
+\noindent
+The echo returns with its scalar sign reversed. To compare successive
+profiles one must find the next zero at the center and restore the
+original radial scale. Both operations move the points at which the
+wave is evaluated. The difficulty in proving a smooth graph is that
+differentiating such a motion costs a spatial derivative.
+
+We iterate the wave together with its labels at fixed optical times.
+This preserves both derivatives. We solve for the launch in a weaker
+space and lift the resulting condition to the original space.
+An exact change of labels then identifies the physical returns. In the
+converse direction the same formula keeps track of a single generator
+even when the cumulative error in the return times is large.
+
+\section{Local retention and the graph theorem}\label{graph:sec:claim}
+The notation and statement follow Proposition 4.1 in \cite{graph:paper}.
+Section~\ref{graph:sec:ledger} lists the proof steps. For a related
+analysis of retention see \cite{graph:referee}. Let $C^i$ carry the maximum of the suprema of all
+derivatives of orders $0$ through $i$, with one-sided derivatives at
+endpoints. Product norms use the maximum unless otherwise specified.
+The real spaces are complexified for analyticity and spectrum.
+
+In a chosen incoming generator's units, $s$ is logarithmic radius
+time and $y$ is radius relative to that generator. The center is
+$y=0$ and the generator is $y=1$. For
+$A_k h(y)=\int_0^1 u^k h(uy)\,du$ the radius equation is
+\begin{equation}\label{graph:eq:physical}
+\begin{aligned}
+ n&=A_1w,\quad g=\exp(2y^2 A_1(n^2)),\quad
+ G=g/(A_0g)(1),\quad b=A_0G,\\
+ S&=2A_2(n^2G),\qquad b_y=yS,\qquad
+ \mathcal R=2yn^3G-3b_y n,\\
+ [\partial_s+(y-b)\partial_y]w&=(2b_y-1)w+\mathcal R .
+\end{aligned}
+\end{equation}
+We use the reference echo $w_*$ at its rising axial zero. Put
+$f=w_*(0,\cdot)$, $a=\partial_s w_*(0,\cdot)$ and $v_b=f+yf'$.
+An incoming ray has equation $y'=y-b$. The small interval of data
+outside $1$ is called the collar.
+
+\paragraph{A return.}
+Fix $0<d\le10^{-50}$. Write $D_d=[0,1+d]$ and
+\[
+ \Sigma_d=f+E_d,\qquad
+ E_d=\{g\in C^2(D_d):g(0)=g'(0)=0\}.
+\]
+Evolve from $w\in\Sigma_d$ in unit generator coordinates to the first
+subsequent axial zero. Reverse the scalar there and denote this
+profile by $W$. Put
+\[
+ l=\sqrt{f'(0)/W'(0)},\qquad
+ \mathcal P(w)(y)=lW(ly),\qquad y\in D_d .
+\]
+The return is defined locally when the crossing is simple with the
+opposite orientation and the evolution covers $lD_d$. At each step
+we need only radii whose incoming feet lie in the preceding data.
+The construction below specifies a local single-valued map by this
+rule.
+
+\paragraph{The section direction.}
+For a variation $g$ define
+\[
+ P_tg=g-a\,g(0)/a(0),\qquad
+ P_sg=P_tg-v_b(P_tg)'(0)/(2f'(0)),\qquad Z=P_sW_1 .
+\]
+Here $W_1=2N_1+yN_1'$ is the prescribed polynomial direction in
+\cite{graph:paper}. Use its polynomial continuation to $D_d$ and the
+exact jets of the background. In particular $Z\in E_d$. We specify
+the continuous functional $\ell_s$ below.
+
+\begin{theorem}[Retention for each fixed collar]\label{graph:thm:graph}
+Under the reference and linear inputs of Section~\ref{graph:sec:inputs},
+$\ell_s Z=1$. For each fixed $d$ as above there exist a retention
+radius $\delta_d>0$, an initial neighborhood $\mathcal V_d$ of
+$f$ in $\Sigma_d$ and a $C^1$ function $p_d$ on a neighborhood of
+zero in $E_d\cap\ker\ell_s$, with $p_d(0)=Dp_d(0)=0$, such that
+for $w=f+h+pZ\in\mathcal V_d$ with $\ell_s h=0$,
+\[
+ \left.
+ \begin{array}{l}
+ \mathcal P^n(w)\;\mathrm{is\ defined\ and}\\
+ \|\mathcal P^n(w)-f\|_{C^2(D_d)}<\delta_d
+       \;\mathrm{for\ every}\;n\ge0
+ \end{array}\right\}
+ \quad\Longleftrightarrow\quad p=p_d(h).
+\]
+On this graph $\|\mathcal P^n(w)-f\|_{C^2(D_d)}\le C_d(w)\,.95^n$,
+where $C_d(w)\to0$ as $w\to f$ along the graph.
+The graph has codimension one in $\Sigma_d$ and is transverse to
+$f+pZ$. The retention radius may be chosen arbitrarily small with a
+corresponding reduction of the initial neighborhood.
+\end{theorem}
+
+The statement is local for each $d$. We choose neighborhoods subject
+to margins of order $d$. There is no claimed lower bound on their
+size uniform in $d$, nor an identification of either radius with a
+one-return estimate. No Stage 4 outcome or nonlinear graph radius
+enters the argument.
+
+\section{Variables and hypotheses}\label{graph:sec:inputs}
+Let $L=2\pi$, $\nu>0$ be the scale of the Reiterer--Trubowitz
+solution, $\rho=e^{-\nu L}$, $T$ the corresponding physical
+log-radius increment, and $q_0=e^T\rho^2$. The label $x$ increases
+inward, from $x=0$ at the generator to $x=1$ at the axis.
+Negative $x$ describes the collar. Write
+$X^i(I)=\{(U,j)\in C^i(I)^2:U(0)=0\}$, $X^i=X^i([0,1])$,
+and $\mathcal I h(x)=\int_x^1h(v)\,dv$. In optical time $t$ set
+\begin{equation}\label{graph:eq:optical}
+\begin{aligned}
+ J&=e^U/\int_0^1 e^U,\quad Y=\mathcal I J,\quad
+ n=\mathcal I(JYj)/Y^2,\\
+ B&=\nu J(1)\exp(2\mathcal I(JYn^2)),\quad
+ K=\mathcal I(JB)/Y,\quad c=K(0),\\
+ H_b&=2\mathcal I(JBY^2n^2)/Y^3,\qquad F=YH_b,\\
+ \mathcal T&=\partial_t+\nu x\partial_x,\qquad
+ \mathcal T(U,j)=
+ \big(F(0)-F,\ (2F-c)j+(2Bn^2-3H_b)Yn\big)=:\mathcal G(U,j).
+\end{aligned}
+\end{equation}
+We evaluate the same $n$ at $y=Y(x)$. The change of variables
+relates the optical system to the physical flow for perturbed data
+as in Section~\ref{graph:sec:optical-flow}. In particular $Y_x=-J$, $Y(0)=1$, $Y(1)=0$. Use
+$\mathcal S(U,j)=(U,-j)$ for reversal.
+
+\paragraph{R. Reference solution and geometry.}
+Use the regular analytic echo and its physical and optical identities
+from Stage 1 of \cite{graph:paper} and the rising-turn and collar enclosures
+of \cite{graph:jets}. Its optical state $z_t$ solves \eqref{graph:eq:optical},
+is smooth on $-10^{-12}\le x\le1$, and satisfies
+$z_{t+L}=\mathcal S z_t$. Its chart and clock are strictly regular
+there, with $ds/dt=c>0$. The initial state is
+$z_0=(U_0,f\circ Y_0)$, $J_0=-Y_0'$. The axial trace has exactly
+two simple zeros per $2L$, at $0,L$ modulo $2L$, with opposite
+orientations. We use
+\[
+ \begin{gathered}
+ a(0)>37.45,\qquad f'(0)>160.54,\qquad
+ 3.037863<J_0(0)<3.037864,\\
+ |J_0'|<8689\quad(-10^{-12}\le x\le0),\qquad
+ 2.87<\rho^{-1}<2.88,\quad q_0<.676 .
+ \end{gathered}
+\]
+The reference extension follows also by real analyticity of its radial
+identities across $x=0$ on the indicated regular interval.
+Set
+\[
+ \Delta=\frac{2d}{3J_0(0)},\qquad I_t=[-\Delta e^{\nu t},1].
+\]
+Then $4\Delta<10^{-12}$. Choose $\epsilon_0>0$ small enough that
+$e^{\nu(L+\epsilon_0)}<4$. We use a second, strictly smaller input
+width $D=3\Delta/4$ in the restart proof. For $0\le h\le4\Delta$,
+\[
+ |Y_0(-h)-1-J_0(0)h|\le8689 h^2/2 .
+\]
+In particular
+\begin{equation}\label{graph:eq:room}
+ Y_0(-\Delta)<1+.667d,\qquad
+ Y_0(-D/\rho)>1+1.43d .
+\end{equation}
+The respective linear contributions are $2d/3$ and $d/(2\rho)$.
+The second inequality keeps a positive output margin even after
+reserving one quarter of the launch collar.
+
+\paragraph{H. Anchored linear information.}
+Use the signed endpoint $A$ defined by the linear equation of Stage 2
+of \cite{graph:paper} at this very turn. Its action is identified in
+Proposition~\ref{graph:prop:physical-count} below. On the complex space
+$H=H^1(0,1)$ with $\|g\|_H^2=|g(0)|^2+\int_0^1|g'|^2$ assume
+$|z|=.9$ lies in the resolvent and the exterior Riesz space has
+dimension three. Assume a simple real eigenvalue $\mu>100$ with
+\[
+ Av=\mu v,\quad \Lambda A=\mu\Lambda,\quad
+ \Lambda v=1,\quad \|\Lambda\|<60.40,\quad
+ \|D_{\rm tr}-v\|_H<1.85\cdot10^{-17},
+ \qquad D_{\rm tr}=\mathcal J_0W_1 ,
+\]
+where $\mathcal J_0g=J_0^2(g\circ Y_0)$. We take the real eigenpair
+and functional on the real subspace, with the normalization of
+\cite{graph:linear}. The trial $D_{\rm tr}$ is called $D$ in the spectral
+calculation. No strong-space spectral count is imported. Put
+\[
+ \eta=\Lambda\mathcal J_0(Z|_{[0,1]}),\qquad
+ \ell_s h=\eta^{-1}\Lambda\mathcal J_0(h|_{[0,1]}).
+\]
+The proof of $\eta\ne0$ precedes any use of this quotient.
+
+\paragraph{Proof structure.}
+We construct the flow, transfer the spectral count and separate the
+gauges and label freedom. The collar estimates and a sequence equation
+give a graph in label variables. Sections~\ref{graph:sec:restart}
+and~\ref{graph:sec:converse} prove both inclusions for physical returns. The finite local constants $C$ may vary from line to line and
+depend on fixed $d$, but are uniform in the return index.
+
+\section{The optical and physical flows}
+\label{graph:sec:optical-flow}
+
+The section argument uses two different regularity statements.
+In moving labels the flow on a fixed time slab is analytic in the
+initial pair at a single spatial regularity level. Reading a profile
+at a prescribed physical radius and a variable event time costs one
+derivative. We prove the two statements separately.
+
+\subsection{A fixed path space for expanding intervals}
+
+\begin{proposition}\label{graph:prop:optical-flow}
+Fix an integer \(k\ge1\) and \(I_t=[-\Delta e^{\nu t},1]\),
+allowing \(\Delta=0\). Equation \eqref{graph:eq:optical} has a unique
+local solution from \(X^k(I_0)\). In affine coordinates on each
+\(I_t\) it is continuous in \(C^k\) and continuously differentiable
+in time in \(C^{k-1}\). A bounded \(C^k\) norm permits continuation
+through any finite time. On every compact interval of existence
+the data-to-path map in \(C^k\) is real analytic locally, and
+\(Y\) depends analytically on the data in the \(C^{k+1}\) path norm.
+These statements apply through \(L+\epsilon_0\) on a neighborhood
+of the reference states, uniformly in reference phase, provided
+\(e^{\nu(L+\epsilon_0)}<4\) and the reference is regular on the
+corresponding collar. At a fixed time one may restrict to \(I_0\).
+Restriction to the core commutes with evolution.
+\end{proposition}
+
+\begin{proof}
+Use \(d_t=\Delta e^{\nu t}\), \(m_t=1+d_t\),
+\(\chi_t(q)=m_tq-d_t\) and \(\gamma_t=d_t/m_t\).
+A tilde denotes pullback by \(\chi_t\) to \(0\le q\le1\).
+The two definitions of the \(C^k\) norm are uniformly equivalent
+on bounded time intervals. The condition \(\widetilde U(t,\gamma_t)=0\)
+defines a closed subspace of the continuous path space. We may first
+solve on the unrestricted space. The normalization denominator is
+\[
+ M(t)=\int_0^1 e^{U(t,x)}\,dx
+     =m_t\int_{\gamma_t}^1 e^{\widetilde U(t,q)}\,dq .
+\]
+Thus only the core enters normalization, even at the largest
+exterior width.
+
+For \(\mathcal M_p v(x)=\int_0^1 u^p v(1+u(x-1))\,du\), \(p\ge0\),
+\(\partial_x^a \mathcal M_p v=\mathcal M_{p+a}\partial_x^a v\).
+Its pullback uses the same formula in \(q\). Put \(\bar J=\mathcal M_0J\).
+The three apparent divisions at \(x=1\) are exactly
+\[
+ Y=(1-x)\bar J,\quad
+ n=\frac{\mathcal M_1(J\bar J j)}{\bar J^2},\quad
+ K=\frac{\mathcal M_0(JB)}{\bar J},\quad
+ H_b=\frac{2\mathcal M_2(JB\bar J^2n^2)}{\bar J^3}.
+\]
+In addition \(Y_x=-J\) gains one derivative by integration.
+All evaluations at \(x=0\) are at \(q=\gamma_t\). They take continuous
+paths to continuous scalar functions since
+\(\gamma_t\) is continuous and the evaluated paths are continuous
+in the uniform norm. In particular no norm continuity of translation
+on the unit ball of \(C^k\) is being assumed.
+
+For a real pair of norm at most \(D\) in the affine chart,
+\(e^{-D}\le M\le e^D\) and \(e^{-2D}\le J,\bar J\le e^{2D}\).
+The same denominators stay bounded away from zero in modulus in a
+small complex \(C^k\) neighborhood, uniformly on that real ball.
+Indeed the exponential is Lipschitz on the bounded ball by its power
+series and the product bound \(\|fg\|_k\le 2^k\|f\|_k\|g\|_k\).
+The reciprocal of a nonvanishing function has bounded \(C^k\) norm
+in terms of the lower modulus and the \(C^k\) norm, by differentiating
+the product with its reciprocal. Its power series about such a
+function therefore converges on a uniform smaller ball. The formulas
+above, including the integrals defining \(B\), now give a holomorphic
+map on complex paths for the pulled-back right side
+\(\widetilde{\mathcal G}_t\). The values and first state derivatives
+are uniformly bounded there. The bounds depend only on the norm
+bound, \(k,\nu\) and an upper bound for the lengths \(m_t\).
+This argument also proves continuity in time of the right side
+along each path and analytic dependence of the \(Y\)-path in \(C^{k+1}\).
+
+For \(0\le u\le t\), the affine coordinate of the foot
+\(e^{-\nu(t-u)}\chi_t(q)\) at time \(u\) is
+\[
+ \lambda(t,u)q,\qquad
+ \lambda(t,u)=\frac{e^{-\nu(t-u)}+d_u}{1+d_u}\le1 .
+\]
+Put \(E(t,u)v(q)=v(\lambda(t,u)q)\). These operators have norm
+at most one on \(C^k\), satisfy the evolution law and act strongly
+continuously by uniform continuity of the derivatives. From any
+initial time \(a\) solve
+\begin{equation}\label{graph:eq:flow-picard}
+ \widetilde z(t)=E(t,a)\widetilde z(a)+
+       \int_a^t E(t,u)\widetilde{\mathcal G}_u(\widetilde z(u))\,du .
+\end{equation}
+Here the integral of a continuous \(C^k\)-valued function is in
+the norm topology. In particular the integral operator acting
+on the right-side path has norm at most the length of the slab.
+
+For precision, take the real transported initial path of norm
+\(\le D\) as center and choose a closed complex path ball of
+radius \(\sigma>0\) in the preceding domain. If \(M_0,M_1\)
+bound the right side and its derivative there, impose
+\((t-a)M_0\le\sigma/2\) and \((t-a)M_1\le1/2\) throughout.
+For initial perturbations of norm \(<\sigma/2\) the right side of
+\eqref{graph:eq:flow-picard} maps this ball into itself and contracts.
+The Picard iterates are holomorphic in the initial value and
+converge uniformly, hence the limit is holomorphic (apply the
+one-variable Cauchy integral on each complex line in a smaller ball).
+On \(x=0\) the foot remains zero and the first component of the
+source is zero. Thus the initial constraint is preserved.
+The integral difference inequality gives uniqueness on overlaps
+and bounds the difference of two nearby paths by
+\(e^{M_1(t-a)}\) times the initial difference.
+Applying the same equation on the core proves the restriction claim.
+
+The derivative \(\partial_t\lambda=-\nu\lambda/m_t\) allows
+differentiation in \(C^{k-1}\), giving
+\[
+ \partial_t\widetilde z
+    =\widetilde{\mathcal G}_t(\widetilde z)
+       -(\nu q/m_t)\partial_q\widetilde z .
+\]
+The right side is continuous and depends analytically on initial
+data as a path one level down. This verifies the differential
+equation also at both endpoints with one-sided spatial derivatives.
+Conversely integration along the stated feet gives
+\eqref{graph:eq:flow-picard}. The endpoint \(x=1\) is outflow and
+the left endpoint is characteristic.
+
+The local lifespan for real inputs can be chosen from the
+aforementioned bounds alone. Starting within one such lifespan of
+a putative finite terminal time gives continuation across it.
+On any fixed compact reference slab split the interval into finitely
+many steps with these bounds and a fixed buffer around the reference.
+By the difference estimate, sufficiently close real data stay in
+the buffer. On a smaller complex neighborhood each successive
+analytic endpoint map lands in the domain of the next. Joining
+the finitely many paths gives analyticity in the full path norm.
+The reference states with phase modulo \(2L\) are compact and their
+trajectories through \(L+\epsilon_0\) have a common norm bound.
+This supplies common step lengths and perturbation sizes at each
+fixed \(k,\Delta\).
+
+For higher regularity, if the \(C^{j-1}\) norm is bounded, then
+\(\|\widetilde{\mathcal G}_t(z)\|_j\le C(1+\|z\|_j)\) for real \(z\)
+in this set. In a product or scalar composition each derivative
+of order \(j\) enters linearly, and all other derivatives are
+bounded. The averages have the derivative rule above. Apply
+Gr\"onwall to \eqref{graph:eq:flow-picard} first on intervals of
+\(C^j\) existence and use continuation and uniqueness one level
+down. This propagates every available higher spatial order on the
+same compact slab. For smooth data the equation, differentiation
+under the averages and the smooth affine charts then give all
+mixed derivatives up to the endpoints.
+\end{proof}
+
+
+\subsection{The two clocks and uniqueness down to \texorpdfstring{\(C^1\)}{C1}}
+
+\begin{proposition}\label{graph:prop:physical-flow}
+For \(k\ge1\) the real optical solutions above correspond to
+solutions of \eqref{graph:eq:physical} continuous in \(C^k\), with
+time derivative continuous in \(C^{k-1}\), given the choice of
+initial decreasing \(C^{k+1}\) radius chart with derivative
+bounded away from zero. The correspondence holds on the core
+and on a domain extending to a finite exterior characteristic.
+There is uniqueness already in this class for \(k=1\). A bound
+on the core \(C^k\) norm allows physical continuation on the core
+through a finite time. Smooth data preserve smoothness up to
+the axis on compact regular slabs.
+\end{proposition}
+
+\begin{proof}
+For real optical data \(Y\) decreases, \(Y(0)=1,\ Y(1)=0\).
+Use \(y=Y(t,x)\), \(w(s(t),Y(t,x))=j(t,x)\).
+In the coefficient identities that follow the physical quantities
+are evaluated at \(y=Y(t,x)\). Changing integration variable using
+\(dy=-J\,dx\) gives the physical \(n=A_1w\) and
+\[
+ B=\nu J(1)g,\quad c=\nu J(1)(A_0g)(1),\quad
+ B=cG,\qquad K=cb,\qquad F=cb_y .
+\]
+Indeed \(G_y=2yn^2G\) and integration of
+\((yb)_y=G\) gives \(b_y=2y A_2(n^2G)\). Thus \(c=\nu J(1)/b(0)>0\)
+and \(\int_0^1 JF\,dx=c-\nu J(1)\).
+Using \(M=\int_0^1 e^U\,dx\),
+\(\int_0^1 xJU_x\,dx=J(1)-1\) and the first optical equation,
+\[
+ M'/M=F(0)-c+\nu,\qquad
+ \mathcal T\log J=c-\nu-F,\qquad
+ \mathcal T Y=cY-K .
+\]
+For the last equality, both sides have \(x\)-derivative
+\((-c+F)J\) and vanish at \(x=0\). Consequently \(ds/dt=c\)
+gives \(\mathcal T Y=c(Y-b)\), and division of the second optical
+equation by \(c\) gives the physical transport equation. The
+outer boundary \(Y(t,-d_t)\) is characteristic. The inverse
+chart is continuous in \(C^{k+1}\) and differentiable in time in
+\(C^k\) in coordinates rescaling the physical interval to unit
+length. This follows by differentiating the inverse identity,
+starting with \(1/Y_x\), which is bounded on compact slabs.
+The top spatial derivative is continuous under composition by
+uniform continuity of the fixed function and uniform convergence
+of the arguments. The chain rule proves the stated regularity
+of \(w\).
+
+Conversely suppose \(w\) is such a physical solution. Write
+\(v=y-b(s,y)\). On every compact slab the velocity is continuous
+in time in \(C^{k+2}\). In fact
+\[
+ b_y=2yA_2(n^2G),\qquad b_{yy}=2n^2G-4A_2(n^2G).
+\]
+The identities extend to zero by integration, and derivatives of
+\(A_p\) insert additional powers of the averaging parameter.
+Use a decreasing initial chart \(Y_{\rm in}\) with
+\(Y_{\rm in}(0)=1,\ Y_{\rm in}(1)=0\) and let \(\xi\) be the
+initial label \(Y_{\rm in}^{-1}\) transported by \(v\).
+Backward characteristics stay in the domain. At \(0\),
+\(v=-b(s,0)<0\), and the outer edge and \(y=1\) are
+characteristics. Ordinary uniqueness prevents intersections.
+For one-sided endpoint derivatives one can extend the velocity
+across the two ends at each time by its Taylor polynomials
+through degree \(k+2\), on a uniformly short extra interval.
+The backward spatial derivative is
+\(\exp(-\int_0^s v_y(\sigma,y(\sigma))\,d\sigma)\).
+Higher spatial derivatives solve the differentiated scalar
+ODEs with this same linear part and continuous lower-order
+forcing. Hence \(\xi\) is continuous in \(C^{k+1}\),
+\(\xi_y<0\) is separated from zero, and
+\(\xi_s=-v\xi_y\) is continuous in \(C^k\).
+
+On the core \(\xi(s,1)=0\) and \(A(s)=\xi(s,0)>0\).
+Moreover \(A(0)=1,\ A'=b(s,0)\xi_y(s,0)<0\). Set
+\[
+ x=\xi/A,\qquad t=-\nu^{-1}\log A,\qquad
+ J=-Y_x,\qquad U=\log(J/J(t,0)),
+\]
+where \(Y\) is the inverse in space. A characteristic initially
+at label \(-\Delta\) now has label \(-\Delta e^{\nu t}\).
+Since \(J(t,1)=-A/\xi_y(s,0)\),
+\(dt/ds=b(s,0)/(\nu J(t,1))\).
+The normalizer is correct because \(\int_0^1 J\,dx=1\).
+Along physical characteristics \(dx/dt=\nu x\), so
+\(\mathcal T Y=c(Y-b)\). Differentiating yields
+\(\mathcal T\log J=c-\nu-F\), hence
+\(\mathcal T U=F(0)-F\), and the physical equation gives
+the optical equation for \(j\). This reconstruction only
+differentiates \(Y\) once in space after taking the time
+equation, permissible even at \(k=1\).
+
+In particular two physical solutions with the same data can
+use the same initial chart. Their optical states agree by
+Proposition~\ref{graph:prop:optical-flow} on the common optical
+interval and so do the clocks obtained by integrating \(c\).
+The images of the shorter optical interval therefore give the
+full common physical interval. This argument also gives
+independence of the initial chart. On the core restart from
+\(Y_{\rm in}=1-x\), \(U=0\), \(j=w_{\rm in}(1-x)\).
+For bounded input in \(C^k\) the uniform short optical time
+and real norm bound give a positive lower bound on \(J(t,1)\).
+Since \(g\ge1\), \(c\ge\nu J(t,1)\). Thus the step has a
+uniform positive physical duration, proving continuation
+without a bound on the accumulated chart distortion.
+\end{proof}
+
+\paragraph{Meaning at the center.}
+The preceding proof uses one-sided \(C^k\) radial jets at the axis.
+In particular \(n(0)=w(0)/2\) and \(b_y(0)=0\). We give the
+connection to regular spacetime fields to specify precisely what
+regularity follows. Fix a scalar constant, integrate
+\(h_s(s,0)=b(s,0)w(s,0)\), \(h_y=w\), and set \(\psi=A_0h\).
+Then \(\psi_y=n\). Differentiating
+\((b-y)w+yb_y n\) in \(y\), using \(yn_y=w-2n\),
+gives \(w_s\). The value at \(0\) gives the prescribed
+\(h_s(s,0)\). Put \(R=R_0e^{-s}\), \(r=Ry\), \(\bar g=A_0g\),
+and let \(du/ds=2R/\bar g(s,1)\). In the next three displays
+radial derivatives hold \(u\) fixed. With
+\(p=\psi_r,\ l=\psi_u,\ \alpha=g_u/g\), one obtains
+\[
+ (r\bar g)_r=g,\qquad (\log g)_r=2rp^2,\qquad
+ 2h_u=\bar g h_r+r\bar g_r p,\qquad
+ 2l=\bar g p+A_0(\bar g p).
+\]
+The last identity follows by integrating
+\(2(rl)_r=2\bar g p+r(\bar g p)_r\). Thus \(p,l\) are \(C^1\)
+for a \(C^1\) wave. Also
+\[
+ \alpha_r=4rpl_r=(r\bar g p^2)_r+(3\bar g+r\bar g_r)p^2-4pl .
+\]
+Integration from zero, where \(\alpha=0\), shows \(\alpha\in C^1\),
+and hence \(g,\bar g,\psi\in C^2\) up to the one-sided axis.
+
+At an interior axis point let \(k_0(t)=p(t,0)^2\).
+To verify Cartesian \(C^2\) regularity use
+\(u=t-r+r^3 k_r^{\rm av}(t)/9\), where
+\(k_r^{\rm av}(t)=\int\chi(z)k_0(t-rz)\,dz\) with
+a smooth compactly supported kernel of integral one. Each
+positive order \(j\le3\) derivative of this average is
+\(o(r^{-j})\), locally uniformly, by writing it as an integral
+against a differentiated scaled kernel of integral zero and
+subtracting \(k_0(t)\). Hence the change is \(C^3\) up to the
+axis with cubic jets obtained by freezing \(k_0\). Substitution
+in \(-g\bar g\,du^2-2g\,du\,dr+r^2d\omega^2\) gives
+\[
+ g_{tt}=-1-\tfrac43 k_0r^2+o(r^2),\qquad
+ g_{tr}=o(r^2),\qquad
+ g_{rr}=1+\tfrac23 k_0r^2+o(r^2).
+\]
+Indeed \(g=1+k_0r^2+o(r^2)\), \(\bar g=1+k_0r^2/3+o(r^2)\).
+For radial derivatives of orders one and two the Taylor
+remainders cost \(o(r)\) and \(o(1)\) by the continuous second
+jets. For one time derivative, subtracting the constant jet
+leaves \(o(r)\) with first radial derivative \(o(1)\) since
+the linear radial jet is identically zero. The second time
+derivatives extend by continuity. These estimates compensate
+the factors \(O(1/r)\), \(O(1/r^2)\) when differentiating the
+angular factors \(X_i/r,\ X_iX_j/r^2\) in the Cartesian
+components, with \(r=|X|\). The scalar has zero linear radial
+jet in this chart since \(p=l\) at zero. This proves \(C^2\)
+regularity, without claiming smoothing of finite-regularity data.
+
+
+For a smooth wave the axis is smooth to all orders. Here are
+details since radial parity must be taken at a suitable time
+coordinate. Write \(B_0=\bar g\) in this paragraph. First
+\[
+ (B_0)_u-B_0\alpha=4rl(l-B_0p).
+\]
+Indeed both sides multiplied by \(r\) vanish at zero and have
+radial derivative \(-4r^2 B_0 p l_r\), by
+\(2(rl)_r=2B_0p+r(B_0p)_r\).
+Solve \(u_r=-1/B_0,\ u(\tau,0)=\tau\) at fixed \(\tau\).
+Now radial derivatives hold \(\tau\) fixed. With
+\(P=\frac12\log(g/B_0)\), \(D_0=\log(B_0u_\tau)\), one has
+\[
+ \begin{aligned}
+ r(D_0)_r&=e^{2P}-1,\\
+ 2rP_r+r(D_0)_r&=2r^2(\psi_r^2+e^{-2D_0}\psi_\tau^2),\\
+ (r^2e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_\tau)_\tau .
+ \end{aligned}
+\]
+For the first two identities use
+\(u_{\tau r}=u_\tau(B_0)_u/B_0^2\) and the preceding identity.
+For the last, use \(e^{D_0}\psi_r=u_\tau(B_0p-l)\) and
+\(e^{-D_0}\psi_\tau=l/B_0\). The difference of the two sides
+is \(u_\tau r[2B_0p+r\partial_r|_u(B_0p)-2l-2rl_r|_u]\).
+Both \(P,D_0\) vanish on the axis. Induct on odd Taylor orders
+\(j\ge1\) at zero, with coefficients depending smoothly on \(\tau\).
+If all smaller odd orders vanish, the third equation at order
+\(j\) gives \(j(j+1)\psi_j=0\). Indeed an order-\(j\) metric term
+on the left would multiply the radial derivative of a constant,
+and the right side uses only orders through \(j-2\). The first two
+equations then imply \(j(D_0)_j=2P_j\) and \((j+1)P_j=0\).
+Here \(\psi_r^2\) has no odd coefficients through \(j-2\)
+because any nonzero contribution requires an odd scalar coefficient
+below \(j\). Hence all three functions extend smoothly and evenly.
+Successive application of \(r^{-1}\partial_r\) preserves smooth
+even functions by Taylor's integral formula. Thus they are smooth
+in \(r^2\) at zero, as is \((e^{2P}-1)/r^2\).
+The metric in these coordinates is
+\(e^{2P}(-e^{2D_0}d\tau^2+dr^2)+r^2d\omega^2\), giving the claimed
+smooth Cartesian extension. This local argument concerns interior
+axis events. No continuation through an accumulation point or
+choice of data before the initial cone is required for the graph.
+
+\subsection{Changing generator and taking a section}
+
+\begin{lemma}\label{graph:lem:change-generator}
+If \(r'=r-b(s,r)\), \(r>0\), on a physical solution with
+the interval through \(r\) covered, then
+\[
+ \widehat s=s+\log(r(0)/r(s)),\qquad
+ \widehat y=y/r(s),\qquad \widehat w(\widehat s,\widehat y)
+ =r(s)w(s,y)
+\]
+give a physical solution in the moving generator's units. At an
+axial zero, reversing and then restoring the prescribed slope gives
+the same normalized profile in either set of units wherever both
+are defined.
+\end{lemma}
+
+\begin{proof}
+Here \(r\) denotes a dimensionless radius. Use
+\(b_{\rm g}=b(s,r(s))>0\) along the chosen generator. Then
+\(\widehat s'=b_{\rm g}/r\), and the defining averages give
+\[
+ \widehat n=rn,\quad \widehat g=g,\quad
+ \widehat G=G/b_{\rm g},\quad\widehat b=b/b_{\rm g},\quad
+ \widehat{\mathcal R}=r^2\mathcal R/b_{\rm g} .
+\]
+The normalization in \(\widehat G\) uses
+\((A_0 g)(r)=b_{\rm g}(A_0g)(1)\). Along \(y'=y-b\) we have
+\(d\widehat y/d\widehat s=\widehat y-\widehat b\).
+Differentiating \(rw\) along this curve and dividing by
+\(b_{\rm g}/r\) gives the right side of \eqref{graph:eq:physical} in the
+new variables, since \(\widehat b_{\widehat y}=r b_y/b_{\rm g}\).
+The axial value is multiplied by \(r\), its radial derivative
+by \(r^2\). Thus the new slope factor is \(l/r\) and the
+two normalized profiles coincide.
+\end{proof}
+
+\begin{corollary}\label{graph:cor:optical-event}
+For \(C^k\) optical inputs, \(k\ge2\), reading the physical
+wave at a given elapsed physical time is jointly \(C^1\) in
+the data and that time with values in \(C^{k-1}\). This holds
+on the core and on fixed output intervals with strict coverage
+at the outer end. Use times in the interior of a regular slab,
+with one-sided time derivatives at initial time. On the core
+the data map into \(C([0,s_1],C^{k-1})\) is \(C^1\) whenever the
+reference regular slab extends beyond \(s_1\).
+Near the rising reference on \(\Sigma_d\) the next simple
+axial event and its slope factor depend \(C^1\) on the data.
+The resulting signed normalized profile depends continuously
+in \(C^2(D_d)\) and \(C^1\) with values in \(C^1(D_d)\).
+\end{corollary}
+
+\begin{proof}
+Write the optical paths in the affine coordinates of
+Proposition~\ref{graph:prop:optical-flow}. Evaluation of
+\(\widetilde z\) depends continuously on data and time in \(C^k\).
+It is jointly \(C^1\) in \(C^{k-1}\). Indeed the equation bounds
+the time derivative of the data differential in operator norm
+from \(C^k\) to \(C^{k-1}\), using the bounded data differential
+into the \(C^k\) path space. This proves operator-norm continuity
+in time at the weaker level. Continuity in the data follows from
+analytic dependence on paths. The same argument, integrating
+\(Y_x=-J\) in space, applies to \(\widetilde Y\) one level higher.
+The scalar map \(s=\int_0^t c\,du\) is jointly \(C^1\) with
+positive time derivative. Inverting it therefore gives the
+required optical time by the scalar implicit function theorem.
+
+For the spatial inverse on the output interval put
+\(X=\widetilde Y^{-1}\). The map
+\((Y_1,X_1)\mapsto Y_1\circ X_1\) is \(C^1\) from
+\(C^k\times C^{k-1}\) to \(C^{k-1}\) with derivative
+\(\delta Y_1\circ X_1+(Y_1'\circ X_1)\delta X_1\).
+One can extend the outer functions over fixed short intervals by
+endpoint Taylor polynomials so that the ranges remain interior.
+The derivative follows by the fundamental theorem of calculus,
+continuity of composition at fixed \(C^{k-1}\) regularity and
+bounded multiplication. The first summand is continuous in
+operator norm since shifting a \(C^k\) function in \(C^{k-1}\)
+costs at most a local constant times its \(C^k\) norm times
+the \(C^{k-1}\) displacement. Multiplication by
+\(\widetilde Y'\circ X\) is invertible, so the inverse chart
+depends \(C^1\) in \(C^{k-1}\) by the implicit function theorem.
+The actual inverse is selected by monotonicity. At a core endpoint
+and at the axis the endpoint values are prescribed, and hence
+unaffected by the extensions.
+
+In composing \(\widetilde j\circ X\), a combined data and time
+increment of size \(e\) changes \(\widetilde j\) by \(o(1)\)
+in \(C^k\) and by \(O(e)\) in \(C^{k-1}\). Multiplying the former
+by the \(O(e)\) shift of \(X\) in \(C^{k-1}\) makes the mixed
+remainder \(o(e)\). For the fixed outer function the preceding
+composition derivative applies. For continuity of the differential
+the data variations at fixed optical time are bounded in \(C^k\)
+on a unit ball, hence uniformly continuous under shifts in the
+weaker norm. The time derivative term has a single continuous
+\(C^{k-1}\) coefficient at each base point and multiplies a
+scalar differential. Continuity of composition suffices for it.
+All the identities extend continuously to time zero from the
+right. For the clock inverse at the initial time, the identity
+\(s(0)=0\) is common to all launches and \(ds/dt>0\) there.
+The inverse derivatives therefore have one-sided continuous limits
+and the initial data derivative of the inverse time is zero.
+On a compact common time interval, continuity of the data
+differential in operator norm is uniform in time near a given
+launch by a finite cover. Integrating this differential on the
+segment of initial data gives the uniform Fr\'echet remainder
+in the \(C^{k-1}\) path norm.
+
+For the unit launch use \(U_0\) and \(w\circ Y_0\) on
+\(I_0\). The strict input and output margins in
+Section~\ref{graph:sec:inputs} permit the launch and leave a strict
+margin beyond \(1+d\) at the reference event. Near this event,
+\(j(t,1)\) has a unique zero by simplicity and the implicit
+function theorem. The derivatives keep definite signs in
+small disjoint windows around \(0,L\). At initial time the
+axial value vanishes on the section. On the compact complement
+between windows the reference has definite sign. Thus the
+selected zero is the first positive one. The reversed profile
+\(W\) is continuous in \(C^2\) and \(C^1\) in \(C^1\).
+Its slope is positive near the reference, so \(l\) is \(C^1\).
+Composition with \(ly\) obeys the same mixed-remainder and
+operator-continuity argument. The strict output margin persists
+for all sufficiently close inputs at fixed \(d\).
+
+We record a stronger size estimate relative to a \emph{smooth}
+reference. At times displaced by \(O(\delta)\) and with optical
+data differing by at most \(\delta\) in \(C^2\), the affine
+profiles differ from the reference by \(O(\delta)\) in \(C^2\)
+and the charts by \(O(\delta)\) in \(C^3\). Compare first at
+equal times by Proposition~\ref{graph:prop:optical-flow}, then vary
+only the smooth reference time. The inverse charts have
+uniformly bounded \(C^3\) norms by the inverse derivative formulas
+and the positive lower bound on \(J\). If
+\(\widetilde Y=\widetilde Y_*+E\), the identity
+\[
+ X=\widetilde Y_*^{-1}\circ(\mathrm{id}-E\circ X)
+\]
+gives an \(O(\delta)\) bound in \(C^3\) for the inverse difference
+using only the smooth reference as outer function. Decomposing
+the wave composition in the same order gives an \(O(\delta)\)
+bound in \(C^2\), also after \(O(\delta)\) changes of slope units
+on covered intervals. The simple zero and slope factor vary by
+\(O(\delta)\) there. No same-level differentiability assertion
+for physical profiles follows or is needed.
+\end{proof}
+
+
+\section{The linear return on the core}\label{graph:sec:g3}
+
+We use the Stage~2 count only on the complex anchored space $H$.
+All spectra in this section are taken after complexification. Write
+$C^i=C^i([0,1])$, with the maximum of the supremum norms of derivatives
+through order $i$. The spatial variable is $y$ for physical profiles
+and $x$ for optical profiles. In this section $P_*$ is defined by
+linearizing the physical evolution through \emph{fixed} duration $T$,
+then reversing its scalar sign. We first identify that operator.
+
+\subsection{The differentiated equation and its radial gain}
+
+In the formulas below $w$ is the smooth background. At fixed $s,y$ let
+$h$ vary the wave. Write $d_1,D_g,B_1,F_1$ for the resulting variations
+of $n,G,b,S$ in \eqref{graph:eq:physical}. Direct differentiation gives
+\begin{align*}
+ d_1&=A_1 h,\qquad l(y)=4\int_0^y r n(r)d_1(r)\,dr,\\
+ D_g&=G\left(l-\int_0^1 Gl\,dy\right),\qquad B_1=A_0D_g,\qquad
+ F_1=2A_2(2nGd_1+n^2D_g).
+\end{align*}
+In particular $B_1(1)=0$. Put $C=2w-3n$, $Z_0=6n^2G-3S$. The
+variation equation is
+\begin{equation}\label{graph:eq:g3-variation}
+ \begin{aligned}
+ \big[\partial_s+(y-b)\partial_y\big]h&=(2b_y-1)h+\mathcal L_s h,\\
+ \mathcal L_s h&=w_yB_1+yC F_1+y Z_0 d_1+2yn^3D_g .
+ \end{aligned}
+\end{equation}
+Here $+w_yB_1$ results from moving the velocity variation to the right.
+For smooth initial variations the time and label inversions in
+Corollary~\ref{graph:cor:optical-event} justify differentiation at fixed
+physical coordinates. In detail, take initial optical labels $Y_0$
+independent of the variation and launch with the perturbed profile
+composed with $Y_0$. The reference slab extends beyond the two
+endpoint events. On this compact interval the positive clock speed
+and the lower bound on $J$ persist. Take initial data at least in
+$C^3$ so the inversion permits differentiation with values in $C^2$.
+Differentiate the time integral of \eqref{graph:eq:physical} at fixed $y$
+with values in $C^1$. This gives \eqref{graph:eq:g3-variation} with
+initial value the prescribed variation. The same computation is
+valid for the smooth reference families used below. At lower
+regularity we use bounded linear extension.
+
+\begin{lemma}\label{graph:lem:source-gain}
+For each integer $i\ge0$ there is a finite $M_i$, uniform on the
+reference half turn, with
+$\|\mathcal L_s h\|_{C^{i+1}}\le M_i\|h\|_{C^i}$.
+\end{lemma}
+\begin{proof}
+The estimate $\|(A_j h)^{(k)}\|_\infty\le
+\|h^{(k)}\|_\infty/(j+k+1)$ follows by differentiating the integral.
+The primitives in the preceding formulas are bounded at level $i$
+by the supremum of the integrand and its derivatives through order
+$i-1$ when $i\ge1$, and by its supremum for $i=0$. The product bound
+$\|ab\|_{C^i}\le 2^i\|a\|_{C^i}\|b\|_{C^i}$ therefore controls
+each of $d_1,l,D_g,B_1,F_1$ and $\mathcal L_s h$ at level $i$ by
+a uniform multiple of $\|h\|_{C^i}$. For $y>0$ use
+\[
+ \begin{aligned}
+ y(d_1)_y&=h-2d_1,& (B_1)_y&=yF_1,\\
+ y(F_1)_y&=4nGd_1+2n^2D_g-3F_1,&
+ (D_g)_y&=2yn^2D_g+4ynGd_1 .
+ \end{aligned}
+\]
+These follow from $y(A_j p)_y=p-(j+1)A_jp$ and the primitive
+formulas, also for continuous input. Differentiating the full source
+and collecting terms gives
+\begin{align*}
+ (\mathcal L_s h)_y
+ &=Z_0 h+w_{yy}B_1+\big[3y(w_y-n_y)-2C\big]F_1\\
+ &\quad+\big[(20nw-48n^2+20y^2n^4)G+12S\big]d_1\\
+ &\quad+n^2(10w-16n+4y^2n^3)D_g .
+\end{align*}
+In collecting use $yn_y=w-2n$ and $yS_y=2n^2G-3S$.
+The new right side has the stated level-$i$ bound all the way to
+zero, since only background fields have differentiated coefficients.
+Integrate from a positive lower endpoint and send it to zero by
+continuity. The fundamental theorem of calculus now gives the
+derivative on the closed interval and the extra order of regularity.
+All constants use finitely many norms of the smooth background on
+a compact slab.
+\end{proof}
+
+\subsection{Identification with the anchored operator}
+
+Take optical time $t$ from the true rising turn, with
+$s(t)=\int_0^t c(u)\,du$. For clarity, the Stage~2 chart uses
+the absolute cone time $\sigma=\phi+t$, where the turn satisfies
+\[
+ 4.421987477816175938007570\le\phi\le
+ 4.421987477816175938007571 .
+\]
+The RT identities used here are those of the optical phase in
+\cite{graph:paper},
+\[
+ \begin{gathered}
+ (\widehat B_-,\widehat F_-)
+ =(B_-,F_-)\left(\sigma-\nu^{-1}\log(1+x),\frac{x-1}{1+x}\right),
+ \qquad c=\nu-B_-(\sigma,1),\\
+ E=\exp\left(-\int_0^x\frac{\widehat B_-(t,z)}{\nu(1+z)}\,dz\right),
+ \qquad Y=(1-x)E,\quad J=-Y_x,\\
+ n\circ Y=-\frac{\widehat F_-}{\sqrt2\,\nu(1+x)J}.
+ \end{gathered}
+\]
+Thus $J,Y$ refer to the background throughout the conjugacy. The
+positive endpoint used for the clock differs from the reflected
+radial argument. The lapse normalization satisfies
+$c=\nu J(1)\int_0^1 J(g\circ Y)\,dx$ by $cb(0)=\nu J(1)$.
+
+\begin{lemma}\label{graph:lem:anchored-conjugacy}
+On smooth data, and by consistent bounded extension on $H$ and
+each $C^i$, the signed endpoint satisfies
+\[
+ \mathcal J_0 P_*=A\mathcal J_0,\qquad
+ A=-q_\lambda E_\lambda(L,0),\qquad
+ q_\lambda=\exp(T-2\nu L+\lambda L).
+\]
+Here $E_\lambda$ is the Stage~2 linear evolution at the true turn.
+In optical coordinates $A=-q_0D_\rho+\mathcal K$, where
+$D_\rho p(x)=p(\rho x)$ and
+$\mathcal K:C^i\to C^{i+1}$ is bounded for every $i\ge0$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal J_t h=J^2(h\circ Y)$. The chain rule, uniform
+positivity of $J$ and compactness of the time interval bound the
+chart and its inverse on each $C^i$. For $H$, use
+$|p(x)|\le\sqrt{1+x}\|p\|_H$ to control either endpoint and
+the zeroth order factors. The weak derivative of $\mathcal J_t h$
+is $2JJ_x(h\circ Y)-J^3(h_y\circ Y)$, with
+$\|h_y\circ Y\|_2\le(\inf J)^{-1/2}\|h_y\|_2$. The inverse is
+composition with $Y^{-1}$ after multiplication by $J^{-2}$ and
+has the same boundedness by change of variables. These statements
+follow first on smooth functions and then by density. Smooth
+functions are dense on all these levels, for instance by approximating
+the highest derivative by polynomials in the uniform or $L^2$ norm
+and integrating back with the prescribed initial jets.
+
+For the background, $\mathcal T Y=c(Y-b\circ Y)$ and
+$\mathcal T\log J=c(1-b_y\circ Y)-\nu$. Thus for
+$p(t)=\mathcal J_t h(s(t))$, \eqref{graph:eq:g3-variation} yields
+\[
+ \mathcal T p=(c-2\nu)p+N(t)p,\qquad
+ N(t)=c\mathcal J_t\mathcal L_{s(t)}\mathcal J_t^{-1}.
+\]
+In fact $2[c(1-b_y)-\nu]+c(2b_y-1)=c-2\nu$.
+There is no clock variation in this equation. If a moving-label
+variation is given instead, one must first subtract
+$(w_y\circ Y)\delta Y+(w_s\circ Y)\delta s$ from $\delta j$.
+
+To check the source in the Stage~2 spatial and high-mode bounds,
+put $H_j a(x)=\int_0^1 u^j a(1-u(1-x))\,du$.
+Suppress composition with $Y$ on the right. Substitution in the radial
+averages gives $A_j a=E^{-j-1}H_j(E^j Ja)$ in these coordinates.
+In particular, for $h\circ Y=p/J^2$ it gives
+\[
+ \begin{aligned}
+ d_1&=E^{-2}H_1(Ep/J),&
+ l&=\int_x^1 4YnJd_1\,dx',\\
+ D_g&=G\left(l-\int_0^1 JGl\,dx'\right),&
+ B_1&=E^{-1}H_0(JD_g).
+ \end{aligned}
+\]
+The integrands use the dummy variable $x'$, and
+\[
+ YF_1=2(1-x)E^{-2} H_2\big(E^2J(2nGd_1+n^2D_g)\big).
+\]
+These are precisely the substitutions
+in the spatial source
+$cJ^2(w_y B_1+YC F_1+Y Z_0d_1+2Yn^3D_g)$.
+Moreover $k=J^2(\mathcal L_s h)\circ Y$ has derivative
+$2JJ_x(\mathcal L_s h)\circ Y-J^3(\mathcal L_s h)_y\circ Y$.
+By Lemma~\ref{graph:lem:source-gain} the local term is $-J Z_0 p$ and
+the four remaining coefficients are those of the high-mode row.
+The edge condition $B_1(1)=0$ in physical radius applies at the
+anchor $x=0$. The sign changes of $w,n$ occur in pairs in the
+source, so $N(t+L)=N(t)$.
+
+By the radial gain and chart bounds,
+$B_i=\sup_{0\le t\le L}\|N(t)\|_{C^i\to C^{i+1}}<\infty$.
+For fixed input this map is continuous in time at the indicated
+output level by the chain rule and uniform continuity of the highest
+derivative, or by approximation using the uniform bound.
+It acts boundedly and strongly continuously on $H$ by
+$H\hookrightarrow C^0$ and $C^1\hookrightarrow H$.
+For $0<a\le1$ dilation $D_a$ is contractive in the indicated $C^i$
+norms, and
+\[
+ \|D_a p\|_H^2=|p(0)|^2+a\int_0^a |p'|^2 .
+\]
+Strong continuity follows from smooth approximation. In particular
+the equation
+\[
+ e(t)=D_{\exp(-\nu t)}p(0)+
+ \int_0^t D_{\exp(-\nu(t-u))}\big(N(u)-\lambda I\big)e(u)\,du
+\]
+has a unique continuous solution $E_\lambda(t,0)p(0)$ on each
+space. The iterated integral of order $j$ is bounded by
+$(bt)^j/j!$ times the initial norm for a uniform same-space bound
+$b$ of the perturbation. Uniqueness in $C^0$ gives consistency on
+overlaps. On smooth data $e(t)=\exp(-s(t)+2\nu t-\lambda t)p(t)$
+by integration on characteristics. Because $s(L)=T$,
+$Y(L)=Y_0$, $J(L)=J_0$ and the return reverses the wave, the
+claimed sign and weight follow. Thus the same operator occurs for
+the weighted Stage~2 comparison and for $\lambda=0$.
+
+With $\lambda=0$, the integral part of the signed endpoint is
+\[
+ \mathcal K p=-q_0\int_0^L
+ D_{\exp(-\nu(L-u))}N(u)E_0(u,0)p\,du .
+\]
+For $p\in C^i$ the integrand is continuous in $C^{i+1}$ by the
+uniform bounds and strong continuity just proved. Its integral has
+norm at most $q_0 L B_i e^{LB_i}\|p\|_{C^i}$ including the scalar
+prefactor. In particular $\mathcal K$ is compact on $C^i$ by
+equicontinuity through order $i$. It is compact on $H$ by factoring
+through the compact inclusion $H\hookrightarrow C^0$, which follows
+from $|p(x)-p(y)|\le |x-y|^{1/2}\|p\|_H$, and the bounded maps
+$\mathcal K:C^0\to C^1$ and $C^1\hookrightarrow H$.
+\end{proof}
+
+\subsection{Restriction of the resolvent and the two gauges}
+
+\begin{proposition}\label{graph:prop:physical-count}
+With the stated Stage~2 hypotheses on $H$, the signed fixed-duration
+physical operator on each of $C^1,C^2$ has resolvent on $|z|=.9$
+and three simple exterior eigenvalues $1,\rho^{-1},\mu$.
+Their lines are generated respectively by
+$a,v_b+a,\mathcal J_0^{-1}v$. The spectral projections agree on
+common inputs. The growing coefficient is $\Lambda\mathcal J_0$.
+\end{proposition}
+\begin{proof}
+Work first in the anchored coordinates and write $W=-q_0D_\rho$.
+For $|z|>q_0$ the same Neumann series
+$\sum_{j\ge0}z^{-j-1}W^j$ inverts $zI-W$ on each of the spaces
+in Lemma~\ref{graph:lem:anchored-conjugacy}. Take any such $z$ in the
+$H$ resolvent of $A$, $u\in C^i$ with $i=1,2$, and
+$p=(zI-A)^{-1}_H u$. Since $p\in C^0$,
+\[
+ p=(zI-W)^{-1}(u+\mathcal Kp)
+\]
+gives $p\in C^1$, and a second application gives $p\in C^2$ if
+$i=2$. Thus $zI-A$ is onto on each corresponding level. It is
+injective there by the embedding into $H$, with bounded inverse
+by the bounded inverse theorem. This argument includes the
+separating circle since $q_0<.676$.
+
+Let $\Pi$ be the identity minus the positively oriented resolvent
+integral divided by $2\pi\mathrm i$ on that circle. The preceding
+inverse is the restriction of the $H$ inverse, so the contour
+projections on $C^i$ restrict $\Pi_H$. Their ranges are precisely
+$\Pi_H H$. Indeed $\Pi_H(C^i)$ is dense therein by density of $C^i$
+in $H$, and every linear subspace of this three-dimensional space
+is closed. Consequently the full finite exterior blocks agree,
+including all generalized eigenvectors. The complementary spectrum
+lies inside $.9$ by spectral separation. This proves transfer
+without assuming any same-level nonlinear differential. The same
+reasoning with individual contours and the fixed chart gives the
+physical projections.
+
+Translation of the smooth background in $s$, using
+$w(s+T)=-w(s)$, gives $P_*a=a$. For the generator direction solve
+$r'=r-b(s,r)$ with $r(0)=r_0$ close to one from below. The ray
+stays positive on a fixed interval extending slightly beyond $T$
+by continuous dependence and cannot cross the solution $r=1$.
+The backward foot on the background at duration $T$ is
+$Y_0(\rho Y_0^{-1}(y))$. Its derivative at $y=1$ is $\rho$, hence
+$\partial_{r_0}r(T)|_{1}=\rho^{-1}$. By
+Lemma~\ref{graph:lem:change-generator}, the new duration is
+$\widehat s=s+\log(r_0/r(s))$. Let $s_e$ solve $\widehat s=T$.
+At $r_0=1$ we have $\partial_s\widehat s=1$, $r'=0$, and hence
+\[
+ \partial_{r_0}s_e=\rho^{-1}-1,\qquad
+ \partial_{r_0}r(s_e)=\rho^{-1}.
+\]
+Differentiate the input $r_0 f(r_0 y)$ and the signed output
+$-r(s_e)w(s_e,r(s_e)y)$ at $r_0=1$. This gives
+\[
+ P_* v_b=\rho^{-1}v_b+(\rho^{-1}-1)a .
+\]
+The one-sided family suffices to identify this linear solution
+and uses only core values. Since $a(0)>37.45$, $v_b(0)=0$ and
+$v_b'(0)=2f'(0)>321$, the two directions are independent.
+Together with the supplied line at $\mu>100$, the three distinct
+eigenvalues exhaust the exterior rank as $2.87<\rho^{-1}<2.88$.
+In particular no Jordan block is left. The normalized left
+functional vanishes on the other two lines and on the stable
+subspace. For the latter, $\mu I-A$ maps that subspace onto itself.
+Conjugating by $\mathcal J_0$ proves the claim.
+\end{proof}
+
+In particular on the physical section $Z=P_sW_1$ differs from $W_1$
+by a combination of the two gauges. The exact trial comparison gives
+\[
+ \eta=\Lambda\mathcal J_0 (Z|_{[0,1]})=\Lambda D_{\rm tr},\qquad
+ |\eta-1|\le \|\Lambda\|\,\|D_{\rm tr}-v\|_H
+ <60.40(1.85\cdot10^{-17})<1.12\cdot10^{-15}.
+\]
+This nonvanishing uses only the anchored estimate and the section
+jets. No bound on a nonlinear graph radius enters.
+
+\paragraph{Differential at the physical event.}
+For completeness suppose the event and its slope adjustment are
+defined on a neighborhood with the strict coverage of the core
+required in Corollary~\ref{graph:cor:optical-event}. For $\xi\in E_d$ put
+$g=P_*(\xi|_{[0,1]})$. At fixed duration $T$ this is the derivative
+of the reversed profile on the core with values in $C^1$. Indeed
+this holds first for smooth directions by \eqref{graph:eq:g3-variation},
+then by continuity of the differential from $C^2$ to $C^1$.
+Smooth approximations preserving the two vanishing jets are obtained
+by integrating smooth approximants of $\xi''$ twice from zero.
+The fixed-duration calculation uses only core data since $y=1$
+is characteristic and the normalization uses the core. The
+derivative in duration of the reversed reference profile is
+$-w_{*,s}(T,\cdot)=a$. The axial zero therefore changes the
+duration by $-g(0)/a(0)$ to first order, giving the profile
+variation $P_tg$. The slope factor has differential
+$-(P_tg)'(0)/(2f'(0))$. Differentiating $lW(l\,\cdot)$ adds
+this scalar times $v_b$. Writing $R$ for restriction to $[0,1]$ gives
+\[
+   D(R\circ\mathcal P)(f)\xi=P_s P_*(R\xi) .
+\]
+Only the differential with values in $C^1$ on the core is asserted.
+
+\section{Changing the launch and separating the label freedom}
+\label{graph:sec:split}
+
+We need an exact identity on the domain where two descriptions are
+defined. At first we use it with a fixed generator. Later we use it
+to move that generator at an event. A prime on a scalar function of
+one variable denotes its ordinary derivative.
+
+\begin{lemma}[Transport of a new label]\label{graph:lem:chart-change}
+Take an optical solution of \eqref{graph:eq:optical} starting at time
+$t_0$ and an increasing $C^{i+1}$ function $p$ with $p'>0$ and
+$p(1)=1$. It maps the new initial labels to the old ones.
+In new optical time $u$ and label $\xi$ put
+\begin{equation}\label{graph:eq:clockchange}
+ k=e^{-\nu u},\qquad
+ t=t_0-\nu^{-1}\log p(k),\qquad
+ X=\frac{p(k\xi)}{p(k)},\qquad
+ r(u)=Y(t,X(u,0)).
+\end{equation}
+Suppose $p(k)>0$ and $X$ stays in the old domain for the whole
+new interval, including $0$ and $1$. Then the new solution is
+\begin{equation}\label{graph:eq:new-chart}
+ \widehat Y=Y(t,X)/r,\qquad \widehat J=J(t,X)X_\xi/r,\qquad
+ \widehat U=\log(\widehat J/\widehat J(u,0)),\qquad
+ \widehat j=rj(t,X).
+\end{equation}
+This holds for $i=1,2$ on the core and on any admissible growing
+interval. One may also reverse the scalar throughout.
+\end{lemma}
+
+\begin{proof}
+We have $X(u,1)=1$, $X_\xi>0$ and $r>0$ by strict order.
+Write $\sigma=k p'(k)/p(k)=t'(u)=X_\xi(u,1)>0$. For
+$\widehat{\mathcal T}=\partial_u+\nu\xi\partial_\xi$,
+\[
+ \widehat{\mathcal T}X=\nu\sigma X,\qquad
+ \widehat{\mathcal T}\log X_\xi=\nu(\sigma-1).
+\]
+Thus the derivative of any pulled-back old field is $\sigma$ times
+its old transport derivative. The integral of $\widehat J$ on
+$[0,1]$ is one. Substitution in the constraints, with old fields
+on the right evaluated at $(t,X)$, gives
+\[
+ \widehat n=rn,\quad \widehat B=\sigma B/r,\quad
+ \widehat K=\sigma K/r,\quad \widehat H_b=\sigma r H_b,\quad
+ \widehat F=\sigma F .
+\]
+For example the exponential defining $B$ is invariant under the
+substitution, and its axis prefactor gains $X_\xi(u,1)/r$.
+The equation for $Y$ at $\xi=0$ now gives
+$r'/r=\sigma c-\widehat c$. Hence
+\[
+ \widehat{\mathcal T}\log\widehat J
+  =\sigma(c-\nu-F)+\nu(\sigma-1)-r'/r
+  =\widehat c-\nu-\widehat F.
+\]
+Subtract the value at zero. In the wave equation the pointwise
+coefficient becomes $\sigma(2F-c)+r'/r=2\widehat F-\widehat c$.
+The remaining term gains $\sigma r$, exactly as in the transformed
+constraints. This proves \eqref{graph:eq:optical} with the stated data by
+uniqueness. These are identities of first derivatives, valid also
+at either endpoint by extension. In particular, $p(0)$ need not be
+zero. The new physical clock has derivative $\widehat c$ and its
+generator is the old incoming ray with initial label $p(0)$.
+\end{proof}
+
+\begin{proposition}[Core splitting]\label{graph:prop:split}
+On each $X^i$, $i=1,2$, let $\mathcal F$ be the optical time-$L$
+map followed by $\mathcal S$, and $A_*=D\mathcal F(z_0)$.
+The only spectral values of $A_*$ in $|\zeta|\ge .9$ are
+$1,\rho^{-1},\mu$. Each is simple. The neutral line is spanned by
+$\dot z_0=(d/d\theta)z_\theta|_{\theta=0}$.
+The projections on these lines are consistent under $X^2\to X^1$.
+Modulo the physical phase, the two expanding lines map
+isomorphically to the two physical expanding lines.
+\end{proposition}
+
+\begin{proof}
+For an initial variation let
+\[
+ \delta Y=\mathcal I\left[J_0\left(\delta U-
+                       \int_0^1 J_0\delta U\right)\right],\qquad
+ Q_0(\delta U,\delta j)
+    =[\delta j-(f'\circ Y_0)\delta Y]\circ Y_0^{-1}.
+\]
+This is the fixed-position wave variation. Let $Q$ be $Q_0$
+followed by the quotient to $C^i([0,1])/\mathbb R a$. In spectral
+arguments take the complexified quotient. Both maps are bounded.
+For $Q$ choose the representative $g-g(0)a/a(0)$ and lift it by
+composition with $Y_0$ in the wave slot, taking the other slot
+zero. This is a bounded right inverse.
+
+Write $P_*$ for the signed linear map at fixed physical duration
+$T$. For smooth variations the endpoint in the optical flow is
+evaluated at physical duration $\int_0^L c\,dt$. Differentiating
+at fixed physical radius coordinate and applying the final sign gives
+\begin{equation}\label{graph:eq:Q0}
+ Q_0 A_*=P_* Q_0 +a\,D\left(\int_0^L c\,dt\right)(z_0).
+\end{equation}
+The time term has positive sign since $-w_{*,s}(T)=a$.
+Sections~\ref{graph:sec:optical-flow}--\ref{graph:sec:g3} justify the
+optical flow and fixed-duration variation. For instance, on a smooth data curve one may work one
+level higher to justify differentiation of the inverse and the
+clock. Both sides of \eqref{graph:eq:Q0} are bounded at the original
+level. Smooth variations with $\delta U(0)=0$ are dense, by
+approximating the highest derivatives and integrating. Thus
+$QA_*=\overline P_*Q$, where $\overline P_*$ is the physical
+quotient by the simple phase line.
+
+\paragraph{The kernel.}
+The entire reference curve consists of fixed points of $\mathcal F$.
+Its tangent maps by $Q_0$ to $c(0)a$ with $c(0)>0$. Thus each member
+of $\ker Q$ is uniquely a multiple of $\dot z_0$ plus a member of
+$\ker Q_0$. In the latter space put $h=\delta Y/Y_0'$. This function
+is $C^{i+1}$, vanishes at both endpoints, and determines the pair by
+\[
+ \delta U=U_0'h+h'-h'(0),\qquad \delta j=j_0'h ,
+ \qquad j_0=f\circ Y_0.
+\]
+Indeed $\delta J/J_0$ is the variation of $\log J$, and its value at
+zero subtracts out of $\delta U$. Conversely every such $h$ arises by
+differentiating the launch relabelled by $p(x)=x+\varepsilon h(x)$,
+which fixes the generator. The formulas give bounded mutually
+inverse maps in the stated norms.
+
+For this $p$, Lemma~\ref{graph:lem:chart-change} on the core has $r=1$.
+At $u=L$ the old time is $-\log p(\rho)/\nu$ and the relabelling
+is $p(\rho x)/p(\rho)$. Apply the sign change and differentiate at
+$\varepsilon=0$. In phase and label coordinates the kernel block is
+\[
+ (\theta,h)\ \longmapsto\
+ \left(\theta-\frac{h(\rho)}{\nu\rho},\
+       \frac{h(\rho x)-xh(\rho)}{\rho}\right).
+\]
+To diagonalize the estimate on the second component take
+$u=h'-h'(0)$. It determines $h$ since $h'(0)=-\int_0^1u$.
+The new $u$ is $u(\rho x)$. The maximum norm of its derivatives
+of positive order through $i$ is equivalent to the full norm
+because $u(0)=0$. The block therefore contracts by at most $\rho$.
+This gives one simple eigenvalue $1$ on the kernel and no other
+spectrum outside radius $\rho$.
+
+\paragraph{Resolvents.}
+The phase line of $P_*$ has a complementary invariant subspace
+given by its Riesz projection, so the quotient has precisely the
+remaining splitting of Proposition~\ref{graph:prop:physical-count}.
+In the direct sum given by the right inverse of $Q$, the operator
+$A_*$ is upper triangular with diagonal blocks the kernel operator
+and $\overline P_*$. If $\zeta$ misses both spectra, writing $D_1,D_2$
+for the two diagonal resolvents and $H_{12}$ for the upper right
+block of $A_*$ gives upper right resolvent block $D_1H_{12}D_2$.
+At each of the three isolated outer values, integrating this
+resolvent on a small circle gives a projection with one rank-one
+diagonal and one zero diagonal. For a projection
+$\left(\begin{smallmatrix}P&B\\0&0\end{smallmatrix}\right)$ one
+has $PB=B$, and in the opposite case $B=BP$. Thus the whole
+projection has rank one, and for the two expanding values it maps
+bijectively onto the quotient line under $Q$. The diagonal
+resolvent formula excludes every other outer value. Common contours
+and uniqueness of inverse images on $X^1$ give compatibility under
+the stronger inclusion. In particular the real growing coordinate
+on the quotient can be measured by $\Lambda\mathcal J_0$ since it
+annihilates $a$. This finishes the proof.
+\end{proof}
+
+\section{The exterior collar and the strong splitting}
+\label{graph:sec:collar}
+
+The reference generator is at label \(x=0\). A perturbation
+supported to its left can affect the new exterior, but it cannot
+change the core. We estimate this part of the evolution on the
+successively smaller sets of initial labels that can still be seen
+after a prescribed number of turns.
+
+Write \(X_e=X^2(I_0)\), \(I_0=[-\Delta,1]\), and let
+\(R_2:X_e\to X^2([0,1])\) be restriction. Write \(R_c\) for \(R_2\)
+followed by inclusion into \(X^1([0,1])\). We use the same symbol
+\(\mathcal F\) on each of these spaces for the signed optical
+time-\(L\) map, with the terminal restriction to \(I_0\) on \(X_e\).
+Let \(A_*=D\mathcal F(z_0)\) on the indicated space. The core
+evolution uses only core feet, core integrals and core traces.
+By Proposition~\ref{graph:prop:optical-flow}, uniqueness implies that restriction intertwines the
+maps, and differentiation at the reference gives the corresponding
+identities for \(A_*\).
+
+Let \(\mathcal E=\ker R_2\), and put
+\[
+ N_h(v)=\sup_{-h\le x\le0}|v''(x)|_\infty,\qquad 0<h\le\Delta .
+\]
+Here \(|\cdot|_\infty\) is the maximum component modulus. On
+\(\mathcal E\) all jets through order two vanish at zero. In
+particular
+\begin{equation}\label{graph:eq:collar-jets}
+ \|v'\|_{\infty,[-h,0]}\le hN_h(v),\qquad
+ \|v\|_{\infty,[-h,0]}\le \tfrac12 h^2 N_h(v).
+\end{equation}
+Thus \(N_\Delta\) is an equivalent Banach norm on \(\mathcal E\).
+For smaller \(h\), \(N_h\) is a seminorm on this space and is a
+norm on the restrictions to \([-h,0]\).
+
+\begin{proposition}\label{graph:prop:collar}
+There is a neighborhood of the reference launch in \(X_e\) and
+a finite \(C\), independent of \(0<\delta\le\Delta\), such that two
+real launches \(z,\widetilde z\) in this neighborhood with identical
+core satisfy
+\begin{equation}\label{graph:eq:collar-step}
+ N_\delta\big(\mathcal F(z)-\mathcal F(\widetilde z)\big)
+ \le \rho^2(1+C\delta)N_{\rho\delta}(z-\widetilde z).
+\end{equation}
+The same estimate holds for \(T_e=A_*|_{\mathcal E}\) on the
+complexified kernel. In particular \(r(T_e)\le\rho^2\).
+The splitting of Proposition~\ref{graph:prop:split} extends to \(X_e\),
+with the same three simple lines outside the stable disk. Restriction
+\(R_c\) intertwines the spectral projections and induces an isomorphism
+on the expanding planes.
+\end{proposition}
+
+\begin{proof}
+We first derive the equation for the difference on a smaller strip.
+Fix \(\delta\) and put \(h(t)=\rho\delta e^{\nu t}\) for
+\(0\le t\le L\). Then \(h(L)=\delta\), and dilation by
+\(a_{tu}=e^{-\nu(t-u)}\), \(u\le t\), maps
+\([-h(t),0]\) onto \([-h(u),0]\). This strip lies in the expanding interval of
+Section~\ref{graph:sec:optical-flow}. At each time the two solutions agree on the
+core. For their difference \(v\), the right hand side in the
+transport equation is
+\[
+ \int_0^1 D\mathcal G\big(\widetilde z(t)+\lambda v(t)\big)
+                     v(t)\,d\lambda .
+\]
+Here \(z(t),\widetilde z(t)\) denote the two evolutions before
+the sign change. We take the launch neighborhood small enough that
+the two paths and their chords stay in a bounded \(C^2\) tube
+around the reference, with regular denominators. This is possible
+by the uniform dependence on finite slabs in Section~\ref{graph:sec:optical-flow}. For the linearized
+equation one instead takes just \(D\mathcal G\) at the reference,
+and allows complex variations. Both equations can be read in
+integral form along dilations.
+
+\paragraph{The kernel on a closed triangle.}
+Temporarily fix a state on the chord and use a dot for variation
+in the direction \(v=(v_U,v_j)\), which vanishes on the core.
+In this paragraph write \(I p(x)=\int_x^0p(s)\,ds\) on the
+exterior. The normalization of \(J\), the values \(J(1),F(0)\)
+and the clock \(c\) have zero variation. Differentiating the
+constraints gives, for \(x\le0\),
+\begin{align*}
+ \dot J&=Jv_U,\qquad \dot Y=I(Jv_U),\\
+ \dot n&=Y^{-2} I\big(JYjv_U+Jj\dot Y+JYv_j\big)
+                    -2n\dot Y/Y,\\
+ \dot B&=2B I\big(JYn^2v_U+Jn^2\dot Y+2JYn\dot n\big),\\
+ \dot H_b&=2Y^{-3} I\big(JBY^2 n^2v_U+JY^2 n^2\dot B\big)\\
+ &\quad+4Y^{-3} I\big(JBY n^2\dot Y+JBY^2 n\dot n\big)
+                         -3H_b\dot Y/Y,\\
+ \dot F&=H_b\dot Y+Y\dot H_b .
+\end{align*}
+There is no division near the axis here. In fact \(Y(0)=1\)
+and \(Y\ge1\) on the real exterior. The two source components
+have variations
+\begin{align*}
+ \dot{\mathcal G}_1&=-\dot F,\\
+ \dot{\mathcal G}_2&=(2F-c)v_j+2j\dot F
+       +(2n^2\dot B+4Bn\dot n-3\dot H_b)Yn\\
+ &\hspace{28mm}+(2Bn^2-3H_b)(n\dot Y+Y\dot n).
+\end{align*}
+The only pointwise term in \(v\) here is \((2F-c)v_j\).
+
+For details of the remaining terms, denote by \(V_M\) the operation
+\[
+ V_M v(x)=\int_x^0 M(x,s)v(s)\,ds,\qquad -h(t)\le x\le s\le0 .
+\]
+Every \(I(av)\) has such a kernel \(a(s)\), and multiplication of
+the output by a coefficient multiplies the kernel in \(x\). A
+nested integration \(I(a V_Mv)\) has kernel
+\[
+ N(x,s)=\int_x^s a(r)M(r,s)\,dr
+       =(s-x)\int_0^1 a(x+\lambda(s-x))
+              M(x+\lambda(s-x),s)\,d\lambda .
+\]
+The first identity follows by exchanging the order on the compact
+triangle. The second gives bounds through total order two,
+including at \(x=s\), by products of the \(C^2\) bounds for \(a,M\)
+and a constant depending only on an upper bound for the width.
+There are no inverse powers of the width. By finite induction on
+the displayed constraint formulas and averaging in \(\lambda\) along
+the chord, the equation on this strip has the form
+\[
+ \mathcal T v=\operatorname{diag}(0,b_2(t,x))v+V_{M_t}v,
+ \qquad b_2=\int_0^1(2F-c)_{\widetilde z(t)+\lambda v(t)}\,d\lambda .
+\]
+The analogous linearized coefficients have the same bounds.
+Take \(M_0\) bounding \(b_2\) and its first two spatial derivatives,
+and \(M_1\) bounding all kernel derivatives through total order two
+in maximum row-sum norm. These constants can be chosen on the full
+strip, uniformly in the launches. Indeed, \(J,Y,n,B,H_b,F\) have
+uniform \(C^2\) bounds there by the operations in Section~\ref{graph:sec:optical-flow},
+and inversion on the exterior uses \(Y\ge1\). This establishes the
+required bounds without compactness of a ball of \(C^2\) functions.
+
+Twice differentiating the integral with its moving lower endpoint
+gives
+\[
+ (V_Mv)''(x)=-M(x,x)v'(x)
+    -(2\partial_xM+\partial_sM)(x,x)v(x)
+    +\int_x^0\partial_x^2M(x,s)v(s)\,ds .
+\]
+All output jets through order two vanish at \(x=0\), so it can be
+extended by zero on the core. By \eqref{graph:eq:collar-jets}, for
+\(h=h(t)\le\Delta<1\),
+\begin{equation}\label{graph:eq:collar-volterra}
+ N_h(V_{M_t}v)\le M_1\big(h+\tfrac32h^2+\tfrac12h^3\big)N_h(v)
+                 \le 3M_1hN_h(v).
+\end{equation}
+
+\paragraph{Diagonal propagation and the endpoint weight.}
+The diagonal propagator \(D(t,u)\) applies the dilation \(a_{tu}\)
+and multiplies the second component by
+\[
+ m(t,u,x)=\exp\left(\int_u^t b_2(r,a_{tr}x)\,dr\right).
+\]
+Set \(P=LM_0\) and \(C_0=e^P(1+2P+(P+P^2)/2)\). The multiplier
+and its first two derivatives are bounded by \(e^P,Pe^P\) and
+\((P+P^2)e^P\), respectively. With \(h=h(t)\), \(a=a_{tu}\),
+the second derivative of the product has leading coefficient
+\(a^2m\), and its two remaining terms cost at most
+\[
+ a^2\left(2h\|m_x\|_\infty+\tfrac12 h^2\|m_{xx}\|_\infty\right)
+ N_{ah}(v)
+\]
+by \eqref{graph:eq:collar-jets}. Hence
+\[
+ N_{h(t)}(D(t,u)v)\le C_0 a_{tu}^2 N_{h(u)}(v).
+\]
+For the full step one can replace \(C_0\) by \(1+C_1\delta\).
+Indeed, for the reference, periodicity of \(J(t,0)\) and
+\(\mathcal T\log J=c-\nu-F\) imply
+\[
+ \int_0^L F(t,0)\,dt=T-\nu L,\qquad
+ m(L,0,0)=e^{T-2\nu L}=q_0<.676 .
+\]
+For the nonlinear difference the chord has a single core state at
+each time. The value of \(b_2(t,0)\) uses only that state and
+depends continuously on it, uniformly over the reference slab.
+Shrink the neighborhood so that \(m(L,0,0)<1\) still holds.
+Consequently \(\|m(L,0,\cdot)\|_{\infty,[-\delta,0]}
+\le1+\delta Pe^P\). The preceding product estimate now applies
+with \(C_1=e^P(3P+(P+P^2)/2)\).
+
+\paragraph{Integration and iteration.}
+Variation of constants on each characteristic gives
+\[
+ v(t)=D(t,0)v(0)+\int_0^t D(t,u)V_{M_u}v(u)\,du .
+\]
+All terms depend continuously on time after the affine
+identification of the strips, and the spatial derivatives up to
+order two may be taken under the integral by the bounds above.
+For \(p(t)=e^{2\nu t}N_{h(t)}(v(t))\) and \(B_0=3C_0 M_1\),
+\eqref{graph:eq:collar-volterra} gives
+\[
+ p(t)\le C_0N_{\rho\delta}(v(0))
+          +B_0\delta\int_0^t p(u)\,du
+ \le C_0e^{B_0\delta t}N_{\rho\delta}(v(0)).
+\]
+Use this latter estimate only in the integral term at \(t=L\).
+The diagonal term has the sharper coefficient just proved. The
+terminal sign flip preserves \(N_\delta\), so the resulting factor
+is at most
+\[
+ \rho^2\big(1+C_1\delta+C_0(e^{B_0\delta L}-1)\big).
+\]
+This proves \eqref{graph:eq:collar-step} with
+\(C=C_1+C_0B_0 L e^{B_0\Delta L}\). In the linearized case, applying
+the estimate with successive output widths
+\(\Delta,\rho\Delta,\ldots,\rho^{n-1}\Delta\) gives
+\[
+ N_\Delta(T_e^n v)
+ \le \rho^{2n}\prod_{j=0}^{n-1}(1+C\rho^j\Delta)
+       N_{\rho^n\Delta}(v)
+ \le \rho^{2n}e^{C\Delta/(1-\rho)}N_\Delta(v).
+\]
+The same argument applies to two nonlinear orbits with the same
+core as long as both stay in the prescribed neighborhood. The
+linear estimate and the spectral radius formula give \(r(T_e)\le
+\rho^2\). No quantitative smallness condition on \(C\Delta\) is
+needed for this conclusion.
+
+\paragraph{Lifting the splitting.}
+Extend a strong core state to the exterior by its quadratic Taylor
+polynomial at zero, component by component. This bounded linear
+section of \(R_2\) preserves \(U(0)=0\) and gives coordinates
+\(\mathcal E\oplus X^2([0,1])\) in which
+\[
+ A_*=\begin{pmatrix}T_e&H\\0&A_{\rm core}\end{pmatrix},
+ \qquad
+ (\zeta-A_*)^{-1}=
+ \begin{pmatrix}
+ D_e&D_e H D_c\\0&D_c
+ \end{pmatrix},
+\]
+where \(D_e=(\zeta-T_e)^{-1}\), \(D_c=(\zeta-A_{\rm core})^{-1}\)
+and the formula holds whenever both exist. For
+\(|\zeta|\ge.9>\rho^2\) the exterior inverse exists. Elimination of
+the upper right block then shows that the full inverse exists
+exactly when the core inverse does. Integrate around a small circle
+enclosing one of \(1,\rho^{-1},\mu\). The resulting projection has
+blocks \(\left(\begin{smallmatrix}0&B\\0&P_c\end{smallmatrix}\right)\)
+with \(P_c\) the corresponding core projection. Idempotence yields
+\(B=BP_c\), so restriction identifies its range bijectively with
+\(\operatorname{ran}P_c\). The phase line is tangent to the
+extended reference curve by differentiating the fixed-point
+identity. Intertwining holds also for the stable projection by
+subtraction from the identity. Compatibility of the two core
+levels in Proposition~\ref{graph:prop:split} completes the claim for
+\(R_c\).
+\end{proof}
+
+\section{The two optical graphs and the section equation}
+\label{graph:sec:stable}
+
+We now prove the dynamical implication of the splitting. A graph
+with two normal directions in optical variables will yield a graph
+with one normal direction in the physical section. We give the
+capture argument explicitly because the converse will only locate
+the orbit near the \emph{whole} reference curve.
+
+\subsection{A decaying sequence at an unknown phase}
+
+Work on the weak core $X_w=X^1$ or the strong extension $X_e$.
+Let $P_-,P_0,P_+$ be the spectral projections of $A_*$ on the
+stable part, the phase line, and the expanding plane, respectively.
+Set $P_c=P_-+P_0$ and $P_b=P_0+P_+$. They are real on the real
+subspaces by conjugation invariance. By Propositions~\ref{graph:prop:split}
+and \ref{graph:prop:collar}, for $\beta=.925$ there is $K<\infty$ with
+\[
+ \|A_*^nP_-\|\le K\beta^n,\qquad
+ \|A_*^{-n}P_b\|\le K \qquad (n\ge0).
+\]
+The first estimate follows by integrating
+$\zeta^n(\zeta I-A_*)^{-1}$ on $|\zeta|=\beta$. The inverse powers
+in the second act only on the three simple lines.
+
+Use $\alpha=.95$ and the Banach space $\mathcal D_\alpha(X)$ of
+sequences indexed by $n\ge0$ with norm
+$\|\xi\|_\alpha=\sup_n\alpha^{-n}\|\xi_n\|_X$. For a phase $\theta$
+near zero and $b_-\in P_-X$ small, solve
+\begin{equation}\label{graph:eq:seq}
+ \left(P_-\xi_0,\
+   \big(\xi_{n+1}-[\mathcal F(z_\theta+\xi_n)-\mathcal F(z_\theta)]
+                         \big)_{n\ge0}\right)=(b_-,0).
+\end{equation}
+The target space is $P_-X\times\mathcal D_\alpha(X)$. Since
+$\mathcal F(z_\theta)=z_\theta$, a solution gives the full orbit
+$z_\theta+\xi_n$. On a sufficiently small ball the first three
+derivatives of the analytic time map are bounded by continuity at
+$z_0$. Write the bracket as
+$\int_0^1 D\mathcal F(z_\theta+u\xi_n)\xi_n\,du$.
+The explicit factor $\xi_n$ or its variation supplies a factor
+$\alpha^n$ in every derivative through order two, including two
+phase derivatives. Taylor's formula in the product variables thus
+gives a uniform quadratic remainder for the first differential
+in the weighted norm, as well as its continuity. The shift is
+bounded with norm at most $\alpha$.
+
+The derivative in $\xi$ at zero sends $\xi$ to
+$(P_-\xi_0,(\xi_{n+1}-A_*\xi_n)_n)$. Its inverse is
+\[
+ (b_-,h)\longmapsto
+ A_*^n b_-+\sum_{j<n} A_*^{n-1-j}P_-h_j
+              -\sum_{j\ge n} A_*^{n-1-j}P_bh_j
+ \quad(n\ge0).
+\]
+In the weighted norm the two sums cost at most
+$K/(\alpha-\beta)$ and $K/(1-\alpha)$ times $\|h\|_\alpha$.
+Direct substitution verifies the recurrence and initial projection.
+In the homogeneous problem forward iteration fixes the stable
+part. Backward iteration on $P_b$ gives zero because its inverse
+powers are bounded and the sequence tends to zero. Thus the inverse
+is two-sided.
+
+The Banach implicit function theorem gives a unique small $C^1$
+solution $\xi(\theta,b_-)$. It is zero at $(\theta,0)$, so
+$\|\xi(\theta,b_-)\|_\alpha\le C\|b_-\|$ by boundedness of its
+local derivative. At the origin the differential of the initial
+state $z_\theta+\xi_0$ is $\dot z_0\,d\theta+db_-$. Projecting
+onto $P_c X$ gives an isomorphism. A second application of the
+inverse function theorem gives a $C^1$ graph
+\begin{equation}\label{graph:eq:optgraph}
+ \mathcal W_X=\{z_0+c_1+\Gamma_X(c_1): c_1\in P_cX
+                \text{ small}\},\qquad
+ \Gamma_X(0)=D\Gamma_X(0)=0,\qquad \Gamma_X(c_1)\in P_+X .
+\end{equation}
+Every such orbit converges at rate $\alpha^n$ to its own fixed
+$z_\theta$ and stays uniformly close to $z_0$ as $c_1\to0$.
+
+\subsection{Capture by a tube around the whole fixed curve}
+
+\begin{lemma}\label{graph:lem:capture}
+For either space there exist a neighborhood of $z_0$ and a radius
+$\varepsilon_*>0$ such that an initial point in the neighborhood
+whose successive signed optical samples are defined and within
+$\varepsilon_*$ of the reference curve belongs to $\mathcal W_X$.
+\end{lemma}
+\begin{proof}
+On the stable part take the equivalent norm
+$\sup_{n\ge0}\alpha^{-n}\|A_*^n b_-\|$. Use the maximum with the
+absolute coordinates on the three simple lines. Then
+$\|A_*|_{P_c X}\|\le1$ and the minimum expansion on $P_+X$ is
+$m=\rho^{-1}>2$. In this norm take a convex ball of radius $R$
+around $z_0$ with $\|D\mathcal F-A_*\|<e$, where
+$1+e<m-e$. For points in the ball whose difference $v$ satisfies
+$\|P_cv\|\le\|P_+v\|$, the new difference $v'$ satisfies
+\[
+ \|P_cv'\|\le(1+e)\|v\|,\qquad
+ \|P_+v'\|\ge(m-e)\|v\|,\qquad
+ \|v'\|\le M\|v\|,\quad M=\|A_*\|+e .
+\]
+These inequalities follow by integrating the differential along
+the segment. Thus this cone of differences is invariant and
+nonzero differences in it grow.
+
+The reference curve is compact and $z_0$ occurs only at phase zero
+modulo $2L$. Indeed equality forces an axial zero, and the opposite
+turn has opposite orientation, also distinguished by the signed
+radial slope. Since $\dot z_0\ne0$ and $P_+\dot z_0=0$, there
+exist $r_*,K_*>0$ such that
+\[
+ \|P_+(z_\theta-z_0)\|\le K_*\|z_\theta-z_0\|^2
+ \quad\text{whenever }\|z_\theta-z_0\|<r_* .
+\]
+To see this, use the phase component as a local coordinate,
+Taylor expand twice and use compact separation of the remaining
+phases.
+
+Choose $\epsilon>0$ so that
+$(M+1)\epsilon<\min(R,r_*)$ and
+$K_*(M+1)^2\epsilon<1/2$. Compare the point to the graph point
+with the same $P_c$ coordinate. Shrink the initial neighborhood
+so the entire graph orbit is within $\epsilon/10$ of $z_0$ and the
+initial difference has norm below $\epsilon$. A nonzero difference
+starts in the expanding plane. There must then be a first sample
+with difference at least $\epsilon$, as both orbits are inside
+the ball at all preceding samples. Its norm is at most $M\epsilon$
+and its expanding component realizes its norm. The sample of the
+tested orbit has expanding displacement from $z_0$ at least
+$.9\epsilon$. A reference point within $\epsilon/4$ of it would
+have distance at most $(M+1)\epsilon$ from $z_0$ and expanding
+displacement at least $.65\epsilon$, contrary to the quadratic
+bound. This proves the assertion after converting the tube
+radius back to the original norm.
+\end{proof}
+
+\paragraph{Compatibility across two different spaces.}
+Write $\mathcal W_w,\mathcal W_e$ for the two graphs. Locally
+\begin{equation}\label{graph:eq:lift}
+ z\in\mathcal W_e\quad\Longleftrightarrow\quad R_c z\in\mathcal W_w .
+\end{equation}
+Indeed the strong graph restricts to a weak orbit as close as
+desired to $z_0$, giving one implication by Lemma~\ref{graph:lem:capture}.
+For the other choose the strong graph point with the same $P_c$
+coordinate as $z$. Both restrictions now lie in $\mathcal W_w$ and
+their difference lies in its expanding plane by intertwining. They
+have the same $P_c$ coordinate there, so they coincide by the graph
+property. Proposition~\ref{graph:prop:collar} gives injectivity on the
+strong expanding plane, as required. This argument does not require
+an extension of arbitrary weak data to the strong space.
+
+\subsection{Removing the generator parameter}
+
+Write $w=f+h+pZ$, $h\in E_d\cap\ker\ell_s$. Since $\ell_s Z=1$,
+these are unique coordinates on the section. For $r$ near one set
+\[
+ \mathcal L(w,r)=(U_0,r w(rY_0))\quad\text{on } I_0 .
+\]
+The argument stays in $D_d$ with upper slack by \eqref{graph:eq:room}.
+The map is continuous into $X_e$ and $C^1$ into $X_w$ after
+restriction. Indeed the wave variation is
+\[
+ r\,\delta w(rY_0)+\delta r\,[w(rY_0)+rY_0 w'(rY_0)] .
+\]
+The first coefficient is continuous in operator norm from $C^2$
+to $C^1$ by the uniform bound on the second derivative of the
+unit ball. The second is continuous in $C^1$ by uniform continuity
+of the fixed $w''$ and bounded composition on the nearby charts.
+Integrating this directional derivative on segments proves the
+Fr\'echet assertion. Strong continuity follows by splitting off
+the increment in $w$ and then shifting the fixed $w''$. No strong
+differential is used.
+
+For $v=R_c\mathcal L(w,r)-z_0$ solve
+\[
+ P_+v-\Gamma_w(P_cv)=0
+\]
+in the weak expanding plane. At $(h,p,r)=(0,0,1)$ the derivative
+on the launch variation is $P_+$. By \eqref{graph:eq:Q0} after quotienting,
+$Q$ intertwines the expanding projections, as follows also by
+integrating the resolvent identity. Thus the $r$ column maps to
+$[v_b]$, the nonzero $\rho^{-1}$ eigenvector modulo phase, and the
+$p$ column has growing coefficient $\Lambda\mathcal J_0 Z=\eta\ne0$.
+These two columns are a basis. The implicit function theorem gives
+locally unique $C^1$ functions $p_d(h),r(h)$ with values $0,1$ at
+zero. Projecting the differentiated equation onto the growing
+coefficient gives $\eta Dp_d(0)h=0$. This proves the tangent and
+transversality assertions for the candidate graph.
+
+By strong continuity and \eqref{graph:eq:lift}, each sufficiently small
+solution of the two equations launches on $\mathcal W_e$.
+It remains to prove that this graph gives exactly physical
+retention. The next two sections give the two implications.
+
+\section{From optical orbits to physical returns}
+\label{graph:sec:restart}
+
+A fixed-time optical step discards exterior labels. A physical
+return may occur on either side of that discard. We keep the end
+of the preceding slab available, and identify a smaller set of
+incoming labels which survives every such choice.
+
+\subsection{Events before and after a restriction}
+
+Start with a launch on the strong graph, with $r=r(h)$ as above.
+At time $nL$ restart the optical equation on $I_0$ and keep the
+solution of this slab through $L+\epsilon_0$ in elapsed time. Use
+the actual scalar sign when comparing two overlapping solutions.
+Explicitly, slab $n$ starts from the signed sample
+$\mathcal F^n\mathcal L(w,r)$ multiplied by $\mathcal S^n$.
+At $nL$ this is the restriction of the previous solution. On their
+common times the newer domain is contained in the older one.
+Backward dilation to $nL$ lands in $I_0$ and each integral stays
+between the label and the axis or in the core. Proposition~\ref{graph:prop:optical-flow}
+therefore gives equality on the newer domain. In particular
+the trace at the axis is single valued. Denote fields in these
+common generator units by $j(t,x),Y(t,x)$, always specifying the
+larger slab when we need its extra exterior.
+
+Let $\theta,b_-$ be the strong graph parameters of this launch.
+Both tend to zero with $h$. On slab $n$, for $t=nL+u$,
+$0\le u\le L+\epsilon_0$, the signed state differs from
+$z_{\theta+u}$ in $C^2(I_u)$ by at most
+$C\|b_-\|\alpha^n$. This follows by the uniform finite-slab
+Lipschitz bound applied to \eqref{graph:eq:seq}. The same estimate holds
+in $C^3$ for the charts and in $C^0$ for the time derivative of
+the axial trace. The latter follows by evaluating the equation
+at $x=1$. In these comparisons the signed state uses the factor
+$(-1)^n$ on $j$ only.
+
+Choose $0<\omega<\min(\epsilon_0/3,L/8)$ so that the reference
+axial derivative has constant sign and modulus bounded below in
+$2\omega$-windows about the zeros. Require $|\theta|<\omega/2$.
+For the time interval $[nL-\omega,nL+\omega]$, $n\ge1$, use slab
+$n-1$ throughout. At its two ends the reference signs are opposite
+with a uniform positive margin, and on it the derivative test
+persists for the perturbed trace. On the intervening closed
+intervals the reference stays uniformly off zero by periodicity
+and compactness. At launch the trace is zero and the initial
+derivative has the rising sign. These facts count the events once
+each, including a possible zero on a sample. With $t_0=0$, write
+$t_n=nL+e_n$. The mean value estimate gives
+\begin{equation}\label{graph:eq:events}
+ |e_n+\theta|\le C\|b_-\|\alpha^{n-1}\quad(n\ge1),\qquad
+ \sup_{n\ge0}|e_n|\le |\theta|+C\|b_-\| .
+\end{equation}
+
+For $n\ge1$ read $Y_n=Y(t_n,\cdot)$ and $j_n=(-1)^n j(t_n,\cdot)$
+on slab $n-1$ before its restriction. Use the original launch for
+$n=0$. Thus in this section $j_0$ denotes the perturbed launch
+wave, and its chart is exactly $Y_0$. Define
+\[
+ W_n=j_n\circ Y_n^{-1},\qquad
+ \lambda_n=\sqrt{f'(0)/W_n'(0)} .
+\]
+Thus $W_0(y)=r w(ry)$ where defined and $\lambda_0=1/r$.
+For $n\ge1$, shifting only the smooth reference from phase
+$L+\theta+e_n$ to $L$ gives
+\[
+ \|Y_n-Y_0\|_{C^3}
+  +\|j_n-f\circ Y_0\|_{C^2}
+  +|\lambda_n-1|\le C\|b_-\|\alpha^{n-1}
+\]
+on the available label interval. The last term uses
+$W_n'(0)=j_n'(1)/Y_n'(1)$ with both denominators in the slope
+calculation separated from zero. The domain has left endpoint
+$-\Delta e^{\nu(L+e_n)}$ and hence contains $-D/\rho$ for
+uniformly small $|e_n|$, where $D=3\Delta/4$.
+By \eqref{graph:eq:room}, for small enough launch at fixed $d$,
+$Y_n(-D/\rho)>\lambda_n(1+d)$. The inverse estimate of
+Corollary~\ref{graph:cor:optical-event} gives
+\begin{equation}\label{graph:eq:read}
+ w_0=w,\qquad
+ w_n(y)=\lambda_n W_n(\lambda_n y),\quad
+ \|w_n-f\|_{C^2(D_d)}\le C_d\|b_-\|\alpha^{n-1}
+ \quad(n\ge1).
+\end{equation}
+Here $w_0$ is the given whole profile, even though the first
+optical launch uses only part of it. So far \eqref{graph:eq:read}
+describes readings of an optical orbit. We prove next that
+$w_{n+1}=\mathcal P(w_n)$.
+
+\subsection{An exact overlap on a reserved collar}
+
+At turn $n$ use the new label map
+\begin{equation}\label{graph:eq:launch-label}
+ p(x)=Y_n^{-1}(\lambda_nY_0(x)),\qquad -D\le x\le1 .
+\end{equation}
+This $p$ is local to the present construction and is unrelated to
+the coefficient of $Z$. Its range is available also at $n=0$ by
+the strict input margin $D<\Delta$ and $r\to1$.
+We have $p(1)=1$, $p'>0$ and, uniformly over all $n$,
+\[
+ \|p-\mathrm{id}\|_{C^3([-D,1])}
+ \le C_d\big(|r-1|+\|b_-\|\big).
+\]
+This follows by applying the inverse difference identity of
+Corollary~\ref{graph:cor:optical-event} to $Y_n$, then shifting the
+smooth inverse of $Y_0$ by the slope displacement. In particular,
+at fixed $d$ we may impose simultaneously
+\begin{equation}\label{graph:eq:reserve}
+ \begin{gathered}
+ 11\Delta/16<-p(-D)<13\Delta/16,\qquad
+ \{e^{\nu e_n},\,e^{\nu(e_{n+1}-e_n)}\}\subset(.99,1.01),\\
+ \|Y_{n+1}-Y_0\|_\infty<d/20,\qquad
+ |\lambda_{n+1}-1|<d/20 \quad(n\ge0).
+ \end{gathered}
+\end{equation}
+The first bound uses the reserved quarter of the launch collar.
+Both exponentials can be kept in the indicated open interval
+by \eqref{graph:eq:events}. The last two requirements use the event
+estimates on the preceding uncut slab. The initial segment
+$[p(-D),1]$ of labels lies on the slab used to read the event.
+
+Consider the incoming ray with label $p(-D)$ at $t_n$.
+At any later time $t$ its label is $e^{\nu(t-t_n)}p(-D)$.
+There are two possible positions relative to the cut.
+\begin{itemize}
+\item If $e_n\le0$ and $n\ge1$, the ray first travels on slab
+$n-1$. At $nL$ its label is $e^{-\nu e_n}p(-D)>-\Delta$
+by \eqref{graph:eq:reserve}, so the entire inward interval survives
+the restriction.
+\item If $e_n\ge0$, the left endpoint of slab $n$ at $t_n$
+is $-\Delta e^{\nu e_n}\le-\Delta<p(-D)$. The two slabs agree
+on this region. This also covers $n=0$ directly from launch.
+\end{itemize}
+Thereafter, up to $t_{n+1}$ we use the \emph{uncut} slab $n$,
+whose duration suffices by \eqref{graph:eq:events}. Its left endpoint
+and the chosen ray have the same dilation factor. Thus the entire
+region inward of the chosen ray is available. No resetting of an
+unknown exterior across a time gap is required.
+
+\begin{proposition}\label{graph:prop:restarts}
+For every sufficiently small graph launch,
+the profiles in \eqref{graph:eq:read} are successive physical returns.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{graph:lem:chart-change} with $t_0$ in that lemma equal to
+$t_n$ and with \eqref{graph:eq:launch-label}. Use the sign $(-1)^n$ on
+the old wave. The required new terminal time $u_e$ is determined by
+\[
+ k_e=p^{-1}(e^{-\nu(t_{n+1}-t_n)}),\qquad
+ u_e=-\nu^{-1}\log k_e .
+\]
+It exists, with $0<k_e<1$, because the argument tends uniformly
+to $\rho\in(0,1)$ while $p\to\mathrm{id}$. In particular
+$u_e\to L$ uniformly, so $u_e<L+\epsilon_0$ for all $n$.
+Throughout $0\le u\le u_e$ the denominator $p(k)$ in
+\eqref{graph:eq:clockchange} is positive. The image of
+$[-D e^{\nu u},1]$ under $X$ is exactly
+$[e^{\nu(t-t_n)}p(-D),1]$, the covered region just proved.
+If a switch is needed, the older slab continues past $nL$ and
+agrees with the newer one from $nL$ onward in their overlap.
+One can therefore use the older description on both sides of
+the cut locally and switch inside the overlap. The formula
+defines a solution on the full required slab.
+
+At $u=0$ the scale is $\lambda_n$, the new chart is $Y_0$ and
+the initial wave is $w_n\circ Y_0$ on $[-D,1]$.
+This is precisely the restriction of the fresh unit launch from
+$w_n$ on $I_0$. Uniqueness on the smaller growing interval
+identifies the two solutions through $u_e$. The old and new
+times are strictly increasing, and the scale is positive. Thus
+$u_e$ is the next zero of the fresh launch, with none skipped.
+The new terminal wave after reversal, in radius coordinates, is
+$r(u_e)W_{n+1}(r(u_e)y)$. Its slope factor is
+$\lambda_{n+1}/r(u_e)$.
+
+Finally the old left label at the terminal event is $-h$ where
+$h=-p(-D)e^{\nu(t_{n+1}-t_n)}$.
+Since $2.87<1/\rho<2.88$, \eqref{graph:eq:reserve} gives
+\[
+  1.95\Delta<(.99)(2.87)\tfrac{11}{16}\Delta<h
+       <(1.01)(2.88)\tfrac{13}{16}\Delta<4\Delta .
+\]
+The quadratic remainder $8689(4\Delta)^2/2$ is below $.001d$.
+As $J_0(0)\Delta=2d/3$, the radius there satisfies
+\[
+  Y_{n+1}(-h)>1+(1.30-.001-.05)d
+    >1+1.051d>\lambda_{n+1}(1+d).
+\]
+Hence the normalized reading
+on \emph{all} of $D_d$ is $w_{n+1}$. This proves the assertion
+even when the two consecutive zeros occur on opposite sides
+of their respective restrictions.
+\end{proof}
+
+\section{The converse with a single generator}\label{graph:sec:converse}
+
+\begin{proposition}[Uniform reconstruction]\label{graph:prop:reconstruction}
+For fixed $d$ and all sufficiently small $\delta>0$, suppose the
+physical returns $w_n=\mathcal P^n(w)$ exist and stay within
+$\delta$ of $f$ in $C^2(D_d)$ for every $n\ge0$. There is an incoming
+generator whose radii in the successive normalized units satisfy
+$\sup_n |r_n-1|\le C_d\delta$. It is unique among generators
+remaining in a fixed small interval about one at every turn.
+With initial labels $Y_0$ on that generator's core, the resulting
+optical orbit exists for all forward optical time and stays within
+$C_d\delta$ of the whole reference curve in $X^2$.
+\end{proposition}
+
+We prove this without assuming any bound on the cumulative timing
+drift. Proximity to the curve means distance to its nearest point,
+with no prescribed phase.
+
+\subsection{Backward feet and selection of a ray}
+
+Independently launch $(U_0,w_n\circ Y_0)$ on $I_0$ at each turn.
+Denote its chart and wave by $Y^{[n]}(t,x),j^{[n]}(t,x)$,
+its next optical event by $\tau_n$, and the factor after reversal
+by $l_n$. Put $X^{[n]}=Y^{[n]}(\tau_n,\cdot)^{-1}$.
+Corollary~\ref{graph:cor:optical-event} and the slope condition imply
+\begin{equation}\label{graph:eq:slabuniform}
+ |\tau_n-L|+|l_n-1|\le C_d\delta,\qquad
+ \|X^{[n]}-Y_0^{-1}\|_{C^3([0,1+1.2d])}\le C_d\delta .
+\end{equation}
+Indeed the initial error in the label pair is bounded by
+$C_d\delta$ by composition with the fixed $Y_0$. The chart gains
+one derivative. The inverse difference estimate uses the smooth
+reference, and \eqref{graph:eq:room} leaves the stated enlarged interval
+available at the terminal event. Shrink $\delta$ so
+$l_n(1+d)<1+1.2d$. All these choices work for every $n$.
+
+The backward foot in the old unit of the new radius $y$ is
+\begin{equation}\label{graph:eq:feet}
+ B_n(y)=Y_0\big(e^{-\nu\tau_n}X^{[n]}(l_ny)\big),\qquad
+ B_*(y)=Y_0(\rho Y_0^{-1}(y)).
+\end{equation}
+In fact the final label is $X^{[n]}(l_n y)$ and the backward
+dilation goes all the way to $I_0$. Each foot is strictly increasing.
+For a fixed smooth outer function $F$ on a compact interval and
+uniformly bounded $C^3$ inner functions $a_1,a_2$ with values
+there, the difference $F\circ a_1-F\circ a_2$ in $C^3$ is bounded by
+$C\|a_1-a_2\|_{C^3}$. This follows by integrating $F'$ along their
+segment and applying the product rule.
+In the inner composition of \eqref{graph:eq:feet}, split off
+$(X^{[n]}-Y_0^{-1})(l_n\,\cdot)$, costing at most
+$\max(1,l_n^3) C_d\delta$, before shifting $Y_0^{-1}$.
+Thus
+\begin{equation}\label{graph:eq:footestimate}
+ \|B_n-B_*\|_{C^3(D_d)}\le C_d\delta ,
+\end{equation}
+with no derivative of order four on a perturbed chart.
+
+Take a closed interval $I=[1-\sigma,1+\sigma]\subset(0,1+d)$
+so small that $1+\sigma<Y_0(-\Delta)$ and
+$\sup_I B_*'<.4$. This is possible since
+$B_*(1)=1$ and $B_*'(1)=\rho$. Then for small $\delta$,
+$\sup_I B_n'\le\kappa=1/2$ and $|B_n(1)-1|<(1-\kappa)\sigma$.
+Consequently each $B_n$ maps $I$ into itself.
+On the complete space of sequences in $I$ with the sup metric,
+$(r_n)\mapsto(B_n(r_{n+1}))$ is a contraction. Its fixed point
+is unique and satisfies
+\begin{equation}\label{graph:eq:onegen}
+ r_n=B_n(r_{n+1}),\qquad
+ \sup_n |r_n-1|\le(1-\kappa)^{-1}\sup_n|B_n(1)-1|\le C_d\delta .
+\end{equation}
+Thus the incoming ray starting at $r_n$ in step $n$ ends at
+$l_n r_{n+1}$ before normalizing that step. We check below that
+the labels, and not just the ray positions, fit together.
+
+\subsection{Uniform control of the relabellings}
+
+In the chosen generator units represent a radius by $Y_0(x)$
+on $0\le x\le1$. Its backward foot in the preceding reference
+coordinates is
+\begin{equation}\label{graph:eq:Pn}
+ p_n(x)=Y_0^{-1}\big(B_n(r_{n+1}Y_0(x))/r_n\big).
+\end{equation}
+The argument of $B_n$ lies in $D_d$. The quotient inside
+$Y_0^{-1}$ lies in $[0,1]$ by order and \eqref{graph:eq:onegen}.
+Using \eqref{graph:eq:footestimate} first for the difference $B_n-B_*$
+and then the smooth composition estimate for the other factors
+gives
+\[
+ p_n(0)=0,\qquad 0<p_n(1)<1,\qquad
+ \|p_n-\rho\,\mathrm{id}\|_{C^3([0,1])}\le C_d\delta .
+\]
+The comparison function here is exactly $\rho x$ by cancellation
+of $Y_0$ with its inverse.
+
+Define increasing bijections of $[0,1]$ starting with
+$\varphi_0=\mathrm{id}$ by
+\begin{equation}\label{graph:eq:phi}
+ \varphi_{n+1}(x)=\frac{\varphi_n(p_n(x))}{\varphi_n(p_n(1))},
+ \qquad k_n=\varphi_n(p_n(1)),\qquad
+ u_n^*=-\nu^{-1}\log k_n .
+\end{equation}
+These bijections are $C^3$ with positive derivative by induction.
+The denominator in this definition removes exactly the contraction
+of the total label interval. Put
+$u_n=\log(\varphi_n'/\varphi_n'(0))$. Then
+\[
+ u_{n+1}=u_n\circ p_n+\log(p_n'/p_n'(0)).
+\]
+On functions vanishing at zero write
+$|u|_*=\max(\|u'\|_\infty,\|u''\|_\infty)$.
+Choose $\delta$ so $\rho/2\le p_n'\le1/2$ and
+$\|p_n''\|_\infty\le1/8$. Then
+\[
+ \max(\|p_n'\|_\infty,\|p_n'\|_\infty^2+\|p_n''\|_\infty)
+ \le\kappa_1=1/2
+\]
+uniformly by the $C^3$ estimate above.
+By the chain rule the first summand costs $\kappa_1 |u_n|_*$.
+The first two derivatives of the second are $p_n''/p_n'$ and
+$p_n'''/p_n'-(p_n''/p_n')^2$, so it costs at most $C_d\delta$.
+Since $u_0=0$ and $u_n(0)=0$, summing this geometric recursion
+bounds $\sup_n\|u_n\|_{C^2}$ by $C_d\delta/(1-\kappa_1)$.
+Integrating $\varphi_n'=e^{u_n}/\int_0^1e^{u_n}$ and using the
+inverse identity with the identity reference yields
+\begin{equation}\label{graph:eq:boundedchart}
+ \sup_n\big(\|\varphi_n-\mathrm{id}\|_{C^3}
+            +\|\varphi_n^{-1}-\mathrm{id}\|_{C^3}
+            +|u_n^*-L|\big)\le C_d\delta .
+\end{equation}
+For the last term use $k_n=\rho+O_d(\delta)$.
+This conclusion required no prior control of the $\varphi_n$
+other than the finite-step positivity of their derivatives.
+
+\subsection{Exact concatenation and capture}
+
+At the beginning of the $n$th interval prescribe the chart and
+oriented wave on the selected core to be
+\begin{equation}\label{graph:eq:chosen}
+ Y^{\rm sel}_n=Y_0\circ\varphi_n^{-1},\qquad
+ j^{\rm sel}_n=r_n w_n(r_nY^{\rm sel}_n).
+\end{equation}
+To prove that these are successive readings without a label
+reset, apply Lemma~\ref{graph:lem:chart-change} to the fresh step
+$Y^{[n]},j^{[n]}$, with its own time origin zero, using
+\[
+ p(x)=Y_0^{-1}\big(r_nY_0(\varphi_n^{-1}(x))\big).
+\]
+This function is increasing, $p(1)=1$, and $p(0)>-\Delta$ by
+the choice of $I$. At time zero the transformed chart and wave
+are precisely \eqref{graph:eq:chosen}. Moreover, from
+\eqref{graph:eq:feet}--\eqref{graph:eq:phi},
+\begin{equation}\label{graph:eq:footidentity}
+ p\big(k_n\varphi_{n+1}(x)\big)
+   =e^{-\nu\tau_n}X^{[n]}\big(l_n r_{n+1}Y_0(x)\big) .
+\end{equation}
+At $x=1$ this gives $p(k_n)=e^{-\nu\tau_n}$. Thus for
+$0\le u\le u_n^*$ the new clock runs exactly over the old
+step, and $p(e^{-\nu u})>0$. The left label in old coordinates
+is $p(0)e^{\nu t}$, inside the available characteristic domain
+because $p(0)>-\Delta$. The full new core is therefore covered.
+
+At the terminal time divide \eqref{graph:eq:footidentity} by $p(k_n)$.
+The left side becomes the old terminal label corresponding to
+the new label $\varphi_{n+1}(x)$. At $x=0$ the radius in the old
+chart is $l_n r_{n+1}$, which is exactly the terminal scale $r(u_n^*)$
+in Lemma~\ref{graph:lem:chart-change}. For any $x$ the new radius
+is therefore $Y_0(x)$. The new wave after reversal is
+$r_{n+1}w_{n+1}(r_{n+1}Y_0(x))$ at that same label by the
+definition of $w_{n+1}$. This gives both formulas
+\eqref{graph:eq:chosen} for $n+1$, and $U$ is determined by the
+derivative of the chart and its normalization. Restoring the factor
+$(-1)^n$ on each interval consequently gives a single optical
+solution by uniqueness, with no discontinuity in the clock or
+label at a seam.
+
+For completeness the estimates on this solution are uniform in
+\emph{continuous} time. By \eqref{graph:eq:boundedchart} the chart
+\eqref{graph:eq:chosen} differs from $Y_0$ in $C^3$ by at most $C_d\delta$.
+Thus $U$ differs from $U_0$ in $C^2$ by the same order, using the
+positive minimum of $J_0$. Put $H_n=r_nY_n^{\rm sel}$. The wave
+difference is the sum
+\[
+ r_n(w_n-f)\circ H_n+(r_n-1) f\circ H_n
+                + (f\circ H_n-f\circ Y_0).
+\]
+The first term costs $C_d\delta$ by the uniform $C^2$ bounds on
+$H_n$ and its range in $D_d$, the second by \eqref{graph:eq:onegen},
+and the last by smoothness of $f$ and
+$\|H_n-Y_0\|_{C^2}\le C_d\delta$. It follows that the oriented
+initial pair of \emph{every} interval is within $C_d\delta$ of
+$z_0$ in $X^2$. Choose $\delta$ so
+$L/2<u_n^*<L+\epsilon_0$ for all $n$.
+Proposition~\ref{graph:prop:optical-flow} on the core bounds the
+difference of the oriented solution at each time $0\le u\le u_n^*$
+from $z_u$ by $C'_d\delta$ in $X^2$. One and the same finite-time
+Lipschitz bound suffices for all $n$ because the initial estimates
+were obtained anew from the foot recursion. It is never raised
+to the $n$th power. The lower bound $L/2$ on every interval gives
+unbounded forward optical time. The curve is invariant under
+$\mathcal S$, so undoing the orientation leaves the same distance
+bound. This proves Proposition~\ref{graph:prop:reconstruction}.\hfill$\square$
+
+\begin{proof}[Conclusion of Theorem~\ref{graph:thm:graph}]
+By Proposition~\ref{graph:prop:reconstruction} and invariance of the
+reference curve under $\mathcal S$, the signed optical samples at all
+multiples of $L$ are within $C'_d\delta$ of this curve, also in
+$X_w$, regardless of the accumulated values of $u_n^*-L$.
+By \eqref{graph:eq:onegen} and \eqref{graph:eq:room}, shrinking $\delta$ ensures
+$r_0Y_0(-\Delta)<1+d$ and permits the full initial launch.
+The samples start at $R_c\mathcal L(w,r_0)$ by
+$\varphi_0=\mathrm{id}$. For sufficiently small $\delta$,
+Lemma~\ref{graph:lem:capture} implies that this point belongs to
+$\mathcal W_w$. By \eqref{graph:eq:onegen}, $r_0$ lies in the
+uniqueness neighborhood of the section implicit function theorem.
+Consequently $p=p_d(h)$ for $w=f+h+pZ$ near $f$.
+
+Fix the retention radius first to satisfy all the smallness
+requirements of the converse. Then shrink $\mathcal V_d$ so the
+section coordinates are in the launch neighborhood and the graph
+orbits of Proposition~\ref{graph:prop:restarts} satisfy this retention
+radius by \eqref{graph:eq:read}. That estimate, absorbing the fixed
+$\alpha^{-1}$ in the constant and including the initial error,
+gives the claimed convergence. This proves both implications for
+the same two neighborhoods.
+\end{proof}
+
+\clearpage
+\section{Numerical hypotheses and proof structure}\label{graph:sec:ledger}
+The numerical inputs are the reference and anchored data in
+Section~\ref{graph:sec:inputs}, including the true turn. The
+$C^1$ and $C^2$ spectral transfer uses the definition of the
+linear operator. The collar and sequence estimates use finite
+constants and strict inequalities. They give no effective lower
+bound for $\delta_d$. In particular the separate numerical
+one-turn box in Lemma 4.2 of \cite{graph:paper} is not a premise.
+The result gives no comparison between the graph neighborhood
+and the parameter window of Stage 4.
+
+\medskip
+\noindent
+\begin{tabular}{@{}p{.075\linewidth}p{.47\linewidth}p{.38\linewidth}@{}}
+\toprule
+Step & Argument & Location\\
+\midrule
+G1 & Analytic flow on growing intervals &
+Proposition~\ref{graph:prop:optical-flow}\\
+G2 & Physical uniqueness and regularity &
+Prop.~\ref{graph:prop:physical-flow}, Cor.~\ref{graph:cor:optical-event}\\
+G3 & Transfer of the anchored count &
+Propositions~\ref{graph:prop:physical-count} and \ref{graph:prop:split}\\
+G4 & Nested exterior estimates &
+Proposition~\ref{graph:prop:collar}\\
+G5 & Successive normalized returns &
+Lemma~\ref{graph:lem:chart-change} and Proposition~\ref{graph:prop:restarts}\\
+G6 & Uniform charts and converse &
+Proposition~\ref{graph:prop:reconstruction} and Lemma~\ref{graph:lem:capture}\\
+\bottomrule
+\end{tabular}
+
+\paragraph{Rational bounds.}
+The program \artifact{paper/stage3_graph/check_inputs.py}
+checks the common phase, clock and scale intervals, the stated
+jet, multiplier and projection bounds, and the scalar inequalities
+in the collar, restart and sequence estimates using rational
+arithmetic. After dividing the Taylor remainder by $d$ its worst
+case is at $d=10^{-50}$. This calculation compares the stated bounds. It assumes
+the existence of the echo, the validity of the input enclosures
+and the anchored resolvent theorem.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{graph:paper}
+\emph{A spherical threshold for scalar collapse and the final Bondi mass},
+17 December 2026, Theorem 1.1 and Sections 2--4.
+Commit \texttt{4018f4be},
+\artifact{paper/four_stage_review/graph.tex}.
+
+\bibitem{graph:referee}
+\emph{Independent referee report, illustrated four-stage proof},
+17 December 2026, Stage 3 findings F1--F7 and derivations,
+\artifact{review/four-stage-independent-2026-12-17/referees/stage3-retention/}.
+The supporting graph argument is in
+\artifact{review/retention-independent/graph.md}.
+
+\bibitem{graph:jets}
+\emph{Background turns, section and exterior margins},
+\artifact{review/retention-independent/axis.md} and
+\artifact{axis.json}. See also M.~Reiterer and E.~Trubowitz,
+Choptuik's critical spacetime exists, \emph{Communications in
+Mathematical Physics} \textbf{368} (2019), 143--186,
+\href{https://doi.org/10.1007/s00220-019-03413-8}{doi:10.1007/s00220-019-03413-8}.
+Section~\ref{sec:rt} specifies the joint error and the chart.
+
+\bibitem{graph:linear}
+\emph{Independent Stage 2 spectral certificate},
+\artifact{review/spectral-independent/continuum.md} and
+\artifact{certificate.json}. The true-turn trial comparison uses
+\artifact{review/trial-independent/}.
+\end{thebibliography}

@@ -1,0 +1,1145 @@
+\section{Stage 2. The signed linear return}\label{sec:spectrum}
+
+There are two distinct spectral problems. A small residual for a
+proposed vector becomes an eigenvalue enclosure once the dynamics
+transverse to a nearby line have been bounded. This comparison can
+tolerate substantial transverse growth. To classify all unstable
+directions we also count the spectrum outside radius \(0.9\). We give
+both arguments at the actual rising turn. Neither requires a nonlinear
+graph.
+
+\subsection{Linearization and coordinates}
+
+Take variations at fixed \((s,y)\) in \eqref{eq:local-wave}. For a wave
+variation \(v\), put
+\[
+ d=A_1v,\quad l(y)=4\int_0^y u n(u)d(u)\,du,\quad
+ D_g=G\big(l-A_0(Gl)(1)\big),\quad B=A_0D_g .
+\]
+These are the variations of \(n,\log g,G,b\). In particular \(B(1)=0\).
+With \(S=b_y/y\) and \(F=B_y/y\) continued to the axis by
+\(S=2A_2(n^2G)\), \(F=2A_2(2nGd+n^2D_g)\), the linear equation is
+\begin{align}
+ [\partial_s+(y-b)\partial_y]v&=(2b_y-1)v+\mathcal L v,\notag\\
+ \mathcal L v&=w_y B+y(2w-3n)F
+        +y(6n^2G-3S)d+2yn^3D_g .                     \label{eq:spectral-source}
+\end{align}
+The positive sign of \(w_y B\) comes from varying the velocity on
+the left. On the smooth background \(\mathcal L:C^i\to C^{i+1}\)
+is bounded for each integer \(i\ge0\). Indeed \(yd_y=v-2d\) and
+\(yF_y=4nGd+2n^2D_g-3F\) remove the apparently singular derivatives.
+The identities extend by integrating to zero. To justify the variation
+one first estimates the wave difference in \(C^{i+1}\) along perturbed
+characteristics on a compact regular slab. Differentiating the transport
+equation through that order and using the radial averages gives a
+linear Gr\"onwall bound in the initial difference. Returning to the
+background characteristics leaves a product of the velocity difference
+and the derivative of the wave difference, quadratic in \(C^i\).
+The smooth radial maps have the same quadratic remainder. A second
+Gr\"onwall estimate gives the differential into \(C^i\). The linear
+operator extends to the spaces below without postulating a nonlinear
+map differentiable on \(H^1\).
+
+Use \(\mathcal J_t v=J^2v(Y)\) with the background labels alone.
+For \(\mathcal T=\partial_t+\nu x\partial_x\),
+\[
+ \mathcal T Y=c(Y-b),\qquad
+ \mathcal T\log J=c(1-b_y)-\nu .
+\]
+The scalar growth of \(\mathcal J_t v\) is therefore \(c-2\nu\).
+The other term \(N=c\mathcal J_t\mathcal L\mathcal J_t^{-1}\)
+is \(L\)-periodic because reversal changes the sign of the background
+scalar in pairs. After extracting the growth and weighting by
+\(e^{-\lambda t}\), write
+\begin{equation}\label{eq:signed-operator}
+ u'=(\mathscr D+N-\lambda)u,\quad \mathscr D=-\nu x\partial_x,\qquad
+ A=-q_\lambda E_\lambda(L,0),\quad
+ q_\lambda=e^{T-2\nu L+\lambda L}.
+\end{equation}
+Here \(E_\lambda\) is the evolution in this equation. Its weight
+cancels in the endpoint operator \(A\). The single minus sign restores
+the initial orientation. The phase used to start both calculations
+lies in
+\([4.421987477816175938007570,4.421987477816175938007571]\)
+by the phase argument of Section~\ref{sec:rt}.
+
+On the complex space \(H=H^1(0,1)\) take
+\(\|f\|_H^2=|f(0)|^2+\int_0^1|f'|^2\). The orthonormal coordinates
+are the constant and the primitives from zero of
+\(p_j(x)=\sqrt{2j+1}\,P_j(2x-1)\), with \(P_j\) the Legendre
+polynomials. Let \(P\) retain degrees \(0\) through \(80\),
+\(Q=I-P\), and let \(\Pi_i\) denote the three adjacent bands
+\(0\)--\(48\), \(49\)--\(64\), \(65\)--\(80\).
+The dilation \(D_a f=f(a\,\cdot)\), \(0<a\le1\), is contractive on
+\(H\) and each \(C^i\). The bounded perturbation has a Volterra
+series with terms bounded by \((Ct)^j/j!\). At \(\lambda=0\)
+Duhamel's formula then gives
+\[
+ A=W+\mathcal K,\qquad W=-q_0D_\rho,\quad
+ q_0=e^T\rho^2<.676,\qquad \mathcal K:C^i\longrightarrow C^{i+1}.
+\]
+Thus \(\mathcal K\) is compact on each \(C^i\) and on \(H\), using
+\(H\hookrightarrow C^0\) compactly and \(C^1\hookrightarrow H\)
+continuously.
+
+\begin{proposition}\label{prop:spectrum-local}
+With the Stage 1 background and the enclosures proved below, \(A\)
+has a simple real eigenvalue \(\mu\) with
+\[
+ |\mu-m|<3.5145\cdot10^{-14},\qquad m=100.15346556405219474910905.
+\]
+The circle \(|z|=.9\) is in the resolvent set. Its exterior has
+algebraic dimension three on \(H\) and each integer \(C^i,\ i\ge0\).
+On \(H\), for the trial \(D\) specified below, the corresponding
+right and left eigenvectors \(v,\Lambda\) may be chosen so that
+\[
+ \Lambda v=1,\quad \|v-D\|_H<1.800\cdot10^{-17},\quad
+ \|\Lambda\|<57.577,\quad |\Lambda D-1|<1.037\cdot10^{-15}.
+\]
+\end{proposition}
+
+\subsection{A trial at fixed physical duration}\label{sec:trial-turn}
+
+Let \(N_1(y)=2^{-160}\sum_{j=0}^{192}a_j T_j(2y-1)\), with the
+integers in the field \texttt{n\_chebyshev} of the repository file
+\artifact{plan/centre_cone/results/bondi_stage4_refined_mode.json}. Set
+\(W_1=2N_1+yN_1'\), \(D=\mathcal J_0 W_1\).
+Only these coefficients define the trial. Let \(d_0\) be the
+unit vector obtained by normalizing the 81 integers of
+\artifact{trial-independent/anchor.json} in the orthonormal basis
+above, and \(\ell=d_0^*\). Integrating the polynomial enclosures
+against that basis gives
+\[
+ \|D\|_H<1+2.837\cdot10^{-20},\qquad
+ |\ell D-1|<7.978\cdot10^{-30}.
+\]
+Here the calculation uses \(D_x=2JJ_xW_1(Y)-J^3W_1'(Y)\)
+and includes the derivative error in each integral.
+
+\illustrate{trial}{The proposed growing mode.}{%
+The dashed curve is the trial polynomial \(N_1\).
+Differentiating it to obtain \(W_1=2N_1+yN_1'\) (solid)
+changes the shape most sharply near the center. The right panel
+enlarges the inner \(12\%\) of the radius. These are the input
+profiles. The residual and spectral estimates below control the
+error in the growing direction.}
+
+\paragraph{Differentiating the ray transport.}
+In this subsection use \(v_0\) for the launch radius of an incoming
+ray, \(a=e^{-\tau}\) and \(\eta=1-(1-v_0)/a\). Thus the ray
+\(1-a\) reaches the center at \(\tau\). Write \(l=r_{v_0}\),
+\(c_*=l(\tau,0)\), \(k=A_0 l\), \(M=al^2h_r\), \(W_*=M/l\),
+\(n_*=a\psi_r\), where the averages now act on \(\eta\).
+The initial outer radius is one. Differentiating \(r=0\) at the
+center gives \(dU_c/d\tau=2ac_*\) for central proper time \(U_c\).
+Radial integration and the transport of \(h_r\) give
+\begin{align*}
+ r&=a\eta k,\quad n_*=A_1(kW_*)/k^2,\quad
+ g=\exp(2\eta^2 A_1(kln_*^2)),\quad d_*=2\eta A_2(k^2lgn_*^2)/k^2,\\
+ \mathcal B&=\partial_\tau+(\eta-1)\partial_\eta,\qquad
+ \mathcal B\log l=-c_*d_*,\qquad
+ (\mathcal B+1)M=c_*l^2n_*(2\eta kg n_*^2-3d_*).
+\end{align*}
+Indeed \(d_*=a\bar g_r\), and the terms proportional to \(M d_*\)
+cancel in differentiating \(al^2h_r\). The backward foot over length
+\(h_0\) is \(1-(1-\eta)e^{-h_0}\). Composition with this affine map
+is bounded on each \(C^i\). The integral equations are locally
+contractive on short slabs with positive floors on \(l,k\). Their
+differentials with respect to smooth launch data exist by differentiating
+that contraction. Higher radial derivatives obey linear estimates
+once the previous orders are bounded. This argument uses only
+the regular background and a first variation.
+
+Launch \(l=1,\ M=w+\varepsilon W_1\), with
+\(\varepsilon^2=0\) and norm \(|a_0|+2^{-14}|a_1|\) for
+\(a_0+\varepsilon a_1\). Five candidate polynomials on each of 129
+slabs of width \(1/250\) give a dual polynomial. Each raw integer
+coefficient \(b_j\) at amplitude \(j2^{-27}\) contributes through
+\[
+ 2^{-164}b_0+
+ \varepsilon\frac{b_{-2}-8b_{-1}+8b_1-b_2}{12\cdot2^{137}} .
+\]
+This stencil only proposes a tangent. Its accuracy is tested against
+the differentiated equations, including constraint errors, the
+first face, every jump, and the radial derivatives.
+
+On slab \(i\) expand in powers of \(500\tau-2i-1\) and set
+\(2\eta-1=(z+z^{-1})/2\). The absolute coefficient sum of this
+Laurent polynomial bounds the uniform norm on the full slab.
+For integer coefficients at denominator \(U_0=3\cdot2^{222}\),
+let \(A,B\) be the two absolute sums and \(u,v\) the error masses
+in numerator units. Convolution incurs at most \(Av+Bu+uv\) units
+at denominator \(U_0^2\), plus the absolute masses discarded beyond
+time power 36 or radial index 352 and a unit of \(U_0\) per
+rounded slot. Radial differentiation costs \(2D_*^2\) at
+\emph{untruncated} radial degree \(D_*\) by the Chebyshev derivative
+formula. Only exact inputs undergo time differentiation. The decimal
+integer and FLINT convolutions in \artifact{trial-independent/defects.py}
+give identical records. They share this error accounting.
+
+For instance, let \(z,m_e\) be error bounds for \(\log l,M\).
+Using lower case error subscripts for absolute dual errors, positive
+denominator floors \(l_*,k_*\), and proposal values on the right, one
+uses
+\begin{align*}
+ e_l&=\|l\|z/(1-z), & e_k&=A_0 e_l+r_k,\\
+ e_{W_*}&=(m_e+\|W_*\|e_l+r_W)/l_*,
+ &e_{n_*}&=(A_1 e_{kW_*}+r_n/2+\|n_*\|e_{k^2})/k_*^2 .
+\end{align*}
+The residuals \(r_k,r_W,r_n\) bound
+\((\eta k)'-l,\ lW_*-M,\ (2+\eta\partial_\eta)(k^2n_*)-kW_*\).
+The product error is bounded by
+\(\|u\|e_v+e_u(\|v\|+e_v)\). For the lapse put
+\(P_*=kln_*^2\), let \(r_g\) bound \(g'-2\eta P_*g\),
+and let \(r_0\) bound the error at zero. An integrating factor gives
+\[
+ e_g\le
+ \exp(2\eta^2 A_1(\|P_*\|+e_{P_*}))
+ (r_0+\eta r_g+2\eta^2 A_1(\|g\|e_{P_*})).
+\]
+In differentiating the remaining constraint,
+write \(B_*=k^2d_*\) and
+\(r=(2+\eta\partial_\eta)B_*-2\eta k^2lgn_*^2\).
+Then \(B_*(0)=r(0)/2\) and
+\[
+ (B_*-B_*(0))/\eta=2A_2(k^2lgn_*^2)+A_2((r-r(0))/\eta).
+\]
+The residual term costs at most \(\|r'\|_\infty/3\), avoiding a
+singular rounding allowance at the center.
+
+The unscaled tangent defects in \(\mathcal B l+c_*ld_*\) and the
+\(M\) equation are bounded by \(1.960\cdot10^{-27}\) and
+\(7.883\cdot10^{-27}\) in \artifact{trial-independent/defects.md}.
+The propagation
+in \artifact{trial-independent/transport.md} uses 1024 radial cells,
+the union of all backward feet over a slab, and upward arithmetic in
+units \(2^{-212}\). The entry errors plus the slab width times
+the error in the two sources lie strictly inside each proposed pair
+of radii on every cell. First contact is impossible by characteristic
+integration. At a seam one adds the actual jumps, including the
+logarithm and its derivative with the intervening lower density
+bound. At the initial face the program compares to the prescribed
+RT wave and \(W_1\) directly. The launch errors of \(M\) in base and
+tangent are below \(1.168\cdot10^{-35}\) and \(1.111\cdot10^{-28}\).
+The derivative errors are propagated separately using
+\([\partial_\eta,\mathcal B]=\partial_\eta\). Multiplication by
+\(2^{14}\) restores physical tangent units.
+
+\paragraph{Changing back to the physical section.}
+All optical quantities in this paragraph are evaluated on the
+initial turn. A ray ending at \(x\) started at \(Y(\rho x)\).
+At the return,
+\[
+ a=1-Y(\rho),\quad E=e^{-T}/a,\quad k_\rho=J(\rho x),\quad
+ \eta=\frac{Y(\rho x)-Y(\rho)}a,\quad
+ l=\frac{e^{-T}J(x)}{\rho k_\rho}.
+\]
+The enclosed time satisfies \(|500\tau-257|<.430\), inside the
+last slab. The error bounds hold throughout that slab. For
+\(V=\delta l,\ U=\delta M,\ I(\eta)=\int_0^\eta V,\ I_e=I(1)\),
+vary \(E=\int_0^1l,\ X=E^{-1}\int_0^\eta l,\ s=-\log(aE)\).
+This gives \(\delta s=-I_e/E,\ \delta X=(I-XI_e)/E\).
+From the variation of \(EM/l^2\) subtract its derivatives times
+these two displacements. Since the terminal wave is \(-w\), with
+\(X=Y\), the result is
+\begin{align*}
+ -(A-m)D&=\alpha U+\beta V+\sigma I+\chi I_e+mD,\\
+ \alpha&=E(\rho e^T k_\rho)^2,\qquad
+ \beta=2\rho e^T Jk_\rho w,\quad \sigma=J^2w_y/E,\\
+ \chi&=-J^2\{bw_y+b_y(2w-3n)+2Yn^3G\}/E .
+\end{align*}
+In particular \(I_x=V\eta_x\) with
+\(\eta_x=-\rho k_\rho/a\). The coefficient of the undifferentiated
+\(V\) error in the derivative includes \(\beta_x+\sigma\eta_x\).
+The two primitive errors come
+from the \emph{same} function \(e=\delta V\). At \(x=0\) we have
+\(\eta=1\), and the remaining derivative terms are
+\[
+ (\sigma_x+\chi_x)\int_0^\eta e+\chi_x\int_\eta^1 e .
+\]
+Write \(B_0(f,g)=(|f(0)|^2+\|g\|_2^2)^{1/2}\). Cauchy--Schwarz
+in the unit label interval bounds the gain from
+\(\|e\|_\infty\) into \(H\) by
+\begin{align*}
+ G_V={}& B_0(\beta,\beta_x+\sigma\eta_x)\\
+ &+\left(|(\sigma+\chi)(0)|^2+
+  \int_0^1[\eta(\sigma_x+\chi_x)^2+(1-\eta)\chi_x^2]\,dx\right)^{1/2}.
+\end{align*}
+The gains from the other three errors \(U,V_\eta,U_\eta\) are
+\(B_0(\alpha,\alpha_x),\|\beta\eta_x\|_2,\|\alpha\eta_x\|_2\).
+
+\paragraph{Enclosing the chart without ball arithmetic.}
+The calculation in \artifact{trial-reconstruction/proof.md} uses
+degree 1024 shifted Chebyshev polynomials at scale \(2^{-320}\),
+with separate uniform errors through three ordinary derivatives.
+For the two launch rays the interpolation argument below with
+1025 nodes gives successive errors below
+\(4.489\cdot10^{-79},3.138\cdot10^{-73},3.949\cdot10^{-67},
+5.915\cdot10^{-61}\).
+Products use the Leibniz rule on errors and the shifted Markov
+bound \((2d^2)^j\) on discarded mass at pre-cut degree \(d\).
+Each convolution is checked by evaluating the symmetric Laurent
+identity, shifted to nonnegative powers, at an integer base greater
+than twice the product of the two coefficient masses. The proposed
+product must have mass at most that product. Reduction modulo the
+base and division then prove every coefficient. For primitives check
+the exact endpoint and integrate the differentiated residual. For
+a reciprocal candidate \(q\) of \(f\), require \(\|1-fq\|_\infty<1\)
+and use \(1/f=q/(1-(1-fq))\). For the exponential use the initial
+value and the residual of \(u'=f'u\). Differentiating the identities
+bounds errors of the higher derivatives. In particular \(J>.38\)
+on this launch, so the true arguments \(Y,\eta\) are monotone with
+exact endpoint values in \([0,1]\).
+
+For a composition with true argument \(z\in[-1,1]\), check the
+one-step residuals of proposed \(p_j\) for \(T_j(z)\), with \(p_0=1\).
+If the value and derivative residuals at step \(i\) cost \(r_i,r_i'\),
+then
+\[
+ \|T_j(z)-p_j\|_\infty\le B_j=\sum_{i=1}^j(j-i+1)r_i .
+\]
+Indeed the response of the three-term recurrence is the second-kind
+polynomial \(U_{j-i}(z)\), bounded by \(j-i+1\). For derivatives
+replace \(r_i\) by \(r_i'+2\|z'\|_\infty B_{i-1}\). This uses the
+range of the exact argument only. All squares use full product
+degree and the signed moments \(0\) for odd indices, \(1/(1-j^2)\)
+for even indices. Integrating the fixed polynomial and charging its
+remainder gives the normalization above and the nominal residual bound
+\[
+ 6.092284682267244\cdot10^{-16}<\|r_{\rm nom}\|_H
+ <6.092284682267245\cdot10^{-16}.
+\]
+The chart rebuild checks the identities of all 645 input packets,
+using the first and last slabs for the chart. The comparison in
+\artifact{trial-reconstruction/compare.py} checks the launch
+allowances, predecessor identities and units against the separate
+129-slab defect and 1024-cell transport calculation above. Those
+two earlier calculations remain premises. The ceilings are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Error & \(V\) & \(U\) & \(V_\eta\) & \(U_\eta\)\\
+\midrule
+Supremum & \(3.907\cdot10^{-22}\)&\(2.788\cdot10^{-21}\)&
+ \(6.564\cdot10^{-21}\)&\(9.981\cdot10^{-20}\)\\
+Gain to \(H\)&354.247&15.599&14.146&6.741\\
+\bottomrule
+\end{tabular}
+\end{center}
+With these rounded suprema and the full gains in
+\artifact{trial-reconstruction/chart.json}, the triangle inequality gives
+\begin{equation}\label{eq:spec-trial}
+ \|(A-m)D\|_H<6.101761\cdot10^{-16}<\delta,\qquad
+ \delta=6.104\cdot10^{-16}.
+\end{equation}
+We retain \(\delta\) in the spectral calculation. Charging the two
+primitives separately gives gain \(703.565\) for \(V\) and only
+\(6.103125\cdot10^{-16}\) with rounded suprema. The earlier
+\(6.1031240077168128\cdot10^{-16}\) using separate charges requires
+the unrounded transport row, with slack about \(9.58\cdot10^{-33}\).
+The combined estimate avoids relying on that margin.
+
+\subsection{Uniform bounds on the full optical source}\label{sec:spec-source}
+
+Two estimates are needed. For high input we bound \(NQ\) on the
+entire space. For low input we construct a piecewise polynomial
+\(B_f:PH\to PH\) and bound the difference from the true source
+\emph{including the high output}. In the following calculations we use
+the larger Stage 1 allowance \(\epsilon=2^{-277}\).
+
+\paragraph{High inputs.}
+Write \(r_*=1-x,\ E=Y/r_*,\ h=E/J\) with the continuous axis value.
+For \(f\in QH\), \(\|f\|_H=1\), the physical input is
+\(v(Y(x))=f(x)/J(x)^2\). Both endpoints of \(f\) vanish and \(f'\)
+is orthogonal through degree 79. In particular
+\[
+ d(Y(x))=\frac1{(r_*E)^2}\int_0^{r_*}u h(1-u)f(1-u)\,du .
+\]
+For \(h=1\) the integral divided by \(r_*^2\) pairs \(f'\) with
+\(K(t)=\min(1,(1-t)^2/r_*^2)/2\). The norm after removing its low
+moments has the exact square
+\begin{align*}
+ \kappa(r_*)^2&=\tfrac14-r_*/5-\sum_{j=0}^{79}(2j+1)m_j(r_*)^2,\\
+ m_j(r)&=\tfrac12\mathbf1_{\{j=0\}}-
+   \sum_{i=0}^j(-1)^i\binom{j}{i}\binom{j+i}{i}
+               \frac{r^{i+1}}{(i+1)(i+3)} .
+\end{align*}
+This follows by integrating \(K P_j(2t-1)\) on either side of
+\(1-r_*\). The computation clears denominators in the degree-160
+polynomial before converting to Bernstein coefficients on each cell.
+The convex hull of these coefficients bounds the whole cell.
+Integration by parts in the general case bounds \(E^2|d|\) by
+\[
+ h(x)\kappa(r_*)+
+ r_*^{-2}\int_0^{r_*}u^2 |h'(1-u)|\kappa(u)\,du .
+\]
+Also \(\|f/\sqrt{x(1-x)}\|_2\le1/\sqrt{80\cdot81}\). Indeed the
+primitives of the normalized \(p_j,\ j\ge80\), equal
+\(-x(1-x)p_j'/[j(j+1)]\), with squared norms \(1/[j(j+1)]\)
+and mutual orthogonality in the indicated weighted space. Denote
+the weight \(x(1-x)\) by \(W_0\) and \(1/\sqrt{80\cdot81}\) by
+\(\alpha_0\).
+
+These two estimates control the nonlocal \(d\) and the local term
+\(-cJ(6n^2G-3S)f\) in \(\partial_x(Nf)\), respectively.
+For the remaining terms first differentiate \eqref{eq:spectral-source},
+using \(yd_y=v-2d\), \(B_y=yF\) and the identity for \(yF_y\),
+then take magnitudes. The mean subtraction in \(D_g\) is retained.
+For instance, in \(r_*\) coordinates with \(p(r_*)=\int_0^{r_*}JG\),
+\[
+ D_g/G=\int_0^{r_*}p(u)\partial_u l\,du-
+        \int_{r_*}^1(1-p(u))\partial_u l\,du .
+\]
+For a general unit \(L^2(dx)\) input apply Cauchy--Schwarz inside
+the integral for \(d\), giving a bound on \(\sqrt{r_*}|d|\).
+At the first cell use \(\|A_i\|_{2\to2}\le1/(i+1/2)\)
+in physical measure by Minkowski and convert measures with the
+extrema of \(J\). Adding the anchor in quadrature, and using
+\(\|f\|_2\le\sqrt{3/2}\|f\|_H\), gives the
+first two bounds below. We also need the signed high-mode form.
+\begin{equation}\label{eq:spec-high}
+ \begin{aligned}
+ \|NQ\|_{H\to H}&\le Z_N=.077621351149141,\\
+ \|N\|_{H\to H}&\le N_*=153.539094463153085,\\
+ \Re\langle f,Nf\rangle_H&\le s_N=.010267161194276
+ \qquad(f\in QH,\ \|f\|_H=1).
+ \end{aligned}
+\end{equation}
+
+\paragraph{Signed estimate.}
+For the last inequality write \(k=J^2\mathcal L v\) evaluated at
+\(Y\), \(Z=6n^2G-3S,\ m_0=-JZ,\ C=2w-3n\), and
+\(r=(B,F,d,D_g)\). Define
+\begin{align*}
+ R&=3y(w_y-n_y)-2C,\quad
+ p_*=20nn_yG+20yn^4G-4S_y,\qquad P_*=yp_*,\\
+ U&=n^2(10w-16n+4y^2n^3),\\
+ a&=(w_y,yC,yZ,2yn^3),\qquad b_*=(w_{yy},R,P_*,U),\\
+ a_2&=(w_{yyy},4yw_{yy}-4w_y+12n_y,
+          (P_*)_y+4ynGU-2p_*,U_y+2yn^2U).
+\end{align*}
+Differentiating \(\mathcal L v=a\cdot r\) with the four constraint
+identities, including \((D_g)_y=2yn^2D_g+4ynGd\), gives
+\((\mathcal L v)_y=b_*\cdot r+Zv\) and
+\((\mathcal L v)_{yy}=a_2\cdot r+RF_y+(Z_y+p_*)v+Zv_y\).
+Using \(Y_x=-J,\ v=f/J^2\) now yields
+\begin{align*}
+ k_{xx}&=V+((m_0)_x/2-L_*)f+m_0 f_x,\qquad
+ L_*=(5J_x Z-J^2Z_y)/2-J^2p_*,\\
+ V&=[2(J_x^2+JJ_{xx})a-5J^2J_x b_*+J^4a_2]\cdot r+J^4 RF_y .
+\end{align*}
+Both endpoints of \(f\) vanish. Integrating by parts and using
+\(2\Re(\bar f f_x)=(|f|^2)_x\) cancels the \((m_0)_x/2\) term.
+The signed form is bounded above by
+\[
+ c\big(\alpha_0^2\max(0,\sup W_0 L_*)+
+           \alpha_0\|\sqrt{W_0}\,V\|_2\big).
+\]
+At the axis put \(F_1=4A_2(nGd)\). Then
+\(F_y=(4nGd-3F_1)/y+2A_3((n^2 D_g)_y)\). In the first cell
+\(|f(1-r_*)|\le\sqrt{r_*}\) implies
+\(|d|\le a_0\sqrt{r_*}\) with \(a_0=2\sup h/(5\inf E^2)\).
+Inserting this into the integral for \(F_1\) bounds it by
+\(8\sup(E^2J)\sup|nG|a_0\sqrt{r_*}/(7\inf E^3)\). Thus only
+an integrable weighted square is required. Smooth high polynomials
+are dense, so the signed bound extends by the operator norm estimate.
+
+The calculation in \artifact{spectral-reconstruction/high/README.md}
+uses 4096 phase by 2048 radial intervals. It adds first derivatives
+at cell centers times the respective half-widths, with the second
+order Taylor remainder bounded by absolute coefficient sums, then
+uses cumulative interval integrals with positive weights. For a ray
+derivative of order \(j\le4\) divided by \(j!\), charge the dyadic
+modes outside \(m\le97,n\le180\) with \((3m+2n^2)^j/j!\)
+in the coordinate \(\log_2(2/(1+x))\). The derivative preserves
+radial degree and has this bound by the Chebyshev derivative formula.
+The unknown correction for \(j>0\) costs at most
+\[
+ \epsilon\,2^{j-1}(195^j j!+50^j(2j)!)/j!
+\]
+since the RT weights dominate \(\exp(m/65+n/5)\).
+The same grid gives the uniform bounds
+\[
+ c\ge .247098189617238,\qquad J\ge .353818101767945 .
+\]
+The estimate before passing to anchored inputs is
+\(\|N\|_{L^2(dx)\to H}\le125.364145667903645\).
+
+\paragraph{Low inputs and spatial tails.}
+At 1024 equally spaced times starting at the enclosed turn, reconstruct
+each of the 81 columns from the RT dyadics. We describe the radial
+interpolation bound used here and in the trial. On a Bernstein ellipse
+of parameter \(R\) in \(2x-1\) let
+\(a=(R+R^{-1})/2,\ b=(R-R^{-1})/2,\ p=(3-a)/2,\ \delta_R=2(a-1)/p^2\).
+Then \(\Re(1+x)\ge p\), \(|\arg(1+x)|\le b/(2p)\), and for
+\(\xi=(x-1)/(x+1)\) the squared half-sum of distances to the foci is
+\(1+2(|x|-\Re x)/|1+x|^2\le1+\delta_R\).
+Thus the RT coefficients cost factors \(e^{b/(4p\nu)}\) and
+\(\sqrt{1+\delta_R}+\sqrt{\delta_R}\) per time and radial index.
+With \(R=1.3\), sum the weighted finite table to get the field bound
+\(M_*\). For \(h_0\) Lobatto nodes, aliasing and the shifted Markov
+inequality bound interpolation error of derivative order \(j\le3\) by
+\[
+ \frac{4M_*(2h_0^2)^j R^{-h_0}}{1-(1+1/h_0)^{2j}/R}.
+\]
+For the unknown correction take \(R=1.005\), where the factors fit
+the RT weights. Disks of radius \(d_R=(R+R^{-1}-2)/4\) along the
+interval then give the separate allowance \(j!\epsilon/d_R^j\).
+
+The source calculation takes \(h_0=769\). Chebyshev arithmetic for
+\eqref{eq:spectral-source} charges every discarded coefficient with
+its derivative weights, and verifies reciprocals by multiplication
+and exponentials by their differential equations. The final
+polynomial through degree 256 is represented exactly in dimension
+by its anchor and 256 derivative moments. The columns padded with
+zeros incur Hilbert--Schmidt error \(a_0<3.039\cdot10^{-15}\)
+at each time, including all omitted radial modes. For each band,
+bound the norm of the high rows \(C\) by
+\(\operatorname{tr}((C^*C)^{16})^{1/32}\) on integer projections,
+with conversion and column errors added.
+The transform in \artifact{spectral-reconstruction/space/README.md}
+expands \(P_j(\cos\theta)\) at frequencies \(2h-j\) with weights
+\(4^{-j}\binom{2h}h\binom{2j-2h}{j-h}\) from the generating function.
+The signed Chebyshev moments above thus give every entry. Rounding
+and the exact rational distance to the stored binary columns are
+added to the radial error in \(H\). The resulting bound on \(a_0\)
+is \(3.038151\cdot10^{-15}\).
+
+\paragraph{Between time knots.}
+A strip argument is needed only for a finite reference. At real
+time include the true field correction multiplied by
+\(\zeta/\epsilon\) for complex \(|\zeta|\le10^{-4}\), holding
+the enclosed real \(\nu\) fixed. Separately, take zero correction
+and complex time of imaginary part at most \(3/5\).
+For \(z=(1-x)/(1+x)\) let \(q_2=\widehat B_-\) and
+\(q_4=\widehat F_-\) at the ray arguments with radial coordinate
+\(-z\). Use the extension
+\begin{align*}
+ H_*&=1+zq_2/\nu,\quad I(z)=\int_z^1\frac{q_2(v)}{\nu(1+v)}\,dv,\\
+ G&=\frac{\nu}{c}\exp\left(-I(0)+
+   \int_0^z\frac{v q_4(v)^2}{(1+v)\nu^2 H_*(v)}\,dv\right).
+\end{align*}
+On the solution, \(J=e^{-I}H_*\) and the clock identity
+\(c=\nu J(1)\int_0^1Jg\,dx\) give exactly this lapse.
+The auxiliary families require no field equations. The bounds
+\(\Re c>.23956,\ \Re H_*>.47336\) on both families permit holomorphic
+evaluation of the source. To see how these inequalities are certified,
+use \(2048\) cells in \(z\). Sum the radial terms of each time mode
+at each endpoint before taking moduli. Pair opposite time modes at
+cost \(2\cosh(3m/10)\) and keep the signed constant term.
+For points within a cell, interpolate radially with the time argument
+fixed to that point's shifted time. The extra cost is at most the
+second radial derivative bound divided by \(8\cdot2048^2\). The
+weighted coefficient sums and chain rules in
+\artifact{spectral-reconstruction/time/README.md} give the
+common cap \(M_*<1.243\cdot10^{29}\) on the operator \(NP\)
+extended by these formulas. Cauchy in \(\zeta\) and a contour shift
+for the periodic reference give a trigonometric polynomial of
+degree \(k=194\) within
+\[
+ b_0=\frac{M_*\epsilon}{10^{-4}-\epsilon}
+       +\frac{2M_*e^{-3(k+1)/5}}{1-e^{-3/5}}<8.481\cdot10^{-22}.
+\]
+
+For a projected part \(V\) of this polynomial let \(d_j\) bound
+the cyclic differences of order \(j\) of the stored matrices,
+\(e\) their error relative to \(V\), and \(h=L/1024\).
+For \(j=2,6\) one has
+\[
+ h^j\|V^{(j)}\|_\infty\le
+ B_j=\frac{d_j+2^je}{1-(kh)^2(1/4+j/12)/2}.
+\]
+To see this, take a real norming functional at a derivative maximum.
+A central difference at the nearest knot averages that derivative
+over a sum of \(j\) uniform displacements in \([-h/2,h/2]\).
+The squared displacement from the maximum has mean at most
+\(h^2(1/4+j/12)\). The first derivative there vanishes, and
+Bernstein's trigonometric inequality twice bounds the second
+derivative by \(k^2\) times the maximum. The knot errors add
+\(2^j e\). Both denominators are positive.
+
+For low output truncate the sampled matrices towards zero on the
+\(2^{-42}\) lattice, charging the actual Frobenius distance
+\(r_0<1.078343\cdot10^{-11}\). Interpolate six consecutive knots,
+using offsets \(-2,-1,0,1,2,3\), then floor each coefficient on
+each half-step in its own coordinate \(u\in[0,1]\) on this lattice.
+This defines \(B_f\) on 2048 panels. To verify the floor, subtract
+the proposed polynomial from each sample at twice the knot offset
+minus the half-step index. Reconstruct the degree-five difference
+by Newton forward differences at spacing two. All \(80\,621\,568\)
+coefficients of these differences lie in \([0,1)\) in lattice
+units. Nonnegativity bounds the rounding norm by the Frobenius norm
+at \(u=1\), at most \(r_f<5.602397\cdot10^{-11}\) in original units.
+The nodal product is at most \(225/64\). At knot coordinate
+\(x\in[0,1]\), summing the cardinals with signs \(+,-,+,+,-,+\)
+gives \((89-26v^2+v^4)/64\le89/64\), \(v=2x-1\).
+With \(e=a_0+b_0+r_0\), the low-output error is thus
+\[
+ \|PNP-B_fP\|\le b_0+225B_6/(64\cdot6!)+89e/64+r_f
+                 <1.979175\cdot10^{-10}.
+\]
+For high output use the exact projected endpoint values of the
+trigonometric polynomial, enlarging the spatial knot bound by
+\(2b_0+B_2/8\). In estimating \(B_2\) for a band of width \(r\)
+use \(e=a_0+b_0+\sqrt{176r}\,2^{-42}\). Orthogonality combines
+the two parts in quadrature. Uniformly, with both incident
+polynomials admitted at a seam,
+\begin{equation}\label{eq:spec-bands}
+ \|(N-B_f)\Pi_i\|\le\epsilon_i,\qquad
+ (\epsilon_i)_{i=1}^3\le(3.949946\cdot10^{-7},1.316818\cdot10^{-4},.01371533).
+\end{equation}
+Below, \(\epsilon_i\) denote the exact upper endpoints in
+\artifact{spectral-reconstruction/time/certificate.json}.
+All numerical substitutions below use the full endpoints before
+outward rounding for display.
+
+\subsection{Finite evolution and gains}\label{sec:spec-grams}
+
+On \(PH\) write \(\mathscr D_P\) for the dilation generator.
+It is upper triangular with diagonal \(-\nu j\) and entries
+\(-\nu e_i e_j\) for \(i<j\), where \(e_0=0,\ e_j=\sqrt{2j-1}\)
+for \(1\le j\le80\). Indeed dilation preserves degree, and integration
+by parts gives the symmetric sum
+\(-\nu(\operatorname{diag}(0,1,\ldots,1)+ee^*)\).
+Let \(\Phi(t,s)\) be the propagator of
+\(\mathscr D_P+B_f-\lambda\) and \(F=\Phi(L,0)\).
+We need the gains from the two input channels \(I,e\) to each
+observation \(\Pi_i\), in time \(L^2\), with either zero initial
+data or a twisted endpoint \(p(L)=-zp(0)/q_\lambda\).
+
+\paragraph{Enclosing one panel.}
+First take \(\lambda=0\). On a panel \([t_0,t_0+h]\),
+\(h=L/2048\), put \(t=t_0+hu,\ 0\le u\le1\),
+\(H(u)=h(\mathscr D_P+B_f(t))\). Solve from opposite endpoints,
+\[
+ U(u)=\Phi(t_0+hu,t_0),\qquad
+ W(u)=\Phi(t_0+h,t_0+h(1-u))^* .
+\]
+Both start at \(I\). The generators are \(H(u)\) and \(H(1-u)^*\)
+since the earlier variable decreases. In particular \(U(1)=W(1)^*\).
+For \(B_f=\sum B_j u^j\) set
+\[
+ \beta=\max_{j\le5}\left\|
+ \sum_{k\le j}\binom jk B_k/\binom5k\right\|_F<45.796,\quad
+ g=e^{h\beta},
+\]
+using the Frobenius norm of each Bernstein coefficient. Convexity
+and dissipativity bound both propagators by \(g\). For either
+generator \(G\) calculate \(A=\sum_{j=0}^{32}A_j u^j\) by
+\(A_0=I,\ (j+1)A_{j+1}=(GA)_j\) for \(j<32\). Integrating the
+polynomial residual gives the uniform error
+\[
+ d_A=g\sum_{j=32}^{37}\frac{\|(GA)_j\|_F}{j+1}.
+\]
+All 2048 endpoint pairs overlap. The forward and reversed errors
+before export are below \(3.752\cdot10^{-52}\) and
+\(4.410\cdot10^{-52}\), respectively.
+
+For observation \(K=\Pi_i\) with \(Y=U\), and control
+\(K=I,ee^*\) with \(Y=W\), enclose \(h\int_0^1 Y^* K Y\) by
+\[
+ h\sum_{j,k=0}^{32}\frac{A_j^* K A_k}{j+k+1}
+ \quad\text{with entry radii enlarged by}\quad
+ h\|K\|d_A(2g+d_A).
+\]
+These intervals contain the actual positive Grams simultaneously.
+Arbitrary entrywise choices need not be positive.
+
+For the local causal triangle, integrate \(e^{2\beta(t-s)}\)
+over \(0\le s\le t\le h\) to obtain
+\(T_h=h^2(e^r-1-r)/r^2,\ r=2\beta h\), with the limiting value
+at zero. Squared Hilbert--Schmidt costs for rank \(d\) observation
+are at most \(dT_h,6400T_h\) for the two controls. For the second,
+integrate
+\[
+ \partial_s(\Phi\Phi^*)\succeq
+       \nu\Phi ee^*\Phi^*-2\beta\Phi\Phi^*
+\]
+in \(s\), take the observed trace and integrate in \(t\).
+This gives the additional upper bound
+\((hd-\operatorname{tr}O_i+2\beta dT_h)/\nu\) using the
+observation Gram just enclosed. Take the smaller upper endpoint.
+Adjoining consecutive panels with transitions \(F_1,F_2\) gives
+\(O_1+F_1^*O_2F_1\) and \(C_2+F_2 C_1 F_2^*\) for observations
+and controls. The off-diagonal rectangle adds
+\(\operatorname{tr}(C_1O_2)\) to the two triangle costs. Eight
+panels make one block. The resulting 256 blocks, including all
+1536 causal costs, are the input to the gain proof
+(\artifact{spectral-reconstruction/gram/README.md}).
+
+\paragraph{Time boundary conditions.}
+For \(\lambda\ge0\) multiply each block transition by
+\(e^{-\lambda L/256}\). The same upper Grams and triangle costs
+apply, since the added scalar weights have modulus at most one.
+Now let \(O_i,C_i\) be the block Grams for a single observation and
+input pair, referred to block start \(a_i\) and end \(b_i\) respectively.
+For the twisted problem put \(V=q_\lambda(zI+q_\lambda F)^{-1}\).
+The endpoint correction subtracts \(\Phi(t,0)V\) applied to the
+causal endpoint. Apart from direct causal transport on the same block,
+the middle matrix from block \(j\) to block \(i\) is
+\[
+ D_{ij}=\mathbf1_{\{i>j\}}\Phi(a_i,b_j)
+      -\Phi(a_i,0)V\Phi(L,b_j),
+\]
+with the first term defined as zero for \(i\le j\).
+A valid gain is
+\begin{equation}\label{eq:spec-gram}
+ \left(\sum_{i,j}\operatorname{tr}(O_i D_{ij} C_j D_{ij}^*)\right)^{1/2}
+      +\sqrt{h_*},
+\end{equation}
+where \(h_*\) is the largest squared within-block causal cost.
+Indeed the sum majorizes the squared Hilbert--Schmidt norm on
+disjoint rectangles. Each trace is monotone in either positive
+Gram by cyclicity. One must use the same upper Grams \emph{before}
+expanding the square containing the signed correction. The direct
+terms form a direct sum, giving the last summand. The causal
+calculation uses \(V=0\).
+
+We use the reconstructed block enclosures throughout. A comparison with the
+older calculation in \artifact{spectral-reconstruction/transfer.md}
+found 6941 failures of entrywise containment for the trace control.
+There the required statement is semidefinite domination by a
+simultaneous upper matrix, proved separately with a symmetric
+correction. No such substitution is needed here. In particular one
+cannot enlarge the mixed trace by applying matrix order to a signed
+cross term alone.
+
+\paragraph{The numerator on the circle.}
+For the twisted case take \(\lambda=.045,\ z=.9u,\ |u|=1\).
+Write \(A_i=\Phi(a_i,0),\ S_i=\Phi(L,a_i),\ B_j=\Phi(L,b_j)\)
+and \(D^0_{ij}\) for the causal first term of \(D_{ij}\).
+Put
+\begin{align*}
+ P_i&=\sum_{j<i}D^0_{ij} C_j(D^0_{ij})^*,&
+ O&=\sum_i A_i^*O_i A_i,& C&=\sum_j B_j C_j B_j^*,\\
+ H_0&=\sum_i\operatorname{tr}(O_iP_i),&
+ X&=\sum_i S_i P_i O_i A_i .
+\end{align*}
+For \(j<i\), \(B_j=S_iD^0_{ij}\), so expanding the rectangle
+sum in \eqref{eq:spec-gram} gives
+\[
+ R=H_0-2\Re\operatorname{tr}(XV)+\operatorname{tr}(OVCV^*).
+\]
+A binary tree of transition and control pairs with the composition
+above computes all prefix covariances \(P_i\) and a reverse traversal
+gives the \(S_i\). The causal calculation keeps \(H_0\) only, with
+its own damping \(\lambda=.715\).
+
+Let \(k=q_\lambda/.9,\ M=kF,\ p(u)=\det(uI+M)\).
+The enclosed scale and mean clock enter \(M\) itself. For
+\(M_0\) a dyadic center on the \(2^{-160}\) lattice,
+\(\|M-M_0\|_F<7.366\cdot10^{-41}\). Compute
+\(p_0(u)=\det(uI+M_0)=\sum c_j u^j\) by an integer characteristic
+polynomial after clearing the scale. The central adjugate
+\(\sum J_j u^j\) follows by \(J_{80}=I,\ J_{j-1}=c_jI-M_0J_j\)
+in descending order. For \(x=\Re u\), autocorrelation gives
+\(|p_0|^2=\sum d_j T_j(x)\). The check
+\(-d_1>\sum_{j\ge2}j^2\max(0,d_j)\) puts the minimum \(d>0\)
+at one since \(0\le1-T_j(x)\le j^2(1-x)\).
+Put \(R_0=\sum\|J_j\|_F<20277\). Then
+\[
+ \|(uI+M_0)^{-1}(M-M_0)\|\le
+ e=R_0\|M-M_0\|_F/\sqrt d<4.142\cdot10^{-38}.
+\]
+Factoring \(uI+M\) through \(uI+M_0\) proves invertibility and
+bounds the determinant of the second factor within
+\(m_0=81e(1+e)^{80}\) of one by the product over its eigenvalues.
+Thus \(p-p_0\) costs \(m_0\sum|c_j|\), and the adjugate difference
+costs \(R_0(m_0+e)/(1-e)\) by the inverse series. The same bounds
+apply coefficientwise by Cauchy's formula. This avoids propagating
+the full interval widths through the adjugate recurrence.
+
+Write \(p=\sum p_i u^i,\ pV=k\operatorname{adj}(uI+M)=\sum W_j u^j\).
+Real coefficients and the trace identity give
+\begin{align*}
+ D_*&=|p|^2=\sum_{ij}p_ip_j T_{|i-j|}(x),\\
+ Y_*&=D_* R=H_0D_*-2\sum_{ij}p_i\operatorname{tr}(XW_j)T_{|i-j|}(x)
+   +\sum_{ij}\operatorname{tr}(OW_i C W_j^t)T_{|i-j|}(x).
+\end{align*}
+The coefficient enclosures in \artifact{gain-reconstruction/polys.json}
+are in units \(2^{-128}\). They have degree at most 81.
+
+\paragraph{An exact extremum test.}
+Apply the following test to \(D_*(x)-D_*(1)\) and the six
+\(Y_*(1)D_*(x)-D_*(1)Y_*(x)\). All vanish at one. Given
+coefficient centers \(m_j\) and radii \(e_j\) for \(j>0\), a lower
+polynomial for each difference is
+\[
+ \sum_{j>0}m_j(T_j(x)-1)-(1-x)\sum_{j>0}j^2 e_j .
+\]
+Set \(x=(1-t)/(1+t)\), \(t\ge0\), and multiply by \((1+t)^{81}\).
+The contribution of \(T_j\) to coefficient \(k\) is
+\(\sum_l(-1)^l\binom{2j}{2l}\binom{81-j}{k-l}\), by taking
+the real part of \((1+i\sqrt t)^{2j}\). The integer test in
+\artifact{whole-reconstruction-audit/linear.md} gives all
+\(7\cdot81=567\) nonconstant lower coefficients divided by
+\(\binom{81}k\) greater than \(7.45\cdot10^{-5}\). The leading
+coefficient includes \(x=-1\) by continuity. Consequently
+\(\min D_*=D_*(1)>1300.434826963502\) and all six scalar upper
+ratios attain their maxima at \(u=1\). This conclusion concerns
+the comparison bounds. It does not locate the maximum of the true
+operator norm. With the direct terms restored,
+\artifact{gain-reconstruction/gains.json} gives
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Twisted, \(\lambda=.045\)}
+&\multicolumn{2}{c}{Causal, \(\lambda=.715\)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Observed degrees & Bulk & Trace & Bulk & Trace\\
+\midrule
+0--48  &3891.287590&20.615594&141.044061&10.324958\\
+49--64 &12.585080&18.975953&6.890782&10.494713\\
+65--80 &7.521995&22.140647&5.437743&16.546226\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The exterior count and the forced resolvent}\label{sec:spec-count}
+
+\paragraph{Finite count.}
+Here is a count from the same coefficient enclosures. Passing to
+the coefficient midpoint \(p_c\) costs less than one on the circle
+by the sum of radii, so the determinant lower bound gives a
+zero-free homotopy. For
+\(f(s)=(1-s)^{81}p_c((1+s)/(1-s))\) the exterior becomes the
+right half-plane. There is no root at \(s=1\) by the leading
+coefficient of \(p_c\), and \(p_c(-1)\ne0\) gives degree 81.
+Write \(f(iw)=A_0(w)+i B_0(w)\). The integer signed remainder
+sequence starting with \(B_0,A_0\), taking negative remainders up
+to positive factors, has length 82 and ends in a nonzero constant.
+The variations at \(-\infty,+\infty\) are \(78,3\)
+(\artifact{whole-reconstruction-audit/linear.md}).
+Interior sequence zeros preserve variations by opposite neighboring
+signs. At zeros of \(B_0\) the variation drops by one for a jump
+of \(A_0/B_0\) from negative to positive infinity, increases for
+the reverse jump, and is unchanged without a sign change.
+Since \(A_0/B_0\to0\) at both ends, lifting
+\(\pi/2-\arctan(A_0/B_0)\) gives argument change \(75\pi\)
+upward. The positive right half-plane contour traverses that axis
+downward and gains \(81\pi\) on the large semicircle in the limit.
+Thus there are three exterior zeros, with multiplicity. This also
+follows by rational polygon winding in
+\artifact{gain-reconstruction/count/README.md}.
+
+As an additional small-polynomial check, the sum of absolute
+coefficient differences between \(p(u)\) and
+\(u^{74}p_7(u)/1024\) is below .001347, where
+\begin{align*}
+ p_7(u)={}&-1-147u-8094u^2-118522u^3\\
+          &-250387u^4+457241u^5-118041u^6+1024u^7 .
+\end{align*}
+This comparison is checked in
+\artifact{gain-reconstruction/targets.json}.
+The signs of \(p_7\) change on each of
+\[
+ (-1/4,-1/5),\quad(-1/16,-1/20),\quad(10/9,2),\quad
+ (3,4),\quad(111,112).
+\]
+In \(p_7(-1/80+w/64)\) the quadratic coefficient has absolute
+value above .95 and all others sum in absolute value to less than
+.649. Rouch\'e gives two roots in this disk, disjoint from the
+five intervals. All seven roots have now been counted. On the unit
+circle the monic model has modulus at least
+\((3/4)(15/16)(311/320)^2(1/9)\cdot2\cdot110>16.23\).
+Another application of Rouch\'e transfers the count to \(p\).
+
+\paragraph{Passing to the continuum.}
+Replace \(N\) by \(B_fP+\sigma(N-B_fP)\), \(0\le\sigma\le1\).
+Allow a time-dependent bulk force \(f\), and put
+\(p=Pu,\ h=Qu,\ g=\sigma(N-B_f)p,\ k=g+f\).
+Write unadorned path norms in time \(L^2\). Then
+\begin{align}
+ p'&=(\mathscr D_P+B_f-\lambda)p+Pk+\sigma PNh-\sqrt\nu\,e\tau_h,
+                                                        \notag\\
+ \tfrac12(\|h\|_H^2)'&=-(\lambda+\nu/2)\|h\|_H^2-|\tau_h|^2/2
+       +\Re\langle h,\sigma Nh+Qk\rangle_H,\qquad
+ \tau_h=\sqrt\nu\,h_x(t,1).                         \label{eq:spec-energy}
+\end{align}
+For smooth data integrate \(-\nu(xh_x)_x\) against each low
+derivative polynomial. Only the endpoint term survives by orthogonality.
+Subtracting low energy from full energy cancels the mixed trace term.
+For rough data the derivative coordinate
+\(\sqrt{\nu x}\,u_x(x)\), \(x=e^{-\nu r}\), is an isometry of the
+derivative part into \(L^2(0,\infty)\). Dilation becomes translation
+by \(t\) with factor \(e^{-\nu t/2}\). Its exit trace in time
+\(L^2\) costs at most the initial norm plus the \(L^1_tH\) norm
+of any forcing, by Minkowski. Smooth approximation followed by
+subtraction of the low trace thus justifies the integrated identities.
+There is no point evaluation of the derivative of an arbitrary
+element of \(H\).
+
+\paragraph{Signed feedback for the two weight choices.}
+Set \(X=\|h\|,\ Y=\|\tau_h\|,\ B=\|\sigma PNh\|\),
+\(c_0=\lambda+\nu/2,\ a=c_0-s_N\). When \(X>0\), put
+\[
+ n=X^{-2}\Re\int_0^L\langle h,\sigma Nh\rangle_H\,dt.
+\]
+By \eqref{eq:spec-high}, \(-Z_N\le n\le s_N\).
+Since \(h\in QH\), Cauchy--Schwarz gives
+\(\|\sigma QNh\|\ge |n|X\), whence \(B^2\le(Z_N^2-n^2)X^2\).
+For \(\lambda=.045,\ |z|=r=.9>q_\lambda\) impose
+\(u(L)=-zu(0)/q_\lambda\). The high endpoint energy change is
+nonnegative. Thus \eqref{eq:spec-energy} gives
+\[
+ 2(c_0-n)X^2+Y^2\le2X\|Qk\|.
+\]
+This also holds with zero initial high input. For unit initial
+high input and \(Qk=0\) replace the right side by one. At \(X=0\)
+the integrated energy gives the corresponding bounds directly.
+
+For either damping define
+\begin{align*}
+ t_*&=c_0-\sqrt{c_0^2-Z_N^2},&
+ n_*&=\min(s_N,Z_N^2/c_0),&
+ R_1&=\frac{\sqrt{Z_N^2-n_*^2}}{c_0-n_*}.
+\end{align*}
+Then \((Z_N^2-n^2)/(2(c_0-n))\le t_*\) by the square
+\((n-t_*)^2\ge0\), and
+\(\sqrt{Z_N^2-n^2}/(c_0-n)\le R_1\) by differentiation.
+For nonnegative bulk and trace gains \(b,d\) put
+\begin{align*}
+ H_*(b,d)&=\sqrt{b^2 t_*+\nu d^2},\\
+ C_*(b,d)&=\sqrt{b^2+\big(m_1+\sqrt{m_1^2+\nu d^2/(2a)}\big)^2},
+ \qquad m_1=bR_1/2.
+\end{align*}
+On the homogeneous unit ellipse, \(bB+d\sqrt\nu Y\le H_*(b,d)\).
+For the forced ellipse complete the square about
+\(X=\|Qk\|/(2(c_0-n))\). Maximizing the linear functional on
+the centered ellipse and adding the shift gives
+\((m_1+\sqrt{m_1^2+\nu d^2/(2a)})\|Qk\|\).
+Add \(b\|Pk\|\) by orthogonality to get a cost at most
+\(C_*(b,d)\|k\|\).
+
+Specifically, sum the twisted gain columns with weights
+\(\epsilon_i\). This gives \(b<.106361,\ d<.306174\),
+\(a>.118886\) and
+\[
+ \|g\|\le\sum_i\epsilon_i\|\Pi_i p\|
+ \le b(\|Pk\|+B)+d\sqrt\nu Y\le c_*\|k\|,\qquad
+ c_*=C_*(b,d)<.312931 .
+\]
+The signed calculation in
+\artifact{gain-reconstruction/closure/certify.py} uses the lower
+speed for damping and the upper speed for trace charges. As a check,
+dropping the signed estimate and using
+\(\Re\langle h,\sigma Nh\rangle_H\le
+Z_N\|h\|_H^2-\|\sigma PNh\|_H^2/(2Z_N)\) by a squared difference
+also gives feedback below \(.415832\).
+For zero force \(k=g\), so \(k=g=0\), then \(h=0\) by energy
+and \(p=0\) by finite invertibility.
+
+The compact remainder persists because all low moments extend to
+\(C^0\) by integration by parts. The compact alternative, with
+\(\|W\|<r\), turns this injectivity into invertibility on the circle.
+The exterior Riesz projection is compact by subtracting the free
+resolvent on the contour. Its finite rank is constant by norm
+continuity in \(\sigma\) from the Volterra series. At \(\sigma=0\)
+the low space is invariant and the quotient is a compression of
+\(W\), hence the rank is \(81-78=3\).
+For \(|z|>q_0\), the identity \((A-z)u=v\) gives
+\(u=(z-W)^{-1}(\mathcal K u-v)\). The free Neumann inverse preserves
+each \(C^i\). Starting with \(v=0\), induction along a Jordan chain
+and in \(i\) gives smoothness. The compact alternative on each
+space now identifies the exterior generalized eigenspaces and
+uniqueness gives compatible resolvents.
+
+\paragraph{Quantitative bound for the parameter window.}
+At \(\sigma=1\) let \(\beta,\eta\) be the Euclidean norms of the two
+twisted gain columns. Orthogonality of the observed bands and the
+triangle inequality in their three coordinates give
+\(\|p\|\le\beta(\|Pk\|+B)+\eta\sqrt\nu Y\).
+Since \(X\le\|k\|/a\), \(\|k\|\le\|f\|/(1-c_*)\), integrating
+the full energy yields
+\begin{align*}
+ \|u\|&\le U\|f\|,\qquad
+ U=\frac{\sqrt{a^{-2}+C_*(\beta,\eta)^2}}{1-c_*}<6746.507,\\
+ \|u(0)\|_H&\le I_*\|f\|,\qquad
+ I_*=\sqrt{\frac{2(N_*U^2+U)}{(r/q_\lambda)^2-1}}<1290448 .
+\end{align*}
+For \(v=(zI-A)^{-1}x_0\), subtract
+\(\chi(t) E_\lambda(t,0)x_0/z\) from \(E_\lambda(t,0)v\), with
+\[
+ \chi(t)=\frac{e^{-2N_* t}-e^{-2N_* L}}{1-e^{-2N_* L}}.
+\]
+The initial value becomes \(Av/z\), giving the twisted endpoint.
+By the cocycle identity and Duhamel the force is
+\(-\chi'(t)E_\lambda(t,0)x_0/z\), for arbitrary \(x_0\in H\).
+Since \(\|E_\lambda(t,0)\|\le e^{N_*t}\), its squared time norm
+per unit input is bounded by
+\[
+ \frac1{r^2}\int_0^L|\chi'|^2e^{2N_*t}\,dt
+ =\frac{2N_*}{r^2(1-e^{-2N_* L})}\le\frac{2N_*+1/L}{r^2}.
+\]
+Using the full endpoints, the resolvent bound is
+\[
+ \|(zI-A)^{-1}\|\le (I_*\sqrt{2N_*+1/L}+1)/r<25\,132\,456 .
+\]
+Contour integration gives
+\(\|A^j P_{\rm in}\|\le22\,619\,211(.9)^j\) on \(H\), where
+\(P_{\rm in}\) is the interior Riesz projection. This permits the
+larger \(136\cdot10^6\) prefactor used in the window estimates.
+
+\subsection{The growing line and its normalization}\label{sec:spec-line}
+
+\paragraph{Forward gains.}
+Take \(\sigma=1,\ \lambda=.715,\ f=0\), so \(a>.788886\).
+Since dilation preserves \(PH\), the compressed high equation with
+prescribed \(Qg\) closes on \(QH\). The compressed free semigroup
+is the compression of dilation by this same invariance. Alternatively
+lift the high equation to a full one with forcing \(NQu+Qg\), so
+the trace argument above applies separately to the homogeneous
+and zero-initial responses. Use \(H_*\) for the former and \(C_*\)
+for the latter with this new damping.
+Let \(b,d\) be the sums of the causal gains weighted by \(\epsilon_i\).
+Then \(C_*(b,d)<.108837\). If \(o_i\) are the homogeneous observation
+gains and \(p_0,h_0\) the initial low and high norms, it follows that
+\[
+ \|g\|\le g_*=
+ \frac{p_0\sum_i\epsilon_i o_i+h_0 H_*(b,d)}{1-C_*(b,d)} .
+\]
+For \(M=I\) or \(I-d_0\ell\) on the low space, let \(b_M,d_M\)
+be the endpoint control gains with this projection. They come
+from the square roots of the norms of the corresponding control
+Grams after congruence by \(M^*\). The observation gains use
+the analogous observation Grams. For the nine symmetric positive matrices
+\(O_i^{\rm full},(MF)(MF)^*,MC_I M^*,MC_e M^*\) (three bands and
+two choices of \(M\) for the last three), enclose the matrix after
+scaling by \(2^{112}\) in a symmetric integer center \(U\) with
+entry radii \(E\). The quadratic inequality
+\(2|x_ix_j|\le |x_i|^2+|x_j|^2\) gives the upper matrix
+\(U+\operatorname{diag}(E\mathbf1)\). Verify positivity of every
+coefficient of its integer characteristic polynomial translated
+by \(t\), excluding eigenvalues at or above \(t\). Thus the required
+gain is bounded by \(\sqrt{t/2^{112}}\). The witnesses in
+\artifact{gain-reconstruction/reduction.json} give
+\[
+ (o_i)\le(146.903184,.792795,.783128),\qquad
+ \begin{array}{c|rrr}
+ M&\|MF\|&b_M&d_M\\ \hline
+ I&31.690313&45.358133&2.437216\\
+ I-d_0\ell&.532736&8.820753&2.437216
+ \end{array}
+\]
+With \(F=\Phi(L,0)\), the projected low and full high endpoints
+are bounded respectively by
+\begin{align*}
+ L_M&=p_0\|MF\|+h_0 H_*(b_M,d_M)+g_* C_*(b_M,d_M),\\
+ h_e&=e^{-a L}h_0+g_*/\sqrt{2a}.
+\end{align*}
+The latter bound follows by integrating the damped norm inequality
+and applying Cauchy--Schwarz to the exponential convolution.
+
+For any \(u\) with \(\ell u=1,\ \|u-d_0\|_H\le\Delta=4\cdot10^{-6}\),
+put \(\mathcal P_u=I-u\ell\), \(R_*=\sqrt{L_I^2+h_e^2}\).
+The full norm of \(A\) and the low and high norms of \(\mathcal P_u A\)
+on this input are bounded by
+\[
+ q_\lambda R_*,\qquad q_\lambda(L_{I-d_0\ell}+\Delta R_*),
+ \qquad q_\lambda(h_e+\Delta R_*).
+\]
+Applying these to the two unit input components gives the row
+\(R\) and matrix \(M\) below. We display rounded ceilings. The
+comparisons use the rational gains and source bounds, with outward endpoints
+recorded in \artifact{gain-reconstruction/closure/certificate.json}.
+\[
+ R\le(1946.236347,468.339564),\quad
+ M\le\begin{pmatrix}38.746907&125.310294\\ .595639&5.482963\end{pmatrix}.
+\]
+In particular \(\|A\|<2001.794\). On \(\ker\ell\) set
+\(B_u=\mathcal P_u A|_{\ker\ell}\). By componentwise iteration
+and \(M(55,1)^t<41.25(55,1)^t\),
+\[
+ \|B_u^j\|\le\sqrt{55^2+1}\,(41.25)^j .
+\]
+For \(|z|\ge100\) the componentwise Neumann series bounds
+\((z-B_u)^{-1}\) and its composition on the left with \(\ell A\)
+by
+\[
+ K_*=\|(100I-M)^{-1}\|_F<.029483,\qquad
+ J_*=\|R(100I-M)^{-1}\|_2<57.568278 ,
+\]
+respectively. The rate \(41.25\) controls relative growth. Absolute
+decay after removing the three exterior lines follows separately
+from the contour estimate.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:spectrum-local}]
+Set \(c_D=\ell D,\ r_D=(A-m)D,\ e_*=10^{-18}\) and
+\(U_*=(1+e_*)/(1-e_*)\). From the normalization inequalities,
+\(u_0=D/c_D\) satisfies
+\(\|u_0-d_0\|\le2\sqrt{e_*}/(1-e_*)\) by orthogonality.
+For \(u=d_0+w,\ w\perp d_0\), the projection \(\mathcal P_u\)
+has row \((-w,I)\) into \(\ker\ell\), so
+\(\|\mathcal P_u\|=\|u\|\). In particular
+\(\|\mathcal P_{u_0}\|\le U_*\).
+For \(z\in[100,101]\) define
+\[
+ w_z=(z-B_{u_0})^{-1}\mathcal P_{u_0}r_D,\qquad
+ \Psi(z)=m+\frac{\ell r_D+\ell A w_z}{c_D}.
+\]
+For any functional \(j\) on \(\ker\ell\) with norm at most \(J_*\)
+and \(u=d_0+w,\ \ell w=0\), the functional \(\ell+j\mathcal P_u\)
+has orthogonal row \((1-jw,j)\). Its norm is at most
+\(L_*(\|w\|)=\sqrt{(1+J_*\|w\|)^2+J_*^2}\).
+Apply this with \(j=\ell A(z-B_{u_0})^{-1}\) and
+\(\theta_0=2\sqrt{e_*}/(1-e_*)\). The trial estimate
+\eqref{eq:spec-trial} then gives
+\begin{align*}
+ |\Psi(z)-m|&\le L_*(\theta_0)\delta/(1-e_*)<3.5145\cdot10^{-14},\\
+ \|w_z\|&\le W_*=K_*U_*\delta<1.800\cdot10^{-17}.
+\end{align*}
+The continuous real map \(\Psi\) sends the interval into its
+interior and has a fixed point \(\mu\). Applying \(\mathcal P_{u_0}\)
+and \(\ell\) verifies \(Av=\mu v\) for \(v=D+w_\mu\).
+Using the full recorded constants gives
+\begin{equation}\label{eq:spec-mu}
+ \begin{aligned}
+ 100.15346556405215960413113262973839 &\le\mu,\\
+ \mu&\le100.15346556405222989408696737026161 .
+ \end{aligned}
+\end{equation}
+These endpoints use the full gains and \(\delta\), with the
+signed calculation's outward rounding. Now \(u=v/c_D\) is
+admissible since its tilt is at most
+\(\theta=\theta_0+W_* /(1-e_*)<\Delta\).
+In the splitting \(\mathbb C u\oplus\ker\ell\) the operator is
+triangular with diagonal blocks \(\mu,B_u\). This proves simplicity.
+The left functional
+\[
+ \Lambda=(\ell+\ell A(\mu-B_u)^{-1}\mathcal P_u)/c_D
+\]
+satisfies \(\Lambda v=1,\ \Lambda A=\mu\Lambda\).
+Use the same orthogonal row estimate to obtain
+\begin{align*}
+ \|\Lambda\|&\le L_*(\theta)/(1-e_*)<57.577,\\
+ |\Lambda D-1|&\le\|\Lambda\|\|w_\mu\|<1.037\cdot10^{-15}.
+\end{align*}
+Finally \(\mathcal P_u A=B_u\mathcal P_u\) gives
+\(
+ A^j-\mu^j v\Lambda=(I-v\Lambda)B_u^j\mathcal P_u
+\).
+To sharpen the comparison write \(M=\left(\begin{smallmatrix}a&b\\
+c&d\end{smallmatrix}\right)\). The rational majorant is positive
+entrywise with \(ad\ge bc\). Its eigenvalues are
+\(0\le r_-<r_+=(a+d+\sqrt{D_*})/2<40.857\) where
+\(D_*=(a-d)^2+4bc\). The spectral projection
+\(P_+=(M-r_- I)/\sqrt{D_*}\) has rank one and
+\(\|P_+\|^2=\|P_+\|_F^2=1+(b-c)^2/D_*\).
+Thus \(\|B_u^j\|\le\|M^j\|\le\|P_+\|r_+^j\) since
+\(M^j/r_+^j\) is a convex combination of \(P_+\) and \(I\).
+Also \(\|I-v\Lambda\|=\|v\|\|\Lambda\|\) by the same orthogonal
+splitting used for \(\mathcal P_u\). Use
+\(\|v\|\le1+e_*+W_*\) and
+\(\|\mathcal P_u\|\le U_*+W_* /(1-e_*)\) to get
+\begin{equation}\label{eq:spec-powers}
+ \|A^j-\mu^j v\Lambda\|\le200.033(40.857)^j,\qquad
+ \|A^j\|\le257.610\mu^j\qquad(j\ge0).
+\end{equation}
+These inequalities also imply the weaker power bounds used later.
+Stage~3 identifies the other two exterior directions by exact
+coordinate changes. The trial overlap just proved survives removing
+these directions since a left eigenfunctional vanishes on
+eigenvectors of other multipliers. Lemma~\ref{lem:exponent} uses
+\eqref{eq:spec-mu} with the physical half-period, retaining both
+endpoints until the final rational comparison.
+\end{proof}

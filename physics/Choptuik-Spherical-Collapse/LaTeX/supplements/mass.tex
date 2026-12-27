@@ -1,0 +1,2532 @@
+% Collected by assemble.py from paper/stage4_mass/.
+\noindent
+A single incoming light ray links two parts of this proof. The first
+sphere on that ray with zero outward expansion gives a lower bound
+for the mass on every escaping cut. The same lower bound controls the
+late-time flux estimate on a much larger cylinder. To turn the cylinder bound
+into an upper bound for the final mass, we prove that the mass outside
+each sufficiently large fixed radius tends to zero. This last step
+requires control all the way to future null infinity.
+
+\section{Statement and dependencies}\label{mass:sec:scope}
+
+\begin{theorem}[Positive branch]\label{mass:thm:mass}
+For the family and the inputs specified here, fix
+\(0<p\le3.11\cdot10^{-90}\). In its characteristic future there is
+a strictly future trapped sphere. The chosen asymptotic end has
+a smooth future null boundary on each compact interval of escaping
+cuts, with infinite future Bondi time and infinite affine length
+of its generators in the round unit-sphere gauge. The normalized
+transverse affine lengths diverge as well. Relative to this end the
+black-hole region is nonempty. The final Bondi mass satisfies
+\[
+ \boxed{\quad .02550\,p^\gamma<M_f/R_0<534000\,p^\gamma,\qquad
+               \gamma=T/\log\mu .\quad}
+\]
+For each fixed member the Hawking mass converges to \(M_f\)
+uniformly over \(r\ge r_*>2M_f\) as Bondi time tends to infinity.
+The mass gap is zero and the logarithmic mass exponent is \(\gamma\).
+\end{theorem}
+
+\noindent
+The bounds strengthen \(.02510\) and \(542130\) in Theorem 1.1 of
+\cite{mass:paper}. For the lower bound we use a better rational minorant
+of the same exponent. For the upper bound we retain more of the
+same certified marginal radius in the flux inequality. The original
+constants are verified separately in Section~\ref{mass:sec:arithmetic}.
+The conclusions in the maximal globally hyperbolic development
+also require the identification of the characteristic region and
+its end with the Cauchy future in Supplement~\ref{supp:cauchy}.
+
+\paragraph{Continuation and mass limits.}
+Section~\ref{mass:sec:escape} combines the trapping estimate of
+Section~\ref{mass:sec:trap} with the exterior construction of
+Section~\ref{mass:sec:exterior} before any late-time estimates.
+Sections \ref{mass:sec:barriers} and \ref{mass:sec:cyl} close a single continuity
+argument on arbitrary finite intervals. Section~\ref{mass:sec:infty}
+then proves the limiting statements. All numerical tests are
+described in Section~\ref{mass:sec:arithmetic}.
+
+\subsection{The common family and three changes of scale}
+
+Work in spherical symmetry with
+\(\psi=\phi/\sqrt2,\ \operatorname{Ric}=4\,d\psi\otimes d\psi\),
+\(\Box\psi=0\). In half central proper time \(u\) and radius \(r\),
+use the regular metric
+\(-4gb\,du^2-4g\,du\,dr+r^2d\omega^2\),
+with \(g=b=1\) at the center. Define
+\[
+ h=(r\psi)_r,\quad q=h-\psi,\quad Q=rh_r,\quad
+ d=b/g=1-2m/r,\quad k=1/d-1 .
+\]
+Here \(m\) is the Hawking mass. On regular outgoing cones
+\((\log g)_r=2q^2/r,\ (rb)_r=g,\ (\partial_u-b\partial_r)h=b_r q\).
+These follow from the radial constraints and wave equation, or
+from the null equations in Section~\ref{mass:sec:escape} using \(r\)
+as radial coordinate where its outgoing derivative is positive.
+
+On the initial cone use the initial radius \(R_0\) of the chosen
+incoming ray as unit and denote the dimensionless radius by \(r\).
+Let \(f\) be the rising Reiterer--Trubowitz (RT) wave and \(Z_{\rm in}\)
+the prescribed section projection of the degree-192 trial wave
+of \cite{mass:paper}. Write \(e_0(s)=e^{-1/s}\) for \(s>0\), zero otherwise,
+\(\theta(s)=e_0(1-s)/(e_0(s)+e_0(1-s))\),
+\(c=10^{-50}\), \(\chi=\theta((r-1-c)/c)\). The data are
+\[
+ \begin{aligned}
+ w_p&=\chi(f+pZ_{\rm in})+(1-\chi)f(1)r^{-7/2}\theta(\log r-4),\\
+ h_p(r)&=-\int_r^\infty w_p(\rho)\,d\rho,\qquad
+ \psi_p(r)=\int_0^1 h_p(sr)\,ds .
+ \end{aligned}
+\]
+Only terms with nonzero cutoff are evaluated. In particular \(h_p\)
+has compact support. The inner and outer estimates use these same data.
+
+Write \(R_b\) for the radius of the distinguished ray,
+\(s=\log(R_0/R_b)\), \(R_j=R_0e^{-jT}\). For the signed growing
+multiplier \(\mu\) and the initial overlap \(\eta\) of \cite{mass:transfer},
+put \(\epsilon=.0000151,\ t_j=\eta p\mu^j\).
+Let \(n\) be the first \(j\ge0\) with \(t_j\ge22\epsilon=.0003322\).
+The positive window gives \(n\ge44\). Since \(t_{n-1}<22\epsilon\),
+\[
+ x=\frac{t_{n-1}}{\epsilon}\in[7/32,22],\qquad
+ \frac{R_n}{R_0}=\left(\frac{\eta p}{\mu\epsilon x}\right)^\gamma .
+\]
+Indeed \(x\ge22/\mu>7/32\), and
+\(\mu^n=\mu\epsilon x/(\eta p)\). This \(x\) is a phase coordinate
+only in Section~\ref{mass:sec:trap}. Later \(x\) denotes scaled radius.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.25\linewidth}p{.27\linewidth}p{.395\linewidth}@{}}
+\toprule
+Cut on the ray & Unit of length & Use in the proof \\
+\midrule
+\(s=iT,\ i=n-4\)& \(R=3000R_i\) & Launch the exterior estimates.
+The cylinder has radius \(R\).\\[3pt]
+\(s=nT\)& \(R_n=e^{-4T}R_i\)& Start the positive finite-amplitude transport.\\[3pt]
+Terminal face & \(R_b=R_n E e^{-\tau}\) & Restart with a regular center and a null annulus.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Numerical hypotheses and scope of the checks}
+
+\begin{enumerate}
+\item We use the exact RT background and clock identity, the
+growing multiplier and overlap intervals, the smooth collar bounds,
+and the strip, grid and padded face enclosures of
+\artifact{review/escape-independent/boundary/edge.json}.
+The precise bounds appear in Sections \ref{mass:sec:exterior}
+and \ref{mass:sec:arithmetic}. The arithmetic tests do not prove the
+underlying spectral or background theorems.
+\item We use Theorem 1.1 and the compact continuation and uniqueness
+argument of \cite{mass:transfer}, with their stated hypotheses.
+We need the continuous edge estimates through \(s=(n-4)T\)
+(the offset 4 in that theorem), the signed entry at \(n\), and
+the transport bounds through every positive terminal face.
+The weights and launch budgets enter as tested inequalities.
+There is no use of a nonlinear invariant graph or the negative
+dispersion argument.
+\item We require the interval inclusions for the actual terminal
+interpolants, center and annulus specified in Section~\ref{mass:sec:trap}.
+The estimates assume the validity of the crossing solver's
+interval arithmetic throughout the interior. The checks here verify the covering, endpoint signs,
+paired products and changes of scale from the reported enclosures.
+We reconstruct the density integrals directly on all 994 leaves.
+They also give separate calculations of the contact polynomials,
+the periodic exterior trial and its propagation, and the final
+scalar estimates. The distinction is important because a sign
+test at a final sphere alone would not verify an evolution equation.
+\end{enumerate}
+Data paths are relative to \artifact{review/escape-independent/}
+unless marked otherwise. All fixed decimal bounds are exact rationals.
+\section{Trapping on the original incoming generator}\label{mass:sec:trap}
+
+Fix one positive member. The aim is to recognize the loss of outgoing
+expansion on the very ray used to define the radius clock. A regular
+areal coordinate suffices until the last restart. We then use a small
+central region to supply characteristic data for an annulus in which
+the outgoing expansion may change sign.
+
+\begin{proposition}[Marginal and trapped spheres]\label{mass:prop:trapped}
+Assume the signed arrival and terminal transport bounds below,
+the indicated polynomial and interval inclusions on the closed
+trapping leaves, and the parameter relation
+\[
+ \frac{R_n}{R_0}=
+ \left(\frac{\eta p}{\mu\epsilon x}\right)^\gamma,\qquad
+ \epsilon=.0000151,\quad \eta\ge1-1.12\cdot10^{-15},\quad
+ 0<\mu\le100.154,\quad \gamma\ge37/100 .
+\]
+The selected incoming generator contains a first sphere \(A\) of
+zero outgoing expansion and a later strictly future trapped sphere,
+both in a regular characteristic patch. Its physical marginal radius
+\(r_A\) and Hawking mass \(m_A\) obey
+\begin{equation}\label{mass:eq:trap-floor}
+ r_A>.00340118R_n,\qquad
+ m_A=\frac{r_A}{2}>c_* R_0 p^\gamma,\qquad c_*>.02510 .
+\end{equation}
+If \(\gamma\ge43/115\), one can take \(c_*>.02550\).
+One constant \(c_*\) works simultaneously for all positive parameters
+in the window.
+\end{proposition}
+
+\subsection{The terminal face and its physical radius}
+
+At \(R_n\) we use the reflected scalar with the sign prescribed by the
+signed arrival. A simultaneous change of sign of the scalar and its
+derivatives preserves the metric, the constraints and both expansions.
+An additive scalar constant leaves all derivative data unchanged.
+In matching the solution itself we keep the prescribed constant and
+undo the reflection.
+
+The phase range \(7/32\le x\le22\) is partitioned into 47 closed
+groups. In a group \([l,h]\) put \(\omega=(x-l)/(h-l)\).
+The 240 prefix slabs each cost \(1/500\) in label time. The next
+\(N_g\) slabs have a common duration \(\beta_g(\omega)/500\), with
+\(\beta_g\) affine between the two positive entries of
+\artifact{trapping/atlas.json} divided by \(2^{24}\). Thus the last
+time and the physical edge radius are
+\begin{equation}\label{mass:eq:trap-clock}
+ \tau=\frac{12}{25}+\frac{N_g\beta_g(\omega)}{500},
+ \qquad R_b=R_n E e^{-\tau},\qquad E=\int_0^1 L(y)\,dy .
+\end{equation}
+In particular the prefix remains in the elapsed time after a change
+of chart. The transport result used here is the enclosure on each
+of 288 positive paths, including every phase in its closed bin and
+every label on its terminal face. It includes \(1/61<L\le1\)
+and \(|M/L^2|<979\) throughout. For the terminal proposals it gives
+\begin{equation}\label{mass:eq:trap-input}
+ |\log(L/L_p)|<.000277<1/2000,\qquad
+ |M-M_p|<.000262<1/2500 .
+\end{equation}
+
+Precisely, take the first two fields of each terminal packet, sum
+the time powers at the right face, and divide the resulting radial
+Chebyshev coefficients by \(2^{104}\). Interpolate in phase with nine
+equidistant nodes. On a split group use 17 successive nodes, taking
+nine on each half with the middle one shared. There are 66 patches
+and \(9\cdot47+8\cdot19=575\) packet identities. The comparison of
+the ordered faces in \artifact{flow/collect.py} with the atlas and
+the restrictions in \artifact{trapping/proof.py} binds the restart
+to these fields. It is essential that \eqref{mass:eq:trap-input} hold
+for this interpolant. Agreement at the nodes alone would give no
+error bound between them.
+
+A leaf is \(I=[j/d,(j+1)/d]\) in \(\omega\), contained in one
+patch. All calculations restrict the polynomial to \(I\) by an
+affine substitution, using \(\lambda=2d\omega-2j-1\) as local
+variable. Equality of the restricted interpolant follows from its
+nine cardinal identities. The checked leaves lie within a bin,
+and \eqref{mass:eq:trap-input} applies up to both endpoints.
+Two schedules at a group boundary may give different restart
+times for the same member. Either can be used from its own cut.
+
+\paragraph{Change of radial variable.}
+Write \(A_i f(y)=\int_0^1 t^i f(ty)\,dt\). At fixed label time put
+\[
+ K=A_0L,\qquad R=yK,\qquad X=R/E,\qquad D=M/L .
+\]
+In units of \(R_b\), \(X\) is radius on the cut. With
+\(h=(r\psi)_r,\ \psi=\phi/\sqrt2\), the identity \(h_y=D\) gives
+\[
+ W(X)=h_X=\frac{EM}{L^2},\qquad
+ n_r(X)=\psi_X=\frac{E}{R^2}\int_0^y R D\,dy'
+                  =\frac{E A_1(KD)}{K^2}.
+\]
+Indeed \((X^2 n_r)_X=XW\), and regularity makes the integration
+constant zero. The map \(X\) is onto, with \(X_y=L/E>0\).
+
+There are two interpolations of states to consider at each fixed
+physical \(X\). First move from the phase midpoint along the known
+polynomial to the requested phase. Next join the proposal to the
+true fields by a line segment in \((\log L,M)\) at fixed labels.
+Only positivity of \(L\) on the segments and the two value errors
+in \eqref{mass:eq:trap-input} are needed for the latter comparison.
+For either segment use dots on fields for variation at fixed \(y\).
+Differentiating \(R(y)=XE\) gives \(L\dot y=X\dot E-\dot R\).
+Writing \(n_r=(EX^2)^{-1}\int_0^y RD\) and including the moving
+endpoint gives, at fixed \(X\),
+\begin{equation}\label{mass:eq:trap-chord}
+ \frac{d n_r(X)}{d\lambda}
+ =(W-n_r)\frac{\dot E}{E}-W\frac{\dot K}{K}
+          +\frac E{K^2}A_1(\dot K D+K\dot D).
+\end{equation}
+Here \(\lambda\) on the second segment is its own parameter from
+zero to one. The first segment has parameter length at most one.
+All terms in the last expression extend to the axis. In particular
+the variation never calls for a derivative of the unknown error
+in the actual family.
+
+For the log segment a second expression retains more cancellation.
+Let \(P(y)=\int_0^y D\) and put
+\[
+ A(y)=P(y)-X((1-X)W+X n_r),\qquad B(y)=P(y)+X W .
+\]
+On \(X>0\) the right side of \eqref{mass:eq:trap-chord} equals
+\[
+ \frac E{K^2} A_1(K\dot M/L)
+ +\frac{W-n_r}{E}\int_y^1\dot L
+ +\frac1{X^2 E}\int_0^y (A(y)-B(s))\dot L(s)\,ds .
+\]
+To verify this, substitute \(\dot D=(\dot M-D\dot L)/L\).
+The term \(\int_0^y\dot R D\) becomes
+\(\int_0^y(P(y)-P(s))\dot L(s)\,ds\) by reversing the order.
+Also \(RD/L=XW\). Splitting \(\dot E\) at \(y\) gives the displayed
+prefix coefficient. The evaluation in \artifact{trapping/crossing.cpp}
+uses this additional enclosure only on cells with \(X\ge.08\).
+It groups the prefix into 512 blocks, subtracts the two coefficients
+before taking magnitudes, and includes the full incident block in
+the upper bound. Intersecting the two valid enclosures is legitimate.
+
+\paragraph{Range and inverse-label coverage.}
+For a label cell of width \(\Delta\), the radial Chebyshev coordinate
+\(2y-1\) has half-width \(\Delta\). At phase midpoint use the value
+and first derivative at the radial midpoint and the second derivative
+coefficient sum times \(\Delta^2/2\). Bound the linear phase
+coefficient by its radial midpoint value with its Lipschitz charge,
+and higher powers by coefficient sums. Differentiation in phase
+multiplies the mass of degree \(i\) by \(i\). For the density integral
+one can also integrate the Chebyshev modes exactly, obtaining zero
+for odd \(j\) and \(1/(1-j^2)\) for even \(j\) by cosine substitution.
+The integral of the positive density on the log segment is between
+the polynomial integral times \(\exp(\pm 1/2000)\).
+
+For \(A_i\) on a partial cell \([a,y]\), its value is a convex
+combination of the left average and a value in the integrand range
+divided by \(i+1\), with new weight \(1-(a/y)^{i+1}\).
+The hull of the entering and enclosed full-cell averages therefore
+suffices. The first cell uses the integrand range divided by \(i+1\).
+At phase midpoint a further bound for \(R\) and \(\int RD\) uses
+the midpoint quadrature error \(\Delta^3\sup|f''|/24\) per cell.
+In the \(y\) variable,
+\[
+ D'=(M'-DL')/L,\quad D''=(M''-DL''-2D'L')/L,\quad
+ (RD)''=L'D+2LD'+RD'' .
+\]
+Only the explicit midpoint fields enter these derivatives. Partial
+integrals to the midpoint use the whole-cell range. Away from zero
+one then extends the midpoint \(n_r\) using
+\((n_r)_y=(W-2n_r)L/R\) on the coarser cell enclosure.
+
+For each of the midpoint, phase and log comparisons form the hull
+over label cells whose enclosed images can meet the closed physical
+cell. The early termination of the scan in \artifact{Chord::project}
+is valid even if the computed endpoints after midpoint tightening
+are not monotone. A cell whose upper endpoint is below the left
+physical endpoint remains excluded for every later physical cell.
+If a cell's lower endpoint exceeds the right physical endpoint,
+then on \emph{each admissible path} every later true label has still
+larger \(X\) because \(X_y>0\). Those later cells can be omitted for
+this target. At equality neither exclusion applies. The same true
+monotonicity justifies using a lower integral bound at a left edge
+and an upper bound at a right edge to enclose \(R\) everywhere
+between them. Thus the tightening needs no test of monotonicity
+of the array of numerical lower bounds. Add the two variation
+charges to the midpoint enclosure at fixed physical radius and
+intersect with the direct range. This supplies \(W\) in the core
+and \(n_r\) on the annulus, including a separate value at \(X=1\).
+
+\subsection{The seam supplied by a smooth center}\label{mass:subsec:seam}
+
+Measure length from now to the end of the annular calculation in
+units of \(R_b\). Relabel incoming generators by \(v=X\) on the
+restart cone. Then \(v=1\) is still the selected generator.
+On the core \(0\le v\le a=1/10\), up to loss of a label at the axis,
+write \(u\) for half central proper time, and
+\[
+ b(r)=\frac1r\int_0^r g,\qquad
+ g(r)=\exp\left(2\int_0^r s\psi_r(s)^2\,ds\right).
+\]
+The regular metric is
+\(-4gb\,du^2-4g\,du\,dr+r^2d\omega^2\).
+An incoming generator satisfies \(dr/du=-b\). Put
+\(z=a-r(u,a),\ H=a-z\), so \(dz/du=b(H)\ge1\).
+In the core use
+\[
+ \xi=r/H,\qquad U=h_r,\quad k=\psi_r=A_1 U,\quad
+ G=g/b(H),\quad B_c=b/b(H),\quad D_c=2A_2(k^2G).
+\]
+Here the moments may equally be taken in \(\xi\) at fixed \(H\).
+From \(g_r=2rk^2g\) and \(rb_r=g-b\) one gets
+\((B_c)_r=rD_c\) by integration from zero.
+With \(\mathcal D_c=\partial_z|_r-B_c\partial_r\), the Bondi equation
+is \(\mathcal D_c h=(B_c)_r(h-\psi)\). Commuting with
+\(\partial_r\) and using \(rk_r=U-2k\) gives
+\[
+ \mathcal D_c\xi=(\xi-B_c)/H,\qquad
+ \mathcal D_c U=H\xi F_c,\qquad
+ F_c=D_c(2U-3k)+2Gk^3 .
+\]
+Furthermore
+\[
+ \mathcal D_c h=\partial_r(r\mathcal D_c\psi)-B_c k+
+                          (B_c)_r(h-\psi).
+\]
+The integration constant in \(r\mathcal D_c\psi\) vanishes at the
+regular center. Thus the scalar derivative at fixed seam label is
+\begin{equation}\label{mass:eq:trap-seam}
+ p_c(z)=\psi_z(z,a)=\int_0^1 B_c k\,d\xi .
+\end{equation}
+
+\paragraph{Continuation of the core.}
+The initial data are \(U(0,\xi)=W(a\xi)\). Let \(T_c\) be a
+proposed interval for \(U\) through \(z_*=.057\), and
+\(K_c=\sup_{t\in T_c}|t|/2\). While \(U\) is in it,
+\[
+ k\in T_c/2,\quad g\le g_+=\exp(a^2 K_c^2),\quad
+ 1/g_+\le G\le g_+,\quad 0\le D_c\le 2g_+K_c^2/3 .
+\]
+Use these intervals to enclose \(F_c\) by \(\mathcal F_c\).
+The first numerical inclusion is
+\[
+ \operatorname{hull}_{0\le\xi\le1} W(a\xi)
+ +[0,z_*(a-z_*/2)]\mathcal F_c\ \subset\ \operatorname{int}T_c .
+\]
+Indeed \(0\le\int_0^z H\xi\,dz'\le z_*(a-z_*/2)\) on a surviving
+generator. The seam is characteristic and the axis is outflow,
+so every backward characteristic comes from the restart.
+A first contact is impossible. A premature end of existence is
+also impossible. The physical edge radius is at least .043, the
+elapsed \(u\) is at most \(z_*\), and \(h_r\) stays bounded.
+The compact truncation continuation lemma in the Stage 4 transfer
+supplement therefore applies. Explicitly, \(g,b,b_r\) are bounded
+by the above formulas and the label density
+\(\exp(-\int b_r\,du)\) stays positive with a uniform lower bound.
+In fixed incoming labels the regular equations have locally
+Lipschitz integral sources on these bounded sets. Differentiation
+of a radial average obeys \(\partial_r A_i=A_{i+1}\partial_r\).
+At each finite order the highest derivative enters linearly, so
+Gr\"onwall continues the smooth solution. This argument is confined
+to the core.
+
+\paragraph{Enclosing the whole seam trace.}
+Let \(\alpha_c\) be the certified upper bound for \(a^2D_c\).
+The accepted core intervals have positive inclusion slack and
+\(\alpha_c<.106075\). Since \(B_c(1)=1\) in \(\xi\) coordinates
+and \(0\le(B_c)_\xi=H^2\xi D_c\le\alpha_c\),
+\[
+ 1-\alpha_c\le\frac{B_c-\xi}{1-\xi}\le1 .
+\]
+It follows that \(\xi\) decreases along an incoming ray. Integrating
+the logarithmic derivative of \(1-\xi\) gives the backward foot bounds
+\[
+ (1-\xi)H/a\le 1-\xi_0\le(1-\xi)(H/a)^{1-\alpha_c}.
+\]
+The seam itself has \(\xi_0=1\). Along such a ray
+\[
+ z\xi(H+z/2)\le\int_0^z H(z')\xi(z')\,dz'
+                 \le z(H\xi+z/2) .
+\]
+For the lower bound use \(\xi(z')\ge\xi(z)\), and for the upper
+bound use \(r(z')\le r(z)+z-z'\), since \(B_c\le1\).
+
+By convexity \(g(r)\le1+(r/a)^2(g_+-1)\) and consequently
+\(B_c\ge\beta_c=(1+(g_+-1)/3)^{-1}\).
+Reverse integration in \eqref{mass:eq:trap-seam}. The weight of \(U(s)\)
+is \(s\int_s^1 B_c(\xi)\xi^{-2}\,d\xi\), between
+\(\beta_c(1-s)\) and \(1-s\), with the limiting interpretation
+at zero. On each of the 64 time strips and 512 spatial cells use
+the hull over all possible foot cells plus the force interval
+times the preceding bounds on \(\int H\xi\). Multiply by
+\([\beta_c,1]\) before integrating \(1-s\) exactly over the cell.
+This places both signs of the scalar under the same enclosure rule
+and supplies \(p_c\) for every intermediate time.
+
+\subsection{A regular double-null annulus}\label{mass:subsec:annulus}
+
+For \(a\le v\le1\) write the metric as
+\(-\exp(q)\,dz\,dv+r^2d\omega^2\). The symbol \(q\) here denotes a
+metric coefficient. Both coordinate directions are future null.
+Set \(e=\exp(q)/4\) and
+\[
+ Y=(S,J,V,q)=(r^2,rr_v,r\psi_v,q),\qquad
+ I_c=(\mathcal H,\mathcal Z,B)=(-rr_z,r\psi_z,q_z).
+\]
+The variables \(J\) and \(\mathcal H\) have been chosen so that
+none of the evolution equations divides by the outgoing
+expansion. We derive them with the scalar normalization fixed.
+The nonzero Christoffel symbols of the two-dimensional base are
+\(\Gamma^z_{zz}=q_z,\ \Gamma^v_{vv}=q_v\). Its mixed Ricci
+component is \(-q_{zv}\). The angular Ricci coefficient in the
+warped metric is \(1+(r_zr_v+rr_{zv})/e\), and in the base
+directions one adds \(-2\nabla^2 r/r\) to the base Ricci tensor.
+Thus the angular and mixed equations of
+\(\operatorname{Ric}=4\,d\psi\otimes d\psi\), and the scalar
+wave equation in divergence form, give
+\[
+ rr_{zv}=-e-r_zr_v,\qquad
+ q_{zv}=-2r_{zv}/r-4\psi_z\psi_v,\qquad
+ r\psi_{zv}=-r_z\psi_v-r_v\psi_z .
+\]
+Substitution yields
+\begin{equation}\label{mass:eq:trap-null}
+\begin{aligned}
+ (I_c)_v&=\big(e,\ \mathcal H V/S,\
+                2(e-\mathcal H J/S-2\mathcal Z V)/S\big),\\
+ Y_z&=\big(-2\mathcal H,-e,-J\mathcal Z/S,B\big).
+\end{aligned}
+\end{equation}
+In particular the scalar term in \(B_v\) is
+\(-4\mathcal Z V/S\). Its sign is fixed by the mixed Einstein
+equation independently of any numerical crossing test.
+
+\paragraph{Initial and inner data.}
+Where the core remains regular, substitution of
+\(dr=-b\,du+r_v\,dv\) into its metric gives
+\(\exp(q)=4gr_v/b(H)\). At the restart \(r=v\) and \(r_v=1\).
+Consequently
+\[
+\begin{aligned}
+ q_c&=\log\left(\frac{4a}{\int_0^a
+           \exp(-\int_v^a2s n_r(s)^2\,ds)\,dv}\right)
+       =\log(4g(a)/b(a)),\\
+ Y(0,v)&=\left(v^2,v,v n_r(v),q_c+\int_a^v2s n_r(s)^2\,ds\right).
+\end{aligned}
+\]
+The interval quadratures use the exact weight \(v_1^2-v_0^2\)
+on each complete bin \([v_0,v_1]\). A partial charge lies between
+zero and the full upper charge by nonnegativity. This also bounds
+the exponential inside the corner integral on each bin.
+The diagonal equations are
+\[
+ C_i=r_{ii}-q_i r_i+2r\psi_i^2=0,\qquad i=z,v .
+\]
+On the seam \(r=H,\ r_z=-1,\ r_{zz}=0\), hence the core
+constraint \(C_z=0\) and \eqref{mass:eq:trap-seam} give
+\(I_c(z,a)=(H,Hp_c,-2Hp_c^2)\). This choice enforces the
+same metric normalization at the corner and along the seam.
+
+\paragraph{Existence within the interval bounds.}
+At fixed \(z\) recover \(I_c\) by successive integrals in \(v\)
+in the order of the first line of \eqref{mass:eq:trap-null}. Inserting
+these into the second line defines a vector field \(F_z(Y)\)
+on continuous profiles in \(v\). On bounded sets with \(S\) bounded
+below by a positive constant, this field is Lipschitz in the sup
+norm, uniformly on each closed time interval under consideration.
+Indeed multiplication and division there are locally Lipschitz,
+and each radial integral has operator norm at most \(1-a\).
+
+For a time step starting at \(z_0\), let \(C_i^0\) be a box
+containing the entering profile on bin \(i\) and \(P_i\) the
+proposed box of four slopes. Include a separate bin of width zero
+at \(v=1\). The state boxes throughout the step are
+\(C_i^0+[0,\Delta z]P_i\). Starting with the enclosed seam
+values, enclose the three radial derivatives successively on
+each bin. Use the width interval \([0,\Delta v]\) when bounding
+values within the bin and the full width when advancing to the
+next. The inner value arriving from preceding bins is valid for
+every profile satisfying their boxes. In particular a local
+revision of \(P_i\) cannot change the entering radial integrals
+for bin \(i\). The time step must be contained in one closed
+seam strip. The input inequalities are
+\[
+ \inf S>0,\qquad \inf\mathcal H>0,\qquad |q|<8,\qquad
+ F_z(Y)|_i\ \in\ \operatorname{int} P_i
+\]
+componentwise over the whole product of boxes. A failed trial has
+no role in advancing the solution.
+
+For the proof, begin Picard iteration with the actual entering
+profile constant in time. Integrate \(F_z\) in time from this
+same profile at every iterate. Each iterate is continuous and
+stays within the boxes by the time-slope inclusion, simultaneously
+on both closed bins at a shared endpoint. For a uniform Lipschitz
+constant \(L_*\), successive differences are bounded by their
+first uniform bound times \((L_*\Delta z)^k/k!\) after \(k\)
+further iterations. Thus the iterates converge uniformly to a
+solution of the integral equation. Uniqueness follows by Gr\"onwall.
+The enclosed slopes multiplied by the actual full step now bound
+the next face. Induct on accepted steps, retaining the separate
+outer endpoint. No claim about a solution of the continuum problem
+is inferred merely from the convergence of a search for boxes.
+
+\paragraph{Smoothness, constraints and seams.}
+For \(j\ge1\), the first line of \eqref{mass:eq:trap-null} bounds
+\(\partial_v^j I_c\) using derivatives of \(Y\) only through
+order \(j-1\). The differentiated second line therefore has at
+most linear growth in order \(j\), once lower orders are bounded.
+Local Picard iteration in \(C^j\), followed by Gr\"onwall,
+continues every finite order over the accepted compact slab.
+The equations give the mixed derivatives. At \(v=a\) the trace
+of \(Y\) solves the same initial value problem as the trace
+from the core since both have the same \(I_c\). Differentiation
+in \(v\) shows inductively that higher traces solve the same linear
+equations with the same lower derivatives and initial values.
+The agreement of initial derivatives follows from the smooth
+restart data. The core has a small collar beyond its seam on the
+compact time interval by continuous dependence on its initial
+radius, since \(H\ge.043\). Thus these derivatives agree to
+every order across the seam.
+
+The equations propagate \(S_v=2J\) since
+\((S_v-2J)_z=-2e+2e=0\). Hence \(r=\sqrt S\) has derivatives
+\(r_v=J/r,\ r_z=-\mathcal H/r\). The two expressions
+\(V/r,\mathcal Z/r\) have equal crossed derivatives and integrate
+to \(\psi\) with the core's additive constant. Reversing the
+derivation of \eqref{mass:eq:trap-null} gives the three mixed equations.
+For the constraints use \(rC_v=J_v-r_v^2-q_v J+2V^2\). Direct
+differentiation, using \(e_v=e q_v\), gives
+\[
+ (rC_v)_z=-r_v(2r_{zv}+r q_{zv}+4r\psi_z\psi_v)=0,
+ \qquad (rC_z)_v=0
+\]
+by the mixed equation and the transposed calculation.
+The initial radial data give \(C_v=0\), while the core gives
+\(C_z=0\) at the seam. Both diagonal equations thus hold, including
+where \(J=0\).
+
+A small outer collar at \(v=1\) is also available. The preceding
+regular evolution has smooth data slightly beyond the restart
+edge by the same finite-time dependence argument as for the core.
+Rescale \([a,1+\delta]\) affinely to \([a,1]\). Its length
+enters the radial integrals as a continuous factor, and the initial
+profile in the new variable tends uniformly to the old one.
+In a fixed neighborhood of the compact solution with \(S>0\)
+the Lipschitz estimate and Gr\"onwall give persistence for small
+\(\delta>0\). Smoothness follows as before. The restriction
+agrees by uniqueness since each radial integral uses only smaller
+labels. Thus the sphere on \(v=1\) is an interior event in a
+regular patch from the original launch. Neither a change of the
+physical exterior nor a continuation of the areal coordinate
+through the zero of \(r_v\) has been used.
+
+\subsection{The stopping test and the uniform radius estimate}
+
+We specify the remaining numerical input. On each of the 994 closed
+leaves of \artifact{trapping/leaves.json} the core and annular
+inclusions just described are required through the reported stopping
+step. The reported minima over the included boxes obey
+\(S>.002121,\ \mathcal H>.04633\), and the maximum of \(|q|\)
+is below \(7.187\). For time grid size \(N_t\) and accepted step
+count \(k_I\), the separate endpoint box at \(v=1\) satisfies
+\begin{equation}\label{mass:eq:trap-stop}
+ z_T=\frac{57k_I}{1000N_t}\le\frac{13737}{256000}<z_*,
+ \qquad J(z_T,1)<-10^{-6},\qquad S(z_T,1)\ge s_I>0 .
+\end{equation}
+The stopping rule first seeks a strictly negative upper endpoint
+of \(J\). The displayed stronger margin is a property of the
+returned enclosures. Use the lower endpoint \(s_I\) from this
+same stopping box, distinct from the lower bound along the entire
+trajectory. These numerical assertions require the inclusions
+for the correct equations \eqref{mass:eq:trap-null}. Checking the final
+sign alone cannot certify the interior calculation.
+
+On \(v=1\), \(J(0,1)=1\) and \(J_z=-e<0\). There is a unique
+zero at \(0<z_A<z_T\). At \(z_T\) both \(r_v=J/r\) and
+\(r_z=-\mathcal H/r\) are strictly negative, so both future null
+expansions are negative. Before the restart the regular Bondi
+labels have positive outgoing radius derivative, making this
+the first marginal sphere on the selected generator. Since
+\(r_z<0\), in physical units \(r_A=R_b r(z_A,1)>R_b\sqrt{s_I}\).
+In restart units the Hawking mass and fluxes are
+\begin{equation}\label{mass:eq:trap-flux}
+ m=\frac r2+\frac{rr_zr_v}{2e},\qquad
+ m_z=-\frac{r_v\mathcal Z^2}{e},\qquad
+ m_v=-\frac{r_z V^2}{e}.
+\end{equation}
+The first identity is \(1-2m/r=|\nabla r|^2\). For example in
+\(m_v\), the mixed term uses \(rr_{zv}=-e-r_zr_v\), cancelling
+\(r_v/2+r_zr_v^2/(2e)\). The remaining derivative uses
+\(r_{vv}-q_vr_v=-2r\psi_v^2\). The other flux follows by
+interchange. These formulas hold at the zero itself and yield
+\(m_A=r_A/2\) after restoring units.
+
+\paragraph{Correlated conversion to the parameter scale.}
+On each leaf use a lower bound \(E_I\) for the density integral
+and let \(\tau_I\) be the larger of the two affine endpoint times
+in \eqref{mass:eq:trap-clock}. Let \(x_I=l+(h-l)(j+1)/d\).
+Choose a positive downward bound
+\[
+ D_I\le E_I\left(\sum_{k=0}^{11}
+                  \frac{(-\tau_I/8)^k}{k!}\right)^8,\qquad
+ B_I=\frac{1-1.12\cdot10^{-15}}{100.154\,\epsilon x_I}.
+\]
+The odd Taylor sum is positive on the certified range and has a
+positive remainder to the exponential. It follows that
+\(R_b/R_n>D_I\). The exact checks in Section~\ref{mass:sec:arithmetic}
+give, for every leaf,
+\[
+ D_I>.01107995,\qquad
+ s_I D_I^2>.00340118^2,\qquad B_I>1 .
+\]
+For a rational \(\theta\le\gamma\),
+\[
+ \frac{m_A}{R_0p^\gamma}>
+       \frac{\sqrt{s_I}D_I}{2}\, B_I^\theta .
+\]
+At \(\theta=37/100\) the original coefficient follows from
+\[
+ \left(\frac{s_I D_I^2}{(2\cdot.02510)^2}\right)^{50}B_I^{37}>1 .
+\]
+With the stronger available lower bound \(\gamma\ge43/115\)
+the second check is
+\[
+ \left(\frac{s_I D_I^2}{(2\cdot.02550)^2}\right)^{115} B_I^{86}>1 .
+\]
+These are rational comparisons after raising to powers 100 and
+230, respectively. They keep the stopping radius, elapsed time,
+density and phase endpoint on the same leaf. Take \(c_*\) to be
+the minimum of \(\sqrt{s_I}D_I B_I^\theta/2\) over this finite
+cover, using the appropriate \(\theta\). Every individual comparison
+is strict, so the minimum exceeds the stated target. This proves
+Proposition~\ref{mass:prop:trapped}. In particular one fixed marginal
+sphere per member supplies a strict uniform coefficient for the
+subsequent mass comparison.
+
+\section{Transport to a complete exterior launch}\label{mass:sec:exterior}
+
+Fix a positive member. Write \(i=n-4\ge40\), \(R_j=R_0e^{-jT}\).
+The exterior comparison starts on the original complete cone.
+Its new initial surface will be the cut on which the chosen
+incoming generator has radius \(R_i\). This precedes the signed
+launch at \(R_n\). All the scalar traces used here have the physical
+sign restored. The estimates concern the actual solution on a
+continuum of radii.
+
+\subsection{Edge variables and input data}
+
+Use half central proper time \(u\), and write \(R_b\) for the changing
+radius of the chosen generator, \(R_b'=-b_b\). A subscript \(b\)
+means evaluation at that generator. In this section put
+\[
+\begin{gathered}
+ s=\log(R_0/R_b),\qquad \xi=\log(r/R_b),\qquad
+ a=e^{-\xi}b/b_b,\qquad D=\partial_u-b\partial_r,\\
+ q=h-\psi=r\psi_r,\qquad Q=rh_r,\qquad
+ d=b/g=1-2m/r,\qquad k=d^{-1}-1 .
+\end{gathered}
+\]
+On a regular Bondi patch \(D=(b_b/R_b)\mathcal T\), where
+\(\mathcal T=\partial_s+(1-a)\partial_\xi\), since \(ds/du=b_b/R_b\).
+The radial constraints and scalar equation give
+\begin{equation}\label{mass:eq:ex-system}
+\begin{aligned}
+ q_\xi&=Q-q,& k_\xi&=(1+k)(2q^2-k),& a_\xi&=(k-1)a,\\
+ \mathcal T Q&=a\mathcal F(k,Q,q),\qquad
+ &\mathcal F(k,Q,q)&=(2k-1)Q+2(1+k)q^3-3kq .
+\end{aligned}
+\end{equation}
+Indeed \((\log g)_\xi=2q^2,\ (\log b)_\xi=k,\ Dh=b_r q\).
+Differentiating the last identity gives \(D h_r=b_r h_r+(b_rq)_r\).
+Together with \(Dr=-b\) this proves the transport equation, including
+the term \(-Q\).
+
+\paragraph{Trace bounds on the initial cone and the inner generator.}
+The initial data are the smooth complete data of \cite{mass:paper}.
+We use the collar bounds in \artifact{boundary/edge.json}, together
+with the core continuation and the estimates for the errors along
+the inner generator in Supplement~\ref{supp:transfer}.
+In \(R_0\) units let \(f\) be the rising RT wave, \(Z_{\rm in}\) the
+prescribed section direction, \(c=10^{-50}\), \(u_0=f(1)\).
+On \(1\le r\le1+2c\) put \(F=r^{7/2}(f+pZ_{\rm in})\).
+The initial bounds give
+\[
+ |u_0|<.184,\quad |F(1)-u_0|\le4\cdot10^{-86},
+ \quad |rF'|<.019,\quad |F|<.184 .
+\]
+The slope uses the cancellation \(|7f(1)/2+f'(1)|<.01821\)
+before inserting the variation over the collar.
+The initial \(e^{5\xi/2}Q\) interpolates by a convex combination
+from \(F\) to \(u_0\), with the latter first used at \(r=1+c\).
+It then equals \(u_0\) through \(\xi=4\), and tapers to zero by
+\(\xi=5\). Since \(4\cdot10^{-86}<.019\log(1+c)\), its difference
+from \(F(1)\) is at most \(.019\xi\) before the distant taper, and
+at most \(.019\xi+.184\) thereafter. In particular
+\begin{equation}\label{mass:eq:ex-initial}
+ \left|\frac{Q(0,\xi)-e^{-5\xi/2}Q_b(0)}{1-e^{-5\xi/2}}\right|
+ \le .019/(5/2)+.184/(e^{10}-1)<.0077 .
+\end{equation}
+The fixed additive constant gives \(h=0\) on the initial tail.
+There \(r\psi\) is constant and \(m_r=dq^2=O(r^{-2})\), so the
+initial mass is finite. This argument needs no small upper bound
+on that total mass.
+
+Through \(0\le s\le iT\) the core comparison gives the errors in
+\((Q_b,q_b,k_b)\) against RT at the \emph{same} radius clock,
+bounded by \((1.7\cdot10^{-7},8.5\cdot10^{-8},1.1\cdot10^{-6})\).
+Write \(W=Q_b,\ n_b=q_b\). The joint face enclosures give
+\[
+ .26958<k_b<.50332,\qquad |n_b|\le .340,\qquad |W|\le .202 .
+\]
+More precisely, on every incident closed interval for \(1000k_b\)
+in the first row below the other two rows apply, including both
+neighbors at a knot.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(1000k_b\)&0--470&470--490&490--500&500--510&510--520&520--525&525--530&530--536\\
+\midrule
+\(1000|n_b|\) at least&0&124&150&165&180&197&208&221\\
+\(1000|W|\) at most&202&178&169&162&155&144&137&128\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only intervals reached by the early edge are needed here.
+
+For clarity about the continuum premise, the face comparison uses
+the same periodic polynomial as the transport below. Its difference
+at \(\xi=0\) from the RT trace, composed with the forward physical
+clock in optical time, is real and \(4\pi\)-periodic, with definite
+parity under translation by \(2\pi\). For each field the numerical
+inputs are a bound \(B\) on the analytic strip of half-width \(1/40\)
+and a sample maximum \(G_0\) on \(N_0=32768\) equally spaced points
+per half-cycle. Shifting Fourier integrals to the two strip edges
+bounds the omitted tail beyond frequency \(j_0/2,\ j_0=4600\), by
+\[
+ R_{\rm tail}=\frac{2B e^{-(j_0+1)/80}}{1-e^{-1/80}} .
+\]
+For the truncated polynomial \(P\), the trigonometric Bernstein
+bound is \(\|P''\|_\infty\le(j_0/2)^2\|P\|_\infty\).
+Indeed in the \(2\pi\)-periodic variable a real polynomial of
+degree \(j\) cannot have slope exceeding \(j\) times its uniform
+norm. Otherwise match its value there by a shifted sinusoid of
+frequency \(j\), slightly larger amplitude than that norm and
+same slope sign. Their difference alternates strictly at the
+\(2j\) extrema of the sinusoid. In the interval containing the
+matched point the steeper crossing requires two additional zeros,
+contradicting the degree bound. Apply this twice and rescale.
+At an absolute maximum of \(P\) its derivative vanishes. The
+nearest sample is within \(\pi/N_0\) by parity. Consequently the
+uniform discrepancy in each of \(Q,q,k,a\) is bounded by
+\[
+ \frac{G_0+R_{\rm tail}}{1-(j_0\pi/(2N_0))^2/2}
+             +R_{\rm tail}<2\cdot10^{-14}.
+\]
+The face record encloses the trial values between samples by the
+physical clock gap times the first absolute temporal moment.
+Enlarging by the last discrepancy and the three core tolerances
+gives the joint tests above. Periodicity with scalar reversal
+allows the same RT comparison at every turn. The error bounds
+on the actual core are required separately throughout the interval.
+
+\subsection{A strict divided comparison including the edge}
+
+\begin{lemma}\label{mass:lem:ex-launch}
+The actual cone is complete out to infinite radius at \(s=iT\).
+Through that cut, for all \(\xi\ge0\),
+\[
+ |Q-e^{-5\xi/2}W|\le .35(1-e^{-5\xi/2}),\qquad
+ |Q|,|q|\le .35,\qquad 0\le k\le k_b .
+\]
+\end{lemma}
+\begin{proof}
+First truncate at a finite incoming generator outside the edge.
+Set \(z=e^{-\xi/4},\ f_e=z^{10},\ L_0=.35\) and
+\(A=(Q-f_eW)/(1-f_e)\). This extends smoothly to
+\(A(s,0)=W+2Q_\xi(s,0)/5\) by division by the simple zero.
+At first contact with \(|A|=L_0\) reflect all scalar variables if
+necessary so \(A=L_0\). Initial contact is excluded by
+\eqref{mass:eq:ex-initial}. On the radial prefix integrate \(q_\xi=Q-q\):
+\[
+ q=z^4 n_b+B_z W+(1-z^4-B_z)p_0,\qquad
+ B_z=2(z^4-z^{10})/3,\qquad |p_0|\le L_0 .
+\]
+The three weights are nonnegative and sum to one since they arise
+from the positive integration kernel acting on \(f_e,1-f_e\)
+and the initial value. Hence \(2q^2\le.245<1/4\).
+
+For \(j=0,1\) use constant sources \(c_j=j/4\) in place of \(2q^2\).
+From \(d_\xi=1-(1+2q^2)d\) and \((\log g)_\xi=2q^2\),
+larger sources lower \(d\) and raise \(g\), hence also raise \(b\)
+by \((rb)_r=g\). The independent intervals for \(k,a\) have endpoints
+\[
+ D_j=1+k_b+(c_j-k_b)z^{4+j},\qquad
+ K_j=(1+c_j)(1+k_b)/D_j-1,\qquad
+ X_j=z^{4-j}D_j/(1+c_j) .
+\]
+Here \(D_j\) is positive, lying between \(1+c_j\) and \(1+k_b\).
+At a positive contact with \(\xi>0\),
+\(\mathcal T A=H(k,a)/(1-f_e)\), where
+\[
+\begin{aligned}
+ H(K,X)={}&X\mathcal F(K,f_eW+(1-f_e)L_0,q)\\
+ &-f_e\big[\mathcal F(k_b,W,n_b)
+              +\tfrac52(1-X)(L_0-W)\big].
+\end{aligned}
+\]
+This follows from \(\partial_s W=\mathcal F(k_b,W,n_b)\) and
+\(\mathcal T f_e=-\tfrac52(1-a)f_e\).
+Separate affinity bounds \(H\) by its four corner values, even
+though the actual \(a,k\) are correlated.
+
+The polynomial check in Section~\ref{mass:subsec:contact} proves the
+strict bound, for every corner,
+\[
+ \frac{D_j H(K_j,X_l)}{(1-z)z^{4-l}}<-.001 .
+\]
+The factor \(z^{4-l}\) divides both terms after clearing \(D_j\).
+At \(z=1\) the two terms agree, giving the other exact factor.
+For each metric interval use both signs of \(n_b\), four equal
+subintervals of \(p_0\), and both halves of the \(z\)-interval.
+The \(W\)-interval is symmetric. In each affine unit coordinate
+the degree-\(d_0\) Bernstein ordinates of \(x^j\) are
+\(\binom{k}{j}/\binom{d_0}{j}\) for \(k\ge j\) and zero otherwise.
+The tensor basis is a nonnegative partition of unity. Thus the
+certified upper bound on the 3,391,488 ordinates over 512 boxes
+suffices at every phase and radius. It implies \(\mathcal T A<0\)
+at every finite interior or outer contact.
+
+At edge contact, evaluate the transport identity at that time
+for \(\xi>0\) and take the limit. Replacing \(A\) by \(L_0\) in
+its numerator after division produces an error bounded by
+\[
+ \left(|a(2k-1)|+\tfrac52 f_e |1-a|/(1-f_e)\right)|A-L_0| .
+\]
+This vanishes by continuity and the radial equation for \(a\).
+The corner bound gives upper limit at most
+\(-.001/(10\cdot1.25)\), since \(D_j\to1+c_j\).
+This excludes contact on the edge as well. At either moving
+endpoint the incoming characteristic lies in the domain to its
+past, so a first positive contact must have nonnegative
+characteristic derivative. This proves the strict comparison on
+every compact interval of existence.
+
+The \(q\) bound now follows on every radial prefix, and the radial
+\(k\) equation preserves \([0,k_b]\) since \(2q^2<k_b\).
+Until launch, \(r\ge R_i>0\) outside the core, so
+\(|h_r|\le.35/R_i\) there. The core is smooth for this fixed
+member through the specified cut. On any existing truncation
+\(b\le g\le C_p(1+r)^{.245}\) by the radial log integral, with
+\(C_p\) independent of the truncation. The required central time
+is finite since \(-R_b'=b_b\ge1\). A ray starting at a large
+radius \(V\) remains above \(V-C_p(1+V)^{.245}\Delta u\) up
+to that time \(\Delta u\). This lower bound tends to infinity
+with \(V\). The compact continuation and nested uniqueness
+criterion of the transfer supplement therefore exhausts the
+whole cone. Mass monotonicity along untrapped incoming rays bounds
+the mass by the finite initial mass. Each cut has increasing
+radius to infinity and \(g\ge1\), so its outgoing affine length
+is infinite.
+\end{proof}
+
+\subsection{The region reached from the controlled edge}
+
+Use \(C=3000,\ V_*=2\cdot10^{17}\). We need the periodic comparison
+only through \(\xi=\log(CV_*)\). The radial \(a\) equation gives
+\(e^{-\xi}\le a\le e^{-(1-k_b)\xi}\le e^{-.49\xi}\).
+Also \(g/b_b\le1.51e^{\xi/4}\), so integrating \((rb)_r=g\)
+from the edge gives
+\[
+ a\le e^{-2\xi}\big[1+1.51(e^{5\xi/4}-1)/(5/4)\big]
+ \le1.23e^{-.75\xi}.
+\]
+Along an incoming ray,
+\(\xi'=1-a\ge(1-k_b)(1-e^{-\xi})\) by concavity in \(1-k_b\).
+Thus \(\log(e^\xi-1)\) grows at rate at least \(1-k_b\).
+
+Write \(D_0(s)=\int_0^s(1-k_b)\,ds'\). For the RT metric
+\(\int_0^T(1-k_*)\,ds=2\pi\nu\). Indeed the derivative of the
+relative incoming flow at the edge is
+\(\exp\int_0^T(1-k_*)\,ds\), while the backward foot at that
+edge has derivative \(e^{-2\pi\nu}\) by the optical chart.
+The metric is \(T\)-periodic. With \(\xi_0=6\cdot10^{-6}\)
+the actual edge error therefore gives
+\[
+ D_0(12T)\ge12(2\pi\nu-1.1\cdot10^{-6}T)>12.6900>
+ \log\frac{e-1}{e^{\xi_0}-1}.
+\]
+Define \(s_*=0\) through \(\xi_0\), then
+\(s_*(\xi)=D_0^{-1}(\log[(e^\xi-1)/(e^{\xi_0}-1)])\)
+through \(1\). Continue it continuously beyond 1 with derivative
+\(1/(1-1.23e^{-.75\xi})\). The travel estimates give
+\[
+ s_*(\log(CV_*))\le
+ 12T+\log(CV_*)-1-\tfrac43\log(1-1.23e^{-.75})
+ <68.677<40T\le iT .
+\]
+On the closed region \(s_*(\xi)\le s\le iT\) inward radial segments
+stay in the region by monotonicity. Along backward incoming rays
+the excess \(D_0(s)-\log[(e^\xi-1)/(e^{\xi_0}-1)]\) cannot decrease
+for \(\xi_0\le\xi\le1\). Above 1 the same is true of \(s-s_*(\xi)\).
+This proves the required dependence on smaller radii. In particular
+there is no free incident boundary term at large \(\xi\) in the
+comparison on this region.
+
+\subsection{Phase errors for the periodic approximation}
+
+For \(0\le\xi\le8\) denote the proposed fields by tildes. They are
+the last four arrays of the raw periodic proposal in
+Section~\ref{mass:sec:periodic-check}, identified also by
+\artifact{boundary/edge.json}. Their radial basis is
+\(T_j(1-\xi/4)\) and temporal frequencies are integer multiples
+of \(\pi/T\). Use the following numerical inputs.
+\begin{itemize}
+\item The uniform absolute residuals in the three radial equations
+of \eqref{mass:eq:ex-system} are at most \(r_0=1.02\cdot10^{-11}\).
+The proposed transport residual is at most \(r_1=5.1\cdot10^{-12}\).
+The face errors against RT are below \(2\cdot10^{-14}\).
+\item The cell bounds on
+\((|\widetilde Q|,|\widetilde q|,|\widetilde k|,|\widetilde Q_\xi|)\)
+are globally below \((.19,.35,.51,.52)\), respectively.
+The smaller local bounds are used in the computation below.
+\end{itemize}
+
+For the transfer of these inputs, lift each cosine and sine to its
+two exponential coefficients in the radial angle and temporal phase.
+The sum of absolute real and imaginary parts dominates the supremum.
+In a product of \(m\le5\) factors the mode \((j,l)\) can be indexed
+by \(341(j+60m)+(l+34m)\). Since \(|l|\le170\), these indices are
+distinct and add under multiplication. It suffices to check both
+endpoints of the temporal frequency interval by convexity of the
+residual norm in this frequency. For the cell estimates use linear
+interpolation on a \(1536\) by \(256\) mesh in the two angles.
+Each chord error is bounded by the absolute second frequency
+moment times the squared angular spacing divided by eight.
+The interpolation operators have supremum norm one, so the two
+errors add. Half-period parity gives the missing endpoint in phase.
+The trial satisfies \(\widetilde k,\widetilde a>0\). Up to a first
+zero, their radial equations and the face bounds give the lower estimates
+\(.25e^{-1.51\xi}-\xi r_0\) and
+\((1-2\cdot10^{-14})e^{-\xi}-\xi r_0\), both positive through 8.
+
+Let differences mean actual minus proposed, and set
+\[
+ w=|\Delta Q|,\qquad z_1=|\Delta q|,\qquad
+ P_0=|\Delta\log(1+k)|+\frac{|\Delta a|}{1.1a}.
+\]
+For a cell take \(Q_*,D_*\) bounding the proposed \(|Q|,|Q_\xi|\).
+While \(z_1,P_0\le.001\), bound the two \(q\)'s and \(k\)'s by
+\(q_*,K_*\), using the trial suprema enlarged by .001 and .002,
+capped at .35 and .51. This works since
+\(|\Delta k|\le(1+K_*)|\Delta\log(1+k)|\), first using the global
+cap .51. Define
+\[
+\begin{aligned}
+ A_*&=\max(0,2K_*-1),\qquad
+ B_*=\max(6(1+K_*)q_*^2,3K_*),\\
+ G_*&=\max\big\{(1+K_*)(2Q_*+3q_*),\\
+ &\hspace{29mm}1.1(Q_*+D_*+2(1+K_*)q_*^3+3K_*q_*)\big\}.
+\end{aligned}
+\]
+The upper derivatives in the respective directions satisfy
+\begin{equation}\label{mass:eq:ex-errors}
+\begin{aligned}
+ (z_1)_\xi&\le w+r_0-z_1,& (P_0)_\xi&\le4q_*z_1+r_0(1+e^\xi),\\
+ a^{-1}\mathcal T w&\le A_*w+B_*z_1+G_*P_0+r_1 e^\xi .
+\end{aligned}
+\end{equation}
+Indeed the log difference contributes \(-|\Delta k|\) in its
+absolute derivative, whereas the derivative of
+\(|1-\widetilde a/a|/1.1\) costs at most
+\((\widetilde a/a)|\Delta k|/1.1+r_0/(1.1a)\).
+Here \(\widetilde a/a\le1+1.1P_0<1.1\).
+For transport, separate the actual diagonal in \(\Delta Q\).
+The \(q\) coefficient is bounded by \(B_*\) since it is a difference
+of two nonnegative terms. The \(k\) change at fixed trial scalar
+fields costs \((2Q_*+3q_*)|\Delta k|\). The speed discrepancy
+contributes \(\Delta a(\widetilde{\mathcal F}+\widetilde Q_\xi)\).
+The last two costs multiply different summands of \(P_0\), giving
+the maximum in \(G_*\). The inequalities hold also at zeros by
+upper one-sided derivatives, or by integration of the absolute
+values along each line.
+
+Through \(\xi_0\), Lemma~\ref{mass:lem:ex-launch} and
+\(2.5(.35+.202)+.52<1.901\) give
+\(w\le1.7\cdot10^{-7}+2\cdot10^{-14}+1.901\xi_0\).
+Integrate the first two inequalities there with damping dropped,
+from \(z_1\le8.5\cdot10^{-8}+2\cdot10^{-14}\) and
+\(P_0\le1.1\cdot10^{-6}+4\cdot10^{-14}\) at the edge.
+The resulting bounds are below .001, by first contact.
+
+Divide \([\xi_0,8]\) into 6144 equal steps in \(\log\xi\). On each
+cell \([l,r]\) of width \(h_0=r-l\) in \(\xi\) take the largest
+bounds over all incident angular cells. Let \(W_l,Z_l,P_l\) bound
+\(w,z_1,P_0\) on the left face and let \(W_c\) be the supremum
+of \(w\) on any prefix satisfying the bootstrap. Inward radial and
+backward characteristic closure of the region gives
+\[
+\begin{aligned}
+ Z_c&=Z_l+h_0(W_c+r_0),&
+ P_c&=P_l+h_0(4q_*Z_c+r_0(1+e^r)),\\
+ W_c&\le W_l+\frac{h_0}{D_c}
+      (A_*W_c+B_*Z_c+G_*P_c+r_1 e^r),&
+ D_c&=\max(e^{.49l},e^{.75l}/1.23)-1 .
+\end{aligned}
+\]
+Here \(Z_c,P_c\) are prefix bounds, and \(a/(1-a)\le1/D_c\)
+accounts for changing the characteristic variable to \(\xi\).
+After substitution the coefficient left on \(W_c\) is
+\[
+ 1-\frac{h_0}{D_c}
+       \big[A_*+h_0(B_*+4q_*h_0G_*)\big]>.9998 .
+\]
+At the right face retain the sharper bound
+\(e^{-h_0}Z_l+(1-e^{-h_0})(W_c+r_0)\) for \(z_1\).
+Take the resulting \(W_c,P_c\) for the other two bounds.
+Section~\ref{mass:sec:periodic-check} checks these inequalities with
+directed arithmetic using the raw trial. The prefix maximum for
+\(z_1,P_0\) is below .00035. Since this holds also for a prefix
+ending at a putative first equality, the bootstrap closes
+by increasing radius.
+
+\subsection{The incident harmonic and the cylinder at launch}
+
+The endpoint estimates at \(\xi=8\) give
+\[
+ w<.000298,\qquad |q|<.002,\qquad k<.00032,\qquad a<.00055.
+\]
+For these last three bounds add \(z_1\) to the trial \(q\) cap,
+use \(1+k\le(1+\widetilde k)e^{P_0}\), and
+\(a\le\widetilde a/(1-1.1P_0)\). These are uniform endpoint
+bounds on the region. Let \(G\) be the real first harmonic of
+\(\widetilde Q(s,8)\). The alternating Chebyshev sums and temporal
+Fourier coefficients at that face give
+\[
+ |G|<.00253,\quad |G'|<.0047,\quad
+ |\widetilde Q(s,8)-G(s)|<3.7\cdot10^{-8}.
+\]
+Beyond 8 assume \(|Q|\le .003\) on a radial prefix. Then
+\(|q|\le.003,\ k\le.00032,\ a\le .00055e^{-.99968(\xi-8)}\).
+In particular \(|\mathcal F|<.0031\).
+On the backward incoming ray let \(s_8\) be the time at radius 8.
+The excess time \(s-s_8-(\xi-8)=\int_{s_8}^s a\,ds'\)
+is bounded by \(.00055/[.99968(1-.00055)]\), using \(d\xi/ds=1-a\).
+Consequently
+\[
+ |Q-G(s-\xi+8)|\le
+ .000298+3.7\cdot10^{-8}
+ +(.0031+.0047)\frac{.00055}{.99968(1-.00055)}<.00031 .
+\]
+The implied bound \(|Q|<.00284\) excludes first contact.
+
+Now use \(R=C R_i\) as unit of radius, time and mass. Reset \(u=0\)
+at the exterior launch \(s=iT\), and write \(x=r/R\).
+Incoming rays are labelled by their launch radius \(v\) in these
+units. In particular the same chosen generator has \(v_0=1/C\).
+As \(e^8<C\), all \(1\le v\le V_*\) lie in the controlled
+harmonic range on the launch cone. Thus
+\begin{equation}\label{mass:eq:launch-incident}
+\begin{aligned}
+ |Q(0,v)-G(iT-\log(Cv)+8)|&<.00031,\qquad
+ |Q(0,v)|<.00284 &&(1\le v\le V_*),\\
+ |Q(0,v)|&\le.35 &&(v>V_*) .
+\end{aligned}
+\end{equation}
+At \(x=1\), use \((x(1-d))_x=2dq^2\) from \(x=e^8/C\)
+to 1. With subscript 1 denoting this cylinder, we have
+\[
+ Y_1(0):=q_1(0)^2-\tfrac12\log d_1(0)
+ \le .003^2-\tfrac12\log\big(1-.00032 e^8/C-2(.003)^2\big)<.00018 .
+\]
+The oscillatory comparison has been used only on a finite range
+of launch labels. The exterior beyond that range still has its
+own incoming data, controlled here by the divided comparison.
+
+\section{Escaping cuts and the asymptotic end}\label{mass:sec:escape}
+
+Use launch units \(R=C R_i\) from now on, including for mass.
+The launch is \(u=0\), \(v=x(0,v)\), \(x=r/R\).
+The wedge outside \(v_0=1/C\) is attached to the actual inner solution.
+A smooth increasing change of outgoing time, if used in the
+restart, is undone on the common core. In particular \(u_A\) denotes
+the time of the marginal sphere in these coordinates. Set
+\[
+ a_0=.0034,\qquad \alpha=a_0e^{-4T}/C,\qquad
+ x_A=r_A/R>\alpha,\qquad M_0=\sup_{v\ge v_0}m(0,v)<\infty .
+\]
+The argument works also with \(a_0=.0028\).
+Section~\ref{mass:sec:trap} supplies a regular inner trace through \(u_A\)
+with \(x(u,v_0)\ge x_A\) there. Only the trace and its compact
+past are needed. We do not presume regular outgoing areal coordinates
+on the whole cut through \(A\).
+
+\subsection{Continuation without division by the expansion}
+
+Write the metric in units \(R^2\) as
+\(-\Omega^2 du\,dv+x^2d\omega^2\). Put
+\[
+ a_-=x_u<0,\quad \kappa=-\Omega^2/(4a_-)>0,\quad
+ \lambda=x_v,\quad d=1-2m/x,\quad
+ \zeta=x\psi_u,\quad\vartheta=x\psi_v .
+\]
+Here each partial derivative holds the opposite null label fixed.
+The equations needed on a finite label rectangle are
+\begin{equation}\label{mass:eq:ex-rect}
+\begin{aligned}
+ (\log(-a_-))_v&=2\kappa m/x^2,&
+ \zeta_v&=-a_-\vartheta/x,\\
+ x_u&=a_-,&m_u&=d\zeta^2/a_-,\\
+ \kappa_u&=2\kappa\zeta^2/(xa_-),&
+ \vartheta_u&=-\kappa d\zeta/x,\\
+ \lambda&=\kappa d,&m_v&=\vartheta^2/\kappa .
+\end{aligned}
+\end{equation}
+These follow from the mixed radius equation, the wave equation
+and the two null constraints as in \eqref{mass:eq:trap-null}--\eqref{mass:eq:trap-flux}.
+For clarity, integrate the first row from \(v_0\) using the given inner
+trace, then solve the next two rows as an ODE on continuous profiles
+in \(v\). The integrals, products, exponentiation and reciprocals
+are locally Lipschitz on sets with bounded profiles and \(x,-a_-,\kappa\)
+bounded below by positive constants. For smooth data the last row
+propagates. In fact the errors \(L=x_v-\kappa d\),
+\(E=m_v-\vartheta^2/\kappa\) satisfy
+\[
+ L_u=0,\qquad E_u=\frac{2\zeta^2}{xa_-}(mL/x-E).
+\]
+The scalar differential is then closed by the two scalar equations.
+Conversely, differentiating \(\Omega^2=-4a_-\kappa\) gives
+\[
+ (\log\Omega^2)_{uv}
+ =-4a_-\kappa m/x^3-4\zeta\vartheta/x^2,\qquad
+ (a_-/\Omega^2)_u=-2x\psi_u^2/\Omega^2 .
+\]
+Together with \(x_{uv}=2a_-\kappa m/x^2\) and the outgoing
+constraint below, these recover the Einstein equations even at
+\(d=0\).
+The integral formulas use derivatives of the profiles of order at
+most \(j-1\) for \(j\) derivatives of \(a_-,\zeta\) in \(v\).
+Differentiating the ODE \(j\) times therefore gives a linear
+top-order estimate with bounded lower-order terms. Local construction
+in each \(C^j\) and uniqueness in \(C^0\) justify this argument.
+The transverse jets at the inner edge agree by the same equations
+and the common launch data.
+
+Up to a first zero of \(\lambda\) and through \(u_A\) if reached,
+\(x\ge x_A\), and \(0\le m\le M_0\) by the two mass signs
+and the positive inner mass. Indeed, on the inner ray alone the
+flux before its first zero gives \(m(u,v_0)\ge m(u_A,v_0)=x_A/2\).
+Also \(\kappa\le\kappa(0,v)\).
+On each finite rectangle the first integral in \eqref{mass:eq:ex-rect}
+bounds \(-a_-\) above and away from zero by the smooth inner
+trace. The second gives
+\(\|\zeta\|_\infty\le C_V(1+\|\vartheta\|_\infty)\)
+on each slice up to label \(V\). Grönwall's inequality for
+\(\vartheta\) bounds both, and integration of \((\log\kappa)_u\)
+then bounds \(\kappa\) away from zero. These bounds yield a smooth
+limit and local continuation even at \(\lambda=0\). None of these
+continuation constants has to be uniform in \(V\) or in the member.
+On the limiting rectangles,
+\[
+ \lambda_u=2a_-\kappa m/x^2\le0,\qquad
+ \partial_v(\lambda/\Omega^2)=-2x\psi_v^2/\Omega^2\le0 .
+\]
+The second identity follows by differentiating \(-d/(4a_-)\).
+Thus an outgoing cut attaining unbounded radii has positive expansion
+throughout. On such cuts \(0<\lambda\le1\).
+
+\subsection{The endpoint and the lower bound}
+
+\begin{lemma}\label{mass:lem:escape}
+The escaping cuts from launch form an interval \([0,u_H)\) with
+\(0<u_H\le u_A\). Each finite rectangle has a regular limit at
+\(u_H\). For the mass in launch units,
+\[
+ \mathcal M(u)=\lim_{v\to\infty}m(u,v),\qquad
+ m_f=\lim_{u\uparrow u_H}\mathcal M(u),
+\]
+both limits exist and
+\begin{equation}\label{mass:eq:escape-floor}
+ M_0\ge\mathcal M(u)\ge m_f\ge m_A/R=x_A/2,\qquad
+ x(u_H,v)\le 2m_f\quad(v\ge v_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call a cut escaping if it exists on every finite truncation in the
+regular characteristic development and reaches unbounded radius.
+The launch escapes by Section~\ref{mass:sec:exterior}. The incoming past of
+each regular point is present, and \(a_-<0\), so all previous cuts
+reach at least the same radii. No cut through or after the marginal
+point on the inner ray can escape. At \(A\) this follows from
+outgoing focusing, and later unbounded radii would force unbounded
+radii already on that cut. Equivalently one can first take the
+supremum only through \(u_A\) and use the finite-radius conclusion
+below to exclude later escape.
+
+Here is the openness argument, including uniformity over the
+unbounded label interval. Suppose a cut in the closure of an initial
+escaping interval reaches \(x>2M_0\) at some finite \(V\).
+The preceding continuation estimates give that cut on the full
+finite rectangle. At \(V\), \(d>0\), hence \(\lambda>0\) and
+outgoing focusing gives strict positivity all the way in to
+\(v_0\). In particular the time is strictly less than \(u_A\).
+Continue this rectangle slightly farther, keeping \(\lambda>0\)
+and \(x(u,V)\ge R_*>2M_0\) throughout. On any larger finite
+truncation a first zero beyond \(V\) would require \(x=2m\le2M_0\)
+at radius at least \(R_*\), which is impossible. Continuation thus
+covers that truncation to the same time. Moreover for \(v\ge V\),
+\[
+ \log\frac{\kappa(0,v)}{\kappa(u,v)}
+ =\int_0^u\frac{2(-m_u)}{x-2m}\,du'
+ \le\frac{2M_0}{R_*-2M_0}.
+\]
+Since \(\kappa(0,v)=1/d(0,v)\ge1\), this gives a uniform positive
+lower bound for \(\lambda=\kappa d\) there. Integrating in \(v\)
+proves escape. This argument applies at launch itself. It excludes
+escape at the supremum and shows that \(x(u_H,v)\le 2M_0\) for
+every finite \(v\ge v_0\).
+
+On the escaping interval \(m_v\ge0,\ m_u\le0\), so both limits
+exist by monotonicity, and on each cut
+\[
+ \mathcal M(u)\ge m(u,v_0)\ge m(u_A,v_0)=x_A/2 .
+\]
+For the sharper horizon estimate restart the openness argument
+at any \(u'<u_H\) with bound \(\mathcal M(u')\) in place of \(M_0\).
+On the tail at \(u'\), \(\kappa(u',v)\) is uniformly positive by
+the preceding logarithmic estimate starting at launch with a
+sufficiently large label. On any remaining finite interval it has
+a positive minimum. Thus \(x(u_H,v)\le2\mathcal M(u')\).
+Let \(u'\uparrow u_H\) at fixed \(v\). This gives
+\eqref{mass:eq:escape-floor} without interchanging the two limits.
+\end{proof}
+
+Every later point with a regular incoming past from the launch
+has bounded radius, by comparison on its label with \(u_H\)
+(or with \(v_0\) for smaller labels). Future causal curves have
+nondecreasing outgoing time. Once the asymptotic end is constructed
+in Section~\ref{mass:sec:infty}, these facts give the horizon for that
+end. The regular trapped sphere lies strictly on the nonescaping
+side. This reasoning is within the characteristic future, subject
+to the identification specified in Section~\ref{mass:sec:scope}.
+
+\paragraph{Fields used on the escaping side.}
+Now use \((u,x)\), \(b=-a_-\), \(g=b/d\). The incoming derivative
+is \(D=\partial_u-b\partial_x\). Define
+\[
+ Z=-xD\psi/b,\qquad W=q-Z=(x/b)\partial_u\psi|_x,\qquad
+ P=Q+kq=(x/b)\partial_u h|_x,\qquad Y=q^2-\tfrac12\log d .
+\]
+Here \(Z\) is unrelated to the initial section direction.
+The identity for \(P\) uses \(Dh=b_x q\). In particular
+\begin{equation}\label{mass:eq:escape-fields}
+ m_x=dq^2,\quad Dm=-bdZ^2,\quad
+ \partial_u m|_x=bd(q^2-Z^2),\quad x(\log b)_x=k .
+\end{equation}
+We next bound \(Y\) at \(x=1\) for the entire escaping interval.
+No estimate on the duration of that interval is assumed.
+
+\section{Two exterior estimates under a cylinder bound}\label{mass:sec:barriers}
+
+Work up to a finite escaping cut in Section~\ref{mass:sec:escape}.
+Assume on the interval from launch through this cut that
+\[
+ Y_1=q_1^2-\tfrac12\log d_1\le Y_*=.011 .
+\]
+Equality at the final time is allowed. This is the only smallness
+assumption on the cylinder during this calculation.
+Use \(t=\int_0^u b_1\,du'\), \(c_b=b/b_1\), and, for \(x\ge1\),
+\[
+ y=\frac{x}{t+x},\qquad \chi=\frac{v}{t+x},\qquad
+ \mathcal D=\frac{x}{c_b}\partial_t-x\partial_x .
+\]
+The subscript in \(c_b\) is a name for the normalized speed.
+In this section all quantities are in launch units. In particular
+\(x(0,v)=v\). The radial and transport equations become
+\begin{equation}\label{mass:eq:barrier-pde}
+\begin{aligned}
+ (xq)_x&=Q,& (x(1-d))_x&=2dq^2,& x(\log c_b)_x&=k,\\
+ (\mathcal D+1)Q&=\mathcal R,&
+ \mathcal R&=2kQ+2(1+k)q^3-3kq .
+\end{aligned}
+\end{equation}
+As \(c_b\ge1\) and \(dx/dt|_v=-c_b\), \(t+x\) is nonincreasing
+on each incoming ray and \(\chi\ge1\). Integration along it gives
+\begin{equation}\label{mass:eq:barrier-ray}
+ \frac{Q(t,x)}{x}=\frac{Q(0,v)}v+\int_x^v
+                         \mathcal R(t_\xi,\xi)\frac{d\xi}{\xi^2},
+\end{equation}
+where \(t_\xi\) is its earlier time at radius \(\xi\). Indeed
+\(dQ/dx|_v=(Q-\mathcal R)/x\). At fixed \(t\), \(v\) increases
+with \(x\) on escaping cuts. Thus both the past incoming segments
+of these points and the radial segments down to 1 remain inside
+a truncation by any outer label. At the cylinder the incoming
+rays are leaving the region, so no \(Q\) boundary value is needed
+there.
+
+\paragraph{A speed estimate.}
+Suppose that on the past segment of an incoming ray at positive
+time, \(c_b\le c_0(1+x/t)^\delta\), with \(c_0\ge1\) and
+\(0<\delta<1\). For \(\theta=t/(t+x)\), integrate from 0 to \(t\),
+using that earlier radii do not exceed \(v\). The majorant
+\(c_0(t+v)^\delta (t')^{-\delta}\) is integrable down to \(t'=0\).
+It follows that
+\begin{equation}\label{mass:eq:barrier-speed}
+ \chi\le1-\theta+
+ \frac{c_0(1+\chi)^\delta}{1-\delta}\theta^{1-\delta}
+ \le \frac{c_0(1+\chi)^\delta}{1-\delta}.
+\end{equation}
+The intermediate expression increases in \(\theta\in[0,1]\).
+Since \(\chi/(1+\chi)^\delta\) increases for \(\chi\ge1\),
+one strict test at a proposed upper limit for \(\chi\) suffices.
+
+\subsection{Incoming labels in the harmonic range}
+
+Put
+\[
+ A=.0035,\quad B=.00345,\quad N=.1084,\quad
+ H=.0266,\quad D_2=.00023,\qquad
+ \bar k=H/x+D_2y^2 .
+\]
+We claim that for \(v\le V_*\) and \(x\ge1\),
+\begin{equation}\label{mass:eq:barrier-near}
+ |Q|<Ay+B/x^2,\qquad |q|\le Ay+N/x,\qquad
+ k\le\bar k,\qquad \chi<1.05 .
+\end{equation}
+At launch the \(Q\) inequality is strict by
+\eqref{mass:eq:launch-incident}. Until a possible first contact,
+integrate the first radial equation in \eqref{mass:eq:barrier-pde}
+from 1 to \(x\). With \(n_1=|q_1|+B<N\) and \(y\) increasing
+in \(x\) on the cut, this gives \(|q|\le Ay+n_1/x\).
+The energy assumption implies
+\[
+ 1-d_1+2q_1^2\le 2Y_*,\qquad
+ 1-d_1+2n_1^2\le2(\sqrt{Y_*}+B)^2<.0235 .
+\]
+This joint estimate is needed before replacing \(n_1\) by \(N\).
+From the mass equation, \(d\le1\), and the same radial monotonicity,
+\[
+ 1-d\le \frac{.0235+4NAy\log x}{x}+2A^2y^2.
+\]
+Since \(\log x/\sqrt{x}\le2/e<.736\), the cross term is at most
+\(.0023/x+(2NA\cdot.736)^2 y^2/.0023\). Put
+\[
+ f_0=.0235+.0023,\qquad
+ f_2=2A^2+(2NA\cdot.736)^2/.0023 .
+\]
+Then \(d\ge1-f_0-f_2>0\), and
+\(f_0/(1-f_0-f_2)<H,\ f_2/(1-f_0-f_2)<D_2\).
+Dividing \(1-d\) by \(d\) proves the claimed bound on \(k\).
+Integrating its upper bound against \(dx/x\), using
+\(y^2\le y\), gives \(c_b\le e^H(1+x/t)^{D_2}\) for \(t>0\).
+Equation~\eqref{mass:eq:barrier-speed} gives \(\chi<1.05\) since
+\(e^H(2.05)^{D_2}/(1-D_2)<1.05\).
+
+To estimate the transport source, weighted Cauchy--Schwarz gives
+\[
+ (Ay+N/x)^2\le(A^2/D_2+N^2/H)\bar k,\qquad
+ 2(1+H+D_2)(A^2/D_2+N^2/H)<3 .
+\]
+It follows that \(2(1+k)|q|^3\) and \(3k|q|\) are both at most
+\(3\bar k|q|\). They occur with opposite signs in \(\mathcal R\),
+so their difference costs only this single bound. Thus
+\[
+ |\mathcal R|\le \bar k\big(5Ay+(2B+3N)/x\big).
+\]
+On the preceding incoming segment, \(y(t_\xi,\xi)\) is at most
+\(y_\xi=\min(1,\xi/(t+x))\). Splitting at \(t+x\) gives the bounds
+\[
+\begin{array}{c|cccc}
+ j(\xi)&\xi^{-2}&y_\xi/\xi& y_\xi^2/\xi&y_\xi^3\\ \hline
+ x\int_x^\infty j(\xi)\,d\xi/\xi^2\ \le&
+ 1/(3x^2)&y/x&.607y/x&1.5y .
+\end{array}
+\]
+Indeed the last three values before relaxation are
+\((1-y/2)y/x,\ y(\log(1/y)+1/2)y/x,\ (3-y^2)y/2\).
+The middle coefficient has maximum \(e^{-1/2}<.607\).
+Define
+\[
+ J=5HA+.607D_2(2B+3N),\qquad J_3=H(2B+3N)/3 .
+\]
+The resulting estimate retaining the radial powers is
+\begin{equation}\label{mass:eq:barrier-source}
+ \left|Q(t,x)-\frac{x}{v}Q(0,v)\right|
+ \le J\frac{y}{x}+\frac{J_3}{x^2}+7.5D_2 A y .
+\end{equation}
+In particular \(x/v\le y\), \(.00284+J+7.5D_2 A<A\) and
+\(J_3<B\). This excludes both signs of contact and proves
+\eqref{mass:eq:barrier-near}. The argument applies also at \(v=V_*\)
+and at \(x=1\).
+
+\subsection{Distant incoming labels}
+
+Write \(a=.9999,\ w_0=.3501,\ \beta=8.01\), where \(a\) is
+now a constant exponent. Put
+\[
+ F(y)=\frac{w_0 y^a}{\sqrt{1-(\beta/a)w_0^2(1-y^{2a})}},
+ \qquad c=2.001 .
+\]
+Since \(\beta w_0^2<a\),
+\[
+ yF'=F(a-\beta F^2)>0,\qquad .35y\le F\le\min(w_0,2.62y^a).
+\]
+For \(v\ge V_*\) the required comparison is
+\begin{equation}\label{mass:eq:barrier-far}
+ |Q|<F(y)+B/x^2,\qquad |q|\le F(y)+N/x,\qquad
+ k\le .025/x+cF(y)^2,\qquad \chi<4 .
+\end{equation}
+Test \(|Q|\) and \(\chi\) simultaneously up to a possible first
+equality. Both tests are strict at \(t=0\) by
+\eqref{mass:eq:launch-incident} and on entry from the preceding range
+by \eqref{mass:eq:barrier-near}. Fix a point of this closed bootstrap
+region, with \(v\ge V_*\). At smaller radii on its cut, including
+the part with \(v<V_*\), we have \(|Q(t,\xi)|\le F+B/\xi^2\)
+with \(F\) frozen at the given endpoint, because \(F\) is increasing
+and \(Ay\le F(y)\). Consequently \(|q(t,\xi)|\le F+n_1/\xi\).
+
+\paragraph{A joint metric estimate.}
+Set \(f=1-d,\ f_c=2F^2/(1+2F^2)\). On this radial segment
+\[
+ (\partial_{\log\xi}+1+2F^2)(f-f_c)=2d(q^2-F^2).
+\]
+The kernel for a positive source is \((\xi/x)^{1+2F^2}\le\xi/x\).
+Bound the initial positive part by \(1-d_1\) and use
+\(2(q^2-F^2)_+\le4Fn_1/\xi+2n_1^2/\xi^2\).
+The same joint inequality as before yields
+\[
+ f-f_c\le\Delta=\frac{.0235+4NF\log x}{x},\qquad
+ k\le2F^2+\frac{(1+2F^2)^2\Delta}{1-(1+2F^2)\Delta}.
+\]
+The denominator is positive and the last fraction is at most
+\(.025/x+.001F^2\) by the following two tests.
+\begin{itemize}
+\item For \(x\le10^9\), the assumption \(\chi\le4\) gives
+\(y\le4x/V_*\), hence \(F\le2.62(4\cdot10^9/V_*)^a<5.25\cdot10^{-8}\).
+Using this cap and \(\log x\le\log(10^9)\) in \(x\Delta\) gives
+a fraction below \(.025/x\).
+\item For \(x>10^9\), monotonicity of \((\log x)/x\) gives
+\(\Delta<5\cdot10^{-9}\) with \(F\le w_0\).
+Use \(2N\log x/\sqrt{x}<.00017\) and
+\(2F/\sqrt x\le F^2+1/x\) to get
+\(\Delta\le.02367/x+.00017F^2\).
+Since \((1+2F^2)^2\le1+4.5F^2\), the numerator is then at most
+\(.02367/x+(.00017+4.5\cdot5\cdot10^{-9})F^2\).
+Divide by \(1-(1+2w_0^2)5\cdot10^{-9}\).
+\end{itemize}
+
+\paragraph{Closing the label comparison.}
+On both ranges we now have \(k\le H/x+\min(.246,14y^{2a})\).
+For \(t>0\), integrate against \(dx/x\). Below \(t/8\) use
+\(y\le x/t\), and above \(t/8\) use the constant .246.
+Empty portions contribute zero. This gives
+\[
+ \log c_b\le H+\frac{14}{2a\,8^{2a}}
+              +.246\log\big(8(1+x/t)\big),
+ \qquad c_b\le2(1+x/t)^{1/4}.
+\]
+This estimate applies along the entire past segment under
+consideration. Since \(2\cdot5^{1/4}/(.75)<4\), the speed
+test \eqref{mass:eq:barrier-speed} excludes \(\chi=4\).
+
+\paragraph{Closing the scalar comparison.}
+We have \(\mathcal D y=-y^2/c_b-y(1-y)\ge-y\).
+Hence the upper comparison function satisfies
+\[
+ (\mathcal D+1)(F+B/x^2)\ge (1-a)F+\beta F^3+3B/x^2.
+\]
+If \(F\le .0005/x\), then
+\(k\le .02501/x,\ |Q|\le .00395/x,\ |q|\le .1089/x\).
+The opposite signs of the two pure scalar terms give
+\[
+ x^2|\mathcal R|
+ \le 2(.02501)(.00395)+
+ \max\{2(1.026)(.1089)^3,3(.02501)(.1089)\}<3B .
+\]
+If \(F>.0005/x\), then \(x>2\cdot10^6\) since
+\(2.62(4x/V_*)^a x\le.0005\) through that radius.
+
+For the latter case, first decrease \(k\) to
+\(k'=\min(k,cF^2)\). Project \(q,Q\) separately onto \([-F,F]\).
+The three changes have sizes at most \(.025/x,N/x,B/x^2\).
+On the resulting box, \(2k'|Q|\le2cF^3\). The absolute value of
+the odd cubic \(2(1+k')q^3-3k'q\) is largest at an endpoint or
+at \(q^2=k'/[2(1+k')]\). At an endpoint the positive and negative
+extremes are bounded by \(2(1+cw_0^2)F^3\) and \((3c-2)F^3\).
+An interior stationary value has magnitude at most
+\(2c\sqrt{c/2}F^3\). Thus on this box the full source costs at most
+\[
+ [2c+\max\{2(1+cw_0^2),3c-2,2c\sqrt{c/2}\}]F^3<\beta F^3 .
+\]
+During the changes \(|q|\le\min(218F,.351)\) and
+\(|Q|\le1.001F\), by the case assumptions. In the first change
+\(|\partial_k\mathcal R|\le2|Q|+3|q|\).
+At the lowered \(k'\), the \(q\) derivative is bounded by
+\(\max(6(1+cw_0^2)q^2,3cF^2)\) and the \(Q\) derivative by \(2cF^2\).
+The total change in the source is therefore at most
+\[
+ \big[.025(2.002+3\cdot218)
+  +N\max\{6(1+cw_0^2)(.351)218,3cw_0\}+2cw_0 B\big]F/x
+ <79F/x<(1-a)F .
+\]
+This strictly excludes equality for either sign of \(Q\) along
+the incoming ray. Thus both bootstrap inequalities hold on all
+finite incoming truncations, proving \eqref{mass:eq:barrier-far}
+on their union. The scalar tests in these comparisons are of the
+kind collected in Section~\ref{mass:sec:arithmetic}.
+
+\paragraph{Consequence for a moving outer boundary.}
+When a label crosses the cylinder at clock time \(s\), the past
+segment down to that crossing has \(t+x\ge1+s\). Here \(s\)
+is a new clock, independent of the earlier edge coordinate.
+For \(1\le x\le X=(1+b_*s)^h,\ b_*=1.5,\ h=.54\), we have
+\[
+ \sqrt{x}\,y\le\frac{(1+b_*s)^{3h/2}}{1+s}\le b_* .
+\]
+For \(v>V_*\), \(\chi<4\) at the crossing gives \(1+s>V_*/4\).
+On this part,
+\[
+ \sqrt{x} F\le2.62\, b_*^{h(a+1/2)}
+ (V_*/4)^{h/2-(1-h)a}<.00245 ,
+\]
+since the exponent of \(1+s\) is strictly negative.
+Consequently on the whole moving region
+\[
+ xk\le K=.0272,\qquad \sqrt x\,|q|\le M=.1141 .
+\]
+Indeed in the near range use \(H+D_2b_*^2<K,\ N+Ab_*<M\).
+In the distant range use \(.025+c(.00245)^2<K,\ N+.00245<M\).
+All conclusions here assume the single cylinder bound
+\(Y_1\le Y_*\) up to the chosen finite cut. No passage to a
+limiting cut was needed.
+
+\section{The mass estimate on the cylinder}\label{mass:sec:cyl}
+
+Keep the bootstrap \(Y_1\le Y_*\) on an arbitrary closed interval of
+escaping cuts. We obtain a strict improvement on the whole interval.
+The first estimate uses the positive mass on the inside of the
+cylinder. The second uses the small incident wave on the outside.
+
+\subsection{Two fluxes on an inward wedge}
+
+\begin{lemma}\label{mass:lem:wedge}
+For \(B_c\ge1\), either \(f=q\) or \(f=Z\), and any escaping time \(u_e\),
+\begin{equation}\label{mass:eq:wedge}
+ \frac1{B_c^2}\int_0^{u_e}bd f^2(u,B_c)\,du
+ \le\frac1{2\alpha}-\frac1{2B_c}.
+\end{equation}
+No smallness assumption on \(Y\) is needed for this estimate.
+\end{lemma}
+\begin{proof}
+Using \eqref{mass:eq:escape-fields} gives
+\(xDq/b=Z+kq,\ xDd/b=2dZ^2-(1-d)\).
+With \(f_0=dq^2/x^2-m/x^3\) and \(j=bdq^2/x^2\), this yields
+\[
+ \partial_u f_0-\partial_x j
+     =\frac{bd}{x^3}\big((q+Z)^2+2q^2 Z^2\big)\ge0 .
+\]
+In particular the \(kq^2\) coefficient from \(D(dq^2)\) cancels
+the one from \(b_x\). Integrate between the incoming curve
+\(l(u)=x(u,B_c)\) and \(x=B_c\). Initially the width is zero.
+Because \(l'=-b(u,l)\), the upper bound on the outer flux is
+\[
+ \int_0^{u_e} j(u,B_c)\,du
+ \le \int_{\rho}^{B_c} f_0(u_e,x)\,dx+
+          \int_0^{u_e}(j-bf_0)(u,l(u))\,du,\qquad \rho=l(u_e).
+\]
+Indeed the time derivative of the slice integral adds \(b f_0\)
+at the lower edge. There \(j-bf_0=bm/x^3\). Using \(dx=-b\,du\)
+on that edge and integrating \(m_x/x^2\) by parts on the final cut,
+the right side is
+\[
+ \frac{m_e(B_c)}{B_c^2}-\frac{m_e(\rho)}{\rho^2}
+ +\int_\rho^{B_c}\frac{m_e(x)+m_i(x)}{x^3}\,dx ,
+\]
+where \(m_e\) is the final profile and \(m_i\) is the profile on
+the moving edge. For \(Z^2\) subtract the integrated
+\(\partial_u m|_x/B_c^2\) on the cylinder. This replaces \(m_e(B_c)\)
+by \(m(0,B_c)\). Both profiles are at most \(x/2\), and
+\(m_e(\rho)\ge m(u_e,v_0)\ge\alpha/2\) by radial monotonicity.
+Each bound is therefore at most
+\[
+ \rho^{-1}-(2B_c)^{-1}-\alpha/(2\rho^2)
+ \le (2\alpha)^{-1}-(2B_c)^{-1}
+\]
+by \((\rho-\alpha)^2\ge0\). This uses no lower bound on \(d\)
+inside \(x=1\).
+\end{proof}
+
+\subsection{Projecting onto the cylinder}
+
+For a finite final clock \(S=t(u_e)\), parameterize each incoming
+ray that crosses \(x=1\) by its crossing time \(s\in[0,S]\).
+At the crossing \(dx=-b_1\,du+\lambda_1\,dv=0\), so
+\(ds=\lambda_1\,dv\) with \(0<\lambda_1\le1\). Every such ray
+starts at \(x=v\ge1+s\). Use the portion \(1\le x\le X(s)\)
+of its past, where \(X=(1+b_*s)^h,\ b_*=1.5,\ h=.54\).
+It lies in the solution since \(0<X'\le.81\), \(X(0)=1\).
+Section~\ref{mass:sec:barriers} gives \(xk\le K,\ \sqrt{x}|q|\le M\)
+on this region. For this section \(h\) as an exponent denotes .54.
+
+Use variables \(s,\ell=\log x\), and put
+\[
+ a_b=\frac{\lambda(u,v)}{\lambda_1(v)},\qquad
+ \dot f=\frac{x}{a_b}\partial_s f|_x=\frac{x}{b}\partial_u f|_x .
+\]
+Here \(a_b\,ds=b\,du\) at fixed \(x\) follows from
+\(dx=-b\,du+\lambda\,dv\). The derivative at fixed \(s\) is
+\(\partial_\ell f=x\partial_x f|_u-\dot f=-xDf/b\).
+It follows that
+\begin{equation}\label{mass:eq:cyl-system}
+\begin{aligned}
+ (\log a_b)_\ell&=k,& k_\ell&=(1+k)(2Z^2-k),\\
+ q_\ell&=-(1+k)q+W,& P_\ell&=(1-2k)P-A_bW,\\
+ A_b&=2(1+k)q(q+Z)-k,& \dot q&=P-W,\\
+ \dot k&=2(1+k)(2qW-W^2),& \dot Y&=2qP-W^2 .
+\end{aligned}
+\end{equation}
+For the first identity use \(\lambda_u=-2b\kappa m/x^2\).
+For \(P_\ell\) use \(Q_\ell=Q-\mathcal R\) in \eqref{mass:eq:barrier-pde}
+and differentiate \(kq\). The cubic terms combine by
+\(q^2-Z^2=(q+Z)W\). For the dotted equations use
+\(\dot d=-2d(q^2-Z^2)\). In particular \(1\le a_b\le e^K\)
+by integration from 1.
+
+Write \(L_s=\log X(s)\), and define
+\[
+ \varpi(s)=P(s,X)/X,\qquad
+ \delta=q-\frac{q_1}{a_b x}=\frac{1}{a_b x}\int_1^x a_b W\,d\xi,
+ \qquad G_b=-kq^2-\tfrac14(k-\log(1+k)).
+\]
+The integral follows by multiplying the \(q\) equation by \(a_b x\).
+Differentiation gives
+\[
+\begin{aligned}
+ \dot G_b&=-2kqP-qA_bW+kW^2/2,\\
+ (a_b qP)_\ell&=x\partial_sG_b+a_b(WP-kW^2/2),\\
+ (a_b\delta P)_\ell&=a_b(WP-2k\delta P-\delta A_bW).
+\end{aligned}
+\]
+Subtract the last two and integrate. Since \(a_b(q-\delta)P=q_1P/x\),
+\begin{equation}\label{mass:eq:project}
+ q_1P_1=q_1\varpi-\int_0^{L_s}x\partial_s G_b\,d\ell+
+ \int_0^{L_s} a_b(kW^2/2-2k\delta P-\delta A_bW)\,d\ell .
+\end{equation}
+After integration in \(s\), the middle term is
+\[
+ -\int_1^{X(S)}G_b(S,x)\,dx+
+       \int_0^S X'(s)G_b(s,X(s))\,ds
+ \le KM^2+K^2/8 .
+\]
+Indeed \(G_b\le0,\ X'\ge0\), the initial interval has zero length,
+and \(0\le k-\log(1+k)\le k^2/2\) bounds \(-G_b\) by
+\((KM^2+K^2/8)/x^2\). The sign of the moving boundary matters here.
+
+\subsection{Quantifying the error in the projection}
+
+Use the norms
+\[
+ U^2=\int_0^S W_1^2\,ds,\qquad I^2=\int_0^S X\varpi^2\,ds,\qquad
+ \|f\|^2=\int_0^S\int_0^{L_s}(a_b/x)|f|^2\,d\ell\,ds .
+\]
+From the equation for \(k_\ell\) we have on each incoming line
+\[
+ 2\int_0^{L_s} xZ^2\,d\ell
+ =[x\log(1+k)]_0^{L_s}+\int_0^{L_s}x(k-\log(1+k))\,d\ell
+ \le K+K^2/2 .
+\]
+Put \(D_*=K/2+K^2/4\), \(L_*=\max(K,2(1+K)M^2)\),
+\(N_*=2(1+K)M\). Then \(x|A_b|\le L_*+N_*\sqrt{x}|Z|\),
+using the opposite signs of \(2(1+k)q^2\) and \(-k\).
+
+Let \(z_0,w_0,p_0\) be \(\delta,W,P\) multiplied by
+\(\sqrt{a_b/x}\). The kernel mapping \(w_0\) to \(z_0\) for
+\(0\le\xi\le\ell\) is
+\[
+ e^{-3(\ell-\xi)/2}\sqrt{a_b(\xi)/a_b(\ell)}
+ \le e^{-3(\ell-\xi)/2}.
+\]
+Here and in the next kernel \(\xi\) is a logarithmic radius.
+Extending by zero outside the segment, the \(L^1\) and \(L^2\)
+norms of this majorant give
+\(\|z_0\|_2\le(2/3)\|w_0\|_2\) and
+\(\|z_0\|_\infty\le\|w_0\|_2/\sqrt3\) on the line.
+In particular the integral of \(\sqrt x|Z z_0w_0|\) is bounded
+by \(\sqrt{D_*/3}\|w_0\|_2^2\).
+By Cauchy--Schwarz in \(s\), the last term of \eqref{mass:eq:project}
+integrated over all the lines is at most
+\[
+ R_1\|W\|^2+R_2\|W\|\|P\|,\qquad
+ R_1=K/2+2L_*/3+N_*\sqrt{D_*/3},\qquad R_2=4K/3 .
+\]
+
+Integrate \((a_b^2P/x)_\ell=-a_b^2 A_b W/x\) from the outer
+boundary. The terminal part of \(p_0\) is
+\(e^{\ell/2}a_b(X)^2 a_b(x)^{-3/2}\varpi\), with squared norm
+on the line at most \(e^{4K}X\varpi^2\).
+The remaining kernel for \(\ell\le\xi\) is bounded by
+\(e^{3K/2}e^{-(\xi-\ell)/2}|A_b(\xi)|\).
+After removing the constant factor, the squares of the two
+Hilbert--Schmidt bounds for the \(L_*,N_*\) terms, respectively,
+are
+\[
+ \int_0^\infty e^{-2\xi}(1-e^{-\xi})\,d\xi=1/6,\qquad
+ D_*\max_{\xi\ge0} e^{-2\xi}(1-e^{-\xi})=4D_*/27 .
+\]
+This follows by integrating first in \(\ell\) and using
+\(\int xZ^2\,d\xi\le D_*\) in the second term. Hence
+\[
+ \|P\|\le C_I I+C_W\|W\|,\quad
+ C_I=e^{2K},\qquad
+ C_W=e^{3K/2}(L_*/\sqrt6+N_*\sqrt{4D_*/27}).
+\]
+
+For the reverse estimate integrate along outgoing rays.
+At fixed \(u\), \(dx/ds=a_b\ge1>X'\). Moving inwards from any
+point of the region, the ray stays below \(X\) and reaches \(1\)
+at \(s=t(u)\). Its intersection is a single interval, possibly
+ending at \(s=S\). The Jacobian \(a_b\,ds=b\,du\) changes the
+weight in the norm to \(b/x\). Because
+\(xW_x=P-kW\) at fixed \(u\) by differentiating \(x\psi_u=bW\),
+the field \(\sqrt{b/x}\,W\) has damping coefficient
+\((1+k)/2\) in logarithmic radius and source \(\sqrt{b/x}\,P\).
+The boundary majorant \(e^{-\ell/2}\sqrt{b_1}|W_1|\) has squared
+integral at most \(U^2\), since \(b_1\,du=dt\).
+The kernel \(e^{-(\ell-\xi)/2}\) for \(\xi\le\ell\) has
+\(L^1\) norm 2. This proves \(\|W\|\le U+2\|P\|\).
+
+As \(2C_W<1\), the two norm bounds close with
+\[
+ w_*=\frac{U+2C_I I}{1-2C_W},\qquad p_*=C_I I+C_W w_* .
+\]
+Expand \(2R_1 w_*^2+2R_2 w_*p_*=rU^2+cUI+q_*I^2\).
+Section~\ref{mass:sec:arithmetic} gives \(r<1\) and
+\(q_*+c^2/(4(1-r))<\sigma\) with \(\sigma=.722\)
+or \(.721666026789\). Completing the square bounds the expansion
+by \(U^2+\sigma I^2\). On the cylinder \(\dot Y_1=dY_1/ds\),
+so \(-W_1^2\) in \eqref{mass:eq:cyl-system} absorbs the \(U^2\) term.
+Combining \eqref{mass:eq:project} with \(Y_1(0)<.00018\) gives
+\begin{equation}\label{mass:eq:energy}
+ Y_1(S)\le D_0+2\int_0^S q_1\varpi\,ds,\qquad
+ D_0=.00018+2(KM^2+K^2/8)+\sigma I_{\max}^2 ,
+\end{equation}
+where \(I_{\max}\) can be any common bound for \(I\) on all prefixes.
+
+\subsection{Integrating the incident wave}
+
+Put \(p_1=(1+K)A,\ p_3=B+KN,\ L=e^{14T}<V_*\).
+At \(x=X\), use \(t+X\ge1+s\) and \(X\ge1\) to get
+\[
+ |\varpi|\le p_3/X^3+
+ \begin{cases}
+ p_1/(1+s),&v\le V_*,\\
+ 2.62(1+K)(1+s)^{-a},&v>V_* .
+ \end{cases}
+\]
+For instance \(F(y)/X\le 2.62 X^{a-1}/(1+s)^a\).
+The distant labels have \(1+s>V_*/4\). Define, for \(j=0,1\),
+\[
+ r_j=2a-1-hj>0,\qquad
+ f_j=\left[2.62(1+K)+\mathbf1_{\{j=0\}}p_3\right]
+ \sqrt{b_*^{hj}/r_j}\,(V_*/4)^{-r_j/2}.
+\]
+Squaring and integrating with weight \(X^j\le[b_*(1+s)]^{hj}\)
+bounds the distant term by \(f_j\) in the corresponding \(L^2\) norm.
+For \(j=0\) this includes the inverse cube by \(3h>a\).
+For \(j=1\) integrate the inverse cube separately on the full
+half-line, using \(\int_0^\infty X^{-5}ds=1/[b_*(5h-1)]\).
+This gives
+\begin{equation}\label{mass:eq:Imax}
+ I_{\max}=p_1\sqrt{b_*^h/(1-h)}+
+            p_3/\sqrt{b_*(5h-1)}+f_1 .
+\end{equation}
+
+On labels \(1\le v\le L\), \eqref{mass:eq:launch-incident} and
+\eqref{mass:eq:barrier-source} imply
+\[
+ \left|\varpi-\frac{G(iT-\log(Cv)+8)}{v}\right|
+ \le\frac{J_3+KN}{X^3}
+       +\frac{J+KA}{X(1+s)}+\frac{7.5D_2 A+.00031}{1+s} .
+\]
+Here \(kq/X\) costs at most \(K(Ay+N/X)/X^2\).
+The harmonic has angular frequency \(\pi/T\), so its absolute
+value has period \(T\). Since \(ds\le dv\), integrating its
+absolute contribution costs at most fourteen full periods in
+\(\log v\), each with mean bounded by \(2(.00253)/\pi\).
+Also \(1+s\le v\le L\), and \(X\ge(1+s)^h\).
+This proves the first bound below, even if the early interval is
+truncated. For \(L<v\le V_*\), the crossing estimate \(\chi<1.05\)
+implies \(1+s>L/1.05\), and \(1+b_*s>L\).
+Apply \eqref{mass:eq:wedge} at \(B_c=1\) with \(d_1\ge1-2Y_*\)
+and \(ds=b_1\,du\) there. Cauchy--Schwarz on the late pairing
+and integration of \(X^{-6}\) on \(1+b_*s>L\) give
+\begin{equation}\label{mass:eq:pairings}
+\begin{aligned}
+ E:=\int_{v\le L}|\varpi|\,ds
+ &\le14T[(2/\pi)(.00253)+7.5D_2 A+.00031]\\
+ &\qquad+\frac{J_3+KN}{b_*(3h-1)}+\frac{J+KA}{h},\\
+ B_{\rm late}:=2\int_{v>L}|q_1\varpi|\,ds
+ &\le\frac{2}{\sqrt{2\alpha(1-2Y_*)}}
+ \left[p_1\sqrt{1.05/L}
+ +\frac{p_3L^{1/2-3h}}{\sqrt{b_*(6h-1)}}+f_0\right].
+\end{aligned}
+\end{equation}
+
+To close the argument, \(v\) increases with \(s\), so the early
+portion is a prefix. There \eqref{mass:eq:energy} and \(q_1^2\le Y_1\)
+give \(Y_1(s)\le B_*(s)=D_0+2\int_0^s\sqrt{Y_1}\,|\varpi|\,ds'\).
+As \(D_0>0\), \((\sqrt{B_*})'\le|\varpi|\). At the end of that
+prefix \(B_*\le(\sqrt{D_0}+E)^2\). This bounds \(D_0\) plus the
+early pairing in \eqref{mass:eq:energy}, even if \(Y_1\) later decreases.
+Only now add the late pairing. For every finite endpoint,
+\begin{equation}\label{mass:eq:boot-close}
+ Y_1(S)\le(\sqrt{D_0}+E)^2+B_{\rm late}
+ \le Y_+ = .009134556062110 < Y_*
+\end{equation}
+using \(a_0=.0034,\ \sigma=.722\) in Section~\ref{mass:sec:arithmetic}.
+Since \(Y_1(0)<.00018\), continuity excludes a first equality
+with \(Y_*\). This closes the bootstrap. Under the stated launch and
+trapping inputs, all estimates of Section~\ref{mass:sec:barriers} hold
+throughout the escaping interval.
+
+\section{Future null infinity and the mass limits}\label{mass:sec:infty}
+
+Fix \(p>0\) for all limits in this section, until physical units
+are restored. The constants denoted by \(O_p\) may depend on
+this member, including the ratio \(R_0/R\), but are independent
+of how close the escaping cut is to the last cut. We again use
+\(h=(x\psi)_x\).
+
+\subsection{An infinite clock and a uniform radial tail}
+
+First \(t\uparrow\infty\) as \(u\uparrow u_H\).
+If \(t\le T_b<\infty\), choose a finite label
+\[
+ v>\max\{V_*,4(1+T_b),4(2M_0+T_b)\}.
+\]
+The distant speed bound \(\chi<4\) prevents this ray from reaching
+\(x=1\) on any escaping cut. It gives \(x\ge v/4-T_b>2M_0\)
+at the limit by fixed-label continuation, contradicting
+Lemma~\ref{mass:lem:escape}. This establishes divergence in the cylinder
+clock before any assertion about completeness at infinity.
+
+Let \(M_{\rm in}\) be the finite initial mass in units \(R\).
+Take a fixed radius \(B_0>\max(1,R_0/R,4M_{\rm in})\) beyond
+the support of the \emph{original} \(h\). On \(x\ge B_0\)
+from the original cone through every escaping cut, \(m\le M_{\rm in}\)
+by the incoming mass sign, hence \(d\ge1/2,\ k\le4M_{\rm in}/x\).
+Here \(q=O_p(1)\) by Lemma~\ref{mass:lem:ex-launch} before launch
+and Section~\ref{mass:sec:barriers} thereafter. All incoming past
+segments stay at radii at least their final radius. Since
+\(Dh=b_x q\), along each such segment
+\[
+ \frac{dh}{dx}\bigg|_v=-\frac{kq}{x},\qquad
+ |h(u,x)|\le4M_{\rm in}\int_x^\infty
+        \sup_{\text{cuts}}|q(\cdot,\xi)|\,\frac{d\xi}{\xi^2}.
+\]
+One may equivalently insert any common majorant for \(q\).
+Thus \(h=O_p(1/x)\), and at \(B_0\) the value of \(\psi=h-q\)
+is bounded uniformly. Radial integration of \((x\psi)_x=h\)
+from \(B_0\) gives \(\psi,q=O_p((1+\log x)/x)\).
+Substitution in the incoming integral gives
+\(h=O_p((1+\log x)/x^2)\), integrable in \(x\).
+A second radial integration followed by the incoming one yields
+\begin{equation}\label{mass:eq:tail}
+ x\psi=O_p(1),\qquad q=O_p(x^{-1}),\qquad h=O_p(x^{-2}) .
+\end{equation}
+Compact support was used only on the original cone. In particular,
+no vanishing scalar charge at infinity was assumed.
+
+The mass and lapse radial integrals now give
+\begin{equation}\label{mass:eq:bondi-exp}
+\begin{aligned}
+ 0\le\mathcal M(u)-m(u,x)&\le C_p/x,\qquad
+ 0<g_\infty(u)=\lim_{x\to\infty}g(u,x)<\infty,\\
+ g/g_\infty&=1+O_p(x^{-2}),\qquad
+ b/g_\infty=1-2\mathcal M(u)/x+O_p(x^{-2}).
+\end{aligned}
+\end{equation}
+Indeed \(\partial_x\log g=2q^2/x\). These are relative lapse
+bounds. There is no claim that \(g_\infty\) stays bounded near
+\(u_H\). In the clock \(dU_B=2g_\infty\,du\), the metric
+\(-4gb\,du^2-4g\,du\,dx+x^2d\omega^2\) has mixed coefficient
+\(-2+O_p(x^{-2})\) in front of \(dU_B\,dx\) and time coefficient
+\(-1+2\mathcal M(u)/x+O_p(x^{-2})\).
+Thus \(\mathcal M\) is the Bondi mass in launch units.
+
+\subsection{A smooth boundary on every compact time interval}
+
+Fix an escaping cut \(u_e<u_H\) and use the time interval
+from the original cone through \(u_e\). For \(z=1/x\) set
+\(F=x\psi,\ H=x^2h\), so \(q=z(zH-F)\). In a collar
+\(0<z\le z_0=1/B_0\) the equations are
+\begin{equation}\label{mass:eq:smooth}
+\begin{aligned}
+ F_z&=-H,\qquad m_z=-d(zH-F)^2,\qquad
+ (\log g)_z=-2z(zH-F)^2,\\
+ d&=1-2mz,\qquad b=gd,\\
+ (\partial_u+bz^2\partial_z)H
+   &=(-2zb+2mgz^2)H-2mgzF .
+\end{aligned}
+\end{equation}
+In particular there is no singular coefficient at \(z=0\).
+By \eqref{mass:eq:tail}, \(F,H,m\) are bounded. The smooth finite-radius
+trace at \(z_0\) and the lapse integral bound \(g\) and \(1/g\)
+on this compact interval.
+
+Here are the derivative estimates needed to pass to the boundary.
+Cut the collar off on the left by an incoming characteristic
+starting at small \(z>0\) on the original cone. Such truncations
+exhaust the collar, since \(dz/du=bz^2\) with \(b\) bounded here.
+The right edge \(z_0\) is outflow for transport. The radial
+integrals instead start at \(z_0\) and stay in the truncation.
+Put \(\beta=bz^2\) in this paragraph.
+If \(H\) has bounded spatial derivatives through order \(j-1\),
+the radial equations give bounds for \(F,m,g,\beta\) through
+order \(j\). For \(j\ge1\), \(H_j=\partial_z^jH\) solves
+\[
+ (\partial_u+\beta\partial_z)H_j=
+ (-j\partial_z\beta-2zb+2mgz^2)H_j+R_j ,
+\]
+where the product rule puts only the already bounded quantities
+in \(R_j\). The initial \(H\) vanishes on the collar.
+Integration on characteristics gives bounds independent of the
+truncation for every spatial derivative, by induction.
+
+For time derivatives, first recover \(\partial_u H\) and all its
+spatial derivatives by transport. The differentiated radial
+equations form a triangular system from \(z_0\) for
+\(F_u,m_u,(\log g)_u\), linear in the unknown of each successive
+equation with known smooth data there. The same reasoning works
+at time order \(j+1\) once all spatial derivatives through time
+order \(j\) are bounded. Thus every mixed derivative has a bound
+on the open collar. Bounds for one more spatial derivative imply
+uniform Cauchy convergence as \(z\downarrow0\). Integrating the
+derivative identities up to the boundary shows that the continuous
+limits are the corresponding derivatives of the extended fields.
+This proves smoothness on each compact interval without estimates
+through the endpoint \(u_H\).
+
+The conformal metric
+\[
+ z^2\,ds_{\rm phys}^2/R^2
+   =-4z^2 gb\,du^2+4g\,du\,dz+d\omega^2
+\]
+has radial determinant \(-4g^2\). The inverse \(zz\) entry is
+\(z^2d\), so \(z=0\) is a smooth null boundary with round unit
+sections. The intervals agree on overlaps. As a further check,
+\(W=F_u/b\) at fixed \(x\), and passing to the smooth limit in
+\eqref{mass:eq:escape-fields} gives the loss law in these conventions,
+\[
+ \frac{d\mathcal M}{du}=-\frac{(\partial_u F_\infty)^2}{g_\infty},
+ \qquad \frac{d\mathcal M}{dU_B}=-2(\partial_{U_B}F_\infty)^2,
+ \qquad F_\infty=F(u,0).
+\]
+
+\subsection{Completeness and the event horizon}
+
+We specify three length assertions. The first concerns individual
+rays and by itself would not prove the other two.
+\begin{enumerate}
+\item On an escaping outgoing radial null ray the physical affine
+differential is proportional to \(g\,dx\) since
+\(\Gamma^x_{xx}=\partial_x\log g\). Its length to infinity diverges
+by \eqref{mass:eq:bondi-exp}.
+\item On the conformal boundary in the unit-sphere gauge,
+\(\widetilde\nabla_{\partial_u}\partial_u
+ =(\partial_u\log g_\infty)\partial_u\), by the displayed metric.
+Thus the future affine differential there is proportional to
+\(g_\infty\,du=dU_B/2\). Since \(g_\infty\ge g_1\ge b_1\),
+the divergent cylinder clock gives
+\(\int^{u_H} g_\infty\,du=\infty\).
+\item We also check the transverse affine-length condition in the
+form discussed in \cite[\S5.4]{mass:dafermos}. Fix an escaping reference
+ray \(u_s\). On it \(\partial_u|_v\) is parallel along \(\partial_v\)
+in the double-null metric. Normalize the incoming affine tangent
+to equal this vector at \(u_s\). At fixed large \(v=V\), the
+physical affine length from \(u_s\) to \(u_H\) is
+\[
+ \mathcal L(V)=\int_{u_s}^{u_H}
+   \frac{g(u,V)\lambda(u,V)}{g(u_s,V)\lambda(u_s,V)}\,du .
+\]
+To see this, use the double-null connection and metric identities
+\[
+ \Gamma^u_{uu}=\partial_u\log\Omega^2,\qquad
+ \Gamma^u_{uv}=\Gamma^v_{uv}=0,\qquad \Omega^2=4g\lambda .
+\]
+The affine tangent on this interval is
+\(\Omega^2(u_s,V)\partial_u/\Omega^2(u,V)\).
+For each fixed escaping \(u\ge0\), \(x(u,V)\to\infty\).
+The logarithmic estimate of Lemma~\ref{mass:lem:escape} on this label
+with minimum radius \(x(u,V)>2M_0\) implies
+\(\kappa(u,V)/\kappa(0,V)\to1\), hence \(\lambda(u,V)\to1\).
+If \(u_s\) precedes launch, apply the same integral between
+\(u_s\) and 0 with \(M_{\rm in}\) and minimum radius \(V\).
+Fatou's lemma on every compact subinterval then gives
+\[
+ \liminf_{V\to\infty}\mathcal L(V)\ge
+    \int_{u_s}^{u_e}\frac{g_\infty(u)}{g_\infty(u_s)}\,du
+       \quad(u_s<u_e<u_H).
+\]
+The right side tends to infinity. This proof uses only lengths
+inside the regular escaping region.
+\end{enumerate}
+
+The end is therefore future complete in these senses. Every point
+on an earlier regular cut can follow an outgoing ray to this end.
+At and beyond \(u_H\) the uniform radius obstruction of
+Lemma~\ref{mass:lem:escape} and monotonicity of outgoing time along
+future causal curves preclude such a signal. Hence the limiting
+null cut is the event horizon relative to this end in the regular
+development. The strictly trapped sphere lies in its black-hole
+region. Identification with the Cauchy future requires the separate
+global argument. Neither a smooth point at future timelike infinity
+nor completeness inside the black hole is asserted.
+
+\subsection{The same final mass from finite radius and infinity}
+
+\begin{proposition}\label{mass:prop:limits}
+For every fixed \(B>2m_f\), the cylinder \(x=B\) lies on all
+sufficiently late escaping cuts in the exterior of \(v_0\), and
+\[
+ \lim_{t\to\infty}\sup_{x\ge B}|m(t,x)-m_f|=0 .
+\]
+In particular the limit at \(x=1\) is the final Bondi mass in
+launch units.
+\end{proposition}
+\begin{proof}
+First take \(B\ge1\). By \eqref{mass:eq:wedge} and monotone convergence
+for each nonnegative flux,
+\[
+ \int_0^\infty |\partial_t m(t,B)|\,dt
+ \le\int_0^\infty c_b d(q^2+Z^2)(t,B)\,dt
+ \le B^2/\alpha .
+\]
+Thus every such cylinder has a limit. Also \(c_b\ge1\) for
+\(x\ge1\), so for every fixed finite \(B\ge1\), Tonelli's theorem gives
+\[
+ \int_0^\infty [m(t,B)-m(t,1)]\,dt
+   =\int_1^B\int_0^\infty d q^2\,dt\,dx
+   \le\int_1^B x^2/(2\alpha)\,dx <\infty .
+\]
+The nonnegative difference already has a limit, which must be zero.
+Call the common limit \(m_\circ\). For each fixed \(B\ge B_0\)
+pass to \(t\to\infty\) in \eqref{mass:eq:bondi-exp} to find
+\(0\le m_f-m_\circ\le C_p/B\). Only then send \(B\to\infty\).
+It follows that \(m_\circ=m_f\). In particular \eqref{mass:eq:boot-close}
+gives \(2m_f\le1-e^{-2Y_+}<1\).
+
+For \(2m_f<B<1\), choose \(u'<u_H\) so late that
+\(2\mathcal M(u')<B\) and \(x(u',v_0)<B\).
+The second requirement is possible by \eqref{mass:eq:escape-floor}
+and fixed-label continuity. On all later escaping cuts, for
+\(B\le x\le1\),
+\[
+ d\ge1-2\mathcal M(u')/B=:\delta_B>0,\qquad
+ c_b=\exp\left(-\int_x^1 k\,\frac{d\xi}{\xi}\right)
+ \ge B^{1/\delta_B-1}>0 .
+\]
+The wedge proof starts just as well at \(u'\) with the incoming
+ray through each prescribed radius there. On this new wedge the
+inner mass is still at least \(\alpha/2\) and the initial width
+is zero. Thus the two integrals in the preceding paragraph
+are finite from \(t(u')\) onwards, using the positive lower
+bound for \(c_b\) on \([B,1]\) in the Tonelli estimate.
+Consequently \(m(t,B)\to m_f\) there as well. Finally
+\(m(t,B)\le m(t,x)\le\mathcal M(t)\) for all \(x\ge B\).
+Both endpoints converge to \(m_f\), proving uniformity in \(x\).
+\end{proof}
+
+\subsection{Restoring the parameter scale}
+
+The first-exit relation of Section~\ref{mass:sec:scope} gives
+\(R_n/R_0=(\eta p/(\eta p\mu^n))^\gamma\) with
+\(\eta p\mu^n\ge .0003322\).
+Using \(R=3000e^{4T}R_n,\ M_f=Rm_f\), and allowing the relaxed
+caps \(\eta\le1+2.32\cdot10^{-15}\) and
+\(\gamma\le\gamma_+=.37396071601257412325\), we obtain
+\begin{equation}\label{mass:eq:price}
+ \frac{M_f}{R_0p^\gamma}\le
+ 1500(1-e^{-2Y_+})e^{4T}
+ \left(\frac{1+2.32\cdot10^{-15}}{.0003322}\right)^{\gamma_+}
+ <534000 .
+\end{equation}
+The last calculation is in Section~\ref{mass:sec:arithmetic}.
+On the other side \eqref{mass:eq:escape-floor} gives \(M_f\ge m_A\).
+Proposition~\ref{mass:prop:trapped} gives the strict lower bound.
+This proves the mass estimate without taking any spacetime limit
+uniformly in the parameter.
+
+Now let \(p\downarrow0\). The bounded quantity
+\(\log(M_f/(R_0p^\gamma))\), divided by \(\log p\), tends to zero.
+Thus \(M_f/R_0\to0\) and
+\(\log(M_f/R_0)/\log p\to\gamma\).
+The initial mass dominates the initial Hawking mass at \(R_0\),
+positive at \(p=0\) by \(m_r=dq^2\) and the nonzero core wave,
+and continuous in \(p\) by the finite-radius constraints.
+Hence \(M_f/M_{\rm initial}\to0\) as well. These conclusions do
+not require a limiting value of \(M_f/(R_0p^\gamma)\).
+
+\section{Numerical checks and their scope}\label{mass:sec:arithmetic}
+
+The four programs in \artifact{paper/stage4_mass/} implement the
+checks in this section. They do not import the solvers used in the original calculation.
+A file hash identifies an input. It cannot establish the mathematical
+content of that input.
+
+\subsection{The terminal faces, stopping boxes and scales}
+
+\artifact{check_leaves.py} uses the manifest
+\artifact{review/chain-audit/evidence.sha256} and the files named
+in its input function. The floating endpoint records are read as
+exact decimal rationals and converted to the nearest binary64
+dyadic by a rational ties-to-even operation, as appropriate to the
+round-trip serialization. Decimal strings representing directed
+bounds are read as rationals. The checker verifies the launch budget
+inequalities and path partitions for 400 signed paths, of which
+288 are positive. Only the latter are needed here. On the positive
+side it checks the terminal tolerances, the clock interpolation
+data, and a contiguous partition by 994 closed leaves inside
+the prescribed bins and patches. Consecutive leaves may overlap
+at an endpoint. All stopping times in \eqref{mass:eq:trap-stop} and
+the reported core, annulus and endpoint margins are tested.
+Given the raw proposals, the checker compares both
+compressed packet and decompressed node hashes at all 575 terminal
+nodes, and the ordered phase extension lists and rational speeds
+throughout the positive suffixes.
+
+\paragraph{An independent density integral.}
+For the additional raw check we can recover the lower bound on
+\(E=\int_0^1 L\,dy\) without using the radial quadrature of the
+crossing solver. Sum the time coefficients of the first array
+on each terminal node and use the exact Chebyshev moments of
+Section~\ref{mass:sec:trap}. Integration in \(y\) commutes with the
+nine-point interpolation in phase. On a normalized patch
+\(0\le t\le1\) with nodal integrals \(a_i\), the resulting polynomial
+is \(\sum_{k=0}^8\binom{8t}{k}\Delta^k a_0\) by finite differences.
+The checker verifies equality at every node. Convert the powers
+to degree-eight Bernstein form. To restrict to a leaf
+\([l,r]\subset[0,1]\), subdivide first at \(r\) and keep the
+left interval, then at \(l/r\) and keep the right interval.
+Each subdivision replaces adjacent controls by their affine
+averages at the split point, as follows by expanding the Bernstein
+basis after affine substitution. Thus the minimum \(b_I\) of the
+nine final controls bounds the proposal integral below throughout
+the leaf. By positivity and \eqref{mass:eq:trap-input},
+\[
+ E\ge e^{-.000277}\int_0^1 L_p\,dy
+ \ge(1-.000277)b_I,\qquad
+ \min_I\frac{(1-.000277)b_I}{E_I}\ge1.000223338351 .
+\]
+The minimum is at \((7,5,128)\). Given the signed transport error bound,
+this calculation validates every \(E_I\) used below.
+It does not give \(s_I\), which concerns the later null evolution.
+
+For each leaf, the multiplier of \(E_I\) in \(D_I\) is rounded
+down to 24 decimal places before the rational comparisons of
+Section~\ref{mass:sec:trap}. The following minima are rounded down.
+The triples are the group index, numerator and denominator of the
+left leaf endpoint in normalized phase.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower bound & Minimizing leaf\\
+\midrule
+\(D_I\)& .011083263465 & \((46,0,32)\)\\
+\(\sqrt{s_I}D_I\)& .003401189002 & \((43,2,8)\)\\
+Power-100 ratio for .02510 & 1.014668295270 & \((5,15,64)\)\\
+Power-230 ratio for .02550 & 1.133727700657 & \((5,15,64)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each rational exponent \(\theta\) used there, the positive
+degree-32 Taylor sum for \(e^{T_-/\theta}\), with \(T_-\) the
+spectral lower endpoint, exceeds \(100.154\). Thus
+\(\theta<\gamma\). Neither the archived mass floor nor rounded
+values of \(\gamma\) enter these products. The stopping records do
+not contain all interior slope boxes. The checker assumes the
+inclusions described in Section~\ref{mass:sec:trap}, including the
+correct equation for \(B_v\).
+
+\subsection{An independent exact check of the contact sign}\label{mass:subsec:contact}
+
+The standalone program \artifact{check_contact.py} uses only integer
+and rational arithmetic in the Python standard library. Its hypotheses
+are the joint boxes displayed above. For \(j,l\in\{0,1\}\) it samples
+the shifted polynomial
+\[
+ P_{jl}=\frac{D_j H(K_j,X_l)}{(1-z)z^{4-l}}+\frac1{1000}
+\]
+directly from the contact formulas. We give the degree argument since
+it determines exactly how many samples suffice.
+Put \(N_j=(1+c_j)(1+k_b)-D_j\). Then
+\[
+ D_j\mathcal F(K_j,Q,q)
+   =(2N_j-D_j)Q+2(1+c_j)(1+k_b)q^3-3N_j q .
+\]
+Both \(Q\) at contact and \(q\) have degree at most 10 in \(z\)
+and are affine in the scalar variables. After cancellation of
+\(z^{4-l}\), the first term of the numerator has radial degree at
+most \(4+l+30\). The second has degree at most \(6+l+5+8\)
+since \(X_l\) has degree at most 8. Each term has degree at most
+two in \(k_b\) and at most three in each scalar variable.
+Cancellation of the zero at \(z=1\) therefore gives separate
+degrees at most
+\[
+ (33+l,2,3,3,3)\qquad\text{in }(z,k_b,n_b,W,p_0).
+\]
+For each degree \(d\) use \(d+1\) consecutive integers starting at
+2 for \(z\) and 0 otherwise. These interpolation nodes can lie
+outside the physical box because the identity is polynomial.
+The original rational expression is defined at all those nodes.
+The program clears a common positive denominator after evaluation.
+
+For a box coordinate in \([a/D,b/D]\), \(D>0\), the transform on
+degree-\(d\) polynomials is
+\[
+ p\longmapsto d!\,D^d(1+s)^d\,
+ p\left(\frac{a+bs}{D(1+s)}\right).
+\]
+The matrix takes the sample vector to the power coefficients in
+\(s\). The program constructs it from the Lagrange basis and checks
+its action on every monomial \(x^r,\ 0\le r\le d\), against the
+binomial expansion of \(d!\,D^{d-r}(a+bs)^r(1+s)^{d-r}\).
+Successive transforms in all five coordinates give the tensor
+Bernstein ordinates multiplied by positive factors, since the
+affine parameter on the interval is \(s/(1+s)\) and the Bernstein
+basis becomes \(\binom{d}{k}s^k/(1+s)^d\).
+The sign test includes all endpoint coefficients. In particular
+it applies on the faces \(z=0\) and \(z=1\) by polynomial extension.
+The \(256\) boxes for each \(l\) give
+\(256(34+35)\cdot3\cdot4^3=3{,}391{,}488\) coefficients in total.
+All are strictly negative, proving the claimed strict margin on
+the union of the closed boxes.
+
+\subsection{An independent check of the periodic transport calculation}
+\label{mass:sec:periodic-check}
+
+From the repository root run
+\begin{center}
+\verb|python3 -B paper/stage4_mass/check_periodic.py|
+\end{center}
+with Python 3.10 or later and \artifact{python-flint}. The only two
+file inputs are pinned by hash. In the repository they are
+\begin{center}
+\artifact{plan/centre_cone/results/bondi_stage4_periodic_residual.json.gz}\\
+\artifact{review/spectral-independent/certificate.json}
+\end{center}
+From the
+former we use only the four trial arrays, from the latter only the
+interval for \(T\). In particular the check does not read the reported
+cell bounds or the output of the exterior calculation. It uses FLINT
+for integer polynomials and matrices, with rational or directed integer
+arithmetic for all other bounds.
+
+\paragraph{Residuals before taking absolute values.}
+Each row \(j=0,\ldots,60\) multiplies \(T_j(1-\xi/4)\) and contains
+the constant, 34 cosines and 34 sines, in that order, at scale
+\(2^{-64}\). The temporal angle is \(\theta=\omega s\),
+\(\omega=\pi/T\). The alternating series for each arctangent in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) gives endpoints from 36
+terms and the first omitted term. To differentiate in \(\xi\), send
+row \(j\) to rows \(j-1,j-3,\ldots\ge0\) with multiplier \(-j/2\),
+halved at row zero. Splitting into signed exponential frequencies in
+both angles costs at most two further binary places. Thus \(2^{-68}\)
+suffices for the exact real and imaginary coefficients of each factor.
+In an \(m\)-factor product encode mode \((j,k)\) by
+\[
+ 341j+k+m(341\cdot60+34).
+\]
+This index is nonnegative and additive, and \(|k|\le170\) for
+\(m\le5\) prevents collisions. Align offsets and powers of two before
+adding different degrees. For example, suppressing tildes, the fourth
+residual is collected as
+\[
+ \omega Q_\theta+Q_\xi-aQ_\xi+aQ-2akQ
+             -2aq^3-2akq^3+3akq .
+\]
+Sum absolute real and imaginary parts only after these cancellations.
+This norm bounds the supremum and is convex in \(\omega\), so both
+frequency endpoints suffice. In the order of \eqref{mass:eq:ex-system}
+the four upper bounds, rounded up, are
+\[
+ (4.186\cdot10^{-14},\ 8.686\cdot10^{-12},\
+   4.851\cdot10^{-12},\ 3.629\cdot10^{-12}).
+\]
+These give the \(r_0,r_1\) used in \eqref{mass:eq:ex-errors}.
+
+\paragraph{All angular cells.}
+Put \(\epsilon=10^{-36}\). Every required sine or cosine on the
+\(1536\times256\) mesh is a cosine of \(j\pi/1536\) after reflection
+to \([0,\pi]\). The parity check on the coefficients supplies the
+last temporal endpoint by sign. Rounding the angle down using the
+lower bound for \(\pi\) costs \(<2\epsilon\). At the resulting
+argument \(x\), evaluate the degree-80 cosine polynomial by nesting
+\(v\mapsto1-x^2v/[k(k-1)]\) for \(k=80,78,\ldots,2\).
+Each division costs at most \(\epsilon\), with total propagated cost
+at most \(\epsilon\sum_{i\ge0}4^{2i}/(2i)!<81\epsilon\).
+The Taylor remainder is at most \(4^{82}/82!<\epsilon\).
+Thus \(84\epsilon\) covers each entry and \(253\epsilon\) covers
+each product of two entries. Exact matrix products, enlarged by this
+last error times the absolute coefficient sum and by the two chord
+errors of Section~\ref{mass:sec:exterior}, give local bounds with maxima
+\[
+ ( .18733,\ .32766,\ .50331,\ .50442 )
+\]
+rounded up for \((|\widetilde Q|,|\widetilde q|,|\widetilde k|,
+|\widetilde Q_\xi|)\).
+
+\paragraph{Radial propagation and endpoint.}
+The geometric mesh ratio is enclosed by comparing the two proposed
+6144th powers with \(8/\xi_0\). Rounding mesh nodes outwards, include
+every angular cell whose closed radial range could meet the step.
+For \(0\le x\le16\) compute \(e^{x/16}\) by the positive terms
+through degree 40 with tail at most \(2/41!<\epsilon\), then square
+four times with directed rounding. In the prefix comparison following
+\eqref{mass:eq:ex-errors} use the largest possible width for forcing.
+In the right-face update of \(z_1\) use the smallest width for
+\(e^{-h_0}\) and the largest for \(1-e^{-h_0}\). The loss from one in
+the coefficient of \(W_c\) is below .000050 on every step, and
+the prefix bound for \(z_1,P_0\) stays below .000304.
+At \(\xi=8\) we obtain
+\[
+ (w,z_1,P_0)<(.00029793,.00029764,.00014913).
+\]
+At that face sum rows first with signs \((-1)^j\), then bound each
+temporal pair by its Euclidean norm using an integer square root
+rounded up. The first amplitude, its product with the upper frequency
+and the remaining amplitude sum are below
+\(.002524,\ .004603,\ 3.090\cdot10^{-8}\), respectively.
+The same procedure for the other fields and the endpoint conversion
+in Section~\ref{mass:sec:exterior} yield
+\((|q|,k,a)<(.001631,.000312,.000542)\).
+This supplies the periodic numerical estimates used on the way to
+\eqref{mass:eq:launch-incident}. The period enclosure, RT face comparison,
+actual edge estimates and analytical comparison remain separate
+inputs.
+
+
+\subsection{Directed scalar arithmetic from the edge to the final mass}\label{mass:subsec:scalar}
+
+\artifact{check_mass.py} takes its period, optical, multiplier,
+overlap and face data from the pinned geometry, spectral, retention
+and edge records. It uses no stored exterior result. It checks
+the face interpolation from the supplied strip and grid bounds,
+matches the padded rows to the contact boxes, and checks the travel
+time, launch conversion, barrier inequalities and cylinder estimates.
+Its numerical inputs include
+\[
+\begin{aligned}
+ 1.7227262011139106749857559&<T<1.7227262011139106749857560,\\
+ 100.15&<\mu<100.154,\qquad |\eta-1|<1.12\cdot10^{-15}.
+\end{aligned}
+\]
+The tighter pinned multiplier endpoints are used to check
+\(43/115< T/\log\mu<\gamma_+\). The broad multiplier interval
+alone would not give the upper endpoint. The bounds on \(T\)
+displayed here suffice in the subsequent scalar calculation.
+
+All operations are rational. An upper square root uses the integer
+square root of the argument scaled by \(10^{130}\) and rounded
+down, plus one in units \(10^{-65}\). To enclose \(e^x\) for
+\(x\ge0\), halve until the argument is at most \(1/8\), use terms
+0 through 39 and twice term 40 as an upper bound on the omitted
+positive tail, then square back. Use reciprocals for negative
+arguments. To enclose a logarithm reduce by powers of two to
+\(1\le y\le2\). With \(u=(y-1)/(y+1)\), sum
+\(2\sum_{j=0}^{69}u^{2j+1}/(2j+1)\) and bound the remaining
+positive tail by \(2u^{141}/(141(1-u^2))\).
+Outward rounding where used has grid \(10^{-65}\). Both signs
+of the binary exponent are allowed. Use the arctangent formula
+of Section~\ref{mass:sec:periodic-check}, now with 26 and 9 terms
+respectively for a lower bound on \(\pi\). The upper bound
+\(22/7\) suffices for the face interpolation.
+
+For the quadratic form the componentwise upper bounds are
+\[
+ (r,c,q_*)\le(.106275778789670,\ .529083592579326,\ .643361824750603).
+\]
+The Schur complement is bounded above by \(.721666026788887\).
+The common incident bounds from \eqref{mass:eq:Imax}--\eqref{mass:eq:pairings}
+are
+\[
+ I_{\max}\le .010562376755868,\qquad E\le .053928983021194 .
+\]
+The following table uses these two printed upper bounds.
+For each row substitute \(\alpha=a_0e^{-4T}/3000\) and the indicated
+\(\sigma\). Round \(B_{\rm late}\) up as displayed, recompute
+\((\sqrt{D_0}+E)^2+B_{\rm late}\), round up to the displayed
+\(Y_+\), then use that rational in \eqref{mass:eq:price}.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(a_0\) & \(\sigma\) & \(B_{\rm late}\) at most & \(Y_+\) & Coefficient at most\\
+\midrule
+.0028& .722 & .001552550146909 & .009278189908300 &542129.567633867\\
+.0028& .721666026789 & .001552550146909 & .009278093491705 &542123.986069068\\
+.0034& .722 & .001408916300719 & .009134556062110 &533813.398565597\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The program tests the three targets \(542130,\ 542124,\ 534000\)
+separately. This resolves a rounding ambiguity in the positive
+branch of \cite{mass:paper}. Using only its short displays
+\(.010563,\ .053929,\ .001553\) with \(\sigma=.722\)
+would give a coefficient above \(542130\). The additional digits
+here suffice even for the middle row. The last row uses just
+\(.0034<.00340118\) in the geometric input to the wedge estimate,
+so it does not depend on the smaller quadratic coefficient.
+
+\paragraph{Scope of the result.}
+These checks supply the indicated inequalities under the hypotheses
+of Theorem~\ref{mass:thm:mass}. They are not an independent reconstruction
+of every interval in the trapping solver, the signed flow or the
+RT chart. In particular, we assume that the measured face errors
+bound those of the actual family at the same radius clock and that
+the numerical enclosures hold throughout each cell.
+No raw trajectory sample or late-time extrapolation enters the proof.
+
+\clearpage
+\subsection{Reproducing the checks}
+
+The commands below run from the repository root with Python 3.10
+or later. Only the periodic calculation needs \artifact{python-flint}.
+The control tests alter in-memory data only.
+\begin{small}
+\begin{verbatim}
+s=paper/stage4_mass
+python3 -B -S "$s/check_leaves.py"
+python3 -B -S "$s/check_contact.py"
+python3 -B "$s/check_periodic.py"
+python3 -B -S "$s/check_mass.py"
+python3 -B -S "$s/test_controls.py" -v
+\end{verbatim}
+\end{small}
+For the density reconstruction, add one of the following runs.
+The first needs the raw positive terminal proposals. The second
+also checks their connection to the signed comparison after a
+fresh build in the standard layout.
+\begin{small}
+\begin{verbatim}
+python3 -B -S "$s/check_leaves.py" --clock tmp/stage4-clock
+python3 -B -S "$s/check_leaves.py" --stage4 tmp/new-review/stage4
+\end{verbatim}
+\end{small}
+
+\noindent
+The table distinguishes the estimates derived in this supplement
+from the inputs required at each step.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{.19\linewidth}p{.375\linewidth}p{.36\linewidth}@{}}
+\toprule
+Step & Reconstructed here & Required input\\
+\midrule
+Terminal face & Phase cover, density integral, leaf clocks and
+two mass products & Signed continuum errors for the same fields
+and a common physical edge\\
+Crossing & Annulus equations, preservation of constraints,
+stopping signs and radius conversion & Outward bounds for the core,
+seam, every time step and the terminal radius box\\
+Exterior & Contact sign, trial residuals and propagation,
+barriers, flux and numerical constants & RT and optical estimates,
+collar, edge errors, face grid and strip estimates\\
+Final mass & Complete end and convergence at finite and infinite
+radius & The preceding characteristic construction. The global
+Cauchy identification is needed for the Cauchy statement\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\begin{thebibliography}{9}
+\bibitem{mass:paper}
+\paperauthor, \emph{A spherical threshold for scalar collapse
+and the final Bondi mass}, 17 December
+2026, Theorem 1.1 and the positive branch, \artifact{paper/four_stage_review/}.
+Archive \artifact{four-stage-illustrated-2026-12-17}.
+\bibitem{mass:transfer}
+\paperauthor, \emph{Continuum transfer and uniform nonlinear
+induction in Stage 4}, proof supplement, 17 December
+2026, \artifact{paper/stage4_transfer/stage4-transfer.tex}.
+\bibitem{mass:dafermos}
+M. Dafermos, \emph{Spherically symmetric spacetimes with a trapped
+surface}, Classical and Quantum Gravity \textbf{22} (2005), 2221--2232,
+\href{https://arxiv.org/pdf/gr-qc/0403032\#page=11}{arXiv:gr-qc/0403032, \S5.4}.
+\end{thebibliography}

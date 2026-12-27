@@ -1,0 +1,1912 @@
+% Collected by assemble.py from paper/stage4_transfer/.
+\noindent
+Two limiting operations require justification. The polynomial tests
+are finite, but the phase, time and radius vary continuously.
+Also the family can spend arbitrarily many half echoes near the
+critical solution. We give a continuous comparison principle and a
+uniform induction for the prescribed family. Exact cancellation at
+orders zero and one, together with a decaying linear correction,
+makes the induction possible. A geometric estimate reduces the last
+sixteen small returns to endpoint inequalities.
+
+\section{Statement and hypotheses}\label{transfer:sec:statement}
+
+Consider the smooth family of Section~\ref{sec:positive}, in units of the
+initial radius \(R_0\) of its chosen incoming null ray. Write
+\(\psi=\phi/\sqrt2,\ h=(r\psi)_r\). On \(0\le r\le1\) its initial
+wave is \(h_r=f+pZ_{\rm in}\). Here \(f\) is the rising
+Reiterer--Trubowitz (RT) wave and \(Z_{\rm in}\) is the physical
+section projection of the trial wave \(W_1\). The exterior fixes
+the additive scalar constant. Only the core wave enters the
+comparison. At edge radius \(R_b\) put \(s=\log(R_0/R_b)\) and
+\(X=r/R_b\) in common units. Let
+\(\widehat W_j=(-1)^j h_X|_{s=jT}\), where \(T\) is the RT half-period.
+These are cuts at a prescribed radius of the \emph{same ray}.
+There is no search for another turn of the perturbed central field.
+
+Use the signed fixed-duration derivative \(P_*=\mathcal J_0^{-1}
+\mathscr A\mathcal J_0\), its growing multiplier \(\mu\),
+\(V=\mathcal J_0^{-1}v_*\), \(\Lambda v_*=1\), and
+\(\eta=\Lambda\mathcal J_0Z_{\rm in}\). Define
+\[
+ \epsilon=.0000151,\quad U_+=22\epsilon,\quad U_-=24\epsilon,\quad
+ t_j=\eta p\mu^j,\qquad n=\min\{j\ge0:|t_j|\ge U_{\operatorname{sgn}p}\}.
+\]
+Write \(q_w\) for the linear interpolant of the 129 ordinates in
+\artifact{weight.json}, in units of \(10^{-4}\) at \(j/128\).
+Thus \(1/41<q_w<.53\), \({\rm Lip}(q_w)<68\), and
+\(\normw u=\sup_X|u(X)|/q_w(X)\). Use the quadratic profile \(Q_2\)
+fixed in \artifact{window/profiles.json}, and set
+\[
+ E_j=|t_j|^{-2}\normw{\widehat W_j-f-t_jV-t_j^2 Q_2}.
+\]
+The subscript distinguishes this discrepancy from the ray integral \(E\).
+
+\begin{theorem}[Uniform entry into the signed comparisons]\label{transfer:thm:entry}
+Assume the analytic and numerical inputs below. For every
+\(p\in[-3.39,3.11]\cdot10^{-90}\setminus\{0\}\) the smooth core
+reaches the cut \(s=nT\). One has \(n\ge44\) and
+\[
+ E_{n-21}<4.83\cdot10^{10},\qquad E_{n-5}<.00730.
+\]
+For \(4\le i\le10\), through \(s=(n-i)T\) the absolute errors in
+\(Q=rh_r,\ q=r\psi_r,\ k=g/b-1\) at the edge relative to RT at
+equal clock, with scalar signs restored, are componentwise below
+\[
+ 100^{4-i}\big(1.7\cdot10^{-7},\,8.5\cdot10^{-8},\,1.1\cdot10^{-6}\big).
+\]
+At \(n\) the reflected wave lies within each applicable closed
+group's launch tolerance. The required fractions are below .727067
+on the positive side and .733103 on the negative side.
+For each covered subsequent path the transport enclosures hold for
+the actual solution up to its certified end. The additional joint
+edge test is asserted only on the negative branch after its launch.
+\end{theorem}
+
+\paragraph{Analytic inputs.}
+We use the exact smooth RT background, its half-period and optical
+identities, the growing eigenpair and the two gauge projections with
+the spectral bounds specified in Section~\ref{transfer:sec:transient}.
+We use the identification of the signed fixed-radius linearization.
+Lemma~\ref{transfer:lem:slope} derives the needed spatial regularity of the
+growing vector from its anchored Sobolev eigenvector. The section
+projection is used only to define the
+initial direction and its overlap. No nonlinear invariant graph,
+rate of approach to such a graph, or smooth dependence of the
+exit index on the parameter is assumed.
+
+\paragraph{Numerical inputs.}
+Paths in typewriter font are relative to
+\artifact{review/escape-independent} unless otherwise specified.
+The numerical inputs follow the specification of 17 December 2026
+in \artifact{paper/four_stage_review/positive.tex}, relative to
+the repository root. We assume the stated outward bounds for
+nodal defects, field ranges, phase and face masses, successful
+strip inequalities, derivative and profile enclosures and terminal
+composition estimates, for the same witnessed data. Sections
+\ref{transfer:sec:phase}--\ref{transfer:sec:handoff} specify how they are used.
+Section~\ref{transfer:sec:evidence} lists the checks supplied here.
+Neither the weight nor the launch tolerances have to solve an
+optimization problem. They are explicit test data whose inequalities
+must hold. This supplement proves implications from the enclosures.
+It does not certify the arithmetic implementation, the formation of
+a trapped sphere, the exterior mass limits, dispersion or the
+identification of a maximal Cauchy development.
+
+\section{The regular flow behind the comparisons}\label{transfer:sec:regularity}
+
+We give the existence and continuation argument needed when a
+comparison has bounded the solution on every prefix of its interval
+of existence.  We use smooth data from the actual family.  No
+smoothing of a continuous wave by the evolution is assumed.
+
+\subsection{A characteristic initial value problem}
+
+In units of the starting radius let \(U=2t\) be central proper time,
+\(v\) the incoming label equal to initial radius, and
+\[
+ a=e^{-\tau},\qquad v=1-a(1-y),\qquad
+ D=\partial_\tau+(y-1)\partial_y,\qquad
+ A_i f(y)=\int_0^1 s^i f(sy)\,ds .
+\]
+Thus \(Dv=0\) and \(0\le y\le1\).  For \(u=(\ell,M)\) put
+\[
+\begin{gathered}
+ L=e^\ell,\quad C=L(0),\quad K=A_0L,\quad R=yK,\quad W=M/L,\\
+ N=A_1(KW)/K^2,\quad g=\exp(2y^2 A_1(KLN^2)),\quad
+ b=A_0(Lg)/K .
+\end{gathered}
+\]
+The argument zero means the current axis.  Define
+\[
+ d=2y A_2(K^2 LgN^2)/K^2,\qquad F=2RgN^3-3dN .
+\]
+Here \(d\) is a radial derivative in the scaled chart.  The equations
+for the wave with launch profile \(w_{\rm in}\) are
+\begin{equation}\label{transfer:eq:reg-evolution}
+ (D\ell,DM+M)=\mathcal B(u)=(-Cd,CL^2 F),\qquad
+ u(0)=(0,w_{\rm in}) .
+\end{equation}
+
+\begin{proposition}\label{transfer:prop:reg-flow}
+For each integer \(k\ge0\) the characteristic integral equations for
+\eqref{transfer:eq:reg-evolution} have a unique local solution continuous in
+time with values in \(C^k([0,1])^2\) for \(C^k\) data.  Dependence
+on the data is locally Lipschitz on any compact existence interval
+in that norm.  A bound for \(\|u\|_0\) up to a finite time suffices
+for continuation in the initial regularity class through that time.
+Smooth data give joint smoothness up to both spatial edges.
+\end{proposition}
+
+\begin{proof}
+Take the maximum of the suprema of component derivatives through
+order \(k\) as \(\|\cdot\|_k\).  On \(\|u\|_k\le B\), both \(L\)
+and \(K\) lie in \([e^{-B},e^B]\).  Products, traces, reciprocals
+with these lower bounds, exponentials on bounded ranges and
+\(\partial_y^j A_i f=A_{i+j}\partial_y^j f\) give bounds for
+\(\mathcal B\) and its Fr\'echet derivatives on this ball.  In
+particular no division by the distance to the axis occurs.
+
+For \(s\ge0\) let
+\[
+ T_s u=(\ell,e^{-s}M)\circ\big[y\mapsto 1-(1-y)e^{-s}\big].
+\]
+The foot stays in \([0,1]\).  The axis is an exit for forward
+characteristics and the outer edge is characteristic.  Neither
+requires incoming data.  The operators \(T_s\) form a strongly
+continuous contraction semigroup, by uniform continuity of each
+derivative and the factor \(e^{-js}\) at order \(j\).  At any
+starting time \(\tau_0\) solve
+\[
+ u(\tau_0+s)=T_s u(\tau_0)+
+ \int_0^s T_{s-\theta}\mathcal B(u(\tau_0+\theta))\,d\theta .
+\]
+For \(\|u(\tau_0)\|_k\le B-1\) the map on continuous paths in the
+closed radius \(B\) ball is a contraction into itself if the step
+length times each of the bounds on \(\mathcal B,\mathcal B'\) is
+less than one.  Gr\"onwall bounds differences by the initial
+difference times the exponential of the Lipschitz bound times
+elapsed time.  A finite subdivision with a fixed buffer around a
+given bounded path proves persistence on its whole compact interval.
+The same contraction, differentiated in the data (the linearized
+integral operator has norm below one), gives smooth dependence
+for smoothly parametrized launches.
+
+Solutions for different \(k\) coincide by uniqueness at \(k=0\).
+Suppose \(\|u\|_{j-1}\le B_0\), \(j\ge1\).  In every differentiated
+product or composition, a derivative of order \(j\) occurs at most
+once in a term.  Moments of that derivative have norm at most its
+supremum, and \(C\) is constant in \(y\).  Consequently
+\[
+ \|\mathcal B(u)\|_j\le c_j(B_0)(1+\|u\|_j),\qquad
+ \|u(s)\|_j\le\|u(0)\|_j+
+ c_j(B_0)\int_0^s (1+\|u(\theta)\|_j)\,d\theta .
+\]
+Gr\"onwall and induction bound every available order on bounded
+time intervals under the stated sup bound.  Restarting sufficiently
+near a proposed finite endpoint with the resulting common step
+length crosses it.  This works separately at each order by
+uniqueness.  Differentiation along characteristics gives the
+differential equations for \(C^1\) data.  Their right sides after
+solving for \(\partial_\tau u\) lose at most one spatial derivative,
+so iteration supplies all mixed derivatives for smooth data.
+\end{proof}
+
+\subsection{Recovery of the spacetime}
+
+Let \(h=(r\psi)_r\), where \(\psi\) is the scalar in the normalization
+\(\operatorname{Ric}=4\,d\psi\otimes d\psi\).
+Starting from the specified \(h(0,0)\), define
+\[
+ r=aR,\quad t_\tau=aC,\quad h_y=W,\quad
+ h_\tau(\tau,0)=W(\tau,0),\qquad
+ \psi(t,r)=\int_0^1 h(t,sr)\,ds .
+\]
+Here \(R_y=L\), hence \(r_v=L>0\).  These formulas are smooth in
+\((t,r)\) up to the axis for smooth data.  Direct integration gives
+\[
+ (R^2 N)_y=RW,\quad h-\psi=RN,\quad a\psi_r=N,\quad
+ a h_r=M/L^2,\quad g_y=2RLN^2g,\quad (Rb)_y=Lg .
+\]
+Integrating \((R(g-b))_y=2R^2LN^2g\) gives \(g-b=Rd\) and
+\(b_y=Ld\).  Thus \(1\le b\le g\), \(d\ge0\), and \(L\le1\)
+by \eqref{transfer:eq:reg-evolution}.  Using
+\(\partial_y D=(D+1)\partial_y\) gives
+\[
+ (Dr)_y=-aCLd,\qquad
+ (Dh)_y=C(LF+dW)=(CdRN)_y .
+\]
+For the last equality use \(d_y=2L(gN^2-d/R)\) away from the
+axis.  At \(y=0\), \(Dr=-aC\) and \(Dh=0\).  Integration yields
+\(Dr=-aCb\) and \(Dh=Cd(h-\psi)\).  In particular
+\begin{equation}\label{transfer:eq:reg-bondi}
+ (\partial_t-b\partial_r)h=b_r(h-\psi),\qquad
+ (\log g)_r=2r\psi_r^2,\qquad (rb)_r=g,\qquad g(t,0)=1 .
+\end{equation}
+Writing \(E=K(1)\), the edge radius is \(aE\).  The radius clock
+\(S=-\log(aE)\) has \(S_\tau=Cb(1)/E>0\), and at fixed time
+\(X=R/E,\ X_y=L/E,\ w=h_X=EM/L^2\).
+
+Conversely, in a smooth regular Bondi solution let \(r_t|_v=-b\).
+Then \((r_v)_t|_v=-b_r r_v\), and the axis label \(v_0(t)\)
+satisfies \(v_0'=1/r_v(t,v_0)\).  Thus \(a=1-v_0\) gives the
+clock above while the edge has positive radius.  Writing
+\(A_i^r\) for moments in physical radius, put
+\(n=\psi_r=A_1^r h_r\).
+Differentiating \eqref{transfer:eq:reg-bondi} yields
+\[
+ b_r=2r A_2^r(gn^2),\qquad
+ (\partial_t-b\partial_r)h_r=(2h_r-3n)b_r+2rgn^3 .
+\]
+It follows that \(L=r_v,\ M=aL^2 h_r\) solve
+\eqref{transfer:eq:reg-evolution}.  Hence uniqueness in these coordinates
+includes the scalar itself once its initial constant is fixed.
+
+\paragraph{The remaining field equations.}
+For the metric
+\(ds^2=-gb\,dU^2-2g\,dU\,dr+r^2d\omega^2\), the scalar equation
+\(\Box\psi=0\) reduces to \(2h_U=2b\psi_r+r(b\psi_r)_r\),
+which follows from \eqref{transfer:eq:reg-bondi}.  To check the tensor
+equations put \(l=\psi_U,\ \alpha=(\log g)_U,\)
+\(\beta=(b_r+2rbn^2)/2\), and
+\(\mathcal E=\operatorname{Ric}-4\,d\psi\otimes d\psi\).
+The radial Christoffel symbols are
+\[
+\begin{gathered}
+ \Gamma^r_{rr}=2rn^2,\quad \Gamma^r_{Ur}=\beta,\quad
+ \Gamma^r_{UU}=(b_U-b\alpha)/2+b\beta,\\
+ \Gamma^U_{UU}=\alpha-\beta,\quad
+ \Gamma^U_{Ur}=\Gamma^U_{rr}=0 .
+\end{gathered}
+\]
+The sphere contributes \(2\Gamma^r_{ij}/r\) to the two-dimensional
+Ricci tensor in the base directions.  The angular coefficient is
+\(1-(rb)_r/g=0\), and \(\mathcal E_{rr}=0\).
+Using \(\alpha_r=4rn l_r\) and the wave equation gives
+\[
+ \mathcal E_{Ur}=\beta_r-\alpha_r+2\beta/r-4ln=0 .
+\]
+Since the base Ricci tensor is proportional to the base metric,
+\(r\mathcal E_{UU}=b_U-b\alpha-4rl(l-bn)\).  Consequently
+\[
+ (r^2\mathcal E_{UU})_r
+ =4rl\{2(bn-l)+r(bn)_r-2rl_r\}=0 .
+\]
+Bounded first derivatives at the axis make the integration constant
+zero.  This proves the equations for \(r>0\), with
+\(1-2m/r=b/g>0\) for the Hawking mass \(m\).
+
+\subsection{Smoothness at a regular axis}
+
+\begin{lemma}\label{transfer:lem:reg-axis}
+At an interior regular axis event, smooth one-sided Bondi solutions
+of \eqref{transfer:eq:reg-bondi} in the central normalization correspond
+locally to smooth four-dimensional spherical solutions with a regular
+center.
+\end{lemma}
+\begin{proof}
+Near an interior axis event solve
+\(U_r|_{\mathcal T}=-1/b,\ U(\mathcal T,0)=\mathcal T\).
+The ODE has smooth coefficients and \(U_{\mathcal T}>0\).
+Set \(P=\tfrac12\log(g/b)\), \(D_0=\log(bU_{\mathcal T})\).
+The base metric becomes
+\(e^{2P}(-e^{2D_0}d\mathcal T^2+dr^2)\).
+With radial derivatives now at fixed \(\mathcal T\), the angular
+equation, the sum of the \(rr\) and \(e^{-2D_0}\)-weighted
+\(\mathcal T\mathcal T\) equations, and the scalar equation give
+\[
+\begin{aligned}
+ r(D_0)_r&=e^{2P}-1,\\
+ 2rP_r+r(D_0)_r&=2r^2(\psi_r^2+e^{-2D_0}\psi_{\mathcal T}^2),\\
+ (r^2 e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_{\mathcal T})_{\mathcal T}.
+\end{aligned}
+\]
+Here \(P,D_0\) vanish on the axis.  Suppose all odd Taylor
+coefficients below odd order \(j\) vanish identically along the
+axis.  The wave equation at order \(j\) gives \(j(j+1)\psi_j=0\),
+since the time side uses only orders through \(j-2\) and a metric
+coefficient of order \(j\) cannot contribute on the left.
+The first two equations give \(j(D_0)_j=2P_j\) and
+\((j+1)P_j=0\).  This proves smooth even reflection to every
+order, including time derivatives.  Each even smooth profile is
+smooth in \(r^2\) up to zero, since \(\partial_r/(2r)\) preserves
+smooth even profiles by Taylor's integral formula.  The spatial
+metric in Cartesian coordinates is
+\(\delta_{ij}+x_i x_j(e^{2P}-1)/r^2\), also smooth by that formula.
+The tensor equations therefore extend to the axis.  At the original
+vertex a two-sided neighborhood uses the initial collar constructed
+in the spacelike construction of Supplement~\ref{supp:cauchy}.
+
+Conversely, near a smooth regular spherical axis take Fermi
+coordinates \((s,x)\) based on proper time and a parallel
+orthonormal frame on the axis.  Rotations act linearly by
+equivariance of the exponential map and parallel transport.
+Along \(x=(\rho,0,0)\), an angular generator has length
+\(\rho\sqrt{g_{22}(s,\rho,0,0)}\) for \(\rho\ge0\), where \(g_{22}\)
+is the Cartesian metric component.  This is the areal radius and
+has unit derivative at zero.  In the resulting smooth half-plane
+\((s,r)\) the outgoing null slope \(ds/dr\) is the smooth root
+equal to one at the axis.  Integrating from emission time \(U\)
+gives a smooth chart with \(s_U>0\).  Its metric has vanishing
+\(rr\) component and \(g=b=1\) at zero.  Thus a smooth regular
+spacetime supplies the one-sided Bondi regularity used in local
+uniqueness.
+\end{proof}
+
+\subsection{Continuation on compact past regions}
+
+\begin{lemma}\label{transfer:lem:reg-truncation}
+On a finite physical time interval for a launch of radius \(V>0\),
+a positive lower bound on the incoming edge radius \(r_b\) and a
+bound on \(|h_r|\) throughout the enclosed region suffice for
+smooth continuation.  Solutions on nested incoming truncations
+agree wherever both exist inside the smaller truncation.
+\end{lemma}
+
+\begin{proof}
+In physical units \(n=A_1^r h_r\), and
+\(g=\exp(2r^2 A_1^r(n^2))\).  Since \(r\le V\), these formulas
+and the one for \(b_r\) bound \(g,b,b_r\).  The label derivative
+with respect to initial physical radius is
+\(L=\exp(-\int b_r\,dt)\) along a ray.  It has positive lower
+bound and is at most one.  In launch units
+\(r_b=VaE,\ M=VaL^2 h_r\), so \(a\ge r_b/V\) and both elapsed
+label time and \(\|u\|_0\) are bounded.  Proposition~\ref{transfer:prop:reg-flow}
+applies, and \(dt/d\tau=VaC\) stays positive.  To compare nested
+truncations restrict the larger solution to the inner ray, then
+use the converse reconstruction in the smaller units and uniqueness.
+All radial integrals use only the prefix up to their argument.
+\end{proof}
+
+In physical initial labels \(v\) the base metric is
+\(-4g r_v\,dt\,dv\).  Both null coordinates are nondecreasing
+to the future, so the characteristic past up to the launch lies in
+the truncation through the event's label.  A compact regular piece
+with positive edge radius has a small outer collar if the launch
+extends smoothly.  Indeed, increasing \(V\) slightly changes the
+unit input \(V h_r(0,Vy)\) continuously in each finite norm.
+First continue a little in label time, then use continuous dependence
+and strict positivity of \(dt/d\tau\) to cover the old physical
+time interval.  Uniqueness identifies the restriction.  This also
+applies at a restart.  Use \(X\) as new label, match the scalar
+constant as well as \(h_X\), and undo any scalar reflection on
+returning to physical units.  The relabelling has positive derivative.
+The constraints and transport determine successive time jets from
+the common radial data, so the patches agree smoothly.  This
+argument needs only finitely many restarts for each fixed nonzero
+parameter, or on each pre-accumulation critical prefix.  No uniform
+bound for high derivatives as the parameter tends to zero is used.
+
+For example, the positive core comparison bounds \(|h_r|\) down
+to seam radius \(.1-.057>0\) in its restart unit.  Its seam time
+\(z\) satisfies \(dz/dt=b(t,.1-z)\ge1\), so the lemma applies up
+to the specified seam cut.  The annular evolution and its constraints
+require the separate double-null construction of
+Section~\ref{mass:subsec:annulus}. The continuation criterion in
+Bondi coordinates alone gives no extension through a marginal sphere.
+
+For the following regularity argument, we assume the existence of
+the regular annular solution and the strict bounds of
+Section~\ref{mass:sec:trap}. In the double-null coordinates of that
+section, set
+\[
+\begin{gathered}
+ Y=(S,J,V,q)=(r^2,rr_v,r\psi_v,q),\qquad e=\exp(q)/4,\\
+ I=(\mathcal H,\mathcal Z,B)=(-rr_z,r\psi_z,q_z),
+\end{gathered}
+\]
+where the base metric is \(-e^q dz\,dv\).  The system is
+\[
+\begin{aligned}
+ I_v&=(e,\mathcal H V/S,2(e-\mathcal H J/S-2\mathcal Z V)/S),\\
+ Y_z&=(-2\mathcal H,-e,-\mathcal Z J/S,B).
+\end{aligned}
+\]
+The seam values of \(I\) come from the smooth core.  The first
+line gives successive radial integrals in the displayed order.
+On a bounded tube with positive lower bound for \(S\), their
+derivatives of order \(j\ge1\) in \(v\) involve only derivatives
+of \(Y\) through order \(j-1\).  Thus the second line gives linear
+bounds at the highest order, as in Proposition~\ref{transfer:prop:reg-flow}.
+Picard iteration in each finite norm and Gr\"onwall propagate
+smoothness, including \(z\) derivatives by the equations.  At
+the seam the two traces of \(Y\) solve the same ODE with the same
+\(I\) and initial data.  Inductively the two traces of
+\(\partial_v^jY\) solve the same linear equation with the same
+lower jets and initial values, since the core satisfies the same
+null equations near the seam.  Thus all jets match, including
+those of \(\psi\) by integration of \(V/r\) from its core value.
+An outer collar on a compact such tube follows by mapping the
+slightly enlarged radial interval affinely to the original one.
+Its length enters the radial integrals as a smooth factor, and
+the launch extends by the preceding collar argument.  Continuous
+dependence on a compact time interval inside the strict bounds
+then applies.  This uses no inverse of \(J\).
+
+For the negative weak cut, assume the interior bounds up to that cut
+and the exterior first-contact estimates of Section~\ref{sec:global}
+on each existing truncation.  The interior edge has a positive minimum radius
+\(R_w\), and outside it \(|rh_r|,|h-\psi|\le .35\).
+Thus \(|h_r|\le .35/R_w\) there and integrating
+\((\log g)_r=2(h-\psi)^2/r\) yields
+\(b\le c(1+r)^{.245}\) with \(c\) independent of the outer
+truncation.  The same reasoning works on any fixed earlier
+critical prefix.  On a finite time interval of length \(T_0\)
+the outer ray therefore stays above
+\(V-T_0c(1+V)^{.245}\), which exceeds any prescribed compact
+radius for sufficiently large \(V\).  The lemma then reaches the
+cut and nested uniqueness exhausts it.  After the weak cut the
+same argument uses the barrier of Section~\ref{sec:global}
+\(|h_r|\le4/(\delta+t-t_w+r)\), \(|h-\psi|^2\le8/65\)
+with \(\delta>0\), giving exponent \(16/65<1\) by integrating
+from radius one.  These deductions explain the use of estimates
+on finite past regions.  They do not presuppose an evolution on
+the whole infinite cone or identify it with a maximal Cauchy
+development.
+
+\section{Enclosures between phase nodes}\label{transfer:sec:phase}
+
+\subsection{The seven identities on a closed slab}
+
+A node supplies a polynomial on an entire rectangle, with coordinates
+\(z=2h(\tau-\tau_0)/\beta-1,\ x=2y-1\) in \([-1,1]^2\).
+Here \(h>0\) denotes a subdivision count, unrelated to the scalar,
+and the speed \(\beta>0\) is affine in the phase on the chart.
+In this section only, \(L,M,W,K,N,G,d\) denote proposed fields.
+Set \(C=L(0)\) (axis evaluation), \(F_1=(yK)_y\) and
+\(H=2yKLGN^2\). Write the defects in the following order,
+with clock factors still attached to the last two.
+\begin{equation}\label{transfer:eq:defects}
+\begin{aligned}
+ &K-A_0 L,\qquad LW-M,\qquad K^2N-A_1(KW),\\
+ &G-1-\int_0^y H,\qquad K^2d-2y A_2(K^2LGN^2),\\
+ &\beta(DL+CLd),\qquad
+ \beta\big((D+1)M-CLN(H-3Ld)\big).
+\end{aligned}
+\end{equation}
+In particular the coefficient of \(N^3\) uses the actual product
+of the proposed factors. There is no substitution of an approximate
+constraint into a different residual without an error charge.
+
+For a polynomial in \(z^i T_j(x)\) write \(|\cdot|_c\) for the sum
+of absolute coefficients. This dominates the uniform norm, also on
+both faces. The Chebyshev product formula proves submultiplicativity.
+For rows numbered \(0,2,3,4\), respectively, one may take
+\[
+\begin{gathered}
+ |F_1-L|_c,\quad \tfrac12|K(2F_1N+KyN_y-W)|_c,\\
+ |G(0)-1|_c+|G_y-H|_c,\quad
+ \tfrac12|K(2F_1d+Kyd_y-H)|_c .
+\end{gathered}
+\]
+Indeed multiply the first identity by \(y\) and the second and
+fourth by \(y^2\), then differentiate and integrate from zero.
+For example the fourth derivative so obtained is
+\(yK(2F_1d+Kyd_y-H)\). The factors \(1/2\) are
+\(y^{-2}\int_0^y r\,dr\). All singular quotients extend continuously
+to zero. Differentiation here is on the original polynomials, before
+any truncation. In particular an enclosure of values alone would
+give no enclosure of derivatives.
+
+\subsection{The continuum estimate}
+
+\begin{lemma}[Defect of an interpolated field]\label{transfer:lem:alias}
+Interpolate each field at \(\xi_j=(j-4)/4\), \(0\le j\le8\), at fixed
+\((z,y)\). Denote the resulting residual in any row of
+\eqref{transfer:eq:defects} by \(P=\sum_i P_i\xi^i\), and write \(I\) for
+degree-eight interpolation. Given nodal uniform bounds \(d_j\)
+and bounds \(B_i\ge\|P_i\|_\infty\) for \(i>8\), a valid bound on
+the entire chart is
+\[
+ {\cal L}\max_j d_j+\sum_{i=9}^{65}\omega_i B_i,\qquad
+ {\cal L}\ge\max_\xi\sum_j|\ell_j(\xi)|,\quad
+ \omega_i\ge\max_\xi|\xi^i-I(\xi^i)|,
+\]
+where \(\ell_j\) are the cardinal polynomials. Divide the last two
+row bounds by \(\min\beta\) after this operation.
+\end{lemma}
+
+\begin{proof}
+Evaluation at a node commutes with spatial and reference-time
+derivatives and primitives. Also \(\beta\partial_\tau=2h\partial_z\).
+Thus \(IP=\sum_j\ell_j P(\xi_j)\) uses the given defects exactly.
+Subtract this identity from \(P\). Reproduction up to degree eight
+gives the stated formula by the triangle inequality.
+
+For clarity, replace field symbols by their nonnegative phase mass
+series, taking the coefficient norm in space and reference time at
+each order. Evaluate the axis before taking masses for \(C\).
+Put \(B=\beta_0+|\beta_1|\xi\) for \(\beta=\beta_0+\beta_1\xi\)
+and \(H_0=KLN^2G\). The following series majorize the high
+coefficients, in order, with products now ordinary convolutions.
+\[
+\begin{gathered}
+ 0,\quad LW,\quad K^2N+KW/2,\quad H_0,\quad
+ K^2d+2KH_0/3,\\
+ BCLd+|\beta_1|a_L\xi^9,\qquad
+ BCLN(2H_0+3Ld)+|\beta_1|a_M\xi^9 .
+\end{gathered}
+\]
+Here \(a_L,a_M\) bound the masses of \((y-1)\partial_y L_8\)
+and \(((y-1)\partial_y+1)M_8\). These extra terms account for
+the affine speed. The integral factors follow from
+\(\|A_i\|\le1/(i+1)\) and \(\int_0^y2r\,dr\le1\).
+There are at most eight degree-eight factors and one affine factor.
+This proves the degree cutoff, including variable slab lengths.
+\end{proof}
+
+For reproducibility, \(8!\ell_j=(-1)^j\binom{8}{j}
+\prod_{i\ne j}(4\xi+4-i)\).
+On each equal subinterval write \(u\in[0,1]\) for its affine coordinate.
+For \(\sum a_i u^i\) of degree at most \(m\), Bernstein ordinate \(k\)
+is \(\sum_{i\le k}a_i \binom{k}{i}/\binom{m}{i}\), by binomial
+expansion. The Bernstein basis forms a partition of unity by
+nonnegative functions. Taking the largest joint one-norm of
+the vector ordinates on \(128\) cells gives \({\cal L}<10.976\).
+For the scalar defects take \(64\) cells and degree \(i\), then
+round each bound up to the \(2^{-64}\) lattice. Each is below .588.
+The calculation uses the individual bounds, not a substitution of
+these printed maxima for the actual charges.
+
+\paragraph{Faces and incidence.}
+At a chart change the parent phase is an affine function of the
+child phase. Restrict the parent at \(z=1\) by this map, and
+subtract the child at \(z=-1\) at the very same physical label.
+This is a polynomial of degree at most eight. Exact rational
+evaluation at the child nodes followed by the cardinal bound is
+therefore sufficient. If several charts meet, each estimate
+uses its own closed face. The exact solution has no jump.
+
+\paragraph{Signed cuts.}
+Write \(\theta=|t|/.0003624\), with \(\theta_j=j/8\). On the first three unit-speed signed slabs,
+use the cardinals at \(2\theta-1\). For a scalar rate or jump
+split off \(\ell_0(2\theta-1)P(0)\) and assign the entire interpolation
+defect to the constant budget. The remaining interpolant divided by
+\(\theta\) is the degree-seven interpolant of \(P(\theta_j)/\theta_j\)
+on the eight positive nodes. This proves the split, including the
+removable value at zero, whenever the normalized column is used.
+Its cardinal sum is bounded by \(255\). Indeed put \(u=8\theta\).
+On \([0,1]\), \(\prod_{i=1,i\ne j}^8|u-i|\le8!/j\).
+On \([1,8]\) the \(k\)-th nearest remaining node is at distance
+at most \(k\), since at least \(k+1\) original nodes are within
+that distance. Thus the product is at most \(7!\le8!/j\).
+Divide by \((j-1)!(8-j)!\) and sum. The first face is exceptional.
+Write the difference \(p_0(\theta)\) from the prescribed launch
+polynomial as \(p_0(0)+\theta q(\theta)\). Here the eight data for
+\(q\) are \((p_0(\theta_j)-p_0(0))/\theta_j\).
+Use this direct comparison for both fields and suppress the ordinary
+and normalized first jumps. This first jump is counted once.
+The two density parts together cost at most \(1/(1-\delta)\)
+times their absolute errors in logarithmic coordinates when their
+sum is bounded by \(\delta<1\) about density one.
+
+For specificity, expand the divided first-face difference \(q\)
+in powers of \(2\theta-1\). Sum absolute masses for the positive
+powers. Its constant coefficient is a radial series
+\(\sum a_jT_j(x)\). On a cell of width \(2/m\) the chord error is
+at most \((2m^2)^{-1}\sum |a_j|D_j\), where on \(|x|\le b\)
+\[
+ D_j=\min\{j^2(j^2-1)/3,\ 2j^2/(1-b^2)\}
+\]
+and the second choice is omitted for \(b=1\). Indeed \(T'_j=jU_{j-1}\)
+has a nonnegative Chebyshev expansion by the finite sine sum,
+so \(\|T''_j\|_\infty=T''_j(1)=j^2(j^2-1)/3\) and
+\(\|T'_j\|_\infty=j^2\). The differential equation
+\((1-x^2)T''_j=xT'_j-j^2T_j\) gives the interior estimate.
+The chord claim follows by the two-point interpolation remainder.
+Thus exact endpoint evaluation, with this allowance on each of
+4096 cells, suffices for the first-face comparison.
+
+\subsection{The five-node stencil and its exact low orders}\label{transfer:sec:shape}
+
+On each of 129 slabs use unit speed and the field polynomial of
+degree four through \(t=jh_s\), \(j=-2,\ldots,2\), \(h_s=2^{-27}\).
+Here extrapolation far beyond the five nodes is needed. Set
+\(T_0=3.63\cdot10^{-6}\) and \(A_0^{\rm amp}=3.63\cdot10^{-14}\).
+For a row of degree at most 32 let \(B_j\) be the high coefficient
+bounds of Lemma~\ref{transfer:lem:alias} with degree four and constant speed.
+Reduction of \(u^j\) modulo \(u^5-5u^3+4u\) preserves its values
+at the five nodes. The remainder coefficients satisfy
+\(r_{ji}=\delta_{ji}\) for \(j\le4\) and
+\(r_{ji}=5r_{j-2,i}-4r_{j-4,i}\) subsequently.
+Thus a bound for coefficient \(i\le4\) is the absolute interpolation
+row applied to the five nodal bounds in physical powers of \(t\),
+plus
+\[
+ \sum_{j=5}^{32}|r_{ji}|h_s^{j-i}B_j .
+\]
+For higher orders take \(b_j=B_j\) and denote the low bounds by
+\(b_i\). Faces are subtracted directly coefficient by coefficient.
+Every row or jump is bounded on \(|t|\le T_0\) by
+\(b_0+b_1|t|+b_*t^2\), where
+\(b_*=\sum_{i\ge2} b_i T_0^{i-2}\).
+This is a polynomial identity estimate even outside the node hull.
+
+\begin{lemma}[Removal of a numerical error floor]\label{transfer:lem:low}
+Let \(P\) be the vector of these field polynomials. Let \(B\) be
+the exact base fields and \(A\) their exact first variation for
+initial wave direction \(V\), both in the same label coordinates.
+For the initial wave \(f+tV+t^2Q_2\) use the reference
+\[
+ P^c=P+(B-P_0^{\rm field})+t(A-P_1^{\rm field})
+     =B+tA+t^2 H_2(t).
+\]
+Every residual and face jump vanishes through order one. If charges
+are formed as below at \(a=A_0^{\rm amp}\), they may be multiplied
+simultaneously by \(t^2/a^2\) throughout \(|t|\le a\).
+\end{lemma}
+
+\begin{proof}
+Every primitive in \eqref{transfer:eq:defects} is evaluated with the replaced
+fields inside the integral. Consequently the constant and linear
+coefficients are precisely the equation and its first variation.
+The same two coefficients agree across faces and at launch. This uses
+one variation of the exact trajectory, with no differentiation of
+a numerical error bound. Existence of that variation at fixed label
+follows from the integral equations of Section~\ref{transfer:sec:regularity}.
+
+Let \(p\) be the vector of mass series and \(\Delta_0,\Delta_1\)
+uniform bounds for the two vector corrections. For each unsigned
+product majorant \(U\) above use the coefficients of
+\[
+ U(p+\Delta_0+s\Delta_1)-U(p),\qquad s=|t|.
+\]
+Expand before subtracting. Each remaining term contains at least
+one correction, and has nonnegative coefficient. It bounds the
+corresponding signed change by multilinearity and the primitive
+norm bounds. Only powers at least two are retained. Linear
+transport derivatives contribute no such powers. Add these costs
+at \(s=a\) to \(a^2 b_*\). High jump coefficients are unchanged.
+Every retained monomial \(s^k\) satisfies
+\(s^k\le (s/a)^2a^k\). Common scaling of the positive comparison
+in Section~\ref{transfer:sec:comparison} proves the claim.
+\end{proof}
+
+The two low correction bounds can be obtained in separate passes.
+First compare the exact base with the constant proposal. Then evaluate
+the linear defects at that base by the same product difference with
+only \(\Delta_0\), keeping order one. For the density error in this
+second pass divide \(A_L-P_{1,L}^{\rm field}\) by \(B_L\).
+In differentiating this quotient the term proportional to
+\(D B_L/B_L\) cancels the undifferentiated density term in the
+linearized equation. A jump is divided by the continuous \(B_L\).
+Thus the log-density Jacobian applies to this pass. For the last
+pass log conversion uses a common positive lower bound for density.
+No logarithm of a polynomial is being treated as a polynomial.
+
+\section{From residuals to a continuous solution}\label{transfer:sec:comparison}
+
+Fix one real parameter in a covered tile. A slab carries a smooth
+reference, possibly different from its neighbors, and is partitioned
+into closed time strips. Error bounds in this section refer to the
+whole strip. We use \(G\) for the constrained lapse and \(g\) for its
+proposal. Write
+\[
+ Z=\log L,\quad W=M/L,\quad U=W/L,\quad Y=A_0W/K,\quad
+ J=2A_2(K^2LGN^2)/K^3,\quad d=RJ .
+\]
+The source in \((DZ,DM+M)\) is
+\(\mathcal S=(-Cd,CL^2F)\), where \(F=2RGN^3-3dN\).
+The independent numerical premises are inclusion of the seven
+reference fields in the supplied ranges, the continuum residual and
+jump bounds, bounds on elapsed time, and outward evaluation of the
+inequalities below. All may be uniform over the tile. No derivative
+of a residual is required.
+
+\subsection{Recovering the constraints and the rate of error}
+
+Write the proposed fields of \eqref{transfer:eq:defects} as
+\((l,m,w_p,k,n,g,d_p)\), with \(c=l(0)\) at the current time.
+Let \(e_0,\ldots,e_6\) bound the absolute values of those defects
+in the displayed order, with the positive chart speed divided out
+in the last two entries. Use strip-wide caps for these
+defects, in particular over the entire interval of a radial primitive.
+
+For \(0\le r_*<1\) take a state within \(r_*\) of \((\log l,m)\) in
+both supremum norms. Write \(\Delta H\) for an upper bound on the
+absolute discrepancy of field \(H\) from its proposal. In the
+majorants below a positive factor uses its upper bound and a positive
+divisor its lower bound. Require \(l,k,g,L,K>0\) with positive lower
+bounds, \(e_3<1\), and all arguments of
+\(\beta(x)=x/(1-x)\) in \([0,1)\). Since \(e^x-1\le\beta(x)\),
+successive valid bounds are
+\[
+\begin{gathered}
+ \Delta L=l\beta(r_*),\qquad
+ \Delta K=e_0+(k+e_0)\beta(r_*),\\
+ \Delta W=(e_1+r_*+|w_p|\Delta L)/L,\qquad
+ \Delta_2=(K+k)\Delta K,\\
+ \Delta N=\big[A_1(K\Delta W+|w_p|\Delta K)
+                      +|n|\Delta_2+e_2\big]/K^2 .
+\end{gathered}
+\]
+Indeed \(A_0l\le k+e_0\), and the last estimates follow by
+subtracting \(Lw_p\) from \(M\) and \(K^2n\) from \(A_1(KW)\).
+One may intersect the \(W\) range with \((m+[-r_*,r_*])/L\).
+
+Put \(Tf(y)=\int_0^y 2xkln^2 f\,dx\) and
+\(g_0=\exp(2y^2 A_1(kln^2))\). The iterates of \(T\) have norm at most
+\(\|2xkln^2\|_\infty^j/j!\) at order \(j\), by simplex integration.
+Thus the inverse of \(I-T\) is positive and sends \(1\) to \(g_0\).
+Applying it to the lapse defect gives \(|g-g_0|\le e_3 g_0\).
+The difference of the two exponents is bounded by \(\lambda\) below,
+and \(g_0\le g/(1-e_3)\). Consequently one may take
+\[
+\begin{aligned}
+ \lambda&=2y^2 A_1\big((K\Delta L+l\Delta K)N^2
+                              +lk|N+n|\Delta N\big),\\
+ \Delta G&=g\,(\beta(\lambda)+e_3)/(1-e_3),\\
+ P_\Delta&=(\Delta_2 L+k^2\Delta L)GN^2
+                  +k^2l(\Delta G\,N^2+g|N+n|\Delta N),\\
+ \Delta d&=\big[2yA_2(P_\Delta)+|d_p|\Delta_2+e_4\big]/K^2 .
+\end{aligned}
+\]
+The last two lines telescope the product under \(A_2\) before division.
+Intersect \(b=A_0(LG)/K\) with \(G-Rd\), and \(J\) with \(d/R\)
+only where \(R\) is bounded away from zero.
+
+For clarity, an integral over a cell never needs a constant integrand.
+For \(A_{p-1}\), spatial cell \(i\) of a uniform grid numbered from
+zero, left value \(a\) and integrand range \(I_i\), the right value
+belongs to
+\[
+ \frac{i^p a+((i+1)^p-i^p) I_i/p}{(i+1)^p}.
+\]
+At an intermediate radius the weight of \(I_i/p\) is smaller, so the
+hull with \(a\) suffices. The whole first cell uses \(I_0/p\).
+This proves the interval recurrence for signed integrands as well.
+
+The intersection with \(0\le d\le 10^{100}\) has a separate premise.
+Before first contact \(L_{\rm true}\le1\) by \(DZ=-Cd\) and \(d\ge0\).
+Every state used within unit log distance of that solution has
+\(R<3\). Changing variables in the primitive gives
+\[
+ 0\le d=\frac{2}{R^2}\int_0^R x^2GN^2\,dx
+     \le \tfrac23 R\,\sup G\,\sup |N|^2 .
+\]
+Thus even upper bounds of \(100\) for both \(G,|N|\) suffice.
+These must be checked \emph{before} using the cutoff. The respective
+bounds in \texttt{stats[12]} and \texttt{stats[10]} come from operations
+independent of \(d\), including on the auxiliary zero and first passes.
+For a translated comparison check the total log distance, or use
+the direct upper bound on \(R\) in this formula.
+
+At \(r_*=0\) the constrained state has \(C=c,L=l\). Subtracting the
+proposed cubic expression from \(F\) gives exactly
+\[
+ [2RG(N^2+Nn+n^2)-3d](N-n)
+ +2yn^3\{G(K-k)+k(G-g)\}-3n(d-d_p).
+\]
+Bound this expression by \(\Delta F\), retaining the signed bracket
+before taking its magnitude. The nominal forcing is bounded by
+\(f=(e_5/l+c\Delta d,\ e_6+cl^2\Delta F)\).
+The zero-radius estimate accounts for all constraint errors at the
+reference. The next calculation uses the full guard radius.
+
+\subsection{A signed integral operator on the guard}
+
+For a variation \((z,u)=(\delta Z,\delta M)\), a row \(V(y,s)\)
+acts by integration against \((z(s),u(s))\) from \(0\) to \(y\).
+Put \(r_s=(L(s),0)\) and \(\rho=R(s)/R(y)\). Vary
+\(R^2N=\int_0^y RW\), using \(\delta W=u/L-Wz\). Exchanging
+integration in \(\int W\delta R\) leaves the inner integral
+\(R(y)Y(y)-R(s)Y(s)\). The row for \(R\delta N\) is therefore
+\[
+ V=\big((Y-2N-\rho(Y(s)+U(s)))L(s),\ \rho/L(s)\big).
+\]
+Unmarked fields are evaluated at \(y\). To remove \(\delta L\)
+from the lapse derivative set \(t=\delta\log G-2RN^2\delta R\).
+Since \(RN_y=L(U-2N)\), differentiation gives
+\(t_y=4LN[R\delta N-(U-2N)\delta R]\). Define
+\[
+ A=4LN[V-(U-2N)r_s],\quad H=\int_s^y A(x,s)\,dx,\quad
+ B=\frac{1}{R(y)^2}\int_s^y A(x,s)R(x)b(x)\,dx .
+\]
+The two occurrences of \(2N\) cancel in the first entry of \(A\).
+As \(t(0)=0\), the rows represent \(t_y,t,R^{-2}\int_0^y Rb\,t_y\),
+respectively. Integrating
+\(\delta(LG)=LGt+(G\delta R)_y\) gives
+\(\delta(Rb)=Rb\,t-\int_0^y Rb\,t_y+G\delta R\).
+Substitution in \(d=(G-b)/R\) and then in \(F\), with \(P=GN^2\),
+gives the rows for \(\delta d,\delta F\)
+\[
+\begin{aligned}
+ D_*&=dH+B+2(P-J)r_s,\\
+ F_*&=(6P-3J)V+FH-3NB+
+       \big[2NP(1+2R^2N^2)-6N(P-J)\big]r_s.
+\end{aligned}
+\]
+Hence \(\delta\mathcal S\) has rows \(-CD_*,CL^2F_*\) and additional
+point terms
+\[
+       -Cd\,z(0),\qquad CL^2F\{z(0)+2z(y)\}.
+\]
+At the axis both sources vanish identically by the regular moments.
+
+Here is a construction of the nonnegative cell matrix \(\mathcal D\)
+bounding this derivative. Fix \(s\) in cell \(j\), and advance the
+output cell \(i\) from \(j\) outward, with common width \(\Delta\).
+Use \(0\le\rho\le1\), intersecting with the computed ratio off the
+first cell. Maintain signed integrals of \(A,ARb\) from \(s\) to
+the current left face, initially zero on the diagonal. For evaluation
+add the hull of zero and \(\Delta\) times the current integrand range.
+For the next history retain this partial contribution on the diagonal
+and a full cell elsewhere. This includes the case \(s,y\) in the same
+cell. For \(i=0\) use instead
+\[
+ B=\int_s^y \frac{x}{y^2}
+           \frac{A(x,s)K(x)b(x)}{K(y)^2}\,dx,\qquad
+ 0\le\int_s^y x/y^2\,dx\le\tfrac12 .
+\]
+Both averages \(K\) lie in the first-cell range of \(L\). This bound
+is uniform down to zero. For the outer integral take absolute bounds
+on the assembled rows times \(\Delta\), also on the diagonal.
+Add the point terms without a width factor in columns \(0,i\),
+adding both even when they coincide. Above the diagonal use zero.
+Integration of the derivative along a straight segment in \((Z,M)\)
+now bounds the source difference by \(\mathcal D\) applied to the
+cellwise absolute differences, provided the whole segment lies in
+the guard.
+
+\subsection{Characteristics, seams and the strict guard}
+
+Keep \(o\) closed bins in the original label \(v\), independently of
+the current radial grid. Over a strip of length \(h\in[h_-,h_+]\),
+the feet \(v=1-(1-y)e^{-\tau}\) increase weakly in both arguments.
+Use lower-left and upper-right corners with enclosing elapsed times.
+For an enclosing interval \([\alpha,\beta_1]\) the incident bins are
+covered by
+\[
+ B_i=\{\max(0,\lceil o\alpha\rceil-1),\ldots,
+                 \min(o-1,\lfloor o\beta_1\rfloor)\}.
+\]
+Both bins occur at an interior knot. A suffix adds the elapsed prefix
+\(240/500\) or \(120/500\) for the positive or negative path,
+respectively. The affine suffix speed lies between its endpoint
+values. Changing speed preserves the original label array.
+
+On changing proposal, let \(l_*\) be a lower bound on the new density
+and let \(e_7<l_*,e_8\) bound the density and momentum jumps.
+Add \(e_7/(l_*-e_7)\) in the log channel by the mean value theorem
+and \(e_8\) in the other channel. Charge each seam once, on entry.
+The exact solution is continuous across it.
+
+\begin{proposition}[Closed strip comparison]\label{transfer:prop:strip}
+Let \(a_b\) be incoming bounds after jumps on every surviving ray in
+origin bin \(b\). For nonnegative pairs \(T_i\) define, componentwise,
+\[
+ G_b(T)=\max_{i:b\in B_i}(f_i+(\mathcal D T)_i),\qquad
+ E_i(T)=\max_{b\in B_i}a_b+h_+\max_{b\in B_i}G_b(T)
+\]
+with empty maxima zero. If simultaneously \(E_i(T)\le T_i\) and
+both components of \(E_i(T)\) are strictly below the guard radius
+for every \(i\), the solution reaches the closed right face.
+Its errors throughout cell \(i\) are bounded by \(E_i(T)\).
+Valid outgoing bounds are
+\[
+ a'_{Z,b}=a_{Z,b}+h_+G_{Z,b},\qquad
+ a'_{M,b}=e^{-h_-}a_{M,b}+(1-e^{-h_+})G_{M,b}.
+\]
+\end{proposition}
+
+\begin{proof}
+The incoming errors are strictly inside the guard. Until first contact
+let \(d_+(t)\) be the maximum positive excess of either absolute error
+over its corresponding \(T_i\) at relative time \(t\), taking all
+closed cells. It is continuous by compactness. A characteristic ending
+in cell \(i\) has the same origin \(b\in B_i\) at all earlier times.
+Every earlier cell it visits was included in forming \(G_b\).
+Its source error at time \(u\) is therefore at most
+\(G_b(T)+\|\mathcal D\|_\infty d_+(u)\) in each channel, with the
+maximum row sum norm. Integrate with propagators \(1,e^{-(t-u)}\).
+The contribution without excess is bounded by \(E_i(T)\le T_i\),
+so
+\[
+ d_+(t)\le\|\mathcal D\|_\infty\int_0^t d_+(u)\,du .
+\]
+Gr\"onwall gives \(d_+=0\). Reinsertion gives the
+sharper bound \(E_i(T)\), excluding contact even if \(T_i\) exceeds
+the guard. A prior finite end of existence contradicts the bounded
+reference, the guard and Section~\ref{transfer:sec:regularity}. Keeping the
+damping at \(t=h\) gives the stated outgoing formula. A ray lost
+through the axis cannot reenter.
+\end{proof}
+
+In \texttt{solve} all rates are formed from one candidate array
+before any entry changes. Any change requires retesting all entries.
+The iteration need only exhibit a successful array. A failed attempt
+has no force and the driver retries from a copy of the accepted input.
+Only the origin bounds advance. A separate maximum over \emph{all}
+strips of the terminal slab covers substitution of a moving section
+anywhere in that slab. Relabelling at a physical reset requires the
+section estimate separately.
+
+At \(y=1\) every strip encloses \(Q=RU,\ q=RN\) and
+\(\kappa=G/b-1=Rd/b\). A closed row \([a,b_1]\) of the negative
+edge test applies whenever \(1000\kappa_{\rm hi}\ge a\) and
+\(-1000\kappa_{\rm lo}\ge-b_1\). Thus both rows apply at a knot,
+and a positive lower bound for \(|q|\) requires
+\(\max(q_{\rm lo},-q_{\rm hi})\) to meet it. The negative conclusion
+requires success on every strip and a separate all-radius bound on
+\(|Q|\) on the last strip. The positive restart instead uses the two
+primary errors on the final slab. Neither conclusion supplies the
+earlier edge history or the subsequent exterior or trapping argument.
+
+\subsection{Response columns and the two low coefficients}
+
+For columns \(j\) using the same matrix and incidence, suppose the
+incoming errors and rates are bounded by sums of the corresponding
+column data with nonnegative coefficients \(\alpha_j\) fixed along
+the path. Use \(T=\sum_j\alpha_j T^j\). Subadditivity of both maxima
+bounds the rates, strip estimates and outgoing bounds by the same
+sums. Thus one tests strict inclusion on \(\sum_j\alpha_j E_i^j\).
+When the matrix is centered elsewhere, include the displacement of
+the reference in this test. The argument also compares two exact
+solutions with zero forcing, provided the segment between them is
+covered. In particular, reserve the error of the pure solution from
+the reference before adding the homogeneous response.
+
+A forced column can be scaled by \(0\le a\le1\) if its launch and
+every additive charge admit that scaling. Indeed at zero radius,
+with common coefficient ranges, \(\Delta K,\Delta W,\Delta_2,\Delta N\)
+and then \(\lambda\) scale by at most \(a\). The inequalities
+\(\beta(ax)\le a\beta(x)\) and \(1-ae_3\ge1-e_3\) give the result for
+\(\Delta G\). Each remaining term has a scaled factor, and
+\(ae_7/(l_*-ae_7)\le ae_7/(l_*-e_7)\). This argument rescales exact
+upper bounds and includes \(a=0\).
+
+On the signed cut, with \(\theta=|t|/(24\cdot .0000151)\), charge
+the constant launch and ordinary rates and jumps to one column.
+The divided launch difference and the additional scalar rate \(e_9\)
+and jump \(e_{10}\) enter with coefficient \(\theta\). The input
+column starts with the polygonal weight in momentum and zero log
+error. Endpoint maxima suffice on origin bins because the grid
+contains all weight knots. At zero amplitude the extra column with rate \((1,1)\)
+has coefficient zero in the direct inclusion. Using its response
+later requires the translated guard test above.
+
+In \texttt{flow/local.py} write \(B^0,V^0\) for the background and
+variation of Lemma~\ref{transfer:lem:low}, and \(P_0,P_1\) for the two low
+field coefficients. The initial wave costs before the first proposal
+jump are \(2\cdot10^{-39}\) uniformly and
+\(105(1.85\cdot10^{-17})\) times the polygon, respectively, from
+the input comparisons. The initial density cost is zero.
+First apply the proposition to \(B^0,P_0\) and repeat the constraint
+estimates with the achieved slab maximum to bound all seven
+discrepancies and the axis value. For the second pass compare in
+\[
+       ((V^0_L-P_{1,L})/B^0_L,\ V^0_M-P_{1,M}).
+\]
+Indeed differentiating \(DL=-CLd\) gives a term
+\(-Cd\,\delta L\) canceled by differentiating \(1/B^0_L\).
+The resulting linear system has precisely the log Jacobian at
+\(B^0\) and density defect divided by \(B^0_L\). A density jump is
+divided by the same continuous field, covered by the log jump price
+when the widened box contains \(B^0_L\).
+
+To verify reuse of the constraint routine here, take the linearized
+defect caps at the true background, including the change of coefficients
+from \(P_0\). In the preceding bounds both copies of each coefficient
+range contain the true base. For state error \(r_*\) the linear
+bounds begin with \(B^0_Lr_*, e_0+B^0_Kr_*\) and
+\((e_1+r_*+|B^0_W|\Delta L)/B^0_L\). The quadratic factor in the
+\(N\) quotient becomes \(2B^0_K\). For the lapse set
+\(a_0=2yB^0_KB^0_L(B^0_N)^2\). The differentiated primitive error
+solves
+\[
+ u(y)=\xi(y)+\int_0^y(a_0 u+B^0_G\,\delta a_0)\,dx,
+ \qquad |\xi|\le e_3 .
+\]
+The positive inverse bounds the first contribution by \(e_3 B^0_G\).
+The second is \(B^0_G\int_0^y\delta a_0\,dx\) by substitution.
+Thus the nonlinear majorant dominates both, since \(\beta(x)\ge x\).
+The product differences for \(d,F\) reduce to the product rule,
+including the signed coefficient \(6RGN^2-3d\) at the base.
+This proves validity both at zero state error for forcing and at the
+achieved error for recovery of the first coefficient. No smallness
+of \(P_1\) itself enters. Once the corrected residuals and jumps
+have vanishing constant and linear terms and the launch has the same
+property, Lemma~\ref{transfer:lem:low} supplies the common scaling
+\(a=t^2/(A_0^{\rm amp})^2\) for \(|t|\le A_0^{\rm amp}\).
+No division by a solution error at \(t=0\) occurs.
+
+
+\section{The physical section and its error budget}\label{transfer:sec:terminal}
+
+From here on \(t\) means signed amplitude. Use \(u=(\log L,M)\),
+with norm the larger of the two suprema. Let \(B(\tau)\) denote
+the exact RT trajectory in these coordinates, and
+\(\tau_*\in(.513,.513141)\) its crossing of \(S=T\).
+The symbol \(B_L\) denotes its density, so \(B_L=\exp B_{\log L}\).
+We list the precise bounds needed for an entire return.
+
+\paragraph{One common neighborhood.}
+The zero-node comparison \artifact{flow/base.json} has nominal
+error \(<10^{-17}\), guard \(>1.09\cdot10^{-9}\), an initial weighted
+response column \(A_h\) of maximum \(<34.75\), and simultaneous
+unit forcing gain \(<198\). These hold through \(\tau=.516\).
+Hence the \(10^{-9}\) neighborhood of the exact base fits in the
+comparison. We can use 38 for the input gain. In particular, if
+\(38\normw{w_{\rm in}-f}<10^{-9}\), comparison up to first contact
+and Proposition~\ref{transfer:prop:reg-flow} give the entire return in that
+neighborhood. Indeed \(|\Delta S|\le10^{-9}<.21(.516-\tau_*)\)
+at the end. Two such trajectories can be compared by the same
+column since the segment between them stays in the neighborhood.
+A linearized comparison at the base uses the same domination.
+The forced estimate also applies to an averaged Jacobian on that
+segment. No displacement of RT from its nominal witness is charged
+to the \emph{difference} of two exact solutions.
+
+The supplied ranges give \(L>.21,\ |M/L^2|<30,\ |N|<13,\ g<7,\
+d/R<170\). Along RT, \(L\le1\), \(E/L^2<23\), and \(S_\tau\)
+is between .21 and \(7/.21\). In particular the final extension
+in label time has \(S<1.723+.003(7/.21)<1.845\).
+The corrected comparison in \artifact{flow/small.json} and
+Lemma~\ref{transfer:lem:low} give, for \(0\le |t|\le 3.63\cdot10^{-14}\),
+\begin{equation}\label{transfer:eq:small}
+ \|u_{\rm pure}-u^c\|_\infty\le5\cdot10^{-8}t^2,\qquad
+ w_{\rm pure,in}=f+tV+t^2Q_2 .
+\end{equation}
+Here \(u^c\) is the corrected proposal converted to log density.
+The auxiliary pure launch needs only \(C^1\) regularity. The actual
+family and RT are smooth.
+This is a \emph{forced} error, independent of an additional launch
+discrepancy.
+
+\subsection{A row that accounts for the moving clock}
+
+With a fixed label \(y\) and reflected target \(P\), set
+\(\Phi=w+P(X)-f_0(S-T)\). Freeze \(f_0\) when varying the state.
+A change \((\zeta,m)\) in \(u\) gives
+\(\delta E=\int_0^1 L\zeta\), \(E\delta X=\int_0^y L\zeta-X\delta E\)
+and \(\delta S=-\delta E/E\). Thus
+\begin{equation}\label{transfer:eq:row}
+\begin{aligned}
+ D_u\Phi[\zeta,m]={}&(E/L^2)m-2w\zeta\\
+ &+\big[w+f_0+(1-X)P'\big]\int_0^y\zeta\,d\nu
+ +\big[w+f_0-XP'\big]\int_y^1\zeta\,d\nu ,
+ \qquad d\nu=L\,dy/E .
+\end{aligned}
+\end{equation}
+In particular \(|\delta X|\le 2X(1-X)\|\zeta\|_\infty\) and
+\(|\delta S|\le\|\zeta\|_\infty\). At the actual crossing the
+subtraction vanishes. The image of the label interval is exactly
+\([0,1]\). Divide by a lower bound for the weight over the entire
+possible true image, using all intervening knots. Thus the
+calculation compares waves at the same \emph{physical radius}
+without differentiating the output error.
+
+For the base crossing take \(f_0=(w_\tau+f'(X)X_\tau)/S_\tau\)
+there. Since the background is anti-periodic this is
+\(-a(X)\), \(a=\partial_s w_*(0,\cdot)\). In particular
+\(|f_0|\le168\). The functional with \(P=f\) vanishes at the
+base and has zero total time derivative there. If a direction \(D_0\)
+has signed linear response \(P_*D_0=D_1\), use the target
+\(f+tD_1+O(t^2)\). Its linear term cancels the state variation in
+\eqref{transfer:eq:row}. Indeed at fixed clock one differentiates
+\(w(\tau(t),y)+f(X(\tau(t),y))\). The contribution of
+\(\tau'(0)=-\delta S/S_\tau\) is precisely \(-f_0\delta S\);
+at the moving \(X\) the derivatives of the two base profiles cancel.
+Before reflection the remaining derivative is \(-D_1(X)\).
+The fixed-label variation and transverse clock at RT suffice for
+this calculation. In the nonlinear estimates the time displacement
+will be bounded directly.
+
+\paragraph{Local and global column bounds.}
+At the base the two integral coefficients are \(f'-c_b,-c_b\)
+where \(c_b=a+f+Xf'\). Integrate the terminal column \(A_h\)
+against \(\nu\) on the two sides, including the whole incident
+cell on each side when necessary. The resulting weighted row bound
+in \artifact{window/profiles.json} is \(<1410\). The column
+covers the \emph{whole final slab}, so it can bound the input
+response at a displaced time even in a differential taken at \(B_*\).
+
+Here are explicit margins for extending this estimate. On a segment
+within \(r=10^{-9}\) of \(B_*=B(\tau_*)\), the measure ratio lies
+between \(e^{-2r}\) and \(e^{2r}\). With \(P=f+\mu tV+\mu^2t^2Q_2\),
+\[
+ |\Delta X|\le r,\quad |\Delta w|\le d_0=13(e^{3r}-1)+23r,\qquad
+ |\Delta P'|\le18000r+101|t|30+101^2t^2\,6<2\cdot10^{-5}.
+\]
+Here \(|f'|\le445,\ |f''|\le18000,\ |V'|\le30,\ |Q_2'|\le6\);
+the growing slope is justified below. Use the base bound 630 for
+either integral coefficient, and charge both integrals separately.
+The increase before correcting the weight is bounded by
+\[
+ 38\cdot41\big[23(e^{3r}-1)+2d_0+
+ 2\{e^{2r}(d_0+445r+2\cdot10^{-5})+630(e^{2r}-1)\}\big].
+\]
+Adding this to 1410 and dividing by \(1-68\cdot41r\) gives
+less than 1412. A coarse unweighted norm is \(<700\), by
+\(23+30+15+168+446<700\), using the common measure of mass one.
+For a differential taken only at the base with the displaced
+denominator we may use 1500. The extra transient in the target
+will be estimated separately.
+
+\subsection{A second-order estimate with an unknown time shift}\label{transfer:sec:quadratic}
+
+Suppose the actual input differs from the pure input by at most
+\(et^2\) in the weighted norm, both within \(4|t|\) of \(f\).
+Assume \(0<|t|\le3.63\cdot10^{-14}\) and
+\((38e+5\cdot10^{-8})|t|<4\cdot10^{-13}\).
+By \eqref{transfer:eq:small} the state error from \(u^c\) is bounded by
+\((e A_h+5\cdot10^{-8})t^2\) componentwise.
+For the section, reconstruct \(K^c=A_0 L^c\) and \(E^c=K^c(1)\)
+from the corrected primary density. Using the separate proposed
+moment would introduce a primitive defect of order \(t^2\).
+On the terminal bracket \(\tau_*\pm10^{-13}\) use raw variables
+\(U=L,M,K,E\) and write the corrected fields as \(B_U+tA_U+t^2H_U\).
+At any time there, the change of \(\log E\) from RT divided by \(t\)
+is in the interval
+\[
+ \frac{A_E+tH_E}{B_E+[0,t](A_E+tH_E)}
+       +[-4,4]\cdot10^{-13}.
+\]
+The hull \([0,t]\) joins zero to the fixed signed \(t\). This follows
+by positivity of the density integral and the mean value theorem.
+Dividing this interval by the base speed range
+\(1-B_{E,\tau}/B_E>3.30\) gives a subset of \((-1,1)\)
+by \artifact{window/transfer.json}. At the two ends the change of
+the base clock from \(T\) therefore exceeds the clock perturbation
+in magnitude. Strict monotonicity gives a unique true crossing
+\(\tau_*+\lambda t\), with \(\lambda\) in the indicated quotient.
+All three states there and their joining segments are within
+\(10^{-9}\) of \(B_*\), by \(38\cdot4|t|+24\cdot10^{-13}
++4\cdot10^{-13}|t|<10^{-9}\).
+
+Taylor's theorem gives \(\widehat U=U+tU_1+t^2U_2=U+t\Delta U\)
+for the corrected proposal at this time, with unadorned fields at
+the base crossing and
+\[
+ U_1=A_U+\lambda B_{U,\tau},\qquad
+ U_2=H_U+\lambda A_{U,\tau}+\tfrac12\lambda^2 B_{U,\tau\tau}.
+\]
+In \(U_2\) use \(H_U\) at the actual time and derivative ranges over
+the full bracket. No differentiability of \(\lambda\) is required.
+Equate orders in \(EX=yK,\ L^2w=EM\), retaining full denominators
+in the remainders. With \(D_2=2LL_2+(\Delta L)^2\) this gives
+\[
+\begin{aligned}
+ X_1&=(yK_1-XE_1)/E,&
+ X_2&=(yK_2-XE_2-X_1\Delta E)/\widehat E,\\
+ w_1&=(EM_1+ME_1-2wLL_1)/L^2,\\
+ w_2&=\big[EM_2+ME_2+\Delta E\Delta M-wD_2
+                 -w_1(2LL_1+tD_2)\big]/\widehat L^2 .
+\end{aligned}
+\]
+By the two cancellations already proved, the nominal \(\Phi/t^2\)
+for \(P=f+\mu tV+\mu^2t^2Q_2\) is enclosed by
+\begin{equation}\label{transfer:eq:quotient}
+\begin{aligned}
+ w_2+f'X_2+\tfrac12f''(\widetilde X)(\Delta X)^2
+ +\mu V'(\widetilde X)\Delta X+\mu^2Q_2(\widehat X)
+ + f_0\big(E_2/E-\tfrac12(\Delta E/\widetilde E)^2\big).
+\end{aligned}
+\end{equation}
+Tildes range independently over intervening values. The log term
+has positive linear sign since \(S=\tau-\log E\).
+The calculation in \artifact{window/transfer.py} uses symmetric
+\(t\)-intervals, which also cover all intermediate displacements,
+the bound \(|f'''|<1210000\), and an extra image radius \(10^{-17}\).
+The true versus nominal displacement costs at most
+\(4\cdot10^{-13}|t|\), within this pad. The reported weighted
+bound is \(<52.732\).
+
+Adding the actual state error by \eqref{transfer:eq:row} and dividing by
+\(\mu^2\) proves the following one-step implication for \(t=t_j\).
+\begin{equation}\label{transfer:eq:step}
+ E_j\le e\quad\Longrightarrow\quad
+ E_{j+1}\le\frac{52.732+41\cdot700\cdot5\cdot10^{-8}+1412e}{\mu^2}
+ <\frac{53+1412e}{100.15^2}.
+\end{equation}
+Only the base and the known first variation were expanded in time.
+A sup norm error in a true trajectory has never been differentiated.
+
+\section{Uniform induction up to the last five returns}\label{transfer:sec:transient}
+
+\subsection{Spatial regularity of the growing vector}\label{transfer:sec:slope}
+
+We first justify the regularity needed to absorb a slope term.
+This uses only transport on the smooth background and the growing
+eigenvalue. In physical variables in this subsection put
+\(n_0=A_1 w_*,\ G_0=g/A_0g(1),\ b_0=A_0G_0,\ S_0=(b_0)_X/X\).
+The linear wave equation along \(\partial_s+(X-b_0)\partial_X\)
+has diagonal \(2(b_0)_X-1\) and remaining source \(\mathcal L u\).
+Indeed with \(d_u=A_1u,\ l=4\int_0^X z n_0 d_u\,dz\),
+\(D_g=G_0(l-A_0(G_0l)(1))\), \(B_u=A_0D_g\),
+\(F_u=2A_2(2n_0G_0d_u+n_0^2D_g)\), variation gives
+\[
+ \mathcal L u=w_{*,X}B_u+X(2w_*-3n_0)F_u+
+ X(6n_0^2G_0-3S_0)d_u+2X n_0^3D_g .
+\]
+It maps \(C^0\) boundedly into \(C^1\), uniformly along the turn.
+In fact \(X(d_u)_X=u-2d_u\) and
+\(X(F_u)_X=4n_0G_0d_u+2n_0^2D_g-3F_u\);
+these products extend continuously to zero by the moment formulas.
+
+\begin{lemma}[Regularity before slope absorption]\label{transfer:lem:slope}
+The eigenvector \(V\) obtained from the anchored \(H^1\) problem
+has a \(C^1\) representative. In particular the slope norm in the
+estimate below is finite before any bound is imposed on it.
+\end{lemma}
+\begin{proof}
+The smooth optical change \(\mathcal J_0 u=J^2u(Y)\) has \(J=-Y'>0\)
+on the compact interval, so \(V\) is continuous. The linear evolution
+on continuous waves exists by integration along the fixed smooth
+characteristics and Gr\"onwall. It agrees with the given operator on
+\(H^1\) by smooth approximation, the \(H^1\) embedding into \(C^0\)
+and the bounded optical evolution. Let \(\varphi\) be the backward
+foot over \(T\). The transport of the diagonal alone, with sign,
+is \(H u=-e^T(\varphi')^2 u\circ\varphi\), since
+\(\log\varphi'=\int_0^T((b_0)_X-1)\,ds\) along the ray.
+The numerical input \(\sup\varphi'<.817\) gives
+\[
+ \|Hu\|_\infty\le e^T(.817)^2\|u\|_\infty,\qquad
+ \|(Hu)'\|_\infty\le 3.1\|u'\|_\infty+C\|u\|_\infty
+\]
+with finite \(C\) from the smooth foot. Here \(T<1.723\).
+Duhamel's integral for \(K_0=P_*-H\) transports
+\(\mathcal L u(s)\) by smooth partial feet with bounded first
+derivatives of their multipliers. Hence \(K_0:C^0\to C^1\)
+is bounded. For \(a=\max(3.1,e^T(.817)^2)<4\) the two inequalities
+bound \(\|H^j\|_{C^1\to C^1}\) by \(2a^j+Cja^{j-1}\).
+Consequently
+\[
+ V=\sum_{j\ge0}\mu^{-j-1}H^j K_0V
+\]
+converges in \(C^1\). Equality first holds in \(C^0\) by iterating
+\(\mu V=HV+K_0V\), since \(\mu>100.15\). This proves the claim
+without invoking a stronger-space invariant graph.
+\end{proof}
+
+For the quantitative bound differentiate the transport. The slope
+diagonal is \(3(b_0)_X-2\le2.8\). For a unit wave variation,
+\(|d_u|\le1/2,\ |D_g|\le 3.84G_0,\ |B_u|\le3.84\)
+by the oscillation of \(l\). Also
+\(|F_u|\le 2(1.65)(3.84)/3+5.19(3.84)\).
+For explicit verification put \(N=3.84,\ G=1.65,\ S=5.19,\ W=13\).
+After removing the diagonal, the slope forcing is bounded by
+\[
+\begin{aligned}
+ &4(N^2G+S)+18000N+(10N^2W+16N^3+4N^5)GN\\
+ &\quad+\tfrac12[(20NW+48N^2+20N^4)G+12S]+6N^2G+3S\\
+ &\quad+(3\cdot445+7W+12N)(2GN/3+SN)<150000 .
+\end{aligned}
+\]
+Indeed the derivative of \(2(b_0)_X u\) contributes \(2(b_0)_{XX}u\),
+where \((b_0)_{XX}=2n_0^2G_0-2S_0\).
+Expanding \((\mathcal L u)_X\) by the preceding two moment identities
+gives the remaining terms, grouped by \(B_u,D_g,d_u,u,F_u\).
+The homogeneous factor over a full turn is at most
+\(e^T(.817)^3<3.1\), and over a subinterval at most
+\(e^{2.8(1.723)}<130\).
+
+Take \(m_*=100.15346556405219474910905\) and
+\(|\mu-m_*|<5.5\cdot10^{-14}\). From the trial and profile bounds
+\[
+\begin{gathered}
+ \|\mathcal J_0W_1-v_*\|_{H^1}<1.85\cdot10^{-17},\qquad
+ \|\mathcal J_0^{-1}\|_{H^1\to w}<105,\qquad
+ \|((P_*-m_*)W_1)'\|_\infty<2.35\cdot10^{-13},\\
+ \normw{W_1}<3.0824,\quad \|W_1'\|_\infty<29.4,\quad
+ \normw{Q_2}<.192,\qquad\|Q_2'\|_\infty<6 .
+\end{gathered}
+\]
+Here the \(H^1\) norm is anchored at zero. A ray variation of size
+\(q\) gives a physical wave variation at fixed \(S,X\) of size
+at most \((23+39+134+168)q\), by \eqref{transfer:eq:row} and the RT bounds
+on \(2X(1-X)|w_{*,X}|,|w_{*,s}|\). In direction \(V-W_1\)
+take \(q=38\cdot105\cdot1.85\cdot10^{-17}\), giving
+\(\|u\|_\infty<3.3\cdot10^{-11}\). Subtract the trial response
+from \(P_*V=\mu V\). Lemma~\ref{transfer:lem:slope} permits absorption, giving
+\[
+ \|(V-W_1)'\|_\infty\le
+ \frac{2.35\cdot10^{-13}+30(5.5\cdot10^{-14})+
+  130(1.723)(150000)(3.3\cdot10^{-11})}{100.15-3.1}
+ <.000012 .
+\]
+In particular \(\|V'\|_\infty<30\) as used in Section~\ref{transfer:sec:terminal}.
+
+\subsection{A uniform estimate for the decaying part}
+
+The exact initial direction is
+\(Z_{\rm in}=W_1+(\kappa_b-\kappa_a)a-\kappa_b c_b\),
+with \(|\kappa_b-\kappa_a|<.015,\ |\kappa_b|<.014\).
+The gauge identities for this same signed map are
+\(P_*a=a,\ P_*c_b=r_g c_b,\ 2.87<r_g=\rho^{-1}<2.88\).
+Here is a direct check of the clock in those identities.
+Time translation on the anti-periodic solution gives the first.
+Let \(r(s)\) denote the radius of a neighboring incoming generator
+relative to the old edge. Then \(r'=r-b_0(s,r)\). The new variables
+are
+\[
+ \widehat s=s+\log(r(0)/r(s)),\qquad
+ \widehat X=X/r(s),\qquad
+ \widehat w(\widehat s,\widehat X)=r(s)w_*(s,r(s)\widehat X).
+\]
+This is the same Bondi solution in units of the new radius, with
+\(d\widehat s/ds=b_0(s,r)/r>0\). It suffices to vary \(r(0)\)
+from below. At the original ray \(r\equiv1\), the derivative of
+\(r(T)\) in \(r(0)\) is \(1/\varphi'(1)=\rho^{-1}\), since the
+optical foot is \(Y\circ(\rho\,\mathrm{id})\circ Y^{-1}\) with
+\(Y(0)=1\). At fixed \(\widehat s=T\) the old duration therefore
+has derivative \(\rho^{-1}-1\). Differentiating the initial and
+reflected final waves gives
+\[
+ P_*(f+Xf')=\rho^{-1}(f+Xf')+(\rho^{-1}-1)a .
+\]
+This proves the second identity. The left eigenfunctional kills
+both gauges by distinctness of their eigenvalues from \(\mu\).
+Hence \(\eta=\Lambda\mathcal J_0W_1,\ |\eta-1|<1.12\cdot10^{-15}\).
+Use the optical inner projection \(\Pi\), and
+\(G_p=I-v_*\Lambda-\Pi\), the projection onto the two gauges.
+We need the following power bounds \emph{including \(j=0\)}:
+\[
+ \|\mathscr A^j\Pi\|\le136000000(.9)^j,\quad
+ \|I-v_*\Lambda\|<3800,\quad\|\mathscr A\|<2010.
+\]
+They can also be read at \(j=0\) from the inner resolvent integral
+and the complementary power bound of Stage 2. On the gauge plane
+\[
+ \mathscr A^jG_p=
+ \frac{(r_g I-\mathscr A)+r_g^j(\mathscr A-I)}{r_g-1}G_p .
+\]
+Set
+\[
+ z_j=\mathcal J_0^{-1}\mu^{-j}\mathscr A^j
+        (\mathcal J_0 Z_{\rm in}/\eta-v_*).
+\]
+Then \(P_*(V+z_j)=\mu(V+z_{j+1})\) and
+\(t_0(V+z_0)=pZ_{\rm in}\), both exactly.
+Apply the power bounds to \(\mathcal J_0 W_1-v_*\), observing
+\(\Pi(I-v_*\Lambda)=\Pi\). The trial contribution before division
+by \(\eta\) is at most \(105(1.85\cdot10^{-17})D_p(.0288)^j\), with
+\[
+ D_p=136000000+(4020+3.88)(3800+136000000)/1.87 .
+\]
+Add \((.015\cdot132+.014\cdot77)(.0288)^j\) from the two gauges,
+using the profile bounds for \(a,c_b\). This yields
+\(\normw{z_j}\le4(.0288)^j\).
+
+Let \(D_j\) be the ray variation from \(z_j\) in the log variables.
+Thus \(\|D_j\|\le152(.0288)^j\) and its physical variation is
+at most \(10^5(.0288)^j\). The formula for \(z_0\) gives
+\(\|z_0'\|_\infty<10^7\) using \(|w_{*,sX}|<10^5\).
+By the slope equation
+\[
+ \mu\|z_{j+1}'\|_\infty\le3.1\|z_j'\|_\infty+
+    130(1.723)(150000)10^5(.0288)^j.
+\]
+Induction gives \(\|z_j'\|_\infty\le10^{14}(.04)^j\).
+
+\paragraph{Two derivative bounds used below.}
+The constrained source \(\mathcal B\) of \eqref{transfer:eq:reg-evolution}
+has second derivative norm \(<10^{16}\) in the base neighborhood,
+and \(\|\partial_\tau D_j\|\le10^{18}(.04)^j\).
+Here are details for recovering these bounds. Propagate triples
+\((c_0,c_1,c_2)\) bounding the value, first derivative and half
+the second derivative by truncated positive convolution. For
+\(L,C,R\) use relative triple \((1,1,1/2)\) and for \(R^{-k}\)
+use \((1,k,k(k+2)/2)\), by the chain rule. For \(M/L^2\) use
+\((30,.21^{-2},0)(1,2,2)\). In the integral formulas for
+\(N,\log g,J=d/R\) the weights
+\(RL/R(y)^2,\ 2RL,\ 2R^2L/R(y)^3\) have masses
+\(1/2,R(y)^2,2/3\). Use the relative triples for all their
+factors and \(R(y)\le1.01\). For the exponential use
+\(7(1,c_1,c_2+c_1^2/2)\). The axis bounds follow by continuity.
+The enclosed variations of \(d_y,F_y\) use the identities
+\[
+\begin{aligned}
+ d_y&=2L(gN^2-J),\\
+ F_y&=L(M/L^2-2N)(6gN^2-3J)
+     +NL(2gN^2+4R^2gN^4-6(gN^2-J)).
+\end{aligned}
+\]
+For \(\zeta=\delta\log L\) integrate
+\((D+1)\zeta_y=-\delta(Cd_y)\), then
+\[
+ (D+2)\delta M_y=\delta(CL^2 F_y)+
+ 2(\log L)_y\,\delta(CL^2F)+2CL^2F\zeta_y .
+\]
+The base satisfies \(|(\log L)_y|<1200\) by differentiating
+the integral of \(-(b_0)_X\) in \(S\) along affine backward feet,
+using \(|(b_0)_{XX}|\le2(N^2G+S)\) with the physical caps above,
+\(X_y<8,\ S<1.845\). Drop damping, bound elapsed label time by one,
+and insert the resulting spatial bounds into the original transport.
+The rational products are evaluated in \artifact{check_bounds.py}
+in the supplement directory.
+
+\subsection{All early returns in one induction}\label{transfer:sec:early}
+
+Write \(U=U_{\operatorname{sgn}p}\).
+Since \(\mu>1\) and \(\eta>0\), \(n\) is finite for every nonzero
+parameter. The upper endpoints for \(\mu,\eta,|p|\) give
+\(|t_{43}|<U\) for each sign. Thus \(n\ge44\), with
+\(U/\mu\le |t_{n-1}|<U\). This definition uses no information
+about the nonlinear evolution. Existence to the specified index
+will follow by induction.
+
+Set
+\[
+ b_j=|t_j|^{-2}\normw{\widehat W_j-f-t_j(V+z_j)-t_j^2Q_2}.
+\]
+Exactly \(b_0=\normw{Q_2}<.192\).
+For \(j\le n-21\), \(|t_j|\le U/100.15^{20}<4\cdot10^{-44}\).
+Assume \(b_j\le3\cdot10^{26}\) and \(j<n-21\). With \(t=t_j\)
+both the actual and pure inputs lie within \(8|t|\) of \(f\) in
+weight units. Both paths therefore exist through the base comparison
+and remain within \(456|t|\) of RT. Their difference \(d_u\) satisfies
+the equation with the averaged Jacobian \(\overline J\) along their
+segment. For \(d_u-tD_j\) the extra source is precisely
+\(t(\overline J-D\mathcal B(B))D_j\), bounded by
+\(10^{16}\cdot456\cdot152(.0288)^j t^2\). The initial discrepancy
+has zero log component and momentum bounded by \(b_j t^2 q_w\).
+Proposition~\ref{transfer:prop:strip} bounds the difference after subtraction
+by
+\[
+ t^2\big[b_j A_h+198\cdot10^{16}\cdot456\cdot152(.0288)^j\big]
+\]
+componentwise. The first term uses the local input column.
+
+Since \(|S_{\rm true}-S_{\rm RT}|\le456|t|\), the speed floor
+3.30 on the base bracket places the true crossing at
+\(\tau_*+\lambda t,\ |\lambda|<140\). In log variables let
+\(A_V\) be the true first variation from \(V\). At that time
+\[
+ u_{\rm true}=B_*+t(A_{V,*}+D_{j,*}+\lambda B_{\tau,*})+t^2H_a .
+\]
+For the pure path, \eqref{transfer:eq:small} and the change of density to a
+logarithm cost at most \(300t^2\) beyond the linear term, since
+\(L>.20,\ |A_L|<2,\ |H_L|,|H_M|<20\) in the raw expansion and
+\(20/.20+9/(2\cdot.19^2)+5\cdot10^{-8}<300\).
+The terminal bounds on \(B_\tau,B_{\tau\tau},\partial_\tau A_V\)
+are \((5,24),(60,250),(100,100)\), respectively.
+Consequently \(|u_{\rm true}-B_*|\le(1200,4000)|t|\) and
+\[
+\begin{gathered}
+ |H_a|\le b_j A_h+C_1+C_2(.04)^j,\qquad
+ C_1=300+140\cdot100+250\cdot140^2/2,\\
+ C_2=198\cdot10^{16}\cdot456\cdot152+140\cdot10^{18}.
+\end{gathered}
+\]
+Only the known variations and RT have been shifted by Taylor's theorem.
+
+Use Section~\ref{transfer:sec:terminal} with the target
+\(f+\mu t(V+z_{j+1})+\mu^2t^2Q_2\). Both first-order cancellations
+apply. Along the straight segment in state and time with speeds
+\(z=1200,\ m=4000\) in the two state components, the first and
+second derivatives of \(\log E\) cost \(z,z^2\) by mean and
+variance. The corresponding bounds for \(X\) are \(z,6z^2\)
+by the quotient rule. For \(w\) the factor \(E/L^2\) has relative
+bounds \(3z,10z^2\). Thus the second derivative of the functional
+with target \(f\) costs at most
+\[
+ H=150z^2+138zm+18000z^2+445(6z^2)+170z^2 .
+\]
+The explicit time term is affine. For the other target terms use
+the slope bounds and \(|Q_2|<1\). The weighted row estimate at
+the base for the homogeneous column, with the true denominator,
+now gives
+\[
+\begin{aligned}
+ \mu^2 b_{j+1}\le{}&1500 b_j+
+ 41\big[700(C_1+C_2(.04)^j)+H/2\\
+ &\hspace{30mm}+\mu z(30+10^{14}(.04)^j)+\mu^2\big].
+\end{aligned}
+\]
+In particular, with \(d=.15,\ c=.04\),
+\[
+ b_{j+1}\le d b_j+2\cdot10^9+10^{26}c^j,\qquad
+ b_j\le .192d^j+2\cdot10^9\frac{1-d^j}{1-d}
+        +10^{26}\frac{d^j-c^j}{d-c}.
+\]
+The right side stays below \(3\cdot10^{26}\), closing the bootstrap
+(for \(j\ge1\) use \(d^j\le d\)).
+At \(J=n-21\ge23\) this gives \(b_J<2.455\cdot10^9\). Crucially
+\(|t_J|\ge U/\mu^{21}\) at this \emph{relative} index. Therefore
+\begin{equation}\label{transfer:eq:seed}
+ E_J\le b_J+\frac{\normw{z_J}}{|t_J|}
+ <2.455\cdot10^9+4(.0288)^{23}\frac{100.16^{21}}{.0003322}
+ <4.83\cdot10^{10}.
+\end{equation}
+Dividing the initial linear discrepancy by an arbitrarily small
+\(|p|\) at a fixed index would not give this conclusion.
+
+\subsection{Sixteen returns by a geometric bound}\label{transfer:sec:sixteen}
+
+Put \(m=100.15,\ a=1412/m^2\), and define for \(0\le k\le16\)
+\[
+\begin{gathered}
+ c_*=\frac{53+m^2\,10^{-20}}{m^2-1412},\qquad
+ e_k=c_*+4.83\cdot10^{10}a^k,\qquad r_k=U m^{k-20},\\
+ h_k=r_k\big[3.0824+1.95\cdot10^{-15}+r_k(.192+e_k)\big].
+\end{gathered}
+\]
+The term \(10^{-20}\) allows one upward rounding per step, even
+though the proof can use exact rationals throughout. By first exit
+\(|t_{J+k}|\le r_k\). Both \(r_k\) and \(r_ke_k\) increase because
+\(ma>1\). Consequently the following endpoint checks suffice.
+\[
+\begin{aligned}
+ &r_{15}<3.63\cdot10^{-14},\qquad
+ (38e_{15}+5\cdot10^{-8})r_{15}<2\cdot10^{-14},\\
+ &e_{16}<.00730,\qquad h_{16}/r_{16}<3.083,\\
+ &h_{16}<1.018\cdot10^{-11}\quad(+),\qquad
+ h_{16}<1.12\cdot10^{-11}\quad(-).
+\end{aligned}
+\]
+Indeed if \(E_{J+k}\le e_k\), the actual launch discrepancy is at
+most \(|t_{J+k}|h_k/r_k\), also bounding the pure input.
+For \(k<16\) all hypotheses of \eqref{transfer:eq:step} hold and the result
+is at most \(e_{k+1}\). Starting at \eqref{transfer:eq:seed} proves the
+estimate at \(n-5\). The improvement over the published .00734
+uses the exact geometric sum and the exit lower bound. There is no
+new one-turn numerical enclosure.
+
+\subsection{The continuous edge history}\label{transfer:sec:edge}
+
+For \(4\le i\le10\) every return used up to \((n-i)T\) starts at an
+index at most \(n-i-1\). Its input error is bounded by
+\(1.12\cdot10^{-11}/100^{i-4}\), since \(h_k/r_k\) increases,
+\(m>100\), and \(8\cdot4\cdot10^{-44}\) suffices earlier.
+Multiply by 34.75 to get \(\delta\).
+Then \(\delta<.21(.516-.513141)\), so the base comparison reaches
+every requested true clock on the return. At fixed \(\tau,y\)
+\(|\Delta S|\le\delta\). Compare first at the same label time,
+then in physical coordinates. Along the log segment use
+\(|\partial_\theta X|\le2X(1-X)\delta\) with the RT spatial
+derivative and then shift the RT clock by at most \(\delta\).
+Along RT, \(d\log L/dS=-(b_0)_X\ge-1.6\) on characteristics and
+\(E=e^{\tau-S}\). The bound on \(EM/L^2\) at equal radius and
+clock is consequently
+\[
+ d_w=\delta\big[e^{.516+2.2(1.723+\delta)+3\delta}+134+168\big]
+             +13(e^{3\delta}-1).
+\]
+Here \(d_w\) bounds the \emph{difference} of the waves.
+At the edge this gives \(d_w,d_w/2\) for \(Q,q\) because
+\(q(1)=A_1w(1)\). For the lapse,
+\(\operatorname{osc}\Delta\log g\le(3.84+d_w/4)d_w\) follows by
+integrating \(2X\Delta(n_0^2)\) and using
+\(|\Delta n_0|\le d_w/2\). Since the ratio of the two edge
+averages of \(g\) lies between the extreme pointwise ratios,
+the change of \(\log(g/b)\) costs just this oscillation. Thus
+\[
+ |\Delta k|\le1.65\big[\exp((3.84+d_w/4)d_w)-1\big].
+\]
+These increasing convex bounds vanish at zero, so it suffices to
+check \(i=4\) and scale down. The maxima are below
+\(1.616\cdot10^{-7}\) and \(1.024\cdot10^{-6}\), respectively.
+Reinstating the scalar sign at a seam preserves the bounds.
+
+\section{Four predecessors, the signed cut and the phase cover}\label{transfer:sec:handoff}
+
+\subsection{A moving-section estimate away from zero}
+
+On \(|t|\le3.63\cdot10^{-6}\) we can return to the uncorrected
+degree-four stencil. For every nonnegative row or jump majorant of
+Section~\ref{transfer:sec:shape}, put \(\delta_0=2\cdot10^{-25}\). Then
+\[
+ b_0+b_1|t|+b_*t^2
+ \le(t^2+\delta_0)\left(b_0/\delta_0+
+                  b_1/(8\cdot10^{-13})+b_*\right)
+\]
+since \(2\sqrt{\delta_0}>8\cdot10^{-13}\). Thus a common forcing
+column times \(t^2+\delta_0\) and an independent weighted input
+column suffice. An absolute floor is safe here because only four
+applications remain before the signed cut.
+
+Let \(P_0\) be the raw dyadic approximation to \(f\).
+The predecessor target is \(P=P_0+m_*tW_1+(m_*t)^2Q_2\).
+The final target on each sign is the degree-eight interpolant of
+the reflected cut waves. On the terminal slab use the proposed time
+\(a(t)\) and reconstruct \(E,X\) by integrating the proposed \(L\).
+Enclose the signed quantities
+\[
+ H=EM+L^2P(X),\qquad C_0=a(t)-\log E-T
+\]
+\emph{after} substituting \(a(t)\). In particular no assumption about
+the convergence of the algorithm proposing this time is needed.
+Write \(J_w,J_c\) for upper bounds on \(|H|/L^2\) in weight units
+and on \(|C_0|\) respectively, allowing the weight of the true
+moving image throughout. The nominal signed-cut wave bound, if
+unweighted, is multiplied by 41.
+
+\paragraph{Composition and tails.}
+The estimates in \artifact{reset/proposal.json} use powers through
+degree 9 on the predecessors and 13 on the final cuts. To see the
+tail rule, use the scaled complex amplitude variable \(s\) and its
+prescribed disk of radius \(d_*\). Write \(Y=\int_0^y L\) after time
+substitution. If \(e=\sum_{j>0}|E_j^{\rm pol}|d_*^j<E_0^{\rm pol}\),
+then on the disk, suppressing the superscript,
+\[
+ |X(s)-X(0)|\le b'=
+ \frac{\sum_{j>0}\|Y_j E_0-Y_0 E_j\|_\infty d_*^j}
+      {E_0(E_0-e)} .
+\]
+The sum of distances of \(2X-1\) from the two foci is at most
+\(2+4b'\). In the representation \(2X-1=(z+z^{-1})/2,\ |z|\ge1\),
+that sum is \(|z|+|z|^{-1}\). Thus mode \(i\) costs at most
+\((1+2b'+2\sqrt{b'(1+b')})^i\). For the log variation use
+\(-\log(1-e/E_0)\). Cauchy's coefficient estimate gives the
+tail multiplier \(q^N/(1-q)\), \(q=|s|/d_*\), starting at omitted
+order \(N\). This argument bounds the numerator on the complex
+disk. Division by \(L^2\) uses only the positive real-domain floor.
+
+For the kept coefficients the recurrence for \(T_i(2X-1)\),
+separated at degree zero, has homogeneous argument in \([-1,1]\).
+An error inserted \(l\) steps earlier is multiplied by the
+second-kind polynomial \(U_l\), of absolute value at most \(l+1\)
+by its trigonometric formula and continuity. At degree \(j\) one
+therefore sums the rounding and discarded-product masses and the
+convolutions of all lower-order errors with the positive-degree
+argument masses, with this propagation factor. This explains the
+finite composition bounds used as inputs. In the predecessor variable
+\(q=r/.00075\), where \(r\) is the physical amplitude cap.
+
+\begin{lemma}[Secant comparison]\label{transfer:lem:secant}
+Suppose a proposed time lies at distance at least \(d_*>0\) from
+the ends of a terminal window. On that window let the nominal clock
+speed be at least \(c>0\), and let the log-density error be at most
+\(b_T\). If \(J_c+b_T<cd_*\), a true crossing exists in the window.
+The weighted discrepancy there is at most \(J_w+J_hJ_c\) plus the
+physical response of the flow columns, where \(J_h\) bounds the
+weighted nominal derivative ratio
+\((w_\tau+P'X_\tau)/S_\tau\).
+\end{lemma}
+\begin{proof}
+At either end the nominal clock change from the proposed time has
+magnitude at least \(cd_*\). Positivity of averaging gives
+\(|\Delta\log E|\le b_T\). Thus the true clock brackets \(T\),
+and its strict monotonicity gives a unique crossing. At each label
+take \(f_0\) equal to the nominal secant of \(w+P(X)\) against \(S\)
+between the proposed and actual times. The Cauchy mean value theorem
+bounds it by the stated ratio, also by continuity for coincident
+times. Now \(\Phi\) has identical nominal values at both times.
+At the actual time apply \eqref{transfer:eq:row} along the state segment
+holding \(f_0\) fixed. The true clock term is zero. The nominal
+clock term at the proposed time costs at most \(J_hJ_c\).
+\end{proof}
+
+Here the nominal windows have \(L>.218,\ E>.298,\ S_\tau>3.30\)
+and margins \(10^{-7}\) for predecessors and \(9\cdot10^{-6}\)
+for cuts. The terminal column bounds are below \(10^{-9}\) after
+scaling. All row coefficients include the window and the intervening
+state segment, with the minimum weight taken over every incident
+image cell. The guard is tested on the \emph{whole} path as well.
+
+\subsection{Amplitude tracking and closed groups}
+
+Put \(u_*=|t_{n-1}|,\ x=u_*/\epsilon\). First exit implies
+\[
+ x\in[7/32,22]\quad(+),\qquad x\in[15/64,24]\quad(-),
+ \qquad
+ \frac{R_n}{R_0}
+ =\left(\frac{\eta|p|}{\mu\epsilon x}\right)^{T/\log\mu}.
+\]
+Indeed \(\mu^n=\mu\epsilon x/(\eta|p|)\) and \(R_n/R_0=e^{-nT}\).
+Equality \(|t_n|=U\) uses the earliest index. The upper ends of
+the displayed phase intervals include limiting values from the other
+side of a change of index. No continuity of \(n\) is used.
+
+Take any group containing \(x\), and write \(v\) for \(\epsilon\)
+times its upper endpoint. Let \(\mu_\pm=m_*\pm5.5\cdot10^{-14}\)
+and \(B_0=41(2\cdot10^{-39})\), using
+\(\|P_0-f\|_\infty<2\cdot10^{-39}\).
+Start with
+\[
+ r=v/\mu_-^4,\qquad
+ h=B_0+105(1.85\cdot10^{-17})r+.015r^2 .
+\]
+At \(n-5\) the comparison amplitude is exactly \(t_{n-5}\).
+Its absolute value is at most \(r\). The error bound \(h\)
+against the polynomial template follows from Theorem~\ref{transfer:thm:entry}'s
+already proved estimate at \(n-5\), with slack. For each of four
+steps use the nominal amplitude multiplied by \(m_*\). Given bounds
+\(r,h\), the next bounds are
+\begin{equation}\label{transfer:eq:reset}
+ h_{\rm new}=A_h^{\rm sec}(h+B_0)+F_h^{\rm sec}(r^2+\delta_0)
+                 +J_w(r)+J_h J_c(r),\qquad r_{\rm new}=m_*r .
+\end{equation}
+The extra \(B_0\) permits either base convention at launch.
+Lemma~\ref{transfer:lem:secant} gives this recurrence with the physical
+gains in \artifact{reset/transfer.json}, below 1412.895 and
+\(2.949\cdot10^{-6}\) respectively. The proof uses the full
+upper endpoints. The graph entry in this file denotes a polynomial
+template. It carries no hypothesis about a nonlinear invariant graph.
+
+At the end the nominal amplitude is \(m_*^4 t_{n-5}\), while the
+required one is \(\mu^4 t_{n-5}\). Their difference is bounded by
+\[
+ \Delta=v\max\{(m_*/\mu_-)^4-1,\ 1-(m_*/\mu_+)^4\}.
+\]
+Add \(B_0+\Delta(\normw{W_1}+(v+r)\normw{Q_2})\) to \(h\),
+by factoring the difference of squares. Thus there is no accumulated
+substitution of \(m_*\) for \(\mu\) for an unbounded number of
+returns. In the four applications \(r<3.63\cdot10^{-6}\) at
+input and \(h+B_0<10^{-11}\). After detuning \(h<10^{-11}\).
+
+For the signed cut use the three physical gains with multipliers
+\(1,v/(24\epsilon),h\). Add the nominal bound of
+Lemma~\ref{transfer:lem:secant}, the reserve \(41\cdot10^{-14}\) and, on
+the positive side, the appropriate refit bound below
+\(2.20\cdot10^{-22}\). The refit compares two degree-eight
+polynomials after affine restriction, hence there is no alias term.
+At a seam charge each neighboring group's own fit. Every bound
+in this recursion is nondecreasing in the amplitude cap. The exact
+aggregation in \artifact{check_handoff.py} gives the following
+upward bounds relative to \artifact{flow/launches.json}.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Branch & Closed groups & Paths & Maximum fraction used\\
+\midrule
+Positive & 47 & 288 & .727066901988\\
+Negative & 14 & 112 & .733102005960\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Coverage and the last comparison.}
+The positive atlas partitions its phase interval by 47 closed
+groups, each within a single length-eight fit. The first 22 use
+four equal bins and the other 25 use eight. On the negative side
+the endpoints, multiplied by 64, are
+\[
+ 15,20,24,32,48,64,96,128,192,256,384,512,768,1024,1536.
+\]
+Each group has eight bins. The first negative prefix uses the larger
+interval \([3/16,3/8]\), which contains the required first group.
+The initial weighted error is required only on the actual group.
+A prefix enclosure on a larger interval applies pointwise to every
+member of that group. The suffix bins lie entirely within the
+corresponding half whenever a positive chart splits, since the bin
+count is even. At coincident endpoints both restrictions are valid.
+Uniqueness identifies solutions across these choices.
+
+The prefix starts at \(L=1\), with the degree-eight phase
+interpolant of its own nine reflected cut templates as nominal
+momentum. This is exactly the target of the reset comparison after
+the positive refit when applicable. The first prefix face pays its
+own jump from these data, in addition to the initial weighted error.
+Use the maximum of the polygonal weight on each closed origin bin.
+The grid includes every weight knot. Thus the launch bound
+dominates every physical input without any interpolation of the
+unknown solution in phase.
+
+Proposition~\ref{transfer:prop:strip} now applies successively on each linked
+path from its verified launch. Positive terminal discrepancies in
+log density and momentum are below .000277 and .000262, at fixed
+label over the last slab. Its right face is at label time
+\(.48+N_g\beta_g(x)/500\), with \(\beta_g\) affine between the
+atlas speeds in units of \(2^{-24}\). The joint
+negative edge test is required on the negative predecessors, cut
+and paths. Its diagnostic on a positive path is immaterial to
+this implication. For the negative weak cut with suffix length
+\(N=320,275,230\) according to the schedule, the path time is
+\(\tau=(120+4N)/500\). The restart bound on the scaled derivative
+is the terminal radius ratio times the cap on \(|M/L^2|\), divided
+by \(e^{-\tau}\). The odd degree-eleven Taylor polynomial at
+\(-\tau/8\) is a positive lower bound for \(e^{-\tau/8}\);
+raising it to the eighth power yields the bound .79316 for that
+product after division. These are inputs for the later exterior
+arguments.
+
+This proves Theorem~\ref{transfer:thm:entry}. Each nonzero \(p\) requires
+only finitely many continuations, each justified before the next
+one is used. The constants are uniform in their number. For \(p=0\)
+the core is RT on every compact regular prefix by uniqueness.
+No exit time is assigned at zero, and no limit through the
+accumulation event has been taken.
+
+\section{Evidence and scope of the checks}\label{transfer:sec:evidence}
+
+Theorem~\ref{transfer:thm:entry} applies to the family and normalization
+of Section~\ref{sec:positive}. The continuum enclosure and arrival
+estimates extend the calculation in
+\artifact{paper/four_stage_review/positive.tex}. The edge estimates
+also enter \artifact{paper/four_stage_review/global.tex}.
+The table identifies the numerical inputs to each part of the argument.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}@{}}
+\toprule
+Records or proof notes & Use in this supplement\\
+\midrule
+\artifact{spectral-independent} and
+\artifact{retention-independent} under \artifact{review/}
+& Signed linear evolution, optical identification, inner powers,
+simple gauges, trial error, overlap and section coefficients.\\[4pt]
+\artifact{flow/products.md}, \artifact{flow/range.md},
+\artifact{flow/shape.md}, \artifact{flow/receipt.json}
+& Nodal polynomial charges, field ranges, jump data, phase masses
+and the identification of the input streams.\\[4pt]
+\artifact{flow/sweep.md}, \artifact{flow/base.json},
+\artifact{flow/small.json}
+& Signed derivative enclosures, verified strip inclusions, unit
+responses, true low-order corrections and residual scaling.\\[4pt]
+\artifact{boundary/field.json}, \artifact{boundary/edge.json},
+\artifact{window/profiles.json}, \artifact{window/transfer.json}
+& RT derivative caps, homogeneous row, trial slope residual,
+terminal derivatives and the value of \eqref{transfer:eq:quotient}.\\[4pt]
+\artifact{reset/proposal.json}, \artifact{reset/transfer.json},
+\artifact{flow/predecessor.json}, \artifact{flow/cut_positive.json},
+\artifact{flow/cut_negative.json}
+& Composition coefficients and tails, nominal windows, physical
+gains and unscaled response columns for the last five cuts.\\[4pt]
+\artifact{trapping/atlas.json}, \artifact{flow/launches.json},
+\artifact{flow/paths.json}
+& Closed groups, launch tolerances, ordered path comparisons and
+terminal bounds.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Additional exact checks.}
+The programs use Python integers and rational arithmetic.
+They bind the selected evidence to the SHA-256 manifest
+\artifact{review/chain-audit/evidence.sha256}.
+The manifest identifies inputs. Its digest alone proves no inequality.
+
+\begin{itemize}
+\item \artifact{check_bounds.py} forms Bernstein ordinates directly
+on the final subdivisions, checks the derivative products and
+row extensions, and proves the seed, geometric induction and
+edge inequalities. For positive exponentials it bounds the
+tail starting at order 61 by the geometric ratio \(x/62\).
+\item \artifact{check_charts.py} recomputes all 117,535 integer
+charges on 10,685 ordinary charts from the nodal and phase records.
+The 95,020 distinct ordinary files give 665,140 nodal charges,
+or 673,155 counting repeated incidences on adjoining charts.
+The high-degree interpolation allowance is additional and may
+dominate the nodal term.
+It checks the two exceptional first faces against the launch data.
+It assumes the supplied phase and jump masses and the separate
+radial-cell estimates for the launch.
+\item \artifact{check_shape.py} starts from 645 raw stencil files
+and the 4,515 nodal bounds. Interpolating each monomial directly
+reproduces the alias coefficients and all 5,160 field masses and
+3,483 residual and jump bounds across the 129 slabs. The resulting
+coefficient file agrees byte for byte.
+\item \artifact{check_handoff.py} computes the four recurrences and
+final cut on every group using the unrounded gain bounds, checks
+the guards and covers, and reads all 400 path summaries. The
+calculation uses the weaker .015 seed hypothesis. The stored
+seed is also checked separately for consistency.
+\end{itemize}
+
+\paragraph{Strict inclusion on accepted steps.}
+A path's largest error and retry count alone cannot prove strict
+inclusion. The guard changes between charts. The supplementary
+trace \artifact{strict-guards.csv.gz} records the attempted chart,
+phase restriction, time subdivisions, return code, guard and maximum
+error in each call. It uses hexadecimal binary64 values, so the
+reported inequalities can be decided exactly. A successful call
+records the maximum of both components of \(E_i(T)\) over all
+its cells and time strips. For a failed call the reported maximum
+can refer to a partial computation and has no enclosure role.
+
+\artifact{record_guards.py} recompiles the range and sweep
+kernels, observes each attempt, verifies the input buffer is
+unchanged, and compares all 400 replayed path records with the
+pinned records. A separate reader, \artifact{check_guards.py},
+checks the phase restrictions, subdivision and retry rules,
+reconciles the peak on each path, and checks every accepted
+maximum against its own guard. The replay gave 146,492 accepted
+chart calls and 428 rejected attempts, of which 300 reached the
+guard and 128 returned code 1. The largest accepted quotient
+\[
+ \frac{\max_{i,\,\mathrm{strip}}\|E_i(T)\|_\infty}
+      {\text{guard radius}}\le .999803168973
+\]
+occurred in positive group 28, bin 3, chart \artifact{p28.0:113}
+(indices starting at zero). In particular the margin is strict
+even there. Only accepted steps enter the induction.
+
+The trace makes the scalar guard comparisons independently
+checkable. It contains neither the full arrays \(T_i\) nor an
+independent evaluation of the interval matrix \(\mathcal D\).
+The proof therefore requires separate justification of the input
+enclosures, the internal test \(E_i(T)\le T_i\), the reported maxima
+and the nominal terminal estimates. The source directory specifies
+the commands and input layout.

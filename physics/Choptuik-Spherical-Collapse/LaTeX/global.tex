@@ -1,0 +1,999 @@
+\section{Stage 4. The two-sided threshold and the Cauchy development}\label{sec:global}
+
+The comparison estimates follow an incoming light ray. To interpret
+them in a Cauchy development we must first propagate the data on
+its entire exterior. For negative parameters this produces a complete
+weak cone. We prove decay from that cone and separate the critical
+case. Finally we construct a spacelike initial surface and identify
+its future in both directions. Supplements~\ref{supp:dispersion}
+and~\ref{supp:cauchy} develop the regularity and continuation
+arguments in detail.
+
+\subsection{One complete cone and the departure index}
+
+Retain the complete cone of Section~\ref{sec:positive}, with units
+\(R_0=1\) and central proper time \(U=2t\). In the regular Bondi
+chart write
+\[
+ \begin{gathered}
+ ds^2=-gb\,dU^2-2g\,dU\,dr+r^2d\omega^2,\\
+ h=(r\psi)_r,\quad w=h_r,\quad Q=rw,\quad q=h-\psi,\quad k=g/b-1 .
+ \end{gathered}
+\]
+In this section \(R=R_b\) denotes the physical radius of the incoming
+generator starting at \(1\), \(d=b/g=1-2m/r\) and
+\(D=\partial_t-b\partial_r\). In particular \(R'=-b(t,R)\).
+The radial constraints give \(g=\exp(2\int_0^r q^2\,dx/x)\) and
+\(g\ge b=\bar g\ge1\).
+
+\paragraph{Quantitative join of the initial wave.}
+For \(|p|\le4\cdot10^{-90}\), put \(c=10^{-50},\,r_*=1+2c\).
+The calculation in \artifact{turn-reconstruction/boundary/taper.py}
+gives
+\[
+ |pZ|\le\delta=4\cdot10^{-86},\qquad
+ |pZ'|\le\delta_1=4\cdot10^{-54}\qquad (0\le r\le r_*).
+\]
+It bounds the mode on the collar using
+\(\exp(192\sqrt{8c})\) for Chebyshev growth and the two gauge
+coefficients from the section jets. Cauchy bounds on the optical
+extension and implicit differentiation of the radius map give
+\(|f''|\le10^{34}\) on the collar. With \(u=f(1)\),
+\(F=r^{7/2}(f+pZ)\),
+the cancellation \(|7u/2+f'(1)|<.01820845\) gives, for \(1\le r\le r_*\),
+\[
+ |rF'|<L_*=.018209,\quad |F-u|\le B:=2L_*c+\delta<.04c,\quad
+ |u|+B<.184.
+\]
+In \(x=\log r\) the mixed coefficient \(\chi F+(1-\chi)u\)
+differs from \(F(1)\) by at most \(L_*x\), since the second term
+first enters for \(x\ge\log(1+c)\) and
+\(\delta<L_*\log(1+c)\). Beyond the join use the constant coefficient
+until the distant cutoff at \(x=4\). Thus
+\[
+ \frac{|Q(x)-e^{-5x/2}Q(0)|}{1-e^{-5x/2}}
+ \le 2L_*/5+.184/(e^{10}-1)<.007292\quad (x>0).
+\]
+Here \(Q(0)\) denotes the initial value at \(r=1\).
+
+Let \(q_*,k_*\) be the unperturbed unit edge values
+\(.087619201\ldots,.430966162\ldots\). Positivity of the averages
+and the bound on \(pZ\) give \(|q(1)-q_*|\le\delta/2\) and
+\(k(1)\le k_+=(1+k_*)\exp(2(3.84+\delta/4)\delta)-1\).
+Indeed \(3.84\) bounds the unperturbed \(|q/r|\) on the initial core,
+and the same logarithmic error applies to \(g\) and its radial mean.
+Set \(b_1=2u/3\), \(a_1=q_*+b_1\), \(y=1/r\).
+By \((rq)_r=Q\), integrating the power tail and charging its whole
+integral beyond \(e^4\) gives
+\[
+ |rq-(a_1-b_1 y^{3/2})|\le
+ \varepsilon=\delta/2+2B/3+|b_1|e^{-6}<.00031 .
+\]
+For \(r\ge e^5\), \(h=0\), so \(r\psi=C_p\) with
+\(|C_p|\le|a_1|+\varepsilon<.035\).
+Since \(m_r=dq^2\le q^2\), the tail costs at most
+\(\|rq\|_{L^2(0,1\,;\,dy)}^2\). Consequently
+\[
+ M_B(0)\le\frac{k_+}{2(1+k_+)}
+ +\left(\sqrt{a_1^2-4a_1 b_1/5+b_1^2/4}+\varepsilon\right)^2<.152158 .
+\]
+For the lower bound replace the exponential in \(1+k_+\) by
+\(1-2(3.84+\delta/4)\delta\). The mass at the unit edge alone then
+exceeds \(.1505\). These comparisons use the unrounded endpoints
+of \artifact{turn-reconstruction/boundary/certificate.json}.
+
+\begin{lemma}[Window]\label{lem:global-window}
+For \(-3.39\cdot10^{-90}\le p\le3.11\cdot10^{-90}\), \(p\ne0\),
+the reference index in Section~\ref{sec:positive} is at least \(44\).
+The positive and negative launch parameters lie in the respective
+closed covers, including the extreme members.
+\end{lemma}
+\begin{proof}
+Let \(n\) be the first index with \(|t_n|=|\eta p|\mu^n\ge U_\pm\),
+where \(U_+=.0003322,\ U_-=.0003624\). With
+\(e=1.12\cdot10^{-15}\), an enlargement of the error on \(\eta\),
+and the multiplier endpoints \(\mu_\pm\) of
+Lemma~\ref{lem:exponent}, direct rational powering gives
+\[
+\begin{aligned}
+ U_+-(1+e)(3.11\cdot10^{-90})\mu_+^{43}&>1.55\cdot10^{-9},\\
+ U_--(1+e)(3.39\cdot10^{-90})\mu_+^{43}&>2.93\cdot10^{-7},\\
+ (1-e)10^{-90}\mu_-^{44}&>.0106 .
+\end{aligned}
+\]
+Thus both outer endpoints have \(n=44\). Now
+\(U_\pm/\mu\le|t_{n-1}|<U_\pm\). Dividing by \(.0000151\)
+puts this value in \([7/32,22]\) or \([15/64,24]\), respectively.
+The signs refer to the scalar orientation restored after each turn.
+There is no uniform upper bound on \(n\) as \(p\to0\). The larger
+interval used for the taper is only an interval of construction.
+\end{proof}
+
+\subsection{Uniqueness from a regular cone}\label{sec:regular}
+
+\begin{lemma}\label{lem:regular}
+Smooth regular spherical solutions with the same outgoing data,
+including the scalar shift, agree on common compact regular past
+regions in the same central time and incoming labels. Off the axis
+this includes a zero of the outgoing expansion as long as the
+incoming expansion is negative and the metric is regular.
+\end{lemma}
+\begin{proof}
+Near the center use \(r\) as a coordinate and \(t=U/2\). Put
+\(n=A_1w\), \(A_jf(r)=\int_0^1 x^jf(xr)\,dx\). Differentiating the
+wave equation and using the radial constraints gives
+\[
+ Dw=(2w-3n)b_r+2rgn^3,\qquad
+ g=e^{2r^2 A_1(n^2)},\quad b=A_0g,\quad b_r=2rA_2(gn^2).
+\]
+Each right side is locally Lipschitz in the continuous wave, uniformly
+on radial prefixes of a bounded cap. Compare two solutions on
+\(0\le r\le r_0-C(t-t_0)\) for \(C>\max b_i\). Backward
+characteristics of the first solution stay inside, including those
+starting at the axis. The difference equation contains the extra
+term \((b_1-b_2)\partial_r w_2\), bounded by the difference norm
+times a finite constant there. The prefix norm \(e(t)\) therefore
+satisfies \(e(t)\le C'\int_{t_0}^t e(t')\,dt'\) for identical data.
+It vanishes by Gr\"onwall. The relation \(h_t(t,0)=w(t,0)\) fixes the
+scalar constant, and the incoming labels agree by ODE uniqueness.
+This comparison applies at later smooth vertices irrespective of
+analyticity of the wave.
+
+On a positive-radius rectangle in double-null labels \((t,v)\) write
+the radial metric as \(-\Omega^2dt\,dv\). In this paragraph put
+\(a_-=r_t<0,\ \kappa=-\Omega^2/(4a_-)>0\),
+\(\zeta=r\psi_t,\ \vartheta=r\psi_v\), with derivatives at fixed
+opposite label. From an inner generator already in the common region
+integrate
+\[
+ (\log(-a_-))_v=2\kappa m/r^2,\qquad
+ \zeta_v=-a_-\vartheta/r .
+\]
+The equations
+\[
+ r_t=a_-,\quad m_t=d\zeta^2/a_-,\quad
+ \kappa_t=2\kappa\zeta^2/(r a_-),\quad
+ \vartheta_t=-\kappa d\zeta/r
+\]
+are now a locally Lipschitz ODE on continuous profiles with positive
+lower bounds for \(r,-a_-,\kappa\). They require no division by
+\(r_v\) or \(d\). The errors \(L_0=r_v-\kappa d\) and
+\(E_0=m_v-\vartheta^2/\kappa\) satisfy
+\[
+ (L_0)_t=0,\qquad
+ (E_0)_t=\frac{2\zeta^2}{r a_-}\left(\frac{m L_0}{r}-E_0\right).
+\]
+These identities propagate both constraints, and the scalar differential
+is closed.
+Successive \(v\)-derivatives satisfy linear estimates at top order
+since the two integrated equations use only lower derivatives.
+This matches all transverse jets at the common generator. Starting
+at the common cone, the cap and rectangle comparisons together
+continue equality across a finite cover of each compact regular past.
+
+For later use, on a finite untrapped rectangle with a smooth inner
+trace, a positive lower radius bound and bounded initial mass suffice
+for continuation through a limiting first zero of \(r_v\).
+The mass signs give \(0\le m\le M_0\) and \(\kappa_t\le0\).
+The integral for \(-a_-\) gives both bounds on this rectangle.
+Then \(\|\zeta\|_\infty\le C(1+\|\vartheta\|_\infty)\) on each slice,
+so the equation for \(\vartheta\) gives a uniform bound by Gr\"onwall.
+Integrating \((\log\kappa)_t\) keeps \(\kappa\) positive.
+\end{proof}
+
+\paragraph{The same physical past at every restart.}
+For a cut at \(t_c\) with radius \(B>0\), the restart uses
+\(\xi=r(t_c,v)/B\). Before trapping, the old incoming label \(v\)
+satisfies
+\[
+ r_v(t,v)=\exp\left(-\int_0^t b_r(t',r(t',v))\,dt'\right)>0,
+\]
+so this relabelling is a smooth diffeomorphism onto the unit interval.
+In the variables of Section~\ref{sec:positive},
+\[
+ \xi=1-e^{-\tau}(1-y),\quad
+ r_\xi=BL,\quad t_\tau=B e^{-\tau}L(\tau,0),\quad
+ R=B e^{-\tau}E,\quad B e^{-\tau}h_r=M/L^2
+\]
+after restoring the physical sign. On a finite step the positive
+density floor and the bound on \(|M/L^2|\) give continuation.
+The top data are those of the actual solution, including the scalar
+constant fixed on the original cone. Equations in common coordinates
+then identify all time derivatives. Thus each step appends a regular
+closed past to the preceding one. For any fixed nonzero member only
+finitely many steps are needed. Neither the number of steps nor bounds
+for all derivatives are required uniformly as \(p\to0\).
+The subsequent annular comparison on the positive side uses
+Lemma~\ref{lem:regular} even where \(r_v=0\).
+
+\subsection{The negative core and its actual exterior}
+
+\begin{proposition}\label{prop:global-weak}
+Under the signed transport bounds, every negative member in
+Lemma~\ref{lem:global-window} reaches a regular complete cone
+\(t=t_w\) with \(\sup_{r\ge0}|Q|\le.35\).
+\end{proposition}
+\begin{proof}
+The fourteen reflected launches in Lemma~\ref{lem:signed-arrival}
+include the physical reset. The negative reconstruction uses the
+budget \(6\cdot10^{-12}(1+x+x^2)\) for group upper endpoint \(x\).
+Its own four predecessors and signed cut bound the fraction used
+by \(.508866449193\) (\artifact{negative-independent/join.md}).
+The alternative reset via the common one-turn estimates in
+Section~\ref{sec:positive} fits this same budget. Neither proof uses
+the subsequent trajectory to justify its launch.
+
+A common polynomial prefix of 120 slabs of duration \(1/500\)
+precedes suffixes of \(320,275,230\) slabs of duration \(4/500\)
+in the first three, next two and last nine groups. Restrict the
+prefix affinely to each group and retain its error in the original
+labels, including elapsed attenuation. Eight closed phase bins
+per group give 112 terminal paths. The reconstruction in
+\artifact{negative-independent/certificate.json} covers 117920
+distinct late strips, each including the faces, with
+\(L>1/20,\ |M/L^2|<83,\ g<7\). The largest fraction of a late
+comparison tolerance used is at most \(.573832985025\).
+With \(R_c\) the reflected launch radius and \(R_w=R(t_w)\),
+the terminal enclosures give
+\[
+ \begin{gathered}
+ .010593538386\le R_w/R_c\le .048634126781,\\
+ R_w\|w\|_{[0,R_w]}\le.793060992868,\qquad
+ \|Q\|_{[0,R_w]}\le.108687509388 .
+ \end{gathered}
+\]
+
+\illustrate{dispersion}{The core on the dispersing side.}{%
+The 112 terminal bounds are grouped in eight phase bins per launch.
+The largest upper bound occurs in group 5, bin 0, numbering from
+zero. The dashed line at \(.108708\) lies above them all.
+This controls only \(0\le r\le R_w\). The complete-cone criterion
+at \(.35\) also requires the exterior estimate below.}
+
+The radius floor uses the last face separately. Integrate the
+density there using weights \(1/(1-j^2)\) for even Chebyshev
+indices and zero for odd indices on the unit interval. Bound
+the resulting degree-eight phase polynomial on each bin by its
+Bernstein ordinates \(l,h\) (minimum and maximum). With accepted
+log error \(\delta<1\), the integral \(E\) lies between
+\(l(1-\delta)\) and \(h/(1-\delta)\).
+Put \(\tau=(120+4N)/500\) for suffix length \(N\) and enclose
+\(e^{-\tau}\) by its degree-29 and degree-30 Taylor polynomials.
+Intersect the product with the last strip enclosure of \(R_w/R_c\).
+Since \(R_w w=EM/L^2\), this also bounds the scaled derivative.
+The minimum lower radius occurs in group 0, bin 0, and the largest
+derivative bound in group 3, bin 0.
+Only positivity of the radius and the \(Q\) bound will be needed.
+
+Write \((n,k_b,W)=(q,k,Q)(t,R)\), \(x=\log(r/R)\), \(z=e^{-x/4}\),
+\(f_e=z^{10}\) and \(A=(Q-f_e W)/(1-f_e)\).
+Lemma~\ref{lem:regular} identifies the actual edge, since the
+incoming past of the core stays inside its original cone.
+The comparison through \(n_{\rm dep}-4\), with \(n_{\rm dep}\) the
+departure index, uses the matched early trace. The predecessor and
+cut comparisons and then the negative paths cover the remainder.
+For comparison it suffices that \(0\le k_b\le.536,\ |n|\le.340\)
+and that the following bounds, in thousandths, hold on every
+intersected closed strip, including both sides at a knot.
+{\small\setlength{\arraycolsep}{2pt}
+\[
+\begin{array}{c|rrrrrrrr}
+ 1000 k_b&0\!:\!470&470\!:\!490&490\!:\!500&500\!:\!510&
+ 510\!:\!520&520\!:\!525&525\!:\!530&530\!:\!536\\ \hline
+ 1000|n|\ \text{at least}&0&124&150&165&180&197&208&221\\
+ 1000|W|\ \text{at most}&202&178&169&162&155&144&137&128
+\end{array}
+\]}
+
+\paragraph{The early edge.}
+Compare at equal \(s=\log(R_0/R_b)\), allowing different central
+proper times. Through \(s=(n_{\rm dep}-4)T\) the required
+matched errors are supplied by Lemma~\ref{lem:signed-arrival}.
+Compose the periodic proposal at the edge with the forward RT
+clock. Each difference is \(4\pi\)-periodic with known
+parity after \(2\pi\). If \(B_s\) bounds it in
+\(|\Im t_{\rm opt}|\le1/40\), the tail beyond frequency \(h/2\)
+costs \(R_s=2B_s e^{-(h+1)/80}/(1-e^{-1/80})\).
+The denominator floors for this composition and the complex clock
+displacement are evaluated in \artifact{turn-reconstruction/boundary/edges.py}.
+In the order \(Q,q,k\) and normalized lapse the strip bounds are
+\(4,2,2,3\).
+For the real truncated polynomial the derivative vanishes at a
+nonzero absolute maximum. The trigonometric Bernstein inequality and
+distance at most \(\pi/N\) to one of \(N\) equispaced samples per optical
+half-period give the uniform bound
+\[
+ \frac{G_s+R_s}{1-(h\pi/(2N))^2/2}+R_s<2\cdot10^{-14}
+ \qquad (h=4600,\ N=32768)
+\]
+from the enclosed sample maximum \(G_s\). In the same order the
+errors are below \(4.40\cdot10^{-16},2.01\cdot10^{-16},
+1.963\cdot10^{-14},1.433\cdot10^{-14}\). The ordered clock endpoints
+partition physical time. Enlarge each endpoint hull of the proposal
+by \(\sup|u''|(\Delta s)^2/8\) for component \(u\) over that interval,
+using the second absolute temporal moment to bound the derivative.
+This is the linear interpolation remainder. Add \(2\cdot10^{-14}\)
+and the matched \((Q,q,k)\) tolerances
+\((1.7\cdot10^{-7},8.5\cdot10^{-8},1.1\cdot10^{-6})\).
+This second-moment calculation gives
+\[
+ .269602<k_b<.503298,\quad |q_b|<.327645,\quad |Q_b|<.187322,
+\]
+and the four incident rows above. Thus the early exterior may use
+\(.26958<k_b<.50332\) and \(|Q_b|<.202\).
+The separate 4096-cell calculation of \artifact{negative-independent/early.md}
+checks these latter bounds and the joint inequalities directly
+from the RT series, without the periodic proposal. Its metric
+formula uses the squared radius gradient. The positive cylinder
+in Section~\ref{sec:positive} needs the early estimates only
+through its launch. All finite critical prefixes use the same RT
+trace with zero mismatch.
+
+\paragraph{The full negative edge.}
+Test the last radial cell throughout each slab of the predecessors,
+cut, prefix and suffix. In the transport notation \(R=yK\) in
+scaled units, take \(q=RN,\ Q=RM/L^2\) and intersect the two
+constraint formulas for \(k\). Restoring orientation can change
+both scalar signs together. Test each incident closed row before
+pooling any extrema. The optical cover and subsequent comparisons
+give \(0\le k_b\le.518262422546\), \(|n|=|q_b|\le.339004440410\).
+Only the first five rows occur. Their simultaneous bounds are
+\[
+\begin{array}{c|rrr}
+ k_b\text{ strip} &\text{incidences}& |q_b|\text{ lower}&|Q_b|\text{ upper}\\\hline
+ [0,.470]&119153&0&.199136114940\\
+ {}[.470,.490]&10536&.135058442945&.174089448104\\
+ {}[.490,.500]&7050&.166120382634&.161353281402\\
+ {}[.500,.510]&5148&.184024227370&.152076405278\\
+ {}[.510,.520]&2332&.206240510249&.138413686567
+\end{array}
+\]
+These are the outward bounds after widening to multiples of
+\(10^{-12}\) in \artifact{negative-independent/join.md}. Each
+incidence of a shared face counts in its own row.
+
+\paragraph{Excluding first contact.}
+
+On a finite truncation by an outer incoming ray, consider first
+contact with \(|A|=M_*=.35\), taking \(A=M_*\) by reflection.
+Integrating \(q_x=Q-q\) gives
+\[
+ q=z^4 n+B W+(1-z^4-B)P,\qquad B=2(z^4-f_e)/3,\quad |P|\le M_* .
+\]
+This is convex, hence \(2q^2<1/4\). The equations
+\(d_x=1-(1+2q^2)d,\ (\log g)_x=2q^2\)
+bound \(k\) and \(X=Rb(t,r)/(rb(t,R))\) between their respective
+constant-source endpoints. For \(i=0,1\) put \(c_i=i/4\) and
+\[
+ D_i=1+k_b+(c_i-k_b)z^{4+i},\quad
+ K_i=(1+c_i)(1+k_b)/D_i-1,\quad X_i=z^{4-i}D_i/(1+c_i).
+\]
+Indeed the larger source decreases \(d\) and increases the radial
+average of \(g\). Write
+\(\mathcal F(k,Q,q)=(2k-1)Q+2(1+k)q^3-3kq\), so
+\(rDQ=b\mathcal F\). At contact \((R/b(t,R))DA=H(k,X)/(1-f_e)\),
+where, with \(Q_*=f_eW+(1-f_e)M_*\),
+\[
+ H(K,X)=X\mathcal F(K,Q_*,q)
+ -f_e\{\mathcal F(k_b,W,n)+\tfrac52(1-X)(M_*-W)\}.
+\]
+Separate affinity reduces the sign to four corners. For each,
+\(D_i H(K_i,X_j)/((1-z)z^{4-j})<-1/1000\).
+The polynomial calculation in
+\artifact{positive-reconstruction/cylinder/contact.py} divides exactly,
+bisects \(z\), quarters \(P\) and takes both signs of \(n\).
+For each variable use the affine map of its interval to a unit
+parameter, and replace each monomial \(t^a\) by its degree-\(d\)
+Bernstein coefficients \(\binom ja/\binom da\), zero for \(j<a\).
+All denominators are cleared with positive integers. On the 512
+boxes the maximum of the 3,391,488 rational ordinates is at most
+\(-1114451/976562500<-.001\), and on the first five rows it
+is below \(-.0078\). The nonnegative basis is a partition of unity.
+At \(x=0\), \(A=W+2Q_x/5\) by continuity.
+Replacing \(A\) by the contact value \(M_*\) in the numerator costs
+\(O((1-z)|A-M_*|)\) since \(1-X=O(1-z)\). Thus the same strictly
+negative sign passes to the edge upon division, using
+\((1-z)/(1-f_e)\to1/10\) and \(D_i\to1+c_i\le5/4\).
+Each moving boundary is characteristic. A first contact would
+require a nonnegative incoming derivative, including at the endpoints.
+
+Consequently \(|Q|,|q|\le.35\) outside. At each time
+\(k_x=(1+k)(2q^2-k)\) gives
+\[
+ 0\le k\le\max(k_b,.245).
+\]
+In particular \(k\le k_b\) on the early part. The maximum is
+essential later since the negative enclosures reach below \(.245\).
+Until \(t_w\), \(|w|\le.35/R_w\) outside and
+\(b\le g\le C_p(1+r)^{.245}\). An outer ray starting at \(V\)
+stays above \(V-t_w C_p(1+V)^{.245}\), which tends to infinity
+with \(V\). Compact continuation and uniqueness on nested
+truncations give the entire weak cone. The same exhaustion on
+the early portion proves existence of the positive launch cone
+without using any later trapping or mass estimate.
+\end{proof}
+
+\subsection{Dispersion and the critical member}
+
+\begin{proposition}
+The negative solutions disperse and are future causally geodesically
+complete. The critical axis has unbounded curvature at finite proper
+time. Every earlier critical cone escapes, with finite total Bondi
+time from the initial vertex.
+\end{proposition}
+\begin{proof}\leavevmode
+\paragraph{A strict radial barrier.}
+At a positive radial maximum of \(|Q|\) relative to smaller radii,
+write \(m_* = |Q|\). The identities \(rq=\int_0^r Q\) and
+\(rbk=2\int_0^r q^2g\) imply \(|q|\le m_*\), \(k\le2m_*^2\).
+For \(m_*^2\le8/65\) the evolution gives
+\[
+ (r/b)D\log|Q|\le-1+8m_*^2 .
+\]
+For \(Qq\ge0\) the excess over \(-1\) is at most
+\(6m_*^2+4m_*^4\). Otherwise set \(v=|q|/m_*\) and use
+\(4-(2+3v-v^3)=(1-v)^2(2+v)\ge0\). Write \(\sigma=t-t_w\) and
+\[
+ y=\frac{r+\epsilon}{\delta+\sigma+r+\epsilon},\qquad
+ V(y)=\frac{4y}{\sqrt{1+129y^2}} .
+\]
+Initially for \(\epsilon=0\),
+\(V(y)/r=4/\sqrt{(\delta+r)^2+129r^2}\).
+Choose a small central radius and then \(\delta>0\) small enough
+to dominate the bounded initial \(w\) there. Outside that radius use
+monotonicity and \(V(1)^2-.35^2=8/65-.35^2=3/5200\). Increasing \(\epsilon\)
+preserves strictness. At a first contact the increasing barrier
+makes \(|Q|\) a prefix maximum. Since
+\[
+ \frac r b D\log y=-\frac r{r+\epsilon}
+ +\frac{r(b-1)}{b(\delta+\sigma+r+\epsilon)}\ge-1,
+ \quad
+ \frac r b D\log V\ge-1+\frac{129}{16}V^2>-1+8m_*^2 ,
+\]
+the incoming derivative precludes contact.
+Keeping \(\epsilon>0\) through this argument excludes axial contact.
+Letting it decrease to zero gives \(|w|\le4/(\delta+\sigma+r)\)
+including the center. The same continuation proof now works with
+growth exponent \(16/65\), obtained by integrating \(2q^2/r\)
+outside the central radius. This also gives
+\(d\ge(1+16/65)^{-1}\), since the prefix mean formula for \(k\)
+applies with the global envelope. Smooth continuation on every
+finite truncation follows by differentiating the regular moment
+equations, which are linear in the highest derivatives with
+coefficients controlled by the preceding bounds.
+
+\paragraph{Spatial and temporal decay.}
+The decay improvement uses \(m_r=dq^2\) and
+\(gDm=-(rD\psi)^2\). Incoming mass is bounded by the initial mass
+and \(d\) has a positive lower bound, since \(k\le16/65\) after
+the weak cut. On the preceding finite interval the exterior bound
+and compact regularity of the core give the required positive
+lower bound for each fixed member. Hence \(\int q^2\,dr\) is bounded and
+\(k=O(r^{-1})\). From \((rq^3)_r=q^2(3Q-2q)\),
+\(|q|^3=O(r^{-1})\). Along an incoming ray with radius \(x\),
+\[
+ |dw/dx|\le x^{-2}\{2k|Q|+2(1+k)|q|^3+3k|q|\}.
+\]
+Integrating from the compact support of \(w\) on the \emph{original}
+cone first gives \(O(r^{-2})\),
+then \(q=O(r^{-1}\log r)\), \(w=O(r^{-3}\log r)\),
+\(q=O(r^{-1})\), and finally \(w=O(r^{-3})\).
+If \(|w|\le C(1+\sigma+r)^{-\alpha}\), on the last half-time interval
+\(A_0=1+\sigma/2\) gives
+\(|Q|,|q|\le J(x)=C\min(xA_0^{-\alpha},A_0^{-2\alpha/3})\).
+Indeed \(|Q|\) is also \(O(x^{-2})\), and this increasing majorant
+then bounds its radial average. Thus \(k\le2J^2\).
+The foot radius at half time is at least \(r+\sigma/2\). Splitting
+at \(A_0^{\alpha/3}\) gives
+\(\int_0^\infty J^3x^{-2}dx=O(A_0^{-7\alpha/3})\).
+On \(r\le1+\sigma\) this gives the next exponent
+\(\min(3,7\alpha/3)\), and outside use the spatial tail. Thus
+\(\alpha=1,7/3,3\) successively.
+
+With \(a=1+\sigma\), the average
+\(q/r=r^{-2}\int_0^r x w\,dx\) is \(O(1/[a(a+r)^2])\).
+Integrate \(q^2\) and \(2q^2/r\) to bound the mass and \(g-1\).
+In particular \(g-1=O(a^{-4})\). The spatial tail and
+\(h_t=bw+b_rq\) preserve \(h(\infty)=0\). Integrating \(w\)
+from infinity gives \(h=O((a+r)^{-2})\), hence a uniform
+\(O(a^{-2})\) bound on its average \(\psi\).
+Now \(|h_t|+|\psi_t|=O(a^{-3})\), so
+\(\|(\log g)_t\|_\infty\le4\|q_t\|_\infty\int_0^\infty|\psi_r|\,dr\).
+Together these estimates give
+\[
+ \|\psi\|_\infty=O((1+\sigma)^{-2}),\qquad
+ M_B=O((1+\sigma)^{-3}),\qquad
+ \|g_U\|_\infty+\|b_U\|_\infty=O((1+\sigma)^{-5}).
+\]
+All constants may depend on the member.
+
+\paragraph{Null infinity and geodesics.}
+On finite regular slabs, \(F=r\psi,H=r^2h\) are bounded. In \(z=1/r\),
+\[
+ \begin{gathered}
+ F_z=-H,\quad m_z=-d(zH-F)^2,\quad
+ (\log g)_z=-2z(zH-F)^2,\\
+ H_t+bz^2H_z=2gmq-2bzH,\qquad q=z(zH-F).
+ \end{gathered}
+\]
+There is no singular coefficient at zero. On a truncated collar each
+spatial derivative of a radial integral uses one fewer derivative of
+\(H\). The incoming edge of the truncation is characteristic.
+Inductive transport estimates from compactly supported initial \(h\)
+therefore bound all derivatives independently of the truncation.
+The equation and smooth inner traces give the time derivatives.
+The next-order bounds give continuous limits, hence a smooth null
+end, also on each finite regular critical slab. The affine clock on
+the conformal boundary has \(dU_B=g_\infty dU\), with \(g_\infty\ge1\).
+Along outgoing rays \(g\,dr\) is proportional to affine length by
+the radial geodesic equation. Thus every such ray escapes and
+negative-branch Bondi time is unbounded.
+
+Let \(P=\dot U,\ V_r=\dot r\) along a future causal geodesic,
+where dots denote affine derivatives. For \(N_0\le0\) the squared
+norm of its tangent and \(E=g(bP+V_r)>0\) we have
+\[
+ E^2=g^2 V_r^2+gb(r^2|\dot\omega|^2-N_0),\qquad
+ 2PE=gb P^2+r^2|\dot\omega|^2-N_0 .
+\]
+Thus \(|V_r|,r|\dot\omega|,P/2\le E\). The geodesic equation gives
+\(\dot E=(gb)_U P^2/2+g_U P V_r\). It follows that
+\(|d\log E/d\lambda|\le C A(U)P\) for a continuous integrable
+majorant \(A\) of the metric time derivatives.
+
+At the center the optical function \(U\) is locally Lipschitz.
+Its vector field at fixed radius has better regularity. In the
+diagonal chart below, \(X=\partial_U=U_{\mathcal T}^{-1}
+\partial_{\mathcal T}\) and
+\(\partial_r U_{\mathcal T}=b_U U_{\mathcal T}/b^2=0\)
+on the axis, where \(U_{\mathcal T}=1\). Thus \(X\) has a \(C^1\)
+Cartesian extension, with vanishing metric Lie derivative there
+by evenness and central normalization. The energy
+\(E=-g_4(X,\dot\gamma)\) is \(C^1\). Almost everywhere on the
+set \(r=0\), \(\dot r=0\) and \(\dot U=\dot{\mathcal T}=E\).
+Consequently the speed and energy inequalities hold almost
+everywhere without counting crossings. Integration via a primitive
+of \(A\) bounds \(E\) above and away from zero. At a finite affine
+endpoint, \(U,r\) therefore have finite limits. For positive
+limiting radius the angles converge by finite length. At zero the
+diagonal chart bounds \(\dot{\mathcal T}=(P+V_r/b)/U_{\mathcal T}\)
+and the Cartesian velocities. In either chart accelerations are then
+bounded, giving limiting velocities and continuation.
+
+\paragraph{The critical member.}
+At \(p=0\), uniqueness gives the RT interior for every finite
+\(s=-\log R\). Use the early comparison above with zero physical
+mismatch for every finite prefix. It gives the same joint strip
+conditions and \(k_b<.50332\). The divided contact argument applies,
+so \(k\le.51\) outside by \(rk_r=(1+k)(2q^2-k)\).
+Integrating \(2q^2/r\) up to \(1\) and then using
+\(\int_1^\infty q^2dr\le1.51M_B(0)\) gives
+\[
+ 1\le g_\infty/b(t,R)\le1.51 e^{3.02M_B(0)}R^{-.245},\qquad
+ 2R\le U_{B,*}-U_B<6.34R^{.755}.
+\]
+Also \(U_*-U\le2R\). On each
+\([jT+.08,(j+1)T-.08]\), the axial window in
+\artifact{return-reconstruction/axis/certificate.json} gives
+\(|R\psi_r|>1.405277\) at the center. Hence
+\(-R^2\mathrm{Scal}=4(R\psi_r)^2>7.89\).
+A later regular characteristic past would contain that axial
+segment and bound its curvature on a compact set. This rules out
+a regular axial endpoint. Visibility from the singularity
+and extensions beyond it remain open here.
+\end{proof}
+
+\subsection{A spacelike slice with the prescribed future cone}
+
+\begin{proposition}\label{prop:global-slice}
+For \(|p|\le4\cdot10^{-90}\) the complete characteristic data above
+arise from a smooth family of complete, one-ended, asymptotically flat,
+initially untrapped Cauchy data on \(\mathbb R^3\). In the maximal
+globally hyperbolic development the construction adds only earlier
+escaping cones to the regular characteristic future.
+\end{proposition}
+\begin{proof}\leavevmode
+\paragraph{Collar and parity.}
+Let \(v\) be the incoming label equal to \(r\) on the prescribed
+cone \(\mathcal C\). The wave is analytic near the vertex with a
+common majorant \(C/(1-r/l)\), since the taper begins outside the
+core. The scalar shift involves the taper but depends smoothly on
+\(p\). In the equations of Lemma~\ref{lem:regular}, \(A_j\) multiplies
+a monomial of degree \(k\) by \(1/(1+j+k)\).
+In particular \(2A_1\) has multipliers at most one. The time recursion
+is majorized by
+\[
+ V_t=e^{r^2V^2}(V_r+12rV^3),\qquad V(0,r)=C/(1-r/l).
+\]
+The zeroth-order terms cost \((2+3)2+2=12\) by the formula for
+\(b_r\). The analytic characteristic equations have an invertible
+initial foot map at time zero, giving a common two-sided collar.
+
+Choose diagonal time \(\mathcal T\) from
+\(U_r|_{\mathcal T}=-1/b,\ U(\mathcal T,0)=\mathcal T\). Write
+\(P=\tfrac12\log(g/b)\), \(D_0=\log(bU_{\mathcal T})\).
+In these variables, with radial differentiation now at fixed
+\(\mathcal T\), substitution gives
+\[
+\begin{aligned}
+ rP_r&=(1-e^{2P})/2+r^2(\psi_r^2+e^{-2D_0}\psi_{\mathcal T}^2),
+ &r(D_0)_r&=e^{2P}-1,\\
+ (r^2 e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_{\mathcal T})_{\mathcal T}.
+\end{aligned}
+\]
+At the first possible odd order \(j\), the wave equation gives
+\(j(j+1)\psi_j=0\), since the time side starts two powers later.
+The metric equations then give \((j+1)P_j=j(D_0)_j=0\).
+Inducting at every finite order gives smooth even extensions, also
+at later smooth vertices where analyticity is unnecessary.
+Taylor's integral formula makes \((e^{2P}-1)/r^2\) smooth and even,
+which gives regular Cartesian coordinates. Conversely at a smooth
+fixed axis a normal spatial frame with radial distance \(\rho_c\)
+has \(r=\rho_c e(\mathcal T,\rho_c^2)\) with \(e>0\) smooth by
+rotation invariance and elementary flatness. Radial null curves
+cross the axis transversely in the signed radial plane. Emission
+time and areal radius thus recover the regular cone chart
+one-sidedly, as required below.
+
+\paragraph{Construction on the infinite quadrant.}
+Fix \(V_0=1024\). From a small positive label in this collar up to
+\(V_0+1\), integrate the regular null system in both time directions.
+Its radial integrals define a smooth vector field on continuous
+profiles with positive denominator margins. Compactness in \(p\)
+gives common short time, and differentiated equations give smooth
+dependence. Take \(s=r(t,V_0)-V_0\) increasing to the past,
+\(F=r\psi\), \(a=r_s\), \(\lambda=r_v\). Shorten the collar to retain
+\(\lambda,d>0\). Since \(c_*=-s_t=b(t,V_0)>0\), we have
+\(a=b/c_*\) in this collar. At \(v=V_0\) continue
+\(r=V_0+s\) and cut off the derivative of the trace of \(F\) smoothly
+on \([\ell/2,\ell]\), retaining its initial value \(C_p\).
+Choose \(\ell\) in the collar with
+\(\ell(1+\sup|F_s(\cdot,V_0)|)^2<2^{-24}\) on the original trace.
+Denote the extension by \(F_b\).
+
+On the infinite quadrant \(s\ge0,\ v\ge V_0\) the radial metric is
+\(\Omega_-^2\,ds\,dv\) with \(\Omega_-^2=4a\lambda/d\). Put
+\[
+ H=\frac{2a\lambda m}{r^2 d},\qquad
+ Y=F_v,\qquad \vartheta=Y-\lambda F/r,\qquad Z_b=F_s-aF/r.
+\]
+Solve \(m_b'=d(F_b'-F_b/(V_0+s))^2\) on the trace using the
+given corner mass. The integrating factor gives \(m_b\ge0\) and
+integration gives \(m_b\le1+2+8/V_0=385/128\), keeping \(d>.99\).
+For a trial quadruple \((a,\lambda,F,m)\) define
+\(r=v+\int_0^s a\,ds'\), \(Y=\int_0^s HF/r\,ds'\).
+The fixed point equations are
+\[
+ \begin{aligned}
+ a&=1+\int_{V_0}^v H\,dv',&
+ \lambda&=1+\int_0^s H\,ds',\\
+ F&=F_b+\int_{V_0}^v Y\,dv',&
+ m&=m_b+\int_{V_0}^v d\vartheta^2/\lambda\,dv'.
+ \end{aligned}
+\]
+On the sup ball of radius \(1/4\) about \((1,1,F_b,m_b)\),
+\(r\ge3(v+s)/4\) and \(d\ge1-139/16384\).
+Here are explicit rules for checking the contraction. For a pair
+\([c,l]\) bounding size and Lipschitz constant use componentwise
+addition, product \([c_1c_2,c_1l_2+c_2l_1]\) and inversion
+\([1/f,l/f^2]\) at absolute floor \(f>0\).
+Write \(u=[5/4,1],\ j=[9/4,1],\ m_*=[385/128+1/4,1]\).
+The normalized radius \(r/(v+s)\) is bounded by \(u\), including
+its variation, directly from its integral. Its reciprocal and
+that of \(\lambda\) are bounded by \(i=[4/3,16/9]\).
+Use \(D_*=[1,0]+2m_*i/V_0\) for \(d\) and invert at \(16245/16384\).
+The bounds for \((v+s)^2 H,\ v^2Y,\ v|\vartheta|\) are respectively
+\[
+ H_*=2u^2m_*i^2D_*^{-1},\qquad
+ Y_*=H_*ji/2,\qquad W_*=Y_*/V_0+uji.
+\]
+The factor \(1/2\) comes from integrating \((v+s)^{-3}\) in \(s\).
+Taking the componentwise maximum of
+\((H_*,H_*,Y_*,D_*iW_*^2)/V_0\) gives displacement at most
+\(695/25992<.027\) and contraction factor at most
+\(189125/1111158<.171\) by rational arithmetic
+(\artifact{positive-reconstruction/cylinder/end.py}).
+This also gives smooth parameter dependence by inversion of the
+linearized fixed point equation. Differentiation on compact rectangles
+gives smooth solutions by linear Volterra estimates, which also
+identify the overlap with the original collar. At the fixed point
+\(a_v=\lambda_s=H,\ F_{sv}=HF/r\). The trace has \(m_b\ge0\)
+and \(m_v=d\vartheta^2/\lambda\ge0\), hence \(H\ge0\)
+and \(a,\lambda\ge1\).
+The missing constraint \(E=m_s-d Z_b^2/a\) satisfies
+\(E_v=-2\vartheta^2 E/(r\lambda)\) and vanishes on \(v=V_0\).
+Thus the full null system holds, including the original radial
+constraints at \(s=0\). Indeed
+\(F=C_p,\ r=v,\ \lambda=1\) there, and
+\((\log a)_v=2m/(r^2d)=(\log b)_v\) gives
+\(a(0,v)=b(0,v)/b(0,V_0)\), since \(a(0,V_0)=1\).
+This is the normalization required by \(ds/dt=-b(0,V_0)\) at the corner. Local continuation on each finite rectangle gives
+matching in an open overlap.
+
+\paragraph{The slice and its end.}
+Start the slice at \(\mathcal T=0\). Along this cap
+\(t_r=-1/(2b),\ v_r=1/(2\lambda),\ s_r=c_*/(2b)\).
+Hence it is a graph \(s=B(v)\) with positive derivative. Blend its derivative to \(\ell/(8V_0)\)
+sufficiently close to the vertex that \(B(V_0)<\ell/4\), then to
+\(\lambda/a\) by \(V_0+1\). Its radial length element is
+\((4a\lambda B'/d)^{1/2}dv\). The future null derivatives of \(r\)
+have opposite signs. On the end the normal derivative of \(r\)
+vanishes and \(s\asymp r\asymp v\). Integrating the null equations
+gives \(a-1,\lambda-1=O(r^{-1})\) and first derivatives of \(F,m\)
+of order \(r^{-2}\) there. For the derivative estimates put \(S=s+v\) and first take
+\(x=s,\ y=v,\ A=V_0+s\) beyond the support of \(F_b'\).
+Alternatively take \(x=v,\ y=s,\ A=v\) throughout. Write
+\(P_x=r_x,\ P_y=r_y\). Inductively for \(j\ge1\),
+\[
+ \partial_x^j(P_x,F,m)=O(A^{-1-j}),\qquad
+ \partial_x^jP_y=O(S^{-2}A^{1-j}).
+\]
+In fact \(\partial_x^j r=O(A^{1-j})\) from lower orders.
+Differentiate \(H\) and \(HF/r\) only \(j-1\) times to bound
+\(\partial_x^jP_y\) directly and \(\partial_x^jF\) after integration
+in \(y\). The constraint \(m_x=d(F_x-P_xF/r)^2/P_x\) gives the
+mass estimate. Finally differentiate
+\((\log P_x)_y=2P_y m/(r^2d)\) \(j\) times and integrate from the
+constant trace. Mixed estimates where \(v\asymp s\) follow from
+\(a_v=\lambda_s=H,\ F_{sv}=HF/r\) and the mass constraints.
+The argument persists under fixed-label parameter differentiation.
+The graph equation has integrable linearized coefficient \(O(v^{-2})\)
+and parameter forcing \(O(v^{-1})\). Its parameter derivatives grow
+at most logarithmically, absorbed by the extra spatial derivatives
+on composition, including inversion of \(dr/dv=2\lambda\).
+
+The induced metric is \(d^{-1}dr^2+r^2d\omega^2\),
+\[
+ d^{-1}=1+2M_{\rm ADM}/r+O(r^{-2}),\qquad
+ \psi=O(r^{-1}),\qquad N\psi=O(r^{-3}),\qquad K=O(r^{-4}),
+\]
+where \(N\) is the future unit normal and \(K\) the second fundamental
+form with convention \(K(X,Y)=g_4(N,\nabla_XY)\).
+Indeed on this part of the graph
+\(N=\tfrac12\sqrt d(-a^{-1}\partial_s+\lambda^{-1}\partial_v)\).
+The angular eigenvalues of \(K\) vanish and the radial one is
+\(-2r(N\psi)\partial_r\psi\) with the spatial radial derivative.
+The end has infinite radial length. Its ADM surface integral is
+\(r(d^{-1}-1)/2=m/d\), tending to the graph mass limit.
+All constraints follow by restriction. The uniform radial mass
+tail \(O(1/v)\) identifies that limit with the limit of \(m(s,\infty)\)
+as \(s\to\infty\). The mass flux
+\(m_s=dZ_b^2/a\), with \(|F_s(s,\infty)-F_b'|\le28/(V_0+s)^2\)
+and \(a\ge1\), gives
+\[
+ 0\le M_{\rm ADM}-M_B(0)
+ \le \big(2^{-12}+28/(\sqrt3\,V_0^{3/2})\big)^2<10^{-6}.
+\]
+This excess belongs to the earlier region alone. It would be
+inappropriate to add a fixed error of this size to the estimates
+of \(M_f\) as \(p\) tends to zero.
+
+\paragraph{Identification with the Cauchy future.}
+Figure~\ref{fig:slice} shows how the initial slice meets the
+characteristic construction. We spell out both inclusions.
+The external input H4 is the smooth Cauchy theorem
+\cite[Definitions~2.1 and 2.5, Theorems~2.3--2.4, Lemma~2.8 and
+Corollary~10.2]{Ringstrom}. Take three spatial dimensions,
+zero potential, field \(2\psi\) and second form \(\bar k=-K\).
+With these conventions the constraints are
+\[
+ \begin{aligned}
+ \operatorname{Scal}_{\Sigma}-|K|^2+(\operatorname{tr}K)^2
+ &=4\big((N\psi)^2+|\nabla_{\Sigma}\psi|^2\big),\\
+ -\operatorname{div}_{\Sigma}K+d_{\Sigma}\operatorname{tr}K
+ &=4(N\psi)d_{\Sigma}\psi .
+ \end{aligned}
+\]
+They follow by restriction. We use existence, local geometric
+uniqueness and the universal embedding preserving the initial
+marking, scalar and time orientation. The characteristic
+identification is proved here. For background on maximality in
+vacuum see \cite{CBG}, and for comparison with a spherical quotient
+see \cite[Proposition~2.1]{Kommemi}.
+
+\illustrate{slice}{From a null cone to spacelike data.}{%
+In this schematic diagram the null label \(v\) increases to the
+right. Time \(t\) increases upwards above \(\mathcal C\), while
+the earlier coordinate \(s\) increases downwards below it. A
+past-directed ray from a regular point \(P\) crosses the prescribed
+cone and meets the slice once. The shaded strip below the cone
+adds only earlier escaping rays.}
+
+Take all smooth compact characteristic pasts
+\(0\le t'\le t,\ v_\Gamma(t')\le v'\le v\), where \(v_\Gamma\)
+labels the axis and the top edge is regular. Glue the union of
+their interiors, taken relative to the axis and the initial cone,
+to \(0\le s\le B(v)\), using regular center charts.
+Lemma~\ref{lem:regular} identifies overlaps, also across a zero of
+\(r_v\) off the axis. Each past causal curve in a triangle stays
+in that compact past until the cone, with both future null labels
+nonincreasing toward the past. In the earlier part, \(v\) decreases
+and \(s\) increases toward the past, so the increasing spacelike
+graph bounds this part by a compact portion and forces a single
+crossing. Limiting labels give an endpoint. At positive radius the
+causal inequality controls total angular variation by a constant
+times the sum of the variations of the labels, and at the axis
+spheres shrink to points. Thus a past-inextendible curve in the
+future must reach the slice. Glue on the past half of a smooth
+Cauchy development along the slice. In Gaussian charts the induced
+data and normal derivatives agree. The evolution equations determine
+successive normal jets, so the glued fields are smooth locally at
+every point. This needs no common collar width on the noncompact
+slice. The result is a two-sided development with this Cauchy
+surface, hence embeds into the maximal one fixing the data.
+
+Next compose the initial embedding with any rotation of the data.
+Maximality gives a scalar-preserving isometric embedding of the
+maximal development into itself. Composing with the map obtained
+for the inverse rotation fixes the slice pointwise and preserves
+its future normal. Hence the composition has identity first jet
+there. Commutation with the exponential map propagates this identity
+along finite chains of normal neighborhoods. This proves invertibility
+and, by the same uniqueness, the group law. The propagation also
+gives smooth dependence on the rotation, starting with the initial
+value and differential on the slice. The embedding in the first
+inclusion intertwines the two actions by the same first-jet argument.
+In particular the areal radii agree.
+
+Average a future timelike field over the group and rescale to bounded
+norm in a complete invariant auxiliary metric. Such a metric is
+obtained by averaging a complete metric. The length of an escaping
+path for the average is at least the average length of the rotated
+paths, by the quadratic mean inequality, and each is infinite.
+The field is complete and its orbits cross the Cauchy slice once,
+giving a smooth equivariant product. There is a single regular
+timelike axis. The product with a signed diameter of the initial
+slice is the fixed plane of its axial rotations. It is totally
+geodesic by geodesic uniqueness. Isotropy eliminates mixed angular
+terms and gives round spherical orbits off the axis. On the signed
+plane the metric in flow time \(\tau\) and signed initial label
+\(y\) has the form
+\[
+ -A\,d\tau^2+2B_1\,d\tau\,dy+C\,dy^2,\qquad
+ \frac{d\tau}{dy}=\frac{B_1\pm\sqrt{B_1^2+AC}}{A},
+ \qquad A>0 .
+\]
+Future orientation means \(A\dot\tau-B_1\dot y>0\), so \(y\)
+increases on outgoing rays and decreases on incoming rays.
+The two null slopes are ordered even if \(C\) changes sign.
+At every intersection the derivative of outgoing minus incoming
+time as a function of \(y\) is positive, so opposite rays intersect
+at most once.
+
+Every maximal past arc from \(\tau>0\) meets the slice. Otherwise
+it leaves every compact set by monotonicity in \(y\) and local ODE
+continuation. To use only the timelike Cauchy property, parameterize
+the arc to the past with
+\(y'=\pm1\) and write \(\tau'=H_0(\tau,y)\) for its null slope
+in that parametrization. Choose a smooth positive \(K_0\) along the
+arc exceeding \(\sup_{|u-\tau|\le1}|(H_0)_\tau(u,y)|\).
+Move to \(\tau+\delta\) with \(0<\delta(0)<1\) and
+\(\delta'=-K_0\delta\). Then
+\((\tau+\delta)'<H_0(\tau+\delta,y)\), so this is a past timelike
+arc still missing the slice and leaving every compact set.
+Extending to the future by a flow line contradicts the Cauchy property.
+
+Let \(\alpha,\beta\) be the two initial feet of the right-going and
+left-going rays. Transversality gives smooth local coordinates.
+Uniqueness of their intersection gives a single inverse on the
+image. Along the right-going future ray \(\beta\) increases and
+along the left-going one \(\alpha\) decreases, by transversality and
+their initial signs. Thus with any \((\alpha_0,\beta_0)\) the image
+contains the entire closed triangle
+\[
+   \alpha_0\le\alpha\le\beta\le\beta_0 .
+\]
+Follow the left-going ray back to its foot, then from each point
+of this segment the right-going ray back to its foot. The inverse
+image of this triangle is compact by continuity. Reflection sends
+\((\alpha,\beta)\) to \((-\beta,-\alpha)\), so the physical half
+has \(\alpha+\beta\ge0\) and equality exactly at the center.
+
+All rays from the slice with \(\alpha>0\), and the original cone
+with \(\alpha=0\), have already been exhausted since their radii
+tend to infinity. For \(\alpha=-k<0\), \(\beta=b_0\) the triangle
+contains \(0\le k'\le k,\ k'\le b'\le b_0\) in these variables.
+Changing from \(k'\) to half the central proper time at
+\((-k',k')\), and from \(b'\) to the radius on the cone at
+\((0,b')\), gives precisely the required regular past. Both changes
+are smooth with strictly positive derivatives. Even if \(k=b_0\),
+first enlarge to \((k+\epsilon,b_0+2\epsilon)\) in the open chart
+so that the point lies inside its past relative to the axis.
+The incoming equation
+\(\partial_t(r_t/\Omega^2)=-2r(\psi_t)^2/\Omega^2\)
+preserves strict negativity from the cone, with \(r_t=-1\) at
+the regular axis. This argument imposes no sign on \(r_v\) off
+the axis. Lemma~\ref{lem:regular} gives the same solution, and the
+embedding preserves both labels. Injectivity and equivariance
+therefore give the reverse inclusion for all smooth points of the
+maximal globally hyperbolic development.
+
+\paragraph{The added cuts.}
+Here \(2<\Omega_-^2<7\), so an earlier outgoing generator has infinite
+affine length. On any bounded \(s\)-interval put \(z=1/v\),
+\(R_1=r-v,\ P=1+zR_1,\ J_1=Y/z^2,\ h_1=2a\lambda m/(P^2d)\).
+The regular equations at the end are
+\[
+ \begin{aligned}
+ (a,F,m)_z&=(-h_1,-J_1,-d(zJ_1-\lambda F/P)^2/\lambda),\\
+ (R_1,\lambda,J_1)_s&=(a,z^2h_1,zh_1F/P).
+ \end{aligned}
+\]
+The second triple has trace \((0,1,0)\) at \(s=0\).
+Integrate the first from any fixed outer anchor \(z_0>0\).
+All denominators have positive floors, including \(P\ge3/4\).
+Differentiated integral estimates on this bounded rectangle are
+uniform in a lower cutoff on \(z\). The next derivative gives
+continuity of each preceding one up to zero. Local solution across
+\(s=0\) with the same traces identifies the transverse jets there.
+The rescaled metric is \(-\Omega_-^2 ds\,dz+P^2d\omega^2\), with
+\(P=\lambda=d=1\) at infinity and \(dU_B=-2a_\infty\,ds\).
+For a future causal geodesic staying in the earlier part and
+escaping to large \(v\), a zero of \(\dot v\) is impossible. It would force
+an incoming radial null geodesic of constant \(v\) by causality and
+uniqueness. The geodesic equation gives
+\[
+ \frac{d(\dot v^2)}{dv}\le C v^{-2}\dot v^2+C J^2 v^{-3}
+\]
+with conserved angular momentum \(J\), using
+\(\partial_v\log\Omega_-^2=O(v^{-2})\).
+Thus \(\dot v\) stays bounded. Escape requires infinite affine time,
+and bounded labels give continuation in regular charts. Indeed near
+a limiting point a local temporal coordinate \(\tau\) bounds coordinate
+speeds by \(C\dot\tau\), so the geodesic equation gives
+\(\lvert d\log\dot\tau/d\tau\rvert\le C'\). This extends
+negative-branch completeness to the entire Cauchy future.
+
+For completeness also consider a future causal geodesic starting
+in the past of the slice. A regular endpoint permits local
+continuation by the same temporal-coordinate estimate. If a
+future-inextendible ray misses the slice, use auxiliary arclength
+\(u\ge0\) in the complete invariant metric. The ray has infinite
+auxiliary length. Move backwards along the bounded future timelike
+field \(X\) by time \(\delta(u)\), with \(\delta'=-K_0\delta\)
+and \(K_0\ge1\). The new tangent is the transported tangent \(W\)
+plus \(K_0\delta X\). On each compact parameter interval smoothness
+gives \(g_4(W,W)\le C\delta\), \(g_4(W,X)\le-c<0\) for sufficiently
+small displacement. Choose a decreasing smooth positive minorant
+of the allowed sizes and choose \(K_0\) above both its absolute
+logarithmic derivative and the local \(C/c+1\). A locally finite
+cover gives such choices. Starting below the minorant makes the
+new curve timelike, still in the past of the slice and with no
+future endpoint since the displacement tends to zero. Extending it
+to the past by the flow contradicts the Cauchy property. Thus all
+future causal geodesics enter or stay in a region where the
+completeness proof applies. For the negative branch every event on
+or to the future of the slice can signal infinity along an escaping
+outgoing generator. Earlier events can first follow a future timelike
+curve to the slice.
+\end{proof}
+
+\paragraph{Conclusion for the fixed family.}
+The added cones change neither the escaping future cuts nor their
+Bondi masses. In particular the limiting mass is the one identified
+in Proposition~\ref{prop:positive-mass} and Supplement~\ref{supp:mass}.
+At fixed \(p>0\), the cylinder clock diverges by the obstruction
+to escape on the limiting cut. Bounded variation gives the common
+late mass limit at each fixed exterior radius in cylinder units.
+The uniform radial tail \(O_p(B^{-1})\) then identifies that limit
+with the final Bondi mass on letting \(B\to\infty\). This order
+of limits requires no uniformity in \(p\).
+
+Lemma~\ref{lem:global-window} ensures \(i=n-4\ge40\). The 992
+trapping leaves give \(r_A>.00411136 R_n\). The stronger lower
+mass coefficient uses the radius paired with its own phase on each
+leaf. The upper bound uses the exterior at \(iT\), the cylinder
+scale \(3000e^{4T}R_n\) and the unrounded energy below \(.005898\).
+The separate rational conversion in
+\artifact{whole-reconstruction-audit/global.md} gives an upper
+coefficient below \(345754.600062\). Restoring units yields
+\[
+ .03010450\,p^\gamma<M_f/R_0<345755\,p^\gamma,\qquad
+ \gamma=T/\log\mu .
+\]
+The positive and negative outcome intervals have exactly one common
+closure point, \(p=0\), relative to this family. The local graph gives
+transversality there. The explicit window uses the complementary
+spectral estimates and the finite comparisons without requiring a
+numerical graph radius. The mass comparison gives the logarithmic
+exponent but does not determine a periodic prefactor.
