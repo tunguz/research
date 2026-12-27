@@ -1,6 +1,8 @@
 # Spontaneous magnetization in the cubic Ising model from a single ordinary coefficient
 
-**Bojan Tunguz** · TabulAI · [bojan@tabul.ai](mailto:bojan@tabul.ai) · 26 December 2026
+**Bojan Tunguz** · TabulAI · [bojan@tabul.ai](mailto:bojan@tabul.ai)
+
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.cubic-ising-spontaneous-magnetization) · AI Track · Version 1, 27 December 2026
 
 [Paper (PDF, 25 pages)](Submission/ordinary-coefficient.pdf) · [Source ZIP](Submission/ordinary-coefficient-source.zip) · [Abstract](Submission/metadata.txt) · [BibTeX](CITATION.bib)
 
@@ -39,4 +41,4 @@ The `--data` option works without a TeX installation. It writes `build/figure-1.
 
 ## Research process
 
-The author directed the project. OpenAI Codex agents helped develop and scrutinize the proofs, search the literature, write the manuscript, produce the figure and run the computational checks.
+Bojan Tunguz directed the project and developed the idea jointly with AI. GPT-6 in OpenAI Codex conducted the literature review, developed the mathematical arguments, wrote the manuscript, generated the figure and ran the exact arithmetic checks. Additional Codex agents reviewed separate parts of the proof.
