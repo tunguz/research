@@ -1,0 +1,184 @@
+\section{From the characteristic spacetime to a Cauchy development}
+\label{sec:inclusion}
+
+We use the universal embedding property of the smooth Cauchy
+problem to put a candidate future into the maximal
+development. To get back from the maximal development we will
+construct coordinates on it. Maximality alone would not give the
+reverse inclusion.
+
+\subsection{The region to be embedded}
+
+Fix a member of the family. Let $O$ be the center of the slice
+$\Sigma$ from Proposition~\ref{prop:af-slice}. This is the vertex
+of $\mathcal C$. Define the regular future $\mathcal N_0$ of the
+cone by taking \emph{all} smooth regular compact characteristic
+pasts of Section~\ref{sec:regular} with the given cone data. In
+the quotient a closed past has the form
+\begin{equation}\label{eq:triangle}
+ 0\le t\le T_1,\qquad v_\Gamma(t)\le v\le V_1,
+ \qquad v_\Gamma(T_1)<V_1 .
+\end{equation}
+Here $t=U/2$ is half the proper time on the axis and $v$ is the
+incoming label equal to areal radius on $\mathcal C$. Use interiors
+relative to the axis and the initial cone, keeping the corresponding
+full spheres off the axis. We include a side of a compact past in
+the union whenever slightly larger regular pasts contain it.
+
+By Proposition~\ref{prop:triangles}, two such pasts agree on
+their common part, including the axis label and the scalar constant.
+Indeed each has a full interval of times from zero and a full strip
+of incoming labels from the axis at each of these times. Agreement
+up to any common time identifies the next axis arc by the local
+construction there. At each axis point
+$v_\Gamma'=-r_t/r_v>0$ with the derivatives evaluated on the axis.
+Thus the earlier part below either top corner and inside its
+incoming ray is itself present. Finite outer labels on the initial
+cone are covered by the collar and the same regular rectangle
+construction out to each finite label. No uniform existence time
+out to infinite label is needed.
+
+This gives an ordinary domain in the $(t,v)$ plane with boundary at
+the center and at $t=0$. The topology at a center is the topology of
+shrinking round spheres in the regular coordinates of
+Lemma~\ref{lem:axis-equivalence}. Equivalently the spatial vector
+there is $(v-v_\Gamma(t))\omega$, $\omega\in S^2$, for topological
+purposes. The smooth charts use the regular Cartesian coordinates,
+since $t$ itself need not be smooth at the center in four dimensions.
+This description gives a Hausdorff, second countable union.
+In particular there are no duplicated points associated with
+different pasts. The definition uses no root choice for $r_v$
+and no declaration that a first marginal sphere ends the solution.
+
+Adjoin
+\[
+ \mathcal N_-=\{(s,v):0\le s\le B(v),\quad v\ge0\}
+\]
+with the spheres understood, identifying $s=0$ with $t=0$.
+Write $\mathcal N^+=\mathcal N_-\cup\mathcal N_0$.
+The collar and Proposition~\ref{prop:quadrant} give matching in an
+open neighborhood of each finite point of the common cone. In the
+quotient one uses $-s$ as outgoing time on the earlier side and
+the strictly increasing change from $-s$ to $t$ on an overlap.
+Near $O$ the slice is the smooth diagonal cap. This gluing,
+equivalently gluing along closed boundary faces with matching
+charts, preserves the Hausdorff and countability properties.
+The only boundary as a spacetime is $\Sigma$. The added part has
+no second center, since $r>0$ there away from $O$.
+
+\begin{lemma}\label{lem:pastcurve}
+Every past-inextendible causal curve from the interior of
+$\mathcal N^+$ reaches $\Sigma$ exactly once, where curves are
+continued up to the boundary.
+\end{lemma}
+\begin{proof}
+In $\mathcal N_0$ both null coordinates are nonincreasing to
+the past. Off the center this follows from the metric and the
+nonnegative angular term. Near the center the quotient coordinates
+are locally Lipschitz functions of a regular time and the modulus
+of a spatial vector. Along portions on the center both labels have
+the same time orientation. More explicitly, an absolutely continuous
+spatial vector has zero derivative almost everywhere on its zero
+set, so the signs extend almost everywhere across arbitrarily many
+visits to the axis. We use locally Lipschitz causal parametrizations.
+
+Start in the relative interior of a compact past, with slack at its
+outer and upper sides. The two coordinates cannot leave through
+either of those sides. Both have limits. At a limiting point of
+positive radius, on a final portion of the curve one has
+\[
+  r\,|d\omega|\le \Omega\sqrt{|dt|\,|dv|}
+            \le (\Omega/2)(|dt|+|dv|)
+\]
+in $-\Omega^2dt\,dv+r^2d\omega^2$. Thus the angle has finite
+total variation and a limit. At zero radius the regular chart gives
+a single limit regardless of angle. A limit in the interior allows
+continuation by a short timelike segment. Indeed a local temporal
+coordinate bounds all coordinate speeds when used as parameter on
+a smaller compact chart. This makes the curve locally Lipschitz
+up to the endpoint. Hence the curve must reach the original cone,
+possibly at $O$, or start on the earlier side. It may run along
+the cone towards $O$.
+
+In the added part $v$ is nonincreasing and $s$ nondecreasing
+towards the past. Once there, the curve stays on that side.
+If its initial label is $v_1$, the inequalities
+$0\le s\le B(v)\le B(v_1)$ and $0\le v\le v_1$ give a compact
+region of the constructed solution. The same limit argument,
+with $s$ in place of $t$, applies there. The function $B(v)-s$
+decreases strictly on nonconstant past segments because $B'>0$
+and no nonzero causal direction is purely angular. The only
+remaining endpoint is on its zero set. Finally no future causal
+curve from the slice can return to it. In the added part the
+same difference increases, and after entry into $\mathcal N_0$
+it is impossible to reach the slice except at its original
+vertex when starting there.
+\end{proof}
+
+\subsection{A two-sided development without a uniform time collar}
+
+\begin{proposition}\label{prop:forward}
+There is a smooth isometric embedding of $\mathcal N^+$ into
+the future $\mathcal M^+=J^+_{\mathcal M}(\Sigma)$ in the maximal
+globally hyperbolic development $\mathcal M$ of the constructed data.
+It preserves the scalar, time orientation and the prescribed
+initial embedding.
+\end{proposition}
+\begin{proof}
+Take the closed past half of any smooth globally hyperbolic
+development given by the Cauchy theorem in
+Section~\ref{sec:statement}. It has the same data on $\Sigma$.
+For clarity, a spacetime with a smooth spacelike Cauchy slice is
+split into its two sides by the flow lines of any complete smooth
+future timelike vector field. One can make such a field complete
+by bounding its norm in a complete auxiliary Riemannian metric.
+Its integral curves are inextendible, since at a putative endpoint
+a local time coordinate would have derivative bounded below by
+a positive constant. They cross the slice exactly once. The flow
+is therefore a diffeomorphism from $\mathbb R\times\Sigma$, by
+transversality and uniqueness. The sign of flow time distinguishes
+the two chronological sides by the Cauchy property. A future
+causal curve crosses the spacelike slice only in the positive
+direction.
+
+Glue this past half to $\mathcal N^+$ along $\Sigma$. We detail
+smoothness to avoid a requirement of a uniform collar on a
+noncompact slice. Around each slice point flow by future unit
+normal geodesics in signed proper time $\xi$ on the two sides.
+Use the same spatial coordinates on the surface. On an overlap
+of these charts the footpoint change is independent of $\xi$
+near each common point of the slice by uniqueness of those
+geodesics. In $g_4=-d\xi^2+h_{ij}dx^i dx^j$, put
+$L_{ij}=\frac12\partial_\xi h_{ij}$ and $\Phi=2\psi$. The common
+data give identical values of $h,L=-K,\Phi,\partial_\xi\Phi$ at
+zero. The tangential Ricci and wave equations read
+\[
+ \begin{aligned}
+ \partial_\xi L_{ij}
+  &=\partial_i\Phi\,\partial_j\Phi-\operatorname{Ric}(h)_{ij}
+    -(\operatorname{tr}_h L)L_{ij}+2L_{ik}L^k{}_j,\\
+ \partial_\xi^2\Phi
+  &=\Delta_h\Phi-(\operatorname{tr}_h L)\partial_\xi\Phi .
+ \end{aligned}
+\]
+For example $\Gamma^\xi_{ij}=L_{ij}$ and
+$\Gamma^i_{\xi j}=L^i{}_j$. These equations successively determine
+every normal jet from the previous jets and their tangential
+derivatives. The two smooth halves therefore have equal jets of
+every order. The glued metric and scalar are smooth and satisfy
+the equations also on the slice. The closed boundary identification
+is Hausdorff, as is also seen by separating distinct points of
+the slice in disjoint local collars. Such charts need only form a
+countable cover.
+
+A timelike curve inextendible in the glued spacetime crosses
+$\Sigma$ once. To the past from the future side this follows from
+Lemma~\ref{lem:pastcurve}. To the future from the past side it follows
+from the original Cauchy property, since any earlier endpoint in
+that side would be extendible there. The normal orientation prevents
+a second crossing. Thus we have a globally hyperbolic development
+in the Cauchy theorem's sense. Every point of the new future lies
+on a causal segment from the slice by the same lemma. Apply the
+universal embedding property and restrict the embedding to this
+future.
+\end{proof}

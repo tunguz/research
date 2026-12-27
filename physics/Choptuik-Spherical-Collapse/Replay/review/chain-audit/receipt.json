@@ -1,0 +1,71 @@
+{
+  "status": "PASS_CONDITIONAL",
+  "scope": "Reduced theorem with the replacement enclosures and hand arguments",
+  "evidence_sha256": "5bbc350f364fd3769761092dfc55d79a1ff6d15ed0edfa7c7e403baf98b4d4aa",
+  "component_reports": {
+    "rt-independent": "710131d9c62101ba3a406701053c57d04a562a1e51cfa251ac4f83fde9c9aa11",
+    "trial-independent": "a40c5cda374f143203f1b7b4597151f2471a0867f12e2e8de35b52cb55730b16",
+    "spectral-independent": "ae2e9996562fb643a861caa2a0a24a75347f3c5d1fa59bbf86a5be6f252805d1",
+    "retention-independent": "76e4e66380618cd745e1da7c2d37df16a0f28843855df7877246766c09bda5a3",
+    "escape-independent": "b9e9e7742b26df18efe923d2d5df28b8c30eb9ae2008ba9466720e3585bbdce4"
+  },
+  "tests": {
+    "rt": 55,
+    "trial_and_spectral": 72,
+    "retention": 39,
+    "escape": 60,
+    "audit_negative_controls": 11
+  },
+  "comparisons": {
+    "rt_reports": 6,
+    "rt_unpacked_arrays": 2,
+    "trial_reports": 6,
+    "spectral_reports": 6,
+    "spectral_receipt_except_runtime": true,
+    "retention_reports": 5,
+    "integral_modes": 225,
+    "escape_upstream": 15,
+    "escape_stage_hashes": 7,
+    "escape_signed_paths": 400,
+    "trapping_leaves": 994
+  },
+  "numerical_checks": {
+    "joins": "f7eb71647098a376f4847b1d269b89224179a573c4064ede843e78aaa066771e",
+    "cylinder": "eb256ada6d8554d0f814cc15364f945ec8d21aed8bfef227998370e499cabbb1",
+    "archive_comparison": "6e1b3b80608c4dd04351650cd6808e5e82795e75eea8971ffdad35e257141d74"
+  },
+  "path_diagnostics": {
+    "p": {
+      "tiles": 288,
+      "retries": 428,
+      "negative_strip_misses": 288
+    },
+    "m": {
+      "tiles": 112,
+      "retries": 0,
+      "negative_strip_misses": 0
+    }
+  },
+  "fresh_stage4_auxiliary_maxima": {
+    "zero": {
+      "abs_N": 12.791287548032923,
+      "G": 6.159752847390625
+    },
+    "first": {
+      "abs_N": 12.791287548032924,
+      "G": 6.159752847390626
+    }
+  },
+  "staged_inputs": 95698,
+  "logical_sha256": "71621ad5f61ddcf171daa90db809ff39c53d819001615c4bd0d25a7bea048960",
+  "assumptions": [
+    "smooth Cauchy theorem and hand implications in the four reviews and global supplement",
+    "correctness of the independent programs, host ABI, rounding and arithmetic libraries"
+  ],
+  "exclusions": [
+    "legacy 207-step cold recipe",
+    "historical intermediate constants and step counts",
+    "remote archive authentication",
+    "formal proof and peer review"
+  ]
+}

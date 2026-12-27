@@ -1,0 +1,112 @@
+\section{Evidence and scope of the checks}\label{sec:evidence}
+
+The companion manuscript fixes the family, its normalization and
+the theorem to which this argument applies. This supplement
+expands the continuum enclosure and arrival lemma in
+\artifact{paper/four_stage_review/positive.tex}. The edge estimates
+are used in that file and in \artifact{paper/four_stage_review/global.tex}.
+The following division of the numerical premises is useful when
+checking the argument independently.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}@{}}
+\toprule
+Records or proof notes & Use in this supplement\\
+\midrule
+\artifact{spectral-independent} and
+\artifact{retention-independent} under \artifact{review/}
+& Signed linear evolution, optical identification, inner powers,
+simple gauges, trial error, overlap and section coefficients.\\[4pt]
+\artifact{flow/products.md}, \artifact{flow/range.md},
+\artifact{flow/shape.md}, \artifact{flow/receipt.json}
+& Nodal polynomial charges, field ranges, jump data, phase masses
+and the identification of the working streams.\\[4pt]
+\artifact{flow/sweep.md}, \artifact{flow/base.json},
+\artifact{flow/small.json}
+& Signed derivative enclosures, verified strip inclusions, unit
+responses, true low-order corrections and residual scaling.\\[4pt]
+\artifact{boundary/field.json}, \artifact{boundary/edge.json},
+\artifact{window/profiles.json}, \artifact{window/transfer.json}
+& RT derivative caps, homogeneous row, trial slope residual,
+terminal derivatives and the value of \eqref{eq:quotient}.\\[4pt]
+\artifact{reset/proposal.json}, \artifact{reset/transfer.json},
+\artifact{flow/predecessor.json}, \artifact{flow/cut_positive.json},
+\artifact{flow/cut_negative.json}
+& Composition coefficients and tails, nominal windows, physical
+gains and unscaled response columns for the last five cuts.\\[4pt]
+\artifact{trapping/atlas.json}, \artifact{flow/launches.json},
+\artifact{flow/paths.json}
+& Closed groups, launch tolerances, ordered path comparisons and
+terminal bounds.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Additional exact checks.}
+The new programs use Python integers and rational arithmetic.
+They bind the selected evidence to the SHA-256 manifest
+\artifact{review/chain-audit/evidence.sha256}.
+The manifest identifies inputs. Its digest alone proves no inequality.
+
+\begin{itemize}
+\item \artifact{check_bounds.py} forms Bernstein ordinates directly
+on the final subdivisions, checks the derivative products and
+row extensions, and proves the seed, geometric induction and
+edge inequalities. For positive exponentials it bounds the
+tail starting at order 61 by the geometric ratio \(x/62\).
+\item \artifact{check_charts.py} recomputes all 117,535 integer
+charges on 10,685 ordinary charts from the nodal and phase records.
+The 95,020 distinct ordinary files give 665,140 nodal charges,
+or 673,155 counting repeated incidences on adjoining charts.
+The high-degree interpolation allowance is additional and may
+dominate the nodal term.
+It checks the two exceptional first faces against the launch data.
+It assumes the supplied phase and jump masses and the separate
+radial-cell estimates for the launch.
+\item \artifact{check_shape.py} starts from 645 raw stencil files
+and the 4,515 nodal bounds. Interpolating each monomial directly
+reproduces the alias coefficients and all 5,160 field masses and
+3,483 residual and jump bounds across the 129 slabs. The resulting
+coefficient file agrees byte for byte.
+\item \artifact{check_handoff.py} computes the four recurrences and
+final cut on every group using the unrounded gain bounds, checks
+the guards and covers, and reads all 400 path summaries. The
+calculation uses the weaker .015 seed hypothesis. The stored
+seed is also checked separately for consistency.
+\end{itemize}
+
+\paragraph{Making the strict guard visible.}
+A path's largest error and retry count alone cannot prove strict
+inclusion. The guard changes between charts. The supplementary
+trace \artifact{strict-guards.csv.gz} records the attempted chart,
+phase restriction, time subdivisions, return code, guard and maximum
+error in each call. It uses hexadecimal binary64 values, so the
+reported inequalities can be decided exactly. A successful call
+records the maximum of both components of \(E_i(T)\) over all
+its cells and time strips. For a failed call the reported maximum
+can refer to a partial computation and has no enclosure role.
+
+\artifact{record_guards.py} recompiles the packet's range and sweep
+kernels, observes each attempt, verifies the input buffer is
+unchanged, and compares all 400 replayed path records with the
+pinned records. A separate reader, \artifact{check_guards.py},
+checks the phase restrictions, subdivision and retry rules,
+reconciles the peak on each path, and checks every accepted
+maximum against its own guard. The replay gave 146,492 accepted
+chart calls and 428 rejected attempts, of which 300 reached the
+guard and 128 returned code 1. The largest accepted quotient
+\[
+ \frac{\max_{i,\,\mathrm{strip}}\|E_i(T)\|_\infty}
+      {\text{guard radius}}\le .999803168973
+\]
+occurred in positive group 28, bin 3, chart \artifact{p28.0:113}
+(indices starting at zero). In particular the margin is strict
+even there. No failed step advances the proof.
+
+The trace makes the scalar guard comparisons independently
+checkable. It contains neither the full arrays \(T_i\) nor an
+independent evaluation of the interval matrix \(\mathcal D\).
+The construction of the input enclosures, the internal test
+\(E_i(T)\le T_i\), the accuracy of the reported maxima and the
+nominal terminal estimates remain numerical proof obligations.
+The source directory gives the commands and required input layout.

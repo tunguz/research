@@ -1,0 +1,156 @@
+\section{Arithmetic and reproducibility}\label{sec:checks}
+
+The programs are in \artifact{paper/stage4_dispersion/}.
+Section~\ref{sec:weak} describes the exact contact computation.
+Here we detail the other checks and their boundary of validity.
+
+\subsection{A check using the records}
+
+The program \artifact{check_cuts.py} authenticates its packet inputs
+through \artifact{review/chain-audit/evidence.sha256} and pins the
+strict guard trace of [2] separately. It checks the receipt links
+for the flows, including the agreement of the nine negative
+template digests at the reset. Digest agreement checks identity
+of the referenced data. It does not reconstruct those templates.
+The checker treats decimal strings as exact rationals and recovers
+the binary64 values represented by round-trip JSON numbers by
+rounding to nearest, ties to even, in rational arithmetic.
+For \(2^e\le |x|<2^{e+1}\) the normal spacing used is
+\(2^{e-52}\). The trace's hexadecimal significands and exponents
+give exact dyadics. This uses the producer's stated serialization
+convention. It cannot repair an inward bound.
+
+\paragraph{Window and face.}
+With \(\mu_-,\mu_+\) the spectral endpoints, \(e=1.12\cdot10^{-15}\)
+bounding \(|\eta-1|\), and \(U_-=24\epsilon_0\), the tests include
+\[
+ \begin{aligned}
+ (1+e)(3.39\cdot10^{-90})\mu_+^{43}&<U_--2.93\cdot10^{-7},\\
+ (1-e)10^{-90}\mu_-^{44}&>U_-,\qquad 1<\mu_-<\mu_+<24/(15/64).
+ \end{aligned}
+\]
+This gives \(n_*\ge44\), with equality at the outer endpoint,
+and \(24/\mu_+\le x_*<24\). The collar derivative estimate
+bounds the endpoint cancellation before adding the variation.
+For the initial divided estimate \(e^{10}\) is bounded below by
+its Taylor sum through degree 23. For the early Fourier tail use
+\(\pi<22/7,\ 1-e^{-1/80}>1/81\) and bound
+\(e^{4601/80}\) below by the degree-95 positive series.
+The tests consume the strip and grid bounds, the three matched
+errors, and the recorded joint rows. They do not infer pointwise
+joint information from three global maxima.
+
+\paragraph{Reset into the negative groups.}
+The following is the precise aggregation of the physical response
+columns of [2, \S7]. Use \(r_0\) for an amplitude cap in this
+paragraph, \(h_0\) for a weighted error, \(m_*\) for the trial
+multiplier and \(v_*\) for \(\epsilon_0\) times the right group
+endpoint. Initialize
+\[
+ r_0=v_*/\mu_-^4,\quad B_0=8.2\cdot10^{-38},\qquad
+ h_0=B_0+105(1.85\cdot10^{-17})r_0+.015r_0^2 .
+\]
+The quadratic allowance uses the entry estimate of [2].
+At each of four returns use column weights
+\(u=(1,r_0,r_0^2+2\cdot10^{-25},h_0+B_0)\) for the constant,
+normalized, forcing and input columns. For the wave and clock
+prices \(J_w,J_c\) sum their ten stored coefficients at \(r_0\)
+and add the recorded tail cap times
+\((r_0/.00075)^{10}/(1-r_0/.00075)\).
+If \(G\) denotes the vector of physical gains and \(J_h\) the
+secant gain, replace the pair simultaneously by
+\[
+ (r_0,h_0)\ \longleftarrow\
+      (m_*r_0,\ G\cdot u+J_w+J_hJ_c).
+\]
+After four steps add to \(h_0\) the amount
+\[
+ B_0+v_*\max\{(m_*/\mu_-)^4-1,\ 1-(m_*/\mu_+)^4\}
+              (W_1+(r_0+v_*)W_2),
+\]
+where \(W_1,W_2\) bound the weighted linear and quadratic profiles.
+This corrects the amplitude only over the four explicit returns.
+The cut now uses \(u=(1,v_*/(24\epsilon_0),h_0)\) and its own
+gains. Its price is \(G\cdot u+41J_w+J_hJ_c+41\cdot10^{-14}\),
+since this last nominal wave price is unweighted and the
+polygonal weight exceeds \(1/41\). The checker starts with the
+full multiplier endpoints and compares each computed upper bound
+against its stored allowance. It obtains a price below \(.733103\)
+of every applicable launch budget.
+
+The whole-path column maxima and the terminal maxima play different
+roles. For each column take the maximum over the two components
+of the path record, and separately recompute the terminal maximum
+over both arrays of 1024 cells. The weighted sum of path maxima
+must stay below the comparison guard. For the crossing, the sum
+using terminal maxima plus the nominal clock error must be below
+the speed floor times the available time margin. The latter
+margins are \(10^{-7}\) and \(9\cdot10^{-6}\) respectively, with
+speed above \(3.30\). These checks use the physical response and
+secant bounds as premises.
+
+\paragraph{Closed paths and guards.}
+For each of the 112 paths the trace comparison checks every
+scheduled restriction, subdivision count, success code, strict
+error inequality and agreement of the maximal error with the
+path summary. Counting shared prefix visits each time, there are
+\(112\cdot120+8(3\cdot320+2\cdot275+9\cdot230)=42{,}080\)
+accepted slabs. The terminal enclosure gives the radius ratio
+directly. To price \(R_w\sup|w|\) multiply its upper endpoint
+by the terminal cap on \(|M/L^2|\) and divide by the eighth power
+of \(\sum_{j=0}^{11}(-\tau/8)^j/j!\), positive and below
+\(e^{-\tau/8}\) by Taylor's formula. The following figures
+round outward. Group, bin and slab indices start at zero.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Bound from the records\\
+\midrule
+Maximum error divided by guard & \(\le .647370705174\) (9, 7, suffix 89)\\
+\(R_w/R_c\) & \([.010557620360,.048638186838]\)\\
+Maximum terminal core \(|Q|\) & \(\le .108707046151\) (5, 0)\\
+Maximum \(R_w\sup|w|\) & \(\le .793156633072\) (3, 0)\\
+Late edge \((k_b,|q_b|,|W|)\) & below \((.518263,.339005,.199137)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the indexed maxima are maxima of upper enclosures, with no
+claim that the actual solution attains them. Only a positive
+radius, regularity and the terminal core bound below \(7/20\)
+are needed at the final face. The whole intervening edge trace
+is needed for the exterior.
+
+\subsection{Controls and remaining inputs}
+
+The 24 tests in \artifact{test_cuts.py} include round-to-even
+examples, a clean run, agreement of the two strip tables on
+their common rows and twenty-one deliberate changes. Among
+them are a missing cell, a gap between
+phase groups, a failed joint test on each type of path, an
+incorrect prefix restriction, equality at a strict guard and a
+terminal enclosure too large for the asserted bound. Raising
+the first claimed contact margin from .0078 to .0080 causes the
+coefficient test to reject it. Rejection by this sufficient test
+alone makes no assertion about the true extremum.
+
+The separate \artifact{check_identities.py} uses exact symbolic
+differentiation. It forms the four-dimensional Christoffel symbols
+and Ricci tensor from the metric, substitutes the radial equations
+and scalar equation, checks the surviving time equation and its
+propagation, and tests the mass, wave, energy and earlier constraint
+identities. This local check does not establish regularity or
+justify a limiting operation. The corresponding proofs are given
+in the text.
+
+\paragraph{What remains conditional for the family.}
+The RT and section data, spectral and early induction estimates,
+continuum face bounds, nominal profile errors, physical gains,
+interval tube enclosures and joint sweep tests must apply to the
+same solution. The guard log records comparisons of supplied bounds.
+No replay of that log proves that an interior interval product was
+rounded outwards. In particular, the polynomial contact test verifies
+the implication from the joint trace table and cannot establish
+the table itself. The numerical role ends at the weak cone.
+The smooth Cauchy theorem [4] enters only for the spacelike claim.
+No conclusion here certifies the other alternatives of [1].

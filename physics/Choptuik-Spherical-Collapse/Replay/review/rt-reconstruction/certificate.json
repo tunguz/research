@@ -1,0 +1,119 @@
+{
+  "comparisons": {
+    "exterior/comparison.json": "f506ed2844f9c4dd5e722a77f6c054748e48dc85e6068af53b25be5f51b2f1c6",
+    "exterior/controls.json": "0527d1cb7ca81cfde2f57a0596aeb02a57a064e64295354d4cd4a1c15741799c",
+    "exterior/rechecked.txt": "bf74e4f649d36c35fc1f8ddcaa688c653672be43edfb6a79720f72fd238628fa",
+    "finite/comparison.json": "03746d738064046901cd9b6a8ea27c8e0f4f1debf2a2127976c31d4f8838d1a5",
+    "join/residual_comparison.json": "456769bb847fca46473600285d67f67f5743d100be364098347654942665f3c8"
+  },
+  "conditional": {
+    "ball": {
+      "C": "94.828557152388329466",
+      "linear": "0.000655593876154046",
+      "lipschitz": "0.000655593876154046",
+      "quadratic": "30231.020197015066385393",
+      "row_residuals": {
+        "a0": "0.001277936917982474",
+        "fraction_of_radius": "0.001278775275221886",
+        "self_map": "0.001933530794136519",
+        "strict_power": -286
+      },
+      "total_residual": {
+        "a0": "0.003297290518992654",
+        "fraction_of_radius": "0.003299453620580961",
+        "self_map": "0.003952884395146699",
+        "strict_power": -285
+      }
+    },
+    "hypotheses": {
+      "row_residuals": [
+        "164433933/213598703592091008239502170616955211460270452235665276994704160782221972578064055002296208693657600",
+        "278964017/213598703592091008239502170616955211460270452235665276994704160782221972578064055002296208693657600",
+        "146086391/53399675898022752059875542654238802865067613058916319248676040195555493144516013750574052173414400",
+        "50346991/21359870359209100823950217061695521146027045223566527699470416078222197257806405500229620869365760"
+      ],
+      "total_residual": "15312135/2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576"
+    },
+    "sharp_on_joint_ball": {
+      "at_lower_scale": "7586.075807487310640635",
+      "chord": "0.794845955944023436",
+      "full_weight": "0.794836797120509780",
+      "reduced_weight": "0.794851036187698138"
+    }
+  },
+  "environment": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "python": "3.12.16",
+    "scipy": "1.18.1"
+  },
+  "fresh_files": {
+    "exterior/boxes.txt": "1f5de03436d978c82231555aea3448dbf0b48ffc58d7dd6095a25d6042da8c0e",
+    "exterior/certificate.json": "c037cdb46b845cc567d2abde8b1244e6a8b8ff9907ad6cc3d9b893e5d464fb7b",
+    "finite/certificate.json": "00072c79a1ed3bae4c9a39e38dfa7a43bfc9ad6b577de154ff48b6678ed999ff",
+    "finite/primary.csv.xz": "d1a3cd11a7b3e0a37226ec5fa358c7783f6c4336efee9168a7fb582772d0922a",
+    "finite/sharp.csv.xz": "2d8dfa829d7c512a1a4529a708128bd9092ae643b47fb1d49165e6b2386022a5",
+    "join/certificate.json": "140b1b492d341e01f7edee42d1fa821caac6c730438c6bb14897073406eb92aa",
+    "oracle/controls.json": "5578523669678be7b565fd50f79503ac1e64358fe6d2ac74410400c178203d7e",
+    "oracle/primary.json": "ec5ded12eb7feb66b8d3cfea466db15217911d2a15646714d0cbb436e9753ca9",
+    "oracle/primary.jsonl.xz": "dde9f82c7f8c3b39b2684f11a7798f10f0ccbf9a643d0d78f6f8178c14ad1d98",
+    "oracle/products.json": "26609d4732008108bee4d8c27f26c90d17d96a68294d4a1f0ad53ce689d2da42",
+    "oracle/sharp.json": "4c33891cfea13fde3c83888612f5ff172d7905d93d7eede6221e7ede4e2d90bf",
+    "oracle/sharp.jsonl.xz": "1531dd1d1a33d140956ce3d47b97646634289eb78b09e4cd95551ff6d2db2c21"
+  },
+  "operators": {
+    "primary": {
+      "boxes": 6454,
+      "entries": 3254852439,
+      "fraction_of_budget": "782615744216639471/14544005560686084096",
+      "high_columns": 6679113,
+      "high_max": "0.924047582126194531",
+      "low_columns": 34887,
+      "low_max": "0.457785851733146861",
+      "norm_upper": "318.796585172483298798",
+      "products_per_order": 2912490262002
+    },
+    "sharp": {
+      "boxes": 2446,
+      "entries": 50763375,
+      "fraction_of_budget": "4982401749547615/132134909379608576",
+      "high_columns": 2873475,
+      "high_max": "0.794831716876842620",
+      "low_columns": 2925,
+      "low_max": "0.513364392148796084",
+      "norm_upper": "13.053415515031375284",
+      "products_per_order": 35018811384
+    }
+  },
+  "raw_coarse": "5776e6038f994e06b4b82fc638d797154f630aeee37b251058512d3cb4cd450b",
+  "raw_refined_for_gap": "db50272899ebff4a20bb916a3f488a72fff60fa28c0db2c221765fa150efdea9",
+  "scope": "Finite candidates, high inputs and inverse norms. The correction assumes residual bounds.",
+  "separate_rebuild_byte_matches": 12,
+  "source": {
+    "audit.py": "1f24c11a1e3bd404f6aea2349b6b1f9d59473c96b9271d0ffdb236c8834a3aff",
+    "exterior/build.py": "51abe34e15f18641a05912ec70776833c8a6bab3b8a413099a3f90bcc883339a",
+    "exterior/compare.py": "c4f2f8f3f310f831904c5a286b8d23b3ee1b9b0aeedb6d9663baef12e102cedb",
+    "exterior/controls.py": "7fa37a5936a11f40931ff650bea5fb9299ab1ab26c0523910bc09d6ff9a07188",
+    "exterior/enclose.cpp": "1dc386d1557c2bf1ef1dd9dc85d86b678476e16643da25ecdb323e31dcb207bb",
+    "finite/certify.cpp": "76210cc24d04c11b791d88b6d72b555ac19e9e78c11ca379fe571ff9f6082770",
+    "finite/compare.py": "20e2532915080a6f5fd891be0a1d76c2fb841621004c1f81c1333bf5930fb676",
+    "finite/construct.py": "35e8e05ad9200a5bfc676175ac40dff473072ad4a3a968bda72ae8eeca25a40b",
+    "finite/lines.cpp": "61c3c63463932b5c574b2865e5c7440f1cbcf90aa315a48bc4d073aec0a018ab",
+    "finite/proposal.py": "95eff2c6f45c6618cdd5b103c484e6c6c84f5a252b729f20eb9278d81651620e",
+    "finite/rows.cpp": "65901b6eb3b409cd5f9f545aeb731e890805024f7c0c4797c1663f9c67bb6703",
+    "join/check.py": "8b3a3741d2c2c98b1e00fde7d7b65ae458c04362d124556262928da22e1f36c4",
+    "join/compare_residual.py": "8e4fdf52b4df6c5de008b6f9545f4ec88cff90204ff3dbb26beb53b454d73a90",
+    "join/controls.py": "bd4965cbf9e1f9b2f8abf521ab3d920868b4718c07d1ebf5a3a9a6599212d3d4",
+    "join/gaps.py": "2d5b8d9ad525301d7b1dcfc1ee696c6ca2fd1a6eb1febef9b70c4c83d5162691",
+    "join/high.py": "82b488a3ca964c5a281483c14c07742eb672e11ae8430277a52a2ffb9627fb19",
+    "join/transport.py": "404054d607a34cefe59e2155b1f776ba9ddf5907e9c881eb18ca8e09273a9ee3",
+    "oracle/controls.py": "719410bdd407e77df2286bfed4c8c9be08b0cc8bfdd2814c2c54708e54186c5f",
+    "oracle/direct.py": "29567ea3f5c35652969d7a7e2e19b9e873ff61fe2ef3c050b8db4071c79d1a8b",
+    "oracle/full.py": "72f0e73db090904d8d9482840a7f6bb44a77244850f38709be5d4e8ea1812236",
+    "oracle/products.py": "8c561d7c82c9d4e0da0691c03f10bfb8ef8b3a88e4f19706af685f0318976537",
+    "rebuild.py": "91967da91309be9b03002ba07f10ae5edd1780aa17441068e7bcc9c7fd862e35",
+    "verify.py": "9855a023e06bf3d9da5b5edbf7e408d2fbd6d263fdd4ed487d99be4b3315f6b3"
+  },
+  "status": "PASS_RECONSTRUCTED_STAGE1_OPERATORS"
+}

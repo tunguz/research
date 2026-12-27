@@ -1,0 +1,328 @@
+\section{Every point of the maximal future is accounted for}
+\label{sec:reverse}
+
+The remaining issue concerns regular points that might be missing
+from the constructed region. On a fixed spatial line through the
+center we follow both null directions all the way back to the
+spacelike slice. Their two feet give a chart in which compact pasts
+can be read off directly. This argument works for positive, zero
+and negative outgoing expansion.
+
+\subsection{A radial plane through the axis}
+
+\begin{lemma}\label{lem:radial-plane}
+The rotation group acts smoothly on $\mathcal M$ by time-oriented
+isometries preserving the scalar. There are equivariant coordinates
+on $\mathcal M$ as a smooth product $\mathbb R\times\mathbb R^3$
+with future timelike flow lines. The fixed set of all rotations
+is one timelike line. The fixed set of rotations about a given
+diameter is a smooth timelike plane containing this line.
+\end{lemma}
+\begin{proof}
+If $i$ is the marked initial embedding and $R$ a rotation, use
+the development marked by $i\circ R^{-1}$ as source and that
+marked by $i$ as target. The universal property supplies an
+isometric embedding $I_R$ with $I_R i=iR$. Any two such maps
+agree. They have equal first jets on the slice, including the
+future normal, and commute locally with the exponential map.
+The locus of agreement of first jets is closed and open in the
+connected spacetime. This also shows $I_{R^{-1}}I_R=\mathrm{id}$
+and proves the group law. Smoothness in $R$ follows first on
+a small normal neighborhood of a slice point from the formula
+\[
+ I_R\exp_z X=\exp_{I_R z}\big((dI_R)_zX\big)
+\]
+and smoothness of the value and differential on the slice.
+Along a path to a prescribed point use a finite chain of normal
+neighborhoods. At each step both sides are defined for rotations
+near the rotation under consideration by openness of the exponential
+domain. Differentiation in the spatial variable transports smooth
+dependence of the first jet to the next base point. This proves
+joint smoothness. The embedding of Proposition~\ref{prop:forward}
+intertwines the rotations on $\mathcal N^+$ by the same first-jet
+argument, starting with the inward normal collar of the slice.
+
+Average a future timelike vector field over normalized Haar measure.
+The future timelike cone is convex and the average is timelike by
+compactness. A complete auxiliary Riemannian metric can also be
+averaged. For any path leaving every compact set the length for the
+averaged metric dominates the average of the lengths of its rotated
+images by the quadratic mean inequality and integration. Every
+such image has infinite length in the original metric. Hence the
+average is complete, since an incomplete Riemannian geodesic of
+finite length must leave every compact set. Here one may obtain
+an initial complete metric by adding $df^2$ to any auxiliary
+metric for a smooth proper exhaustion $f$, constructed by a
+locally finite partition of unity on a compact exhaustion.
+Rescale the averaged vector field by dividing it by one plus its
+squared auxiliary norm. It is complete by bounded speed. The flow
+argument of Proposition~\ref{prop:forward} now gives the equivariant
+product. Use the standard action on the initial $\mathbb R^3$.
+
+The orbit types are read off on the initial slice. The fixed plane
+is the product of the flow parameter line and a signed diameter of
+the initial slice. It is timelike since it contains the timelike flow
+direction. It is totally geodesic by geodesic uniqueness for initial
+vectors fixed by the stabilizer. Off the axis, invariance under this
+stabilizer eliminates the mixed angular terms of the metric, and
+each spherical orbit has a round metric of positive radius. The
+plane with opposite signed points identified thus gives the
+quotient metric, including its regular one-sided limit on the axis.
+\end{proof}
+
+\subsection{Null coordinates from two points of the initial slice}
+
+Write $(\tau,y)$ for the product coordinates on the plane, with
+$\tau$ the flow parameter, $\tau=0$ on $\Sigma$, and $y$ signed
+initial radius. The reflection $y\mapsto-y$ is induced by a
+rotation. In particular $y$ is a label transported by a timelike
+flow. It need not be the areal radius at later times. In these
+coordinates write
+\[
+ g_{\rm plane}=-A\,d\tau^2+2B_1\,d\tau\,dy+C\,dy^2,\qquad
+ A>0,\qquad B_1^2+AC>0 .
+\]
+A null line has nonzero $dy$ and its two possible slopes are
+\begin{equation}\label{eq:null-slopes}
+ h_\pm(\tau,y)=\frac{B_1\pm\sqrt{B_1^2+AC}}{A}.
+\end{equation}
+The right-going future direction has $dy>0$ and slope $h_+$.
+The left-going one has $dy<0$ and slope $h_-$. This follows by
+testing against $\partial_\tau$. It uses no sign assumption on $C$
+away from the slice.
+
+\begin{lemma}[Two feet on the slice]\label{lem:two-feet}
+In the closed future part of this plane let $\alpha,\beta$ be
+the initial $y$ coordinates of the right-going and left-going
+null curves through the point. They are smooth coordinates onto
+a domain in $\alpha\le\beta$, including the initial diagonal.
+Reflection interchanges $(\alpha,\beta)$ with $(-\beta,-\alpha)$.
+If $(\alpha_0,\beta_0)$ belongs to the domain then so does
+\begin{equation}\label{eq:order}
+ \{(\alpha,\beta):\alpha_0\le\alpha\le\beta\le\beta_0\}.
+\end{equation}
+The preimage of this closed triangle is compact. The positive
+half of the plane is given by $\alpha+\beta\ge0$.
+\end{lemma}
+\begin{proof}
+Each null curve follows a smooth line field on the whole plane,
+including through $y=0$. When followed to the past from $\tau>0$
+it meets $\Sigma$ transversely. We give a justification even for a
+definition of Cauchy using only inextendible timelike curves.
+If the maximal past arc misses $\Sigma$, it has no past endpoint
+in $\mathcal M$. In fact the plane is closed and any endpoint
+would permit continuation of the smooth nonvanishing line field.
+In the product coordinates $y$ is strictly monotone on this arc.
+It either escapes in $y$ or approaches a finite $y$ where the
+graph solving \eqref{eq:null-slopes} leaves every compact set.
+Otherwise a convergent subsequence and uniform local ODE existence
+there extend the graph.
+
+Here is a direct timelike perturbation on the entire past arc.
+Parametrize it by $u\ge0$ increasing to the past with
+$dy/du=\epsilon\in\{-1,1\}$. Write $\tau'=H(\tau,y)$ with
+$H=-h_+$ if $\epsilon=-1$ and $H=h_-$ if $\epsilon=1$.
+At this fixed $y'$ any smaller time derivative is past timelike,
+since it adds a negative multiple of the future timelike flow
+vector to the past null tangent. Choose a positive smooth $K(u)$
+strictly larger than the supremum of $|H_\tau|$ within one unit
+of flow time of each point on the arc, at the same $y$. A locally
+finite cover of the parameter interval gives such a majorant.
+For $0<\delta(0)<1$ solve $\delta'=-K\delta$. Then
+\[
+ (\tau+\delta)'=H(\tau,y)-K\delta<H(\tau+\delta,y).
+\]
+This timelike arc lies entirely in $\tau>0$ and still leaves
+every compact set at its past end, as $y$ is unchanged and the
+displacement in $\tau$ is bounded. Continue it to the future by
+a timelike flow line, smoothing the single corner locally if
+necessary. It gives an inextendible timelike curve missing the
+slice, a contradiction.
+
+Null flow to the transverse initial line gives smooth submersions
+$\alpha,\beta$ by local ODE dependence on each finite arc.
+Their kernels are the distinct null directions. Thus the map is
+a local diffeomorphism. Two prescribed opposite curves meet at most
+once. On their common $y$-interval every zero of the difference
+of their $\tau$ graphs has strictly positive derivative
+$h_+-h_-$, which precludes a second zero. This proves injectivity,
+hence continuity and smoothness of the inverse on the image.
+At the initial slice $\alpha=\beta=y$. Along a right-going future
+ray $\beta$ strictly increases, and along a left-going future ray
+$\alpha$ strictly decreases. Indeed the signs hold at the initial
+line where $h_-<0<h_+$, and the transverse differentials never
+vanish. In particular $\alpha<\beta$ at positive times.
+
+From $(\alpha_0,\beta_0)$ take the left-going line backwards
+to its foot. This fills the segment $(\alpha,\beta_0)$,
+$\alpha_0\le\alpha\le\beta_0$. From every point of the segment
+take the right-going line backwards to its foot. This fills
+\eqref{eq:order}. The inverse image is compact because it is the
+continuous image under the inverse map of a compact triangle.
+Reflection follows from the two line fields. The fixed axis is
+exactly $\alpha+\beta=0$ by injectivity. On the connected half
+$y>0$ the sign is positive by its initial value.
+\end{proof}
+
+\input{feet-figure}
+
+\subsection{Recovery of the complete characteristic past}
+
+\begin{proposition}\label{prop:reverse}
+The embedding of Proposition~\ref{prop:forward} maps
+$\mathcal N^+$ onto $\mathcal M^+$. More precisely
+\[
+ \mathcal N_0=J^+_{\mathcal M}(O),\qquad
+ \mathcal N_-\setminus\mathcal C
+      =\mathcal M^+\setminus J^+_{\mathcal M}(O)
+\]
+after this identification.
+\end{proposition}
+
+\begin{proof}
+Work on $y\ge0$. Away from the axis, future outgoing null curves
+are right-going, since they start on that side from the axis or
+the outward spatial side of the slice and the two line fields
+never coincide. Each outgoing ray from a point of the slice with
+$y>0$ has a full representative in $\mathcal N_-$, given by
+$s=B(v_{\rm start})$ and $v\ge v_{\rm start}$. Its radius tends
+to infinity by Proposition~\ref{prop:quadrant}. Similarly the
+ray from $O$ on $\mathcal C$ has $r=v\to\infty$. These curves
+cannot end at a point of the smooth maximal development, since
+areal radius is finite and continuous there. By uniqueness of
+integral curves they exhaust the respective future rays. Hence
+the points with $\alpha>0$ are exactly the added points before
+$\mathcal C$, and $\alpha=0$ is exactly $\mathcal C$.
+Here the areal radius used in the two spacetimes coincides by
+equivariance. The image of the added region is determined by
+the initial slice and these complete rays, without an assumption
+about uniqueness from cone data to their past.
+
+Consider now $\alpha<0$ and put $k=-\alpha$, $b_0=\beta$.
+Then $0<k\le b_0$. Lemma~\ref{lem:two-feet} puts the whole
+compact set
+\begin{equation}\label{eq:inside-wedge}
+ 0\le k'\le k,\qquad k'\le b'\le b_0
+ \qquad\big((\alpha',\beta')=(-k',b')\big)
+\end{equation}
+in the physical half of the plane. The axis is $b'=k'$ and the
+cone is $k'=0$. Define $t(k')$ to be half the proper time from
+$O$ to $(-k',k')$ along the axis. Define $v(b')$ to be the radius
+of $(0,b')$ on $\mathcal C$. Both are smooth with strictly
+positive derivatives, one-sided at the corner. For $t$ this
+follows from the timelike axis and the null coordinate chart.
+For $v$ the prescribed cone has radius itself as regular parameter
+and $d\beta$ is nonzero along its generators. The same conclusion
+at the vertex follows from regular radial coordinates, where
+a future outgoing null vector has nonzero outward component.
+Thus \eqref{eq:inside-wedge} becomes exactly
+\eqref{eq:triangle} with
+\[
+ T_1=t(k),\qquad V_1=v(b_0),\qquad
+ v_\Gamma(t(k'))=v(k').
+\]
+For an axis point the outer and upper labels initially coincide
+in the foot variables. In all cases first enlarge to
+$(k+\epsilon,b_0+2\epsilon)$ with $\epsilon>0$ small in the open
+plane chart, and apply the same construction. This puts the
+original point strictly below the top and inside the outer edge.
+
+In the coordinates $(t,v)$ on this enlarged past the metric is
+$-\Omega^2dt\,dv+r^2d\omega^2$ with $\Omega>0$ smooth up to
+the axis in the radial plane. The only zero of $r$ is the
+axis. Lemma~\ref{lem:axis-equivalence} gives the central
+regularity needed in Section~\ref{sec:regular}. The cone has
+$r_t=-b<0$ in its central normalization. On any incoming segment
+at positive radius the null constraint is
+\[
+ \partial_t(r_t/\Omega^2)=-2r(\psi_t)^2/\Omega^2\le0 .
+\]
+Thus $r_t$ stays strictly negative all the way to the regular
+axis, where the local normalization gives $r_t=-1$. On the
+compact past the positive metric factors and $-r_t$ have
+positive minima. No inequality for $r_v$ was used away from
+the axis. This is a genuine member of the class defining
+$\mathcal N_0$, with the same initial scalar including its shift.
+
+To check that the embedding covers the point itself, on the
+constructed past the emission time is preserved by the embedding
+along the center. The incoming intersection with the cone is
+preserved on every incoming ray, and so is its radius there.
+The two null labels therefore agree with those in the maximal
+development, by the monotone changes just proved. By injectivity
+in Lemma~\ref{lem:two-feet} the two points in the quotient coincide,
+and the entire orbit is present by equivariance. This gives
+surjectivity.
+
+Finally every point of $\mathcal N_0$ is reached from $O$ along
+the center and an outgoing ray. In the added region $s$ cannot
+increase along a future causal curve, so that no such curve from
+$O$ reaches its interior. This proves the two set identities.
+\end{proof}
+
+In particular every past-inextendible causal curve from the
+cone future meets $\mathcal C$ by Lemma~\ref{lem:pastcurve}.
+From $\mathcal N_-\setminus\mathcal C$ a past timelike curve
+reaches the slice away from $O$ or starts on that part of the
+slice, then continues into its open past. From that open past a
+past flow line already avoids $\mathcal C$. Thus the cone future is also the
+future domain of dependence of $\mathcal C$. We have identified
+the whole regular future in the maximal globally hyperbolic
+development. This argument does not decide extendibility across
+a singular boundary or a Cauchy horizon.
+
+\subsection{Removing the numerical bounds from the realization step}
+
+\begin{corollary}\label{cor:scale-free}
+Consider any single smooth radial $h$ on $[0,\infty)$, compactly
+supported and analytic near zero. Prescribe $\psi=A_0h$ on a
+complete outgoing cone with the regular radial constraints.
+For every $\varepsilon>0$ there is a smooth complete one-ended
+asymptotically flat and initially untrapped slice realizing this
+cone, with the same equality of futures and
+\[
+ 0\le M_{\rm ADM}-M_B(0)<\varepsilon .
+\]
+The construction works uniformly for a family on a compact
+parameter interval with common support bound, smooth joint
+dependence and a common jointly analytic neighborhood at the
+vertex.
+\end{corollary}
+
+\begin{proof}
+Past the support, $r\psi=C$ is constant and $q=-C/r$.
+The radial exponential stays finite there, $0<d\le1$ and
+$0\le m_r=dq^2\le C^2/r^2$. Thus the mass is finite. These
+bounds on $C$ and the mass are uniform on a compact family by
+smoothness on its common finite support interval. Choose a
+length unit $L_0$ so large that the support ends below radius
+$1024$ in that unit, $|C|/L_0<.035$ and $M_B(0)/L_0<.1522$.
+The new profile is $h(L_0\,\cdot)$, the scalar is unchanged at
+corresponding points and radius, time and mass are divided by
+$L_0$. Direct substitution preserves \eqref{eq:cg-bondi}. The
+only near-vertex input for Proposition~\ref{prop:collar} is a
+common analytic majorant for the wave, now the derivative of
+this rescaled profile, with a smooth scalar constant.
+
+In these units choose any larger finite matching label $V\ge1024$.
+Proposition~\ref{prop:collar} works through $V+1$, and every
+bound for the contraction in Proposition~\ref{prop:quadrant}
+improves or stays the same as $V$ increases. Keep the original
+pairs as upper bounds. Fix $V$ first so
+$28/(\sqrt3\,V^{3/2})<\frac12\sqrt{\varepsilon/L_0}$.
+Then choose the trace cutoff so short that
+$\|F_b'\|_2<\min(2^{-12},\frac12\sqrt{\varepsilon/L_0})$.
+This is possible since the derivative on the original finite
+collar is bounded. The positive graph slope on the finite
+transition interval may shrink with this choice. All arguments
+of Sections~\ref{sec:end}--\ref{sec:reverse} still apply, and
+the flux inequality in Proposition~\ref{prop:past-cuts}, with
+the actual norm in place of $2^{-12}$, gives the result on
+multiplying masses back by $L_0$.
+\end{proof}
+
+For the prescribed family $h_p$ is affine in $p$ and analytic
+near the vertex with common radius. Hence this existence argument
+alone needs no numerical edge bounds. Lemma~\ref{lem:cone-bounds}
+keeps the original units and fixed matching label, and supplies
+the quantitative input used in the critical-clock estimate.

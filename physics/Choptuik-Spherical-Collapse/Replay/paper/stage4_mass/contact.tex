@@ -1,0 +1,53 @@
+\subsection{An independent exact check of the contact sign}\label{subsec:contact}
+
+The standalone program \artifact{check_contact.py} uses only integer
+and rational arithmetic in the Python standard library. Its hypotheses
+are the joint boxes displayed above. For \(j,l\in\{0,1\}\) it samples
+the shifted polynomial
+\[
+ P_{jl}=\frac{D_j H(K_j,X_l)}{(1-z)z^{4-l}}+\frac1{1000}
+\]
+directly from the contact formulas. We give the degree argument since
+it determines exactly how many samples suffice.
+Put \(N_j=(1+c_j)(1+k_b)-D_j\). Then
+\[
+ D_j\mathcal F(K_j,Q,q)
+   =(2N_j-D_j)Q+2(1+c_j)(1+k_b)q^3-3N_j q .
+\]
+Both \(Q\) at contact and \(q\) have degree at most 10 in \(z\)
+and are affine in the scalar variables. After cancellation of
+\(z^{4-l}\), the first term of the numerator has radial degree at
+most \(4+l+30\). The second has degree at most \(6+l+5+8\)
+since \(X_l\) has degree at most 8. Each term has degree at most
+two in \(k_b\) and at most three in each scalar variable.
+Cancellation of the zero at \(z=1\) therefore gives separate
+degrees at most
+\[
+ (33+l,2,3,3,3)\qquad\text{in }(z,k_b,n_b,W,p_0).
+\]
+For each degree \(d\) use \(d+1\) consecutive integers starting at
+2 for \(z\) and 0 otherwise. These interpolation nodes can lie
+outside the physical box because the identity is polynomial.
+The original rational expression is defined at all those nodes.
+The program clears a common positive denominator after evaluation.
+
+For a box coordinate in \([a/D,b/D]\), \(D>0\), the transform on
+degree-\(d\) polynomials is
+\[
+ p\longmapsto d!\,D^d(1+s)^d\,
+ p\left(\frac{a+bs}{D(1+s)}\right).
+\]
+The matrix takes the sample vector to the power coefficients in
+\(s\). The program constructs it from the Lagrange basis and checks
+its action on every monomial \(x^r,\ 0\le r\le d\), against the
+binomial expansion of \(d!\,D^{d-r}(a+bs)^r(1+s)^{d-r}\).
+Successive transforms in all five coordinates give the tensor
+Bernstein ordinates multiplied by positive factors, since the
+affine parameter on the interval is \(s/(1+s)\) and the Bernstein
+basis becomes \(\binom{d}{k}s^k/(1+s)^d\).
+The sign test includes all endpoint coefficients. In particular
+it applies on the faces \(z=0\) and \(z=1\) by polynomial extension.
+The \(256\) boxes for each \(l\) give
+\(256(34+35)\cdot3\cdot4^3=3{,}391{,}488\) coefficients in total.
+All are strictly negative, proving the claimed strict margin on
+the union of the closed boxes.

@@ -1,0 +1,376 @@
+\section{Uniform induction up to the last five returns}\label{sec:transient}
+
+\subsection{Why the growing vector has a slope}\label{sec:slope}
+
+We first justify the regularity needed to absorb a slope term.
+This uses only transport on the smooth background and the growing
+eigenvalue. In physical variables in this subsection put
+\(n_0=A_1 w_*,\ G_0=g/A_0g(1),\ b_0=A_0G_0,\ S_0=(b_0)_X/X\).
+The linear wave equation along \(\partial_s+(X-b_0)\partial_X\)
+has diagonal \(2(b_0)_X-1\) and remaining source \(\mathcal L u\).
+Indeed with \(d_u=A_1u,\ l=4\int_0^X z n_0 d_u\,dz\),
+\(D_g=G_0(l-A_0(G_0l)(1))\), \(B_u=A_0D_g\),
+\(F_u=2A_2(2n_0G_0d_u+n_0^2D_g)\), variation gives
+\[
+ \mathcal L u=w_{*,X}B_u+X(2w_*-3n_0)F_u+
+ X(6n_0^2G_0-3S_0)d_u+2X n_0^3D_g .
+\]
+It maps \(C^0\) boundedly into \(C^1\), uniformly along the turn.
+In fact \(X(d_u)_X=u-2d_u\) and
+\(X(F_u)_X=4n_0G_0d_u+2n_0^2D_g-3F_u\);
+these products extend continuously to zero by the moment formulas.
+
+\begin{lemma}[Regularity before slope absorption]\label{lem:slope}
+The eigenvector \(V\) obtained from the anchored \(H^1\) problem
+has a \(C^1\) representative. In particular the slope norm in the
+estimate below is finite before any bound is imposed on it.
+\end{lemma}
+\begin{proof}
+The smooth optical change \(\mathcal J_0 u=J^2u(Y)\) has \(J=-Y'>0\)
+on the compact interval, so \(V\) is continuous. The linear evolution
+on continuous waves exists by integration along the fixed smooth
+characteristics and Gr\"onwall. It agrees with the given operator on
+\(H^1\) by smooth approximation, the \(H^1\) embedding into \(C^0\)
+and the bounded optical evolution. Let \(\varphi\) be the backward
+foot over \(T\). The transport of the diagonal alone, with sign,
+is \(H u=-e^T(\varphi')^2 u\circ\varphi\), since
+\(\log\varphi'=\int_0^T((b_0)_X-1)\,ds\) along the ray.
+The numerical input \(\sup\varphi'<.817\) gives
+\[
+ \|Hu\|_\infty\le e^T(.817)^2\|u\|_\infty,\qquad
+ \|(Hu)'\|_\infty\le 3.1\|u'\|_\infty+C\|u\|_\infty
+\]
+with finite \(C\) from the smooth foot. Here \(T<1.723\).
+Duhamel's integral for \(K_0=P_*-H\) transports
+\(\mathcal L u(s)\) by smooth partial feet with bounded first
+derivatives of their multipliers. Hence \(K_0:C^0\to C^1\)
+is bounded. For \(a=\max(3.1,e^T(.817)^2)<4\) the two inequalities
+bound \(\|H^j\|_{C^1\to C^1}\) by \(2a^j+Cja^{j-1}\).
+Consequently
+\[
+ V=\sum_{j\ge0}\mu^{-j-1}H^j K_0V
+\]
+converges in \(C^1\). Equality first holds in \(C^0\) by iterating
+\(\mu V=HV+K_0V\), since \(\mu>100.15\). This proves the claim
+without invoking a stronger-space invariant graph.
+\end{proof}
+
+For the quantitative bound differentiate the transport. The slope
+diagonal is \(3(b_0)_X-2\le2.8\). For a unit wave variation,
+\(|d_u|\le1/2,\ |D_g|\le 3.84G_0,\ |B_u|\le3.84\)
+by the oscillation of \(l\). Also
+\(|F_u|\le 2(1.65)(3.84)/3+5.19(3.84)\).
+For explicit verification put \(N=3.84,\ G=1.65,\ S=5.19,\ W=13\).
+After removing the diagonal, the slope forcing is bounded by
+\[
+\begin{aligned}
+ &4(N^2G+S)+18000N+(10N^2W+16N^3+4N^5)GN\\
+ &\quad+\tfrac12[(20NW+48N^2+20N^4)G+12S]+6N^2G+3S\\
+ &\quad+(3\cdot445+7W+12N)(2GN/3+SN)<150000 .
+\end{aligned}
+\]
+Indeed the derivative of \(2(b_0)_X u\) contributes \(2(b_0)_{XX}u\),
+where \((b_0)_{XX}=2n_0^2G_0-2S_0\).
+Expanding \((\mathcal L u)_X\) by the preceding two moment identities
+gives the remaining terms, grouped by \(B_u,D_g,d_u,u,F_u\).
+The homogeneous factor over a full turn is at most
+\(e^T(.817)^3<3.1\), and over a subinterval at most
+\(e^{2.8(1.723)}<130\).
+
+Take \(m_*=100.15346556405219474910905\) and
+\(|\mu-m_*|<5.5\cdot10^{-14}\). From the trial and profile bounds
+\[
+\begin{gathered}
+ \|\mathcal J_0W_1-v_*\|_{H^1}<1.85\cdot10^{-17},\qquad
+ \|\mathcal J_0^{-1}\|_{H^1\to w}<105,\qquad
+ \|((P_*-m_*)W_1)'\|_\infty<2.35\cdot10^{-13},\\
+ \normw{W_1}<3.0824,\quad \|W_1'\|_\infty<29.4,\quad
+ \normw{Q_2}<.192,\qquad\|Q_2'\|_\infty<6 .
+\end{gathered}
+\]
+Here the \(H^1\) norm is anchored at zero. A ray variation of size
+\(q\) gives a physical wave variation at fixed \(S,X\) of size
+at most \((23+39+134+168)q\), by \eqref{eq:row} and the RT bounds
+on \(2X(1-X)|w_{*,X}|,|w_{*,s}|\). In direction \(V-W_1\)
+take \(q=38\cdot105\cdot1.85\cdot10^{-17}\), giving
+\(\|u\|_\infty<3.3\cdot10^{-11}\). Subtract the trial response
+from \(P_*V=\mu V\). Lemma~\ref{lem:slope} permits absorption, giving
+\[
+ \|(V-W_1)'\|_\infty\le
+ \frac{2.35\cdot10^{-13}+30(5.5\cdot10^{-14})+
+  130(1.723)(150000)(3.3\cdot10^{-11})}{100.15-3.1}
+ <.000012 .
+\]
+In particular \(\|V'\|_\infty<30\) as used in Section~\ref{sec:terminal}.
+
+\subsection{A uniform estimate for the decaying part}
+
+The exact initial direction is
+\(Z_{\rm in}=W_1+(\kappa_b-\kappa_a)a-\kappa_b c_b\),
+with \(|\kappa_b-\kappa_a|<.015,\ |\kappa_b|<.014\).
+The gauge identities for this same signed map are
+\(P_*a=a,\ P_*c_b=r_g c_b,\ 2.87<r_g=\rho^{-1}<2.88\).
+Here is a direct check of the clock in those identities.
+Time translation on the anti-periodic solution gives the first.
+Let \(r(s)\) denote the radius of a neighboring incoming generator
+relative to the old edge. Then \(r'=r-b_0(s,r)\). The new variables
+are
+\[
+ \widehat s=s+\log(r(0)/r(s)),\qquad
+ \widehat X=X/r(s),\qquad
+ \widehat w(\widehat s,\widehat X)=r(s)w_*(s,r(s)\widehat X).
+\]
+This is the same Bondi solution in units of the new radius, with
+\(d\widehat s/ds=b_0(s,r)/r>0\). It suffices to vary \(r(0)\)
+from below. At the original ray \(r\equiv1\), the derivative of
+\(r(T)\) in \(r(0)\) is \(1/\varphi'(1)=\rho^{-1}\), since the
+optical foot is \(Y\circ(\rho\,\mathrm{id})\circ Y^{-1}\) with
+\(Y(0)=1\). At fixed \(\widehat s=T\) the old duration therefore
+has derivative \(\rho^{-1}-1\). Differentiating the initial and
+reflected final waves gives
+\[
+ P_*(f+Xf')=\rho^{-1}(f+Xf')+(\rho^{-1}-1)a .
+\]
+This proves the second identity. The left eigenfunctional kills
+both gauges by distinctness of their eigenvalues from \(\mu\).
+Hence \(\eta=\Lambda\mathcal J_0W_1,\ |\eta-1|<1.12\cdot10^{-15}\).
+Use the optical inner projection \(\Pi\), and
+\(G_p=I-v_*\Lambda-\Pi\), the projection onto the two gauges.
+We need the following power bounds \emph{including \(j=0\)}:
+\[
+ \|\mathscr A^j\Pi\|\le136000000(.9)^j,\quad
+ \|I-v_*\Lambda\|<3800,\quad\|\mathscr A\|<2010.
+\]
+They can also be read at \(j=0\) from the inner resolvent integral
+and the complementary power bound of Stage 2. On the gauge plane
+\[
+ \mathscr A^jG_p=
+ \frac{(r_g I-\mathscr A)+r_g^j(\mathscr A-I)}{r_g-1}G_p .
+\]
+Set
+\[
+ z_j=\mathcal J_0^{-1}\mu^{-j}\mathscr A^j
+        (\mathcal J_0 Z_{\rm in}/\eta-v_*).
+\]
+Then \(P_*(V+z_j)=\mu(V+z_{j+1})\) and
+\(t_0(V+z_0)=pZ_{\rm in}\), both exactly.
+Apply the power bounds to \(\mathcal J_0 W_1-v_*\), observing
+\(\Pi(I-v_*\Lambda)=\Pi\). The trial contribution before division
+by \(\eta\) is at most \(105(1.85\cdot10^{-17})D_p(.0288)^j\), with
+\[
+ D_p=136000000+(4020+3.88)(3800+136000000)/1.87 .
+\]
+Add \((.015\cdot132+.014\cdot77)(.0288)^j\) from the two gauges,
+using the profile bounds for \(a,c_b\). This yields
+\(\normw{z_j}\le4(.0288)^j\).
+
+Let \(D_j\) be the ray variation from \(z_j\) in the log variables.
+Thus \(\|D_j\|\le152(.0288)^j\) and its physical variation is
+at most \(10^5(.0288)^j\). The formula for \(z_0\) gives
+\(\|z_0'\|_\infty<10^7\) using \(|w_{*,sX}|<10^5\).
+By the slope equation
+\[
+ \mu\|z_{j+1}'\|_\infty\le3.1\|z_j'\|_\infty+
+    130(1.723)(150000)10^5(.0288)^j.
+\]
+Induction gives \(\|z_j'\|_\infty\le10^{14}(.04)^j\).
+
+\paragraph{Two derivative bounds used below.}
+The constrained source \(\mathcal B\) of \eqref{eq:reg-evolution}
+has second derivative norm \(<10^{16}\) in the base neighborhood,
+and \(\|\partial_\tau D_j\|\le10^{18}(.04)^j\).
+Here are details for recovering these bounds. Propagate triples
+\((c_0,c_1,c_2)\) bounding the value, first derivative and half
+the second derivative by truncated positive convolution. For
+\(L,C,R\) use relative triple \((1,1,1/2)\) and for \(R^{-k}\)
+use \((1,k,k(k+2)/2)\), by the chain rule. For \(M/L^2\) use
+\((30,.21^{-2},0)(1,2,2)\). In the integral formulas for
+\(N,\log g,J=d/R\) the weights
+\(RL/R(y)^2,\ 2RL,\ 2R^2L/R(y)^3\) have masses
+\(1/2,R(y)^2,2/3\). Use the relative triples for all their
+factors and \(R(y)\le1.01\). For the exponential use
+\(7(1,c_1,c_2+c_1^2/2)\). The axis bounds follow by continuity.
+The enclosed variations of \(d_y,F_y\) use the identities
+\[
+\begin{aligned}
+ d_y&=2L(gN^2-J),\\
+ F_y&=L(M/L^2-2N)(6gN^2-3J)
+     +NL(2gN^2+4R^2gN^4-6(gN^2-J)).
+\end{aligned}
+\]
+For \(\zeta=\delta\log L\) integrate
+\((D+1)\zeta_y=-\delta(Cd_y)\), then
+\[
+ (D+2)\delta M_y=\delta(CL^2 F_y)+
+ 2(\log L)_y\,\delta(CL^2F)+2CL^2F\zeta_y .
+\]
+The base satisfies \(|(\log L)_y|<1200\) by differentiating
+the integral of \(-(b_0)_X\) in \(S\) along affine backward feet,
+using \(|(b_0)_{XX}|\le2(N^2G+S)\) with the physical caps above,
+\(X_y<8,\ S<1.845\). Drop damping, bound elapsed label time by one,
+and insert the resulting spatial bounds into the original transport.
+The rational products are evaluated in \artifact{check_bounds.py}
+in the supplement directory.
+
+\subsection{All early returns in one induction}\label{sec:early}
+
+Write \(U=U_{\operatorname{sgn}p}\).
+Since \(\mu>1\) and \(\eta>0\), \(n\) is finite for every nonzero
+parameter. The upper endpoints for \(\mu,\eta,|p|\) give
+\(|t_{43}|<U\) for each sign. Thus \(n\ge44\), with
+\(U/\mu\le |t_{n-1}|<U\). This definition uses no information
+about the nonlinear evolution. Existence to the specified index
+will follow by induction.
+
+Set
+\[
+ b_j=|t_j|^{-2}\normw{\widehat W_j-f-t_j(V+z_j)-t_j^2Q_2}.
+\]
+Exactly \(b_0=\normw{Q_2}<.192\).
+For \(j\le n-21\), \(|t_j|\le U/100.15^{20}<4\cdot10^{-44}\).
+Assume \(b_j\le3\cdot10^{26}\) and \(j<n-21\). With \(t=t_j\)
+both the actual and pure inputs lie within \(8|t|\) of \(f\) in
+weight units. Both paths therefore exist through the base comparison
+and remain within \(456|t|\) of RT. Their difference \(d_u\) satisfies
+the equation with the averaged Jacobian \(\overline J\) along their
+segment. For \(d_u-tD_j\) the extra source is precisely
+\(t(\overline J-D\mathcal B(B))D_j\), bounded by
+\(10^{16}\cdot456\cdot152(.0288)^j t^2\). The initial discrepancy
+has zero log component and momentum bounded by \(b_j t^2 q_w\).
+Proposition~\ref{prop:strip} bounds the difference after subtraction
+by
+\[
+ t^2\big[b_j A_h+198\cdot10^{16}\cdot456\cdot152(.0288)^j\big]
+\]
+componentwise. The first term uses the local input column.
+
+Since \(|S_{\rm true}-S_{\rm RT}|\le456|t|\), the speed floor
+3.30 on the base bracket places the true crossing at
+\(\tau_*+\lambda t,\ |\lambda|<140\). In log variables let
+\(A_V\) be the true first variation from \(V\). At that time
+\[
+ u_{\rm true}=B_*+t(A_{V,*}+D_{j,*}+\lambda B_{\tau,*})+t^2H_a .
+\]
+For the pure path, \eqref{eq:small} and the change of density to a
+logarithm cost at most \(300t^2\) beyond the linear term, since
+\(L>.20,\ |A_L|<2,\ |H_L|,|H_M|<20\) in the raw expansion and
+\(20/.20+9/(2\cdot.19^2)+5\cdot10^{-8}<300\).
+The terminal bounds on \(B_\tau,B_{\tau\tau},\partial_\tau A_V\)
+are \((5,24),(60,250),(100,100)\), respectively.
+Consequently \(|u_{\rm true}-B_*|\le(1200,4000)|t|\) and
+\[
+\begin{gathered}
+ |H_a|\le b_j A_h+C_1+C_2(.04)^j,\qquad
+ C_1=300+140\cdot100+250\cdot140^2/2,\\
+ C_2=198\cdot10^{16}\cdot456\cdot152+140\cdot10^{18}.
+\end{gathered}
+\]
+Only the known variations and RT have been shifted by Taylor's theorem.
+
+Use Section~\ref{sec:terminal} with the target
+\(f+\mu t(V+z_{j+1})+\mu^2t^2Q_2\). Both first-order cancellations
+apply. Along the straight segment in state and time with speeds
+\(z=1200,\ m=4000\) in the two state components, the first and
+second derivatives of \(\log E\) cost \(z,z^2\) by mean and
+variance. The corresponding bounds for \(X\) are \(z,6z^2\)
+by the quotient rule. For \(w\) the factor \(E/L^2\) has relative
+bounds \(3z,10z^2\). Thus the second derivative of the functional
+with target \(f\) costs at most
+\[
+ H=150z^2+138zm+18000z^2+445(6z^2)+170z^2 .
+\]
+The explicit time term is affine. For the other target terms use
+the slope bounds and \(|Q_2|<1\). The weighted row estimate at
+the base for the homogeneous column, with the true denominator,
+now gives
+\[
+\begin{aligned}
+ \mu^2 b_{j+1}\le{}&1500 b_j+
+ 41\big[700(C_1+C_2(.04)^j)+H/2\\
+ &\hspace{30mm}+\mu z(30+10^{14}(.04)^j)+\mu^2\big].
+\end{aligned}
+\]
+In particular, with \(d=.15,\ c=.04\),
+\[
+ b_{j+1}\le d b_j+2\cdot10^9+10^{26}c^j,\qquad
+ b_j\le .192d^j+2\cdot10^9\frac{1-d^j}{1-d}
+        +10^{26}\frac{d^j-c^j}{d-c}.
+\]
+The right side stays below \(3\cdot10^{26}\), closing the bootstrap
+(for \(j\ge1\) use \(d^j\le d\)).
+At \(J=n-21\ge23\) this gives \(b_J<2.455\cdot10^9\). Crucially
+\(|t_J|\ge U/\mu^{21}\) at this \emph{relative} index. Therefore
+\begin{equation}\label{eq:seed}
+ E_J\le b_J+\frac{\normw{z_J}}{|t_J|}
+ <2.455\cdot10^9+4(.0288)^{23}\frac{100.16^{21}}{.0003322}
+ <4.83\cdot10^{10}.
+\end{equation}
+Dividing the initial linear discrepancy by an arbitrarily small
+\(|p|\) at a fixed index would not give this conclusion.
+
+\subsection{Sixteen returns by a geometric bound}\label{sec:sixteen}
+
+Put \(m=100.15,\ a=1412/m^2\), and define for \(0\le k\le16\)
+\[
+\begin{gathered}
+ c_*=\frac{53+m^2\,10^{-20}}{m^2-1412},\qquad
+ e_k=c_*+4.83\cdot10^{10}a^k,\qquad r_k=U m^{k-20},\\
+ h_k=r_k\big[3.0824+1.95\cdot10^{-15}+r_k(.192+e_k)\big].
+\end{gathered}
+\]
+The term \(10^{-20}\) allows one upward rounding per step, even
+though the proof can use exact rationals throughout. By first exit
+\(|t_{J+k}|\le r_k\). Both \(r_k\) and \(r_ke_k\) increase because
+\(ma>1\). Consequently the following endpoint checks suffice.
+\[
+\begin{aligned}
+ &r_{15}<3.63\cdot10^{-14},\qquad
+ (38e_{15}+5\cdot10^{-8})r_{15}<2\cdot10^{-14},\\
+ &e_{16}<.00730,\qquad h_{16}/r_{16}<3.083,\\
+ &h_{16}<1.018\cdot10^{-11}\quad(+),\qquad
+ h_{16}<1.12\cdot10^{-11}\quad(-).
+\end{aligned}
+\]
+Indeed if \(E_{J+k}\le e_k\), the actual launch discrepancy is at
+most \(|t_{J+k}|h_k/r_k\), also bounding the pure input.
+For \(k<16\) all hypotheses of \eqref{eq:step} hold and the result
+is at most \(e_{k+1}\). Starting at \eqref{eq:seed} proves the
+estimate at \(n-5\). The improvement over the published .00734
+uses the exact geometric sum and the exit lower bound. There is no
+new one-turn numerical enclosure.
+
+\subsection{The continuous edge history}\label{sec:edge}
+
+For \(4\le i\le10\) every return used up to \((n-i)T\) starts at an
+index at most \(n-i-1\). Its input error is bounded by
+\(1.12\cdot10^{-11}/100^{i-4}\), since \(h_k/r_k\) increases,
+\(m>100\), and \(8\cdot4\cdot10^{-44}\) suffices earlier.
+Multiply by 34.75 to get \(\delta\).
+Then \(\delta<.21(.516-.513141)\), so the base comparison reaches
+every requested true clock on the return. At fixed \(\tau,y\)
+\(|\Delta S|\le\delta\). Compare first at the same label time,
+then in physical coordinates. Along the log segment use
+\(|\partial_\theta X|\le2X(1-X)\delta\) with the RT spatial
+derivative and then shift the RT clock by at most \(\delta\).
+Along RT, \(d\log L/dS=-(b_0)_X\ge-1.6\) on characteristics and
+\(E=e^{\tau-S}\). The bound on \(EM/L^2\) at equal radius and
+clock is consequently
+\[
+ d_w=\delta\big[e^{.516+2.2(1.723+\delta)+3\delta}+134+168\big]
+             +13(e^{3\delta}-1).
+\]
+Here \(d_w\) bounds the \emph{difference} of the waves.
+At the edge this gives \(d_w,d_w/2\) for \(Q,q\) because
+\(q(1)=A_1w(1)\). For the lapse,
+\(\operatorname{osc}\Delta\log g\le(3.84+d_w/4)d_w\) follows by
+integrating \(2X\Delta(n_0^2)\) and using
+\(|\Delta n_0|\le d_w/2\). Since the ratio of the two edge
+averages of \(g\) lies between the extreme pointwise ratios,
+the change of \(\log(g/b)\) costs just this oscillation. Thus
+\[
+ |\Delta k|\le1.65\big[\exp((3.84+d_w/4)d_w)-1\big].
+\]
+These increasing convex bounds vanish at zero, so it suffices to
+check \(i=4\) and scale down. The maxima are below
+\(1.616\cdot10^{-7}\) and \(1.024\cdot10^{-6}\), respectively.
+Reinstating the scalar sign at a seam preserves the bounds.

@@ -1,0 +1,494 @@
+\section{Stage 1. The analytic echo and the choice of clock}\label{sec:rt}
+
+Use the reference pairs of Reiterer and Trubowitz \cite{RT}. Write
+$\nu$ for their scale parameter, reserving $\mu$ for the growing multiplier.
+In RT coordinates $(\tau,\xi)$ a field with coefficients $v_{mn}$ is
+$\sum_{m,n\ge0} c_mc_n T_n(\xi)\Re(v_{mn}e^{im\tau/2})$, where
+$c_j=2-\delta_{j0}$ and $T_n$ is the Chebyshev polynomial. Use the real
+Banach norm
+\[
+ |v|_*=\sum_{m,n\ge0}c_mc_n(65/64)^m(5/4)^n
+               (|\Re v_{mn}|+|\Im v_{mn}|).
+\]
+The zeroth time row is real. Fields $1,2,3$ have even $m$, field $4$
+odd $m$, and field $1$ odd $n$. Fix $\Re v_{4,1,0}=0$, replacing
+this coordinate in the domain by $\nu$. Sum the four norms
+and the absolute scalar variation. Extension by time conjugacy and
+radial reflection gives the convolution algebra estimate by
+submultiplicativity of the weights.
+
+\begin{proposition}\label{prop:rt-local}
+Assume the residual and whole-column bounds of \artifact{rt_residual.md},
+\artifact{rt_inverse.md} and \artifact{rt_exterior.md}, and the polynomial
+identities of \artifact{rt_geometry.md}. In the closed joint ball of
+radius $R_*=2^{-277}$ about the refined pair there is a unique
+solution of the selected gauged equations. Its correction has norm
+less than $2^{-279}$. It satisfies the remaining constraints and gives
+an analytic spherical spacetime through the center and across the
+past cone. The signed half-echo has optical duration $L=2\pi$ and
+physical log-radius duration $T$. The bounds in \artifact{rt_geometry.json}
+give $|\nu-.16830707896345|<10^{-14}$ and
+$|T-1.72272620111391|<10^{-14}$.
+\end{proposition}
+
+\begin{proof}
+For reflection $P_\xi$ in $\xi$, select the even part of RT row 1 and
+rows $2,3,4$ of $\Omega^+$. Divide each numerator by $\xi$, permissible
+by parity and vanishing at zero. Write the result as
+$(J_\nu+\nu G_*)\omega+B_*(\omega,\omega)$, with transport
+$J_\nu$ and symmetric bilinear part $B_*$. At $\nu_A=722873400/2^{32}$
+put $J=J_{\nu_A}$ and $r=4/5$. The bounds used below are
+\[
+ \|B_*\|\le3,\qquad \|J^{-1}\|\le17,\qquad
+ \|J^{-1}(\dot J+G_*)\|\le
+ C_*=\frac{2(1+r)}{\nu_A(1-r)}+\frac{68r}{1-r^2}.
+\]
+For example, with $T_h v_n=v_{n+h}$ on a time row, the transport inverse
+is $(I+qT_h)^{-1}d^{-1}(I-T_h)$,
+$d_n=im/2+\nu_A(n+1)$, $q_n=(-im/2+\nu_A(n+h-1))/d_n$,
+and $h=2$ for field 1 and $1$ otherwise. Thus $|q_n|\le1$.
+The derivative estimate pairs $\dot J$ with $J^{-1}$ before taking
+norms. The inverse column sum and signed product table are in
+\artifact{rt_contraction.md}, \S1.
+
+Let $U$ be the full derivative at the coarse pair preconditioned by
+$J^{-1}$. For $V=\operatorname{diag}(X,I)$ with $X$ finite square and
+the bounded positive diagonal weight $H_*$, the test is
+$\|H_*(I-UV)H_*^{-1}\|<1$. The real column norm takes a maximum over
+input columns. The primary defect is below $.929698$, including the
+infinite complement and all output rows for the $34\,887$ low columns.
+Hence $UV$ is invertible. Injectivity of $V$ implies bijectivity of
+$X$, so $U$ is also invertible, with $\|U^{-1}\|<4956$.
+
+The full-support residual bound from signed reconstruction modulo 43
+primes is $f_*=15312135\,2^{-320}$. The field and absolute scalar
+changes from the coarse to the refined pair are bounded by
+$e_*=94\,2^{-32}$ and $b_*=43\,2^{-40}$. Expanding about the refined
+pair, moving the coarse derivative to the left and applying its
+inverse gives a fixed point map majorized at radius $t$ by
+\[
+ M(t)=4956\left(17 f_*+
+ [C_*(b_*+e_*)+102e_*]t+(C_*+51)t^2\right).
+\]
+Bilinearity bounds the Lipschitz constant by $M'(t)$.
+One has $M(R_*)<.186R_*$, $M'(R_*)<.040$ and
+$M(R_*/4)<.626R_*/4$. Contraction on the nested balls gives the claim.
+
+The remaining residuals $z=\Omega_1^-$ and $h=\Omega_{2\sharp}^-$
+satisfy a homogeneous linear system by the RT Bianchi identities.
+Its preconditioned inverse test at the corrected field has defect
+below $7/8$ at the original weights and below $13000$ after scaling
+both bases by $u=128/129$ (\artifact{audit_rt.md}, independent scalar
+check). The differentiated residuals belong to the space at scale
+$u^{1/128}$ by exponential decay. H\"older's inequality on absolute
+column sums gives defect at most
+$(7/8)^{127/128}13000^{1/128}<.944$ there. The same square-block
+argument gives $z=h=0$. This width loss applies only to the constraints.
+
+For $i=2,3,4$ put $\omega_i^-=\omega_i$, $\omega_i^+=-P_\xi\omega_i$.
+The even frame coefficient
+$A_*=\nu+\xi(\omega_1-\omega_2^--\omega_2^+)/2$ satisfies
+$2\nu\partial_\xi A_*=A_*\sum_{\sigma=\pm}(\omega_2^\sigma-\omega_3^\sigma)$.
+It is positive since $A_*(\tau,0)=\nu>0$. With
+$D^\sigma=\sigma\partial_\tau+\nu(1+\sigma\xi)\partial_\xi$, the forms
+specified by $D^\sigma\zeta=\omega_3^\sigma+\sigma\nu$ and
+$D^\sigma\phi=\omega_4^\sigma$ are closed. Their even primitives give
+\[
+ ds_4^2=e^{-2\zeta}\big[-d\tau^2+(d\xi/\nu-\xi\,d\tau)^2
+                   +(\xi/A_*)^2d\Omega^2\big].
+\]
+The warped-product identities in \artifact{rt_geometry.md} give
+$\operatorname{Ric}=2d\phi\otimes d\phi$ and $\Box\phi=0$.
+Evenness and $A_*-\nu=O(\xi^2)$ give Cartesian regularity. The ellipse
+reaches $|\xi|<41/40$ on the real axis. Over $L$ the normalized $\phi$
+changes sign and $\zeta$ increases by
+$T=L(\nu-\langle\omega_2^-(\cdot,1)\rangle)$, with mean over a period.
+\end{proof}
+
+\subsection{Physical wave and optical coordinates}
+Use $\psi=\phi/\sqrt2$, central proper time $u$, areal radius $r$ and
+the Bondi metric $-g\bar g\,du^2-2g\,du\,dr+r^2d\Omega^2$.
+An incoming generator has $R_u=-\bar g(u,R)/2$. Set $s=\log(R_0/R)$,
+$y=r/R$, $h=\partial_r(r\psi)$, $w=h_y$ and
+$A_i v(y)=\int_0^1 t^i v(ty)\,dt$. On the core $0\le y\le1$,
+\begin{gather}
+ n=\psi_y=A_1w,\quad g=\exp(2y^2A_1(n^2)),\quad
+ G=g/(A_0g)(1),\quad b=A_0G,\notag\\
+ [\partial_s+(y-b)\partial_y]w=(2b_y-1)w+\mathcal R,\qquad
+ \mathcal R=2yn^3G-3b_y n . \label{eq:local-wave}
+\end{gather}
+Indeed $(r\bar g)_r=g$, $(\log g)_r=2r\psi_r^2$ and
+$h_s=(b-y)w+yb_y n$. Differentiation gives \eqref{eq:local-wave}.
+Conversely integrate $h_s(s,0)=b(s,0)w(s,0)$ with one initial
+constant, then $h_y=w$ and $\psi=A_0h$. The remaining Einstein
+constraint obeys $(r^2E_{uu})_r=0$ with $rE_{uu}$ bounded, so vanishes.
+
+Use the maximum of the sup norms of derivatives through order $i$.
+With $S=2A_2(n^2G)$ one has $yn_y=w-2n$, $G_y=2yn^2G$,
+$b_y=yS$ and $b_{yy}=2n^2G-2S$. In $\mathcal R_y$ every $n_y$
+carries a factor $y$. Integration to zero therefore gives analytic
+maps $b:C^i\to C^{i+2}$ and $\mathcal R:C^i\to C^{i+1}$ even at
+$i=0$. The Cartesian center argument for the perturbed metric is in
+\artifact{continuum_proof.md}, \S\S1--2. In particular
+$u=t-r+r^3 k_r^{\rm av}(t)/9$, with $k_r^{\rm av}$ a smooth average
+of $\psi_r(\cdot,0)^2$ at scale $r$, cancels the quadratic mixed
+radial term. Derivatives of the averaging kernel have zero integral,
+so order $j=1,2,3$ of the average costs $o(r^{-j})$ by continuity.
+The mixed coefficient is then $o(r^2)$ with vanishing radial jets
+through order two, as required for a $C^2$ Cartesian metric.
+
+Let $t$ now denote optical time at the cone. The background change of
+variables uses $x=0$ at the generator and $x=1$ at the axis. Put
+\[
+ h_2(t,x)=\frac{\omega_2^-(t-\nu^{-1}\log(1+x),(x-1)/(1+x))}
+                    {\nu(1+x)},\quad
+ Y=(1-x)e^{-\int_0^x h_2(t,z)\,dz},\quad J=-Y_x .
+\]
+The clock $c=ds/dt=\nu-\omega_2^-(t,+1)$ uses the opposite endpoint.
+The null signs give $J,c>0$. The turn and clock enclosures in
+\artifact{phase_source.md}, \S\S1--2, give two simple opposite turns
+per $2L$ and locate the rising one strictly between $\sigma_b$ and
+$\sigma_b+2\,10^{-13}$, $\sigma_b=1244678822333071/2^{48}$.
+Write $\rho=e^{-\nu L}$, $q_0=e^T\rho^2$. Unless the binary cut is
+specified, reset $t=s=0$ at this rising turn.
+
+\section{Stage 2. The signed linear return}\label{sec:spectrum}
+
+\subsection{Free transport and the effective source}
+Take variations $v$ at fixed $(s,y)$. Besides multiplication by
+$2b_y-1$, the linearized source is
+$\mathcal L v=w_y(Db)v+2w(Db_y)v+(D\mathcal R)v$.
+The velocity term has positive sign. Along the smooth background this
+source gains one derivative. Subtracting two nonlinear equations along
+the perturbed characteristics first gives a $C^{i+1}$ error bounded
+by a constant times its initial size. Moving the velocity difference
+back to the right costs a product of that difference and the derivative
+of the error, quadratic in $C^i$. Gr\"onwall thus justifies the
+linearization with one derivative lost (\artifact{continuum_source.md},
+\S1).
+
+Use only the background labels in $\mathcal J_t v=J^2v(Y)$.
+Writing $\mathcal T=\partial_t+\nu x\partial_x$, we have
+$\mathcal T Y=c(Y-b)$ and $\mathcal T\log J=c(1-b_y)-\nu$.
+Consequently the scalar growth is $c-2\nu$, and the remaining
+source $N=c\mathcal J_t\mathcal L\mathcal J_t^{-1}$ is $L$-periodic by
+scalar reversal. After removing growth and weighting by $e^{-\lambda t}$,
+the signed map at a chosen cut is
+\[
+ u_t=(-\nu x\partial_x+N-\lambda)u,\qquad
+ A=-q_\lambda E_\lambda(L,0),\qquad q_\lambda=q_0e^{\lambda L},
+\]
+where $E_\lambda$ is the evolution in these variables. The minus sign
+occurs once. The map is independent of $\lambda$.
+
+Work on complex $H=H^1(0,1)$ with
+$\|f\|_H^2=|f(0)|^2+\|f'\|_2^2$. Dilation $D_a f=f(a\,\cdot)$ for
+$0<a\le1$ is contractive on $H$ and every $C^i$. Volterra iteration
+for this free semigroup gives compatible evolutions, since the $k$th
+iterate is bounded by $(Ct)^k/k!$. At $\lambda=0$ Duhamel's formula
+gives $A=W+\mathcal K$, $W=-q_0D_\rho$, with
+$\mathcal K:C^i\to C^{i+1}$. Hence $\mathcal K$ is compact on $C^i$
+and on $H$ by compactness of $H\hookrightarrow C^0$.
+
+\begin{proposition}\label{prop:spectrum-local}
+Assume the full-output source, trial and finite evolution estimates
+of \artifact{source_proof.md}, \artifact{dual_kernel.md} and
+\artifact{spectral_kernel.md}. At the rising turn the signed operator
+has a simple real eigenvalue $\mu$ satisfying
+\[
+ |\mu-m|<5.50\,10^{-14},\qquad m=100.15346556405219474910905 .
+\]
+The exterior of $|z|=.9$ has total algebraic dimension three, and
+the circle is in the resolvent set. These conclusions agree on $H$
+and every integer $C^i$, $i\ge0$.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the $H$-orthogonal polynomial projection through degree
+80 and $Q=I-P$. We separate the forward estimate from the contour
+argument.
+
+\emph{Growing line.}
+The forward comparison in \artifact{continuum_spectral.md}, \S6,
+uses $\lambda=.715$ and includes the short correction from $\sigma_b$
+to the actual cut. For the unit polynomial anchor $d_0$, write
+$\ell=d_0^*$, $\Pi_u=I-u\ell$ with $\ell u=1$,
+$\|u-d_0\|\le4\,10^{-6}$. The enclosure supplied for the total
+norm of $A$ and the $(P,Q)$ component norms of $\Pi_u A$, acting
+on the pair of input norms, is
+\[
+ R=(1967.33,740.90),\qquad
+ M=\begin{pmatrix}43.82&179.64\\.951&8.638\end{pmatrix}.
+\]
+Since $M$ has spectral radius below $48.15$, for $|z|\ge100$ the
+resolvent of $B_u=\Pi_u A|_{\ker\ell}$ has norm bounded by
+$\|(100I-M)^{-1}\|_F<.04217$ by summing the componentwise series.
+After applying $\ell A$ the corresponding bound is
+$\|R(100I-M)^{-1}\|_2<87.53$.
+
+Let $D=\mathcal J_0 W_1$ be the prescribed trial at the true cut,
+$W_1=2N_1+yN_1'$ for the degree-192 dyadic profile in
+\artifact{trial_source.md}. Its first variation supplies
+$\|r\|=\|(A-m)D\|<6.206\,10^{-16}$ and
+$\|D\|<1+10^{-18}$, $|c_D-1|<10^{-18}$ for $c_D=\ell D$.
+Here $r=(A-m)D$. The normalized $u_0=D/c_D$ is admissible by
+orthogonality. On $[100,101]$ set
+\[
+ w_z=(z-B_{u_0})^{-1}\Pi_{u_0}r,\qquad
+ \Phi(z)=m+(\ell r+\ell A w_z)/c_D .
+\]
+Since $\|\Pi_{u_0}\|=\|u_0\|$, the bounds give
+$|\Phi(z)-m|<5.50\,10^{-14}$. This continuous real map has a fixed
+point $\mu$, and projection onto both coordinates gives
+$Av=\mu v$ with $v=D+w_\mu$ and $\|v-D\|<2.62\,10^{-17}$.
+Using $u=v/c_D$ triangularizes $A$ with diagonal $\mu,B_u$,
+proving simplicity. The functional
+$\Lambda=(\ell+\ell A(\mu-B_u)^{-1}\Pi_u)/c_D$ satisfies
+$\Lambda v=1$, $\Lambda A=\mu\Lambda$ and $\|\Lambda\|<88.54$.
+The same matrix bound gives
+$\|A^n-\mu^n v\Lambda\|\le3800(48.15)^n$ on $H$
+(\artifact{continuum_spectral.md}, \S7). This relative estimate
+alone leaves open the count at $.9$.
+
+\emph{Trace and contour.}
+At the binary phase use $\lambda=.045$ and replace $N$ by
+$B_fP+\sigma(N-B_fP)$, $0\le\sigma\le1$, with $B_f$ the finite
+source into $PH$. Its moments extend to $C^0$ by integration by
+parts. Thus the compact remainder persists and varies continuously
+in operator norm. Put $p=Pu$, $h=Qu$ and $g=\sigma(N-B_f)p$.
+
+For the derivative part of $H$ the isometry
+$f\mapsto\sqrt{\nu x}\,f_x(x)$, $x=e^{-\nu r}$, turns free transport
+into $v(r)\mapsto e^{-\nu t/2}v(r+t)$ on $L^2(0,\infty)$.
+The exit trace at $r=0$ has time $L^2$ norm at most the initial
+norm plus the time $L^1(H)$ norm of the forcing by Minkowski.
+Hence the smooth trace $\tau_h=\sqrt\nu\,h_x(t,1)$ extends by
+completion. Projecting the transport term by parts in the normalized
+shifted Legendre derivative basis gives low forcing
+$-\sqrt\nu\, e\tau_h$, $e=(0,1,\sqrt3,\ldots,\sqrt{159})^t$,
+since all bulk moments of $h_x$ through degree 79 vanish.
+Subtracting low energy cancels the mixed trace term and yields
+\[
+ \tfrac12(\|h\|_H^2)'=-(\lambda+\nu/2)\|h\|_H^2
+ -|\tau_h|^2/2+\Re\langle h,\sigma Nh+Qg\rangle_H .
+\]
+The integrated identity passes from smooth data by the trace bound.
+
+An eigenvalue $|z|=.9$ requires endpoint factor $-z/q_\lambda$ of
+modulus greater than one since $q_\lambda<.896247$. Write unadorned
+path norms in time $L^2$.
+The finite twisted Green estimates give
+\[
+ \|g\|\le b_0(\|Pg\|+\|\sigma PNh\|)+d_0'\|\sqrt\nu\,\tau_h\|,
+ \qquad b_0<.161504,\quad d_0'<.413510 .
+\]
+Here full-output errors on bands $0$--$48$, $49$--$64$ and $65$--$80$
+multiply the corresponding observation gains. The signed causal and
+endpoint correction terms must be combined before bounding their
+squared norm by positive observation and control Grams. The direct
+same-block kernel is charged separately
+(\artifact{continuum_spectral.md}, \S3).
+
+Use $Z_*=.120,.095$ on the two native half-periods rotated to this
+cut, enclosing $\|NQ\|$ by \artifact{high_source.md}. Set
+$a=\lambda+\nu/2-\overline Z_*>.02165$ and
+$m_*(t)=\exp\int_0^t(\overline Z_*-Z_*(s))\,ds$. Its oscillation ratio
+$\kappa=\max m_*/\min m_*<1.0401$. For $v_*=m_*h$, the joint
+column bound implies
+$2Z_*\Re\langle v_*,\sigma Nv_*\rangle\le
+2Z_*^2\|v_*\|^2-\|\sigma PNv_*\|^2$ pointwise.
+Integrate weighted energy, dropping the nonnegative endpoint change,
+and complete the square to obtain
+\[
+ \frac{\|\sigma PNv_*\|^2}{2(.120)}+
+ \frac{\|m_*\sqrt\nu\,\tau_h\|^2}{2\nu}
+ \le \frac{\|m_*Qg\|^2}{4a}.
+\]
+Cauchy--Schwarz and orthogonality bound the squared feedback by
+$b_0^2+\kappa^2(.120b_0^2+\nu(d_0')^2)/(2a)<.908^2$.
+Thus $g=0$, weighted energy gives $h=0$, and finite twisted
+invertibility gives $p=0$.
+
+Since $\|W\|<.9$, the compact alternative gives contour invertibility.
+The exterior Riesz projection is compact by subtracting the free
+projection, so its rank is finite and constant. At $\sigma=0$ the
+high quotient is a compression of $W$. On $PH$, let $F$ be the
+weighted finite endpoint. For $p_*(z)=\det(zI+q_\lambda F/.9)$
+the 82-root determinant enclosure of \artifact{audit_spectrum.md},
+\S1, gives coefficient $\ell^1$ error below $9.536880$ from
+$z^{77}(z^4-115z^3+447z^2-245z-116)$. The quartic has one root in
+$(-1/3,0)$ and three above one by signs at $1,2,4,115$.
+Its modulus on the unit circle is at least half its absolute value
+at one, namely $14$. Rouch\'e gives 78 interior roots and three exterior.
+
+For the true periodic source, changing the cut interchanges two
+bounded evolution factors, which intertwine the nonzero generalized
+eigenspaces. Finally $(A-z)f=g$ gives
+$f=(z-W)^{-1}(\mathcal K f-g)$. The free Neumann series preserves
+all orders. Starting in $C^0$, induction along a chain lifts every
+member one derivative at a time. Resolvents on common contours agree
+by uniqueness, proving compatibility.
+\end{proof}
+
+\section{Stage 3. The physical retention graph}\label{sec:graph}
+
+\subsection{Two gauges and one physical normal}
+Take time zero at the rising turn, $f=w_*(0,\cdot)$,
+$a=\partial_s w_*(0,\cdot)$ and $v_b=f+yf'$. The physical signed
+fixed-duration derivative is $P_*=\mathcal J_0^{-1}A\mathcal J_0$.
+Time translation gives $P_*a=a$. For a second generator $r'=r-b(s,r)$,
+the exact change
+\[
+ \widehat s=s+\log(r(0)/r),\qquad
+ \widehat y=y/r,\qquad \widehat w=r w
+\]
+preserves \eqref{eq:local-wave} by substitution, since
+$d\widehat s/ds=b(s,r)/r$ and $\widehat b=b/b(s,r)$.
+The background backward foot $B_*=Y_0\circ(\rho\,\mathrm{id})\circ
+Y_0^{-1}$ has $B_*'(1)=\rho$, $Y_0=Y(0,\cdot)$. Varying $r(0)$
+by one unit at $1$ therefore varies $r(T)$ by $\rho^{-1}$ and the
+old duration at fixed $\widehat s=T$ by $\rho^{-1}-1$. Hence
+$P_*(v_b+a)=\rho^{-1}(v_b+a)$. Since $2.87<\rho^{-1}<2.88$,
+the two gauges and $\mu$ exhaust the exterior rank.
+
+The physical section fixes $w(0)=0$, $w'(0)=f'(0)$. The bounds
+$a(0)>37.45$, $f'(0)>160.54$ in \artifact{section_proof.md},
+\S2, make the following projection along the gauges well defined.
+\[
+ P_t g=g-a\,g(0)/a(0),\qquad
+ P_s g=P_t g-v_b(P_tg)'(0)/(2f'(0)).
+\]
+Indeed the first correction moves to the zero. The second differentiates
+$W\mapsto l W(l\,\cdot)$ for the signed wave at the zero, with
+$l=\sqrt{f'(0)/W'(0)}$. Set $Z=P_sW_1$. The functional
+$\Lambda\mathcal J_0$ annihilates both gauges by their distinct
+multipliers. Thus $\eta=\Lambda\mathcal J_0 Z=\Lambda D$ satisfies
+$|\eta-1|<2.32\,10^{-15}$.
+
+\begin{proposition}\label{prop:local-graph}
+Under the preceding hypotheses and the chart and event estimates
+of \artifact{section_proof.md} and \artifact{continuum_return.md},
+fix $0<d\le10^{-50}$. On the $C^2([0,1+d])$ section, the profiles
+whose successive signed slope-normalized returns stay sufficiently
+close to $f$ form locally a codimension-one $C^1$ graph transverse
+to $Z$. They converge to $f$ in $C^2$ at rate $O(.95^n)$.
+This is equality of germs for a small retention tube and then a
+sufficiently small initial neighborhood.
+\end{proposition}
+
+\begin{proof}
+Use moving labels $X^i=\{(U,j)\in(C^i)^2:U(0)=0\}$ at $i=1,2$.
+With $Iv(x)=\int_x^1v$, set
+\[
+ \begin{gathered}
+ J=e^U/\!\int_0^1 e^U,\quad Y=IJ,\quad j=w(s,Y),\quad n=I(JYj)/Y^2,\\
+ B=\nu J(1)e^{2I(JYn^2)},\quad c=(I(JB)/Y)(0),\quad
+ H_b=2I(JBY^2 n^2)/Y^3,\quad F=YH_b .
+ \end{gathered}
+\]
+The optical equation is
+$\mathcal T(U,j)=(F(0)-F,(2F-c)j+(2Bn^2-3H_b)Yn)$.
+Factoring $Y$ as $1-x$ times a positive average removes all axis
+denominators. Dilation and short-slab Picard iteration give analytic
+fixed-time evolution at both levels, with $Y$ gaining a derivative.
+Differentiating the normalization gives $\mathcal T Y=cY-I(JB)/Y$,
+so $ds/dt=c$ recovers the physical equation. Conversely transport
+the initial labels along physical characteristics and divide by the
+current axis label (\artifact{operator_transfer.md}, \S1).
+
+Denote the time-$L$ map with $j$ reversed by $\mathcal F$.
+Its fixed curve $z_\theta$ is the RT orbit. Modulo $\mathbb R a$ the
+split surjection
+\[
+ (\delta U,\delta j)\longmapsto
+ [(\delta j-(f'\circ Y_0)\delta Y)\circ Y_0^{-1}]
+\]
+intertwines $D\mathcal F$ with the physical quotient. For smooth
+variations the clock correction is a multiple of $a$, and density
+extends the identity. Besides phase, the kernel consists of
+infinitesimal endpoint-fixing relabellings $h=\delta Y/Y_0'$.
+An initial relabelling $\varphi$ becomes
+$\varphi(\rho x)/\varphi(\rho)$ at the return, shifting the optical
+endpoint to $-\log\varphi(\rho)/\nu$.
+Thus $u=h'-h'(0)$ is sent to $u(\rho x)$, contracting by $\rho$
+in the maximum norm of derivatives of orders $1$ through $i$.
+The triangular splitting leaves a simple neutral tangent and two
+expanding lines, with stable radius below $.9$.
+
+Write $A_\theta=D\mathcal F(z_\theta)$, $S_\theta$ for the stable
+projection, $C_\theta=I-S_\theta$, and $H_\theta$ for the nonlinear
+remainder at $z_\theta$. With stable parameter $b$ solve
+\[
+ \xi_n=A_\theta^n b+
+ \sum_{j<n} A_\theta^{n-1-j}S_\theta H_\theta(\xi_j)
+ -\sum_{j\ge n} A_\theta^{n-1-j}C_\theta H_\theta(\xi_j).
+\]
+Resolvent integration bounds stable powers by $C(.925)^n$ uniformly
+near the base phase. Inverse powers on the other lines are bounded.
+In the norm $\sup_n .95^{-n}\|\xi_n\|$ the convolution factors are
+$40$ and $20$ before fixed constants. The implicit function theorem
+applies since $DH_\theta(0)=0$. The states $z_\theta+\xi_0$ form a
+graph over phase and stable variables. For capture, pair each point
+with the graph point having the same central and stable coordinates.
+In an equivalent norm these coordinates have linear norm at most one,
+while the expanding coordinates grow by at least $\rho^{-1}>2$.
+Small derivative variation preserves the expanding difference cone.
+A nonzero difference therefore reaches size $\varepsilon$ with bounded
+overshoot while the graph orbit stays within $\varepsilon/10$ of
+$z_0$. Nearby curve points have phase $O(\varepsilon)$ by compact
+separation and expanding projection $O(\varepsilon^2)$ by tangency.
+Thus crossing leaves a fixed tube of the entire curve. Compatibility
+of projections and uniqueness over common base points identify the
+two graph germs (\artifact{continuum_proof.md}, \S4).
+
+Write $w=f+h+pZ$ with $\Lambda\mathcal J_0 h=0$ on the core.
+Launch $(U_0,rw(rY_0))$ with variable radius $r$. This is $C^1$
+from $C^2$ into $X^1$ and continuous into $X^2$. The $r,p$ derivatives
+project to $[v_b],[Z]$, independent on the expanding plane by
+$\eta\ne0$. Membership in the weak graph therefore solves for
+$r(h),p(h)$. Applying $\Lambda\mathcal J_0$ to the linearized launch
+condition gives $\eta Dp(0)=0$. Compatibility gives strong convergence.
+This avoids iterating a derivative-losing physical event map.
+
+For the fixed collar take $\Delta=2d/(3J_0(0))$. The bounds in
+\artifact{section_proof.md}, \S4, give
+$Y_0(-\Delta)<1+.7d$ and $Y_0(-\Delta/\rho)>1+1.8d$.
+On $[-\Delta e^{\nu t},1]$ variations vanishing on the core have
+diagonal transport plus a smooth Volterra integral over $[x,0]$.
+In $\sup_{x\le0}e^{kx}|\partial_x^i v|$ the integral costs $O(1/k)$
+by integration from zero, since all core jets vanish. The diagonal
+return costs at most $\rho^i\max(1,q_0)+O(1/k)$. Fix $k$ large
+before shrinking the tube. Contraction by a factor below $.95$,
+forced by the decaying core error, gives the same rate on the collar.
+Simple turns persist, and the output margin permits slope conversion.
+Since $Y$ is controlled in $C^3$ with $J$ bounded below, inversion
+and composition preserve the $C^2$ error by estimating argument shifts
+on the smooth base.
+
+Conversely, for returns within $\delta$ of $f$, the backward feet
+$B_n$ between slope charts differ from $B_*$ by $O(\delta)$ in
+$C^3$ (\artifact{section_proof.md}, \S6). As $B_*'(1)=\rho<1$,
+$r_n=B_n(r_{n+1})$ is a contraction on sequences in a small closed
+interval about one. This selects a common generator. The induced feet
+$p_n(x)=Y_0^{-1}(B_n(r_{n+1}Y_0(x))/r_n)$ equal
+$\rho x+O(\delta)$ in $C^3$. Normalized log label derivatives obey
+$u_{n+1}=u_n\circ p_n+\log(p_n'/p_n'(0))$.
+Composition contracts in the positive-order derivative norm by
+$\rho+O(\delta)$, so labels stay $O(\delta)$ close to identity in
+$C^3$ and optical increments are $L+O(\delta)$. Thus the signed
+fixed-time samples stay near the whole curve despite phase drift.
+Capture and uniqueness of the launch parameters prove the converse.
+\end{proof}
+
+For one core return, \artifact{continuum_return.md}, \S4, propagates
+the $C^1$ input radius $10^{-10}$ through $T+10^{-4}$. The wave error
+stays below $.001751$ against the exit limit $.002$.
+The error in $n(s,0)$ is below $.000876$, preserving its positive
+interior sign. On both turn windows the derivative error is below
+$.480$ against a slope magnitude above $15.592$. Monotonicity gives
+the first opposite crossing within $.000876/15.112<5.80\,10^{-5}$
+of $T$. The graph neighborhood remains existential.
+The qualitative growing-line estimate is
+independent of capture. The explicit window also needs the inner
+forced estimate of \artifact{audit_spectrum.md}, \S2.
+

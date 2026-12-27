@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\hypersetup{bookmarksdepth=2,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Stage 4. Continuum transfer and uniform nonlinear induction},
+  pdfsubject={Proof supplement to A spherical threshold for scalar collapse and the final Bondi mass}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}Spherical scalar collapse}
+\fancyhead[R]{\sffamily\small\color{sea}Stage 4 \quad / \quad Proof supplement}
+\fancyfoot[L]{\sffamily\footnotesize\color{deep}17 December 2026 \quad $\cdot$ \quad Conditional on the stated enclosures}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifact}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\normw}[1]{\left\|#1\right\|_w}
+\providecommand{\mathscr}{\mathcal}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\noindent{\sffamily\bfseries\color{sea} PROOF SUPPLEMENT \quad / \quad 17 DECEMBER 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries\color{deep}Continuum transfer and uniform nonlinear\\[3pt] induction in Stage 4\par}
+\vspace{6pt}
+\noindent\emph{Companion to A spherical threshold for scalar collapse and the final Bondi mass}\par
+\medskip\hrule\medskip
+\noindent
+Two limiting operations require justification. The polynomial tests
+are finite, but the phase, time and radius vary continuously.
+Also the family can spend arbitrarily many half echoes near the
+critical solution. We give a continuous comparison principle and a
+uniform induction for the prescribed family. Exact cancellation at
+orders zero and one, together with a decaying linear correction,
+makes the induction possible. A geometric estimate reduces the last
+sixteen small returns to endpoint inequalities.
+
+\section{Statement and logical inputs}\label{sec:statement}
+
+Take the smooth family of the companion paper, in units of the
+initial radius \(R_0\) of its chosen incoming null ray. Write
+\(\psi=\phi/\sqrt2,\ h=(r\psi)_r\). On \(0\le r\le1\) its initial
+wave is \(h_r=f+pZ_{\rm in}\). Here \(f\) is the rising
+Reiterer--Trubowitz (RT) wave and \(Z_{\rm in}\) is the physical
+section projection of the trial wave \(W_1\). The exterior fixes
+the additive scalar constant. Only the core wave enters the
+comparison. At edge radius \(R_b\) put \(s=\log(R_0/R_b)\) and
+\(X=r/R_b\) in common units. Let
+\(\widehat W_j=(-1)^j h_X|_{s=jT}\), where \(T\) is the RT half-period.
+These are cuts at a prescribed radius of the \emph{same ray}.
+There is no search for another turn of the perturbed central field.
+
+Use the signed fixed-duration derivative \(P_*=\mathcal J_0^{-1}
+\mathscr A\mathcal J_0\), its growing multiplier \(\mu\),
+\(V=\mathcal J_0^{-1}v_*\), \(\Lambda v_*=1\), and
+\(\eta=\Lambda\mathcal J_0Z_{\rm in}\). Define
+\[
+ \epsilon=.0000151,\quad U_+=22\epsilon,\quad U_-=24\epsilon,\quad
+ t_j=\eta p\mu^j,\qquad n=\min\{j\ge0:|t_j|\ge U_{\operatorname{sgn}p}\}.
+\]
+Write \(q_w\) for the linear interpolant of the 129 ordinates in
+\artifact{weight.json}, in units of \(10^{-4}\) at \(j/128\).
+Thus \(1/41<q_w<.53\), \({\rm Lip}(q_w)<68\), and
+\(\normw u=\sup_X|u(X)|/q_w(X)\). Use the quadratic profile \(Q_2\)
+fixed in \artifact{window/profiles.json}, and set
+\[
+ E_j=|t_j|^{-2}\normw{\widehat W_j-f-t_jV-t_j^2 Q_2}.
+\]
+The subscript distinguishes this discrepancy from the ray integral \(E\).
+
+\begin{theorem}[Uniform entry into the signed comparisons]\label{thm:entry}
+Assume the analytic and numerical inputs below. For every
+\(p\in[-3.39,3.11]\cdot10^{-90}\setminus\{0\}\) the smooth core
+reaches the cut \(s=nT\). One has \(n\ge44\) and
+\[
+ E_{n-21}<4.83\cdot10^{10},\qquad E_{n-5}<.00730.
+\]
+For \(4\le i\le10\), through \(s=(n-i)T\) the absolute errors in
+\(Q=rh_r,\ q=r\psi_r,\ k=g/b-1\) at the edge relative to RT at
+equal clock, with scalar signs restored, are componentwise below
+\[
+ 100^{4-i}\big(1.7\cdot10^{-7},\,8.5\cdot10^{-8},\,1.1\cdot10^{-6}\big).
+\]
+At \(n\) the reflected wave lies within each applicable closed
+group's launch tolerance. The required fractions are below .727067
+on the positive side and .733103 on the negative side.
+For each covered subsequent path the transport enclosures hold for
+the actual solution up to its certified end. The additional joint
+edge test is asserted only on the negative branch after its launch.
+\end{theorem}
+
+\paragraph{Analytic inputs.}
+We use the exact smooth RT background, its half-period and optical
+identities, the growing eigenpair and the two gauge projections with
+the spectral bounds specified in Section~\ref{sec:transient}.
+We use the identification of the signed fixed-radius linearization.
+Lemma~\ref{lem:slope} derives the needed spatial regularity of the
+growing vector from its anchored Sobolev eigenvector. The section
+projection is used only to define the
+initial direction and its overlap. No nonlinear invariant graph,
+rate of approach to such a graph, or smooth dependence of the
+exit index on the parameter is assumed.
+
+\paragraph{Numerical inputs.}
+Paths in typewriter font are relative to
+\artifact{review/escape-independent} unless otherwise specified.
+The references are the 17 December 2026 illustrated review packet,
+in particular \artifact{paper/four_stage_review/positive.tex}
+at the repository root. We assume the stated outward bounds for
+nodal defects, field ranges, phase and face masses, successful
+strip inequalities, derivative and profile enclosures and terminal
+composition estimates, for the same witnessed data. Sections
+\ref{sec:phase}--\ref{sec:handoff} specify how they are used.
+Section~\ref{sec:evidence} lists the checks supplied here.
+Neither the weight nor the launch tolerances have to solve an
+optimization problem. They are explicit test data whose inequalities
+must hold. This supplement proves implications from the enclosures.
+It does not certify the arithmetic implementation, the formation of
+a trapped sphere, the exterior mass limits, dispersion or the
+identification of a maximal Cauchy development.
+
+\input{regularity}
+\input{interpolation}
+\input{comparison}
+\input{terminal}
+\input{induction}
+\input{handoff}
+\input{evidence}
+\end{document}

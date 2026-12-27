@@ -1,0 +1,349 @@
+\section{The regular flow behind the comparisons}\label{sec:regularity}
+
+We give the existence and continuation argument needed when a
+comparison has bounded the solution on every prefix of its interval
+of existence.  We use smooth data from the actual family.  No
+smoothing of a continuous wave by the evolution is assumed.
+
+\subsection{A characteristic initial value problem}
+
+In units of the starting radius let \(U=2t\) be central proper time,
+\(v\) the incoming label equal to initial radius, and
+\[
+ a=e^{-\tau},\qquad v=1-a(1-y),\qquad
+ D=\partial_\tau+(y-1)\partial_y,\qquad
+ A_i f(y)=\int_0^1 s^i f(sy)\,ds .
+\]
+Thus \(Dv=0\) and \(0\le y\le1\).  For \(u=(\ell,M)\) put
+\[
+\begin{gathered}
+ L=e^\ell,\quad C=L(0),\quad K=A_0L,\quad R=yK,\quad W=M/L,\\
+ N=A_1(KW)/K^2,\quad g=\exp(2y^2 A_1(KLN^2)),\quad
+ b=A_0(Lg)/K .
+\end{gathered}
+\]
+The argument zero means the current axis.  Define
+\[
+ d=2y A_2(K^2 LgN^2)/K^2,\qquad F=2RgN^3-3dN .
+\]
+Here \(d\) is a radial derivative in the scaled chart.  The equations
+for the wave with launch profile \(w_{\rm in}\) are
+\begin{equation}\label{eq:reg-evolution}
+ (D\ell,DM+M)=\mathcal B(u)=(-Cd,CL^2 F),\qquad
+ u(0)=(0,w_{\rm in}) .
+\end{equation}
+
+\begin{proposition}\label{prop:reg-flow}
+For each integer \(k\ge0\) the characteristic integral equations for
+\eqref{eq:reg-evolution} have a unique local solution continuous in
+time with values in \(C^k([0,1])^2\) for \(C^k\) data.  Dependence
+on the data is locally Lipschitz on any compact existence interval
+in that norm.  A bound for \(\|u\|_0\) up to a finite time suffices
+for continuation in the initial regularity class through that time.
+Smooth data give joint smoothness up to both spatial edges.
+\end{proposition}
+
+\begin{proof}
+Take the maximum of the suprema of component derivatives through
+order \(k\) as \(\|\cdot\|_k\).  On \(\|u\|_k\le B\), both \(L\)
+and \(K\) lie in \([e^{-B},e^B]\).  Products, traces, reciprocals
+with these lower bounds, exponentials on bounded ranges and
+\(\partial_y^j A_i f=A_{i+j}\partial_y^j f\) give bounds for
+\(\mathcal B\) and its Fr\'echet derivatives on this ball.  In
+particular no division by the distance to the axis occurs.
+
+For \(s\ge0\) let
+\[
+ T_s u=(\ell,e^{-s}M)\circ\big[y\mapsto 1-(1-y)e^{-s}\big].
+\]
+The foot stays in \([0,1]\).  The axis is an exit for forward
+characteristics and the outer edge is characteristic.  Neither
+requires incoming data.  The operators \(T_s\) form a strongly
+continuous contraction semigroup, by uniform continuity of each
+derivative and the factor \(e^{-js}\) at order \(j\).  At any
+starting time \(\tau_0\) solve
+\[
+ u(\tau_0+s)=T_s u(\tau_0)+
+ \int_0^s T_{s-\theta}\mathcal B(u(\tau_0+\theta))\,d\theta .
+\]
+For \(\|u(\tau_0)\|_k\le B-1\) the map on continuous paths in the
+closed radius \(B\) ball is a contraction into itself if the step
+length times each of the bounds on \(\mathcal B,\mathcal B'\) is
+less than one.  Gr\"onwall bounds differences by the initial
+difference times the exponential of the Lipschitz bound times
+elapsed time.  A finite subdivision with a fixed buffer around a
+given bounded path proves persistence on its whole compact interval.
+The same contraction, differentiated in the data (the linearized
+integral operator has norm below one), gives smooth dependence
+for smoothly parametrized launches.
+
+Solutions for different \(k\) coincide by uniqueness at \(k=0\).
+Suppose \(\|u\|_{j-1}\le B_0\), \(j\ge1\).  In every differentiated
+product or composition, a derivative of order \(j\) occurs at most
+once in a term.  Moments of that derivative have norm at most its
+supremum, and \(C\) is constant in \(y\).  Consequently
+\[
+ \|\mathcal B(u)\|_j\le c_j(B_0)(1+\|u\|_j),\qquad
+ \|u(s)\|_j\le\|u(0)\|_j+
+ c_j(B_0)\int_0^s (1+\|u(\theta)\|_j)\,d\theta .
+\]
+Gr\"onwall and induction bound every available order on bounded
+time intervals under the stated sup bound.  Restarting sufficiently
+near a proposed finite endpoint with the resulting common step
+length crosses it.  This works separately at each order by
+uniqueness.  Differentiation along characteristics gives the
+differential equations for \(C^1\) data.  Their right sides after
+solving for \(\partial_\tau u\) lose at most one spatial derivative,
+so iteration supplies all mixed derivatives for smooth data.
+\end{proof}
+
+\subsection{Recovery of the spacetime}
+
+Let \(h=(r\psi)_r\), where \(\psi\) is the scalar in the normalization
+\(\operatorname{Ric}=4\,d\psi\otimes d\psi\).
+Starting from the specified \(h(0,0)\), define
+\[
+ r=aR,\quad t_\tau=aC,\quad h_y=W,\quad
+ h_\tau(\tau,0)=W(\tau,0),\qquad
+ \psi(t,r)=\int_0^1 h(t,sr)\,ds .
+\]
+Here \(R_y=L\), hence \(r_v=L>0\).  These formulas are smooth in
+\((t,r)\) up to the axis for smooth data.  Direct integration gives
+\[
+ (R^2 N)_y=RW,\quad h-\psi=RN,\quad a\psi_r=N,\quad
+ a h_r=M/L^2,\quad g_y=2RLN^2g,\quad (Rb)_y=Lg .
+\]
+Integrating \((R(g-b))_y=2R^2LN^2g\) gives \(g-b=Rd\) and
+\(b_y=Ld\).  Thus \(1\le b\le g\), \(d\ge0\), and \(L\le1\)
+by \eqref{eq:reg-evolution}.  Using
+\(\partial_y D=(D+1)\partial_y\) gives
+\[
+ (Dr)_y=-aCLd,\qquad
+ (Dh)_y=C(LF+dW)=(CdRN)_y .
+\]
+For the last equality use \(d_y=2L(gN^2-d/R)\) away from the
+axis.  At \(y=0\), \(Dr=-aC\) and \(Dh=0\).  Integration yields
+\(Dr=-aCb\) and \(Dh=Cd(h-\psi)\).  In particular
+\begin{equation}\label{eq:reg-bondi}
+ (\partial_t-b\partial_r)h=b_r(h-\psi),\qquad
+ (\log g)_r=2r\psi_r^2,\qquad (rb)_r=g,\qquad g(t,0)=1 .
+\end{equation}
+Writing \(E=K(1)\), the edge radius is \(aE\).  The radius clock
+\(S=-\log(aE)\) has \(S_\tau=Cb(1)/E>0\), and at fixed time
+\(X=R/E,\ X_y=L/E,\ w=h_X=EM/L^2\).
+
+Conversely, in a smooth regular Bondi solution let \(r_t|_v=-b\).
+Then \((r_v)_t|_v=-b_r r_v\), and the axis label \(v_0(t)\)
+satisfies \(v_0'=1/r_v(t,v_0)\).  Thus \(a=1-v_0\) gives the
+clock above while the edge has positive radius.  Writing
+\(A_i^r\) for moments in physical radius, put
+\(n=\psi_r=A_1^r h_r\).
+Differentiating \eqref{eq:reg-bondi} yields
+\[
+ b_r=2r A_2^r(gn^2),\qquad
+ (\partial_t-b\partial_r)h_r=(2h_r-3n)b_r+2rgn^3 .
+\]
+It follows that \(L=r_v,\ M=aL^2 h_r\) solve
+\eqref{eq:reg-evolution}.  Hence uniqueness in these coordinates
+includes the scalar itself once its initial constant is fixed.
+
+\paragraph{The remaining field equations.}
+For the metric
+\(ds^2=-gb\,dU^2-2g\,dU\,dr+r^2d\omega^2\), the scalar equation
+\(\Box\psi=0\) reduces to \(2h_U=2b\psi_r+r(b\psi_r)_r\),
+which follows from \eqref{eq:reg-bondi}.  To check the tensor
+equations put \(l=\psi_U,\ \alpha=(\log g)_U,\)
+\(\beta=(b_r+2rbn^2)/2\), and
+\(\mathcal E=\operatorname{Ric}-4\,d\psi\otimes d\psi\).
+The radial Christoffel symbols are
+\[
+\begin{gathered}
+ \Gamma^r_{rr}=2rn^2,\quad \Gamma^r_{Ur}=\beta,\quad
+ \Gamma^r_{UU}=(b_U-b\alpha)/2+b\beta,\\
+ \Gamma^U_{UU}=\alpha-\beta,\quad
+ \Gamma^U_{Ur}=\Gamma^U_{rr}=0 .
+\end{gathered}
+\]
+The sphere contributes \(2\Gamma^r_{ij}/r\) to the two-dimensional
+Ricci tensor in the base directions.  The angular coefficient is
+\(1-(rb)_r/g=0\), and \(\mathcal E_{rr}=0\).
+Using \(\alpha_r=4rn l_r\) and the wave equation gives
+\[
+ \mathcal E_{Ur}=\beta_r-\alpha_r+2\beta/r-4ln=0 .
+\]
+Since the base Ricci tensor is proportional to the base metric,
+\(r\mathcal E_{UU}=b_U-b\alpha-4rl(l-bn)\).  Consequently
+\[
+ (r^2\mathcal E_{UU})_r
+ =4rl\{2(bn-l)+r(bn)_r-2rl_r\}=0 .
+\]
+Bounded first derivatives at the axis make the integration constant
+zero.  This proves the equations for \(r>0\), with
+\(1-2m/r=b/g>0\) for the Hawking mass \(m\).
+
+\subsection{Smoothness at a regular axis}
+
+\begin{lemma}\label{lem:reg-axis}
+At an interior regular axis event, smooth one-sided Bondi solutions
+of \eqref{eq:reg-bondi} in the central normalization correspond
+locally to smooth four-dimensional spherical solutions with a regular
+center.
+\end{lemma}
+\begin{proof}
+Near an interior axis event solve
+\(U_r|_{\mathcal T}=-1/b,\ U(\mathcal T,0)=\mathcal T\).
+The ODE has smooth coefficients and \(U_{\mathcal T}>0\).
+Set \(P=\tfrac12\log(g/b)\), \(D_0=\log(bU_{\mathcal T})\).
+The base metric becomes
+\(e^{2P}(-e^{2D_0}d\mathcal T^2+dr^2)\).
+With radial derivatives now at fixed \(\mathcal T\), the angular
+equation, the sum of the \(rr\) and \(e^{-2D_0}\)-weighted
+\(\mathcal T\mathcal T\) equations, and the scalar equation give
+\[
+\begin{aligned}
+ r(D_0)_r&=e^{2P}-1,\\
+ 2rP_r+r(D_0)_r&=2r^2(\psi_r^2+e^{-2D_0}\psi_{\mathcal T}^2),\\
+ (r^2 e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_{\mathcal T})_{\mathcal T}.
+\end{aligned}
+\]
+Here \(P,D_0\) vanish on the axis.  Suppose all odd Taylor
+coefficients below odd order \(j\) vanish identically along the
+axis.  The wave equation at order \(j\) gives \(j(j+1)\psi_j=0\),
+since the time side uses only orders through \(j-2\) and a metric
+coefficient of order \(j\) cannot contribute on the left.
+The first two equations give \(j(D_0)_j=2P_j\) and
+\((j+1)P_j=0\).  This proves smooth even reflection to every
+order, including time derivatives.  Each even smooth profile is
+smooth in \(r^2\) up to zero, since \(\partial_r/(2r)\) preserves
+smooth even profiles by Taylor's integral formula.  The spatial
+metric in Cartesian coordinates is
+\(\delta_{ij}+x_i x_j(e^{2P}-1)/r^2\), also smooth by that formula.
+The tensor equations therefore extend to the axis.  At the original
+vertex a two-sided neighborhood uses the initial collar constructed
+in the spacelike realization argument of the paper.
+
+Conversely, near a smooth regular spherical axis take Fermi
+coordinates \((s,x)\) based on proper time and a parallel
+orthonormal frame on the axis.  Rotations act linearly by
+equivariance of the exponential map and parallel transport.
+Along \(x=(\rho,0,0)\), an angular generator has length
+\(\rho\sqrt{g_{22}(s,\rho,0,0)}\) for \(\rho\ge0\), where \(g_{22}\)
+is the Cartesian metric component.  This is the areal radius and
+has unit derivative at zero.  In the resulting smooth half-plane
+\((s,r)\) the outgoing null slope \(ds/dr\) is the smooth root
+equal to one at the axis.  Integrating from emission time \(U\)
+gives a smooth chart with \(s_U>0\).  Its metric has vanishing
+\(rr\) component and \(g=b=1\) at zero.  Thus a smooth regular
+spacetime supplies the one-sided Bondi regularity used in local
+uniqueness.
+\end{proof}
+
+\subsection{Continuation on compact past regions}
+
+\begin{lemma}\label{lem:reg-truncation}
+On a finite physical time interval for a launch of radius \(V>0\),
+a positive lower bound on the incoming edge radius \(r_b\) and a
+bound on \(|h_r|\) throughout the enclosed region suffice for
+smooth continuation.  Solutions on nested incoming truncations
+agree wherever both exist inside the smaller truncation.
+\end{lemma}
+
+\begin{proof}
+In physical units \(n=A_1^r h_r\), and
+\(g=\exp(2r^2 A_1^r(n^2))\).  Since \(r\le V\), these formulas
+and the one for \(b_r\) bound \(g,b,b_r\).  The label derivative
+with respect to initial physical radius is
+\(L=\exp(-\int b_r\,dt)\) along a ray.  It has positive lower
+bound and is at most one.  In launch units
+\(r_b=VaE,\ M=VaL^2 h_r\), so \(a\ge r_b/V\) and both elapsed
+label time and \(\|u\|_0\) are bounded.  Proposition~\ref{prop:reg-flow}
+applies, and \(dt/d\tau=VaC\) stays positive.  To compare nested
+truncations restrict the larger solution to the inner ray, then
+use the converse reconstruction in the smaller units and uniqueness.
+All radial integrals use only the prefix up to their argument.
+\end{proof}
+
+In physical initial labels \(v\) the base metric is
+\(-4g r_v\,dt\,dv\).  Both null coordinates are nondecreasing
+to the future, so the characteristic past up to the launch lies in
+the truncation through the event's label.  A compact regular piece
+with positive edge radius has a small outer collar if the launch
+extends smoothly.  Indeed, increasing \(V\) slightly changes the
+unit input \(V h_r(0,Vy)\) continuously in each finite norm.
+First continue a little in label time, then use continuous dependence
+and strict positivity of \(dt/d\tau\) to cover the old physical
+time interval.  Uniqueness identifies the restriction.  This also
+applies at a restart.  Use \(X\) as new label, match the scalar
+constant as well as \(h_X\), and undo any scalar reflection on
+returning to physical units.  The relabelling has positive derivative.
+The constraints and transport determine successive time jets from
+the common radial data, so the patches agree smoothly.  This
+argument needs only finitely many restarts for each fixed nonzero
+parameter, or on each pre-accumulation critical prefix.  No uniform
+bound for high derivatives as the parameter tends to zero is used.
+
+For example, the positive core comparison bounds \(|h_r|\) down
+to seam radius \(.1-.057>0\) in its restart unit.  Its seam time
+\(z\) satisfies \(dz/dt=b(t,.1-z)\ge1\), so the lemma applies up
+to the specified seam cut.  The annular evolution and its constraints
+require the separate double-null argument of the paper.  This
+Bondi continuation criterion gives no extension through a marginal
+sphere.
+
+For clarity, the following regularity argument applies \emph{given}
+the regular annular solution and strict bounds in that separate
+argument.  In the paper's annular notation set
+\[
+\begin{gathered}
+ Y=(S,J,V,q)=(r^2,rr_v,r\psi_v,q),\qquad e=\exp(q)/4,\\
+ I=(\mathcal H,\mathcal Z,B)=(-rr_z,r\psi_z,q_z),
+\end{gathered}
+\]
+where the base metric is \(-e^q dz\,dv\).  The system is
+\[
+\begin{aligned}
+ I_v&=(e,\mathcal H V/S,2(e-\mathcal H J/S-2\mathcal Z V)/S),\\
+ Y_z&=(-2\mathcal H,-e,-\mathcal Z J/S,B).
+\end{aligned}
+\]
+The seam values of \(I\) come from the smooth core.  The first
+line gives successive radial integrals in the displayed order.
+On a bounded tube with positive lower bound for \(S\), their
+derivatives of order \(j\ge1\) in \(v\) involve only derivatives
+of \(Y\) through order \(j-1\).  Thus the second line gives linear
+bounds at the highest order, as in Proposition~\ref{prop:reg-flow}.
+Picard iteration in each finite norm and Gr\"onwall propagate
+smoothness, including \(z\) derivatives by the equations.  At
+the seam the two traces of \(Y\) solve the same ODE with the same
+\(I\) and initial data.  Inductively the two traces of
+\(\partial_v^jY\) solve the same linear equation with the same
+lower jets and initial values, since the core satisfies the same
+null equations near the seam.  Thus all jets match, including
+those of \(\psi\) by integration of \(V/r\) from its core value.
+An outer collar on a compact such tube follows by mapping the
+slightly enlarged radial interval affinely to the original one.
+Its length enters the radial integrals as a smooth factor, and
+the launch extends by the preceding collar argument.  Continuous
+dependence on a compact time interval inside the strict bounds
+then applies.  This uses no inverse of \(J\).
+
+For the negative weak cut, assume the paper's interior bounds to
+that cut and exterior first-contact estimates on each existing
+truncation.  The interior edge has a positive minimum radius
+\(R_w\), and outside it \(|rh_r|,|h-\psi|\le .35\).
+Thus \(|h_r|\le .35/R_w\) there and integrating
+\((\log g)_r=2(h-\psi)^2/r\) yields
+\(b\le c(1+r)^{.245}\) with \(c\) independent of the outer
+truncation.  The same reasoning works on any fixed earlier
+critical prefix.  On a finite time interval of length \(T_0\)
+the outer ray therefore stays above
+\(V-T_0c(1+V)^{.245}\), which exceeds any prescribed compact
+radius for sufficiently large \(V\).  The lemma then reaches the
+cut and nested uniqueness exhausts it.  After the weak cut the
+same argument uses the paper's barrier
+\(|h_r|\le4/(\delta+t-t_w+r)\), \(|h-\psi|^2\le8/65\)
+with \(\delta>0\), giving exponent \(16/65<1\) by integrating
+from radius one.  These deductions explain the use of estimates
+on finite past regions.  They do not presuppose an evolution on
+the whole infinite cone or identify it with a maximal Cauchy
+development.

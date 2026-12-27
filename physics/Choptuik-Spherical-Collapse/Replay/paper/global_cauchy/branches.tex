@@ -1,0 +1,479 @@
+\section{Realization of the three outcomes}\label{sec:branches}
+
+We now verify that the portions of spacetime used in the comparisons
+belong to the union of regular compact pasts. We work with \(R_0=1\)
+until restoring the scale in the mass bounds. Use \(U=2t\),
+\(v=r|_{\mathcal C}\) and write
+\[
+ h=(r\psi)_r,\quad w=h_r,\quad Q=rw,\quad q=h-\psi,\qquad
+ d=1-2m/r,\quad k=d^{-1}-1
+\]
+where \(r\) is a regular outgoing coordinate. The ray with initial
+label \(1\) has radius \(R(t)\), with \(R'=-b(t,R)\) in this chart.
+Use \(s=-\log R\) in this section, distinct from the earlier-region
+coordinate. A subscript \(b\) means restriction to that ray.
+
+\subsection{A compact past through successive comparisons}
+
+For a nonzero parameter in the stated window take the entry theorem
+of \cite[Theorem 1.1]{transfer} with its analytical and numerical
+hypotheses. In its notation, \(n\) is the first \(j\) with
+\(|\eta p|\mu^j\ge U_\pm\), where \(U_+=.0003322\) and
+\(U_-=.0003624\). Thus \(44\le n<\infty\). The transfer to
+\(s=nT\) and to the appropriate terminal face uses a finite number
+of steps for this member. Neither the number of steps nor the
+higher derivative bounds need be uniform as \(p\to0\).
+The cuts at \(jT\) are prescribed values of
+the radius clock on one ray. No nonlinear graph radius is used.
+
+\begin{lemma}[Successive cuts]\label{lem:branch-cuts}
+The transferred cores, including the terminal face at either sign,
+are smooth compact pasts down to the original cone. The same is
+true of the exact echo core through each finite value of \(s\) at
+\(p=0\).
+\end{lemma}
+\begin{proof}
+For a regular restart of radius \(B>0\) at time \(t_c\), denote
+the new incoming label by \(\xi=r(t_c,v)/B\). On the old chart
+\[
+ \partial_v r(t,v)=\exp\left(-\int_0^t b_r(t',r(t',v))\,dt'\right)>0
+\]
+as long as the ray is present in the Bondi region. Hence
+\(v\mapsto\xi\) is a smooth diffeomorphism from
+\([v_\Gamma(t_c),1]\) onto \([0,1]\). On one transfer step of
+label duration \(\tau\), write \(\xi=1-e^{-\tau}(1-y)\).
+The reconstruction of \cite[\S2]{transfer} gives, with its
+density \(L\), momentum \(M\), and \(E=\int_0^1 L\,dy\),
+\[
+ \begin{gathered}
+ r=B e^{-\tau}\int_0^y L(\tau,y')\,dy',\qquad
+ r_\xi=B L,\qquad t_\tau=B e^{-\tau}L(\tau,0),\\
+ R=B e^{-\tau}E,\qquad B e^{-\tau}h_r=M/L^2
+ \end{gathered}
+\]
+after restoring the scalar sign. The density is positive and
+at most one. At finite \(\tau\), a positive density floor and
+a bound for \(|M/L^2|\) bound \(|w|\), keep \(R>0\) and give
+a regular time change. Equivalently they bound both variables
+\((\log L,M)\) of the fixed-interval flow. These bounds on the
+actual solution follow on every existence prefix by the strict
+comparison and its restart inequalities. In particular the late
+bounds are \(L>1/61,\ |M/L^2|<979\) on the positive paths and
+\(L>1/20,\ |M/L^2|<83\) on the negative paths. The earlier steps
+use their own bounds in \cite[\S\S4--7]{transfer}.
+The continuation argument there propagates every spatial order
+of the smooth launch. The evolution equations give mixed derivatives.
+The actual data, including their scalar constant, pass to the next
+step. The approximating polynomials are used only in estimates.
+
+In the original variables the region of this step up to \(t_e\)
+is exactly
+\[
+ t_c\le t\le t_e,\qquad
+ v_\Gamma(t)\le v\le1,\qquad
+ \xi(v_\Gamma(t))=1-e^{-\tau(t)}.
+\]
+It appends to the preceding triangle along its entire top face.
+Equality of time jets follows by the equations in the same physical
+coordinates, starting with the radial data and
+\(h_t(t,0)=w(t,0)\). At any intermediate outer label above the
+final axis label one restricts both regions to that outer label.
+This proves the assertion by induction.
+For the echo the section wave at \(p=0\) equals the RT wave on the
+core. Uniqueness gives its exact evolution there, with the additive
+constant fixed at launch. On every bounded \(s\)-interval the
+rescaling is smooth, \(R\) has a positive lower bound and
+\(dt/ds=R/b_b>0\). This gives the same triangles directly.
+\end{proof}
+
+\subsection{Exhaustion and a common smooth null boundary}
+
+Here is the exterior input used on the three branches. The initial
+taper gives the divided bound in \cite[\S3]{mass}, with
+\(\xi=\log(r/R)\) and \(W=Q_b\),
+\[
+ \left|\frac{Q-e^{-5\xi/2}W}{1-e^{-5\xi/2}}\right|<.0077
+ \quad(t=0,\ \xi>0).
+\]
+We use \(0\le k_b\le .536,\ |q_b|\le .340\) and the simultaneous
+bounds of \cite[\S3]{mass} on each incident closed interval of
+\(1000 k_b\). In increasing order the right endpoints are
+\(470,490,500,510,520,525,530,536\), starting at zero. The lower
+bounds on \(1000|q_b|\) are \(0,124,150,165,180,197,208,221\),
+and the upper bounds on \(1000|W|\) are
+\(202,178,169,162,155,144,137,128\), respectively.
+The comparison through \(s=(n-4)T\) uses the errors
+\((1.7\cdot10^{-7},8.5\cdot10^{-8},1.1\cdot10^{-6})\)
+in \((W,q_b,k_b)\) against the RT trace at equal \(s\), together
+with the padded face bounds of \cite[\S3]{mass}.
+For \(p=0\) those errors are zero on every finite prefix and the
+RT bounds repeat with simultaneous scalar reversal. The same
+early face test gives \(.26958<k_b<.50332\) in both applications.
+For negative \(p\) we require the joint tests all the way to the
+weak cut, including the predecessors and signed launch, as specified
+in \cite[\S3]{dispersion}. The first five rows suffice whenever
+\(k_b<.520\).
+
+On each of these intervals truncate the initial cone at a finite
+label \(V>1\). Until the first failure of smooth existence, the
+smaller core agrees with Lemma~\ref{lem:branch-cuts} by uniqueness.
+The first-contact proof of \cite[\S3]{mass}, including its
+one-sided divided limit at the edge, gives
+\(|q|,|Q|\le.35\) outside the ray. Fix the ending time \(t_e\) with
+\(R(t_e)>0\). Then \(|w|\le .35/R(t_e)\) outside and
+\[
+ b\le g\le C(1+r)^{.245},\qquad
+ r(t,V)\ge V-Ct_e(1+V)^{.245}.
+\]
+Indeed integrate \((\log g)_r=2q^2/r\) from the core, then
+\(r_t|_v=-b\) using \(r\le V\). The constant is independent
+of \(V\). On each fixed truncation the core controls \(b_r\)
+inside, and outside \(0\le b_r=(g-b)/r\le C_V/R(t_e)\).
+Thus the exponential formula for \(r_v\) keeps a positive
+lower bound to the proposed first loss of the chart. For large
+\(V\) the edge stays away from zero. The wave-norm continuation
+lemma of \cite[\S2]{dispersion}, or the local cap and outer
+rectangle construction of Section~\ref{sec:regular}, gives
+the entire triangle. Its top radius
+tends to infinity with \(V\). Nested uniqueness gives all
+intermediate cones, and every finite point lies inside a larger
+such past, with local continuation at the top. In particular no
+point of a complete cut is obtained only as a limit at an infinite
+incoming label.
+
+\begin{lemma}[Compact intervals of escaping cuts]\label{lem:branch-infinity}
+Suppose the assembled triangles cover complete, untrapped Bondi
+cones for \(0\le t\le t_e\), with finite initial mass \(M_0\)
+and compactly supported initial \(h\). Then each cut reaches the
+same smooth conformal end. The physical outgoing affine length
+is infinite, \(dU_B=g_\infty\,dU\) is the affine Bondi clock
+in the unit-sphere conformal gauge and the Bondi mass is
+\(\lim_{r\to\infty}m(t,r)\).
+\end{lemma}
+\begin{proof}
+The two mass signs imply \(0\le m\le M_0\) on each triangle,
+since each point has a finite incoming past. Choose an anchor
+\(r_*>4M_0\) beyond the original support. On \(r\ge r_*\)
+we have \(d\ge1/2\), and \(m_r=dq^2\) gives
+\(\int_{r_*}^\infty q^2\,dr\le2M_0\). Thus
+\(1\le b\le g\le g(t,r_*)\exp(4M_0/r_*)\), uniformly bounded
+on this time interval. The finite anchor is smooth by the
+assembled patches and compactness.
+
+To obtain the zeroth order estimates at infinity put
+\(z=1/r,\ F=r\psi,\ H=r^2h\). The equations are
+\[
+ F_z=-H,\qquad
+ (\partial_t+bz^2\partial_z)H=(-2bz+2mgz^2)H-2mgzF .
+\]
+Truncate at an incoming ray from large radius \(V\). Its cut in
+the \(z\) coordinate tends uniformly to zero as \(V\to\infty\)
+by the bounded speed. The radial integral from \(1/r_*\) gives
+\(\|F(t)\|_\infty\le C+r_*^{-1}\|H(t)\|_\infty\) on this strip.
+Every backward characteristic of the second equation stays in
+the strip to time zero, where \(H=0\). Hence
+\(\|H(t)\|_\infty\le C'\int_0^t(1+\|H(u)\|_\infty)\,du\).
+Gr\"onwall bounds both fields independently of \(V\).
+This verifies all the hypotheses of the smooth collar lemma
+in \cite[\S6]{dispersion}. In its derivative induction the
+radial equations gain one derivative on \(H\), and the remaining
+transport is linear at the highest order.
+
+The limiting metric after multiplication by \(z^2\) has mixed
+term \(2g_\infty\,dU\,dz\) and round angular part. The null
+acceleration of \(\partial_U\) there is
+\((\partial_U\log g_\infty)\partial_U\). Also
+\(g/g_\infty=1+O(z^2)\) by the radial equation and
+\(b/g_\infty=1-2m(t,\infty)z+O(z^2)\).
+These give the stated clock and mass. Along a physical outgoing
+ray the affine length is proportional to \(\int g\,dr\), which
+diverges. On the added side Proposition~\ref{prop:past-cuts}
+uses \(z_-=1/v\) and \(P=r/v\). The change to \(z=z_-/P\)
+is smooth with derivative one at zero since \(P=1\) there.
+Rescale that conformal metric by \(P^{-2}\). Match the outgoing
+time on a neighborhood of \(\mathcal C\) by the smooth clock
+at the finite anchor of the earlier construction. These two
+changes put both metrics in the same \(U,z\) chart and gauge.
+All jets agree for \(z>0\), hence also at zero by their continuous
+extensions. In particular these are intervals of one end.
+\end{proof}
+
+\subsection{Below threshold}
+
+For \(-3.39\cdot10^{-90}\le p<0\) use the 112 closed paths
+of \cite[\S3]{dispersion} with their stated enclosures.
+At their terminal time \(t_w\) the bounds needed here are
+\[
+ R_w=R(t_w)>.01055762e^{-nT},\qquad
+ \sup_{0\le r\le R_w}|Q(t_w,r)|<.1087528 .
+\]
+The independent sweeps in \cite{negative} can also be used with
+their own early induction inputs. They give
+\[
+ R_w/e^{-nT}\ge.010593538386,\qquad
+ \sup_{\rm core}|Q(t_w,r)|\le.108687509388 .
+\]
+They supply \(k_b\le.518262422546\) and the simultaneous tests
+for the first five rows throughout.
+Use a single comparison with its own launch budget and phase
+cover. The exhaustion argument gives the complete weak cone with
+\(\sup|Q|\le.35<1/\sqrt8\).
+
+On this cut the map \(v\mapsto r(t_w,v)\) starts at zero, has
+positive derivative and tends to infinity by exhaustion. Restarting
+at any finite radius on it therefore uses a finite original
+label. The strict barrier and speed bound of \cite[\S4]{dispersion}
+give \(|w|\le4/(\delta+t-t_w+r)\) for some \(\delta>0\)
+and bounded incoming speeds on all subsequent finite truncations.
+For any finite time and target radius, start a larger truncation
+on the weak cut so its outer ray stays strictly above the target
+to that time. The same wave-norm continuation lemma gives its
+full past to the weak cut.
+Append the older triangle truncated at the corresponding original
+label. Thus the solution is smooth at every finite point for all
+\(t\ge0\). It exhausts the cone region since at each fixed time the
+original labels extend to infinity and agree on overlaps.
+
+The hypotheses of \cite[Theorem 1.1]{dispersion} now hold, including
+compact support of \(h\) on \(\mathcal C\). Its decay and geodesic
+estimates give \(M_B=O((1+t-t_w)^{-3})\) after the weak cut and
+future causal geodesic completeness in the cone region. A future
+causal geodesic in the added region either reaches this region or
+is complete by the earlier-region estimate. Any causal geodesic starting
+to the past of the slice crosses it if continued maximally to the
+future. We give the argument for a possible null geodesic as well.
+A regular endpoint permits continuation by the temporal-coordinate
+velocity estimate of Proposition~\ref{prop:past-cuts}. If a ray
+without endpoint stayed in the open past of the slice, parametrize
+it by auxiliary arc length \(u\ge0\) for the complete invariant
+metric in Lemma~\ref{lem:radial-plane}. Its length is infinite by
+completeness of this auxiliary metric. Let \(X\) be the bounded
+future timelike field of that lemma. Move each point backwards
+along its flow by time \(\delta(u)\), with
+\(\delta'=-K(u)\delta\), \(K\ge1\) smooth and
+\(0<\delta(0)<1\). The new tangent is the transported tangent
+\(W\) plus \(K\delta X\). On each compact parameter interval the
+smooth flow for displacements in \([-1,0]\) gives
+\(g_4(W,W)\le C\delta\) and \(g_4(W,X)\le-c<0\) for sufficiently
+small displacements. Equivalently one may choose a positive
+decreasing smooth minorant of the admissible displacement sizes,
+using a locally finite cover, and take \(K\) above the absolute
+logarithmic derivative of that minorant and above \(C/c+1\)
+on each interval. Starting below the minorant makes the displaced
+curve timelike everywhere. It stays to the past of the slice
+and cannot have a future endpoint since its auxiliary displacement
+tends to zero. Extending it to the past by a flow line contradicts
+the Cauchy property.
+Every event of the slice future signals infinity along an outgoing
+ray. Events farther in the past can first follow a timelike curve
+to the slice. This proves the negative assertion in the maximal
+development.
+
+\subsection{At threshold}
+
+Set \(p=0\). For any \(s_e<\infty\) the echo core has radius
+at least \(e^{-s_e}\) through that clock value. The exterior
+comparison and exhaustion therefore apply with constants allowed
+to depend on \(s_e\). Lemma~\ref{lem:branch-infinity} gives a smooth
+end for each such interval. With
+\[
+ t(s)=\int_0^s \frac{e^{-u}}{b_b(u)}\,du,\qquad
+ t_*=\lim_{s\to\infty}t(s),\qquad U_*=2t_*,
+\]
+where \(b_b(u)\) is evaluated at radius clock \(u\), we have
+\(0<t_*<\infty\) and \(U_*-U\le2R\).
+The regular scalar has \(\psi_U=\psi_r\) at zero in the Bondi
+chart since the derivative at fixed diagonal time vanishes there.
+Consequently
+\[
+ \mathrm{Scal}\big|_{r=0}=-4\psi_r^2,\qquad
+ -R^2\mathrm{Scal}\big|_{r=0}=4(R\psi_r)^2 .
+\]
+The function \(R\psi_r\) at the axis is the rescaled central wave
+divided by two. Its sign reverses every \(T\), and its derivative
+in \(s\) at zero is nonzero by the rising turn. Thus at a fixed
+small positive phase repeated each half-period the absolute
+curvature diverges. More quantitatively, using the central window
+enclosure in \cite[\S6]{paper}, the right side exceeds
+\(4(1.40438)^2>7.88\) throughout
+\([jT+.08,(j+1)T-.08]\) for each \(j\ge0\).
+Only the nonzero derivative is needed for unbounded curvature.
+
+For \(r\ge R\) we have \(|q|\le .35\). The radial equation
+\(rk_r=(1+k)(2q^2-k)\) thus gives \(0\le k\le .51\)
+from the edge bound. On \(r\ge1\) this implies
+\(\int_1^\infty q^2\,dr\le1.51M_0\), where
+\(M_0=M_B(0)<.1522\). Integrating \((\log g)_r=2q^2/r\)
+first to \(1\), then to infinity, gives
+\[
+ 1\le \frac{g_\infty}{b_b}
+ \le 1.51 e^{3.02 M_0} R^{-.245}.
+\]
+Since \(dU_B/dR=-2g_\infty/b_b\), this proves existence of the
+finite future clock limit and
+\[
+ 2R\le U_{B,*}-U_B\le 4 e^{3.02 M_0}R^{.755}<6.34 R^{.755}.
+\]
+For the last numerical inequality one can sum the exponential
+through degree six at \(x=3.02(.1522)\) and add
+\(x^7/[7!(1-x/8)]\).
+
+Every regular event beyond the added region has a past reaching
+the axis in the same development. A triangle with emission time
+at or beyond \(t_*\) would contain a smooth axial segment through
+\(t_*\), contradicting the curvature sequence. Equivalently the
+single Cauchy axis cannot have a later proper-time point without
+such an intermediate point. Thus the earlier cuts just constructed
+exhaust the future emitted cones in the maximal globally hyperbolic
+development. No smoothness at the limiting cut, visibility of its
+vertex or extension through it follows.
+
+\subsection{Above threshold}
+
+\paragraph{The finite trapped event.}
+For \(0<p\le3.11\cdot10^{-90}\) use the signed terminal bounds
+on all 288 positive paths and the closed-leaf inclusions of
+\cite[\S2]{mass}. In particular the log density and momentum
+errors on the specified terminal interpolants are below \(.000277\)
+and \(.000262\), respectively. The restart at \(t_c\) on this face
+has physical radius \(B=R(t_c)>0\). The new incoming coordinate
+\(\xi=r(t_c,v)/B\) is fixed for the whole next calculation.
+Use \(\widetilde r=r/B\) and
+\[
+ z=.1-\widetilde r(t,.1),\qquad
+ dz/dt=b(t,B(.1-z))/B>0 ,
+\]
+where the second argument of \(\widetilde r\) is the incoming
+label \(\xi\), and that of \(b\) is physical radius.
+This clock is supplied by the regular central solution. Its
+incoming edge \(\xi=.1\) stays at radius at least \(.043 B\)
+through \(z=.057\) and the strict central inclusion bounds
+\(B|w|\). Compact continuation and the common data supply a smooth
+seam with an inner regular axis.
+
+In the annulus \(.1\le\xi\le1\), write its metric in restart units
+as \(-e^\ell dz\,d\xi+\widetilde r^2d\omega^2\). For the original
+994-leaf calculation the required inputs through the stopping time
+\(z_T\le13737/256000<.057\) include all the slope and seam
+inclusions, with
+\[
+ \begin{gathered}
+ S=\widetilde r^2>.002121,\quad
+ \mathcal H=-\widetilde r\widetilde r_z>.04633,\quad
+ |\ell|<7.187,\\
+ J=\widetilde r\widetilde r_\xi,\qquad J(z_T,1)<-10^{-6}.
+ \end{gathered}
+\]
+The radial integral equations and diagonal constraints of
+\cite[\S2]{mass} give a regular solution up to this face.
+In particular all spatial orders propagate since the integrated
+variables at order \(j\) use derivatives of the evolving fields
+through order \(j-1\). At the seam the differentiated evolution
+gives identical ordinary differential equations for the two
+transverse jets at each order, with the same starting data, after
+the lower orders have been matched. Neither this argument nor
+the change from \(\xi\) to \(v\) divides by \(J\).
+Indeed \(v\mapsto\xi\) was defined on the earlier regular cut
+and \(\Omega^2=B^2 e^\ell (dz/dt)(d\xi/dv)>0\)
+in the original labels.
+
+Let \(v_a\) be the label carried to \(.1\) on the restart.
+For \(t_c\le t\le t(z_T)\) the central interval
+\([v_\Gamma(t),v_a]\) joins the annular interval \([v_a,1]\).
+Their union appended to the triangle through \(t_c\) gives
+exactly \(0\le t\le t(z_T),\ v_\Gamma(t)\le v\le1\).
+By Proposition~\ref{prop:triangles} it extends locally past the
+finite outer and top faces. Since \(J(0,1)=1\) and
+\(J_z=-e^\ell/4<0\), the selected ray has a first zero of
+outgoing expansion at \(A\), then a strictly trapped sphere
+at the stopping face. Both are interior events of the development.
+In particular a possible failure of the Bondi coordinate beyond
+the center patch has no effect on the inclusion.
+
+\paragraph{All escaping cuts and the limiting mass.}
+The exterior comparison starts earlier, at the time \(t_i\)
+when \(R=R_i=e^{-iT}\), \(i=n-4\). The exhaustion above supplies
+that entire cone. Put \(D=3000R_i\) and use
+\(u=(t-t_i)/D,\ x=r/D,\ \bar v=r(t_i,v)/D\).
+On \(v\ge1\) the last map is a smooth increasing bijection onto
+\([1/3000,\infty)\). Hence a finite rectangle of the exterior
+argument in \cite[\S4]{mass} has a finite original right label
+\(V\). The inner trace comes from the already constructed ray
+\(v=1\), including its transverse jets by the constraint evolution.
+More explicitly, the exterior determines its \(v\)-derivatives on
+the seam by the same differentiated equations and initial data
+as the regular inner collar, as in Lemma~\ref{lem:rectangles}.
+Write \(t_A\) for the emission time of \(A\). For each available
+rectangle ending at \(t_i\le t_e\le t_A\), join the three pieces
+\[
+ \begin{array}{ll}
+ 0\le t\le t_i & v_\Gamma(t)\le v\le V,\\
+ t_i\le t\le t_e & v_\Gamma(t)\le v\le1,\\
+ t_i\le t\le t_e & 1\le v\le V.
+ \end{array}
+\]
+This is an entire smooth past. Let \(t_H\) denote the supremum of
+escaping times. An escaping cut cannot contain \(A\) by outgoing
+focusing, nor can one come later since its incoming past would
+force unbounded radii already at \(t_A\). The argument applies
+also to all finite rectangles ending at \(t_H\le t_A\).
+Indeed the continuation proof of \cite[\S4]{mass} on the
+escaping side uses \(x\ge r_A/D>0\), bounded mass and the smooth
+inner trace, and is valid at a limiting zero of \(r_{\bar v}\).
+It requires no regular limit at infinite label.
+
+For clarity, an unbounded cut must have strictly positive outgoing
+expansion by outgoing null focusing. The same holds for earlier
+cuts by their larger radii at fixed label and inclusion of the
+incoming past. Thus Lemma~\ref{lem:branch-infinity} applies to
+each compact interval before \(t_H\). The escape lemma in
+\cite[\S4]{mass} bounds \(r(t_H,v)\le2M_f\) for all \(v\ge1\).
+For the interior labels the same bound follows from outgoing
+focusing and \(r_v(t_H,1)\ge0\) by continuity from escaping cuts.
+Every later regular point belongs to a triangle containing the
+same label at \(t_H\), and \(r_t|_v<0\). Hence later radii stay
+bounded by \(2M_f\). Future causal curves cannot decrease emission
+time. This excludes any further escaping portion of the end and
+places the strictly trapped sphere in its black-hole region.
+
+Now \cite[\S\S3--8]{mass} applies with its exterior trial, face,
+transport and flux estimates. Its cylinder clock tends to infinity,
+the Bondi clock dominates it up to a constant factor, and the
+normalized transverse affine lengths diverge. Its uniform mass
+tail on the escaping interval for each fixed member identifies
+the late cylinder limit with the final Bondi mass. Earlier added
+cuts leave this limit unchanged. With the original correlated
+leaf bounds \(r_A>.00340118R_n\) and \(m_A=r_A/2\), these estimates
+give, restoring units,
+\[
+ .02510\,p^\gamma < m_A/R_0\le M_f/R_0 <542130\,p^\gamma ,
+ \qquad \gamma=T/\log\mu .
+\]
+The upper bound uses the first row of the full-precision table of
+\cite[\S8]{mass}, with coefficient at most \(542129.567633867\).
+
+\begin{corollary}[Replacement trapping enclosures]\label{cor:branch-sharper}
+Under the independent full-box and scale hypotheses of
+\cite[\S\S2--8]{trapping} in place of the original trapping
+calculation, retaining the exterior estimates,
+\[
+ .030\,p^\gamma<M_f/R_0<527446\,p^\gamma .
+\]
+\end{corollary}
+\begin{proof}
+The 992-leaf cover of \cite{trapping} gives the same strict interior
+conditions and the stronger paired estimates \(r_A>.004R_n\)
+and \(m_A>.030R_0p^\gamma\). The same assembly applies on its own
+stopping faces. For the upper estimate, in the last row of the
+mass table the fixed upward terms are
+\(y=.009134556062110\) for the energy and
+\(b_*=.001408916300719\) for its late contribution.
+That calculation adds \(b_*\) before rounding \(y\) upward, so
+\(y-b_*\) bounds the remaining terms. The late bound scales as
+the inverse square root of the radius lower bound. Thus use
+\(y'=y-b_*(1-.921955)\) since \(\sqrt{.0034/.004}<.921955\).
+The coefficient is bounded by
+\(533813.399(1-e^{-2y'})/(1-e^{-2y})<527445.473\)
+using the degree-three upper and degree-four lower Taylor bounds
+for the two differences as in \cite[\S9]{trapping}.
+\end{proof}

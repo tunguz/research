@@ -1,0 +1,452 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "control_source": {
+    "path": "9cac11a3990cd2580a6ceb40a1ff3cd79c53c188:plan/centre_cone/bondi_stage4_fast_null.cpp",
+    "sha256": "ec08de9043d04c31211532fd8a1cbd347c28cc26adc82066eea9ac86e5234ff4"
+  },
+  "controls": {
+    "bad_attenuation": {
+      "bits": [
+        "0x3ff03f80aa008829",
+        "0x3ff03f80aa008830"
+      ],
+      "excludes_true_value": true,
+      "ordered": true
+    },
+    "bad_exp": {
+      "bits": [
+        "0x4005ad6572927114",
+        "0x4005ad65729273ae"
+      ],
+      "excludes_true_value": true,
+      "ordered": true
+    },
+    "bad_grid": {
+      "bits": [
+        "0x3ff0080100556001",
+        "0x3ff0080100556003"
+      ],
+      "excludes_true_value": true,
+      "ordered": true
+    },
+    "fixed": {
+      "accepted_in_wrong_box": false,
+      "endpoints": [
+        -4,
+        -2
+      ]
+    },
+    "flush_upper": {
+      "bits": [
+        "0x0",
+        "0x0"
+      ],
+      "excludes_true_value": true,
+      "ordered": true
+    },
+    "historical": {
+      "accepted_in_wrong_box": true,
+      "endpoints": [
+        -2,
+        -4
+      ]
+    },
+    "negative_left": {
+      "bits": [
+        "0xc000000000000000",
+        "0xc010000000000000"
+      ],
+      "excludes_true_value": true,
+      "ordered": false
+    },
+    "negative_right": {
+      "bits": [
+        "0xc000000000000000",
+        "0xc010000000000000"
+      ],
+      "excludes_true_value": true,
+      "ordered": false
+    },
+    "upward_lower": {
+      "bits": [
+        "0x3ff0000000000003",
+        "0x3ff0000000000003"
+      ],
+      "excludes_true_value": true,
+      "ordered": true
+    },
+    "wrong_cross": {
+      "bits": [
+        "0xbff0000000000000",
+        "0x4000000000000000"
+      ],
+      "excludes_true_value": true,
+      "ordered": true
+    }
+  },
+  "machine": "arm64",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "python": "3.12.16",
+  "routes": {
+    "escape": {
+      "builds": [
+        "opt",
+        "debug",
+        "ubsan",
+        "zig"
+      ],
+      "fast_math_compile_rejected": true,
+      "flags": [
+        "-ffp-contract=off",
+        "-frounding-math"
+      ],
+      "identical_outputs": true,
+      "input_sha256": "659ffecc37fc6a10fe4385f6ee232e32806424277f77a025a91e548112222878",
+      "ops": {
+        "add": 45448,
+        "const_neg": 1,
+        "const_pos": 1,
+        "div": 45448,
+        "environment": 5,
+        "exp": 17296,
+        "hull": 45448,
+        "inside": 45448,
+        "inv": 45448,
+        "log": 5271,
+        "mag": 45448,
+        "meet": 45448,
+        "mul": 45448,
+        "neg": 45448,
+        "of_which_negative_scalars": 49966,
+        "rat": 2025,
+        "scalar_left": 45448,
+        "scalar_right": 45448,
+        "sq": 45448,
+        "sub": 45448,
+        "unit": 45448,
+        "valid": 45453,
+        "widen": 45448
+      },
+      "outcomes": {
+        "bad_flags": 23390,
+        "finite": 636393,
+        "reject": 91989
+      },
+      "output_sha256": "cc225206cee6a2e8ec087d409382c1a586f624dc6832c95e130edd6dd1484c1e",
+      "path": "review/escape-independent/trapping/interval.hpp",
+      "product_sign_classes": {
+        "LL": 204,
+        "LM": 807,
+        "LN": 436,
+        "LP": 453,
+        "LR": 190,
+        "LZ": 39,
+        "ML": 813,
+        "MM": 4477,
+        "MN": 2381,
+        "MP": 14605,
+        "MR": 795,
+        "MZ": 132,
+        "NL": 436,
+        "NM": 2359,
+        "NN": 1263,
+        "NP": 1244,
+        "NR": 433,
+        "NZ": 72,
+        "PL": 439,
+        "PM": 2360,
+        "PN": 7338,
+        "PP": 1220,
+        "PR": 421,
+        "PZ": 77,
+        "RL": 182,
+        "RM": 814,
+        "RN": 426,
+        "RP": 441,
+        "RR": 182,
+        "RZ": 36,
+        "ZL": 37,
+        "ZM": 133,
+        "ZN": 78,
+        "ZP": 77,
+        "ZR": 38,
+        "ZZ": 10
+      },
+      "requests": 751772,
+      "sha256": "77f0cf28df2cdea3858fdff5539382ddb4b63ab74bf6f45e2e04329ffa11bbe9"
+    },
+    "fixed": {
+      "builds": [
+        "opt",
+        "debug",
+        "ubsan",
+        "zig"
+      ],
+      "fast_math_compile_rejected": true,
+      "flags": [
+        "-ffp-contract=off",
+        "-frounding-math"
+      ],
+      "identical_outputs": true,
+      "input_sha256": "b4390fdf38757eaf3f16121211a58a7015756b14008c31c1f662eee578615aba",
+      "ops": {
+        "add": 45448,
+        "environment": 5,
+        "exp": 17294,
+        "hull": 45448,
+        "inside": 45448,
+        "inv": 11855,
+        "mul": 45448,
+        "neg": 45448,
+        "of_which_negative_scalars": 24983,
+        "part": 45448,
+        "scalar_left": 45448,
+        "sub": 45448
+      },
+      "outcomes": {
+        "bad_flags": 10411,
+        "finite": 382323,
+        "reject": 4
+      },
+      "output_sha256": "a74f8d920f0900d65f484cda91218dfb26315dc6fa3947a15794b5e55a86a53a",
+      "path": "4c82e370b0a9ddbd33b2043fd07682d4af448a08:plan/centre_cone/bondi_stage4_fast_null.cpp",
+      "product_sign_classes": {
+        "LL": 204,
+        "LM": 807,
+        "LN": 436,
+        "LP": 453,
+        "LR": 190,
+        "LZ": 39,
+        "ML": 813,
+        "MM": 4477,
+        "MN": 2381,
+        "MP": 14605,
+        "MR": 795,
+        "MZ": 132,
+        "NL": 436,
+        "NM": 2359,
+        "NN": 1263,
+        "NP": 1244,
+        "NR": 433,
+        "NZ": 72,
+        "PL": 439,
+        "PM": 2360,
+        "PN": 7338,
+        "PP": 1220,
+        "PR": 421,
+        "PZ": 77,
+        "RL": 182,
+        "RM": 814,
+        "RN": 426,
+        "RP": 441,
+        "RR": 182,
+        "RZ": 36,
+        "ZL": 37,
+        "ZM": 133,
+        "ZN": 78,
+        "ZP": 77,
+        "ZR": 38,
+        "ZZ": 10
+      },
+      "requests": 392738,
+      "sha256": "5b301d938ea6ffad1f52258bb0da8c3481abe1bf1483e95de25cb707a9978316"
+    },
+    "negative": {
+      "builds": [
+        "opt",
+        "debug",
+        "ubsan",
+        "zig"
+      ],
+      "fast_math_compile_rejected": true,
+      "flags": [
+        "-Wall",
+        "-Wextra",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-frounding-math"
+      ],
+      "identical_outputs": true,
+      "input_sha256": "90e68a30c88c449a6db108ecdf0f4117f224a627c5e7d4b4efac2012c43937c1",
+      "ops": {
+        "add": 45448,
+        "attenuation": 6508,
+        "block_apply": 4096,
+        "div": 45448,
+        "environment": 5,
+        "hull": 45448,
+        "inv": 45448,
+        "lift": 6508,
+        "mag": 45448,
+        "meet": 45448,
+        "minabs": 45448,
+        "moment1": 4096,
+        "moment2": 4096,
+        "moment3": 4096,
+        "mul": 45448,
+        "neg": 45448,
+        "of_which_negative_scalars": 24983,
+        "over": 45448,
+        "part": 45448,
+        "scalar_right": 45448,
+        "sq": 45448,
+        "sub": 45448,
+        "times_pos": 20465,
+        "upper_add": 4096,
+        "upper_join_norm": 4096,
+        "upper_scale": 4096,
+        "valid": 45453,
+        "widen": 45448
+      },
+      "outcomes": {
+        "bad_flags": 23947,
+        "finite": 655914,
+        "reject": 109470
+      },
+      "output_sha256": "41ae6809fefbf4616b8645cb968df1a1d4982e4d693dfb3357210510d2e215c4",
+      "path": "review/negative-independent/bounds.hpp",
+      "product_sign_classes": {
+        "LL": 204,
+        "LM": 807,
+        "LN": 436,
+        "LP": 453,
+        "LR": 190,
+        "LZ": 39,
+        "ML": 813,
+        "MM": 4477,
+        "MN": 2381,
+        "MP": 14605,
+        "MR": 795,
+        "MZ": 132,
+        "NL": 436,
+        "NM": 2359,
+        "NN": 1263,
+        "NP": 1244,
+        "NR": 433,
+        "NZ": 72,
+        "PL": 439,
+        "PM": 2360,
+        "PN": 7338,
+        "PP": 1220,
+        "PR": 421,
+        "PZ": 77,
+        "RL": 182,
+        "RM": 814,
+        "RN": 426,
+        "RP": 441,
+        "RR": 182,
+        "RZ": 36,
+        "ZL": 37,
+        "ZM": 133,
+        "ZN": 78,
+        "ZP": 77,
+        "ZR": 38,
+        "ZZ": 10
+      },
+      "requests": 789331,
+      "sha256": "ad2198c34880b16c5675a4df2c30a69f607172b85c0d62c709d383101a1e11e8"
+    },
+    "trapping": {
+      "builds": [
+        "opt",
+        "debug",
+        "ubsan",
+        "zig"
+      ],
+      "fast_math_compile_rejected": true,
+      "flags": [
+        "-ffp-model=strict",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic"
+      ],
+      "identical_outputs": true,
+      "input_sha256": "3b8df6b2ef353f33c03363bf2b7ba806fd75ef52b0b82135d24d3eaa609d7dbb",
+      "ops": {
+        "add": 45448,
+        "const_neg": 1,
+        "const_pos": 1,
+        "div": 45448,
+        "environment": 5,
+        "exp": 20368,
+        "hull": 45448,
+        "inv": 45448,
+        "log": 5325,
+        "mag": 45448,
+        "meet": 45448,
+        "mul": 45448,
+        "neg": 45448,
+        "of_which_negative_scalars": 49966,
+        "rat": 2026,
+        "scalar_left": 45448,
+        "scalar_right": 45448,
+        "sq": 45448,
+        "sub": 45448,
+        "valid": 45453,
+        "widen": 45448
+      },
+      "outcomes": {
+        "bad_flags": 26031,
+        "finite": 573631,
+        "reject": 64341
+      },
+      "output_sha256": "f19ef48bfa8d481fc26621e82065c772d3db911ba262d9b8f504141d57cb8962",
+      "path": "review/trapping-independent/range.hpp",
+      "product_sign_classes": {
+        "LL": 204,
+        "LM": 807,
+        "LN": 436,
+        "LP": 453,
+        "LR": 190,
+        "LZ": 39,
+        "ML": 813,
+        "MM": 4477,
+        "MN": 2381,
+        "MP": 14605,
+        "MR": 795,
+        "MZ": 132,
+        "NL": 436,
+        "NM": 2359,
+        "NN": 1263,
+        "NP": 1244,
+        "NR": 433,
+        "NZ": 72,
+        "PL": 439,
+        "PM": 2360,
+        "PN": 7338,
+        "PP": 1220,
+        "PR": 421,
+        "PZ": 77,
+        "RL": 182,
+        "RM": 814,
+        "RN": 426,
+        "RP": 441,
+        "RR": 182,
+        "RZ": 36,
+        "ZL": 37,
+        "ZM": 133,
+        "ZN": 78,
+        "ZP": 77,
+        "ZR": 38,
+        "ZZ": 10
+      },
+      "requests": 664003,
+      "sha256": "497282379ed6cebeba121ac5d6d85a37183e353b2bdffd87a9ff5ad6a643c0f7"
+    }
+  },
+  "seed": 1493107,
+  "status": "PASS_SCOPED",
+  "tails": {
+    "escape_deg8": true,
+    "trapping_cell_deg5": true,
+    "trapping_log_deg49": true,
+    "trapping_step_deg12": true
+  },
+  "tests": {
+    "binary.cpp": "f60fe774bd8c048c0263c6dc704e782b051c47670db0ed02a1020620342903a4",
+    "binary.py": "194e84678ba2855d5bb4afce0cbae7e077dab4151db46359e4561e622562e08b",
+    "oracle.py": "fa6df91eeaa991622fcc4249643be0565d5616b8efd0490ee179b87cb712bc59"
+  },
+  "zig": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)"
+}

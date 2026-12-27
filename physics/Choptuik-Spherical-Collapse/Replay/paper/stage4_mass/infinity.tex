@@ -1,0 +1,277 @@
+\section{Future null infinity and the mass limits}\label{sec:infty}
+
+Fix \(p>0\) for all limits in this section, until physical units
+are restored. The constants denoted by \(O_p\) may depend on
+this member, including the ratio \(R_0/R\), but are independent
+of how close the escaping cut is to the last cut. We again use
+\(h=(x\psi)_x\).
+
+\subsection{An infinite clock and a uniform radial tail}
+
+First \(t\uparrow\infty\) as \(u\uparrow u_H\).
+If \(t\le T_b<\infty\), choose a finite label
+\[
+ v>\max\{V_*,4(1+T_b),4(2M_0+T_b)\}.
+\]
+The distant speed bound \(\chi<4\) prevents this ray from reaching
+\(x=1\) on any escaping cut. It gives \(x\ge v/4-T_b>2M_0\)
+at the limit by fixed-label continuation, contradicting
+Lemma~\ref{lem:escape}. This establishes divergence in the cylinder
+clock before any assertion about completeness at infinity.
+
+Let \(M_{\rm in}\) be the finite initial mass in units \(R\).
+Take a fixed radius \(B_0>\max(1,R_0/R,4M_{\rm in})\) beyond
+the support of the \emph{original} \(h\). On \(x\ge B_0\)
+from the original cone through every escaping cut, \(m\le M_{\rm in}\)
+by the incoming mass sign, hence \(d\ge1/2,\ k\le4M_{\rm in}/x\).
+Here \(q=O_p(1)\) by Lemma~\ref{lem:ex-launch} before launch
+and Section~\ref{sec:barriers} thereafter. All incoming past
+segments stay at radii at least their final radius. Since
+\(Dh=b_x q\), along each such segment
+\[
+ \frac{dh}{dx}\bigg|_v=-\frac{kq}{x},\qquad
+ |h(u,x)|\le4M_{\rm in}\int_x^\infty
+        \sup_{\text{cuts}}|q(\cdot,\xi)|\,\frac{d\xi}{\xi^2}.
+\]
+One may equivalently insert any common majorant for \(q\).
+Thus \(h=O_p(1/x)\), and at \(B_0\) the value of \(\psi=h-q\)
+is bounded uniformly. Radial integration of \((x\psi)_x=h\)
+from \(B_0\) gives \(\psi,q=O_p((1+\log x)/x)\).
+Substitution in the incoming integral gives
+\(h=O_p((1+\log x)/x^2)\), integrable in \(x\).
+A second radial integration followed by the incoming one yields
+\begin{equation}\label{eq:tail}
+ x\psi=O_p(1),\qquad q=O_p(x^{-1}),\qquad h=O_p(x^{-2}) .
+\end{equation}
+Compact support was used only on the original cone. In particular,
+no vanishing scalar charge at infinity was assumed.
+
+The mass and lapse radial integrals now give
+\begin{equation}\label{eq:bondi-exp}
+\begin{aligned}
+ 0\le\mathcal M(u)-m(u,x)&\le C_p/x,\qquad
+ 0<g_\infty(u)=\lim_{x\to\infty}g(u,x)<\infty,\\
+ g/g_\infty&=1+O_p(x^{-2}),\qquad
+ b/g_\infty=1-2\mathcal M(u)/x+O_p(x^{-2}).
+\end{aligned}
+\end{equation}
+Indeed \(\partial_x\log g=2q^2/x\). These are relative lapse
+bounds. There is no claim that \(g_\infty\) stays bounded near
+\(u_H\). In the clock \(dU_B=2g_\infty\,du\), the metric
+\(-4gb\,du^2-4g\,du\,dx+x^2d\omega^2\) has mixed coefficient
+\(-2+O_p(x^{-2})\) in front of \(dU_B\,dx\) and time coefficient
+\(-1+2\mathcal M(u)/x+O_p(x^{-2})\).
+Thus \(\mathcal M\) is the Bondi mass in launch units.
+
+\subsection{A smooth boundary on every compact time interval}
+
+Fix an escaping cut \(u_e<u_H\) and use the time interval
+from the original cone through \(u_e\). For \(z=1/x\) set
+\(F=x\psi,\ H=x^2h\), so \(q=z(zH-F)\). In a collar
+\(0<z\le z_0=1/B_0\) the equations are
+\begin{equation}\label{eq:smooth}
+\begin{aligned}
+ F_z&=-H,\qquad m_z=-d(zH-F)^2,\qquad
+ (\log g)_z=-2z(zH-F)^2,\\
+ d&=1-2mz,\qquad b=gd,\\
+ (\partial_u+bz^2\partial_z)H
+   &=(-2zb+2mgz^2)H-2mgzF .
+\end{aligned}
+\end{equation}
+In particular there is no singular coefficient at \(z=0\).
+By \eqref{eq:tail}, \(F,H,m\) are bounded. The smooth finite-radius
+trace at \(z_0\) and the lapse integral bound \(g\) and \(1/g\)
+on this compact interval.
+
+Here are the derivative estimates needed to pass to the boundary.
+Cut the collar off on the left by an incoming characteristic
+starting at small \(z>0\) on the original cone. Such truncations
+exhaust the collar, since \(dz/du=bz^2\) with \(b\) bounded here.
+The right edge \(z_0\) is outflow for transport. The radial
+integrals instead start at \(z_0\) and stay in the truncation.
+Put \(\beta=bz^2\) in this paragraph.
+If \(H\) has bounded spatial derivatives through order \(j-1\),
+the radial equations give bounds for \(F,m,g,\beta\) through
+order \(j\). For \(j\ge1\), \(H_j=\partial_z^jH\) solves
+\[
+ (\partial_u+\beta\partial_z)H_j=
+ (-j\partial_z\beta-2zb+2mgz^2)H_j+R_j ,
+\]
+where the product rule puts only the already bounded quantities
+in \(R_j\). The initial \(H\) vanishes on the collar.
+Integration on characteristics gives bounds independent of the
+truncation for every spatial derivative, by induction.
+
+For time derivatives, first recover \(\partial_u H\) and all its
+spatial derivatives by transport. The differentiated radial
+equations form a triangular system from \(z_0\) for
+\(F_u,m_u,(\log g)_u\), linear in the unknown of each successive
+equation with known smooth data there. The same reasoning works
+at time order \(j+1\) once all spatial derivatives through time
+order \(j\) are bounded. Thus every mixed derivative has a bound
+on the open collar. Bounds for one more spatial derivative imply
+uniform Cauchy convergence as \(z\downarrow0\). Integrating the
+derivative identities up to the boundary shows that the continuous
+limits are the corresponding derivatives of the extended fields.
+This proves smoothness on each compact interval without estimates
+through the endpoint \(u_H\).
+
+The conformal metric
+\[
+ z^2\,ds_{\rm phys}^2/R^2
+   =-4z^2 gb\,du^2+4g\,du\,dz+d\omega^2
+\]
+has radial determinant \(-4g^2\). The inverse \(zz\) entry is
+\(z^2d\), so \(z=0\) is a smooth null boundary with round unit
+sections. The intervals agree on overlaps. As a further check,
+\(W=F_u/b\) at fixed \(x\), and passing to the smooth limit in
+\eqref{eq:escape-fields} gives the loss law in these conventions,
+\[
+ \frac{d\mathcal M}{du}=-\frac{(\partial_u F_\infty)^2}{g_\infty},
+ \qquad \frac{d\mathcal M}{dU_B}=-2(\partial_{U_B}F_\infty)^2,
+ \qquad F_\infty=F(u,0).
+\]
+
+\subsection{Completeness and the event horizon}
+
+We specify three length assertions. The first concerns individual
+rays and by itself would not prove the other two.
+\begin{enumerate}
+\item On an escaping outgoing radial null ray the physical affine
+differential is proportional to \(g\,dx\) since
+\(\Gamma^x_{xx}=\partial_x\log g\). Its length to infinity diverges
+by \eqref{eq:bondi-exp}.
+\item On the conformal boundary in the unit-sphere gauge,
+\(\widetilde\nabla_{\partial_u}\partial_u
+ =(\partial_u\log g_\infty)\partial_u\), by the displayed metric.
+Thus the future affine differential there is proportional to
+\(g_\infty\,du=dU_B/2\). Since \(g_\infty\ge g_1\ge b_1\),
+the divergent cylinder clock gives
+\(\int^{u_H} g_\infty\,du=\infty\).
+\item We also check the transverse affine-length condition in the
+form discussed in \cite[\S5.4]{dafermos}. Fix an escaping reference
+ray \(u_s\). On it \(\partial_u|_v\) is parallel along \(\partial_v\)
+in the double-null metric. Normalize the incoming affine tangent
+to equal this vector at \(u_s\). At fixed large \(v=V\), the
+physical affine length from \(u_s\) to \(u_H\) is
+\[
+ \mathcal L(V)=\int_{u_s}^{u_H}
+   \frac{g(u,V)\lambda(u,V)}{g(u_s,V)\lambda(u_s,V)}\,du .
+\]
+To see this, use the double-null connection and metric identities
+\[
+ \Gamma^u_{uu}=\partial_u\log\Omega^2,\qquad
+ \Gamma^u_{uv}=\Gamma^v_{uv}=0,\qquad \Omega^2=4g\lambda .
+\]
+The affine tangent on this interval is
+\(\Omega^2(u_s,V)\partial_u/\Omega^2(u,V)\).
+For each fixed escaping \(u\ge0\), \(x(u,V)\to\infty\).
+The logarithmic estimate of Lemma~\ref{lem:escape} on this label
+with minimum radius \(x(u,V)>2M_0\) implies
+\(\kappa(u,V)/\kappa(0,V)\to1\), hence \(\lambda(u,V)\to1\).
+If \(u_s\) precedes launch, apply the same integral between
+\(u_s\) and 0 with \(M_{\rm in}\) and minimum radius \(V\).
+Fatou's lemma on every compact subinterval then gives
+\[
+ \liminf_{V\to\infty}\mathcal L(V)\ge
+    \int_{u_s}^{u_e}\frac{g_\infty(u)}{g_\infty(u_s)}\,du
+       \quad(u_s<u_e<u_H).
+\]
+The right side tends to infinity. This proof uses only lengths
+inside the regular escaping region.
+\end{enumerate}
+
+The end is therefore future complete in these senses. Every point
+on an earlier regular cut can follow an outgoing ray to this end.
+At and beyond \(u_H\) the uniform radius obstruction of
+Lemma~\ref{lem:escape} and monotonicity of outgoing time along
+future causal curves preclude such a signal. Hence the limiting
+null cut is the event horizon relative to this end in the regular
+development. The strictly trapped sphere lies in its black-hole
+region. Identification with the Cauchy future requires the separate
+global argument. Neither a smooth point at future timelike infinity
+nor completeness inside the black hole is asserted.
+
+\subsection{The same final mass from finite radius and infinity}
+
+\begin{proposition}\label{prop:limits}
+For every fixed \(B>2m_f\), the cylinder \(x=B\) lies on all
+sufficiently late escaping cuts in the exterior of \(v_0\), and
+\[
+ \lim_{t\to\infty}\sup_{x\ge B}|m(t,x)-m_f|=0 .
+\]
+In particular the limit at \(x=1\) is the final Bondi mass in
+launch units.
+\end{proposition}
+\begin{proof}
+First take \(B\ge1\). By \eqref{eq:wedge} and monotone convergence
+for each nonnegative flux,
+\[
+ \int_0^\infty |\partial_t m(t,B)|\,dt
+ \le\int_0^\infty c_b d(q^2+Z^2)(t,B)\,dt
+ \le B^2/\alpha .
+\]
+Thus every such cylinder has a limit. Also \(c_b\ge1\) for
+\(x\ge1\), so for every fixed finite \(B\ge1\), Tonelli's theorem gives
+\[
+ \int_0^\infty [m(t,B)-m(t,1)]\,dt
+   =\int_1^B\int_0^\infty d q^2\,dt\,dx
+   \le\int_1^B x^2/(2\alpha)\,dx <\infty .
+\]
+The nonnegative difference already has a limit, which must be zero.
+Call the common limit \(m_\circ\). For each fixed \(B\ge B_0\)
+pass to \(t\to\infty\) in \eqref{eq:bondi-exp} to find
+\(0\le m_f-m_\circ\le C_p/B\). Only then send \(B\to\infty\).
+It follows that \(m_\circ=m_f\). In particular \eqref{eq:boot-close}
+gives \(2m_f\le1-e^{-2Y_+}<1\).
+
+For \(2m_f<B<1\), choose \(u'<u_H\) so late that
+\(2\mathcal M(u')<B\) and \(x(u',v_0)<B\).
+The second requirement is possible by \eqref{eq:escape-floor}
+and fixed-label continuity. On all later escaping cuts, for
+\(B\le x\le1\),
+\[
+ d\ge1-2\mathcal M(u')/B=:\delta_B>0,\qquad
+ c_b=\exp\left(-\int_x^1 k\,\frac{d\xi}{\xi}\right)
+ \ge B^{1/\delta_B-1}>0 .
+\]
+The wedge proof starts just as well at \(u'\) with the incoming
+ray through each prescribed radius there. On this new wedge the
+inner mass is still at least \(\alpha/2\) and the initial width
+is zero. Thus the two integrals in the preceding paragraph
+are finite from \(t(u')\) onwards, using the positive lower
+bound for \(c_b\) on \([B,1]\) in the Tonelli estimate.
+Consequently \(m(t,B)\to m_f\) there as well. Finally
+\(m(t,B)\le m(t,x)\le\mathcal M(t)\) for all \(x\ge B\).
+Both endpoints converge to \(m_f\), proving uniformity in \(x\).
+\end{proof}
+
+\subsection{Restoring the parameter scale}
+
+The first-exit relation of Section~\ref{sec:scope} gives
+\(R_n/R_0=(\eta p/(\eta p\mu^n))^\gamma\) with
+\(\eta p\mu^n\ge .0003322\).
+Using \(R=3000e^{4T}R_n,\ M_f=Rm_f\), and allowing the relaxed
+caps \(\eta\le1+2.32\cdot10^{-15}\) and
+\(\gamma\le\gamma_+=.37396071601257412325\), we obtain
+\begin{equation}\label{eq:price}
+ \frac{M_f}{R_0p^\gamma}\le
+ 1500(1-e^{-2Y_+})e^{4T}
+ \left(\frac{1+2.32\cdot10^{-15}}{.0003322}\right)^{\gamma_+}
+ <534000 .
+\end{equation}
+The last calculation is in Section~\ref{sec:arithmetic}.
+On the other side \eqref{eq:escape-floor} gives \(M_f\ge m_A\).
+Proposition~\ref{prop:trapped} gives the strict lower bound.
+This proves the mass estimate without taking any spacetime limit
+uniformly in the parameter.
+
+Now let \(p\downarrow0\). The bounded quantity
+\(\log(M_f/(R_0p^\gamma))\), divided by \(\log p\), tends to zero.
+Thus \(M_f/R_0\to0\) and
+\(\log(M_f/R_0)/\log p\to\gamma\).
+The initial mass dominates the initial Hawking mass at \(R_0\),
+positive at \(p=0\) by \(m_r=dq^2\) and the nonzero core wave,
+and continuous in \(p\) by the finite-radius constraints.
+Hence \(M_f/M_{\rm initial}\to0\) as well. These conclusions do
+not require a limiting value of \(M_f/(R_0p^\gamma)\).

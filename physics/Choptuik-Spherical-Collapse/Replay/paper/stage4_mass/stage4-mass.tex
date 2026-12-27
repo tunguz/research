@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\hypersetup{bookmarksdepth=2,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Stage 4. From a trapped sphere to the final Bondi mass},
+ pdfsubject={Positive branch of the spherical scalar collapse proof}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}Spherical scalar collapse}
+\fancyhead[R]{\sffamily\small\color{sea}Stage 4 \quad / \quad Positive branch}
+\fancyfoot[L]{\sffamily\footnotesize\color{deep}17 December 2026 \quad $\cdot$ \quad Conditional on the stated enclosures}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifact}[1]{{\small\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\noindent{\sffamily\bfseries\color{sea} PROOF SUPPLEMENT \quad / \quad 17 DECEMBER 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries\color{deep}From a trapped sphere to the final Bondi mass\par}
+\vspace{6pt}
+\noindent\emph{Companion to A spherical threshold for scalar collapse and the final Bondi mass}\par
+\medskip\hrule\medskip
+\noindent
+A single incoming light ray links two parts of this proof. The first
+sphere on that ray with zero outward expansion gives a lower bound
+for the mass on every escaping cut. It also pays for a late-time
+flux estimate on a much larger cylinder. To turn the cylinder bound
+into an upper bound for the final mass, we prove that the mass outside
+each sufficiently large fixed radius tends to zero. This last step
+requires control all the way to future null infinity.
+
+\section{Statement and dependencies}\label{sec:scope}
+
+\begin{theorem}[Positive branch]\label{thm:mass}
+For the family and the inputs specified here, fix
+\(0<p\le3.11\cdot10^{-90}\). In its characteristic future there is
+a strictly future trapped sphere. The chosen asymptotic end has
+a smooth future null boundary on each compact interval of escaping
+cuts, with infinite future Bondi time and infinite affine length
+of its generators in the round unit-sphere gauge. The normalized
+transverse affine lengths diverge as well. Relative to this end the
+black-hole region is nonempty. The final Bondi mass satisfies
+\[
+ \boxed{\quad .02550\,p^\gamma<M_f/R_0<534000\,p^\gamma,\qquad
+               \gamma=T/\log\mu .\quad}
+\]
+For each fixed member the Hawking mass converges to \(M_f\)
+uniformly over \(r\ge r_*>2M_f\) as Bondi time tends to infinity.
+The mass gap is zero and the logarithmic mass exponent is \(\gamma\).
+\end{theorem}
+
+\noindent
+The bounds strengthen \(.02510\) and \(542130\) in Theorem 1.1 of
+\cite{paper}. For the lower bound we use a better rational minorant
+of the same exponent. For the upper bound we retain more of the
+same certified marginal radius in the flux inequality. The original
+constants are verified separately in Section~\ref{sec:arithmetic}.
+The conclusions in the maximal globally hyperbolic Cauchy development
+require also the identification of that characteristic region and its
+end with the Cauchy future. That identification is a separate obligation.
+
+\paragraph{Guide to the argument.}
+Sections \ref{sec:trap} and \ref{sec:exterior} can be read independently.
+Section~\ref{sec:escape} joins them before any late-time estimates.
+Sections \ref{sec:barriers} and \ref{sec:cyl} close a single continuity
+argument on arbitrary finite intervals. Section~\ref{sec:infty}
+then proves the limiting statements. All numerical tests are
+described in Section~\ref{sec:arithmetic}.
+
+\subsection{The common family and three changes of scale}
+
+Work in spherical symmetry with
+\(\psi=\phi/\sqrt2,\ \operatorname{Ric}=4\,d\psi\otimes d\psi\),
+\(\Box\psi=0\). In half central proper time \(u\) and radius \(r\),
+use the regular metric
+\(-4gb\,du^2-4g\,du\,dr+r^2d\omega^2\),
+with \(g=b=1\) at the center. Define
+\[
+ h=(r\psi)_r,\quad q=h-\psi,\quad Q=rh_r,\quad
+ d=b/g=1-2m/r,\quad k=1/d-1 .
+\]
+Here \(m\) is the Hawking mass. On regular outgoing cones
+\((\log g)_r=2q^2/r,\ (rb)_r=g,\ (\partial_u-b\partial_r)h=b_r q\).
+These follow from the radial constraints and wave equation, or
+from the null equations in Section~\ref{sec:escape} using \(r\)
+as radial coordinate where its outgoing derivative is positive.
+
+On the initial cone use the initial radius \(R_0\) of the chosen
+incoming ray as unit and denote the dimensionless radius by \(r\).
+Let \(f\) be the rising Reiterer--Trubowitz (RT) wave and \(Z_{\rm in}\)
+the prescribed section projection of the degree-192 trial wave
+of \cite{paper}. Write \(e_0(s)=e^{-1/s}\) for \(s>0\), zero otherwise,
+\(\theta(s)=e_0(1-s)/(e_0(s)+e_0(1-s))\),
+\(c=10^{-50}\), \(\chi=\theta((r-1-c)/c)\). The data are
+\[
+ \begin{aligned}
+ w_p&=\chi(f+pZ_{\rm in})+(1-\chi)f(1)r^{-7/2}\theta(\log r-4),\\
+ h_p(r)&=-\int_r^\infty w_p(\rho)\,d\rho,\qquad
+ \psi_p(r)=\int_0^1 h_p(sr)\,ds .
+ \end{aligned}
+\]
+Only terms with nonzero cutoff are evaluated. In particular \(h_p\)
+has compact support. The inner and outer estimates use these same data.
+
+Write \(R_b\) for the radius of the distinguished ray,
+\(s=\log(R_0/R_b)\), \(R_j=R_0e^{-jT}\). For the signed growing
+multiplier \(\mu\) and the initial overlap \(\eta\) of \cite{transfer},
+put \(\epsilon=.0000151,\ t_j=\eta p\mu^j\).
+Let \(n\) be the first \(j\ge0\) with \(t_j\ge22\epsilon=.0003322\).
+The positive window gives \(n\ge44\). Since \(t_{n-1}<22\epsilon\),
+\[
+ x=\frac{t_{n-1}}{\epsilon}\in[7/32,22],\qquad
+ \frac{R_n}{R_0}=\left(\frac{\eta p}{\mu\epsilon x}\right)^\gamma .
+\]
+Indeed \(x\ge22/\mu>7/32\), and
+\(\mu^n=\mu\epsilon x/(\eta p)\). This \(x\) is a phase coordinate
+only in Section~\ref{sec:trap}. Later \(x\) denotes scaled radius.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.25\linewidth}p{.27\linewidth}p{.395\linewidth}@{}}
+\toprule
+Cut on the ray & Unit of length & Use in the proof \\
+\midrule
+\(s=iT,\ i=n-4\)& \(R=3000R_i\) & Launch the exterior estimates.
+The cylinder has radius \(R\).\\[3pt]
+\(s=nT\)& \(R_n=e^{-4T}R_i\)& Start the positive finite-amplitude transport.\\[3pt]
+Terminal face & \(R_b=R_n E e^{-\tau}\) & Restart with a regular center and a null annulus.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What is assumed and what is checked}
+
+\begin{enumerate}
+\item We use the exact RT background and clock identity, the
+growing multiplier and overlap intervals, the smooth collar bounds,
+and the strip, grid and padded face enclosures of
+\artifact{review/escape-independent/boundary/edge.json}.
+The precise bounds appear in Sections \ref{sec:exterior}
+and \ref{sec:arithmetic}. The arithmetic tests do not prove the
+underlying spectral or background theorems.
+\item We use Theorem 1.1 and the compact continuation and uniqueness
+argument of \cite{transfer}, with their stated hypotheses.
+We need the continuous edge estimates through \(s=(n-4)T\)
+(the offset 4 in that theorem), the signed entry at \(n\), and
+the transport bounds through every positive terminal face.
+The weights and launch budgets enter as tested inequalities.
+There is no use of a nonlinear invariant graph or the negative
+dispersion argument.
+\item We require the interval inclusions for the actual terminal
+interpolants, center and annulus specified in Section~\ref{sec:trap}.
+The crossing solver's full interior arithmetic remains a numerical
+premise. The checks here verify the covering, endpoint signs,
+paired products and changes of scale from the reported enclosures.
+We reconstruct the density integrals directly on all 994 leaves.
+They also give separate calculations of the contact polynomials,
+the periodic exterior trial and its propagation, and the final
+scalar estimates. The distinction is important because a sign
+test at a final sphere alone would not verify an evolution equation.
+\end{enumerate}
+Data paths are relative to \artifact{review/escape-independent/}
+unless marked otherwise. All fixed decimal bounds are exact rationals.
+\input{trapping}
+\input{exterior}
+\input{escape}
+\input{barriers}
+\input{cylinder}
+\input{infinity}
+\input{arithmetic}
+
+\begin{thebibliography}{9}
+\bibitem{paper}
+Choptuik project, \emph{A spherical threshold for scalar collapse
+and the final Bondi mass}, illustrated review manuscript, 17 December
+2026, Theorem 1.1 and the positive branch, \artifact{paper/four_stage_review/}.
+The reference release is \artifact{four-stage-illustrated-2026-12-17}.
+\bibitem{transfer}
+Choptuik project, \emph{Continuum transfer and uniform nonlinear
+induction in Stage 4}, companion proof supplement, 17 December
+2026, \artifact{paper/stage4_transfer/stage4-transfer.tex}.
+\bibitem{dafermos}
+M. Dafermos, \emph{Spherically symmetric spacetimes with a trapped
+surface}, Classical and Quantum Gravity \textbf{22} (2005), 2221--2232,
+\href{https://arxiv.org/pdf/gr-qc/0403032\#page=11}{arXiv:gr-qc/0403032, \S5.4}.
+\end{thebibliography}
+\end{document}

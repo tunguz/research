@@ -1,0 +1,97 @@
+\section{Causal geodesics, including axis crossings}\label{sec:geodesics}
+
+The optical time \(U\) need not be differentiable in Cartesian
+coordinates at the center. Its time vector field at fixed radius
+has better regularity. This distinction lets us integrate a single
+energy inequality even for a curve meeting the center repeatedly.
+
+\begin{lemma}[Energy estimate]\label{lem:energy}
+On a regular Bondi region suppose \(g,b\) have positive lower
+and finite upper bounds, and
+\[
+ |g_U|+|b_U|\le A(U),\qquad \int_{U_i}^\infty A(U)\,dU<\infty .
+\]
+A nonnegative continuous majorant suffices. Near any included
+axis use central time as above. Along a future causal geodesic
+starting at \(U_i\) with nonzero tangent the energy relative to
+\(\partial_U\) remains bounded above and away from zero, and
+\(U,r\) have bounded affine speeds. If finite limiting coordinates
+with their angles (angles dropped at the axis) always represent
+regular events available for future continuation, every such
+geodesic is future complete.
+\end{lemma}
+
+\begin{proof}
+Write \(X=\partial_U|_r\). Off the axis, for affine parameter
+\(\lambda_0\) put \(P=\dot U,\ V=\dot r,\ N_0=ds^2(\dot\gamma,\dot\gamma)
+\le0\), using a dot for \(d/d\lambda_0\). Since \(X\) is future
+timelike and \(dU\) is nonnegative on future causal vectors,
+\[
+ E=-\langle X,\dot\gamma\rangle=g(bP+V)>0,\qquad P\ge0 .
+\]
+The norm identity gives
+\[
+ E^2=g^2 V^2+gb(r^2|\dot\omega|^2-N_0),\qquad
+ 2PE=gbP^2+r^2|\dot\omega|^2-N_0 .
+\]
+Thus \(|V|+r|\dot\omega|+P\le C E\). The case \(P=0\)
+is included, using the first identity for \(V\).
+The geodesic equation gives
+\[
+ \dot E=-\tfrac12(\mathcal L_X ds^2)(\dot\gamma,\dot\gamma)
+       =\tfrac12(gb)_U P^2+g_U P V,\qquad
+ \left|\frac{d\log E}{d\lambda_0}\right|\le C A(U) P .
+\]
+
+In the center chart of Lemma~\ref{lem:continue},
+\(X=U_{\mathcal T}^{-1}\partial_{\mathcal T}\). At zero,
+\(U_{\mathcal T}=1\) and
+\(\partial_r U_{\mathcal T}=b_U U_{\mathcal T}/b^2=0\)
+since \(b(U,0)=1\). Thus \(U_{\mathcal T}^{-1}\) has a \(C^1\)
+radial extension in Cartesian coordinates, with all first derivatives
+zero on the axis. The metric there is Minkowskian with zero first
+derivatives by the evenness and central normalization in
+Section~\ref{sec:local}. Hence \(X\) extends as a \(C^1\)
+timelike field and \(\mathcal L_X ds^2=0\) on the axis.
+
+Along any compact geodesic segment, \(r=|\mathbf x|\) and
+\(U=U(\mathcal T,r)\) are locally Lipschitz near the center.
+Almost everywhere on \(r=0\) their derivatives satisfy
+\(\dot r=0,\ \dot U=\dot{\mathcal T}=E>0\).
+Indeed where the nonnegative function \(r\) is differentiable
+at zero its derivative vanishes. The energy is \(C^1\), with
+\(\dot E=0\) there. Thus the speed and energy inequalities for
+\(U,r,E\) hold almost everywhere, with no count of crossings.
+Integrating via a primitive of \(A\) gives
+\[
+ \left|\log\frac{E(\lambda_0)}{E(\lambda_i)}\right|
+ \le C\int_{U_i}^{U(\lambda_0)} A(u)\,du .
+\]
+This also handles a geodesic lying along an outgoing cone.
+
+At a putative finite upper affine endpoint, bounded speeds give
+finite limits of \(U,r\). If the limiting radius is positive the
+angular path has finite length by the first norm identity, hence a
+limit on the unit sphere. If it is zero the spheres contract to
+a point. By the regular-event assumption take a smooth chart at
+the limiting event. To bound the full velocity using \(E\), observe
+that on the closed future causal directions of unit Euclidean coordinate
+length, \(-\langle X,\cdot\rangle\) has a strictly positive minimum
+over a small compact neighborhood. Hence coordinate accelerations
+are bounded by the smooth geodesic equation. Velocity has a limit,
+nonzero by the lower energy bound. The local geodesic ODE extends
+the curve, contradicting maximality.
+\end{proof}
+
+On the complete-cone region \(U\ge0\), the positive lower and
+upper bounds follow from Sections~\ref{sec:barrier} and
+\ref{sec:decay}. A continuous integrable majorant follows from
+\eqref{eq:metric-time} and the bounds on the preceding finite
+slab. All finite limiting coordinates to the future are regular.
+The original vertex cannot be a future endpoint of a nonconstant
+curve from this region. Indeed if \(U=0\) throughout, a future
+tangent away from the vertex is outgoing radial null. For a
+geodesic issuing from the vertex, start the estimate at any
+slightly later parameter. No past extension of the initial data
+is required for this conclusion.
+This proves Theorem~\ref{thm:disperse}.

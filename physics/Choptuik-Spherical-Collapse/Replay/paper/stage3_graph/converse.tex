@@ -1,0 +1,225 @@
+\section{G6. The converse with a single generator}\label{sec:converse}
+
+\begin{proposition}[Uniform reconstruction]\label{prop:reconstruction}
+For fixed $d$ and all sufficiently small $\delta>0$, suppose the
+physical returns $w_n=\mathcal P^n(w)$ exist and stay within
+$\delta$ of $f$ in $C^2(D_d)$ for every $n\ge0$. There is an incoming
+generator whose radii in the successive normalized units satisfy
+$\sup_n |r_n-1|\le C_d\delta$. It is unique among generators
+remaining in a fixed small interval about one at every turn.
+With initial labels $Y_0$ on that generator's core, the resulting
+optical orbit exists for all forward optical time and stays within
+$C_d\delta$ of the whole reference curve in $X^2$.
+\end{proposition}
+
+We prove this without assuming any bound on the cumulative timing
+drift. Proximity to the curve means distance to its nearest point,
+with no prescribed phase.
+
+\subsection{Backward feet and selection of a ray}
+
+Independently launch $(U_0,w_n\circ Y_0)$ on $I_0$ at each turn.
+Denote its chart and wave by $Y^{[n]}(t,x),j^{[n]}(t,x)$,
+its next optical event by $\tau_n$, and the factor after reversal
+by $l_n$. Put $X^{[n]}=Y^{[n]}(\tau_n,\cdot)^{-1}$.
+Corollary~\ref{cor:optical-event} and the slope condition imply
+\begin{equation}\label{eq:slabuniform}
+ |\tau_n-L|+|l_n-1|\le C_d\delta,\qquad
+ \|X^{[n]}-Y_0^{-1}\|_{C^3([0,1+1.2d])}\le C_d\delta .
+\end{equation}
+Indeed the initial error in the label pair is bounded by
+$C_d\delta$ by composition with the fixed $Y_0$. The chart gains
+one derivative. The inverse difference estimate uses the smooth
+reference, and \eqref{eq:room} leaves the stated enlarged interval
+available at the terminal event. Shrink $\delta$ so
+$l_n(1+d)<1+1.2d$. All these choices work for every $n$.
+
+The backward foot in the old unit of the new radius $y$ is
+\begin{equation}\label{eq:feet}
+ B_n(y)=Y_0\big(e^{-\nu\tau_n}X^{[n]}(l_ny)\big),\qquad
+ B_*(y)=Y_0(\rho Y_0^{-1}(y)).
+\end{equation}
+In fact the final label is $X^{[n]}(l_n y)$ and the backward
+dilation goes all the way to $I_0$. Each foot is strictly increasing.
+For a fixed smooth outer function $F$ on a compact interval and
+uniformly bounded $C^3$ inner functions $a_1,a_2$ with values
+there, the difference $F\circ a_1-F\circ a_2$ in $C^3$ is bounded by
+$C\|a_1-a_2\|_{C^3}$. This follows by integrating $F'$ along their
+segment and applying the product rule.
+In the inner composition of \eqref{eq:feet}, split off
+$(X^{[n]}-Y_0^{-1})(l_n\,\cdot)$, costing at most
+$\max(1,l_n^3) C_d\delta$, before shifting $Y_0^{-1}$.
+Thus
+\begin{equation}\label{eq:footestimate}
+ \|B_n-B_*\|_{C^3(D_d)}\le C_d\delta ,
+\end{equation}
+with no derivative of order four on a perturbed chart.
+
+Take a closed interval $I=[1-\sigma,1+\sigma]\subset(0,1+d)$
+so small that $1+\sigma<Y_0(-\Delta)$ and
+$\sup_I B_*'<.4$. This is possible since
+$B_*(1)=1$ and $B_*'(1)=\rho$. Then for small $\delta$,
+$\sup_I B_n'\le\kappa=1/2$ and $|B_n(1)-1|<(1-\kappa)\sigma$.
+Consequently each $B_n$ maps $I$ into itself.
+On the complete space of sequences in $I$ with the sup metric,
+$(r_n)\mapsto(B_n(r_{n+1}))$ is a contraction. Its fixed point
+is unique and satisfies
+\begin{equation}\label{eq:onegen}
+ r_n=B_n(r_{n+1}),\qquad
+ \sup_n |r_n-1|\le(1-\kappa)^{-1}\sup_n|B_n(1)-1|\le C_d\delta .
+\end{equation}
+Thus the incoming ray starting at $r_n$ in step $n$ ends at
+$l_n r_{n+1}$ before normalizing that step. We check below that
+the labels, and not just the ray positions, fit together.
+
+\subsection{Uniform control of the relabellings}
+
+In the chosen generator units represent a radius by $Y_0(x)$
+on $0\le x\le1$. Its backward foot in the preceding reference
+coordinates is
+\begin{equation}\label{eq:Pn}
+ p_n(x)=Y_0^{-1}\big(B_n(r_{n+1}Y_0(x))/r_n\big).
+\end{equation}
+The argument of $B_n$ lies in $D_d$. The quotient inside
+$Y_0^{-1}$ lies in $[0,1]$ by order and \eqref{eq:onegen}.
+Using \eqref{eq:footestimate} first for the difference $B_n-B_*$
+and then the smooth composition estimate for the other factors
+gives
+\[
+ p_n(0)=0,\qquad 0<p_n(1)<1,\qquad
+ \|p_n-\rho\,\mathrm{id}\|_{C^3([0,1])}\le C_d\delta .
+\]
+The comparison function here is exactly $\rho x$ by cancellation
+of $Y_0$ with its inverse.
+
+Define increasing bijections of $[0,1]$ starting with
+$\varphi_0=\mathrm{id}$ by
+\begin{equation}\label{eq:phi}
+ \varphi_{n+1}(x)=\frac{\varphi_n(p_n(x))}{\varphi_n(p_n(1))},
+ \qquad k_n=\varphi_n(p_n(1)),\qquad
+ u_n^*=-\nu^{-1}\log k_n .
+\end{equation}
+These bijections are $C^3$ with positive derivative by induction.
+The denominator in this definition removes exactly the contraction
+of the total label interval. Put
+$u_n=\log(\varphi_n'/\varphi_n'(0))$. Then
+\[
+ u_{n+1}=u_n\circ p_n+\log(p_n'/p_n'(0)).
+\]
+On functions vanishing at zero write
+$|u|_*=\max(\|u'\|_\infty,\|u''\|_\infty)$.
+Choose $\delta$ so $\rho/2\le p_n'\le1/2$ and
+$\|p_n''\|_\infty\le1/8$. Then
+\[
+ \max(\|p_n'\|_\infty,\|p_n'\|_\infty^2+\|p_n''\|_\infty)
+ \le\kappa_1=1/2
+\]
+uniformly by the $C^3$ estimate above.
+By the chain rule the first summand costs $\kappa_1 |u_n|_*$.
+The first two derivatives of the second are $p_n''/p_n'$ and
+$p_n'''/p_n'-(p_n''/p_n')^2$, so it costs at most $C_d\delta$.
+Since $u_0=0$ and $u_n(0)=0$, summing this geometric recursion
+bounds $\sup_n\|u_n\|_{C^2}$ by $C_d\delta/(1-\kappa_1)$.
+Integrating $\varphi_n'=e^{u_n}/\int_0^1e^{u_n}$ and using the
+inverse identity with the identity reference yields
+\begin{equation}\label{eq:boundedchart}
+ \sup_n\big(\|\varphi_n-\mathrm{id}\|_{C^3}
+            +\|\varphi_n^{-1}-\mathrm{id}\|_{C^3}
+            +|u_n^*-L|\big)\le C_d\delta .
+\end{equation}
+For the last term use $k_n=\rho+O_d(\delta)$.
+This conclusion required no prior control of the $\varphi_n$
+other than the finite-step positivity of their derivatives.
+
+\subsection{Exact concatenation and capture}
+
+At the beginning of the $n$th interval prescribe the chart and
+oriented wave on the selected core to be
+\begin{equation}\label{eq:chosen}
+ Y^{\rm sel}_n=Y_0\circ\varphi_n^{-1},\qquad
+ j^{\rm sel}_n=r_n w_n(r_nY^{\rm sel}_n).
+\end{equation}
+To prove that these are successive readings without a label
+reset, apply Lemma~\ref{lem:chart-change} to the fresh step
+$Y^{[n]},j^{[n]}$, with its own time origin zero, using
+\[
+ p(x)=Y_0^{-1}\big(r_nY_0(\varphi_n^{-1}(x))\big).
+\]
+This function is increasing, $p(1)=1$, and $p(0)>-\Delta$ by
+the choice of $I$. At time zero the transformed chart and wave
+are precisely \eqref{eq:chosen}. Moreover, from
+\eqref{eq:feet}--\eqref{eq:phi},
+\begin{equation}\label{eq:footidentity}
+ p\big(k_n\varphi_{n+1}(x)\big)
+   =e^{-\nu\tau_n}X^{[n]}\big(l_n r_{n+1}Y_0(x)\big) .
+\end{equation}
+At $x=1$ this gives $p(k_n)=e^{-\nu\tau_n}$. Thus for
+$0\le u\le u_n^*$ the new clock runs exactly over the old
+step, and $p(e^{-\nu u})>0$. The left label in old coordinates
+is $p(0)e^{\nu t}$, inside the available characteristic domain
+because $p(0)>-\Delta$. The full new core is therefore covered.
+
+At the terminal time divide \eqref{eq:footidentity} by $p(k_n)$.
+The left side becomes the old terminal label corresponding to
+the new label $\varphi_{n+1}(x)$. At $x=0$ the radius in the old
+chart is $l_n r_{n+1}$, which is exactly the terminal scale $r(u_n^*)$
+in Lemma~\ref{lem:chart-change}. For any $x$ the new radius
+is therefore $Y_0(x)$. The new wave after reversal is
+$r_{n+1}w_{n+1}(r_{n+1}Y_0(x))$ at that same label by the
+definition of $w_{n+1}$. This gives both formulas
+\eqref{eq:chosen} for $n+1$, and $U$ is determined by the
+derivative of the chart and its normalization. Restoring the factor
+$(-1)^n$ on each interval consequently gives a single optical
+solution by uniqueness, with no discontinuity in the clock or
+label at a seam.
+
+For completeness the estimates on this solution are uniform in
+\emph{continuous} time. By \eqref{eq:boundedchart} the chart
+\eqref{eq:chosen} differs from $Y_0$ in $C^3$ by at most $C_d\delta$.
+Thus $U$ differs from $U_0$ in $C^2$ by the same order, using the
+positive minimum of $J_0$. Put $H_n=r_nY_n^{\rm sel}$. The wave
+difference is the sum
+\[
+ r_n(w_n-f)\circ H_n+(r_n-1) f\circ H_n
+                + (f\circ H_n-f\circ Y_0).
+\]
+The first term costs $C_d\delta$ by the uniform $C^2$ bounds on
+$H_n$ and its range in $D_d$, the second by \eqref{eq:onegen},
+and the last by smoothness of $f$ and
+$\|H_n-Y_0\|_{C^2}\le C_d\delta$. It follows that the oriented
+initial pair of \emph{every} interval is within $C_d\delta$ of
+$z_0$ in $X^2$. Choose $\delta$ so
+$L/2<u_n^*<L+\epsilon_0$ for all $n$.
+Proposition~\ref{prop:optical-flow} on the core bounds the
+difference of the oriented solution at each time $0\le u\le u_n^*$
+from $z_u$ by $C'_d\delta$ in $X^2$. One and the same finite-time
+Lipschitz bound suffices for all $n$ because the initial estimates
+were obtained anew from the foot recursion. It is never raised
+to the $n$th power. The lower bound $L/2$ on every interval gives
+unbounded forward optical time. The curve is invariant under
+$\mathcal S$, so undoing the orientation leaves the same distance
+bound. This proves Proposition~\ref{prop:reconstruction}.\hfill$\square$
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:graph}]
+By Proposition~\ref{prop:reconstruction} and invariance of the
+reference curve under $\mathcal S$, the signed optical samples at all
+multiples of $L$ are within $C'_d\delta$ of this curve, also in
+$X_w$, regardless of the accumulated values of $u_n^*-L$.
+By \eqref{eq:onegen} and \eqref{eq:room}, shrinking $\delta$ ensures
+$r_0Y_0(-\Delta)<1+d$ and permits the full initial launch.
+The samples start at $R_c\mathcal L(w,r_0)$ by
+$\varphi_0=\mathrm{id}$. For sufficiently small $\delta$,
+Lemma~\ref{lem:capture} implies that this point belongs to
+$\mathcal W_w$. By \eqref{eq:onegen}, $r_0$ lies in the
+uniqueness neighborhood of the section implicit function theorem.
+Consequently $p=p_d(h)$ for $w=f+h+pZ$ near $f$.
+
+Fix the retention radius first to satisfy all the smallness
+requirements of the converse. Then shrink $\mathcal V_d$ so the
+section coordinates are in the launch neighborhood and the graph
+orbits of Proposition~\ref{prop:restarts} satisfy this retention
+radius by \eqref{eq:read}. That estimate, absorbing the fixed
+$\alpha^{-1}$ in the constant and including the initial error,
+gives the claimed convergence. This proves both implications for
+the same two neighborhoods.
+\end{proof}

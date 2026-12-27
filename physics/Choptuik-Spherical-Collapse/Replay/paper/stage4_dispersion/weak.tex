@@ -1,0 +1,333 @@
+\section{From a small core to a complete weak cone}\label{sec:weak}
+
+An estimate inside a shrinking ball does not control incoming
+radiation outside it. We propagate a bound for the exterior on
+the entire interval from the original cone to the weak cut.
+Only the trace on one incoming ray is needed. The argument below
+also shows why bounds on the three trace components taken separately
+would leave an unchecked step.
+
+\subsection{The physical trace and the last core section}
+
+Work in units \(R_0=1\). Follow the ray that starts at \(r=1\),
+write \(R=R(t)\) for its radius and set
+\[
+ b_b=b(t,R),\quad R'=-b_b,\quad s=-\log R,\qquad
+ (k_b,q_b,W)=(k,q,Q)(t,R).
+\]
+The required trace has \(0\le k_b<.520,\ |q_b|\le .340\).
+For each closed interval containing \(1000k_b\) the indicated
+lower and upper bounds must hold \emph{at the same time}. The
+last row is a conclusion of the polynomial test below.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(1000k_b\)&0--470&470--490&490--500&500--510&510--520\\
+\midrule
+\(1000|q_b|\) at least&0&124&150&165&180\\
+\(1000|W|\) at most&202&178&169&162&155\\
+\(10^4\) times sign margin&78&170&174&177&179\\
+\bottomrule
+\end{tabular}
+\end{center}
+Paths beginning with \artifact{flow/} or \artifact{boundary/}
+are relative to \artifact{review/escape-independent/}. We apply
+Theorem 1.1 and Sections 4, 6 and 7 of the Stage 4 transfer
+supplement [2]. Let \(\mu\) be the expanding multiplier of the
+signed return and \(\eta\) the unstable projection of the physical
+section direction in the normalization of [2]. For fixed \(p<0\)
+in the stated window let
+\[
+ t_j=\eta p\mu^j,\quad \epsilon_0=.0000151,\quad
+ n_*=\min\{j\ge0: |t_j|\ge24\epsilon_0\},\qquad
+ x_* = |t_{n_*-1}|/\epsilon_0\in[15/64,24].
+\]
+The \(t_j\) are amplitudes, independent of the time coordinate \(t\).
+The index \(n_*\ge44\) is finite for each such \(p\). The radius clock
+at section \(j\) is \(jT\), where \(T\) is the RT half-period.
+The transferred solutions agree with the restriction of any larger
+regular solution by Lemma~\ref{lem:continue}. Each reset preserves
+the edge generator. Restoring the physical scalar sign may change
+both \(q_b,W\) to their negatives, which preserves every row.
+
+\paragraph{Earlier turns.}
+Through \(s=(n_*-4)T\) the transferred errors relative to the
+Reiterer--Trubowitz (RT) trace at equal \(s\) are bounded by
+\((1.7\cdot10^{-7},8.5\cdot10^{-8},1.1\cdot10^{-6})\)
+in the order \(W,q_b,k_b\).
+For clarity, the early joint bounds use the \emph{face} part of
+\artifact{boundary/edge.json}. In optical time the difference
+between the trial face composed with the RT clock and the RT edge
+is \(4\pi\)-periodic with definite parity under a \(2\pi\) shift.
+Given a strip bound \(B\) for \(|\Im t_{\rm opt}|\le1/40\),
+translate the contour in the Fourier coefficients to bound the tail
+past frequency \(j/2\) by
+\[
+ E=\frac{2B e^{-(j+1)/80}}{1-e^{-1/80}},\qquad j=4600.
+\]
+For a sample bound \(G\) on \(N_0=32768\) equispaced optical
+samples per half cycle, the resulting uniform bound is
+\[
+ \frac{G+E}{1-(j\pi/(2N_0))^2/2}+E<2\cdot10^{-14}.
+\]
+Indeed the real truncation is stationary at a nonzero absolute
+maximum, and a sample is within \(\pi/N_0\) up to parity. Apply
+Taylor's formula and the trigonometric Bernstein inequality twice
+as in Section 3 of the mass supplement.
+The face test enlarges each trial sample by this discrepancy and
+by the maximum gap in trial angle times the first absolute frequency
+moment of the trial, then adds the three errors above. The joint
+boxes so obtained meet the table and give
+\(.26958<k_b<.50332\). Only the RT trace repeats with scalar
+reversal. The physical errors are needed through every turn.
+
+\paragraph{Predecessors and signed return.}
+From \(n_*-5\) to \(n_*-1\) the four predecessor comparisons use
+an input amplitude cap \(3.63\cdot10^{-6}\). In particular their
+edge tests apply to the \emph{widened} fields, with each order
+\(j=1,\ldots,4\) of the stencil charged at that cap to the power
+\(j\). The overlap on the first of these four returns is harmless.
+The last comparison from \(n_*-1\) to \(n_*\) uses the negative
+signed chart on \([0,24]\) in \(x_*\). Both comparisons allow
+the weighted input error \(10^{-11}\) in the transfer estimates
+and cover the actual section crossing inside the last slab.
+The records \artifact{flow/predecessor.json} and
+\artifact{flow/cut_negative.json} respectively give
+\(k_b<.508201\) and \(k_b<.511289\), with the joint tests passed.
+
+\paragraph{From the signed launch to the weak cut.}
+The physical reset at \(R_c=e^{-n_*T}\) costs less than .733103
+of each applicable negative launch budget. The group endpoints in
+\(64x_*\) are
+\[
+ 15,20,24,32,48,64,96,128,192,256,384,512,768,1024,1536 .
+\]
+For each of the fourteen closed groups the prefix has 120 slabs of
+label duration \(1/500\). Its restriction for group zero is to
+\([3/16,3/8]\), containing the required \([15/64,5/16]\).
+For the others it is to the actual group. At the first suffix
+face the jump compares to the prefix polynomial restricted to the
+true group. An error bound on the larger domain still applies
+pointwise there. The suffixes use eight equal closed bins per
+group, with \(N_s=320,275,230\) slabs of duration \(4/500\)
+for the first three, next two and last nine groups, respectively.
+A choice at a common endpoint suffices. Two admissible choices
+can give different final cuts on the same solution.
+
+In label time \(\tau\), denote the scaled radius by \(\rho\), so
+\(r=R_c e^{-\tau}\rho\) on this last path. The transfer variables
+give \(Q=\rho M/L^2,\ q=\rho N\) up to the common scalar reversal.
+The bounds \(L>1/20,\ |M/L^2|<83,\ g<7\) hold throughout. The
+weak time \(t_w\) is the physical time of the last face at
+\(\tau=(120+4N_s)/500\), with \(dt/d\tau=R_c e^{-\tau}L(\tau,0)>0\).
+The 112 path enclosures of \artifact{flow/paths.json} give
+\begin{equation}\label{eq:weak-core}
+ .01055762<R_w/R_c<.048639,\qquad
+ \sup_{0\le r\le R_w}|Q(t_w,r)|<.108708,\qquad R_w=R(t_w).
+\end{equation}
+Only \(R_w>0\) and an upper bound of .35 in the second estimate
+will matter. No second restart or small derivative charge on this
+cut is needed.
+
+On these paths \(k_b<.518263\). The late edge bounds use the
+outermost radial cell on \emph{each closed time substep}, whereas
+the terminal \(Q\) bound uses every radial cell of the last substep.
+For a row \([a_0,a_1]\) the test is active whenever
+\(1000k_{\rm hi}\ge a_0,\ -1000k_{\rm lo}\ge-a_1\).
+For a positive floor it tests \(\max(q_{\rm lo},-q_{\rm hi})\)
+against the floor, and tests \(\max(|Q_{\rm lo}|,|Q_{\rm hi}|)\)
+against the cap. Outward tests include both neighbors at a knot.
+The failure flag in \artifact{flow/sweep.cpp} is accumulated by
+maximum, in slot 9 of the two \texttt{domain} arrays above and
+slot 17 of each \texttt{peak} array, counting from zero.
+Thus the joint tests are distinct premises from the marginal
+maxima of the records. We use the stipulated enclosure and flag
+semantics here. Verifying the saved fields does not reproduce
+the underlying interval sweeps.
+
+\subsection{The exterior on finite truncations}
+
+\begin{proposition}[Weak cone]\label{prop:weak}
+Under the preceding hypotheses the solution reaches a smooth
+complete outgoing cone at \(t_w\) with \(\sup_{r\ge0}|Q|\le.35\).
+Through this cut the actual exterior \(r\ge R(t)\) satisfies
+\[
+ |Q|,|q|\le.35,\qquad 0\le k\le\max(k_b,.245).
+\]
+\end{proposition}
+
+\begin{proof}
+Work on an existing compact truncation whose outer edge is an
+incoming ray starting at \(V>1\). In its exterior put
+\[
+ x=\log(r/R),\quad z=e^{-x/4},\quad f_e=z^{10},\quad
+ X=\frac{Rb(t,r)}{r b_b},\quad
+ A=\frac{Q-f_eW}{1-f_e},\quad B_*=\frac7{20}.
+\]
+The numerator vanishes at \(x=0\). Division by the simple zero
+gives a smooth extension with \(A(t,0)=W+2Q_x(t,0)/5\).
+The subtraction couples the exterior to the actual edge at all
+times.
+
+\paragraph{Initial strict inequality.}
+Write \(f\) for the rising RT wave, \(Z\) for the physical initial
+direction and \(c=10^{-50}\). On \(1\le r\le1+2c\) put
+\(F=r^{7/2}(f+pZ)\). From the collar bounds of
+\artifact{boundary/edge.json} use
+\[
+ \begin{aligned}
+ |f(1)|&<.1831,& |f'(1)|&<.660,& |7f(1)/2+f'(1)|&<.01821,\\
+ |f''|&<10^{34},& |pZ|&\le4\cdot10^{-86},&
+ |pZ'|&\le4\cdot10^{-54}.
+ \end{aligned}
+\]
+Thus \(|rF'|<.019\) by differentiating before bounding, since
+\(|f'(r)-f'(1)|\le2\cdot10^{-16}\). The initial \(Q/f_e\)
+is a convex blend of \(F\) and \(f(1)\) on the collar with
+\(f(1)\) first used at \(r=1+c\). As \(W(0)=F(1)\) and
+\(4\cdot10^{-86}<.019\log(1+c)\), its difference from \(W(0)\)
+is bounded by \(.019x\) there. This persists through \(x=4\)
+by the constant tail coefficient. The final taper adds at most
+.184 for \(x\ge4\). Therefore
+\[
+ |A(0,x)|\le .019/(5/2)+.184/(e^{10}-1)<.0077,
+\]
+using \(x/(e^{5x/2}-1)\le2/5\) and continuity at zero.
+The original wave \(w_p=Q(0,r)/r\) for \(r>0\) equals
+\(f+pZ\) through \(1+c\). The final smooth cutoff gives
+\(w_p=0\) for \(r\ge e^5\). By the prescribed shift
+\(h(0,r)=-\int_r^\infty w_p(\xi)\,d\xi\), the original \(h\)
+has the required compact support. This choice cannot be recovered
+from \(Q\) alone.
+
+\paragraph{A putative first contact.}
+At a first \(|A|=B_*\) reverse the scalar signs on the entire
+solution if necessary so \(A=B_*\). All smaller radii in the
+exterior on this slice satisfy \(|A|\le B_*\). Integrate
+\(q_x=Q-q\) to obtain
+\[
+ q=z^4q_b+B_zW+(1-z^4-B_z)P,\qquad
+ B_z=2(z^4-z^{10})/3,\quad |P|\le B_* .
+\]
+Indeed the integral kernel \(e^{u-x}\) on \(0\le u\le x\)
+has masses \(B_z\) and \(1-z^4-B_z\) against \(f_e(u)\) and
+\(1-f_e(u)\). In particular \(2q^2\le.245<1/4\) throughout
+this radial segment. As \(d_x=1-(1+2q^2)d\), larger sources
+\(2q^2\) lower \(d\) at fixed edge data and raise \(k\), hence
+raise \(X\) by \(X_x=(k-1)X,\ X(t,0)=1\). Solving with constant
+sources \(c_i=i/4,\ i=0,1\) gives the bounds
+\[
+ \begin{gathered}
+ K_0\le k\le K_1,\quad X_0\le X\le X_1,\quad
+ D_i=1+k_b+(c_i-k_b)z^{4+i},\\
+ K_i=(1+c_i)(1+k_b)/D_i-1,\qquad X_i=z^{4-i}D_i/(1+c_i).
+ \end{gathered}
+\]
+Each \(D_i\) lies between \(1+c_i\) and \(1+k_b\).
+
+In these variables \(\mathcal T=(R/b_b)D=\partial_s+(1-X)\partial_x\)
+and
+\[
+ \mathcal TQ=X\mathcal F(k,Q,q),\qquad
+ \mathcal F(k,Q,q)=(2k-1)Q+2(1+k)q^3-3kq.
+\]
+In particular \(W_s=\mathcal F(k_b,W,q_b)\). At a positive
+contact with \(x>0\) we have \((1-f_e)\mathcal TA=H(k,X)\), where
+\[
+ \begin{aligned}
+ H(K,Y)={}&Y\mathcal F(K,f_eW+(1-f_e)B_*,q)\\
+ &-f_e\big[\mathcal F(k_b,W,q_b)
+                 +\tfrac52(1-Y)(B_*-W)\big] .
+ \end{aligned}
+\]
+For fixed \(q\) this function is affine separately in \(K,Y\).
+The four corners of the rectangle suffice for an upper bound,
+including the two mixed corners which need not arise from one
+source. The polynomial check below gives on all five reached rows
+\begin{equation}\label{eq:weak-sign}
+ G_{ij}:=\frac{D_iH(K_i,X_j)}{(1-z)z^{4-j}}<-.0078 .
+\end{equation}
+This yields \(\mathcal TA<0\) at every finite contact with \(x>0\).
+
+\paragraph{Contact on the edge.}
+If the first contact is at \(x=0\), apply the preceding radial
+bounds on the same slice for \(x>0\) before passing to the limit.
+The identity for \(\mathcal TA\) there uses \(A\) in place of
+\(B_*\) in \(H\). Keeping the actual \(q\) fixed, the resulting
+error after division by \(1-f_e\) is at most
+\[
+ \left(|X(2k-1)|+\frac{5 f_e|1-X|}{2(1-f_e)}\right)|A-B_*| .
+\]
+This tends to zero since \(X(t,0)=1\) and \(X_x\) is bounded.
+For each corner \((1-z)/(1-f_e)\to1/10\) and
+\(D_i\to1+c_i\le5/4\). Thus \(\mathcal TA\le-.0078/12.5<0\)
+at edge contact. Both moving boundaries are characteristics.
+By uniqueness of the scalar radius ODE, the past incoming ray
+through any point stays between them. A first positive contact
+therefore requires a nonnegative incoming derivative, giving the
+contradiction also at both endpoints.
+
+\paragraph{Exhaustion.}
+The strict comparison yields the claimed bounds on \(Q,q\).
+The inequality for \(k\) follows from
+\(k_x=(1+k)(2q^2-k)\) at each fixed time. In particular one
+must allow for \(k_b<.245\) on the later segments.
+For this fixed member the core through \(t_w\) is compact
+and regular. Outside it \(r\ge R_w>0\), so \(|w|\le.35/R_w\).
+Integrating \((\log g)_x=2q^2\) gives
+\(b\le g\le C_p(1+r)^{.245}\) with \(C_p\) independent of \(V\).
+The outer ray stays above \(V-t_w C_p(1+V)^{.245}\), tending to
+infinity with \(V\), and \(t_w\le1-R_w\) since \(b_b\ge1\).
+For sufficiently large \(V\) the bound keeps this ray above 1.
+Lemma~\ref{lem:continue} then reaches the cut on every such
+truncation. Nested uniqueness exhausts all finite radii. Along
+each outgoing generator \(g\,dr\) is proportional to the affine
+parameter differential by the \(rr\) geodesic equation, and
+\(g\ge1\). Combining the exterior bound with \eqref{eq:weak-core}
+proves the proposition.
+\end{proof}
+
+\subsection{Exact contact margins on the reached rows}
+
+We give the finite sign argument for \eqref{eq:weak-sign}.
+Multiplication by \(D_i\) clears the denominator of \(K_i\).
+The factor \(z^{4-j}\) divides both terms. At \(z=1\),
+\(K_i=k_b,\ X_j=1,\ q=q_b\), so the remaining numerator
+vanishes. Thus \(G_{ij}\) is a polynomial. Its separate degrees
+in \((z,k_b,q_b,W,P)\) are at most \((33+j,2,3,3,3)\).
+Indeed \(D_i(1+K_i)=(1+c_i)(1+k_b)\) is independent of \(z\).
+After removing \(z^{4-j}\), the cubic term has degree at most
+\(4+j+30\), the other terms at most
+\(\max(4+j+5+10,6+j+5+8)\), before division by \(1-z\).
+
+The program \artifact{check_strips.py} adds the row margin in
+the table to \(G_{ij}\) before testing strict negativity. It
+samples the unshifted polynomial at consecutive integer nodes
+starting at 2 in \(z\) and 0 otherwise, using one more node
+than the degree in each coordinate. Here the rational expressions
+are defined since \(D_i\ne0\) at these nodes. Clearing one positive
+common denominator and adding the scaled margin gives exact
+integer samples. The tensor transform comes from
+\artifact{paper/stage4_mass/check_contact.py}. On a coordinate
+interval \([a/D_0,b/D_0]\) it returns the power coefficients of
+\[
+ d_0!\,D_0^{d_0}(1+u)^{d_0}
+ P_0\left(\frac{a+bu}{D_0(1+u)}\right)
+\]
+for the unique degree-\(\le d_0\) interpolant \(P_0\) of the
+input samples. It checks this linear map on each monomial by
+the binomial theorem. Since the unit parameter is \(u/(1+u)\),
+these coefficients are the Bernstein ordinates times positive
+factors. The tensor basis is nonnegative and sums to one, also
+on the boundary.
+
+Use both halves of \(0\le z\le1\), both signs for \(q_b\) with
+the indicated floor and cap .340, the full symmetric \(W\) range
+and four equal parts of \([-.35,.35]\) for \(P\).
+The five rows and four corners give 320 boxes, half for each
+\(j\). All \(160(34+35)\cdot3\cdot4^3=2{,}119{,}680\) shifted
+ordinates are strictly negative. This check uses no saved contact
+coefficients. It strengthens the margin on the relevant rows
+while leaving the physical edge enclosures as explicit inputs.

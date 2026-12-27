@@ -1,0 +1,192 @@
+\section{G5. From an optical orbit to genuine physical returns}
+\label{sec:restart}
+
+A fixed-time optical step discards exterior labels. A physical
+return may occur on either side of that discard. We keep the end
+of the preceding slab available, and identify a smaller set of
+incoming labels which survives every such choice.
+
+\subsection{Events before and after a restriction}
+
+Start with a launch on the strong graph, with $r=r(h)$ as above.
+At time $nL$ restart the optical equation on $I_0$ and keep the
+solution of this slab through $L+\epsilon_0$ in elapsed time. Use
+the actual scalar sign when comparing two overlapping solutions.
+Explicitly, slab $n$ starts from the signed sample
+$\mathcal F^n\mathcal L(w,r)$ multiplied by $\mathcal S^n$.
+At $nL$ this is the restriction of the previous solution. On their
+common times the newer domain is contained in the older one.
+Backward dilation to $nL$ lands in $I_0$ and each integral stays
+between the label and the axis or in the core. Proposition~\ref{prop:optical-flow}
+therefore gives equality on the newer domain. In particular
+the trace at the axis is single valued. Denote fields in these
+common generator units by $j(t,x),Y(t,x)$, always specifying the
+larger slab when we need its extra exterior.
+
+Let $\theta,b_-$ be the strong graph parameters of this launch.
+Both tend to zero with $h$. On slab $n$, for $t=nL+u$,
+$0\le u\le L+\epsilon_0$, the signed state differs from
+$z_{\theta+u}$ in $C^2(I_u)$ by at most
+$C\|b_-\|\alpha^n$. This follows by the uniform finite-slab
+Lipschitz bound applied to \eqref{eq:seq}. The same estimate holds
+in $C^3$ for the charts and in $C^0$ for the time derivative of
+the axial trace. The latter follows by evaluating the equation
+at $x=1$. In these comparisons the signed state uses the factor
+$(-1)^n$ on $j$ only.
+
+Choose $0<\omega<\min(\epsilon_0/3,L/8)$ so that the reference
+axial derivative has constant sign and modulus bounded below in
+$2\omega$-windows about the zeros. Require $|\theta|<\omega/2$.
+For the time interval $[nL-\omega,nL+\omega]$, $n\ge1$, use slab
+$n-1$ throughout. At its two ends the reference signs are opposite
+with a uniform positive margin, and on it the derivative test
+persists for the perturbed trace. On the intervening closed
+intervals the reference stays uniformly off zero by periodicity
+and compactness. At launch the trace is zero and the initial
+derivative has the rising sign. These facts count the events once
+each, including a possible zero on a sample. With $t_0=0$, write
+$t_n=nL+e_n$. The mean value estimate gives
+\begin{equation}\label{eq:events}
+ |e_n+\theta|\le C\|b_-\|\alpha^{n-1}\quad(n\ge1),\qquad
+ \sup_{n\ge0}|e_n|\le |\theta|+C\|b_-\| .
+\end{equation}
+
+For $n\ge1$ read $Y_n=Y(t_n,\cdot)$ and $j_n=(-1)^n j(t_n,\cdot)$
+on slab $n-1$ before its restriction. Use the original launch for
+$n=0$. Thus in this section $j_0$ denotes the perturbed launch
+wave, and its chart is exactly $Y_0$. Define
+\[
+ W_n=j_n\circ Y_n^{-1},\qquad
+ \lambda_n=\sqrt{f'(0)/W_n'(0)} .
+\]
+Thus $W_0(y)=r w(ry)$ where defined and $\lambda_0=1/r$.
+For $n\ge1$, shifting only the smooth reference from phase
+$L+\theta+e_n$ to $L$ gives
+\[
+ \|Y_n-Y_0\|_{C^3}
+  +\|j_n-f\circ Y_0\|_{C^2}
+  +|\lambda_n-1|\le C\|b_-\|\alpha^{n-1}
+\]
+on the available label interval. The last term uses
+$W_n'(0)=j_n'(1)/Y_n'(1)$ with both denominators in the slope
+calculation separated from zero. The domain has left endpoint
+$-\Delta e^{\nu(L+e_n)}$ and hence contains $-D/\rho$ for
+uniformly small $|e_n|$, where $D=3\Delta/4$.
+By \eqref{eq:room}, for small enough launch at fixed $d$,
+$Y_n(-D/\rho)>\lambda_n(1+d)$. The inverse estimate of
+Corollary~\ref{cor:optical-event} gives
+\begin{equation}\label{eq:read}
+ w_0=w,\qquad
+ w_n(y)=\lambda_n W_n(\lambda_n y),\quad
+ \|w_n-f\|_{C^2(D_d)}\le C_d\|b_-\|\alpha^{n-1}
+ \quad(n\ge1).
+\end{equation}
+Here $w_0$ is the given whole profile, even though the first
+optical launch uses only part of it. So far \eqref{eq:read}
+describes readings of an optical orbit. We prove next that
+$w_{n+1}=\mathcal P(w_n)$.
+
+\subsection{An exact overlap on a reserved collar}
+
+At turn $n$ use the new label map
+\begin{equation}\label{eq:launch-label}
+ p(x)=Y_n^{-1}(\lambda_nY_0(x)),\qquad -D\le x\le1 .
+\end{equation}
+This $p$ is local to the present construction and is unrelated to
+the coefficient of $Z$. Its range is available also at $n=0$ by
+the strict input margin $D<\Delta$ and $r\to1$.
+We have $p(1)=1$, $p'>0$ and, uniformly over all $n$,
+\[
+ \|p-\mathrm{id}\|_{C^3([-D,1])}
+ \le C_d\big(|r-1|+\|b_-\|\big).
+\]
+This follows by applying the inverse difference identity of
+Corollary~\ref{cor:optical-event} to $Y_n$, then shifting the
+smooth inverse of $Y_0$ by the slope displacement. In particular,
+at fixed $d$ we may impose simultaneously
+\begin{equation}\label{eq:reserve}
+ \begin{gathered}
+ 11\Delta/16<-p(-D)<13\Delta/16,\qquad
+ \{e^{\nu e_n},\,e^{\nu(e_{n+1}-e_n)}\}\subset(.99,1.01),\\
+ \|Y_{n+1}-Y_0\|_\infty<d/20,\qquad
+ |\lambda_{n+1}-1|<d/20 \quad(n\ge0).
+ \end{gathered}
+\end{equation}
+The first bound uses the reserved quarter of the launch collar.
+Both exponentials can be kept in the indicated open interval
+by \eqref{eq:events}. The last two requirements use the event
+estimates on the preceding uncut slab. The initial segment
+$[p(-D),1]$ of labels lies on the slab used to read the event.
+
+Consider the incoming ray with label $p(-D)$ at $t_n$.
+At any later time $t$ its label is $e^{\nu(t-t_n)}p(-D)$.
+There are two possible positions relative to the cut.
+\begin{itemize}
+\item If $e_n\le0$ and $n\ge1$, the ray first travels on slab
+$n-1$. At $nL$ its label is $e^{-\nu e_n}p(-D)>-\Delta$
+by \eqref{eq:reserve}, so the entire inward interval survives
+the restriction.
+\item If $e_n\ge0$, the left endpoint of slab $n$ at $t_n$
+is $-\Delta e^{\nu e_n}\le-\Delta<p(-D)$. The two slabs agree
+on this region. This also covers $n=0$ directly from launch.
+\end{itemize}
+Thereafter, up to $t_{n+1}$ we use the \emph{uncut} slab $n$,
+whose duration suffices by \eqref{eq:events}. Its left endpoint
+and the chosen ray have the same dilation factor. Thus the entire
+region inward of the chosen ray is available. No resetting of an
+unknown exterior across a time gap is required.
+
+\begin{proposition}\label{prop:restarts}
+For every sufficiently small graph launch,
+the profiles in \eqref{eq:read} are successive physical returns.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:chart-change} with $t_0$ in that lemma equal to
+$t_n$ and with \eqref{eq:launch-label}. Use the sign $(-1)^n$ on
+the old wave. The required new terminal time $u_e$ is determined by
+\[
+ k_e=p^{-1}(e^{-\nu(t_{n+1}-t_n)}),\qquad
+ u_e=-\nu^{-1}\log k_e .
+\]
+It exists, with $0<k_e<1$, because the argument tends uniformly
+to $\rho\in(0,1)$ while $p\to\mathrm{id}$. In particular
+$u_e\to L$ uniformly, so $u_e<L+\epsilon_0$ for all $n$.
+Throughout $0\le u\le u_e$ the denominator $p(k)$ in
+\eqref{eq:clockchange} is positive. The image of
+$[-D e^{\nu u},1]$ under $X$ is exactly
+$[e^{\nu(t-t_n)}p(-D),1]$, the covered region just proved.
+If a switch is needed, the older slab continues past $nL$ and
+agrees with the newer one from $nL$ onward in their overlap.
+One can therefore use the older description on both sides of
+the cut locally and switch inside the overlap. The formula
+defines a solution on the full required slab.
+
+At $u=0$ the scale is $\lambda_n$, the new chart is $Y_0$ and
+the initial wave is $w_n\circ Y_0$ on $[-D,1]$.
+This is precisely the restriction of the fresh unit launch from
+$w_n$ on $I_0$. Uniqueness on the smaller growing interval
+identifies the two solutions through $u_e$. The old and new
+times are strictly increasing, and the scale is positive. Thus
+$u_e$ is the next zero of the fresh launch, with none skipped.
+The new terminal wave after reversal, in radius coordinates, is
+$r(u_e)W_{n+1}(r(u_e)y)$. Its slope factor is
+$\lambda_{n+1}/r(u_e)$.
+
+Finally the old left label at the terminal event is $-h$ where
+$h=-p(-D)e^{\nu(t_{n+1}-t_n)}$.
+Since $2.87<1/\rho<2.88$, \eqref{eq:reserve} gives
+\[
+  1.95\Delta<(.99)(2.87)\tfrac{11}{16}\Delta<h
+       <(1.01)(2.88)\tfrac{13}{16}\Delta<4\Delta .
+\]
+The quadratic remainder $8689(4\Delta)^2/2$ is below $.001d$.
+As $J_0(0)\Delta=2d/3$, the radius there satisfies
+\[
+  Y_{n+1}(-h)>1+(1.30-.001-.05)d
+    >1+1.051d>\lambda_{n+1}(1+d).
+\]
+Hence the normalized reading
+on \emph{all} of $D_d$ is $w_{n+1}$. This proves the assertion
+even when the two consecutive zeros occur on opposite sides
+of their respective restrictions.
+\end{proof}

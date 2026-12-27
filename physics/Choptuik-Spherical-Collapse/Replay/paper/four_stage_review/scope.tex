@@ -1,0 +1,174 @@
+\section{The exponent and the scope of the result}\label{sec:scope}
+
+\subsection{What follows from a bounded mass ratio}
+
+The sign reversal after one physical half-period makes the background a
+fixed point for the signed map. After two steps the scalar returns
+without reflection. The corresponding duration and growing multiplier
+are \(2T\) and \(\mu^2\), so that the exponent is unchanged. Replacing
+\(T\) by \(2T\) alone would double it. The optical duration \(L\)
+is a third quantity and does not measure the shrinking of an areal radius.
+
+\begin{lemma}[Numerical exponent]\label{lem:exponent}
+The duration from Proposition~\ref{prop:rt-local} and the growing
+multiplier from Proposition~\ref{prop:spectrum-local} give the strict
+inequalities in \eqref{eq:gamma}.
+\end{lemma}
+\begin{proof}
+Take the \(T\) entry of \artifact{rt-independent/geometry/certificate.json}
+and the multiplier enclosure \eqref{eq:spec-mu}. Retain the following
+outward endpoints before rounding either error to a short decimal.
+\[
+\begin{aligned}
+ T_-&=1.7227262011139106749857559,&T_+&=1.7227262011139106749857560,\\
+ \mu_-&=100.153465564052157888522280,&
+ \mu_+&=100.153465564052231609695820.
+\end{aligned}
+\]
+For \(1<x\le2\) put \(z=(x-1)/(x+1)\). Integration of the geometric
+series for \(2/(1-z^2)\) gives
+\[
+ S(x)=2\sum_{j=0}^{59}\frac{z^{2j+1}}{2j+1},\qquad
+ S(x)<\log x\le S(x)+\frac{2z^{121}}{121(1-z^2)}=:S^+(x).
+\]
+Apply this to \(2\) and \(\mu_\pm/64\). Exact rational substitution gives
+\[
+\begin{aligned}
+ .3739607160125740487872092
+ &<\frac{T_-}{6 S^+(2)+S^+(\mu_+/64)}
+ <\gamma,\\
+ \gamma &<\frac{T_+}{6S(2)+S(\mu_-/64)}
+ <.3739607160125741085405189 .
+\end{aligned}
+\]
+The calculation in \artifact{chain-audit/joins.py} uses the full
+period enclosure from the RT record and rounds the logarithms out
+at 46 decimal places. The displayed bounds already suffice. Using
+the shorter duration printed in a spectral summary may lose the
+last digits even with the same multiplier.
+\end{proof}
+
+\begin{corollary}
+Subject to the positive-branch hypotheses, the threshold has zero
+limiting mass gap on this family, and
+\[
+  \lim_{p\downarrow0}\frac{\log(M_f(p)/R_0)}{\log p}=\gamma.
+\]
+For a reparametrization \(p=a q^\ell(1+o(1))\) with \(a,\ell>0\) as
+\(q\downarrow0\), the limit with denominator \(\log q\) is \(\ell\gamma\).
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:main} and \(\gamma>0\) first give \(M_f/R_0\to0\).
+The absolute difference between the displayed quotient and \(\gamma\)
+is at most
+\[
+ \frac{\max\{|\log .02510|,|\log 542130|\}}{|\log p|}.
+\]
+Also \(\log p=\ell\log q+\log a+o(1)\). This proves both limits.
+\end{proof}
+In particular a smooth change with nonzero first derivative preserves
+the exponent. The small numerical window has meaning only together
+with the normalization of \(Z\). Its size says little about the physical
+range in a different family.
+
+\illustrate{mass}{What the mass bounds determine.}{%
+Both panels show the same inequalities \eqref{eq:main}, over
+different ranges of \(p\). On the left, the allowed band has
+constant width on a logarithmic mass scale. On the right, division
+by \(\log p\) squeezes the band onto \(\gamma\) as \(p\) decreases.
+No particular mass curve inside the band is assumed.}
+
+The ratio limit above is distinct from a limit of a derivative.
+To see how much information is lost, consider a test function
+\(F(p)=p^\gamma(2+\sin((\log p)^2))\) on \(0<p<1\).
+It satisfies both mass comparisons. The multiplier of \(p^\gamma\)
+has no limit, and the logarithmic derivative of \(F\) equals
+\(\gamma+\log p\) when \((\log p)^2\) is an integer multiple of
+\(2\pi\). Moreover for \(x=-\log p\) the sine attains \(1\) and
+\(-1\) on pairs of sequences with separation tending to zero.
+Uniform continuity excludes an asymptotic continuous periodic
+prefactor in \(x\) for this example. This is a logical test of the
+inequalities, with no claim that \(F\) solves the field equations.
+
+\subsection{Comparison with the literature}
+
+\paragraph{Background and instability.}
+Choptuik's discovery \cite{Choptuik} was numerical and concerned
+universality across different families. Reiterer and Trubowitz
+\cite{RT} rigorously constructed an analytic discretely self-similar
+solution in a region containing the past light cone and explicitly
+left perturbations outside their study. That existence result stands
+independently of the present project. Stage 1 aims to place the
+background and its error in the norms needed here. Stages 2 and 3
+would add a continuum mode count and nonlinear local statement in
+a specified spherical function space. The two coordinate modes and
+the change of regularity at a moving section are essential to that
+interpretation.
+
+\paragraph{From a growth rate to a global mass.}
+The perturbative route to a critical exponent has precedents in
+radiation-fluid collapse \cite{Koike} and in the numerical scalar
+perturbation problem \cite{Gundlach}. Ecker and collaborators
+\cite[eqs.~(69), (71) in the preprint]{Ecker} report estimates
+\(\Delta=3.445453\pm10^{-6}\) and \(\gamma=0.373961\pm10^{-6}\) in
+four dimensions. Here \(2T=3.44545240222782\ldots\), which differs
+in the last displayed digit of their central value. Both quantities
+lie within their estimated errors. This checks clock conventions
+without entering the proof. The added issue here is to control a final
+Bondi observable through the global evolution. A first trapped radius
+alone would give no control on all the later matter outside it.
+The modulation studied in \cite{HodPiran,Gundlach} needs information
+on the phase dependence of the final mass beyond the constants
+in \eqref{eq:main}.
+
+\paragraph{Global geometry and censorship.}
+The continuation of the critical solution was investigated numerically
+in \cite{Global}. The review \cite[p.~38]{Review} distinguishes the
+analytic past-cone construction from the question of the naked
+singularity and regularity up to the Cauchy horizon. Escape of each
+earlier cone with a bounded total Bondi time establishes a precise
+one-sided statement. It does not construct an outgoing geodesic from
+the singular vertex, establish a regularity class at a future Cauchy
+horizon, or decide uniqueness of extensions. Christodoulou's instability
+theorem \cite{Christodoulou} concerns the exceptional character of
+singular outcomes in its own data class. A specially tuned critical
+member neither settles a generic censorship assertion nor contradicts
+that instability result.
+
+\paragraph{Universality and symmetry.}
+The numerical nonspherical analysis \cite{GM} treats degrees of
+freedom absent here. Even in spherical symmetry a retention graph for
+the rescaled core does not identify the entire global threshold.
+Changing the exterior can change the late Bondi mass without changing
+the core evolution up to a given cut. Extending this argument to an
+open class of data would require uniform control of the entrance into
+the tube, the exit phase, and the incoming history on both sides.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.355\linewidth}p{.595\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Status of this argument}\\
+\midrule
+Analytic echo through the past cone & Established separately in \cite{RT}.
+The joint correction and clock are covered by H1.\\[3pt]
+One physical unstable direction & Conditional for the stated signed
+spherical evolution. The count includes the infinite complement.\\[3pt]
+Local codimension one & Conditional for retention in a physical
+section. The radius of this graph is existential.\\[3pt]
+Two-sided threshold and mass law & Conditional for one spacelike
+family in the displayed interval. The mass is the limiting Bondi mass.\\[3pt]
+Periodic correction, universality, general perturbations &
+Unresolved here, as are uniqueness among critical spacetimes and
+identification with a final horizon area mass.\\[3pt]
+Future horizon of the critical member & No extension theorem or
+generic censorship conclusion follows.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The assertion is restricted in two independent ways. The graph is
+local in a rescaled core with a collar. The global comparison uses
+a single exterior prescription. A proof identifying a threshold
+hypersurface in a space of complete asymptotically flat data would
+have to connect these two statements uniformly over that space.

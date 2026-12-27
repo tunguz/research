@@ -1,0 +1,550 @@
+\section{The added region and its spacelike end}\label{sec:end}
+
+In this section $s$ increases towards the past, $v$ increases
+outwards, and $V=V_0=1024$. Write $F=r\psi$, $a=r_s$, $\lambda=r_v$,
+$d=1-2m/r$. Proposition~\ref{prop:collar} gives $s=r(t,V)-V$ and
+$-s_t=b(t,V)>0$. In particular $r(s,V)=V+s$,
+$a=b(t,r)/b(t,V)$ there and $r(0,v)=v$. We extend the collar on
+the outside. We work in units $R_0=1$ throughout. All choices of
+cutoff and interval below are common to the parameter family.
+
+\subsection{Solving the two characteristic equations out to infinity}
+
+\begin{proposition}\label{prop:quadrant}
+There is a smooth solution on $s\ge0,\ v\ge V$, smooth also in
+$p$, agreeing with the finite collar on an open overlap and with
+the prescribed future solution across $s=0$ wherever regular near
+that cone. In the metric
+\[
+ g_4=\Omega_-^2 ds\,dv+r^2d\omega^2,\qquad
+ \Omega_-^2=4a\lambda/d ,
+\]
+we have $2<\Omega_-^2<7$, $1\le a,\lambda\le 5/4$ and $d>.99$.
+\end{proposition}
+
+\begin{proof}
+Denote the original trace on $v=V$ by $f_b$. On a common short
+collar let $L_b$ bound $|f_b'|$. Choose $0<\ell<1$ in this
+collar with $\ell(1+L_b)^2<2^{-24}$. Take a smooth
+$0\le\chi\le1$ equal to one through $1/2$ and zero from $1$
+onwards. Extend the free trace to $s\ge0$ by
+\[
+ F_b(s)=C_p+\int_0^s\chi(u/\ell)f_b'(u)\,du .
+\]
+Thus $\|F_b\|_\infty<2$ and $\|F_b'\|_2<2^{-12}$. Here we used
+$F(0,v)=C_p$ for $v\ge V$ and $|C_p|<.035$. Set
+$Q_b=(F_b'-F_b/(V+s))^2$ and determine the trace mass by
+\[
+ m_b'+\frac{2Q_b}{V+s}m_b=Q_b,\qquad m_b(0)=m(0,V).
+\]
+The integrating factor gives $0\le m_b\le1+\int_0^\infty Q_b
+\le1+2+8/V=385/128$, using $m(0,V)\le M_B(0)<.1522$.
+The coefficients and forcing with all fixed orders of parameter
+derivatives are integrable, since beyond $\ell$ each such
+derivative of $Q_b$ is $O((V+s)^{-2})$. Differentiating the
+integrating factor and the integral solution gives smooth dependence
+in the uniform norm, including continuity of the derivatives by
+dominated convergence. The corner mass and trace are smooth in the
+parameter by the finite construction.
+
+Use the maximum norm of the four bounded continuous fields
+$(a,\lambda,F,m)$ on the entire quadrant. Take the closed ball of
+radius $1/4$ about $(1,1,F_b,m_b)$. From a trial point compute
+\begin{align*}
+ S&=s+v,\quad r=v+\int_0^s a(u,v)\,du,\quad
+ H=\frac{2a\lambda m}{r^2d},\\
+ Y&=\int_0^s(HF/r)(u,v)\,du,\qquad \vartheta=Y-\lambda F/r .
+\end{align*}
+Use the following simultaneous update, with the fields on the
+right all evaluated at the trial point,
+\begin{equation}\label{eq:past-map}
+ \begin{aligned}
+ a^+&=1+\int_V^v H(s,x)\,dx,&
+ \lambda^+&=1+\int_0^s H(u,v)\,du,\\
+ F^+&=F_b+\int_V^v Y(s,x)\,dx,&
+ m^+&=m_b+\int_V^v (d\vartheta^2/\lambda)(s,x)\,dx .
+ \end{aligned}
+\end{equation}
+
+For a size and Lipschitz bound $[c,l]$ add componentwise, multiply
+by $[c',l']$ using $[cc',cl'+lc']$, and invert at a positive floor
+$f$ using $[1/f,l/f^2]$. These rules follow by taking differences
+of products and reciprocals. Put
+\[
+ u=[5/4,1],\quad i=[4/3,16/9],\quad j=[9/4,1],\quad
+ m_*=[417/128,1].
+\]
+The fields $a,\lambda,r/S$ admit $u$ and have floor $3/4$.
+Indeed the variation in $r/S$ costs at most $s/S$ times the
+variation in $a$. Thus their reciprocals admit $i$. For $d$ use
+$D_*=[1,0]+2m_*i/V$ and the floor $1-139/16384=16245/16384$.
+The following pairs apply pointwise,
+\[
+ \begin{array}{c|l}
+ S^2 H & H_*=2u^2m_*i^2 D_*^{-1}\\
+ v^2Y & Y_*=H_*ji/2\\
+ v\vartheta & W_*=Y_*/V+uji\\
+ v^2 d\vartheta^2/\lambda & A_*=D_*iW_*^2 .
+ \end{array}
+\]
+Indeed $\int_0^s(v+x)^{-3}dx\le1/(2v^2)$. In the two integrals
+of $H$ use $\int_V^\infty(s+x)^{-2}dx\le1/V$ and
+$\int_0^\infty(v+x)^{-2}dx\le1/V$. The remaining integrations
+cost $\int_V^\infty x^{-2}dx=1/V$.
+For clarity, $H_*=[177920/9747,15508480/185193]$,
+$Y_*=[88960/3249,96832000/555579]$ and $A_*\le[20,126]$,
+all by multiplication of the rational pairs above. Hence the
+displacement from the ball center and the Lipschitz constant
+are bounded componentwise by
+\[
+  V^{-1}\max(H_*,Y_*,A_*)=
+  [695/25992,189125/1111158]<[.027,.171] .
+\]
+The update contracts strictly into the ball. At its fixed point
+the bounds for the lapse follow already from the ball estimates
+for $a,\lambda,d$. The map is smooth on a uniform neighborhood of
+this point. Indeed $r/S$ is affine with bounded linear part,
+pointwise products and inversions are smooth in the supremum norm
+with the given floors, and all weighted integrations just used
+are bounded linear operators. The derivative of the identity
+minus the update is invertible by a geometric series. The
+implicit function theorem gives smooth parameter dependence in
+the supremum norm, since the resulting nearby solutions still lie
+inside their respective balls.
+
+\paragraph{Regularity and uniqueness on finite rectangles.}
+Write $X=(a,F,m)$ and $W=(r,\lambda,Y)$. The equations are
+\begin{equation}\label{eq:past-rect}
+ X_v=(H,Y,d\vartheta^2/\lambda),\qquad
+ W_s=(a,H,HF/r)
+\end{equation}
+with traces $X(s,V)=(1,F_b,m_b)$ and $W(0,v)=(v,1,0)$.
+In particular $r_v=1+\int_0^s a_v\,du=\lambda$.
+On a compact rectangle where $r,\lambda,a,r-2m$ have positive
+minima, the right sides have a common finite Lipschitz bound $C$
+on the convex hull of the values of two regular solutions.
+In the norm weighted by $e^{-K(|s|+v-V)}$ integration from the
+two traces costs at most $1/K$. Thus $K>C$ gives uniqueness,
+including for a competitor outside the global ball.
+
+The continuous first derivatives $X_v,W_s$ are known.
+Differentiating the integral for $X$ in $s$ gives a linear
+integral equation for $X_s$ with continuous coefficients and
+known forcing involving $W_s$ and the trace. To justify the
+step, the difference quotients solve the same type of equation
+with coefficients averaged on segments between the two values.
+These converge uniformly on compact rectangles and the weighted
+inverse bound is at most $(1-C/K)^{-1}$. The difference quotients
+therefore converge, using one-sided differences at an edge.
+Interchanging the roles gives $W_v$. At order $j$ the equations
+directly give all derivatives with a $v$ on $X$ or an $s$ on $W$
+from order $j-1$. For the missing pure derivatives the same
+linear integral argument applies, the opposite unknown's pure
+derivative already being known. The argument also applies after
+any fixed number of parameter derivatives, inducting in their
+order, since the highest parameter variation enters linearly.
+This proves joint smoothness, including on the traces.
+
+\paragraph{The constraints and the metric.}
+Put $Z_b=F_s-aF/r$. With $\vartheta=F_v-\lambda F/r$ we obtain
+$(Z_b)_v=-a\vartheta/r$ and $\vartheta_s=-\lambda Z_b/r$.
+For $E=m_s-d Z_b^2/a$, differentiation gives
+\[
+ E_v=-2\vartheta^2E/(r\lambda).
+\]
+Indeed $d_s=-2m_s/r+2ma/r^2$ and $d_v=-2m_v/r+2m\lambda/r^2$.
+The terms in $m$ from differentiating $d$ cancel those from
+$\lambda_s=a_v=H$, and the two cross terms in $Z_b\vartheta$
+cancel. The trace equation gives $E(s,V)=0$, so both mass
+constraints hold. Now $m\ge m_b\ge0$, whence $H\ge0$ and
+$a,\lambda\ge1$.
+
+For a direct check let $D=\log(2a\lambda/d)$, the logarithm of
+the radial off-diagonal entry. The two constraints yield
+\[
+ D_s=a_s/a+2Z_b^2/(ra),\qquad
+ D_v=\lambda_v/\lambda+2\vartheta^2/(r\lambda),\qquad
+ D_{sv}=-2H/r-4Z_b\vartheta/r^2 .
+\]
+For the third formula use
+$(\log a)_{vs}=2\lambda Z_b^2/(ar^2d)-2H/r$ and
+$(2Z_b^2/(ra))_v=-4Z_b\vartheta/r^2-2\lambda Z_b^2/(ar^2d)$.
+The radial Christoffel symbols are
+$\Gamma^s_{ss}=D_s$ and $\Gamma^v_{vv}=D_v$. The sphere contributes
+$-2\nabla^2 r/r$ to the radial Ricci tensor, whose quotient term
+is $-D_{sv}$ in the mixed entry and zero on the diagonal.
+Thus these entries are exactly $4\psi_i\psi_j$.
+The angular coefficient is $1-d-2rH/e^D=0$.
+Also $F_{sv}=HF/r$ is the scalar equation. This checks the full
+equations on the quadrant.
+
+\paragraph{Matching across both initial rays.}
+At $s=0$ we have $F=C_p$, $r=v$, $\lambda=1$ and $Y=0$.
+The equation $m_v=d C_p^2/v^2$ therefore gives the prescribed mass
+from the same corner value. On this cone
+$(\log a)_v=2m/(r^2d)=(\log b)_v$, so
+$a(0,v)=b(0,v)/b(0,V)$. This fixes the lapse in the given
+normalization. On $0\le s\le\ell/2$ the inner collar satisfies
+\eqref{eq:past-rect} with identical traces in the common rectangle
+near $V$. Hence the solutions agree on this overlap. On each
+finite $v$-interval the trace at $V$ extends smoothly to negative
+$s$ by the collar. To see existence across $s=0$, hold $W$ close
+to its trace in the uniform norm and solve the first equation
+as an ordinary differential equation in $v$ with that $W$.
+On the compact interval, the positive margins at $s=0$ and
+continuous dependence keep the solution regular for small
+perturbations. The resulting $X$ is locally Lipschitz in $W$
+by the integral difference inequality. Hence the second equation
+is a locally Lipschitz ordinary differential equation in $s$ on
+continuous profiles in $v$. This gives a common short two-sided
+strip, smooth by the preceding argument. Uniqueness matches
+both sides wherever these equations describe the regular fields.
+\end{proof}
+
+\subsection{Choosing a slice and controlling all orders at the end}
+
+\begin{proposition}\label{prop:af-slice}
+There is an increasing spacelike graph $s=B(v)$ joining the
+central cap to infinity. The induced data on $\mathbb R^3$ are
+smooth jointly in the parameter and position, complete, one-ended
+and untrapped. In areal coordinates on the end,
+\[
+ \begin{aligned}
+ g_\Sigma&=d^{-1}dr^2+r^2d\omega^2,\qquad
+ d^{-1}=1+2M_{\rm ADM}/r+O(r^{-2}),\\
+ \psi&=F_\infty/r+O(r^{-2}),\qquad
+ N\psi=O(r^{-3}),\qquad K=O(r^{-4}).
+ \end{aligned}
+\]
+Here $N$ is the future unit normal and $K$ has convention
+$K(X,Y)=g_4(N,\nabla_XY)$. The coefficients $M_{\rm ADM},F_\infty$
+are smooth in $p$. In the remainders every $j$ spatial derivatives
+gain $r^{-j}$, also after any fixed number of parameter derivatives
+at fixed spatial position. The tensor estimates use asymptotically
+Cartesian components.
+\end{proposition}
+
+\begin{proof}
+On the central cap of diagonal time zero,
+$dt/dr=-1/(2b)$ and $dv/dr=1/(2\lambda)$ by $r_t=-b$ at fixed $v$.
+Thus $ds/dr=b(t,V)/(2b)>0$ and the cap is a graph $s=B(v)$ with
+$B(0)=0$. Its slope is positive and uniformly bounded on a common
+short segment, by compactness in $p$. Near the vertex keep this
+cap exactly. Blend its derivative by a fixed smooth convex cutoff
+to the constant $\beta=\ell/(8V)$ before the end of the segment,
+then integrate the derivative. The transition can be placed so
+close to zero that the integral of the cap contribution is less
+than $\ell/8$. Hence $0<B(V)<\ell/4$ and the graph up to $V$
+lies in the collar. Use the overlap of Proposition~\ref{prop:quadrant}
+and for $v\ge V$ solve
+\[
+ B'=(1-\gamma(v))\beta+\gamma(v)\frac{\lambda(B(v),v)}{a(B(v),v)}
+\]
+with a fixed smooth $0\le\gamma\le1$ equal to zero near $V$ and
+one from $V+1$ onwards. The ratio is between $3/5$ and $5/3$.
+This gives a global smooth increasing graph, depending smoothly
+on $p$ on compact sets. Its squared radial line element is
+$\Omega_-^2 B'\,dv^2$. The future radial directions $-\partial_s$
+and $\partial_v$ have opposite signs of the derivative of $r$.
+Also $dr/dv=aB'+\lambda>0$, equal to $2\lambda$ on the end.
+Thus $s\asymp v\asymp r$ there. Areal radius and angle identify
+all slices with the same $\mathbb R^3$, smoothly at zero by the
+unchanged central cap and the even metric coefficients there.
+
+In particular every round sphere on the slice has positive
+outgoing and negative incoming future expansion. Even a smooth
+closed two-surface in the slice cannot be future trapped. At a
+maximum of its radius, its tangent plane is that of the level
+sphere. Orient its spatial unit normal towards increasing $r$.
+Writing $H_S$ for the tangential divergence of this normal and
+$H_r$ for that of the level normal, we have at contact
+$\Delta_S r=|\nabla_\Sigma r|(H_r-H_S)\le0$. This follows by
+tracing the spatial Hessian on the common tangent plane.
+Thus $H_S\ge H_r$, while the normal-time contribution to the
+outgoing expansion is the same trace of $-K$. The surface has
+strictly positive expansion in this null direction at contact.
+
+\paragraph{Uniform estimates before restriction to the graph.}
+In every estimate below, allow any fixed number of differentiations
+in $p$ at fixed labels. The uniform implicit function estimate
+bounds these derivatives of $a,\lambda,F,m$ and therefore of
+$r/S$. In particular the bounds
+\[
+ H=O(S^{-2}),\quad HF/r=O(S^{-3}),\quad
+ a-1=O((V+s)^{-1}),\quad \lambda-1=O(v^{-1})
+\]
+hold by the floors and the two integrations in \eqref{eq:past-map}.
+The following induction proves full decay without assuming a
+joint smooth extension through spatial infinity. Choose either
+\[
+ (x,y,A,y_0)=(s,v,V+s,V)\quad(s>\ell),
+ \qquad (x,y,A,y_0)=(v,s,v,0)\quad(s\ge0)
+\]
+and put $P_x=r_x$, $P_y=r_y$. In each case $S\ge A$ and
+$P_x=1$ on $y=y_0$, where $F$ is constant in $x$. For every
+integer $j\ge1$ we claim
+\begin{equation}\label{eq:pure-end}
+ \partial_x^j(P_x,F,m)=O(A^{-1-j}),\qquad
+ \partial_x^j P_y=O(S^{-2}A^{1-j}).
+\end{equation}
+Assume the bounds through $j-1$, using only the uniform bounds
+when $j=1$. Since $\partial_x^i r=\partial_x^{i-1}P_x$,
+$\partial_x^i r=O(A^{1-i})$ for $1\le i\le j$. Consequently
+$\partial_x^i r^{-k}=O(S^{-k}A^{-i})$ for $k>0$ and
+$0\le i\le j$. This follows term by term in the product rule,
+since each positive-order derivative of $r$ is divided by $r$.
+By the same rule $d^{\pm1}$ has derivatives $O(A^{-i})$
+through order $j-1$. Thus
+\[
+ \partial_x^{j-1}H=O(S^{-2}A^{1-j}),\qquad
+ \partial_x^{j-1}(HF/r)=O(S^{-3}A^{1-j}).
+\]
+The first is $\partial_x^jP_y$. Integrating the second from $y_0$
+to $y$ gives $\partial_x^j F$ since $\int_{y_0}^y (x+y')^{-3}\,dy'
+\le1/(2A^2)$.
+Next $F_x-P_xF/r$ has derivatives $O(A^{-1-i})$ through
+$i=j-1$, using the just obtained order $j$ for $F$. Applying
+$\partial_x^{j-1}$ to
+$m_x=d(F_x-P_xF/r)^2/P_x$ gives the required mass estimate.
+This also bounds the missing order $j$ of $d^{\pm1}$. Finally
+\[
+ (\log P_x)_y=2P_y m/(r^2d)
+\]
+has $j$th $x$-derivative $O(S^{-2}A^{-j})$ on the right.
+Integrating gives $O(A^{-1-j})$ for $\partial_x^j\log P_x$
+and hence for $\partial_x^jP_x$. No order $j$ derivative of
+$P_x$ entered the right side. This proves \eqref{eq:pure-end},
+including its parameter assertion because the product estimates
+apply to each parameter variation separately.
+
+In any sector $s\asymp v$ at large radius, for every total order
+$j\ge1$ we now have
+\begin{equation}\label{eq:mixed-end}
+ \partial_{s,v}^{j}(a,\lambda,F,m)=O(v^{-1-j}).
+\end{equation}
+Indeed the pure derivatives are known. In an induction on total
+order, compute mixed derivatives of $a,\lambda$ by $a_v=\lambda_s=H$,
+then those of $F$ by $F_{sv}=HF/r$. The necessary derivatives of
+$r$ through order $j$ are $O(v^{1-i})$ at order $i$ from the lower
+orders of $a,\lambda$. Each derivative of $H$ or $HF/r$ used here
+therefore gains one inverse power. Finally use a mass constraint
+with $j-1$ derivatives. It requires $F$ through order $j$, now
+available, and $m$ only through order $j-1$. This proves the
+mixed assertion in the same order of operations for all fixed
+parameter derivatives.
+
+\paragraph{Transporting decay to a fixed spatial manifold.}
+Set $q=\lambda/a$. In the sector just considered, $q-1=O(v^{-1})$
+and its derivatives of positive spatial order $i$ are
+$O(v^{-1-i})$, with all parameter orders allowed. On the end
+$B'=q(B,v)$. For $k\ge1$, $B_k=\partial_p^k B$ satisfies
+\[
+ B_k'=q_s(B,v) B_k+G_k .
+\]
+The direct parameter term is $O(v^{-1})$. Every other term of
+$G_k$ contains $i\ge1$ lower parameter derivatives of $B$
+multiplied by an $s$-derivative of order $i$ of a parameter
+derivative of $q$. If the lower derivatives are $O(1+\log v)$,
+these terms cost $O(v^{-1-i}(1+\log v)^i)$. Thus $G_k=O(v^{-1})$
+also for the base case $k=1$. Since $q_s=O(v^{-2})$, the linear
+integrating factor is uniformly bounded above and below. Induction
+gives $B_k=O(1+\log v)$ at every order. Also $B=v+O(1+\log v)$.
+
+Write $\mathcal R(p,v)=r(B(v),v)$ with the parameter dependence
+of the fields understood. At fixed labels
+$r-v-s=\int_0^s(a-1)\,du=O(1+\log(V+s))$ with all parameter
+derivatives. For $k\ge1$ the only term in
+$\partial_p^k\mathcal R$ using a highest derivative of the
+graph is $a B_k$. The other terms having $i\ge1$ argument
+variations use $\partial_s^i r$ with possible parameter
+derivatives. For $i=1$ the coefficient is bounded, and for
+$i\ge2$ it is $O(v^{-i})$ by \eqref{eq:mixed-end}. Therefore
+$\partial_p^k\mathcal R=O(1+\log v)$.
+
+For precision, a field with estimates
+$\partial_{s,v}^i G=O(v^{-b-i})$ for all $i\ge0$ and all fixed
+parameter orders restricts to $O(v^{-b})$ with those parameter
+orders along $B$. Each of $i$ argument variations costs at most
+a logarithm, absorbed by $v^{-i}$. The same estimates hold with
+$j$ additional total $v$-derivatives and exponent $b+j$.
+Indeed the differential along the graph acts by
+$\partial_v+q\partial_s$, which sends the stated class of fields
+to that with exponent increased by one, by the product rule.
+In particular $\partial_v\mathcal R=2\lambda(B,v)$ has bounded
+parameter derivatives with all subsequent $j$ derivatives
+$O(v^{-j})$.
+
+Invert $\mathcal R$ on the end to get $v=\mathcal V(p,r)$.
+Its parameter derivatives of positive order at fixed $r$ are
+$O(1+\log r)$. Differentiate the inverse identity successively.
+Divide by $2\lambda\ge2$, using the previous bound for the pure
+parameter term. A term involving $i\ge1$ lower derivatives of
+$\mathcal V$ costs $O(v^{1-i}(1+\log v)^i)$ by the estimates
+for $\partial_v^i\mathcal R$, sufficient for this induction.
+In computing spatial derivatives of a field restricted to the
+graph one may first apply the operator
+\[
+ T=\frac{1}{2a}\partial_s+\frac{1}{2\lambda}\partial_v
+\]
+repeatedly, since this is differentiation by areal radius.
+It increases the decay exponent by one each time. Then
+substitute $s=B(\mathcal V)$ and $v=\mathcal V$. The preceding
+bounds absorb every resulting parameter logarithm. In particular
+$TF,Tm$ on the slice are $O(r^{-2})$ with every fixed parameter
+order. Integrating to infinity gives smooth limits
+$F_\infty,m_\infty$ with $O(r^{-1})$ errors at all parameter
+orders by uniform integrability. Here $F_\infty$ is the spatial
+limit and need not be the constant $C_p$ on the given null cone.
+
+\paragraph{Induced tensors and the mass integral.}
+On the end $Tr=1$ and the future unit normal is
+\[
+ N=\frac{\sqrt d}{2}(-a^{-1}\partial_s+\lambda^{-1}\partial_v).
+\]
+Directly $g_4(T,T)=1/d$ and $Nr=0$, so $N\psi=(NF)/r=O(r^{-3})$.
+The angular eigenvalues of $K$ vanish since $Nr=0$. For the
+radial one, the $s$ component of $\nabla_T T$ equals
+$(D_s-a_s/a-H/\lambda)/(4a^2)$, and the $v$ component equals
+$(D_v-\lambda_v/\lambda-H/a)/(4\lambda^2)$, using the connection
+in Proposition~\ref{prop:quadrant}. Hence
+\[
+ d\,g_4(N,\nabla_T T)
+ =\frac{\sqrt d}{2r}\left(\frac{Z_b^2}{a^2}
+                    -\frac{\vartheta^2}{\lambda^2}\right)
+ =-2r(N\psi)(T\psi)=O(r^{-4}).
+\]
+All estimates persist under the differentiations just proved.
+The constraints hold by restriction from the spacetime equations.
+The radial length to infinity diverges and the inner part is
+smooth with compact radial sublevels, giving completeness.
+In Cartesian coordinates $x_i$ put $n_i=x_i/r$ and
+$f_d=d^{-1}-1$. Then $(g_\Sigma)_{ij}=\delta_{ij}+f_d n_i n_j$
+and $K_{ij}$ is its radial eigenvalue times $d^{-1}n_i n_j$.
+Spatial derivatives of order $j$ of $n_i$ are $O(r^{-j})$,
+so radial estimates give the asserted Cartesian ones.
+The ADM integrand
+$n_i(\partial_j(g_\Sigma)_{ij}-\partial_i(g_\Sigma)_{jj})$
+equals $2f_d/r$ upon summing repeated indices. The surface
+integral with factor $1/(16\pi)$ is $rf_d/2=m/d$, tending to
+$m_\infty$. Expanding $(1-2m/r)^{-1}$ gives the claimed metric
+coefficient.
+\end{proof}
+
+\subsection{Escaping cuts, energy bookkeeping and geodesics}
+
+\begin{proposition}\label{prop:past-cuts}
+The portion $0\le s\le B(v)$ adds earlier escaping cuts with
+a smooth null end across the prescribed cut and with
+\[
+ 0\le M_{\rm ADM}-M_B(0)<10^{-6}.
+\]
+A future causal geodesic in this portion either reaches the
+prescribed cone, extends at a regular finite endpoint or has
+infinite future affine length.
+\end{proposition}
+
+\begin{proof}
+For fixed $s\ge0$ the outgoing generator in the added region
+runs to $v=\infty$ since $B$ increases without bound.
+Its radial affine differential is a positive constant times
+$\Omega_-^2\,dv$ by the radial connection. The lower lapse bound
+gives infinite affine length. To make the end regular for all
+cuts in a bounded $s$-interval, set
+\[
+ z=1/v,\quad R_1=r-v,\quad P=1+zR_1,\quad
+ J_1=Y/z^2,\quad h_1=2a\lambda m/(P^2d),\quad d=1-2mz/P.
+\]
+Then
+\begin{align*}
+ (a,F,m)_z&=(-h_1,-J_1,-d(zJ_1-\lambda F/P)^2/\lambda),\\
+ (R_1,\lambda,J_1)_s&=(a,z^2h_1,zh_1F/P).
+\end{align*}
+The second triple has trace $(0,1,0)$ at $s=0$. The first has
+a smooth trace at $z=1/V$. All fields are bounded on this strip,
+since $|R_1|\le5s/4$ and $|J_1|<28$, with $P\ge3/4$ and
+the same positive floors on $d,\lambda$ as before. On rectangles
+$z\ge\varepsilon>0$ the weighted integral and differentiated
+estimates of \eqref{eq:past-rect} apply with $1/V-z$ replacing
+$v-V$. Their constants are uniform in $\varepsilon$ by the
+bounded lengths, uniform floors and bounded derivatives of
+the right sides on the range. Thus each derivative has a
+continuous limit at zero by the bound for the next derivative.
+The same ordinary differential equation argument as at the end
+of Proposition~\ref{prop:quadrant} solves on a short strip across
+$s=0$ using the trace at $V$ continued from the collar and now
+including $z=0$. At every finite label the solutions agree by
+uniqueness. This gives a common smooth conformal chart through
+the prescribed cut.
+
+The rescaled metric is $-\Omega_-^2 ds\,dz+P^2d\omega^2$.
+At $z=0$, $P=d=\lambda=1$, the last identity also following
+from the second equation and its trace. The retarded time with
+unit sphere and cross term $2\,dU_B\,dz$ at the boundary satisfies
+$dU_B=-2a(s,\infty)\,ds$. This increases towards the future and
+is affine there, since the tangential derivative of the
+normalized cross coefficient vanishes. As $a\ge1$, the added
+cuts extend to unbounded negative retarded time.
+
+Let $M(s)=m(s,\infty)$ and $\mathcal F(s)=F(s,\infty)$.
+Taking the limit in the $s$ constraint gives
+\[
+ M'(s)=\mathcal F'(s)^2/a(s,\infty).
+\]
+The bound $v^2|m_v|\le20$ gives
+$|M(s)-m(s,v)|\le20/v$ uniformly even for unbounded $s$.
+Since $B$ runs through every sufficiently large $s$,
+Proposition~\ref{prop:af-slice} implies
+$\lim_{s\to\infty}M(s)=M_{\rm ADM}$.
+Also $M(0)=M_B(0)$. By the pair for $Y$ and
+$F_{sv}=HF/r$,
+\[
+ |\mathcal F'(s)-F_b'(s)|
+ \le \int_V^\infty |HF/r|(s,x)\,dx
+ \le \frac{28}{(V+s)^2}.
+\]
+Consequently
+\[
+ 0\le M_{\rm ADM}-M_B(0)
+ =\int_0^\infty \frac{\mathcal F'(s)^2}{a(s,\infty)}\,ds
+ \le \left(2^{-12}+\frac{28}{\sqrt3\,V^{3/2}}\right)^2
+ <10^{-6},
+\]
+where $433/250<\sqrt3$ suffices. This energy belongs to cuts
+strictly earlier than the prescribed one. It contributes no
+additive term to any later Bondi mass estimate.
+
+Finally let an affinely parametrized future causal geodesic
+stay in the added region. Along it $s$ is nonincreasing and
+$v$ is nondecreasing. For bounded $v$ both labels converge.
+At positive limiting radius the angular length is finite by
+$r|\dot\omega|\le\Omega_-\sqrt{-\dot s\dot v}$
+and the arithmetic-geometric mean inequality. At the center
+the angular spheres collapse to one point. Thus there is a
+regular endpoint in a local chart, including across the cone
+if necessary. Near it a local temporal coordinate $\tau$ bounds
+all coordinate velocities by $C\dot\tau$ by compactness of the
+causal directions normalized by $\dot\tau=1$. The geodesic
+equation gives $|d\log\dot\tau/d\tau|\le C'$. If the affine
+interval is finite, the velocities remain bounded and have
+limits by the equation. This gives continuation.
+
+For $v\to\infty$ one has $\dot v>0$ on the end. A zero would
+force zero angular velocity and the geodesic would be the
+incoming radial null ray of constant $v$ by uniqueness. The
+angular equation conserves $J_\omega=r^2|\dot\omega|$ and
+$\Gamma^v_{AB}=-2ra\,\omega_{AB}/\Omega_-^2$ for the unit
+sphere metric $\omega_{AB}$. Hence
+\[
+ \ddot v=-(\log\Omega_-^2)_v\dot v^2+
+               \frac{2aJ_\omega^2}{\Omega_-^2 r^3}.
+\]
+Smoothness in $z$ on bounded $s$-intervals gives
+$|(\log\Omega_-^2)_v|\le C/v^2$ since
+$\partial_v=-z^2\partial_z$. With $r\ge3v/4$ we obtain
+\[
+ \frac{d(\dot v^2)}{dv}\le C_1v^{-2}\dot v^2+C_2J_\omega^2 v^{-3}.
+\]
+Both coefficients are integrable at infinity, so the integrating
+factor bounds $\dot v$ from above. Unbounded $v$ therefore costs
+infinite affine time.
+\end{proof}

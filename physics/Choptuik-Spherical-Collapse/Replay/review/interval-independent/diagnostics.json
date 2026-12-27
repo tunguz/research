@@ -1,0 +1,26 @@
+{
+  "decimal": {
+    "input": "-1/4",
+    "outputs": {
+      "check_cuts.outward": "-1.750000000000",
+      "check_mass.printed": "-1.75000000",
+      "contour.decimal": "-1.75000000"
+    },
+    "too_low_for_upper": [
+      "check_mass.printed",
+      "check_cuts.outward",
+      "contour.decimal"
+    ]
+  },
+  "status": "OUT_OF_CONTRACT_EXAMPLES",
+  "temporal": {
+    "exact": "2097152",
+    "expected": 9223372036854775809,
+    "first_difference": -9223372036854775807,
+    "miss": true,
+    "peak_bounds": [
+      "1/4398046511104",
+      "1/4398046511104"
+    ]
+  }
+}

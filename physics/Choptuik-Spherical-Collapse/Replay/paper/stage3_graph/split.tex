@@ -1,0 +1,164 @@
+\section{Changing the launch and separating the label freedom}
+\label{sec:split}
+
+We need an exact identity on the domain where two descriptions are
+defined. At first we use it with a fixed generator. Later we use it
+to move that generator at an event. A prime on a scalar function of
+one variable denotes its ordinary derivative.
+
+\begin{lemma}[Transport of a new label]\label{lem:chart-change}
+Take an optical solution of \eqref{eq:optical} starting at time
+$t_0$ and an increasing $C^{i+1}$ function $p$ with $p'>0$ and
+$p(1)=1$. It maps the new initial labels to the old ones.
+In new optical time $u$ and label $\xi$ put
+\begin{equation}\label{eq:clockchange}
+ k=e^{-\nu u},\qquad
+ t=t_0-\nu^{-1}\log p(k),\qquad
+ X=\frac{p(k\xi)}{p(k)},\qquad
+ r(u)=Y(t,X(u,0)).
+\end{equation}
+Suppose $p(k)>0$ and $X$ stays in the old domain for the whole
+new interval, including $0$ and $1$. Then the new solution is
+\begin{equation}\label{eq:new-chart}
+ \widehat Y=Y(t,X)/r,\qquad \widehat J=J(t,X)X_\xi/r,\qquad
+ \widehat U=\log(\widehat J/\widehat J(u,0)),\qquad
+ \widehat j=rj(t,X).
+\end{equation}
+This holds for $i=1,2$ on the core and on any admissible growing
+interval. One may also reverse the scalar throughout.
+\end{lemma}
+
+\begin{proof}
+We have $X(u,1)=1$, $X_\xi>0$ and $r>0$ by strict order.
+Write $\sigma=k p'(k)/p(k)=t'(u)=X_\xi(u,1)>0$. For
+$\widehat{\mathcal T}=\partial_u+\nu\xi\partial_\xi$,
+\[
+ \widehat{\mathcal T}X=\nu\sigma X,\qquad
+ \widehat{\mathcal T}\log X_\xi=\nu(\sigma-1).
+\]
+Thus the derivative of any pulled-back old field is $\sigma$ times
+its old transport derivative. The integral of $\widehat J$ on
+$[0,1]$ is one. Substitution in the constraints, with old fields
+on the right evaluated at $(t,X)$, gives
+\[
+ \widehat n=rn,\quad \widehat B=\sigma B/r,\quad
+ \widehat K=\sigma K/r,\quad \widehat H_b=\sigma r H_b,\quad
+ \widehat F=\sigma F .
+\]
+For example the exponential defining $B$ is invariant under the
+substitution, and its axis prefactor gains $X_\xi(u,1)/r$.
+The equation for $Y$ at $\xi=0$ now gives
+$r'/r=\sigma c-\widehat c$. Hence
+\[
+ \widehat{\mathcal T}\log\widehat J
+  =\sigma(c-\nu-F)+\nu(\sigma-1)-r'/r
+  =\widehat c-\nu-\widehat F.
+\]
+Subtract the value at zero. In the wave equation the pointwise
+coefficient becomes $\sigma(2F-c)+r'/r=2\widehat F-\widehat c$.
+The remaining term gains $\sigma r$, exactly as in the transformed
+constraints. This proves \eqref{eq:optical} with the stated data by
+uniqueness. These are identities of first derivatives, valid also
+at either endpoint by extension. In particular, $p(0)$ need not be
+zero. The new physical clock has derivative $\widehat c$ and its
+generator is the old incoming ray with initial label $p(0)$.
+\end{proof}
+
+\begin{proposition}[Core splitting]\label{prop:split}
+On each $X^i$, $i=1,2$, let $\mathcal F$ be the optical time-$L$
+map followed by $\mathcal S$, and $A_*=D\mathcal F(z_0)$.
+The only spectral values of $A_*$ in $|\zeta|\ge .9$ are
+$1,\rho^{-1},\mu$. Each is simple. The neutral line is spanned by
+$\dot z_0=(d/d\theta)z_\theta|_{\theta=0}$.
+The projections on these lines are consistent under $X^2\to X^1$.
+Modulo the physical phase, the two expanding lines map
+isomorphically to the two physical expanding lines.
+\end{proposition}
+
+\begin{proof}
+For an initial variation let
+\[
+ \delta Y=\mathcal I\left[J_0\left(\delta U-
+                       \int_0^1 J_0\delta U\right)\right],\qquad
+ Q_0(\delta U,\delta j)
+    =[\delta j-(f'\circ Y_0)\delta Y]\circ Y_0^{-1}.
+\]
+This is the fixed-position wave variation. Let $Q$ be $Q_0$
+followed by the quotient to $C^i([0,1])/\mathbb R a$. In spectral
+arguments take the complexified quotient. Both maps are bounded.
+For $Q$ choose the representative $g-g(0)a/a(0)$ and lift it by
+composition with $Y_0$ in the wave slot, taking the other slot
+zero. This is a bounded right inverse.
+
+Write $P_*$ for the signed linear map at fixed physical duration
+$T$. For smooth variations the endpoint in the optical flow is
+evaluated at physical duration $\int_0^L c\,dt$. Differentiating
+at fixed physical radius coordinate and applying the final sign gives
+\begin{equation}\label{eq:Q0}
+ Q_0 A_*=P_* Q_0 +a\,D\left(\int_0^L c\,dt\right)(z_0).
+\end{equation}
+The time term has positive sign since $-w_{*,s}(T)=a$.
+The optical flow and fixed-duration variation were justified in
+G1--G3. For instance, on a smooth data curve one may work one
+level higher to justify differentiation of the inverse and the
+clock. Both sides of \eqref{eq:Q0} are bounded at the original
+level. Smooth variations with $\delta U(0)=0$ are dense, by
+approximating the highest derivatives and integrating. Thus
+$QA_*=\overline P_*Q$, where $\overline P_*$ is the physical
+quotient by the simple phase line.
+
+\paragraph{The kernel.}
+The entire reference curve consists of fixed points of $\mathcal F$.
+Its tangent maps by $Q_0$ to $c(0)a$ with $c(0)>0$. Thus each member
+of $\ker Q$ is uniquely a multiple of $\dot z_0$ plus a member of
+$\ker Q_0$. In the latter space put $h=\delta Y/Y_0'$. This function
+is $C^{i+1}$, vanishes at both endpoints, and determines the pair by
+\[
+ \delta U=U_0'h+h'-h'(0),\qquad \delta j=j_0'h ,
+ \qquad j_0=f\circ Y_0.
+\]
+Indeed $\delta J/J_0$ is the variation of $\log J$, and its value at
+zero subtracts out of $\delta U$. Conversely every such $h$ arises by
+differentiating the launch relabelled by $p(x)=x+\varepsilon h(x)$,
+which fixes the generator. The formulas give bounded mutually
+inverse maps in the stated norms.
+
+For this $p$, Lemma~\ref{lem:chart-change} on the core has $r=1$.
+At $u=L$ the old time is $-\log p(\rho)/\nu$ and the relabelling
+is $p(\rho x)/p(\rho)$. Apply the sign change and differentiate at
+$\varepsilon=0$. In phase and label coordinates the kernel block is
+\[
+ (\theta,h)\ \longmapsto\
+ \left(\theta-\frac{h(\rho)}{\nu\rho},\
+       \frac{h(\rho x)-xh(\rho)}{\rho}\right).
+\]
+To diagonalize the estimate on the second component take
+$u=h'-h'(0)$. It determines $h$ since $h'(0)=-\int_0^1u$.
+The new $u$ is $u(\rho x)$. The maximum norm of its derivatives
+of positive order through $i$ is equivalent to the full norm
+because $u(0)=0$. The block therefore contracts by at most $\rho$.
+This gives one simple eigenvalue $1$ on the kernel and no other
+spectrum outside radius $\rho$.
+
+\paragraph{Resolvents.}
+The phase line of $P_*$ has a complementary invariant subspace
+given by its Riesz projection, so the quotient has precisely the
+remaining splitting of Proposition~\ref{prop:physical-count}.
+In the direct sum given by the right inverse of $Q$, the operator
+$A_*$ is upper triangular with diagonal blocks the kernel operator
+and $\overline P_*$. If $\zeta$ misses both spectra, writing $D_1,D_2$
+for the two diagonal resolvents and $H_{12}$ for the upper right
+block of $A_*$ gives upper right resolvent block $D_1H_{12}D_2$.
+At each of the three isolated outer values, integrating this
+resolvent on a small circle gives a projection with one rank-one
+diagonal and one zero diagonal. For a projection
+$\left(\begin{smallmatrix}P&B\\0&0\end{smallmatrix}\right)$ one
+has $PB=B$, and in the opposite case $B=BP$. Thus the whole
+projection has rank one, and for the two expanding values it maps
+bijectively onto the quotient line under $Q$. The diagonal
+resolvent formula excludes every other outer value. Common contours
+and uniqueness of inverse images on $X^1$ give compatibility under
+the stronger inclusion. In particular the real growing coordinate
+on the quotient can be measured by $\Lambda\mathcal J_0$ since it
+annihilates $a$. This finishes the proof.
+\end{proof}

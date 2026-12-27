@@ -1,0 +1,278 @@
+{
+  "controls": {
+    "commands": {
+      "arb_tests": "-m pytest -q -p no:cacheprovider review/trial-reconstruction/arbcheck",
+      "boundary_tests": "-S review/turn-reconstruction/boundary/test_boundary.py -v",
+      "cylinder": "-S review/positive-reconstruction/cylinder/test_cylinder.py -v",
+      "endpoints": "-S review/turn-reconstruction/templates/endpoints.py --out $work/turn/templates",
+      "faces": "-S review/whole-reconstruction-audit/faces.py --work $work --out $work/faces.json",
+      "gain": "review/gain-reconstruction/verify.py --prior review/spectral-independent/finite.json",
+      "gain_tests": "-m pytest -q -p no:cacheprovider review/gain-reconstruction",
+      "global_cauchy_check_bounds": "-S paper/global_cauchy/check_bounds.py",
+      "global_cauchy_check_identities": "paper/global_cauchy/check_identities.py",
+      "global_cauchy_test_controls": "-S paper/global_cauchy/test_controls.py",
+      "joins": "-S review/whole-reconstruction-audit/test_joins.py -v",
+      "negative_early": "-S review/negative-independent/early_tests.py -v",
+      "negative_join": "review/negative-independent/test_join.py -v",
+      "negative_kernel": "-S review/negative-independent/test_kernel.py -v",
+      "negative_section": "review/negative-independent/section_tests.py -v",
+      "notes": "-S review/whole-reconstruction-audit/notes.py $work",
+      "packet_tests": "-S -m unittest discover -s review/trial-reconstruction/packets -v",
+      "paper_claims": "-S paper/four_stage_review/check_claims.py",
+      "periodic": "review/positive-reconstruction/periodic/test_periodic.py -v",
+      "positive_proposals": "-S review/positive-reconstruction/test_proposals.py --work $work/positive",
+      "positive_sweep": "-S review/positive-reconstruction/test_sweep.py --work $work/positive --turn $work/turn",
+      "raw_inventory": "-S paper/four_stage_review/bundle.py --verify-inputs",
+      "records": "-S review/trapping-independent/review_records.py",
+      "release_replay": "-S review/chain-audit/replay.py",
+      "rt": "-S review/rt-reconstruction/verify.py --match",
+      "rt_prior": "-S review/rt-independent/verify.py",
+      "rt_run": "-S review/rt-reconstruction/verify.py --results $work/rt/results --match",
+      "signs": "-S review/whole-reconstruction-audit/signs.py --out $work/signs.json",
+      "spectral": "review/spectral-reconstruction/verify.py",
+      "spectral_tests": "-m pytest -q -p no:cacheprovider review/spectral-reconstruction",
+      "stage3_graph_check_inputs": "-S paper/stage3_graph/check_inputs.py",
+      "stage3_graph_test_controls": "-S paper/stage3_graph/test_controls.py",
+      "stage3_interface": "-S review/return-reconstruction/test_graph.py --gain $work/gain --trial $work/turn/trial --axis $work/return/output/axis/certificate.json",
+      "stage4_dispersion_check_cuts": "-S paper/stage4_dispersion/check_cuts.py",
+      "stage4_dispersion_check_identities": "paper/stage4_dispersion/check_identities.py",
+      "stage4_dispersion_check_strips": "-S paper/stage4_dispersion/check_strips.py",
+      "stage4_dispersion_test_cuts": "-S paper/stage4_dispersion/test_cuts.py",
+      "stage4_mass_check_contact": "-S paper/stage4_mass/check_contact.py",
+      "stage4_mass_check_leaves": "-S paper/stage4_mass/check_leaves.py --clock tmp/stage4-clock",
+      "stage4_mass_check_mass": "-S paper/stage4_mass/check_mass.py",
+      "stage4_mass_check_periodic": "paper/stage4_mass/check_periodic.py",
+      "stage4_mass_test_controls": "-S paper/stage4_mass/test_controls.py",
+      "stage4_transfer_check_bounds": "-S paper/stage4_transfer/check_bounds.py",
+      "stage4_transfer_check_guards": "-S paper/stage4_transfer/check_guards.py paper/stage4_transfer/strict-guards.csv.gz",
+      "stage4_transfer_check_handoff": "-S paper/stage4_transfer/check_handoff.py",
+      "stage4_transfer_test_controls": "-S paper/stage4_transfer/test_controls.py",
+      "template_tests": "-S review/turn-reconstruction/templates/test_templates.py -v",
+      "trap_range": "-S review/trapping-independent/test_range.py -v",
+      "trap_records": "-S review/trapping-independent/test_records.py -v",
+      "trap_restart": "-S review/trapping-independent/test_restart.py -v",
+      "trap_terminal": "-S review/trapping-independent/test_terminal.py -v",
+      "trial_rays": "review/trial-reconstruction/rays/test.py --out $work/turn/trial/rays",
+      "trial_tests": "-S review/trial-reconstruction/test_trial_reconstruction.py -v",
+      "turn_interface": "-S review/turn-reconstruction/test_interfaces.py --out $work/turn",
+      "turn_tests": "review/turn-reconstruction/test_turn.py -v",
+      "window_tests": "-S review/turn-reconstruction/window/test_bracket.py -v"
+    },
+    "restart": {
+      "boxes": 4329504330,
+      "leaves": 992,
+      "mass_min": "752612541/25000000000",
+      "packets": 575,
+      "radius_min": "411136852859/100000000000000",
+      "restarted_intervals": 3446208,
+      "status": "PASS_RESTART_GIVEN_TRACES_AND_LEAF_INCLUSIONS"
+    },
+    "signs": {
+      "operations": {
+        "contour": 1568,
+        "cylinder": 24843,
+        "edge": 24843,
+        "mesh": 24843,
+        "rays": 24843,
+        "reset": 24843,
+        "section": 24843,
+        "window": 24843
+      },
+      "status": "PASS_FINITE_SIGN_PROBES",
+      "total": 175469
+    }
+  },
+  "joins": {
+    "background": {
+      "joint_error": "2^-286",
+      "reference": "db50272899ebff4a20bb916a3f488a72fff60fa28c0db2c221765fa150efdea9",
+      "rows": 4,
+      "used": "2^-277"
+    },
+    "induction": {
+      "negative": {
+        "E_upper": "16296118767974376688159223e-28",
+        "t43_fraction": "9991914684278760624764575799e-28"
+      },
+      "positive": {
+        "E_upper": "16296118767974376688159223e-28",
+        "t43_fraction": "9999953231892822379088602007e-28"
+      }
+    },
+    "launches": {
+      "negative": {
+        "fraction_upper": "5088621154899422047308819597e-28",
+        "groups": 14
+      },
+      "positive": {
+        "fraction_upper": "5387114449959462610967379343e-28",
+        "groups": 47
+      }
+    },
+    "outcomes": {
+      "cuts": 112,
+      "leaves": 992,
+      "mass": [
+        ".03010450",
+        "345755"
+      ],
+      "paths": 335,
+      "upper_coefficient": "3457546000610950226914437609058551e-28"
+    },
+    "spectrum": {
+      "eta_error": "10361708146510253202305896587858462488629916788877/10000000000000000000000000000000000000000000000000000000000000000",
+      "gamma": [
+        "3739607160125740501777636897e-28",
+        "3739607160125741071499643380e-28"
+      ],
+      "mu": [
+        "100.15346556405215960413113262973839",
+        "100.15346556405222989408696737026161"
+      ],
+      "phase_and_jets": "compatible",
+      "rank": 3
+    },
+    "window": {
+      "common_slabs": 129,
+      "guards": "seven positive margins",
+      "trial_combined_slack": "227608528439777181598988134224021126009842527693472660639822047301425399661534871868051021517324666385426951/1668739871813211001871110707944962589533362908091134976521126256111109160766125429705439130419200000000000000000000000000000000",
+      "trial_ordinary_slack": "95708608634902074366256092712978137260206278879172386870250974042254837159292063045460917631032719011764062527076353826652262337620209342935440021/9989595361011175140421111135338132178395514056527907682749302270801189564223249984384979529803174307711446179588501193265433522173722512980128563200000000000000000000000000000000"
+    }
+  },
+  "limits": [
+    "Human mathematical implications and gauge identifications",
+    "Correctness of the numerical enclosures and machine arithmetic",
+    "Smooth Einstein-scalar Cauchy theorem and its application",
+    "File matches attest identity, not truth or provenance"
+  ],
+  "matches": {
+    "gain-reconstruction/receipt": "12f228414b60e6d2232750c67a8ce4959dfb14ad05f9b918c120cd47711aaeaa",
+    "gain-reconstruction/upstream": "42ba0e8cb5e17b503160b46295fe9c5bf87a6e339177034f61a5dedb373f3e23",
+    "interval-independent/receipt": "e6b699c4f35895ab955634631b93860b2b2dc1af1be3603d3f5aaea651d9648c",
+    "negative-independent/certificate": "ecb967952be1c278cb929d9a920db540511df285555d5623ad697b3ff508ff4f",
+    "positive-reconstruction/certificate": "5e685e9cda544d1113b671e55031e3f5dea9d54c2dafcc7047502a4ca7424a24",
+    "positive-reconstruction/crossing": "cf56b64da57900cdda3920d2354d43f0f5c3f570faa4cf494d40acd2c9e0c68f",
+    "positive-reconstruction/cylinder/certificate": "f876d47ffae674b6ba9263fa5c36f2c164314a65337d2e22a8684f4e6f9bbcc2",
+    "positive-reconstruction/paths": "c795f7ab18eb9ef5df60de505f4bdd9975d668ddbb989b71bc09fb1ca23307d4",
+    "positive-reconstruction/periodic/certificate": "7ac41894323d8b4f724f657c77c4ca3ea1601a3070ff68333a5470e9c0cc9928",
+    "return-reconstruction/algebra/certificate": "e3fa79a86456c45aaf10159ce560d79051d089d1d3829459132256511046b999",
+    "return-reconstruction/axis/certificate": "55726bd77898dbe599dd03447f94f30ef99729975d29688f95f15be2ce38e776",
+    "return-reconstruction/certificate": "8eecb8fb72a78f5d233338db07add87a5827c9cd17e33960fdccfded4c84807a",
+    "return-reconstruction/graph": "96308238bf0ce6c7e5d5176f0e3d6a3487814d7f055c40b432898bc8c377a865",
+    "return-reconstruction/time/certificate": "01366d63dfbee69f396771c2cd13433e5f5ff3c2101ca15cd9c882cdf3d6d21a",
+    "return-reconstruction/time/check": "7f85989aeec6930f679cef87440dcf88498003cbe861373988dda4a519ce27eb",
+    "rt-reconstruction/join/certificate": "140b1b492d341e01f7edee42d1fa821caac6c730438c6bb14897073406eb92aa",
+    "trial-reconstruction/arbcheck/certificate": "ff49cbc0490ee3b1c8f4bacb5047be205f007e0b57fbf2cd633b64606804d912",
+    "trial-reconstruction/certificate": "b66b49a16fa0f35319074ca88118bffffa486efaaa6131b5604530c94a2990bf",
+    "turn-reconstruction/certificate": "7a1b705cc9144571c4362205f26243d0a6fd71b5fbdc86c6510545fe7795b710"
+  },
+  "payloads": {
+    "definitions": 33,
+    "logical_sha256": "71621ad5f61ddcf171daa90db809ff39c53d819001615c4bd0d25a7bea048960",
+    "ordinary_occurrence_charges": 673155,
+    "polynomials": 95665,
+    "shape_charges": 4515,
+    "total": 95698,
+    "unique_charges": 669655
+  },
+  "scope": "Theorem 1.1 in paper/four_stage_review and the specified supplements",
+  "sources": {
+    "paper/four_stage_review": {
+      "files": 27,
+      "sha256": "3b72cf49268dd594ed777a8cb3a4261466ecc0239b233e8a5e51c0de0d3f2a73"
+    },
+    "paper/global_cauchy": {
+      "files": 12,
+      "sha256": "5498cb7d049d0423ea937cf82d1fee54cb5d95a9fcd7079e94b05cddb965826c"
+    },
+    "paper/stage3_graph": {
+      "files": 12,
+      "sha256": "f3c27b50d9bc2fedd0745cb549469d3a691dace6e38659a9d198fefe4d8f762e"
+    },
+    "paper/stage4_dispersion": {
+      "files": 14,
+      "sha256": "b2af5507801fa1fe0aba4946fadff80417224f3b6d0dc537c6ea5675ab573b32"
+    },
+    "paper/stage4_mass": {
+      "files": 16,
+      "sha256": "cf46aad4b82bf34a031b7a5a38c9b80c74831026693341a569c41db6b8936006"
+    },
+    "paper/stage4_transfer": {
+      "files": 16,
+      "sha256": "f7c006c67c0f8618f5793b03736aeb4e01d6d20c0aac2b19666bd8ece849d41e"
+    },
+    "paper/stage4_trapping": {
+      "files": 1,
+      "sha256": "dc3c421d2e71281677242b489626e94b4dbb3d49e9cb1da6361638cfeee4f05f"
+    },
+    "review/chain-audit": {
+      "files": 18,
+      "sha256": "c75d98b59893cd45c883b879df35635e3050a5ed0b9a5aedb891a9db345d8efe"
+    },
+    "review/escape-independent": {
+      "files": 58,
+      "sha256": "55b98a50ab5fea79120d40e5df409dd3fac796b305fde087ed4014bf59c7e19b"
+    },
+    "review/gain-reconstruction": {
+      "files": 21,
+      "sha256": "33ef2d419fcf21318bfbcedebdb66c15d8e0aabca625a7a97e5dfd64d0dab1f5"
+    },
+    "review/interval-independent": {
+      "files": 27,
+      "sha256": "6dae26fab2cd4e1e392943a87f4910f9e2cb1adc460137a77960bf67ff2979c1"
+    },
+    "review/negative-independent": {
+      "files": 37,
+      "sha256": "13b433b2cb2963a1ff4a123fcb8a19211bb45b40c9b4885df77e6c6ca6064ca5"
+    },
+    "review/positive-reconstruction": {
+      "files": 32,
+      "sha256": "f10ec7edcd217d7744945a2d88269c30e8c6b9ad0ad5923df6ec34b5507548d1"
+    },
+    "review/retention-independent": {
+      "files": 15,
+      "sha256": "5cd6fbb8fe9632d2c696bd97d43a0053a1332f01ee7f4c11a45826148e90a499"
+    },
+    "review/return-reconstruction": {
+      "files": 25,
+      "sha256": "86d0c8b760f38f0130c8a02dec17c4abb6760a08f2dfccd8b37783b5aaa4a556"
+    },
+    "review/rt-independent": {
+      "files": 28,
+      "sha256": "e633cdadd9ae7d0ff074882fc51fc7c6627ea63428ba6cc951951aec267db8ed"
+    },
+    "review/rt-reconstruction": {
+      "files": 28,
+      "sha256": "a7bd138aa488627ba1e905407e2f93f4ab358c848b5be0eba4de0489f8b21cec"
+    },
+    "review/spectral-independent": {
+      "files": 24,
+      "sha256": "2de5a6426befa2d16623e4c12f4049e509541f6335a5d1eef4045db5150636f0"
+    },
+    "review/spectral-reconstruction": {
+      "files": 31,
+      "sha256": "11a9844cc6d6e39962ecebe1a4a66193c852c618cd055a9d8addac1253c3accc"
+    },
+    "review/trapping-independent": {
+      "files": 19,
+      "sha256": "01b8859995f064234b43d67059d1f3f994c8d872c426093b108d1fdaa4d9b18c"
+    },
+    "review/trial-independent": {
+      "files": 16,
+      "sha256": "6b9d2d525999d0d911703e8c6691e256c7490af493a7e3dcbc239c1eb9575c37"
+    },
+    "review/trial-reconstruction": {
+      "files": 21,
+      "sha256": "5822247d096d2c2d4356f584d2c73d40fa8a0b2605e2e4c9aee976c50096fa07"
+    },
+    "review/turn-reconstruction": {
+      "files": 33,
+      "sha256": "db5d4f1b989437b1cf130dd98a35b4256411f70ab292f169bfcaf9fd82dc381c"
+    },
+    "review/whole-reconstruction-audit": {
+      "files": 13,
+      "sha256": "39755df693b0eb57f0d4360284fe0bf6383c78f5880dcd6a5c7d343ebcc7a116"
+    }
+  },
+  "status": "PASS_CONDITIONAL_RECONSTRUCTION_AUDIT"
+}

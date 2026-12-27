@@ -1,0 +1,273 @@
+\section{Two exterior estimates under a cylinder bound}\label{sec:barriers}
+
+Work up to a finite escaping cut in Section~\ref{sec:escape}.
+Assume on the interval from launch through this cut that
+\[
+ Y_1=q_1^2-\tfrac12\log d_1\le Y_*=.011 .
+\]
+Equality at the final time is allowed. This is the only smallness
+assumption on the cylinder during this calculation.
+Use \(t=\int_0^u b_1\,du'\), \(c_b=b/b_1\), and, for \(x\ge1\),
+\[
+ y=\frac{x}{t+x},\qquad \chi=\frac{v}{t+x},\qquad
+ \mathcal D=\frac{x}{c_b}\partial_t-x\partial_x .
+\]
+The subscript in \(c_b\) is a name for the normalized speed.
+In this section all quantities are in launch units. In particular
+\(x(0,v)=v\). The radial and transport equations become
+\begin{equation}\label{eq:barrier-pde}
+\begin{aligned}
+ (xq)_x&=Q,& (x(1-d))_x&=2dq^2,& x(\log c_b)_x&=k,\\
+ (\mathcal D+1)Q&=\mathcal R,&
+ \mathcal R&=2kQ+2(1+k)q^3-3kq .
+\end{aligned}
+\end{equation}
+As \(c_b\ge1\) and \(dx/dt|_v=-c_b\), \(t+x\) is nonincreasing
+on each incoming ray and \(\chi\ge1\). Integration along it gives
+\begin{equation}\label{eq:barrier-ray}
+ \frac{Q(t,x)}{x}=\frac{Q(0,v)}v+\int_x^v
+                         \mathcal R(t_\xi,\xi)\frac{d\xi}{\xi^2},
+\end{equation}
+where \(t_\xi\) is its earlier time at radius \(\xi\). Indeed
+\(dQ/dx|_v=(Q-\mathcal R)/x\). At fixed \(t\), \(v\) increases
+with \(x\) on escaping cuts. Thus both the past incoming segments
+of these points and the radial segments down to 1 remain inside
+a truncation by any outer label. At the cylinder the incoming
+rays are leaving the region, so no \(Q\) boundary value is needed
+there.
+
+\paragraph{A speed estimate.}
+Suppose that on the past segment of an incoming ray at positive
+time, \(c_b\le c_0(1+x/t)^\delta\), with \(c_0\ge1\) and
+\(0<\delta<1\). For \(\theta=t/(t+x)\), integrate from 0 to \(t\),
+using that earlier radii do not exceed \(v\). The majorant
+\(c_0(t+v)^\delta (t')^{-\delta}\) is integrable down to \(t'=0\).
+It follows that
+\begin{equation}\label{eq:barrier-speed}
+ \chi\le1-\theta+
+ \frac{c_0(1+\chi)^\delta}{1-\delta}\theta^{1-\delta}
+ \le \frac{c_0(1+\chi)^\delta}{1-\delta}.
+\end{equation}
+The intermediate expression increases in \(\theta\in[0,1]\).
+Since \(\chi/(1+\chi)^\delta\) increases for \(\chi\ge1\),
+one strict test at a proposed upper limit for \(\chi\) suffices.
+
+\subsection{Incoming labels in the harmonic range}
+
+Put
+\[
+ A=.0035,\quad B=.00345,\quad N=.1084,\quad
+ H=.0266,\quad D_2=.00023,\qquad
+ \bar k=H/x+D_2y^2 .
+\]
+We claim that for \(v\le V_*\) and \(x\ge1\),
+\begin{equation}\label{eq:barrier-near}
+ |Q|<Ay+B/x^2,\qquad |q|\le Ay+N/x,\qquad
+ k\le\bar k,\qquad \chi<1.05 .
+\end{equation}
+At launch the \(Q\) inequality is strict by
+\eqref{eq:launch-incident}. Until a possible first contact,
+integrate the first radial equation in \eqref{eq:barrier-pde}
+from 1 to \(x\). With \(n_1=|q_1|+B<N\) and \(y\) increasing
+in \(x\) on the cut, this gives \(|q|\le Ay+n_1/x\).
+The energy assumption implies
+\[
+ 1-d_1+2q_1^2\le 2Y_*,\qquad
+ 1-d_1+2n_1^2\le2(\sqrt{Y_*}+B)^2<.0235 .
+\]
+This joint estimate is needed before replacing \(n_1\) by \(N\).
+From the mass equation, \(d\le1\), and the same radial monotonicity,
+\[
+ 1-d\le \frac{.0235+4NAy\log x}{x}+2A^2y^2.
+\]
+Since \(\log x/\sqrt{x}\le2/e<.736\), the cross term is at most
+\(.0023/x+(2NA\cdot.736)^2 y^2/.0023\). Put
+\[
+ f_0=.0235+.0023,\qquad
+ f_2=2A^2+(2NA\cdot.736)^2/.0023 .
+\]
+Then \(d\ge1-f_0-f_2>0\), and
+\(f_0/(1-f_0-f_2)<H,\ f_2/(1-f_0-f_2)<D_2\).
+Dividing \(1-d\) by \(d\) proves the claimed bound on \(k\).
+Integrating its upper bound against \(dx/x\), using
+\(y^2\le y\), gives \(c_b\le e^H(1+x/t)^{D_2}\) for \(t>0\).
+Equation~\eqref{eq:barrier-speed} gives \(\chi<1.05\) since
+\(e^H(2.05)^{D_2}/(1-D_2)<1.05\).
+
+To estimate the transport source, weighted Cauchy--Schwarz gives
+\[
+ (Ay+N/x)^2\le(A^2/D_2+N^2/H)\bar k,\qquad
+ 2(1+H+D_2)(A^2/D_2+N^2/H)<3 .
+\]
+It follows that \(2(1+k)|q|^3\) and \(3k|q|\) are both at most
+\(3\bar k|q|\). They occur with opposite signs in \(\mathcal R\),
+so their difference costs only this single bound. Thus
+\[
+ |\mathcal R|\le \bar k\big(5Ay+(2B+3N)/x\big).
+\]
+On the preceding incoming segment, \(y(t_\xi,\xi)\) is at most
+\(y_\xi=\min(1,\xi/(t+x))\). Splitting at \(t+x\) gives the bounds
+\[
+\begin{array}{c|cccc}
+ j(\xi)&\xi^{-2}&y_\xi/\xi& y_\xi^2/\xi&y_\xi^3\\ \hline
+ x\int_x^\infty j(\xi)\,d\xi/\xi^2\ \le&
+ 1/(3x^2)&y/x&.607y/x&1.5y .
+\end{array}
+\]
+Indeed the last three values before relaxation are
+\((1-y/2)y/x,\ y(\log(1/y)+1/2)y/x,\ (3-y^2)y/2\).
+The middle coefficient has maximum \(e^{-1/2}<.607\).
+Define
+\[
+ J=5HA+.607D_2(2B+3N),\qquad J_3=H(2B+3N)/3 .
+\]
+The resulting estimate retaining the radial powers is
+\begin{equation}\label{eq:barrier-source}
+ \left|Q(t,x)-\frac{x}{v}Q(0,v)\right|
+ \le J\frac{y}{x}+\frac{J_3}{x^2}+7.5D_2 A y .
+\end{equation}
+In particular \(x/v\le y\), \(.00284+J+7.5D_2 A<A\) and
+\(J_3<B\). This excludes both signs of contact and proves
+\eqref{eq:barrier-near}. The argument applies also at \(v=V_*\)
+and at \(x=1\).
+
+\subsection{Distant incoming labels}
+
+Write \(a=.9999,\ w_0=.3501,\ \beta=8.01\), where \(a\) is
+now a constant exponent. Put
+\[
+ F(y)=\frac{w_0 y^a}{\sqrt{1-(\beta/a)w_0^2(1-y^{2a})}},
+ \qquad c=2.001 .
+\]
+Since \(\beta w_0^2<a\),
+\[
+ yF'=F(a-\beta F^2)>0,\qquad .35y\le F\le\min(w_0,2.62y^a).
+\]
+For \(v\ge V_*\) the required comparison is
+\begin{equation}\label{eq:barrier-far}
+ |Q|<F(y)+B/x^2,\qquad |q|\le F(y)+N/x,\qquad
+ k\le .025/x+cF(y)^2,\qquad \chi<4 .
+\end{equation}
+Test \(|Q|\) and \(\chi\) simultaneously up to a possible first
+equality. Both tests are strict at \(t=0\) by
+\eqref{eq:launch-incident} and on entry from the preceding range
+by \eqref{eq:barrier-near}. Fix a point of this closed bootstrap
+region, with \(v\ge V_*\). At smaller radii on its cut, including
+the part with \(v<V_*\), we have \(|Q(t,\xi)|\le F+B/\xi^2\)
+with \(F\) frozen at the given endpoint, because \(F\) is increasing
+and \(Ay\le F(y)\). Consequently \(|q(t,\xi)|\le F+n_1/\xi\).
+
+\paragraph{A joint metric estimate.}
+Set \(f=1-d,\ f_c=2F^2/(1+2F^2)\). On this radial segment
+\[
+ (\partial_{\log\xi}+1+2F^2)(f-f_c)=2d(q^2-F^2).
+\]
+The kernel for a positive source is \((\xi/x)^{1+2F^2}\le\xi/x\).
+Bound the initial positive part by \(1-d_1\) and use
+\(2(q^2-F^2)_+\le4Fn_1/\xi+2n_1^2/\xi^2\).
+The same joint inequality as before yields
+\[
+ f-f_c\le\Delta=\frac{.0235+4NF\log x}{x},\qquad
+ k\le2F^2+\frac{(1+2F^2)^2\Delta}{1-(1+2F^2)\Delta}.
+\]
+The denominator is positive and the last fraction is at most
+\(.025/x+.001F^2\) by the following two tests.
+\begin{itemize}
+\item For \(x\le10^9\), the assumption \(\chi\le4\) gives
+\(y\le4x/V_*\), hence \(F\le2.62(4\cdot10^9/V_*)^a<5.25\cdot10^{-8}\).
+Using this cap and \(\log x\le\log(10^9)\) in \(x\Delta\) gives
+a fraction below \(.025/x\).
+\item For \(x>10^9\), monotonicity of \((\log x)/x\) gives
+\(\Delta<5\cdot10^{-9}\) with \(F\le w_0\).
+Use \(2N\log x/\sqrt{x}<.00017\) and
+\(2F/\sqrt x\le F^2+1/x\) to get
+\(\Delta\le.02367/x+.00017F^2\).
+Since \((1+2F^2)^2\le1+4.5F^2\), the numerator is then at most
+\(.02367/x+(.00017+4.5\cdot5\cdot10^{-9})F^2\).
+Divide by \(1-(1+2w_0^2)5\cdot10^{-9}\).
+\end{itemize}
+
+\paragraph{Closing the label comparison.}
+On both ranges we now have \(k\le H/x+\min(.246,14y^{2a})\).
+For \(t>0\), integrate against \(dx/x\). Below \(t/8\) use
+\(y\le x/t\), and above \(t/8\) use the constant .246.
+Empty portions contribute zero. This gives
+\[
+ \log c_b\le H+\frac{14}{2a\,8^{2a}}
+              +.246\log\big(8(1+x/t)\big),
+ \qquad c_b\le2(1+x/t)^{1/4}.
+\]
+This estimate applies along the entire past segment under
+consideration. Since \(2\cdot5^{1/4}/(.75)<4\), the speed
+test \eqref{eq:barrier-speed} excludes \(\chi=4\).
+
+\paragraph{Closing the scalar comparison.}
+We have \(\mathcal D y=-y^2/c_b-y(1-y)\ge-y\).
+Hence the upper comparison function satisfies
+\[
+ (\mathcal D+1)(F+B/x^2)\ge (1-a)F+\beta F^3+3B/x^2.
+\]
+If \(F\le .0005/x\), then
+\(k\le .02501/x,\ |Q|\le .00395/x,\ |q|\le .1089/x\).
+The opposite signs of the two pure scalar terms give
+\[
+ x^2|\mathcal R|
+ \le 2(.02501)(.00395)+
+ \max\{2(1.026)(.1089)^3,3(.02501)(.1089)\}<3B .
+\]
+If \(F>.0005/x\), then \(x>2\cdot10^6\) since
+\(2.62(4x/V_*)^a x\le.0005\) through that radius.
+
+For the latter case, first decrease \(k\) to
+\(k'=\min(k,cF^2)\). Project \(q,Q\) separately onto \([-F,F]\).
+The three changes have sizes at most \(.025/x,N/x,B/x^2\).
+On the resulting box, \(2k'|Q|\le2cF^3\). The absolute value of
+the odd cubic \(2(1+k')q^3-3k'q\) is largest at an endpoint or
+at \(q^2=k'/[2(1+k')]\). At an endpoint the positive and negative
+extremes are bounded by \(2(1+cw_0^2)F^3\) and \((3c-2)F^3\).
+An interior stationary value has magnitude at most
+\(2c\sqrt{c/2}F^3\). Thus on this box the full source costs at most
+\[
+ [2c+\max\{2(1+cw_0^2),3c-2,2c\sqrt{c/2}\}]F^3<\beta F^3 .
+\]
+During the changes \(|q|\le\min(218F,.351)\) and
+\(|Q|\le1.001F\), by the case assumptions. In the first change
+\(|\partial_k\mathcal R|\le2|Q|+3|q|\).
+At the lowered \(k'\), the \(q\) derivative is bounded by
+\(\max(6(1+cw_0^2)q^2,3cF^2)\) and the \(Q\) derivative by \(2cF^2\).
+The total change in the source is therefore at most
+\[
+ \big[.025(2.002+3\cdot218)
+  +N\max\{6(1+cw_0^2)(.351)218,3cw_0\}+2cw_0 B\big]F/x
+ <79F/x<(1-a)F .
+\]
+This strictly excludes equality for either sign of \(Q\) along
+the incoming ray. Thus both bootstrap inequalities hold on all
+finite incoming truncations, proving \eqref{eq:barrier-far}
+on their union. The scalar tests in these comparisons are of the
+kind collected in Section~\ref{sec:arithmetic}.
+
+\paragraph{Consequence for a moving outer boundary.}
+When a label crosses the cylinder at clock time \(s\), the past
+segment down to that crossing has \(t+x\ge1+s\). Here \(s\)
+is a new clock, independent of the earlier edge coordinate.
+For \(1\le x\le X=(1+b_*s)^h,\ b_*=1.5,\ h=.54\), we have
+\[
+ \sqrt{x}\,y\le\frac{(1+b_*s)^{3h/2}}{1+s}\le b_* .
+\]
+For \(v>V_*\), \(\chi<4\) at the crossing gives \(1+s>V_*/4\).
+On this part,
+\[
+ \sqrt{x} F\le2.62\, b_*^{h(a+1/2)}
+ (V_*/4)^{h/2-(1-h)a}<.00245 ,
+\]
+since the exponent of \(1+s\) is strictly negative.
+Consequently on the whole moving region
+\[
+ xk\le K=.0272,\qquad \sqrt x\,|q|\le M=.1141 .
+\]
+Indeed in the near range use \(H+D_2b_*^2<K,\ N+Ab_*<M\).
+In the distant range use \(.025+c(.00245)^2<K,\ N+.00245<M\).
+All conclusions here are conditional on the one cylinder bound
+\(Y_1\le Y_*\) up to the chosen finite cut. No passage to a
+limiting cut was needed.

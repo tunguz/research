@@ -1,0 +1,210 @@
+{
+  "accepted_boxes": 4329504330,
+  "bounds_order": [
+    "E",
+    "R_b_over_R_n",
+    "r_A_over_R_n",
+    "mass_coefficient"
+  ],
+  "data": "4d71c76ea53d96f77d5fa8a06337fdfaed450af9358bd3194db142681c75b203",
+  "denominators": {
+    "128": 70,
+    "16": 661,
+    "32": 68,
+    "64": 193
+  },
+  "discarded_slope_trials": 86394542,
+  "flags": [
+    "-std=c++20",
+    "-ffp-model=strict",
+    "-ffp-contract=off",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "leaves": 992,
+  "leaves_sha256": "b019248320aa634d6e823ae5bc25a0c17f85a077deceeb493ab66228fdbf1ebd",
+  "lower": {
+    "E": [
+      "0.0453728821196898",
+      [
+        46,
+        7,
+        16
+      ]
+    ],
+    "R_b_over_R_n": [
+      "0.0110833620197387",
+      [
+        46,
+        0,
+        32
+      ]
+    ],
+    "gap_j": [
+      "0.0019447879143594",
+      [
+        28,
+        7,
+        16
+      ]
+    ],
+    "gap_q": [
+      "0.0000000027394607",
+      [
+        34,
+        0,
+        16
+      ]
+    ],
+    "gap_s": [
+      "0.0011470820615026",
+      [
+        31,
+        0,
+        16
+      ]
+    ],
+    "gap_v": [
+      "0.0000000001287605",
+      [
+        2,
+        13,
+        16
+      ]
+    ],
+    "mass_coefficient": [
+      "0.0301045016400000",
+      [
+        5,
+        18,
+        64
+      ]
+    ],
+    "min_h": [
+      "0.0464511718749999",
+      [
+        6,
+        0,
+        64
+      ]
+    ],
+    "min_s": [
+      "0.0021317112467530",
+      [
+        6,
+        0,
+        64
+      ]
+    ],
+    "r_A_over_R_n": [
+      "0.0041113685285900",
+      [
+        46,
+        5,
+        16
+      ]
+    ],
+    "s_low": [
+      "0.0625268750605305",
+      [
+        7,
+        17,
+        64
+      ]
+    ],
+    "slack": [
+      "0.0000019074102475",
+      [
+        3,
+        20,
+        32
+      ]
+    ]
+  },
+  "minimal_exponent": "43/115",
+  "mode": "fresh adaptive phase cover",
+  "restart_errors": [
+    "1/2000",
+    "1/2500"
+  ],
+  "result": "PASS_GIVEN_SIGNED_RESTART",
+  "sources": {
+    "annulus.hpp": "8e7b392c36da1f058a340ef6bba0887689662133c396b53ccd88a837381ec8e9",
+    "center.hpp": "625eb25893533134a136e39ce5a30cd60ab7129427748b7aa48638c1d32260aa",
+    "derive.py": "0f0907e776025759e6083fb7b9c96d01db5ede1a21da5424f6877c910815a98b",
+    "leaf.cpp": "258192791321d25b1efc1a04fee0b0a6c9dc52ff40ba4e4c7a333fdeef217cd4",
+    "range.hpp": "497282379ed6cebeba121ac5d6d85a37183e353b2bdffd87a9ff5ad6a643c0f7",
+    "restart.hpp": "31e56bf4b340e6b55a31e5aecd3eddad2469bc0b90fa55a97f4ef1ee736d62c4",
+    "terminal.py": "00b31c38372a3dd36328e60141746ccacd1e4b20d1d763e9ee6eaf3dabb1bfc1"
+  },
+  "targets": {
+    "mass": "3/100",
+    "radius": "1/250"
+  },
+  "time_steps": 982602,
+  "upper": {
+    "alpha": [
+      "0.0954259799061009",
+      [
+        21,
+        15,
+        16
+      ]
+    ],
+    "j_high": [
+      "-0.0000180622329225",
+      [
+        19,
+        4,
+        16
+      ]
+    ],
+    "max_q": [
+      "6.7397736388076775",
+      [
+        13,
+        0,
+        16
+      ]
+    ],
+    "z_stop": [
+      "0.0535488281250000",
+      [
+        6,
+        0,
+        64
+      ]
+    ]
+  },
+  "values_order": [
+    "steps",
+    "cells",
+    "retries",
+    "tube_lo",
+    "tube_hi",
+    "alpha",
+    "slack",
+    "corner_lo",
+    "corner_hi",
+    "trace_lo",
+    "trace_hi",
+    "min_s",
+    "min_h",
+    "max_q",
+    "gap_s",
+    "gap_j",
+    "gap_v",
+    "gap_q",
+    "prev_j_hi",
+    "s_low",
+    "s_high",
+    "j_low",
+    "j_high",
+    "v_low",
+    "v_high",
+    "q_low",
+    "q_high"
+  ]
+}

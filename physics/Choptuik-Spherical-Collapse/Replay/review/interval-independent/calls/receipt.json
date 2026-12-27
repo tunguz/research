@@ -1,0 +1,104 @@
+{
+  "annulus": {
+    "cases": 19008,
+    "inclusions": 95040,
+    "source_sha256": {
+      "annulus.hpp": "8e7b392c36da1f058a340ef6bba0887689662133c396b53ccd88a837381ec8e9",
+      "center.hpp": "625eb25893533134a136e39ce5a30cd60ab7129427748b7aa48638c1d32260aa",
+      "range.hpp": "497282379ed6cebeba121ac5d6d85a37183e353b2bdffd87a9ff5ad6a643c0f7"
+    }
+  },
+  "arch": "arm64",
+  "builds": [
+    "optimized",
+    "ubsan"
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "interfaces": {
+    "clock_and_join": 64,
+    "conversions": {
+      "brackets": 2356,
+      "ceilings": 2356,
+      "phase_longs": 81,
+      "time_boxes": 189
+    },
+    "dyadic_binary": 12975,
+    "root_components": 8192
+  },
+  "nodal": {
+    "deliberate_sign_loss": {
+      "comparisons": 924,
+      "records": 132,
+      "undercharges": 246
+    },
+    "flow_104": {
+      "comparisons": 924,
+      "records": 132,
+      "undercharges": 0
+    },
+    "flow_164": {
+      "comparisons": 728,
+      "records": 104,
+      "undercharges": 0
+    },
+    "negative_104": {
+      "comparisons": 770,
+      "records": 110,
+      "undercharges": 0
+    },
+    "negative_164": {
+      "comparisons": 728,
+      "records": 104,
+      "undercharges": 0
+    },
+    "negative_deliberate_sign_loss": {
+      "comparisons": 770,
+      "records": 110,
+      "undercharges": 248
+    },
+    "source_sha256": {
+      "node_costs.cpp": "7ca9692a1b1e68b68b32cf81fbe8675093d631ab5ec554158734fb5ad612ccb1",
+      "products.cpp": "b396dc652e7272ab5a875af78be01871a48bbe3d852e7d0ca12beac491a5a2b7",
+      "shape_nodes.py": "ecfd930ea8ecb9d05687d7065d71d36e1e15252239a9ffc5e3f92eec7a5011e8"
+    }
+  },
+  "phase": {
+    "entries": 98308,
+    "records": 14,
+    "source_sha256": "88562fdeb98e15785fe073eee7c4411f89160d54cc86099cdcbef0da26713e54"
+  },
+  "python": "3.12.16",
+  "ranges": {
+    "flow": {
+      "basis": 296834,
+      "integers": 373,
+      "phase_entries": 103842,
+      "source_sha256": "325acdd804631bebce0adce5a445c9f602f7ae0a0987c80f953e7785f18d9689"
+    },
+    "largest_phase_multiplier": 8601600,
+    "local": {
+      "basis": 279825,
+      "integers": 613,
+      "phase_entries": 0,
+      "source_sha256": "325acdd804631bebce0adce5a445c9f602f7ae0a0987c80f953e7785f18d9689"
+    },
+    "negative": {
+      "basis": 2056692,
+      "integers": 512,
+      "phase_entries": 103356,
+      "source_sha256": "81c388a0bd6a7242f71b0055dd0bf41de0fa9a38c9219139a65bf665b192354e"
+    }
+  },
+  "tested_sources": {
+    "review/escape-independent/flow/everywhere.py": "44b264a921e035fe0daeabc6d8799199a0ab2f57dded35b2f3db147125b94f17",
+    "review/escape-independent/flow/launch.py": "be7ad7e7e678fe927beaf50a4ea709872a00d0234b827100f632efa4cf2c2aee",
+    "review/escape-independent/flow/solve.py": "b673831486aa8a4547a47f84d9b5d8b16a3b21590273f0874516f3a5a344fcd1",
+    "review/escape-independent/trapping/interval.hpp": "77f0cf28df2cdea3858fdff5539382ddb4b63ab74bf6f45e2e04329ffa11bbe9",
+    "review/escape-independent/trapping/proof.py": "8732359d0ad0bb716621a062d64b16666de1f8560c4c5c302bec4cdb9fd99e10",
+    "review/negative-independent/early.py": "135799bd711b73cc990927a52c4e919dc8510407b2ca80cba1fd921715c1d425",
+    "review/negative-independent/joins.py": "e16e883b48555d6788530c5117bb23e04392cf936428048ff8ea55732ce1dd30",
+    "review/negative-independent/run.py": "49c22353d112503cdff5b930e15f6f69c9c4ebe73d68122b28335a434cc54a72",
+    "review/negative-independent/section_clock.py": "aded1dbb34a0a666959b3e4137dc05b811a8410501381a2683bd61404203c7d0",
+    "review/trapping-independent/terminal.py": "00b31c38372a3dd36328e60141746ccacd1e4b20d1d763e9ee6eaf3dabb1bfc1"
+  }
+}

@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={A spherical threshold for scalar collapse and the final Bondi mass},
+  pdfsubject={A conditional four-stage computer-assisted argument and verification report}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}Spherical scalar collapse}
+\fancyhead[R]{\sffamily\small\color{sea}Four-stage verification \enspace / \enspace Working paper}
+\fancyfoot[L]{\sffamily\footnotesize\color{deep}16 December 2026 \quad $\cdot$ \quad Conditional result}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifact}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\sffamily\bfseries CHOPTUIK PROJECT \hfill 16 DECEMBER 2026\par}
+\vspace{5pt}{\color{sea}\hrule height 1.3pt}\vspace{20pt}
+\noindent{\color{deep}\LARGE\bfseries A spherical threshold for scalar collapse\\[4pt]
+and the final Bondi mass\par}
+\vspace{9pt}
+\noindent{\large\itshape A conditional computer-assisted argument in four stages\par}
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+We study the Einstein equations coupled to a real massless scalar in
+spherical symmetry. Starting with the analytic echo of Reiterer and
+Trubowitz, we describe a signed return, isolate a growing physical
+line, and construct a local retention graph with a loss of one derivative
+in the change of coordinates. For a specified transverse family a
+separate comparison follows both signs to finite amplitude. The positive
+branch requires a strict trapped sphere and an estimate of the mass
+remaining outside a shrinking core. The negative branch requires control
+of the entire incoming history. Subject to the analytical and numerical
+hypotheses below, the family has a unique threshold in an explicit
+interval and the limiting Bondi mass on its positive side has logarithmic
+exponent \(0.373960716012574\ldots\). We state which parts of the
+calculation have independent arithmetic checks, and distinguish the
+conclusion from universality and a periodic fine-structure law.
+
+\medskip
+\noindent{\sffamily\bfseries\color{sea}Verification status.}
+This unrefereed paper consolidates the reduced proof in a local
+working tree. Its computational certificate concerns identified checks
+and inputs. The continuum implications and the validity of the full
+enclosure chain remain conditions of the result.
+\begingroup\small\tableofcontents\endgroup
+\newpage
+\section{Question, hypotheses and result}\label{sec:main}
+
+Choptuik's simulations \cite{Choptuik} raise several logically different
+questions. Does a discretely self-similar solution exist? How many
+physical directions grow under a return? Do nearby data stay close on
+a hypersurface? Does crossing that hypersurface lead to two different
+global futures, with a quantitative mass law? An affirmative answer to
+any one question leaves a substantial part of the next one to prove.
+In particular the radius at departure from a small neighborhood gives
+no upper bound by itself on later accretion.
+
+We use signature \((-+++)\), geometrical units, and
+\[
+  \operatorname{Ric}(g_4)=2\,d\phi\otimes d\phi,\qquad
+  \Box_{g_4}\phi=0,\qquad
+  1-\frac{2m}{r}=g_4^{-1}(dr,dr).
+\]
+Here \(r\) is areal radius and \(m\) is Hawking mass. On outgoing cones
+that reach future null infinity let \(M_B=\lim_{r\to\infty}m\).
+Write \(M_f\) for the limit of \(M_B\) along these cuts towards the
+future end. A black hole means a region outside the causal past of
+future null infinity. We only use the term on the positive branch,
+where completeness of that infinity is part of the conclusion.
+
+\subsection{What is assumed}
+Sections~\ref{sec:rt}--\ref{sec:global} give the argument, with
+individual estimates identified by file name in the companion directory
+\artifact{output/verification/reduced}. The following hypotheses state the
+boundary of this verification. Decimal bounds in inequalities designate
+rational endpoints. Short decimals with \(\simeq\) are descriptive.
+
+\begin{description}
+\item[H1. Background.] The reference coefficients, polynomial identities,
+inverse columns including the infinite complement, and clock and collar
+enclosures in the RT and source records apply with the norms and phase
+of Section~\ref{sec:rt}.
+\item[H2. Return.] The continuum evolution, trace, compactness and
+coordinate-change estimates hold on the indicated spaces. The finite
+Gram, source, trial, forced gain and interval evolution bounds apply to
+that same evolution, including the complement and the cut changes.
+For the local conclusion include the derivative and graph estimates
+in Section~\ref{sec:graph}.
+\item[H3. Nonlinear comparisons.] The signed reference trajectories,
+phase covers, residual budgets, first-contact estimates and exterior
+inequalities apply on their stated closed domains to the family in
+Section~\ref{sec:positive}. The computed bounds enclose every input to
+the comparisons, including joins between consecutive domains.
+\item[H4. Global interpretation.] The characteristic continuation,
+center regularity, compactification, spacelike construction and exhaustion
+arguments in Sections~\ref{sec:positive} and \ref{sec:global} hold in
+the regularity class asserted there. The usual geometric Cauchy
+theorem is used for the coupled system \cite{CBG,Ringstrom}.
+\end{description}
+These hypotheses identify mathematical obligations for which the
+project supplies arguments and numerical witnesses. They do not follow
+from a test count. In particular, interpreting the witnesses as
+enclosures requires the implementation and arithmetic assumptions in
+Appendix~\ref{sec:audit}.
+
+The claims about the local section and the completed spacelike data
+have different domains. We give them together to specify exactly
+where each comparison enters. The family parameter is dimensionless,
+and no assumption of genericity over a space of initial data is used.
+
+\clearpage
+\begin{theorem}[Conditional local and family conclusions]\label{thm:main}
+Under H1 and H2 the signed half-return about the chosen analytic
+echo has one simple expanding physical line after the two coordinate
+directions are removed. On a physical \(C^2\) section, the germ of the
+set retained near that echo is a codimension-one \(C^1\) graph.
+
+With the indicated comparisons and global hypotheses, there is a
+smooth family of complete, one-ended, initially untrapped,
+asymptotically flat spherical Cauchy data on \(\mathbb R^3\), with
+regular center, realizing the cone of Section~\ref{sec:positive}.
+Choose \(p\) to be the coefficient of the prescribed projected direction
+there. Let \(R_0\) be the initial areal radius of the selected generator.
+Within the closed interval
+\[
+        -3.39\,10^{-90}\ \le p\le\ 3.11\,10^{-90}
+\]
+the following alternatives hold.
+\begin{enumerate}
+\item For \(p<0\) the future is causally geodesically complete, every
+point can signal infinity, and \(M_B\) tends to zero.
+\item At \(p=0\) central curvature is unbounded in finite central
+proper time. Every earlier outgoing cone escapes, with finite total
+Bondi duration from the prescribed cone to the limiting cut.
+\item For \(p>0\) there is a strictly trapped sphere, a black-hole
+region and complete future null infinity. With \(T\) the physical
+log-radius half-period and \(\mu\) the growing signed multiplier,
+\begin{align}
+ .0219\,p^\gamma &< M_f/R_0 < 559000\,p^\gamma ,
+    & \gamma&=T/\log\mu ,\label{eq:main}\\
+ .37396071601257403408 &< \gamma < .37396071601257412325 .
+    \notag
+\end{align}
+\end{enumerate}
+Thus \(p=0\) is the only boundary between the two outcomes in this
+interval. Transversality to the local graph is a statement at zero.
+\end{theorem}
+
+\paragraph{Proof structure.}
+Section~\ref{sec:rt} fixes the background and the half-period.
+Section~\ref{sec:spectrum} separates the dominant line and then counts
+the spectrum outside radius \(.9\). Section~\ref{sec:graph} removes the
+gauges and proves the local assertion. Sections~\ref{sec:positive}
+and \ref{sec:global} prove the global alternatives and identify the
+Cauchy development. Section~\ref{sec:scope} derives the logarithmic limit
+and compares its quantifiers with the literature.
+The radius bound \(48.15<\mu\) gives decay \emph{relative} to the growing
+line. It cannot give absolute contraction. The inner contour supplies
+the latter after projection and also controls a forced linear mismatch
+in the explicit parameter window. Both signs can be followed without
+a numerical radius for the nonlinear graph. The graph is needed to
+interpret the crossing as a transverse one in the local section.
+
+\input{local}
+\input{positive}
+\input{global}
+\input{scope}
+\appendix
+\input{audit}
+\input{refs}
+\end{document}

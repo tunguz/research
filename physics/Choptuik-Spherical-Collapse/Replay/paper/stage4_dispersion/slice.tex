@@ -1,0 +1,302 @@
+\section{From the spacelike slice to the full future}\label{sec:slice}
+
+We finish the application to the data of [1]. A geodesic from the
+spacelike slice might stay forever on the earlier side of the prescribed
+cone. It is essential to include this possibility. We give the needed
+estimates directly for the construction of [1], for each fixed negative
+member. The argument uses only analyticity of \(w(0,r)\) near the
+vertex, smoothness elsewhere, the prescribed scalar shift and the
+bounds already used in Section~\ref{sec:weak}. Analyticity here is
+an input from the RT chart and the construction of the section
+direction. For the spacelike Cauchy problem we use smooth existence
+and the universal embedding property of the maximal globally
+hyperbolic development [4], with field \(2\psi\), zero potential
+and second form \(\bar k=-K\) in the notation of [1]. We prove the
+identification of futures below.
+
+\subsection{A smooth collar and the earlier strip}
+
+On the original cone \(h=-\int_r^\infty w(0,x)\,dx\) vanishes
+for \(r\ge e^5\), and \(r\psi=C_p\) there. The initial taper gives
+\(|Q|\le.184\,r^{-5/2}\) for \(r\ge1\). Thus by \eqref{eq:prefix},
+\[
+ |rq|\le.340+2(.184)/3<1/2\quad(r\ge1),\qquad
+ |C_p|<1/2,\qquad M_0\le m(0,1)+1/4<1 .
+\]
+Only these coarse bounds are needed for the attachment.
+
+\paragraph{Both sides of the vertex.}
+For the local two-sided solution one may majorize the power series
+recursion for \(w_t=bw_r+(2w-3n)b_r+2rgn^3\) coefficientwise
+by the analytic problem
+\[
+ V_t=e^{r^2V^2}(V_r+12rV^3),\qquad V(0,r)=C/(1-r/l).
+\]
+Choose \(C,l>0\) by the initial analyticity. Each \(A_i\) divides
+a coefficient of radial order \(j\) by \(1+i+j\). In particular
+\(2A_1\) has norm at most one coefficientwise, so \(g,b\) are
+majorized by \(e^{r^2V^2}\), and \(b_r\) by \(2r e^{r^2V^2}V^2\).
+The nonlinear coefficient costs \(2(2+3)+2=12\).
+Time recursion preserves domination and the majorant coefficients
+are nonnegative. Its characteristic ODE has analytic coefficients
+and initial foot derivative one at time zero, giving a convergent
+analytic solution locally by the analytic ODE and inverse function
+theorems. Absolute convergence on a smaller bidisk justifies all
+moments and differentiation of the dominated series. Recover \(h\)
+by its axis equation and radial integration. The Cartesian argument
+of Lemma~\ref{lem:continue} now applies also at the initial vertex.
+
+Extend the collar to a neighborhood of \(t=0\) for incoming labels
+up to \(V_0+1,\ V_0=1024\). To see this without solving a backward
+axis problem, fix an inner ray of small positive label inside the
+analytic neighborhood. At fixed \(v\) solve for \((r,L,h)\),
+initially \((v,1,h(0,v))\), by
+\[
+ r_t=-b,\qquad L_t=-b_rL,\qquad h_t=b_r q,\qquad
+ b_r=(g-b)/r .
+\]
+Here obtain \(F=r\psi,\ g,\ b\) successively by integrating
+\(F_v=Lh,\ (\log g)_v=2Lq^2/r,\ b_v=L(g-b)/r\) from the inner
+ray, with \(q=h-F/r\). These integrals are locally Lipschitz
+in continuous profiles with \(r,L\) bounded below. The ordinary
+integral equation contracts for short times in both directions.
+Differentiated bounds are linear at top order, as in
+Lemma~\ref{lem:continue}. The identity \((r_v-L)_t=0\) gives
+the right labels. Uniqueness on a smaller overlapping collar and
+on the future side gives a smooth match. The radial computation
+of \(r^2\mathcal E_{UU}\) in Section~\ref{sec:local} uses the
+vanishing value on the overlap in place of the axis value.
+
+\paragraph{The data to the past.}
+Put \(s=r(t,V_0)-V_0\) increasing to the past, \(c_*=-ds/dt>0\).
+Keep \(v\) as incoming label, and in this section set
+\(a=r_s,\ \lambda=r_v\). On the collar \(a=b/c_*\).
+The base metric becomes \(4a\lambda\,ds\,dv/d\), with positive
+\(a,\lambda,d\) on a sufficiently short collar. On \(v=V_0\)
+continue \(r=V_0+s\). As in [1], extend the trace \(F_b\) of \(F\)
+from its corner value \(C_p\) by multiplying its original derivative
+by a smooth cutoff equal to one through \(\ell/2\) and zero from
+\(\ell\), with \(0\le\text{cutoff}\le1\) and
+\(\ell(1+\sup |F_s|)^2<2^{-24}\) on the selected short interval.
+Then \(|F_b|\le1,\ \int_0^\infty |F_b'|^2ds\le2^{-24}\).
+From the original corner mass solve
+\[
+ m_b'=(1-2m_b/(V_0+s))(F_b'-F_b/(V_0+s))^2 .
+\]
+The integrating factor gives nonnegativity, and integration from
+above gives \(m_b\le1+2^{-23}+2/V_0<1.01\).
+
+\begin{lemma}[Earlier exterior]\label{lem:past}
+There is a smooth solution on \(s\ge0,\ v\ge V_0\), agreeing with
+these traces and the original outgoing data. With \(S=v+s\),
+\[
+ S\le r\le2S,\quad 1\le a,\lambda\le2,\quad
+ |F|\le2,\quad 0\le m\le2,\quad d>.99,\quad |F_v|\le17/v^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use \(Y=F_v,\ \theta=Y-\lambda F/r,\ Z=F_s-a F/r\),
+\(d=1-2m/r,\ H=2a\lambda m/(r^2d)\). Solve the two systems
+\begin{equation}\label{eq:past}
+ \begin{aligned}
+ (r,\lambda,Y)_s&=(a,H,HF/r),&
+ (r,\lambda,Y)|_{s=0}&=(v,1,0),\\
+ (a,F,m)_v&=(H,Y,d\theta^2/\lambda),&
+ (a,F,m)|_{v=V_0}&=(1,F_b,m_b).
+ \end{aligned}
+\end{equation}
+The first line is integrated vertically from the original cone,
+the second horizontally from the inner ray. On any small rectangle
+with lower bounds for \(r,\lambda,d\), the integral map on continuous
+profiles is locally Lipschitz with factor bounded by a common
+derivative bound times the larger side length. Taking a ball about
+the incoming traces and decreasing that length gives a contraction
+into the ball. For smoothness, a pure \(s\)-derivative of order
+\(j\) of the first triple uses derivatives through \(j-1\).
+For the second triple the pure \(s\)-derivatives of order \(j\)
+solve a linear integral system in \(v\) with those known terms.
+Difference quotients and the same integral estimate give these
+derivatives. Interchange the roles for pure \(v\)-derivatives and
+then use the equations for mixed derivatives. This induction also
+matches neighboring rectangles with common traces.
+
+On the branch \(a,\lambda,d>0\), \(m\ge0\) by the second line,
+so \(a,\lambda\ge1\) and \(r\ge S\). As long as
+\(a,\lambda,|F|,m\le2\), \(d\ge1-4/V_0>.99\). Thus
+\[
+ 0\le H\le17/S^2,\quad
+ |Y|\le\int_0^s34(v+u)^{-3}\,du\le17/v^2,\quad
+ |\theta|\le(4+17/V_0)/v,\quad 0\le m_v\le17/v^2 .
+\]
+Integration improves \(a,\lambda,|F|\) to at most \(1+17/V_0\)
+and \(m\) to at most \(1.01+17/V_0\). These bounds are strict.
+For example, to construct any finite rectangle, tile it from the
+corner in increasing sums of the two tile indices. On completed
+tiles the improved bounds apply by the integrals from the original
+sides. On the next tile choose the local step to stay inside the
+looser bounds, using the uniform buffer and \(r\le2S\) on this
+finite box. The two integral estimates apply on its entire past,
+improving the bounds again. A common sufficiently small tile size
+therefore suffices. Uniqueness gives the solution on the quadrant.
+
+We have \(r_v=\lambda,\ F_v=Y\) by integration. Differentiation
+gives \(\theta_s=-\lambda Z/r,\ Z_v=-a\theta/r\), and
+\[
+ (m_s-dZ^2/a)_v=-\frac{2\theta^2}{r\lambda}(m_s-dZ^2/a).
+\]
+The initial value at \(V_0\) is zero. Thus both mass constraints
+hold. On \(s=0\), \(F=C_p\) and the radial mass equation recovers
+the original mass. Also
+\((\log a)_v=2m/(r^2d)=(\log b)_v\) there, so
+\(a(0,v)=b(0,v)/b(0,V_0)\), the required time normalization.
+
+To check the metric and matching, extend \(c_*(s)\) smoothly and
+positively from the collar, for example constantly after a smooth
+transition. Use \(dt/ds=-1/c_*,\ t(0)=0\). Then
+\[
+ b=c_*a,\quad g=b/d,\quad h=Y/\lambda,\quad
+ D=-c_*\partial_s|_v,\qquad \partial_r=\lambda^{-1}\partial_v|_s .
+\]
+Substitution gives \(b_r=bk/r,\ (\log g)_r=2q^2/r,\
+Dh=b_rq,\ gDm=-(rD\psi)^2\), with \(q=\theta/\lambda\).
+These imply the full field equations by the computation in
+Section~\ref{sec:local}, using the mass identity for the last
+time equation. Conversely the original collar and the future
+solution satisfy \eqref{eq:past} in these coordinates, by the
+same identities. For small \(s\) they agree on the finite overlap
+at \(V_0\) by uniqueness. On each finite \(v\)-interval one can
+solve \eqref{eq:past} also for small negative \(s\) using the
+original trace at \(V_0\) on that side. Uniqueness identifies the
+solution there with the known future. Thus all transverse jets
+match along the entire cone at finite \(v\).
+\end{proof}
+
+\subsection{One end and one energy bound}
+
+Use the slice \(s=B(v)\) of [1]. Near its center take
+\(\mathcal T=0\). Along this cap \(ds/dr=c_* /(2b)\) and
+\(dv/dr=1/(2\lambda)\), so its slope is positive. As in [1]
+interpolate the positive derivative to \(\ell/(8V_0)\) sufficiently
+near zero to give \(B(V_0)<\ell/4\), then interpolate smoothly
+to \(B'=\lambda/a\) by \(V_0+1\), solving this scalar ODE along
+the graph. Choose the first interpolation within the vertex
+neighborhood. Its integral and the constant-slope contribution
+fit in the short collar. The derivative in the last ODE is between
+\(1/2\) and \(2\), so \(B\) grows without bound.
+The radial length element is \((4a\lambda B'/d)^{1/2}dv\),
+equal to \(dr/\sqrt d\) on the end. This gives a smooth spacelike
+slice with complete end. We need only the portion
+\(0\le s\le B(v)\) together with the future of the cone.
+The higher falloff and dependence on the family parameter in [1]
+are separate statements.
+
+On any fixed earlier cut interval \(0\le s\le S_0<\infty\)
+take a sufficiently large anchor radius. The entire part beyond
+this radius is above the slice, since \(r\le2(v+S_0)\) at large
+labels and \(B(v)\to\infty\). The bounds of Lemma~\ref{lem:past}
+give the hypotheses of Lemma~\ref{lem:scri}, including
+\(|r^2h|=r^2|Y|/\lambda\le C(S_0)\). Apply it with \(t=0\) as
+the last cut. The conformal charts match at \(t=0\) even at
+\(z=0\) because the derivatives match at every \(z>0\) and extend
+continuously from each side. Each earlier outgoing ray remains
+above the increasing graph, reaches the same null end and has
+infinite physical affine length since \(g\) has a positive lower
+bound on this interval.
+
+A future causal curve in the earlier part has nonincreasing \(s\)
+and nondecreasing \(v\), hence remains above the slice.
+A geodesic starting there only needs the interval from its own
+finite \(s\) to zero. On this interval \(b,g\) have positive
+lower and finite upper bounds, and \(b_U,g_U\) are bounded by
+smoothness at the compactified end and on the remaining compact
+set. Together with the bounds for \(U\ge0\) this is precisely
+the hypothesis of Lemma~\ref{lem:energy}. At a finite limiting
+\(U,r\) on the earlier side, \(s\) is bounded and so is \(v\),
+since \(r\ge v+s\) for \(v\ge V_0\). The limit is a regular
+event by the coordinates and smooth overlap, with no future exit
+through the spacelike graph. Thus the same energy estimate proves
+future completeness for the entire constructed future, even for
+geodesics that never enter the cone region.
+
+\subsection{Why this suffices for the maximal development}
+
+\paragraph{Embedding the constructed solution.}
+Every past-inextendible causal curve from the constructed future
+must reach the slice. In the cone region both \(t\) and the
+original incoming label \(v\) decrease weakly to the past. This
+holds through the axis by continuity and the increasing axis label,
+or by the local absolute continuity argument of
+Lemma~\ref{lem:energy} applied to both optical functions.
+The curve stays in a compact characteristic past until it hits the
+cone, by Section~\ref{sec:local}. In the earlier part \(v\)
+decreases weakly and \(s\) increases weakly to the past, with
+\(s\le B(v)\), so the remaining region is bounded as well.
+In either case the labels have limits. Away from the axis the
+causal inequality bounds angular length by a constant times total
+label variation on the compact tail. At the axis the spheres
+shrink to a point. There is therefore a limiting event and, unless
+the slice has been reached, a continuation to the past. An
+arbitrary causal curve here can be parametrized locally by chart
+time, with bounded speeds by the light cone inequality. This
+justifies the absolute continuity argument also for nongeodesic
+curves. A nonconstant causal curve cannot cross the graph twice,
+by the strict increase of \(B\) and future orientation.
+
+For precision about the development, attach the past half of a
+smooth globally hyperbolic development of the induced data [4].
+One can use Gaussian normal coordinates on each side of the slice
+to glue along the common boundary. The metric and scalar values
+and their first normal derivatives agree by the induced data.
+In these coordinates the tangential Ricci equations solve for
+the second normal derivatives of the spatial metric and the wave
+equation for that of the scalar. Indeed the highest normal term
+in \(\operatorname{Ric}_{ij}\) is
+\(\tfrac12\partial_\tau^2 g_{ij}\) for metric
+\(-d\tau^2+g_{ij}dx^i dx^j\), and in \(\Box\psi\) it is
+\(-\partial_\tau^2\psi\). Differentiating inductively gives
+matching jets, hence smooth gluing. Normal charts agree under
+the slice coordinate changes by uniqueness of normal geodesics.
+This local collar construction requires no uniform time width
+over the noncompact slice. Gluing the two closed halves along
+their boundary gives a Hausdorff manifold. Points away from the
+seam separate in the open halves and disjoint small slice charts
+give disjoint collars after shrinking around distinct seam points.
+The seam separates the halves and can be crossed locally only
+from past to future. The past half has the complementary Cauchy
+property, so the slice is Cauchy in the union. The universal
+property in [4] embeds the
+union into the maximal development, fixing the slice, scalar
+and time orientation.
+
+\paragraph{The converse by timelike completeness.}
+Let \(P\) be a point strictly to the future of the slice in the
+maximal development. Trace any past unit timelike geodesic through
+\(P\) maximally to the past. It has no endpoint in the manifold.
+Indeed near any such endpoint choose a local temporal coordinate
+\(\tau\). The causal cone bounds all coordinate speeds by
+\(C|\dot\tau|\), hence the geodesic equation gives
+\(\left|d\log|\dot\tau|/d\tau\right|\le C'\). On the finite
+coordinate interval this bounds \(|\dot\tau|\) above and away
+from zero, implying finite affine distance and limiting velocities
+by bounded acceleration. The geodesic would extend. It therefore
+meets the Cauchy slice, extending it also to the future if needed
+to apply the Cauchy property. This intersection lies to the past
+of \(P\), since the slice is achronal and \(P\) is in its
+chronological future.
+
+Reverse the segment from that intersection to \(P\) into the
+future direction and pull its initial velocity back by the
+embedding. The geodesic with those data in the constructed solution
+exists for all future proper time. Its image agrees with the given
+segment by geodesic uniqueness, so \(P\) lies in the image. This
+proves equality of futures without extending any optical coordinates
+into an unknown part of the maximal development. The argument uses
+timelike completeness only after proving it within the constructed
+solution. It is specific here to the dispersive side.
+
+Every earlier point of the maximal development can also signal the
+slice by a future timelike curve, and a future-inextendible causal
+geodesic starting in its past crosses the slice by the same local
+endpoint argument. The added cuts leave the later Bondi masses
+unchanged. This proves Corollary~\ref{cor:window}.

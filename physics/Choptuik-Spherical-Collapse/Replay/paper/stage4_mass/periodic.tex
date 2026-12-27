@@ -1,0 +1,102 @@
+\subsection{An independent check of the periodic transport calculation}
+\label{sec:periodic-check}
+
+From the repository root run
+\begin{center}
+\verb|python3 -B paper/stage4_mass/check_periodic.py|
+\end{center}
+with Python 3.10 or later and \artifact{python-flint}. The only two
+file inputs are pinned by hash. In the repository they are
+\begin{center}
+\artifact{plan/centre_cone/results/bondi_stage4_periodic_residual.json.gz}\\
+\artifact{review/spectral-independent/certificate.json}
+\end{center}
+From the
+former we use only the four trial arrays, from the latter only the
+interval for \(T\). In particular the check does not read the reported
+cell bounds or the output of the exterior calculation. It uses FLINT
+for integer polynomials and matrices, with rational or directed integer
+arithmetic for all other bounds.
+
+\paragraph{Residuals before taking absolute values.}
+Each row \(j=0,\ldots,60\) multiplies \(T_j(1-\xi/4)\) and contains
+the constant, 34 cosines and 34 sines, in that order, at scale
+\(2^{-64}\). The temporal angle is \(\theta=\omega s\),
+\(\omega=\pi/T\). The alternating series for each arctangent in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) gives endpoints from 36
+terms and the first omitted term. To differentiate in \(\xi\), send
+row \(j\) to rows \(j-1,j-3,\ldots\ge0\) with multiplier \(-j/2\),
+halved at row zero. Splitting into signed exponential frequencies in
+both angles costs at most two further binary places. Thus \(2^{-68}\)
+suffices for the exact real and imaginary coefficients of each factor.
+In an \(m\)-factor product encode mode \((j,k)\) by
+\[
+ 341j+k+m(341\cdot60+34).
+\]
+This index is nonnegative and additive, and \(|k|\le170\) for
+\(m\le5\) prevents collisions. Align offsets and powers of two before
+adding different degrees. For example, suppressing tildes, the fourth
+residual is collected as
+\[
+ \omega Q_\theta+Q_\xi-aQ_\xi+aQ-2akQ
+             -2aq^3-2akq^3+3akq .
+\]
+Sum absolute real and imaginary parts only after these cancellations.
+This norm bounds the supremum and is convex in \(\omega\), so both
+frequency endpoints suffice. In the order of \eqref{eq:ex-system}
+the four upper bounds, rounded up, are
+\[
+ (4.186\cdot10^{-14},\ 8.686\cdot10^{-12},\
+   4.851\cdot10^{-12},\ 3.629\cdot10^{-12}).
+\]
+These give the \(r_0,r_1\) used in \eqref{eq:ex-errors}.
+
+\paragraph{All angular cells.}
+Put \(\epsilon=10^{-36}\). Every required sine or cosine on the
+\(1536\times256\) mesh is a cosine of \(j\pi/1536\) after reflection
+to \([0,\pi]\). The parity check on the coefficients supplies the
+last temporal endpoint by sign. Rounding the angle down using the
+lower bound for \(\pi\) costs \(<2\epsilon\). At the resulting
+argument \(x\), evaluate the degree-80 cosine polynomial by nesting
+\(v\mapsto1-x^2v/[k(k-1)]\) for \(k=80,78,\ldots,2\).
+Each division costs at most \(\epsilon\), with total propagated cost
+at most \(\epsilon\sum_{i\ge0}4^{2i}/(2i)!<81\epsilon\).
+The Taylor remainder is at most \(4^{82}/82!<\epsilon\).
+Thus \(84\epsilon\) covers each entry and \(253\epsilon\) covers
+each product of two entries. Exact matrix products, enlarged by this
+last error times the absolute coefficient sum and by the two chord
+errors of Section~\ref{sec:exterior}, give local bounds with maxima
+\[
+ ( .18733,\ .32766,\ .50331,\ .50442 )
+\]
+rounded up for \((|\widetilde Q|,|\widetilde q|,|\widetilde k|,
+|\widetilde Q_\xi|)\).
+
+\paragraph{Radial propagation and endpoint.}
+The geometric mesh ratio is enclosed by comparing the two proposed
+6144th powers with \(8/\xi_0\). Rounding mesh nodes outwards, include
+every angular cell whose closed radial range could meet the step.
+For \(0\le x\le16\) compute \(e^{x/16}\) by the positive terms
+through degree 40 with tail at most \(2/41!<\epsilon\), then square
+four times with directed rounding. In the prefix comparison following
+\eqref{eq:ex-errors} use the largest possible width for forcing.
+In the right-face update of \(z_1\) use the smallest width for
+\(e^{-h_0}\) and the largest for \(1-e^{-h_0}\). The loss from one in
+the coefficient of \(W_c\) is below .000050 on every step, and
+the prefix bound for \(z_1,P_0\) stays below .000304.
+At \(\xi=8\) we obtain
+\[
+ (w,z_1,P_0)<(.00029793,.00029764,.00014913).
+\]
+At that face sum rows first with signs \((-1)^j\), then bound each
+temporal pair by its Euclidean norm using an integer square root
+rounded up. The first amplitude, its product with the upper frequency
+and the remaining amplitude sum are below
+\(.002524,\ .004603,\ 3.090\cdot10^{-8}\), respectively.
+The same procedure for the other fields and the endpoint conversion
+in Section~\ref{sec:exterior} yield
+\((|q|,k,a)<(.001631,.000312,.000542)\).
+This supplies the periodic numerical estimates used on the way to
+\eqref{eq:launch-incident}. The period enclosure, RT face comparison,
+actual edge estimates and analytical comparison remain separate
+inputs.

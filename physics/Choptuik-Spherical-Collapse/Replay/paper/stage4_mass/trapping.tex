@@ -1,0 +1,533 @@
+\section{Trapping on the original incoming generator}\label{sec:trap}
+
+Fix one positive member. The aim is to recognize the loss of outgoing
+expansion on the very ray used to define the radius clock. A regular
+areal coordinate suffices until the last restart. We then use a small
+central region to supply characteristic data for an annulus in which
+the outgoing expansion may change sign.
+
+\begin{proposition}[Marginal and trapped spheres]\label{prop:trapped}
+Assume the signed arrival and terminal transport bounds below,
+the indicated polynomial and interval inclusions on the closed
+trapping leaves, and the parameter relation
+\[
+ \frac{R_n}{R_0}=
+ \left(\frac{\eta p}{\mu\epsilon x}\right)^\gamma,\qquad
+ \epsilon=.0000151,\quad \eta\ge1-1.12\cdot10^{-15},\quad
+ 0<\mu\le100.154,\quad \gamma\ge37/100 .
+\]
+The selected incoming generator contains a first sphere \(A\) of
+zero outgoing expansion and a later strictly future trapped sphere,
+both in a regular characteristic patch. Its physical marginal radius
+\(r_A\) and Hawking mass \(m_A\) obey
+\begin{equation}\label{eq:trap-floor}
+ r_A>.00340118R_n,\qquad
+ m_A=\frac{r_A}{2}>c_* R_0 p^\gamma,\qquad c_*>.02510 .
+\end{equation}
+If \(\gamma\ge43/115\), one can take \(c_*>.02550\).
+One constant \(c_*\) works simultaneously for all positive parameters
+in the window.
+\end{proposition}
+
+\subsection{The terminal face and its physical radius}
+
+At \(R_n\) we use the reflected scalar with the sign prescribed by the
+signed arrival. A simultaneous change of sign of the scalar and its
+derivatives preserves the metric, the constraints and both expansions.
+An additive scalar constant leaves all derivative data unchanged.
+In matching the solution itself we keep the prescribed constant and
+undo the reflection.
+
+The phase range \(7/32\le x\le22\) is partitioned into 47 closed
+groups. In a group \([l,h]\) put \(\omega=(x-l)/(h-l)\).
+The 240 prefix slabs each cost \(1/500\) in label time. The next
+\(N_g\) slabs have a common duration \(\beta_g(\omega)/500\), with
+\(\beta_g\) affine between the two positive entries of
+\artifact{trapping/atlas.json} divided by \(2^{24}\). Thus the last
+time and the physical edge radius are
+\begin{equation}\label{eq:trap-clock}
+ \tau=\frac{12}{25}+\frac{N_g\beta_g(\omega)}{500},
+ \qquad R_b=R_n E e^{-\tau},\qquad E=\int_0^1 L(y)\,dy .
+\end{equation}
+In particular the prefix remains in the elapsed time after a change
+of chart. The transport result used here is the enclosure on each
+of 288 positive paths, including every phase in its closed bin and
+every label on its terminal face. It includes \(1/61<L\le1\)
+and \(|M/L^2|<979\) throughout. For the terminal proposals it gives
+\begin{equation}\label{eq:trap-input}
+ |\log(L/L_p)|<.000277<1/2000,\qquad
+ |M-M_p|<.000262<1/2500 .
+\end{equation}
+
+Precisely, take the first two fields of each terminal packet, sum
+the time powers at the right face, and divide the resulting radial
+Chebyshev coefficients by \(2^{104}\). Interpolate in phase with nine
+equidistant nodes. On a split group use 17 successive nodes, taking
+nine on each half with the middle one shared. There are 66 patches
+and \(9\cdot47+8\cdot19=575\) packet identities. The comparison of
+the ordered faces in \artifact{flow/collect.py} with the atlas and
+the restrictions in \artifact{trapping/proof.py} binds the restart
+to these fields. It is essential that \eqref{eq:trap-input} hold
+for this interpolant. Agreement at the nodes alone would give no
+error bound between them.
+
+A leaf is \(I=[j/d,(j+1)/d]\) in \(\omega\), contained in one
+patch. All calculations restrict the polynomial to \(I\) by an
+affine substitution, using \(\lambda=2d\omega-2j-1\) as local
+variable. Equality of the restricted interpolant follows from its
+nine cardinal identities. The checked leaves lie within a bin,
+and \eqref{eq:trap-input} applies up to both endpoints.
+Two schedules at a group boundary may give different restart
+times for the same member. Either can be used from its own cut.
+
+\paragraph{Change of radial variable.}
+Write \(A_i f(y)=\int_0^1 t^i f(ty)\,dt\). At fixed label time put
+\[
+ K=A_0L,\qquad R=yK,\qquad X=R/E,\qquad D=M/L .
+\]
+In units of \(R_b\), \(X\) is radius on the cut. With
+\(h=(r\psi)_r,\ \psi=\phi/\sqrt2\), the identity \(h_y=D\) gives
+\[
+ W(X)=h_X=\frac{EM}{L^2},\qquad
+ n_r(X)=\psi_X=\frac{E}{R^2}\int_0^y R D\,dy'
+                  =\frac{E A_1(KD)}{K^2}.
+\]
+Indeed \((X^2 n_r)_X=XW\), and regularity makes the integration
+constant zero. The map \(X\) is onto, with \(X_y=L/E>0\).
+
+There are two interpolations of states to consider at each fixed
+physical \(X\). First move from the phase midpoint along the known
+polynomial to the requested phase. Next join the proposal to the
+true fields by a line segment in \((\log L,M)\) at fixed labels.
+Only positivity of \(L\) on the segments and the two value errors
+in \eqref{eq:trap-input} are needed for the latter comparison.
+For either segment use dots on fields for variation at fixed \(y\).
+Differentiating \(R(y)=XE\) gives \(L\dot y=X\dot E-\dot R\).
+Writing \(n_r=(EX^2)^{-1}\int_0^y RD\) and including the moving
+endpoint gives, at fixed \(X\),
+\begin{equation}\label{eq:trap-chord}
+ \frac{d n_r(X)}{d\lambda}
+ =(W-n_r)\frac{\dot E}{E}-W\frac{\dot K}{K}
+          +\frac E{K^2}A_1(\dot K D+K\dot D).
+\end{equation}
+Here \(\lambda\) on the second segment is its own parameter from
+zero to one. The first segment has parameter length at most one.
+All terms in the last expression extend to the axis. In particular
+the variation never calls for a derivative of the unknown error
+in the actual family.
+
+For the log segment a second expression retains more cancellation.
+Let \(P(y)=\int_0^y D\) and put
+\[
+ A(y)=P(y)-X((1-X)W+X n_r),\qquad B(y)=P(y)+X W .
+\]
+On \(X>0\) the right side of \eqref{eq:trap-chord} equals
+\[
+ \frac E{K^2} A_1(K\dot M/L)
+ +\frac{W-n_r}{E}\int_y^1\dot L
+ +\frac1{X^2 E}\int_0^y (A(y)-B(s))\dot L(s)\,ds .
+\]
+To verify this, substitute \(\dot D=(\dot M-D\dot L)/L\).
+The term \(\int_0^y\dot R D\) becomes
+\(\int_0^y(P(y)-P(s))\dot L(s)\,ds\) by reversing the order.
+Also \(RD/L=XW\). Splitting \(\dot E\) at \(y\) gives the displayed
+prefix coefficient. The evaluation in \artifact{trapping/crossing.cpp}
+uses this additional enclosure only on cells with \(X\ge.08\).
+It groups the prefix into 512 blocks, subtracts the two coefficients
+before taking magnitudes, and includes the full incident block in
+the upper bound. Intersecting the two valid enclosures is legitimate.
+
+\paragraph{Range and inverse-label coverage.}
+For a label cell of width \(\Delta\), the radial Chebyshev coordinate
+\(2y-1\) has half-width \(\Delta\). At phase midpoint use the value
+and first derivative at the radial midpoint and the second derivative
+coefficient sum times \(\Delta^2/2\). Bound the linear phase
+coefficient by its radial midpoint value with its Lipschitz charge,
+and higher powers by coefficient sums. Differentiation in phase
+multiplies the mass of degree \(i\) by \(i\). For the density integral
+one can also integrate the Chebyshev modes exactly, obtaining zero
+for odd \(j\) and \(1/(1-j^2)\) for even \(j\) by cosine substitution.
+The integral of the positive density on the log segment is between
+the polynomial integral times \(\exp(\pm 1/2000)\).
+
+For \(A_i\) on a partial cell \([a,y]\), its value is a convex
+combination of the left average and a value in the integrand range
+divided by \(i+1\), with new weight \(1-(a/y)^{i+1}\).
+The hull of the entering and enclosed full-cell averages therefore
+suffices. The first cell uses the integrand range divided by \(i+1\).
+At phase midpoint a further bound for \(R\) and \(\int RD\) uses
+the midpoint quadrature error \(\Delta^3\sup|f''|/24\) per cell.
+In the \(y\) variable,
+\[
+ D'=(M'-DL')/L,\quad D''=(M''-DL''-2D'L')/L,\quad
+ (RD)''=L'D+2LD'+RD'' .
+\]
+Only the explicit midpoint fields enter these derivatives. Partial
+integrals to the midpoint use the whole-cell range. Away from zero
+one then extends the midpoint \(n_r\) using
+\((n_r)_y=(W-2n_r)L/R\) on the coarser cell enclosure.
+
+For each of the midpoint, phase and log comparisons form the hull
+over label cells whose enclosed images can meet the closed physical
+cell. The early termination of the scan in \artifact{Chord::project}
+is valid even if the computed endpoints after midpoint tightening
+are not monotone. A cell whose upper endpoint is below the left
+physical endpoint remains excluded for every later physical cell.
+If a cell's lower endpoint exceeds the right physical endpoint,
+then on \emph{each admissible path} every later true label has still
+larger \(X\) because \(X_y>0\). Those later cells can be omitted for
+this target. At equality neither exclusion applies. The same true
+monotonicity justifies using a lower integral bound at a left edge
+and an upper bound at a right edge to enclose \(R\) everywhere
+between them. Thus the tightening needs no test of monotonicity
+of the array of numerical lower bounds. Add the two variation
+charges to the midpoint enclosure at fixed physical radius and
+intersect with the direct range. This supplies \(W\) in the core
+and \(n_r\) on the annulus, including a separate value at \(X=1\).
+
+\subsection{The seam supplied by a smooth center}
+
+Measure length from now to the end of the annular calculation in
+units of \(R_b\). Relabel incoming generators by \(v=X\) on the
+restart cone. Then \(v=1\) is still the selected generator.
+On the core \(0\le v\le a=1/10\), up to loss of a label at the axis,
+write \(u\) for half central proper time, and
+\[
+ b(r)=\frac1r\int_0^r g,\qquad
+ g(r)=\exp\left(2\int_0^r s\psi_r(s)^2\,ds\right).
+\]
+The regular metric is
+\(-4gb\,du^2-4g\,du\,dr+r^2d\omega^2\).
+An incoming generator satisfies \(dr/du=-b\). Put
+\(z=a-r(u,a),\ H=a-z\), so \(dz/du=b(H)\ge1\).
+In the core use
+\[
+ \xi=r/H,\qquad U=h_r,\quad k=\psi_r=A_1 U,\quad
+ G=g/b(H),\quad B_c=b/b(H),\quad D_c=2A_2(k^2G).
+\]
+Here the moments may equally be taken in \(\xi\) at fixed \(H\).
+From \(g_r=2rk^2g\) and \(rb_r=g-b\) one gets
+\((B_c)_r=rD_c\) by integration from zero.
+With \(\mathcal D_c=\partial_z|_r-B_c\partial_r\), the Bondi equation
+is \(\mathcal D_c h=(B_c)_r(h-\psi)\). Commuting with
+\(\partial_r\) and using \(rk_r=U-2k\) gives
+\[
+ \mathcal D_c\xi=(\xi-B_c)/H,\qquad
+ \mathcal D_c U=H\xi F_c,\qquad
+ F_c=D_c(2U-3k)+2Gk^3 .
+\]
+Furthermore
+\[
+ \mathcal D_c h=\partial_r(r\mathcal D_c\psi)-B_c k+
+                          (B_c)_r(h-\psi).
+\]
+The integration constant in \(r\mathcal D_c\psi\) vanishes at the
+regular center. Thus the scalar derivative at fixed seam label is
+\begin{equation}\label{eq:trap-seam}
+ p_c(z)=\psi_z(z,a)=\int_0^1 B_c k\,d\xi .
+\end{equation}
+
+\paragraph{Continuation of the core.}
+The initial data are \(U(0,\xi)=W(a\xi)\). Let \(T_c\) be a
+proposed interval for \(U\) through \(z_*=.057\), and
+\(K_c=\sup_{t\in T_c}|t|/2\). While \(U\) is in it,
+\[
+ k\in T_c/2,\quad g\le g_+=\exp(a^2 K_c^2),\quad
+ 1/g_+\le G\le g_+,\quad 0\le D_c\le 2g_+K_c^2/3 .
+\]
+Use these intervals to enclose \(F_c\) by \(\mathcal F_c\).
+The first numerical inclusion is
+\[
+ \operatorname{hull}_{0\le\xi\le1} W(a\xi)
+ +[0,z_*(a-z_*/2)]\mathcal F_c\ \subset\ \operatorname{int}T_c .
+\]
+Indeed \(0\le\int_0^z H\xi\,dz'\le z_*(a-z_*/2)\) on a surviving
+generator. The seam is characteristic and the axis is outflow,
+so every backward characteristic comes from the restart.
+A first contact is impossible. A premature end of existence is
+also impossible. The physical edge radius is at least .043, the
+elapsed \(u\) is at most \(z_*\), and \(h_r\) stays bounded.
+The compact truncation continuation lemma in the Stage 4 transfer
+supplement therefore applies. Explicitly, \(g,b,b_r\) are bounded
+by the above formulas and the label density
+\(\exp(-\int b_r\,du)\) stays positive with a uniform lower bound.
+In fixed incoming labels the regular equations have locally
+Lipschitz integral sources on these bounded sets. Differentiation
+of a radial average obeys \(\partial_r A_i=A_{i+1}\partial_r\).
+At each finite order the highest derivative enters linearly, so
+Gr\"onwall continues the smooth solution. This argument is confined
+to the core.
+
+\paragraph{Enclosing the whole seam trace.}
+Let \(\alpha_c\) be the certified upper bound for \(a^2D_c\).
+The accepted core intervals have positive inclusion slack and
+\(\alpha_c<.106075\). Since \(B_c(1)=1\) in \(\xi\) coordinates
+and \(0\le(B_c)_\xi=H^2\xi D_c\le\alpha_c\),
+\[
+ 1-\alpha_c\le\frac{B_c-\xi}{1-\xi}\le1 .
+\]
+It follows that \(\xi\) decreases along an incoming ray. Integrating
+the logarithmic derivative of \(1-\xi\) gives the backward foot bounds
+\[
+ (1-\xi)H/a\le 1-\xi_0\le(1-\xi)(H/a)^{1-\alpha_c}.
+\]
+The seam itself has \(\xi_0=1\). Along such a ray
+\[
+ z\xi(H+z/2)\le\int_0^z H(z')\xi(z')\,dz'
+                 \le z(H\xi+z/2) .
+\]
+For the lower bound use \(\xi(z')\ge\xi(z)\), and for the upper
+bound use \(r(z')\le r(z)+z-z'\), since \(B_c\le1\).
+
+By convexity \(g(r)\le1+(r/a)^2(g_+-1)\) and consequently
+\(B_c\ge\beta_c=(1+(g_+-1)/3)^{-1}\).
+Reverse integration in \eqref{eq:trap-seam}. The weight of \(U(s)\)
+is \(s\int_s^1 B_c(\xi)\xi^{-2}\,d\xi\), between
+\(\beta_c(1-s)\) and \(1-s\), with the limiting interpretation
+at zero. On each of the 64 time strips and 512 spatial cells use
+the hull over all possible foot cells plus the force interval
+times the preceding bounds on \(\int H\xi\). Multiply by
+\([\beta_c,1]\) before integrating \(1-s\) exactly over the cell.
+This places both signs of the scalar under the same enclosure rule
+and supplies \(p_c\) for every intermediate time.
+
+\subsection{A regular double-null annulus}
+
+For \(a\le v\le1\) write the metric as
+\(-\exp(q)\,dz\,dv+r^2d\omega^2\). The symbol \(q\) here denotes a
+metric coefficient. Both coordinate directions are future null.
+Set \(e=\exp(q)/4\) and
+\[
+ Y=(S,J,V,q)=(r^2,rr_v,r\psi_v,q),\qquad
+ I_c=(\mathcal H,\mathcal Z,B)=(-rr_z,r\psi_z,q_z).
+\]
+The variables \(J\) and \(\mathcal H\) have been chosen so that
+none of the evolution equations divides by the outgoing
+expansion. We derive them with the scalar normalization fixed.
+The nonzero Christoffel symbols of the two-dimensional base are
+\(\Gamma^z_{zz}=q_z,\ \Gamma^v_{vv}=q_v\). Its mixed Ricci
+component is \(-q_{zv}\). The angular Ricci coefficient in the
+warped metric is \(1+(r_zr_v+rr_{zv})/e\), and in the base
+directions one adds \(-2\nabla^2 r/r\) to the base Ricci tensor.
+Thus the angular and mixed equations of
+\(\operatorname{Ric}=4\,d\psi\otimes d\psi\), and the scalar
+wave equation in divergence form, give
+\[
+ rr_{zv}=-e-r_zr_v,\qquad
+ q_{zv}=-2r_{zv}/r-4\psi_z\psi_v,\qquad
+ r\psi_{zv}=-r_z\psi_v-r_v\psi_z .
+\]
+Substitution yields
+\begin{equation}\label{eq:trap-null}
+\begin{aligned}
+ (I_c)_v&=\big(e,\ \mathcal H V/S,\
+                2(e-\mathcal H J/S-2\mathcal Z V)/S\big),\\
+ Y_z&=\big(-2\mathcal H,-e,-J\mathcal Z/S,B\big).
+\end{aligned}
+\end{equation}
+In particular the scalar term in \(B_v\) is
+\(-4\mathcal Z V/S\). Its sign is fixed by the mixed Einstein
+equation independently of any numerical crossing test.
+
+\paragraph{Initial and inner data.}
+Where the core remains regular, substitution of
+\(dr=-b\,du+r_v\,dv\) into its metric gives
+\(\exp(q)=4gr_v/b(H)\). At the restart \(r=v\) and \(r_v=1\).
+Consequently
+\[
+\begin{aligned}
+ q_c&=\log\left(\frac{4a}{\int_0^a
+           \exp(-\int_v^a2s n_r(s)^2\,ds)\,dv}\right)
+       =\log(4g(a)/b(a)),\\
+ Y(0,v)&=\left(v^2,v,v n_r(v),q_c+\int_a^v2s n_r(s)^2\,ds\right).
+\end{aligned}
+\]
+The interval quadratures use the exact weight \(v_1^2-v_0^2\)
+on each complete bin \([v_0,v_1]\). A partial charge lies between
+zero and the full upper charge by nonnegativity. This also bounds
+the exponential inside the corner integral on each bin.
+The diagonal equations are
+\[
+ C_i=r_{ii}-q_i r_i+2r\psi_i^2=0,\qquad i=z,v .
+\]
+On the seam \(r=H,\ r_z=-1,\ r_{zz}=0\), hence the core
+constraint \(C_z=0\) and \eqref{eq:trap-seam} give
+\(I_c(z,a)=(H,Hp_c,-2Hp_c^2)\). This choice enforces the
+same metric normalization at the corner and along the seam.
+
+\paragraph{Why the interval test gives an actual solution.}
+At fixed \(z\) recover \(I_c\) by successive integrals in \(v\)
+in the order of the first line of \eqref{eq:trap-null}. Inserting
+these into the second line defines a vector field \(F_z(Y)\)
+on continuous profiles in \(v\). On bounded sets with \(S\) bounded
+below by a positive constant, this field is Lipschitz in the sup
+norm, uniformly on each closed time interval under consideration.
+Indeed multiplication and division there are locally Lipschitz,
+and each radial integral has operator norm at most \(1-a\).
+
+For a time step starting at \(z_0\), let \(C_i^0\) be a box
+containing the entering profile on bin \(i\) and \(P_i\) the
+proposed box of four slopes. Include a separate bin of width zero
+at \(v=1\). The state boxes throughout the step are
+\(C_i^0+[0,\Delta z]P_i\). Starting with the enclosed seam
+values, enclose the three radial derivatives successively on
+each bin. Use the width interval \([0,\Delta v]\) when bounding
+values within the bin and the full width when advancing to the
+next. The inner value arriving from preceding bins is valid for
+every profile satisfying their boxes. In particular a local
+revision of \(P_i\) cannot change the entering radial integrals
+for bin \(i\). The time step must be contained in one closed
+seam strip. The input inequalities are
+\[
+ \inf S>0,\qquad \inf\mathcal H>0,\qquad |q|<8,\qquad
+ F_z(Y)|_i\ \in\ \operatorname{int} P_i
+\]
+componentwise over the whole product of boxes. A failed trial has
+no role in advancing the solution.
+
+For the proof, begin Picard iteration with the actual entering
+profile constant in time. Integrate \(F_z\) in time from this
+same profile at every iterate. Each iterate is continuous and
+stays within the boxes by the time-slope inclusion, simultaneously
+on both closed bins at a shared endpoint. For a uniform Lipschitz
+constant \(L_*\), successive differences are bounded by their
+first uniform bound times \((L_*\Delta z)^k/k!\) after \(k\)
+further iterations. Thus the iterates converge uniformly to a
+solution of the integral equation. Uniqueness follows by Gr\"onwall.
+The enclosed slopes multiplied by the actual full step now bound
+the next face. Induct on accepted steps, retaining the separate
+outer endpoint. No claim about a solution of the continuum problem
+is inferred merely from the convergence of a search for boxes.
+
+\paragraph{Smoothness, constraints and seams.}
+For \(j\ge1\), the first line of \eqref{eq:trap-null} bounds
+\(\partial_v^j I_c\) using derivatives of \(Y\) only through
+order \(j-1\). The differentiated second line therefore has at
+most linear growth in order \(j\), once lower orders are bounded.
+Local Picard iteration in \(C^j\), followed by Gr\"onwall,
+continues every finite order over the accepted compact slab.
+The equations give the mixed derivatives. At \(v=a\) the trace
+of \(Y\) solves the same initial value problem as the trace
+from the core since both have the same \(I_c\). Differentiation
+in \(v\) shows inductively that higher traces solve the same linear
+equations with the same lower derivatives and initial values.
+The agreement of initial derivatives follows from the smooth
+restart data. The core has a small collar beyond its seam on the
+compact time interval by continuous dependence on its initial
+radius, since \(H\ge.043\). Thus these derivatives agree to
+every order across the seam.
+
+The equations propagate \(S_v=2J\) since
+\((S_v-2J)_z=-2e+2e=0\). Hence \(r=\sqrt S\) has derivatives
+\(r_v=J/r,\ r_z=-\mathcal H/r\). The two expressions
+\(V/r,\mathcal Z/r\) have equal crossed derivatives and integrate
+to \(\psi\) with the core's additive constant. Reversing the
+derivation of \eqref{eq:trap-null} gives the three mixed equations.
+For the constraints use \(rC_v=J_v-r_v^2-q_v J+2V^2\). Direct
+differentiation, using \(e_v=e q_v\), gives
+\[
+ (rC_v)_z=-r_v(2r_{zv}+r q_{zv}+4r\psi_z\psi_v)=0,
+ \qquad (rC_z)_v=0
+\]
+by the mixed equation and the transposed calculation.
+The initial radial data give \(C_v=0\), while the core gives
+\(C_z=0\) at the seam. Both diagonal equations thus hold, including
+where \(J=0\).
+
+A small outer collar at \(v=1\) is also available. The preceding
+regular evolution has smooth data slightly beyond the restart
+edge by the same finite-time dependence argument as for the core.
+Rescale \([a,1+\delta]\) affinely to \([a,1]\). Its length
+enters the radial integrals as a continuous factor, and the initial
+profile in the new variable tends uniformly to the old one.
+In a fixed neighborhood of the compact solution with \(S>0\)
+the Lipschitz estimate and Gr\"onwall give persistence for small
+\(\delta>0\). Smoothness follows as before. The restriction
+agrees by uniqueness since each radial integral uses only smaller
+labels. Thus the sphere on \(v=1\) is an interior event in a
+regular patch from the original launch. Neither a change of the
+physical exterior nor a continuation of the areal coordinate
+through the zero of \(r_v\) has been used.
+
+\subsection{The stopping test and the uniform radius estimate}
+
+We specify the remaining numerical input. On each of the 994 closed
+leaves of \artifact{trapping/leaves.json} the core and annular
+inclusions just described are required through the reported stopping
+step. The reported minima over the included boxes obey
+\(S>.002121,\ \mathcal H>.04633\), and the maximum of \(|q|\)
+is below \(7.187\). For time grid size \(N_t\) and accepted step
+count \(k_I\), the separate endpoint box at \(v=1\) satisfies
+\begin{equation}\label{eq:trap-stop}
+ z_T=\frac{57k_I}{1000N_t}\le\frac{13737}{256000}<z_*,
+ \qquad J(z_T,1)<-10^{-6},\qquad S(z_T,1)\ge s_I>0 .
+\end{equation}
+The stopping rule first seeks a strictly negative upper endpoint
+of \(J\). The displayed stronger margin is a property of the
+returned enclosures. Use the lower endpoint \(s_I\) from this
+same stopping box, distinct from the lower bound along the entire
+trajectory. These numerical assertions require the inclusions
+for the correct equations \eqref{eq:trap-null}. Checking the final
+sign alone cannot certify the interior calculation.
+
+On \(v=1\), \(J(0,1)=1\) and \(J_z=-e<0\). There is a unique
+zero at \(0<z_A<z_T\). At \(z_T\) both \(r_v=J/r\) and
+\(r_z=-\mathcal H/r\) are strictly negative, so both future null
+expansions are negative. Before the restart the regular Bondi
+labels have positive outgoing radius derivative, making this
+the first marginal sphere on the selected generator. Since
+\(r_z<0\), in physical units \(r_A=R_b r(z_A,1)>R_b\sqrt{s_I}\).
+In restart units the Hawking mass and fluxes are
+\begin{equation}\label{eq:trap-flux}
+ m=\frac r2+\frac{rr_zr_v}{2e},\qquad
+ m_z=-\frac{r_v\mathcal Z^2}{e},\qquad
+ m_v=-\frac{r_z V^2}{e}.
+\end{equation}
+The first identity is \(1-2m/r=|\nabla r|^2\). For example in
+\(m_v\), the mixed term uses \(rr_{zv}=-e-r_zr_v\), cancelling
+\(r_v/2+r_zr_v^2/(2e)\). The remaining derivative uses
+\(r_{vv}-q_vr_v=-2r\psi_v^2\). The other flux follows by
+interchange. These formulas hold at the zero itself and yield
+\(m_A=r_A/2\) after restoring units.
+
+\paragraph{Correlated conversion to the parameter scale.}
+On each leaf use a lower bound \(E_I\) for the density integral
+and let \(\tau_I\) be the larger of the two affine endpoint times
+in \eqref{eq:trap-clock}. Let \(x_I=l+(h-l)(j+1)/d\).
+Choose a positive downward bound
+\[
+ D_I\le E_I\left(\sum_{k=0}^{11}
+                  \frac{(-\tau_I/8)^k}{k!}\right)^8,\qquad
+ B_I=\frac{1-1.12\cdot10^{-15}}{100.154\,\epsilon x_I}.
+\]
+The odd Taylor sum is positive on the certified range and has a
+positive remainder to the exponential. It follows that
+\(R_b/R_n>D_I\). The exact checks in Section~\ref{sec:arithmetic}
+give, for every leaf,
+\[
+ D_I>.01107995,\qquad
+ s_I D_I^2>.00340118^2,\qquad B_I>1 .
+\]
+For a rational \(\theta\le\gamma\),
+\[
+ \frac{m_A}{R_0p^\gamma}>
+       \frac{\sqrt{s_I}D_I}{2}\, B_I^\theta .
+\]
+At \(\theta=37/100\) the original coefficient follows from
+\[
+ \left(\frac{s_I D_I^2}{(2\cdot.02510)^2}\right)^{50}B_I^{37}>1 .
+\]
+With the stronger available lower bound \(\gamma\ge43/115\)
+the second check is
+\[
+ \left(\frac{s_I D_I^2}{(2\cdot.02550)^2}\right)^{115} B_I^{86}>1 .
+\]
+These are rational comparisons after raising to powers 100 and
+230, respectively. They keep the stopping radius, elapsed time,
+density and phase endpoint on the same leaf. Take \(c_*\) to be
+the minimum of \(\sqrt{s_I}D_I B_I^\theta/2\) over this finite
+cover, using the appropriate \(\theta\). Every individual comparison
+is strict, so the minimum exceeds the stated target. This proves
+Proposition~\ref{prop:trapped}. In particular one fixed marginal
+sphere per member supplies a strict uniform coefficient for the
+subsequent mass comparison.

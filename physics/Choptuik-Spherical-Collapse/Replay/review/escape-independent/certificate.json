@@ -1,0 +1,130 @@
+{
+  "status": "PASS_CONDITIONAL_STAGE_4_ENCLOSURES",
+  "scope": "Reconstructed reduced numerical enclosures. Full regeneration requires rebuild.py.",
+  "hypotheses": [
+    "Stage 1 RT existence, weighted correction and physical chart identities",
+    "Independent Stage 2 spectral and trial results and Stage 3 gauge and section results",
+    "Analytic comparison, regularity, matching, continuation, dispersion, horizon and Cauchy arguments",
+    "Exact-integer libraries, Arb enclosures, compiler, ABI and IEEE rounding as documented"
+  ],
+  "parameters": [
+    "-3.39e-90",
+    "3.11e-90"
+  ],
+  "minimum_nonzero_index": 44,
+  "counts": {
+    "raw_nodes": 95020,
+    "node_incidences": 96165,
+    "charges": 673155,
+    "shape_nodes": 645,
+    "shape_charges": 4515
+  },
+  "ordinary_charts": 10685,
+  "shape_charts": 129,
+  "small_forcing_upper": "4.8e-8",
+  "seed_upper": ".00734",
+  "launches": {
+    "positive": {
+      "groups": 47,
+      "tiles": 288,
+      "budget_use_ppm": 727067
+    },
+    "negative": {
+      "groups": 14,
+      "tiles": 112,
+      "budget_use_ppm": 733103
+    }
+  },
+  "positive": {
+    "log_L_error_upper": ".000277",
+    "M_error_upper": ".000262",
+    "leaves": 994,
+    "radius_over_Rn_lower": ".00340118",
+    "mass_over_R0_p_gamma": [
+      ".02510",
+      "542124"
+    ]
+  },
+  "negative": {
+    "weak_core_abs_Q_upper": ".109",
+    "complete_cone_abs_Q_upper": ".35",
+    "contact_ordinates": 3391488
+  },
+  "upstream": {
+    "trial-independent/certificate.json": "a40c5cda374f143203f1b7b4597151f2471a0867f12e2e8de35b52cb55730b16",
+    "spectral-independent/certificate.json": "ae2e9996562fb643a861caa2a0a24a75347f3c5d1fa59bbf86a5be6f252805d1",
+    "retention-independent/certificate.json": "76e4e66380618cd745e1da7c2d37df16a0f28843855df7877246766c09bda5a3"
+  },
+  "files": {
+    "boundary/edge.json": "34e8cf4777c17745e5b98a49c674480ef90b7c955a0ee4ceb49ce6133d33e911",
+    "boundary/edge.py": "73d60b0221a9c678c1c9dacf4d95a7ebfb1461715971b041acac4c09ea9259ab",
+    "boundary/face.py": "f4d941d5e2ec88d07ef6c16bd79f6e0261cbc10a6d514d750ff5f15c8bd2b45a",
+    "boundary/field.json": "6b19b2b5b8d592b1b51eeb07d26f58b1fd0fd6eaced324d191764bc73cdb74d1",
+    "boundary/field.py": "609add913f739f442b00ca18c386cd662094dc3db7bca91c339c00a593c30f3f",
+    "boundary/test_boundary.py": "47bc45c6c706b32810598532130dd42ffd89a379ac16025a5cdc3df2b5f4f377",
+    "dependencies.json": "e989de0d0d6f5b7efe40e0491f12f352d0f0f50c6e4c2d35b1493fe7b4f19d9b",
+    "exterior/certificate.json": "1db22d516a4eb27390ab450e06a2daeb47c712b5904df1abe53c93134af08db6",
+    "exterior/contact.py": "19414fad7c9da122c01461db200a42e987fba64cf1b831e3b28a14e86bb9d362",
+    "exterior/end.py": "72656d47f8740ce9b0a88576948fa285880f07c97f85baaef8a958d3823d5527",
+    "exterior/mass.py": "564c5984cd486f88ab9cda8b323445e13f1bca08cd9134a5656811392b03ab64",
+    "exterior/spectral.py": "682479bf4c3ad1a427fb2a33523600a5ac9056e45e37d2b125dfaef432e7cc9f",
+    "exterior/test_exterior.py": "0f9e0f1644dcf8e5ebf301bfbe5d257401589bbedd7c520d17f2d21b9bf91861",
+    "exterior/verify.py": "5822d05bf7e01270269b3441273c59178e93055a178cc0305196835674233c88",
+    "flow/base.json": "c2ab2e996da68beac34ed9bfced77d1305fb67d467c956dd96f059019cc67d4e",
+    "flow/collect.py": "404182fcdda72d347beb9faf80bbf46cb4df71bfb6e06da777446d7cfd16b35c",
+    "flow/cover.py": "f64d1e10469496de1052a8319c058ccea1449945771dbe939e0b2abb4a15e32c",
+    "flow/cut_negative.json": "80b5304d9869328bacbf983788b7be3d914e44a25cd8dbde94e7189fea1d3381",
+    "flow/cut_positive.json": "5e82b8bc843b3adfb7f084dc0a90a866663de20f6de9126f5d1146029469c0c9",
+    "flow/everywhere.py": "44b264a921e035fe0daeabc6d8799199a0ab2f57dded35b2f3db147125b94f17",
+    "flow/late.py": "4603c7737c3e4060bf24cf8815bdaa4787acda35df56fe8fed1f9053e20fc691",
+    "flow/launch.py": "be7ad7e7e678fe927beaf50a4ea709872a00d0234b827100f632efa4cf2c2aee",
+    "flow/launches.json": "a6371c96ec37c728365b7622992591a404656552dae0aa5db0ffbd5ebb7dda39",
+    "flow/local.cpp": "655ce992136860d1ec099538ba01a885d21f76cc32712241924651a8e667282a",
+    "flow/local.py": "6fc72f743cb620a68d367ffb920e38122f0fa27d43d4bb4606a36cfd32dcb321",
+    "flow/nodes.py": "6c61ca88cd59075840731d7fe6ec04b6b5f8a961562043a0712878db31b7a81b",
+    "flow/paths.json": "2dc4aff08b171e4803debf4bd3632e1fb754182d3e8769c52134678d17943403",
+    "flow/phase.cpp": "88562fdeb98e15785fe073eee7c4411f89160d54cc86099cdcbef0da26713e54",
+    "flow/predecessor.json": "8311ac1b30621ef8260ffa12a9dd689a9f4557d11493bbf7e13696e81b50037b",
+    "flow/prices.py": "765fe11c97a5fc2a41c2a3a0785ce318ddc2648454553d3d4885414c2f8968ca",
+    "flow/products.cpp": "b396dc652e7272ab5a875af78be01871a48bbe3d852e7d0ca12beac491a5a2b7",
+    "flow/range.cpp": "325acdd804631bebce0adce5a445c9f602f7ae0a0987c80f953e7785f18d9689",
+    "flow/receipt.json": "d9fa537317f577fee2215e4db2ac53c3e6ad4fa5b7ca95098f861216d45aa9c1",
+    "flow/shape.py": "deff3d0f899884ba1fdcbd92843a809f718692b0e930234d366888ddf634be7e",
+    "flow/shape_nodes.py": "ecfd930ea8ecb9d05687d7065d71d36e1e15252239a9ffc5e3f92eec7a5011e8",
+    "flow/small.json": "399046177e123dae605001c851eb1ef7efddc2a1c7181269e7b5430f2cb66207",
+    "flow/solve.py": "b673831486aa8a4547a47f84d9b5d8b16a3b21590273f0874516f3a5a344fcd1",
+    "flow/sweep.cpp": "98352fab099b3b8106b5fce88ed82a69f9de9041c379d93ff20549829d82e6b9",
+    "flow/test_products.py": "589478911dd433bc62960672245f547ed85ad0b2f5738a560aae85d2755cb43f",
+    "flow/test_range.py": "1e76a982bb067b8f2404ad0537750681818dc24c54717150b1aa7a48581144d5",
+    "isolate.py": "df5b287ae5c585376f11410826bf9ab63b9d0149603008211b8cb814f1fe2f13",
+    "rebuild.py": "ef55b78b71760addb7dc0e409d764049090524a7253f524cbca3b467de66f62b",
+    "reset/bounds.py": "976e6321aa9cbc412affd12770ba10f3a5910aea74af56eb6f4e752b4d99061f",
+    "reset/composition.py": "35a0b9e151f051bbca212320c5d3955cc8598e80c3d8ff838e0d673853a02105",
+    "reset/groups.json": "76f0c480358ed49bdc42f18b16e49e7eb9054557127217361f9c9123662d90c6",
+    "reset/handoff.py": "b227ca97794f6b9cbe58c44221ed84d51d22f5894f67c5f838e7008a2f68d109",
+    "reset/proof.py": "c574806b6be0074a1de3525287a77d4fef35b2e039c86f37cbdab7dd58b0b315",
+    "reset/proposal.json": "0d515f96eb412603fa881142a424d347382e4692b01718e2f11deaaf433cc900",
+    "reset/templates.py": "683736bbfe55bb65ef3c6f5e498a959b0d35871d23a27fb866900f9c4ff2bae3",
+    "reset/test_reset.py": "e50c8cc164c1783bbbf1df2727d38b173d94178be52345774077fdb38b1a16ae",
+    "reset/transfer.json": "ebb7f281fce6a5aee55837f3d49e48172baba5ce16f52b8f1bd70fd42d4483b1",
+    "test_interfaces.py": "1d2d7b6a00ec3f3fd91d15194c664a3ab225f02b462b438faffee36c2d75aafe",
+    "trapping/atlas.json": "c2845e78e9a1c1bab51f22a6b37a86323ea89b5b1a58d509b52e2722cea6f1e9",
+    "trapping/certificate.json": "108aeda6967c8155547e3ac8160b7a5c96c358d40b043e279967dc9cc6f0d771",
+    "trapping/controls.cpp": "17ddf75ac6b833357b472ae87e97ee2825ad16984f2b4b2881b0fb3b2f5edfa4",
+    "trapping/crossing.cpp": "5b33f7218217a9ddc82d59f8a963ffd409f5914add3d4f511a6011c59e162517",
+    "trapping/faces.py": "16500d9691ebf5bcda0ecd60e8a54c8b800dd442f9f3b5362c473f7dd2af909c",
+    "trapping/interval.hpp": "77f0cf28df2cdea3858fdff5539382ddb4b63ab74bf6f45e2e04329ffa11bbe9",
+    "trapping/leaves.json": "e3923fd1a1db1aeb921f59e7b941831124907066649c485d7353dda3a02534f7",
+    "trapping/proof.py": "8732359d0ad0bb716621a062d64b16666de1f8560c4c5c302bec4cdb9fd99e10",
+    "trapping/test_trapping.py": "bfdc9e7011616a763d3101887289d139ad6cc8710110470895d01616bdafa813",
+    "verify.py": "2fd82d7040c8c7e58eed7895170dfc91d4fe0ac6f50d61334c0a8163df26e741",
+    "weight.json": "56c8743b059f3082dbc2fd3428a45afa3e524bbdd68b40e697f6fc0ebd09ad3f",
+    "window/certificate.json": "61bd7b773966bae032b8eb1baee2e81707db20b746e96de2feb137bf721ac33e",
+    "window/close_window.py": "3814235c7c45a44a4a49960fba75882c74f34bc689b34200e49ade2aa8460cfe",
+    "window/profiles.json": "4e3648672010218581a43f36fbcb3b7ff5c114bcb141f909f355c6ce269f55b0",
+    "window/profiles.py": "f5ef79b46eea4ed0cc6f54895c2c6b3a761552e87a52d316dedceb98c898b7f2",
+    "window/test_window.py": "9f8e72f370831ff0e8f1fe387043f32a311a8d0de2e5f8bad5bd6dc5066e9885",
+    "window/transfer.json": "9d8c535e08d966621ff0536c3de42fa326728962b01155de14dc95faf26332e2",
+    "window/transfer.py": "3b883a9e9797e28e8942757db4601f8db9148b4e025c1621c7b65eac4f41a63b"
+  }
+}

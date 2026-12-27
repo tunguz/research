@@ -1,0 +1,322 @@
+\section{G3. The linear return on the core}\label{sec:g3}
+
+We use the Stage~2 count only on the complex anchored space $H$.
+All spectra in this section are taken after complexification. Write
+$C^i=C^i([0,1])$, with the maximum of the supremum norms of derivatives
+through order $i$. The spatial variable is $y$ for physical profiles
+and $x$ for optical profiles. In this section $P_*$ is defined by
+linearizing the physical evolution through \emph{fixed} duration $T$,
+then reversing its scalar sign. We first identify that operator.
+
+\subsection{The differentiated equation and its radial gain}
+
+In the formulas below $w$ is the smooth background. At fixed $s,y$ let
+$h$ vary the wave. Write $d_1,D_g,B_1,F_1$ for the resulting variations
+of $n,G,b,S$ in \eqref{eq:physical}. Direct differentiation gives
+\begin{align*}
+ d_1&=A_1 h,\qquad l(y)=4\int_0^y r n(r)d_1(r)\,dr,\\
+ D_g&=G\left(l-\int_0^1 Gl\,dy\right),\qquad B_1=A_0D_g,\qquad
+ F_1=2A_2(2nGd_1+n^2D_g).
+\end{align*}
+In particular $B_1(1)=0$. Put $C=2w-3n$, $Z_0=6n^2G-3S$. The
+variation equation is
+\begin{equation}\label{eq:g3-variation}
+ \begin{aligned}
+ \big[\partial_s+(y-b)\partial_y\big]h&=(2b_y-1)h+\mathcal L_s h,\\
+ \mathcal L_s h&=w_yB_1+yC F_1+y Z_0 d_1+2yn^3D_g .
+ \end{aligned}
+\end{equation}
+Here $+w_yB_1$ results from moving the velocity variation to the right.
+For smooth initial variations the time and label inversions in
+Corollary~\ref{cor:optical-event} justify differentiation at fixed
+physical coordinates. In detail, take initial optical labels $Y_0$
+independent of the variation and launch with the perturbed profile
+composed with $Y_0$. The reference slab extends beyond the two
+endpoint events. On this compact interval the positive clock speed
+and the lower bound on $J$ persist. Take initial data at least in
+$C^3$ so the inversion permits differentiation with values in $C^2$.
+Differentiate the time integral of \eqref{eq:physical} at fixed $y$
+with values in $C^1$. This gives \eqref{eq:g3-variation} with
+initial value the prescribed variation. The same computation is
+valid for the smooth reference families used below. At lower
+regularity we use bounded linear extension.
+
+\begin{lemma}\label{lem:source-gain}
+For each integer $i\ge0$ there is a finite $M_i$, uniform on the
+reference half turn, with
+$\|\mathcal L_s h\|_{C^{i+1}}\le M_i\|h\|_{C^i}$.
+\end{lemma}
+\begin{proof}
+The estimate $\|(A_j h)^{(k)}\|_\infty\le
+\|h^{(k)}\|_\infty/(j+k+1)$ follows by differentiating the integral.
+The primitives in the preceding formulas are bounded at level $i$
+by the supremum of the integrand and its derivatives through order
+$i-1$ when $i\ge1$, and by its supremum for $i=0$. The product bound
+$\|ab\|_{C^i}\le 2^i\|a\|_{C^i}\|b\|_{C^i}$ therefore controls
+each of $d_1,l,D_g,B_1,F_1$ and $\mathcal L_s h$ at level $i$ by
+a uniform multiple of $\|h\|_{C^i}$. For $y>0$ use
+\[
+ \begin{aligned}
+ y(d_1)_y&=h-2d_1,& (B_1)_y&=yF_1,\\
+ y(F_1)_y&=4nGd_1+2n^2D_g-3F_1,&
+ (D_g)_y&=2yn^2D_g+4ynGd_1 .
+ \end{aligned}
+\]
+These follow from $y(A_j p)_y=p-(j+1)A_jp$ and the primitive
+formulas, also for continuous input. Differentiating the full source
+and collecting terms gives
+\begin{align*}
+ (\mathcal L_s h)_y
+ &=Z_0 h+w_{yy}B_1+\big[3y(w_y-n_y)-2C\big]F_1\\
+ &\quad+\big[(20nw-48n^2+20y^2n^4)G+12S\big]d_1\\
+ &\quad+n^2(10w-16n+4y^2n^3)D_g .
+\end{align*}
+In collecting use $yn_y=w-2n$ and $yS_y=2n^2G-3S$.
+The new right side has the stated level-$i$ bound all the way to
+zero, since only background fields have differentiated coefficients.
+Integrate from a positive lower endpoint and send it to zero by
+continuity. The fundamental theorem of calculus now gives the
+derivative on the closed interval and the extra order of regularity.
+All constants use finitely many norms of the smooth background on
+a compact slab.
+\end{proof}
+
+\subsection{Identification with the anchored operator}
+
+Take optical time $t$ from the true rising turn, with
+$s(t)=\int_0^t c(u)\,du$. For clarity, the Stage~2 chart uses
+the absolute cone time $\sigma=\phi+t$, where the turn satisfies
+\[
+ 4.421987477816175938007570\le\phi\le
+ 4.421987477816175938007571 .
+\]
+The RT identities used here are those of the optical phase in
+\cite{paper},
+\[
+ \begin{gathered}
+ (\widehat B_-,\widehat F_-)
+ =(B_-,F_-)\left(\sigma-\nu^{-1}\log(1+x),\frac{x-1}{1+x}\right),
+ \qquad c=\nu-B_-(\sigma,1),\\
+ E=\exp\left(-\int_0^x\frac{\widehat B_-(t,z)}{\nu(1+z)}\,dz\right),
+ \qquad Y=(1-x)E,\quad J=-Y_x,\\
+ n\circ Y=-\frac{\widehat F_-}{\sqrt2\,\nu(1+x)J}.
+ \end{gathered}
+\]
+Thus $J,Y$ refer to the background throughout the conjugacy. The
+positive endpoint used for the clock differs from the reflected
+radial argument. The lapse normalization satisfies
+$c=\nu J(1)\int_0^1 J(g\circ Y)\,dx$ by $cb(0)=\nu J(1)$.
+
+\begin{lemma}\label{lem:anchored-conjugacy}
+On smooth data, and by consistent bounded extension on $H$ and
+each $C^i$, the signed endpoint satisfies
+\[
+ \mathcal J_0 P_*=A\mathcal J_0,\qquad
+ A=-q_\lambda E_\lambda(L,0),\qquad
+ q_\lambda=\exp(T-2\nu L+\lambda L).
+\]
+Here $E_\lambda$ is the Stage~2 linear evolution at the true turn.
+In optical coordinates $A=-q_0D_\rho+\mathcal K$, where
+$D_\rho p(x)=p(\rho x)$ and
+$\mathcal K:C^i\to C^{i+1}$ is bounded for every $i\ge0$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal J_t h=J^2(h\circ Y)$. The chain rule, uniform
+positivity of $J$ and compactness of the time interval bound the
+chart and its inverse on each $C^i$. For $H$, use
+$|p(x)|\le\sqrt{1+x}\|p\|_H$ to control either endpoint and
+the zeroth order factors. The weak derivative of $\mathcal J_t h$
+is $2JJ_x(h\circ Y)-J^3(h_y\circ Y)$, with
+$\|h_y\circ Y\|_2\le(\inf J)^{-1/2}\|h_y\|_2$. The inverse is
+composition with $Y^{-1}$ after multiplication by $J^{-2}$ and
+has the same boundedness by change of variables. These statements
+follow first on smooth functions and then by density. Smooth
+functions are dense on all these levels, for instance by approximating
+the highest derivative by polynomials in the uniform or $L^2$ norm
+and integrating back with the prescribed initial jets.
+
+For the background, $\mathcal T Y=c(Y-b\circ Y)$ and
+$\mathcal T\log J=c(1-b_y\circ Y)-\nu$. Thus for
+$p(t)=\mathcal J_t h(s(t))$, \eqref{eq:g3-variation} yields
+\[
+ \mathcal T p=(c-2\nu)p+N(t)p,\qquad
+ N(t)=c\mathcal J_t\mathcal L_{s(t)}\mathcal J_t^{-1}.
+\]
+In fact $2[c(1-b_y)-\nu]+c(2b_y-1)=c-2\nu$.
+There is no clock variation in this equation. If a moving-label
+variation is given instead, one must first subtract
+$(w_y\circ Y)\delta Y+(w_s\circ Y)\delta s$ from $\delta j$.
+
+To check the source in the Stage~2 spatial and high-mode bounds,
+put $H_j a(x)=\int_0^1 u^j a(1-u(1-x))\,du$.
+Suppress composition with $Y$ on the right. Substitution in the radial
+averages gives $A_j a=E^{-j-1}H_j(E^j Ja)$ in these coordinates.
+In particular, for $h\circ Y=p/J^2$ it gives
+\[
+ \begin{aligned}
+ d_1&=E^{-2}H_1(Ep/J),&
+ l&=\int_x^1 4YnJd_1\,dx',\\
+ D_g&=G\left(l-\int_0^1 JGl\,dx'\right),&
+ B_1&=E^{-1}H_0(JD_g).
+ \end{aligned}
+\]
+The integrands use the dummy variable $x'$, and
+\[
+ YF_1=2(1-x)E^{-2} H_2\big(E^2J(2nGd_1+n^2D_g)\big).
+\]
+These are precisely the substitutions
+in the spatial source
+$cJ^2(w_y B_1+YC F_1+Y Z_0d_1+2Yn^3D_g)$.
+Moreover $k=J^2(\mathcal L_s h)\circ Y$ has derivative
+$2JJ_x(\mathcal L_s h)\circ Y-J^3(\mathcal L_s h)_y\circ Y$.
+By Lemma~\ref{lem:source-gain} the local term is $-J Z_0 p$ and
+the four remaining coefficients are those of the high-mode row.
+The edge condition $B_1(1)=0$ in physical radius applies at the
+anchor $x=0$. The sign changes of $w,n$ occur in pairs in the
+source, so $N(t+L)=N(t)$.
+
+By the radial gain and chart bounds,
+$B_i=\sup_{0\le t\le L}\|N(t)\|_{C^i\to C^{i+1}}<\infty$.
+For fixed input this map is continuous in time at the indicated
+output level by the chain rule and uniform continuity of the highest
+derivative, or by approximation using the uniform bound.
+It acts boundedly and strongly continuously on $H$ by
+$H\hookrightarrow C^0$ and $C^1\hookrightarrow H$.
+For $0<a\le1$ dilation $D_a$ is contractive in the indicated $C^i$
+norms, and
+\[
+ \|D_a p\|_H^2=|p(0)|^2+a\int_0^a |p'|^2 .
+\]
+Strong continuity follows from smooth approximation. In particular
+the equation
+\[
+ e(t)=D_{\exp(-\nu t)}p(0)+
+ \int_0^t D_{\exp(-\nu(t-u))}\big(N(u)-\lambda I\big)e(u)\,du
+\]
+has a unique continuous solution $E_\lambda(t,0)p(0)$ on each
+space. The iterated integral of order $j$ is bounded by
+$(bt)^j/j!$ times the initial norm for a uniform same-space bound
+$b$ of the perturbation. Uniqueness in $C^0$ gives consistency on
+overlaps. On smooth data $e(t)=\exp(-s(t)+2\nu t-\lambda t)p(t)$
+by integration on characteristics. Because $s(L)=T$,
+$Y(L)=Y_0$, $J(L)=J_0$ and the return reverses the wave, the
+claimed sign and weight follow. Thus the same operator occurs for
+the weighted Stage~2 comparison and for $\lambda=0$.
+
+With $\lambda=0$, the integral part of the signed endpoint is
+\[
+ \mathcal K p=-q_0\int_0^L
+ D_{\exp(-\nu(L-u))}N(u)E_0(u,0)p\,du .
+\]
+For $p\in C^i$ the integrand is continuous in $C^{i+1}$ by the
+uniform bounds and strong continuity just proved. Its integral has
+norm at most $q_0 L B_i e^{LB_i}\|p\|_{C^i}$ including the scalar
+prefactor. In particular $\mathcal K$ is compact on $C^i$ by
+equicontinuity through order $i$. It is compact on $H$ by factoring
+through the compact inclusion $H\hookrightarrow C^0$, which follows
+from $|p(x)-p(y)|\le |x-y|^{1/2}\|p\|_H$, and the bounded maps
+$\mathcal K:C^0\to C^1$ and $C^1\hookrightarrow H$.
+\end{proof}
+
+\subsection{Restriction of the resolvent and the two gauges}
+
+\begin{proposition}\label{prop:physical-count}
+With the stated Stage~2 hypotheses on $H$, the signed fixed-duration
+physical operator on each of $C^1,C^2$ has resolvent on $|z|=.9$
+and three simple exterior eigenvalues $1,\rho^{-1},\mu$.
+Their lines are generated respectively by
+$a,v_b+a,\mathcal J_0^{-1}v$. The spectral projections agree on
+common inputs. The growing coefficient is $\Lambda\mathcal J_0$.
+\end{proposition}
+\begin{proof}
+Work first in the anchored coordinates and write $W=-q_0D_\rho$.
+For $|z|>q_0$ the same Neumann series
+$\sum_{j\ge0}z^{-j-1}W^j$ inverts $zI-W$ on each of the spaces
+in Lemma~\ref{lem:anchored-conjugacy}. Take any such $z$ in the
+$H$ resolvent of $A$, $u\in C^i$ with $i=1,2$, and
+$p=(zI-A)^{-1}_H u$. Since $p\in C^0$,
+\[
+ p=(zI-W)^{-1}(u+\mathcal Kp)
+\]
+gives $p\in C^1$, and a second application gives $p\in C^2$ if
+$i=2$. Thus $zI-A$ is onto on each corresponding level. It is
+injective there by the embedding into $H$, with bounded inverse
+by the bounded inverse theorem. This argument includes the
+separating circle since $q_0<.676$.
+
+Let $\Pi$ be the identity minus the positively oriented resolvent
+integral divided by $2\pi\mathrm i$ on that circle. The preceding
+inverse is the restriction of the $H$ inverse, so the contour
+projections on $C^i$ restrict $\Pi_H$. Their ranges are precisely
+$\Pi_H H$. Indeed $\Pi_H(C^i)$ is dense therein by density of $C^i$
+in $H$, and every linear subspace of this three-dimensional space
+is closed. Consequently the full finite exterior blocks agree,
+including all generalized eigenvectors. The complementary spectrum
+lies inside $.9$ by spectral separation. This proves transfer
+without assuming any same-level nonlinear differential. The same
+reasoning with individual contours and the fixed chart gives the
+physical projections.
+
+Translation of the smooth background in $s$, using
+$w(s+T)=-w(s)$, gives $P_*a=a$. For the generator direction solve
+$r'=r-b(s,r)$ with $r(0)=r_0$ close to one from below. The ray
+stays positive on a fixed interval extending slightly beyond $T$
+by continuous dependence and cannot cross the solution $r=1$.
+The backward foot on the background at duration $T$ is
+$Y_0(\rho Y_0^{-1}(y))$. Its derivative at $y=1$ is $\rho$, hence
+$\partial_{r_0}r(T)|_{1}=\rho^{-1}$. By
+Lemma~\ref{lem:change-generator}, the new duration is
+$\widehat s=s+\log(r_0/r(s))$. Let $s_e$ solve $\widehat s=T$.
+At $r_0=1$ we have $\partial_s\widehat s=1$, $r'=0$, and hence
+\[
+ \partial_{r_0}s_e=\rho^{-1}-1,\qquad
+ \partial_{r_0}r(s_e)=\rho^{-1}.
+\]
+Differentiate the input $r_0 f(r_0 y)$ and the signed output
+$-r(s_e)w(s_e,r(s_e)y)$ at $r_0=1$. This gives
+\[
+ P_* v_b=\rho^{-1}v_b+(\rho^{-1}-1)a .
+\]
+The one-sided family suffices to identify this linear solution
+and uses only core values. Since $a(0)>37.45$, $v_b(0)=0$ and
+$v_b'(0)=2f'(0)>321$, the two directions are independent.
+Together with the supplied line at $\mu>100$, the three distinct
+eigenvalues exhaust the exterior rank as $2.87<\rho^{-1}<2.88$.
+In particular no Jordan block is left. The normalized left
+functional vanishes on the other two lines and on the stable
+subspace. For the latter, $\mu I-A$ maps that subspace onto itself.
+Conjugating by $\mathcal J_0$ proves the claim.
+\end{proof}
+
+In particular on the physical section $Z=P_sW_1$ differs from $W_1$
+by a combination of the two gauges. The exact trial comparison gives
+\[
+ \eta=\Lambda\mathcal J_0 (Z|_{[0,1]})=\Lambda D_{\rm tr},\qquad
+ |\eta-1|\le \|\Lambda\|\,\|D_{\rm tr}-v\|_H
+ <60.40(1.85\cdot10^{-17})<1.12\cdot10^{-15}.
+\]
+This nonvanishing uses only the anchored estimate and the section
+jets. No bound on a nonlinear graph radius enters.
+
+\paragraph{Differential at the physical event.}
+For completeness suppose the event and its slope adjustment are
+defined on a neighborhood with the strict coverage of the core
+required in Corollary~\ref{cor:optical-event}. For $\xi\in E_d$ put
+$g=P_*(\xi|_{[0,1]})$. At fixed duration $T$ this is the derivative
+of the reversed profile on the core with values in $C^1$. Indeed
+this holds first for smooth directions by \eqref{eq:g3-variation},
+then by continuity of the differential from $C^2$ to $C^1$.
+Smooth approximations preserving the two vanishing jets are obtained
+by integrating smooth approximants of $\xi''$ twice from zero.
+The fixed-duration calculation uses only core data since $y=1$
+is characteristic and the normalization uses the core. The
+derivative in duration of the reversed reference profile is
+$-w_{*,s}(T,\cdot)=a$. The axial zero therefore changes the
+duration by $-g(0)/a(0)$ to first order, giving the profile
+variation $P_tg$. The slope factor has differential
+$-(P_tg)'(0)/(2f'(0))$. Differentiating $lW(l\,\cdot)$ adds
+this scalar times $v_b$. Writing $R$ for restriction to $[0,1]$ gives
+\[
+   D(R\circ\mathcal P)(f)\xi=P_s P_*(R\xi) .
+\]
+Only the differential with values in $C^1$ on the core is asserted.

@@ -1,0 +1,218 @@
+\section{Numerical checks and their scope}\label{sec:arithmetic}
+
+The four programs in \artifact{paper/stage4_mass/} implement the
+checks in this section. They do not import the review solvers.
+A file hash identifies an input. It cannot establish the mathematical
+content of that input.
+
+\subsection{The terminal faces, stopping boxes and scales}
+
+\artifact{check_leaves.py} uses the manifest
+\artifact{review/chain-audit/evidence.sha256} and the files named
+in its input function. The floating endpoint records are read as
+exact decimal rationals and converted to the nearest binary64
+dyadic by a rational ties-to-even operation, as appropriate to the
+round-trip serialization. Decimal strings representing directed
+bounds are read as rationals. The checker verifies the launch budget
+inequalities and path partitions for 400 signed paths, of which
+288 are positive. Only the latter are needed here. On the positive
+side it checks the terminal tolerances, the clock interpolation
+data, and a contiguous partition by 994 closed leaves inside
+the prescribed bins and patches. Consecutive leaves may overlap
+at an endpoint. All stopping times in \eqref{eq:trap-stop} and
+the reported core, annulus and endpoint margins are tested.
+With the additional raw working tree the checker compares both
+compressed packet and decompressed node hashes at all 575 terminal
+nodes, and the ordered phase extension lists and rational speeds
+throughout the positive suffixes.
+
+\paragraph{An independent density integral.}
+For the additional raw check we can recover the lower bound on
+\(E=\int_0^1 L\,dy\) without using the radial quadrature of the
+crossing solver. Sum the time coefficients of the first array
+on each terminal node and use the exact Chebyshev moments of
+Section~\ref{sec:trap}. Integration in \(y\) commutes with the
+nine-point interpolation in phase. On a normalized patch
+\(0\le t\le1\) with nodal integrals \(a_i\), the resulting polynomial
+is \(\sum_{k=0}^8\binom{8t}{k}\Delta^k a_0\) by finite differences.
+The checker verifies equality at every node. Convert the powers
+to degree-eight Bernstein form. To restrict to a leaf
+\([l,r]\subset[0,1]\), subdivide first at \(r\) and keep the
+left interval, then at \(l/r\) and keep the right interval.
+Each subdivision replaces adjacent controls by their affine
+averages at the split point, as follows by expanding the Bernstein
+basis after affine substitution. Thus the minimum \(b_I\) of the
+nine final controls bounds the proposal integral below throughout
+the leaf. By positivity and \eqref{eq:trap-input},
+\[
+ E\ge e^{-.000277}\int_0^1 L_p\,dy
+ \ge(1-.000277)b_I,\qquad
+ \min_I\frac{(1-.000277)b_I}{E_I}\ge1.000223338351 .
+\]
+The minimum is at \((7,5,128)\). Hence this calculation validates
+every \(E_I\) used below, conditional on the signed transport error.
+It does not give \(s_I\), which concerns the later null evolution.
+
+For each leaf, the multiplier of \(E_I\) in \(D_I\) is rounded
+down to 24 decimal places before the rational comparisons of
+Section~\ref{sec:trap}. The following minima are rounded down.
+The triples are the group index, numerator and denominator of the
+left leaf endpoint in normalized phase.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower bound & Minimizing leaf\\
+\midrule
+\(D_I\)& .011083263465 & \((46,0,32)\)\\
+\(\sqrt{s_I}D_I\)& .003401189002 & \((43,2,8)\)\\
+Power-100 ratio for .02510 & 1.014668295270 & \((5,15,64)\)\\
+Power-230 ratio for .02550 & 1.133727700657 & \((5,15,64)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each rational exponent \(\theta\) used there, the positive
+degree-32 Taylor sum for \(e^{T_-/\theta}\), with \(T_-\) the
+spectral lower endpoint, exceeds \(100.154\). Thus
+\(\theta<\gamma\). Neither the archived mass floor nor rounded
+values of \(\gamma\) enter these products. The stopping records do
+not contain all interior slope boxes. The checker assumes the
+inclusions described in Section~\ref{sec:trap}, including the
+correct equation for \(B_v\).
+
+\input{contact}
+\input{periodic}
+
+\subsection{Directed scalar arithmetic from the edge to the final mass}
+
+\artifact{check_mass.py} takes its period, optical, multiplier,
+overlap and face data from the pinned geometry, spectral, retention
+and edge records. It uses no stored exterior result. It checks
+the face interpolation from the supplied strip and grid bounds,
+matches the padded rows to the contact boxes, and checks the travel
+time, launch conversion, barrier inequalities and cylinder estimates.
+Its numerical inputs include
+\[
+\begin{aligned}
+ 1.7227262011139106749857559&<T<1.7227262011139106749857560,\\
+ 100.15&<\mu<100.154,\qquad |\eta-1|<1.12\cdot10^{-15}.
+\end{aligned}
+\]
+The tighter pinned multiplier endpoints are used to check
+\(43/115< T/\log\mu<\gamma_+\). The broad multiplier interval
+alone would not give the upper endpoint. The bounds on \(T\)
+displayed here suffice in the subsequent scalar calculation.
+
+All operations are rational. An upper square root uses the integer
+square root of the argument scaled by \(10^{130}\) and rounded
+down, plus one in units \(10^{-65}\). To enclose \(e^x\) for
+\(x\ge0\), halve until the argument is at most \(1/8\), use terms
+0 through 39 and twice term 40 as an upper bound on the omitted
+positive tail, then square back. Use reciprocals for negative
+arguments. To enclose a logarithm reduce by powers of two to
+\(1\le y\le2\). With \(u=(y-1)/(y+1)\), sum
+\(2\sum_{j=0}^{69}u^{2j+1}/(2j+1)\) and bound the remaining
+positive tail by \(2u^{141}/(141(1-u^2))\).
+Outward rounding where used has grid \(10^{-65}\). Both signs
+of the binary exponent are allowed. Use the arctangent formula
+of Section~\ref{sec:periodic-check}, now with 26 and 9 terms
+respectively for a lower bound on \(\pi\). The upper bound
+\(22/7\) suffices for the face interpolation.
+
+For the quadratic form the componentwise upper bounds are
+\[
+ (r,c,q_*)\le(.106275778789670,\ .529083592579326,\ .643361824750603).
+\]
+The Schur complement is bounded above by \(.721666026788887\).
+The common incident bounds from \eqref{eq:Imax}--\eqref{eq:pairings}
+are
+\[
+ I_{\max}\le .010562376755868,\qquad E\le .053928983021194 .
+\]
+The following table uses these two printed upper bounds.
+For each row substitute \(\alpha=a_0e^{-4T}/3000\) and the indicated
+\(\sigma\). Round \(B_{\rm late}\) up as displayed, recompute
+\((\sqrt{D_0}+E)^2+B_{\rm late}\), round up to the displayed
+\(Y_+\), then use that rational in \eqref{eq:price}.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(a_0\) & \(\sigma\) & \(B_{\rm late}\) at most & \(Y_+\) & Coefficient at most\\
+\midrule
+.0028& .722 & .001552550146909 & .009278189908300 &542129.567633867\\
+.0028& .721666026789 & .001552550146909 & .009278093491705 &542123.986069068\\
+.0034& .722 & .001408916300719 & .009134556062110 &533813.398565597\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The program tests the three targets \(542130,\ 542124,\ 534000\)
+separately. This resolves a rounding ambiguity in the positive
+branch of \cite{paper}. Using only its short displays
+\(.010563,\ .053929,\ .001553\) with \(\sigma=.722\)
+would give a coefficient above \(542130\). The additional digits
+here suffice even for the middle row. The last row uses just
+\(.0034<.00340118\) in the geometric input to the wedge estimate,
+so it does not depend on the smaller quadratic coefficient.
+
+\paragraph{Scope of the result.}
+These checks supply the indicated inequalities under the hypotheses
+of Theorem~\ref{thm:mass}. They are not an independent reconstruction
+of every interval in the trapping solver, the signed flow or the
+RT chart. In particular the argument is conditional on the measured
+face errors being bounds for the actual family at the same radius
+clock, and on validity of the numerical enclosures on whole cells.
+No raw trajectory sample or late-time extrapolation enters the proof.
+
+\clearpage
+\subsection{Reproducing the checks}
+
+The commands below run from the repository root with Python 3.10
+or later. Only the periodic calculation needs \artifact{python-flint}.
+The control tests alter in-memory data only.
+\begin{small}
+\begin{verbatim}
+s=paper/stage4_mass
+python3 -B -S "$s/check_leaves.py"
+python3 -B -S "$s/check_contact.py"
+python3 -B "$s/check_periodic.py"
+python3 -B -S "$s/check_mass.py"
+python3 -B -S "$s/test_controls.py" -v
+\end{verbatim}
+\end{small}
+For the density reconstruction, add one of the following runs.
+The first needs the raw positive terminal proposals. The second
+also checks their connection to the signed comparison after a
+fresh build in the standard layout.
+\begin{small}
+\begin{verbatim}
+python3 -B -S "$s/check_leaves.py" --clock tmp/stage4-clock
+python3 -B -S "$s/check_leaves.py" --stage4 tmp/new-review/stage4
+\end{verbatim}
+\end{small}
+
+\noindent
+The following distinctions locate the remaining numerical obligations
+for a referee who wishes to check the implications independently.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{.19\linewidth}p{.375\linewidth}p{.36\linewidth}@{}}
+\toprule
+Step & Reconstructed here & Required input\\
+\midrule
+Terminal face & Phase cover, density integral, leaf clocks and
+two mass products & Signed continuum errors for the same fields
+and a common physical edge\\
+Crossing & Annulus equations, preservation of constraints,
+stopping signs and radius conversion & Outward bounds for the core,
+seam, every time step and the terminal radius box\\
+Exterior & Contact sign, trial residuals and propagation,
+barriers, flux and numerical constants & RT and optical estimates,
+collar, edge errors, face grid and strip estimates\\
+Final mass & Complete end and convergence at finite and infinite
+radius & The preceding characteristic construction. The global
+Cauchy identification is needed for the Cauchy statement\\
+\bottomrule
+\end{tabular}
+\end{center}

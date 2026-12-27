@@ -1,0 +1,190 @@
+\section{The physical section and its error budget}\label{sec:terminal}
+
+From here on \(t\) means signed amplitude. Use \(u=(\log L,M)\),
+with norm the larger of the two suprema. Let \(B(\tau)\) denote
+the exact RT trajectory in these coordinates, and
+\(\tau_*\in(.513,.513141)\) its crossing of \(S=T\).
+The symbol \(B_L\) denotes its density, so \(B_L=\exp B_{\log L}\).
+We list the precise bounds needed for an entire return.
+
+\paragraph{One common neighborhood.}
+The zero-node comparison \artifact{flow/base.json} has nominal
+error \(<10^{-17}\), guard \(>1.09\cdot10^{-9}\), an initial weighted
+response column \(A_h\) of maximum \(<34.75\), and simultaneous
+unit forcing gain \(<198\). These hold through \(\tau=.516\).
+Hence the \(10^{-9}\) neighborhood of the exact base fits in the
+comparison. We can use 38 for the input gain. In particular, if
+\(38\normw{w_{\rm in}-f}<10^{-9}\), comparison up to first contact
+and Proposition~\ref{prop:reg-flow} give the entire return in that
+neighborhood. Indeed \(|\Delta S|\le10^{-9}<.21(.516-\tau_*)\)
+at the end. Two such trajectories can be compared by the same
+column since the segment between them stays in the neighborhood.
+A linearized comparison at the base uses the same domination.
+The forced estimate also applies to an averaged Jacobian on that
+segment. No displacement of RT from its nominal witness is charged
+to the \emph{difference} of two exact solutions.
+
+The supplied ranges give \(L>.21,\ |M/L^2|<30,\ |N|<13,\ g<7,\
+d/R<170\). Along RT, \(L\le1\), \(E/L^2<23\), and \(S_\tau\)
+is between .21 and \(7/.21\). In particular the final extension
+in label time has \(S<1.723+.003(7/.21)<1.845\).
+The corrected comparison in \artifact{flow/small.json} and
+Lemma~\ref{lem:low} give, for \(0\le |t|\le 3.63\cdot10^{-14}\),
+\begin{equation}\label{eq:small}
+ \|u_{\rm pure}-u^c\|_\infty\le5\cdot10^{-8}t^2,\qquad
+ w_{\rm pure,in}=f+tV+t^2Q_2 .
+\end{equation}
+Here \(u^c\) is the corrected proposal converted to log density.
+The auxiliary pure launch needs only \(C^1\) regularity. The actual
+family and RT are smooth.
+This is a \emph{forced} error, independent of an additional launch
+discrepancy.
+
+\subsection{A row that accounts for the moving clock}
+
+With a fixed label \(y\) and reflected target \(P\), set
+\(\Phi=w+P(X)-f_0(S-T)\). Freeze \(f_0\) when varying the state.
+A change \((\zeta,m)\) in \(u\) gives
+\(\delta E=\int_0^1 L\zeta\), \(E\delta X=\int_0^y L\zeta-X\delta E\)
+and \(\delta S=-\delta E/E\). Thus
+\begin{equation}\label{eq:row}
+\begin{aligned}
+ D_u\Phi[\zeta,m]={}&(E/L^2)m-2w\zeta\\
+ &+\big[w+f_0+(1-X)P'\big]\int_0^y\zeta\,d\nu
+ +\big[w+f_0-XP'\big]\int_y^1\zeta\,d\nu ,
+ \qquad d\nu=L\,dy/E .
+\end{aligned}
+\end{equation}
+In particular \(|\delta X|\le 2X(1-X)\|\zeta\|_\infty\) and
+\(|\delta S|\le\|\zeta\|_\infty\). At the actual crossing the
+subtraction vanishes. The image of the label interval is exactly
+\([0,1]\). Divide by a lower bound for the weight over the entire
+possible true image, using all intervening knots. Thus the
+calculation compares waves at the same \emph{physical radius}
+without differentiating the output error.
+
+For the base crossing take \(f_0=(w_\tau+f'(X)X_\tau)/S_\tau\)
+there. Since the background is anti-periodic this is
+\(-a(X)\), \(a=\partial_s w_*(0,\cdot)\). In particular
+\(|f_0|\le168\). The functional with \(P=f\) vanishes at the
+base and has zero total time derivative there. If a direction \(D_0\)
+has signed linear response \(P_*D_0=D_1\), use the target
+\(f+tD_1+O(t^2)\). Its linear term cancels the state variation in
+\eqref{eq:row}. Indeed at fixed clock one differentiates
+\(w(\tau(t),y)+f(X(\tau(t),y))\). The contribution of
+\(\tau'(0)=-\delta S/S_\tau\) is precisely \(-f_0\delta S\);
+at the moving \(X\) the derivatives of the two base profiles cancel.
+Before reflection the remaining derivative is \(-D_1(X)\).
+The fixed-label variation and transverse clock at RT suffice for
+this calculation. In the nonlinear estimates the time displacement
+will be bounded directly.
+
+\paragraph{Local and global column bounds.}
+At the base the two integral coefficients are \(f'-c_b,-c_b\)
+where \(c_b=a+f+Xf'\). Integrate the terminal column \(A_h\)
+against \(\nu\) on the two sides, including the whole incident
+cell on each side when necessary. The resulting weighted row bound
+in \artifact{window/profiles.json} is \(<1410\). The column
+covers the \emph{whole final slab}, so it can bound the input
+response at a displaced time even in a differential taken at \(B_*\).
+
+Here are explicit margins for extending this estimate. On a segment
+within \(r=10^{-9}\) of \(B_*=B(\tau_*)\), the measure ratio lies
+between \(e^{-2r}\) and \(e^{2r}\). With \(P=f+\mu tV+\mu^2t^2Q_2\),
+\[
+ |\Delta X|\le r,\quad |\Delta w|\le d_0=13(e^{3r}-1)+23r,\qquad
+ |\Delta P'|\le18000r+101|t|30+101^2t^2\,6<2\cdot10^{-5}.
+\]
+Here \(|f'|\le445,\ |f''|\le18000,\ |V'|\le30,\ |Q_2'|\le6\);
+the growing slope is justified below. Use the base bound 630 for
+either integral coefficient, and charge both integrals separately.
+The increase before correcting the weight is bounded by
+\[
+ 38\cdot41\big[23(e^{3r}-1)+2d_0+
+ 2\{e^{2r}(d_0+445r+2\cdot10^{-5})+630(e^{2r}-1)\}\big].
+\]
+Adding this to 1410 and dividing by \(1-68\cdot41r\) gives
+less than 1412. A coarse unweighted norm is \(<700\), by
+\(23+30+15+168+446<700\), using the common measure of mass one.
+For a differential taken only at the base with the displaced
+denominator we may use 1500. The extra transient in the target
+will be estimated separately.
+
+\subsection{A second-order estimate with an unknown time shift}\label{sec:quadratic}
+
+Suppose the actual input differs from the pure input by at most
+\(et^2\) in the weighted norm, both within \(4|t|\) of \(f\).
+Assume \(0<|t|\le3.63\cdot10^{-14}\) and
+\((38e+5\cdot10^{-8})|t|<4\cdot10^{-13}\).
+By \eqref{eq:small} the state error from \(u^c\) is bounded by
+\((e A_h+5\cdot10^{-8})t^2\) componentwise.
+For the section, reconstruct \(K^c=A_0 L^c\) and \(E^c=K^c(1)\)
+from the corrected primary density. Using the separate proposed
+moment would introduce a primitive defect of order \(t^2\).
+On the terminal bracket \(\tau_*\pm10^{-13}\) use raw variables
+\(U=L,M,K,E\) and write the corrected fields as \(B_U+tA_U+t^2H_U\).
+At any time there, the change of \(\log E\) from RT divided by \(t\)
+is in the interval
+\[
+ \frac{A_E+tH_E}{B_E+[0,t](A_E+tH_E)}
+       +[-4,4]\cdot10^{-13}.
+\]
+The hull \([0,t]\) joins zero to the fixed signed \(t\). This follows
+by positivity of the density integral and the mean value theorem.
+Dividing this interval by the base speed range
+\(1-B_{E,\tau}/B_E>3.30\) gives a subset of \((-1,1)\)
+by \artifact{window/transfer.json}. At the two ends the change of
+the base clock from \(T\) therefore exceeds the clock perturbation
+in magnitude. Strict monotonicity gives a unique true crossing
+\(\tau_*+\lambda t\), with \(\lambda\) in the indicated quotient.
+All three states there and their joining segments are within
+\(10^{-9}\) of \(B_*\), by \(38\cdot4|t|+24\cdot10^{-13}
++4\cdot10^{-13}|t|<10^{-9}\).
+
+Taylor's theorem gives \(\widehat U=U+tU_1+t^2U_2=U+t\Delta U\)
+for the corrected proposal at this time, with unadorned fields at
+the base crossing and
+\[
+ U_1=A_U+\lambda B_{U,\tau},\qquad
+ U_2=H_U+\lambda A_{U,\tau}+\tfrac12\lambda^2 B_{U,\tau\tau}.
+\]
+In \(U_2\) use \(H_U\) at the actual time and derivative ranges over
+the full bracket. No differentiability of \(\lambda\) is required.
+Equate orders in \(EX=yK,\ L^2w=EM\), retaining full denominators
+in the remainders. With \(D_2=2LL_2+(\Delta L)^2\) this gives
+\[
+\begin{aligned}
+ X_1&=(yK_1-XE_1)/E,&
+ X_2&=(yK_2-XE_2-X_1\Delta E)/\widehat E,\\
+ w_1&=(EM_1+ME_1-2wLL_1)/L^2,\\
+ w_2&=\big[EM_2+ME_2+\Delta E\Delta M-wD_2
+                 -w_1(2LL_1+tD_2)\big]/\widehat L^2 .
+\end{aligned}
+\]
+By the two cancellations already proved, the nominal \(\Phi/t^2\)
+for \(P=f+\mu tV+\mu^2t^2Q_2\) is enclosed by
+\begin{equation}\label{eq:quotient}
+\begin{aligned}
+ w_2+f'X_2+\tfrac12f''(\widetilde X)(\Delta X)^2
+ +\mu V'(\widetilde X)\Delta X+\mu^2Q_2(\widehat X)
+ + f_0\big(E_2/E-\tfrac12(\Delta E/\widetilde E)^2\big).
+\end{aligned}
+\end{equation}
+Tildes range independently over intervening values. The log term
+has positive linear sign since \(S=\tau-\log E\).
+The calculation in \artifact{window/transfer.py} uses symmetric
+\(t\)-intervals, which also cover all intermediate displacements,
+the bound \(|f'''|<1210000\), and an extra image radius \(10^{-17}\).
+The true versus nominal displacement costs at most
+\(4\cdot10^{-13}|t|\), within this pad. The reported weighted
+bound is \(<52.732\).
+
+Adding the actual state error by \eqref{eq:row} and dividing by
+\(\mu^2\) proves the following one-step implication for \(t=t_j\).
+\begin{equation}\label{eq:step}
+ E_j\le e\quad\Longrightarrow\quad
+ E_{j+1}\le\frac{52.732+41\cdot700\cdot5\cdot10^{-8}+1412e}{\mu^2}
+ <\frac{53+1412e}{100.15^2}.
+\end{equation}
+Only the base and the known first variation were expanded in time.
+A sup norm error in a true trajectory has never been differentiated.

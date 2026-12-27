@@ -1,0 +1,336 @@
+\section{From residuals to a continuous solution}\label{sec:comparison}
+
+Fix one real parameter in a covered tile. A slab carries a smooth
+reference, possibly different from its neighbors, and is partitioned
+into closed time strips. Error bounds in this section refer to the
+whole strip. We use \(G\) for the constrained lapse and \(g\) for its
+proposal. Write
+\[
+ Z=\log L,\quad W=M/L,\quad U=W/L,\quad Y=A_0W/K,\quad
+ J=2A_2(K^2LGN^2)/K^3,\quad d=RJ .
+\]
+The source in \((DZ,DM+M)\) is
+\(\mathcal S=(-Cd,CL^2F)\), where \(F=2RGN^3-3dN\).
+The independent numerical premises are inclusion of the seven
+reference fields in the supplied ranges, the continuum residual and
+jump bounds, bounds on elapsed time, and outward evaluation of the
+inequalities below. All may be uniform over the tile. No derivative
+of a residual is required.
+
+\subsection{Recovering the constraints and the rate of error}
+
+Write the proposed fields of \eqref{eq:defects} as
+\((l,m,w_p,k,n,g,d_p)\), with \(c=l(0)\) at the current time.
+Let \(e_0,\ldots,e_6\) bound the absolute values of those defects
+in the displayed order, with the positive chart speed divided out
+in the last two entries. Use strip-wide caps for these
+defects, in particular over the entire interval of a radial primitive.
+
+For \(0\le r_*<1\) take a state within \(r_*\) of \((\log l,m)\) in
+both supremum norms. Write \(\Delta H\) for an upper bound on the
+absolute discrepancy of field \(H\) from its proposal. In the
+majorants below a positive factor uses its upper bound and a positive
+divisor its lower bound. Require \(l,k,g,L,K>0\) with positive lower
+bounds, \(e_3<1\), and all arguments of
+\(\beta(x)=x/(1-x)\) in \([0,1)\). Since \(e^x-1\le\beta(x)\),
+successive valid bounds are
+\[
+\begin{gathered}
+ \Delta L=l\beta(r_*),\qquad
+ \Delta K=e_0+(k+e_0)\beta(r_*),\\
+ \Delta W=(e_1+r_*+|w_p|\Delta L)/L,\qquad
+ \Delta_2=(K+k)\Delta K,\\
+ \Delta N=\big[A_1(K\Delta W+|w_p|\Delta K)
+                      +|n|\Delta_2+e_2\big]/K^2 .
+\end{gathered}
+\]
+Indeed \(A_0l\le k+e_0\), and the last estimates follow by
+subtracting \(Lw_p\) from \(M\) and \(K^2n\) from \(A_1(KW)\).
+One may intersect the \(W\) range with \((m+[-r_*,r_*])/L\).
+
+Put \(Tf(y)=\int_0^y 2xkln^2 f\,dx\) and
+\(g_0=\exp(2y^2 A_1(kln^2))\). The iterates of \(T\) have norm at most
+\(\|2xkln^2\|_\infty^j/j!\) at order \(j\), by simplex integration.
+Thus the inverse of \(I-T\) is positive and sends \(1\) to \(g_0\).
+Applying it to the lapse defect gives \(|g-g_0|\le e_3 g_0\).
+The difference of the two exponents is bounded by \(\lambda\) below,
+and \(g_0\le g/(1-e_3)\). Consequently one may take
+\[
+\begin{aligned}
+ \lambda&=2y^2 A_1\big((K\Delta L+l\Delta K)N^2
+                              +lk|N+n|\Delta N\big),\\
+ \Delta G&=g\,(\beta(\lambda)+e_3)/(1-e_3),\\
+ P_\Delta&=(\Delta_2 L+k^2\Delta L)GN^2
+                  +k^2l(\Delta G\,N^2+g|N+n|\Delta N),\\
+ \Delta d&=\big[2yA_2(P_\Delta)+|d_p|\Delta_2+e_4\big]/K^2 .
+\end{aligned}
+\]
+The last two lines telescope the product under \(A_2\) before division.
+Intersect \(b=A_0(LG)/K\) with \(G-Rd\), and \(J\) with \(d/R\)
+only where \(R\) is bounded away from zero.
+
+For clarity, an integral over a cell never needs a constant integrand.
+For \(A_{p-1}\), spatial cell \(i\) of a uniform grid numbered from
+zero, left value \(a\) and integrand range \(I_i\), the right value
+belongs to
+\[
+ \frac{i^p a+((i+1)^p-i^p) I_i/p}{(i+1)^p}.
+\]
+At an intermediate radius the weight of \(I_i/p\) is smaller, so the
+hull with \(a\) suffices. The whole first cell uses \(I_0/p\).
+This proves the interval recurrence for signed integrands as well.
+
+The intersection with \(0\le d\le 10^{100}\) has a separate premise.
+Before first contact \(L_{\rm true}\le1\) by \(DZ=-Cd\) and \(d\ge0\).
+Every state used within unit log distance of that solution has
+\(R<3\). Changing variables in the primitive gives
+\[
+ 0\le d=\frac{2}{R^2}\int_0^R x^2GN^2\,dx
+     \le \tfrac23 R\,\sup G\,\sup |N|^2 .
+\]
+Thus even upper bounds of \(100\) for both \(G,|N|\) suffice.
+These must be checked \emph{before} using the cutoff. The respective
+bounds in \texttt{stats[12]} and \texttt{stats[10]} come from operations
+independent of \(d\), including on the auxiliary zero and first passes.
+For a translated comparison check the total log distance, or use
+the direct upper bound on \(R\) in this formula.
+
+At \(r_*=0\) the constrained state has \(C=c,L=l\). Subtracting the
+proposed cubic expression from \(F\) gives exactly
+\[
+ [2RG(N^2+Nn+n^2)-3d](N-n)
+ +2yn^3\{G(K-k)+k(G-g)\}-3n(d-d_p).
+\]
+Bound this expression by \(\Delta F\), retaining the signed bracket
+before taking its magnitude. The nominal forcing is bounded by
+\(f=(e_5/l+c\Delta d,\ e_6+cl^2\Delta F)\).
+This use of zero radius pays for all constraint errors at the
+reference. The next calculation uses the full guard radius.
+
+\subsection{A signed integral operator on the guard}
+
+For a variation \((z,u)=(\delta Z,\delta M)\), a row \(V(y,s)\)
+acts by integration against \((z(s),u(s))\) from \(0\) to \(y\).
+Put \(r_s=(L(s),0)\) and \(\rho=R(s)/R(y)\). Vary
+\(R^2N=\int_0^y RW\), using \(\delta W=u/L-Wz\). Exchanging
+integration in \(\int W\delta R\) leaves the inner integral
+\(R(y)Y(y)-R(s)Y(s)\). The row for \(R\delta N\) is therefore
+\[
+ V=\big((Y-2N-\rho(Y(s)+U(s)))L(s),\ \rho/L(s)\big).
+\]
+Unmarked fields are evaluated at \(y\). To remove \(\delta L\)
+from the lapse derivative set \(t=\delta\log G-2RN^2\delta R\).
+Since \(RN_y=L(U-2N)\), differentiation gives
+\(t_y=4LN[R\delta N-(U-2N)\delta R]\). Define
+\[
+ A=4LN[V-(U-2N)r_s],\quad H=\int_s^y A(x,s)\,dx,\quad
+ B=\frac{1}{R(y)^2}\int_s^y A(x,s)R(x)b(x)\,dx .
+\]
+The two occurrences of \(2N\) cancel in the first entry of \(A\).
+As \(t(0)=0\), the rows represent \(t_y,t,R^{-2}\int_0^y Rb\,t_y\),
+respectively. Integrating
+\(\delta(LG)=LGt+(G\delta R)_y\) gives
+\(\delta(Rb)=Rb\,t-\int_0^y Rb\,t_y+G\delta R\).
+Substitution in \(d=(G-b)/R\) and then in \(F\), with \(P=GN^2\),
+gives the rows for \(\delta d,\delta F\)
+\[
+\begin{aligned}
+ D_*&=dH+B+2(P-J)r_s,\\
+ F_*&=(6P-3J)V+FH-3NB+
+       \big[2NP(1+2R^2N^2)-6N(P-J)\big]r_s.
+\end{aligned}
+\]
+Hence \(\delta\mathcal S\) has rows \(-CD_*,CL^2F_*\) and additional
+point terms
+\[
+       -Cd\,z(0),\qquad CL^2F\{z(0)+2z(y)\}.
+\]
+At the axis both sources vanish identically by the regular moments.
+
+Here is a construction of the nonnegative cell matrix \(\mathcal D\)
+bounding this derivative. Fix \(s\) in cell \(j\), and advance the
+output cell \(i\) from \(j\) outward, with common width \(\Delta\).
+Use \(0\le\rho\le1\), intersecting with the computed ratio off the
+first cell. Maintain signed integrals of \(A,ARb\) from \(s\) to
+the current left face, initially zero on the diagonal. For evaluation
+add the hull of zero and \(\Delta\) times the current integrand range.
+For the next history retain this partial contribution on the diagonal
+and a full cell elsewhere. This includes the case \(s,y\) in the same
+cell. For \(i=0\) use instead
+\[
+ B=\int_s^y \frac{x}{y^2}
+           \frac{A(x,s)K(x)b(x)}{K(y)^2}\,dx,\qquad
+ 0\le\int_s^y x/y^2\,dx\le\tfrac12 .
+\]
+Both averages \(K\) lie in the first-cell range of \(L\). This bound
+is uniform down to zero. For the outer integral take absolute bounds
+on the assembled rows times \(\Delta\), also on the diagonal.
+Add the point terms without a width factor in columns \(0,i\),
+adding both even when they coincide. Above the diagonal use zero.
+Integration of the derivative along a straight segment in \((Z,M)\)
+now bounds the source difference by \(\mathcal D\) applied to the
+cellwise absolute differences, provided the whole segment lies in
+the guard.
+
+\subsection{Characteristics, seams and the strict guard}
+
+Keep \(o\) closed bins in the original label \(v\), independently of
+the current radial grid. Over a strip of length \(h\in[h_-,h_+]\),
+the feet \(v=1-(1-y)e^{-\tau}\) increase weakly in both arguments.
+Use lower-left and upper-right corners with enclosing elapsed times.
+For an enclosing interval \([\alpha,\beta_1]\) the incident bins are
+covered by
+\[
+ B_i=\{\max(0,\lceil o\alpha\rceil-1),\ldots,
+                 \min(o-1,\lfloor o\beta_1\rfloor)\}.
+\]
+Both bins occur at an interior knot. A suffix adds the elapsed prefix
+\(240/500\) or \(120/500\) for the positive or negative path,
+respectively. The affine suffix speed lies between its endpoint
+values. Changing speed preserves the original label array.
+
+On changing proposal, let \(l_*\) be a lower bound on the new density
+and let \(e_7<l_*,e_8\) bound the density and momentum jumps.
+Add \(e_7/(l_*-e_7)\) in the log channel by the mean value theorem
+and \(e_8\) in the other channel. Charge each seam once, on entry.
+The exact solution is continuous across it.
+
+\begin{proposition}[Closed strip comparison]\label{prop:strip}
+Let \(a_b\) be incoming bounds after jumps on every surviving ray in
+origin bin \(b\). For nonnegative pairs \(T_i\) define, componentwise,
+\[
+ G_b(T)=\max_{i:b\in B_i}(f_i+(\mathcal D T)_i),\qquad
+ E_i(T)=\max_{b\in B_i}a_b+h_+\max_{b\in B_i}G_b(T)
+\]
+with empty maxima zero. If simultaneously \(E_i(T)\le T_i\) and
+both components of \(E_i(T)\) are strictly below the guard radius
+for every \(i\), the solution reaches the closed right face.
+Its errors throughout cell \(i\) are bounded by \(E_i(T)\).
+Valid outgoing bounds are
+\[
+ a'_{Z,b}=a_{Z,b}+h_+G_{Z,b},\qquad
+ a'_{M,b}=e^{-h_-}a_{M,b}+(1-e^{-h_+})G_{M,b}.
+\]
+\end{proposition}
+
+\begin{proof}
+The incoming errors are strictly inside the guard. Until first contact
+let \(d_+(t)\) be the maximum positive excess of either absolute error
+over its corresponding \(T_i\) at relative time \(t\), taking all
+closed cells. It is continuous by compactness. A characteristic ending
+in cell \(i\) has the same origin \(b\in B_i\) at all earlier times.
+Every earlier cell it visits was included in forming \(G_b\).
+Its source error at time \(u\) is therefore at most
+\(G_b(T)+\|\mathcal D\|_\infty d_+(u)\) in each channel, with the
+maximum row sum norm. Integrate with propagators \(1,e^{-(t-u)}\).
+The contribution without excess is bounded by \(E_i(T)\le T_i\),
+so
+\[
+ d_+(t)\le\|\mathcal D\|_\infty\int_0^t d_+(u)\,du .
+\]
+Gr\"onwall gives \(d_+=0\). Reinsertion gives the
+sharper bound \(E_i(T)\), excluding contact even if \(T_i\) exceeds
+the guard. A prior finite end of existence contradicts the bounded
+reference, the guard and Section~\ref{sec:regularity}. Keeping the
+damping at \(t=h\) gives the stated outgoing formula. A ray lost
+through the axis cannot reenter.
+\end{proof}
+
+In \texttt{solve} all rates are formed from one candidate array
+before any entry changes. Any change requires retesting all entries.
+The iteration need only exhibit a successful array. A failed attempt
+has no force and the driver retries from a copy of the accepted input.
+Only the origin bounds advance. A separate maximum over \emph{all}
+strips of the terminal slab covers substitution of a moving section
+anywhere in that slab. Relabelling at a physical reset requires the
+section estimate separately.
+
+At \(y=1\) every strip encloses \(Q=RU,\ q=RN\) and
+\(\kappa=G/b-1=Rd/b\). A closed row \([a,b_1]\) of the negative
+edge test applies whenever \(1000\kappa_{\rm hi}\ge a\) and
+\(-1000\kappa_{\rm lo}\ge-b_1\). Thus both rows apply at a knot,
+and a positive lower bound for \(|q|\) requires
+\(\max(q_{\rm lo},-q_{\rm hi})\) to meet it. The negative conclusion
+requires success on every strip and a separate all-radius bound on
+\(|Q|\) on the last strip. The positive restart instead uses the two
+primary errors on the final slab. Neither conclusion supplies the
+earlier edge history or the subsequent exterior or trapping argument.
+
+\subsection{Response columns and the two low coefficients}
+
+For columns \(j\) using the same matrix and incidence, suppose the
+incoming errors and rates are bounded by sums of the corresponding
+column data with nonnegative coefficients \(\alpha_j\) fixed along
+the path. Use \(T=\sum_j\alpha_j T^j\). Subadditivity of both maxima
+bounds the rates, strip estimates and outgoing bounds by the same
+sums. Thus one tests strict inclusion on \(\sum_j\alpha_j E_i^j\).
+When the matrix is centered elsewhere, include the displacement of
+the reference in this test. The argument also compares two exact
+solutions with zero forcing, provided the segment between them is
+covered. In particular, reserve the error of the pure solution from
+the reference before adding the homogeneous response.
+
+A forced column can be scaled by \(0\le a\le1\) if its launch and
+every additive charge admit that scaling. Indeed at zero radius,
+with common coefficient ranges, \(\Delta K,\Delta W,\Delta_2,\Delta N\)
+and then \(\lambda\) scale by at most \(a\). The inequalities
+\(\beta(ax)\le a\beta(x)\) and \(1-ae_3\ge1-e_3\) give the result for
+\(\Delta G\). Each remaining term has a scaled factor, and
+\(ae_7/(l_*-ae_7)\le ae_7/(l_*-e_7)\). This argument rescales exact
+upper bounds and includes \(a=0\).
+
+On the signed cut, with \(\theta=|t|/(24\cdot .0000151)\), charge
+the constant launch and ordinary rates and jumps to one column.
+The divided launch difference and the additional scalar rate \(e_9\)
+and jump \(e_{10}\) enter with coefficient \(\theta\). The input
+column starts with the polygonal weight in momentum and zero log
+error. Endpoint maxima suffice on origin bins because the grid
+contains all weight knots. At zero amplitude the extra column with rate \((1,1)\)
+has coefficient zero in the direct inclusion. Using its response
+later requires the translated guard test above.
+
+In \texttt{flow/local.py} write \(B^0,V^0\) for the background and
+variation of Lemma~\ref{lem:low}, and \(P_0,P_1\) for the two low
+field coefficients. The initial wave costs before the first proposal
+jump are \(2\cdot10^{-39}\) uniformly and
+\(105(1.85\cdot10^{-17})\) times the polygon, respectively, from
+the input comparisons. The initial density cost is zero.
+First apply the proposition to \(B^0,P_0\) and repeat the constraint
+estimates with the achieved slab maximum to bound all seven
+discrepancies and the axis value. For the second pass compare in
+\[
+       ((V^0_L-P_{1,L})/B^0_L,\ V^0_M-P_{1,M}).
+\]
+Indeed differentiating \(DL=-CLd\) gives a term
+\(-Cd\,\delta L\) canceled by differentiating \(1/B^0_L\).
+The resulting linear system has precisely the log Jacobian at
+\(B^0\) and density defect divided by \(B^0_L\). A density jump is
+divided by the same continuous field, covered by the log jump price
+when the widened box contains \(B^0_L\).
+
+To verify reuse of the constraint routine here, take the linearized
+defect caps at the true background, including the change of coefficients
+from \(P_0\). In the preceding bounds both copies of each coefficient
+range contain the true base. For state error \(r_*\) the linear
+bounds begin with \(B^0_Lr_*, e_0+B^0_Kr_*\) and
+\((e_1+r_*+|B^0_W|\Delta L)/B^0_L\). The quadratic factor in the
+\(N\) quotient becomes \(2B^0_K\). For the lapse set
+\(a_0=2yB^0_KB^0_L(B^0_N)^2\). The differentiated primitive error
+solves
+\[
+ u(y)=\xi(y)+\int_0^y(a_0 u+B^0_G\,\delta a_0)\,dx,
+ \qquad |\xi|\le e_3 .
+\]
+The positive inverse bounds the first contribution by \(e_3 B^0_G\).
+The second is \(B^0_G\int_0^y\delta a_0\,dx\) by substitution.
+Thus the nonlinear majorant dominates both, since \(\beta(x)\ge x\).
+The product differences for \(d,F\) reduce to the product rule,
+including the signed coefficient \(6RGN^2-3d\) at the base.
+This proves validity both at zero state error for forcing and at the
+achieved error for recovery of the first coefficient. No smallness
+of \(P_1\) itself enters. Once the corrected residuals and jumps
+have vanishing constant and linear terms and the launch has the same
+property, Lemma~\ref{lem:low} supplies the common scaling
+\(a=t^2/(A_0^{\rm amp})^2\) for \(|t|\le A_0^{\rm amp}\).
+No division by a solution error at \(t=0\) occurs.
+

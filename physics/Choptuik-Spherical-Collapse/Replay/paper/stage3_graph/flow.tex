@@ -1,0 +1,507 @@
+\section{G1--G2. The optical and physical flows}
+\label{sec:optical-flow}
+
+The section argument uses two different regularity statements.
+In moving labels the flow on a fixed time slab is analytic in the
+initial pair at a single spatial regularity level. Reading a profile
+at a prescribed physical radius and a variable event time costs one
+derivative. We prove the two statements separately.
+
+\subsection{A fixed path space for expanding intervals}
+
+\begin{proposition}\label{prop:optical-flow}
+Fix an integer \(k\ge1\) and \(I_t=[-\Delta e^{\nu t},1]\),
+allowing \(\Delta=0\). Equation \eqref{eq:optical} has a unique
+local solution from \(X^k(I_0)\). In affine coordinates on each
+\(I_t\) it is continuous in \(C^k\) and continuously differentiable
+in time in \(C^{k-1}\). A bounded \(C^k\) norm permits continuation
+through any finite time. On every compact interval of existence
+the data-to-path map in \(C^k\) is real analytic locally, and
+\(Y\) depends analytically on the data in the \(C^{k+1}\) path norm.
+These statements apply through \(L+\epsilon_0\) on a neighborhood
+of the reference states, uniformly in reference phase, provided
+\(e^{\nu(L+\epsilon_0)}<4\) and the reference is regular on the
+corresponding collar. At a fixed time one may restrict to \(I_0\).
+Restriction to the core commutes with evolution.
+\end{proposition}
+
+\begin{proof}
+Use \(d_t=\Delta e^{\nu t}\), \(m_t=1+d_t\),
+\(\chi_t(q)=m_tq-d_t\) and \(\gamma_t=d_t/m_t\).
+A tilde denotes pullback by \(\chi_t\) to \(0\le q\le1\).
+The two definitions of the \(C^k\) norm are uniformly equivalent
+on bounded time intervals. The condition \(\widetilde U(t,\gamma_t)=0\)
+defines a closed subspace of the continuous path space. We may first
+solve on the unrestricted space. The normalization denominator is
+\[
+ M(t)=\int_0^1 e^{U(t,x)}\,dx
+     =m_t\int_{\gamma_t}^1 e^{\widetilde U(t,q)}\,dq .
+\]
+Thus only the core enters normalization, even at the largest
+exterior width.
+
+For \(\mathcal M_p v(x)=\int_0^1 u^p v(1+u(x-1))\,du\), \(p\ge0\),
+\(\partial_x^a \mathcal M_p v=\mathcal M_{p+a}\partial_x^a v\).
+Its pullback uses the same formula in \(q\). Put \(\bar J=\mathcal M_0J\).
+The three apparent divisions at \(x=1\) are exactly
+\[
+ Y=(1-x)\bar J,\quad
+ n=\frac{\mathcal M_1(J\bar J j)}{\bar J^2},\quad
+ K=\frac{\mathcal M_0(JB)}{\bar J},\quad
+ H_b=\frac{2\mathcal M_2(JB\bar J^2n^2)}{\bar J^3}.
+\]
+In addition \(Y_x=-J\) gains one derivative by integration.
+All evaluations at \(x=0\) are at \(q=\gamma_t\). They take continuous
+paths to continuous scalar functions since
+\(\gamma_t\) is continuous and the evaluated paths are continuous
+in the uniform norm. In particular no norm continuity of translation
+on the unit ball of \(C^k\) is being assumed.
+
+For a real pair of norm at most \(D\) in the affine chart,
+\(e^{-D}\le M\le e^D\) and \(e^{-2D}\le J,\bar J\le e^{2D}\).
+The same denominators stay bounded away from zero in modulus in a
+small complex \(C^k\) neighborhood, uniformly on that real ball.
+Indeed the exponential is Lipschitz on the bounded ball by its power
+series and the product bound \(\|fg\|_k\le 2^k\|f\|_k\|g\|_k\).
+The reciprocal of a nonvanishing function has bounded \(C^k\) norm
+in terms of the lower modulus and the \(C^k\) norm, by differentiating
+the product with its reciprocal. Its power series about such a
+function therefore converges on a uniform smaller ball. The formulas
+above, including the integrals defining \(B\), now give a holomorphic
+map on complex paths for the pulled-back right side
+\(\widetilde{\mathcal G}_t\). The values and first state derivatives
+are uniformly bounded there. The bounds depend only on the norm
+bound, \(k,\nu\) and an upper bound for the lengths \(m_t\).
+This argument also proves continuity in time of the right side
+along each path and analytic dependence of the \(Y\)-path in \(C^{k+1}\).
+
+For \(0\le u\le t\), the affine coordinate of the foot
+\(e^{-\nu(t-u)}\chi_t(q)\) at time \(u\) is
+\[
+ \lambda(t,u)q,\qquad
+ \lambda(t,u)=\frac{e^{-\nu(t-u)}+d_u}{1+d_u}\le1 .
+\]
+Put \(E(t,u)v(q)=v(\lambda(t,u)q)\). These operators have norm
+at most one on \(C^k\), satisfy the evolution law and act strongly
+continuously by uniform continuity of the derivatives. From any
+initial time \(a\) solve
+\begin{equation}\label{eq:flow-picard}
+ \widetilde z(t)=E(t,a)\widetilde z(a)+
+       \int_a^t E(t,u)\widetilde{\mathcal G}_u(\widetilde z(u))\,du .
+\end{equation}
+Here the integral of a continuous \(C^k\)-valued function is in
+the norm topology. In particular the integral operator acting
+on the right-side path has norm at most the length of the slab.
+
+For precision, take the real transported initial path of norm
+\(\le D\) as center and choose a closed complex path ball of
+radius \(\sigma>0\) in the preceding domain. If \(M_0,M_1\)
+bound the right side and its derivative there, impose
+\((t-a)M_0\le\sigma/2\) and \((t-a)M_1\le1/2\) throughout.
+For initial perturbations of norm \(<\sigma/2\) the right side of
+\eqref{eq:flow-picard} maps this ball into itself and contracts.
+The Picard iterates are holomorphic in the initial value and
+converge uniformly, hence the limit is holomorphic (apply the
+one-variable Cauchy integral on each complex line in a smaller ball).
+On \(x=0\) the foot remains zero and the first component of the
+source is zero. Thus the initial constraint is preserved.
+The integral difference inequality gives uniqueness on overlaps
+and bounds the difference of two nearby paths by
+\(e^{M_1(t-a)}\) times the initial difference.
+Applying the same equation on the core proves the restriction claim.
+
+The derivative \(\partial_t\lambda=-\nu\lambda/m_t\) allows
+differentiation in \(C^{k-1}\), giving
+\[
+ \partial_t\widetilde z
+    =\widetilde{\mathcal G}_t(\widetilde z)
+       -(\nu q/m_t)\partial_q\widetilde z .
+\]
+The right side is continuous and depends analytically on initial
+data as a path one level down. This verifies the differential
+equation also at both endpoints with one-sided spatial derivatives.
+Conversely integration along the stated feet gives
+\eqref{eq:flow-picard}. The endpoint \(x=1\) is outflow and
+the left endpoint is characteristic.
+
+The local lifespan for real inputs can be chosen from the
+aforementioned bounds alone. Starting within one such lifespan of
+a putative finite terminal time gives continuation across it.
+On any fixed compact reference slab split the interval into finitely
+many steps with these bounds and a fixed buffer around the reference.
+By the difference estimate, sufficiently close real data stay in
+the buffer. On a smaller complex neighborhood each successive
+analytic endpoint map lands in the domain of the next. Joining
+the finitely many paths gives analyticity in the full path norm.
+The reference states with phase modulo \(2L\) are compact and their
+trajectories through \(L+\epsilon_0\) have a common norm bound.
+This supplies common step lengths and perturbation sizes at each
+fixed \(k,\Delta\).
+
+For higher regularity, if the \(C^{j-1}\) norm is bounded, then
+\(\|\widetilde{\mathcal G}_t(z)\|_j\le C(1+\|z\|_j)\) for real \(z\)
+in this set. In a product or scalar composition each derivative
+of order \(j\) enters linearly, and all other derivatives are
+bounded. The averages have the derivative rule above. Apply
+Gr\"onwall to \eqref{eq:flow-picard} first on intervals of
+\(C^j\) existence and use continuation and uniqueness one level
+down. This propagates every available higher spatial order on the
+same compact slab. For smooth data the equation, differentiation
+under the averages and the smooth affine charts then give all
+mixed derivatives up to the endpoints.
+\end{proof}
+
+
+\subsection{The two clocks and uniqueness down to \texorpdfstring{\(C^1\)}{C1}}
+
+\begin{proposition}\label{prop:physical-flow}
+For \(k\ge1\) the real optical solutions above correspond to
+solutions of \eqref{eq:physical} continuous in \(C^k\), with
+time derivative continuous in \(C^{k-1}\), given the choice of
+initial decreasing \(C^{k+1}\) radius chart with derivative
+bounded away from zero. The correspondence holds on the core
+and on a domain extending to a finite exterior characteristic.
+There is uniqueness already in this class for \(k=1\). A bound
+on the core \(C^k\) norm allows physical continuation on the core
+through a finite time. Smooth data preserve smoothness up to
+the axis on compact regular slabs.
+\end{proposition}
+
+\begin{proof}
+For real optical data \(Y\) decreases, \(Y(0)=1,\ Y(1)=0\).
+Use \(y=Y(t,x)\), \(w(s(t),Y(t,x))=j(t,x)\).
+In the coefficient identities that follow the physical quantities
+are evaluated at \(y=Y(t,x)\). Changing integration variable using
+\(dy=-J\,dx\) gives the physical \(n=A_1w\) and
+\[
+ B=\nu J(1)g,\quad c=\nu J(1)(A_0g)(1),\quad
+ B=cG,\qquad K=cb,\qquad F=cb_y .
+\]
+Indeed \(G_y=2yn^2G\) and integration of
+\((yb)_y=G\) gives \(b_y=2y A_2(n^2G)\). Thus \(c=\nu J(1)/b(0)>0\)
+and \(\int_0^1 JF\,dx=c-\nu J(1)\).
+Using \(M=\int_0^1 e^U\,dx\),
+\(\int_0^1 xJU_x\,dx=J(1)-1\) and the first optical equation,
+\[
+ M'/M=F(0)-c+\nu,\qquad
+ \mathcal T\log J=c-\nu-F,\qquad
+ \mathcal T Y=cY-K .
+\]
+For the last equality, both sides have \(x\)-derivative
+\((-c+F)J\) and vanish at \(x=0\). Consequently \(ds/dt=c\)
+gives \(\mathcal T Y=c(Y-b)\), and division of the second optical
+equation by \(c\) gives the physical transport equation. The
+outer boundary \(Y(t,-d_t)\) is characteristic. The inverse
+chart is continuous in \(C^{k+1}\) and differentiable in time in
+\(C^k\) in coordinates rescaling the physical interval to unit
+length. This follows by differentiating the inverse identity,
+starting with \(1/Y_x\), which is bounded on compact slabs.
+The top spatial derivative is continuous under composition by
+uniform continuity of the fixed function and uniform convergence
+of the arguments. The chain rule proves the stated regularity
+of \(w\).
+
+Conversely suppose \(w\) is such a physical solution. Write
+\(v=y-b(s,y)\). On every compact slab the velocity is continuous
+in time in \(C^{k+2}\). In fact
+\[
+ b_y=2yA_2(n^2G),\qquad b_{yy}=2n^2G-4A_2(n^2G).
+\]
+The identities extend to zero by integration, and derivatives of
+\(A_p\) insert additional powers of the averaging parameter.
+Use a decreasing initial chart \(Y_{\rm in}\) with
+\(Y_{\rm in}(0)=1,\ Y_{\rm in}(1)=0\) and let \(\xi\) be the
+initial label \(Y_{\rm in}^{-1}\) transported by \(v\).
+Backward characteristics stay in the domain. At \(0\),
+\(v=-b(s,0)<0\), and the outer edge and \(y=1\) are
+characteristics. Ordinary uniqueness prevents intersections.
+For one-sided endpoint derivatives one can extend the velocity
+across the two ends at each time by its Taylor polynomials
+through degree \(k+2\), on a uniformly short extra interval.
+The backward spatial derivative is
+\(\exp(-\int_0^s v_y(\sigma,y(\sigma))\,d\sigma)\).
+Higher spatial derivatives solve the differentiated scalar
+ODEs with this same linear part and continuous lower-order
+forcing. Hence \(\xi\) is continuous in \(C^{k+1}\),
+\(\xi_y<0\) is separated from zero, and
+\(\xi_s=-v\xi_y\) is continuous in \(C^k\).
+
+On the core \(\xi(s,1)=0\) and \(A(s)=\xi(s,0)>0\).
+Moreover \(A(0)=1,\ A'=b(s,0)\xi_y(s,0)<0\). Set
+\[
+ x=\xi/A,\qquad t=-\nu^{-1}\log A,\qquad
+ J=-Y_x,\qquad U=\log(J/J(t,0)),
+\]
+where \(Y\) is the inverse in space. A characteristic initially
+at label \(-\Delta\) now has label \(-\Delta e^{\nu t}\).
+Since \(J(t,1)=-A/\xi_y(s,0)\),
+\(dt/ds=b(s,0)/(\nu J(t,1))\).
+The normalizer is correct because \(\int_0^1 J\,dx=1\).
+Along physical characteristics \(dx/dt=\nu x\), so
+\(\mathcal T Y=c(Y-b)\). Differentiating yields
+\(\mathcal T\log J=c-\nu-F\), hence
+\(\mathcal T U=F(0)-F\), and the physical equation gives
+the optical equation for \(j\). This reconstruction only
+differentiates \(Y\) once in space after taking the time
+equation, permissible even at \(k=1\).
+
+In particular two physical solutions with the same data can
+use the same initial chart. Their optical states agree by
+Proposition~\ref{prop:optical-flow} on the common optical
+interval and so do the clocks obtained by integrating \(c\).
+The images of the shorter optical interval therefore give the
+full common physical interval. This argument also gives
+independence of the initial chart. On the core restart from
+\(Y_{\rm in}=1-x\), \(U=0\), \(j=w_{\rm in}(1-x)\).
+For bounded input in \(C^k\) the uniform short optical time
+and real norm bound give a positive lower bound on \(J(t,1)\).
+Since \(g\ge1\), \(c\ge\nu J(t,1)\). Thus the step has a
+uniform positive physical duration, proving continuation
+without a bound on the accumulated chart distortion.
+\end{proof}
+
+\paragraph{Meaning at the center.}
+The preceding proof uses one-sided \(C^k\) radial jets at the axis.
+In particular \(n(0)=w(0)/2\) and \(b_y(0)=0\). We give the
+connection to regular spacetime fields to specify precisely what
+regularity follows. Fix a scalar constant, integrate
+\(h_s(s,0)=b(s,0)w(s,0)\), \(h_y=w\), and set \(\psi=A_0h\).
+Then \(\psi_y=n\). Differentiating
+\((b-y)w+yb_y n\) in \(y\), using \(yn_y=w-2n\),
+gives \(w_s\). The value at \(0\) gives the prescribed
+\(h_s(s,0)\). Put \(R=R_0e^{-s}\), \(r=Ry\), \(\bar g=A_0g\),
+and let \(du/ds=2R/\bar g(s,1)\). In the next three displays
+radial derivatives hold \(u\) fixed. With
+\(p=\psi_r,\ l=\psi_u,\ \alpha=g_u/g\), one obtains
+\[
+ (r\bar g)_r=g,\qquad (\log g)_r=2rp^2,\qquad
+ 2h_u=\bar g h_r+r\bar g_r p,\qquad
+ 2l=\bar g p+A_0(\bar g p).
+\]
+The last identity follows by integrating
+\(2(rl)_r=2\bar g p+r(\bar g p)_r\). Thus \(p,l\) are \(C^1\)
+for a \(C^1\) wave. Also
+\[
+ \alpha_r=4rpl_r=(r\bar g p^2)_r+(3\bar g+r\bar g_r)p^2-4pl .
+\]
+Integration from zero, where \(\alpha=0\), shows \(\alpha\in C^1\),
+and hence \(g,\bar g,\psi\in C^2\) up to the one-sided axis.
+
+At an interior axis point let \(k_0(t)=p(t,0)^2\).
+To verify Cartesian \(C^2\) regularity use
+\(u=t-r+r^3 k_r^{\rm av}(t)/9\), where
+\(k_r^{\rm av}(t)=\int\chi(z)k_0(t-rz)\,dz\) with
+a smooth compactly supported kernel of integral one. Each
+positive order \(j\le3\) derivative of this average is
+\(o(r^{-j})\), locally uniformly, by writing it as an integral
+against a differentiated scaled kernel of integral zero and
+subtracting \(k_0(t)\). Hence the change is \(C^3\) up to the
+axis with cubic jets obtained by freezing \(k_0\). Substitution
+in \(-g\bar g\,du^2-2g\,du\,dr+r^2d\omega^2\) gives
+\[
+ g_{tt}=-1-\tfrac43 k_0r^2+o(r^2),\qquad
+ g_{tr}=o(r^2),\qquad
+ g_{rr}=1+\tfrac23 k_0r^2+o(r^2).
+\]
+Indeed \(g=1+k_0r^2+o(r^2)\), \(\bar g=1+k_0r^2/3+o(r^2)\).
+For radial derivatives of orders one and two the Taylor
+remainders cost \(o(r)\) and \(o(1)\) by the continuous second
+jets. For one time derivative, subtracting the constant jet
+leaves \(o(r)\) with first radial derivative \(o(1)\) since
+the linear radial jet is identically zero. The second time
+derivatives extend by continuity. These estimates compensate
+the factors \(O(1/r)\), \(O(1/r^2)\) when differentiating the
+angular factors \(X_i/r,\ X_iX_j/r^2\) in the Cartesian
+components, with \(r=|X|\). The scalar has zero linear radial
+jet in this chart since \(p=l\) at zero. This proves \(C^2\)
+regularity, without claiming smoothing of finite-regularity data.
+
+
+For a smooth wave the axis is smooth to all orders. Here are
+details since radial parity must be taken at a suitable time
+coordinate. Write \(B_0=\bar g\) in this paragraph. First
+\[
+ (B_0)_u-B_0\alpha=4rl(l-B_0p).
+\]
+Indeed both sides multiplied by \(r\) vanish at zero and have
+radial derivative \(-4r^2 B_0 p l_r\), by
+\(2(rl)_r=2B_0p+r(B_0p)_r\).
+Solve \(u_r=-1/B_0,\ u(\tau,0)=\tau\) at fixed \(\tau\).
+Now radial derivatives hold \(\tau\) fixed. With
+\(P=\frac12\log(g/B_0)\), \(D_0=\log(B_0u_\tau)\), one has
+\[
+ \begin{aligned}
+ r(D_0)_r&=e^{2P}-1,\\
+ 2rP_r+r(D_0)_r&=2r^2(\psi_r^2+e^{-2D_0}\psi_\tau^2),\\
+ (r^2e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_\tau)_\tau .
+ \end{aligned}
+\]
+For the first two identities use
+\(u_{\tau r}=u_\tau(B_0)_u/B_0^2\) and the preceding identity.
+For the last, use \(e^{D_0}\psi_r=u_\tau(B_0p-l)\) and
+\(e^{-D_0}\psi_\tau=l/B_0\). The difference of the two sides
+is \(u_\tau r[2B_0p+r\partial_r|_u(B_0p)-2l-2rl_r|_u]\).
+Both \(P,D_0\) vanish on the axis. Induct on odd Taylor orders
+\(j\ge1\) at zero, with coefficients depending smoothly on \(\tau\).
+If all smaller odd orders vanish, the third equation at order
+\(j\) gives \(j(j+1)\psi_j=0\). Indeed an order-\(j\) metric term
+on the left would multiply the radial derivative of a constant,
+and the right side uses only orders through \(j-2\). The first two
+equations then imply \(j(D_0)_j=2P_j\) and \((j+1)P_j=0\).
+Here \(\psi_r^2\) has no odd coefficients through \(j-2\)
+because any nonzero contribution requires an odd scalar coefficient
+below \(j\). Hence all three functions extend smoothly and evenly.
+Successive application of \(r^{-1}\partial_r\) preserves smooth
+even functions by Taylor's integral formula. Thus they are smooth
+in \(r^2\) at zero, as is \((e^{2P}-1)/r^2\).
+The metric in these coordinates is
+\(e^{2P}(-e^{2D_0}d\tau^2+dr^2)+r^2d\omega^2\), giving the claimed
+smooth Cartesian extension. This local argument concerns interior
+axis events. No continuation through an accumulation point or
+choice of data before the initial cone is required for the graph.
+
+\subsection{Changing generator and taking a section}
+
+\begin{lemma}\label{lem:change-generator}
+If \(r'=r-b(s,r)\), \(r>0\), on a physical solution with
+the interval through \(r\) covered, then
+\[
+ \widehat s=s+\log(r(0)/r(s)),\qquad
+ \widehat y=y/r(s),\qquad \widehat w(\widehat s,\widehat y)
+ =r(s)w(s,y)
+\]
+give a physical solution in the moving generator's units. At an
+axial zero, reversing and then restoring the prescribed slope gives
+the same normalized profile in either set of units wherever both
+are defined.
+\end{lemma}
+
+\begin{proof}
+Here \(r\) denotes a dimensionless radius. Use
+\(b_{\rm g}=b(s,r(s))>0\) along the chosen generator. Then
+\(\widehat s'=b_{\rm g}/r\), and the defining averages give
+\[
+ \widehat n=rn,\quad \widehat g=g,\quad
+ \widehat G=G/b_{\rm g},\quad\widehat b=b/b_{\rm g},\quad
+ \widehat{\mathcal R}=r^2\mathcal R/b_{\rm g} .
+\]
+The normalization in \(\widehat G\) uses
+\((A_0 g)(r)=b_{\rm g}(A_0g)(1)\). Along \(y'=y-b\) we have
+\(d\widehat y/d\widehat s=\widehat y-\widehat b\).
+Differentiating \(rw\) along this curve and dividing by
+\(b_{\rm g}/r\) gives the right side of \eqref{eq:physical} in the
+new variables, since \(\widehat b_{\widehat y}=r b_y/b_{\rm g}\).
+The axial value is multiplied by \(r\), its radial derivative
+by \(r^2\). Thus the new slope factor is \(l/r\) and the
+two normalized profiles coincide.
+\end{proof}
+
+\begin{corollary}\label{cor:optical-event}
+For \(C^k\) optical inputs, \(k\ge2\), reading the physical
+wave at a given elapsed physical time is jointly \(C^1\) in
+the data and that time with values in \(C^{k-1}\). This holds
+on the core and on fixed output intervals with strict coverage
+at the outer end. Use times in the interior of a regular slab,
+with one-sided time derivatives at initial time. On the core
+the data map into \(C([0,s_1],C^{k-1})\) is \(C^1\) whenever the
+reference regular slab extends beyond \(s_1\).
+Near the rising reference on \(\Sigma_d\) the next simple
+axial event and its slope factor depend \(C^1\) on the data.
+The resulting signed normalized profile depends continuously
+in \(C^2(D_d)\) and \(C^1\) with values in \(C^1(D_d)\).
+\end{corollary}
+
+\begin{proof}
+Write the optical paths in the affine coordinates of
+Proposition~\ref{prop:optical-flow}. Evaluation of
+\(\widetilde z\) depends continuously on data and time in \(C^k\).
+It is jointly \(C^1\) in \(C^{k-1}\). Indeed the equation bounds
+the time derivative of the data differential in operator norm
+from \(C^k\) to \(C^{k-1}\), using the bounded data differential
+into the \(C^k\) path space. This proves operator-norm continuity
+in time at the weaker level. Continuity in the data follows from
+analytic dependence on paths. The same argument, integrating
+\(Y_x=-J\) in space, applies to \(\widetilde Y\) one level higher.
+The scalar map \(s=\int_0^t c\,du\) is jointly \(C^1\) with
+positive time derivative. Inverting it therefore gives the
+required optical time by the scalar implicit function theorem.
+
+For the spatial inverse on the output interval put
+\(X=\widetilde Y^{-1}\). The map
+\((Y_1,X_1)\mapsto Y_1\circ X_1\) is \(C^1\) from
+\(C^k\times C^{k-1}\) to \(C^{k-1}\) with derivative
+\(\delta Y_1\circ X_1+(Y_1'\circ X_1)\delta X_1\).
+One can extend the outer functions over fixed short intervals by
+endpoint Taylor polynomials so that the ranges remain interior.
+The derivative follows by the fundamental theorem of calculus,
+continuity of composition at fixed \(C^{k-1}\) regularity and
+bounded multiplication. The first summand is continuous in
+operator norm since shifting a \(C^k\) function in \(C^{k-1}\)
+costs at most a local constant times its \(C^k\) norm times
+the \(C^{k-1}\) displacement. Multiplication by
+\(\widetilde Y'\circ X\) is invertible, so the inverse chart
+depends \(C^1\) in \(C^{k-1}\) by the implicit function theorem.
+The actual inverse is selected by monotonicity. At a core endpoint
+and at the axis the endpoint values are prescribed, and hence
+unaffected by the extensions.
+
+In composing \(\widetilde j\circ X\), a combined data and time
+increment of size \(e\) changes \(\widetilde j\) by \(o(1)\)
+in \(C^k\) and by \(O(e)\) in \(C^{k-1}\). Multiplying the former
+by the \(O(e)\) shift of \(X\) in \(C^{k-1}\) makes the mixed
+remainder \(o(e)\). For the fixed outer function the preceding
+composition derivative applies. For continuity of the differential
+the data variations at fixed optical time are bounded in \(C^k\)
+on a unit ball, hence uniformly continuous under shifts in the
+weaker norm. The time derivative term has a single continuous
+\(C^{k-1}\) coefficient at each base point and multiplies a
+scalar differential. Continuity of composition suffices for it.
+All the identities extend continuously to time zero from the
+right. For the clock inverse at the initial time, the identity
+\(s(0)=0\) is common to all launches and \(ds/dt>0\) there.
+The inverse derivatives therefore have one-sided continuous limits
+and the initial data derivative of the inverse time is zero.
+On a compact common time interval, continuity of the data
+differential in operator norm is uniform in time near a given
+launch by a finite cover. Integrating this differential on the
+segment of initial data gives the uniform Fr\'echet remainder
+in the \(C^{k-1}\) path norm.
+
+For the unit launch use \(U_0\) and \(w\circ Y_0\) on
+\(I_0\). The strict input and output margins in
+Section~\ref{sec:inputs} permit the launch and leave a strict
+margin beyond \(1+d\) at the reference event. Near this event,
+\(j(t,1)\) has a unique zero by simplicity and the implicit
+function theorem. The derivatives keep definite signs in
+small disjoint windows around \(0,L\). At initial time the
+axial value vanishes on the section. On the compact complement
+between windows the reference has definite sign. Thus the
+selected zero is the first positive one. The reversed profile
+\(W\) is continuous in \(C^2\) and \(C^1\) in \(C^1\).
+Its slope is positive near the reference, so \(l\) is \(C^1\).
+Composition with \(ly\) obeys the same mixed-remainder and
+operator-continuity argument. The strict output margin persists
+for all sufficiently close inputs at fixed \(d\).
+
+We record a stronger size estimate relative to a \emph{smooth}
+reference. At times displaced by \(O(\delta)\) and with optical
+data differing by at most \(\delta\) in \(C^2\), the affine
+profiles differ from the reference by \(O(\delta)\) in \(C^2\)
+and the charts by \(O(\delta)\) in \(C^3\). Compare first at
+equal times by Proposition~\ref{prop:optical-flow}, then vary
+only the smooth reference time. The inverse charts have
+uniformly bounded \(C^3\) norms by the inverse derivative formulas
+and the positive lower bound on \(J\). If
+\(\widetilde Y=\widetilde Y_*+E\), the identity
+\[
+ X=\widetilde Y_*^{-1}\circ(\mathrm{id}-E\circ X)
+\]
+gives an \(O(\delta)\) bound in \(C^3\) for the inverse difference
+using only the smooth reference as outer function. Decomposing
+the wave composition in the same order gives an \(O(\delta)\)
+bound in \(C^2\), also after \(O(\delta)\) changes of slope units
+on covered intervals. The simple zero and slope factor vary by
+\(O(\delta)\) there. No same-level differentiability assertion
+for physical profiles follows or is needed.
+\end{proof}
+

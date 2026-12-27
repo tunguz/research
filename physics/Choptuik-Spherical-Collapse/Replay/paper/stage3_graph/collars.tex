@@ -1,0 +1,250 @@
+\section{G4. The exterior collar and the strong splitting}
+\label{sec:collar}
+
+The reference generator is at label \(x=0\). A perturbation
+supported to its left can affect the new exterior, but it cannot
+change the core. We estimate this part of the evolution on the
+successively smaller sets of initial labels that can still be seen
+after a prescribed number of turns.
+
+Write \(X_e=X^2(I_0)\), \(I_0=[-\Delta,1]\), and let
+\(R_2:X_e\to X^2([0,1])\) be restriction. Write \(R_c\) for \(R_2\)
+followed by inclusion into \(X^1([0,1])\). We use the same symbol
+\(\mathcal F\) on each of these spaces for the signed optical
+time-\(L\) map, with the terminal restriction to \(I_0\) on \(X_e\).
+Let \(A_*=D\mathcal F(z_0)\) on the indicated space. The core
+evolution uses only core feet, core integrals and core traces.
+Uniqueness in G1 therefore implies that restriction intertwines the
+maps, and differentiation at the reference gives the corresponding
+identities for \(A_*\).
+
+Let \(\mathcal E=\ker R_2\), and put
+\[
+ N_h(v)=\sup_{-h\le x\le0}|v''(x)|_\infty,\qquad 0<h\le\Delta .
+\]
+Here \(|\cdot|_\infty\) is the maximum component modulus. On
+\(\mathcal E\) all jets through order two vanish at zero. In
+particular
+\begin{equation}\label{eq:collar-jets}
+ \|v'\|_{\infty,[-h,0]}\le hN_h(v),\qquad
+ \|v\|_{\infty,[-h,0]}\le \tfrac12 h^2 N_h(v).
+\end{equation}
+Thus \(N_\Delta\) is an equivalent Banach norm on \(\mathcal E\).
+For smaller \(h\), \(N_h\) is a seminorm on this space and is a
+norm on the restrictions to \([-h,0]\).
+
+\begin{proposition}\label{prop:collar}
+There is a neighborhood of the reference launch in \(X_e\) and
+a finite \(C\), independent of \(0<\delta\le\Delta\), such that two
+real launches \(z,\widetilde z\) in this neighborhood with identical
+core satisfy
+\begin{equation}\label{eq:collar-step}
+ N_\delta\big(\mathcal F(z)-\mathcal F(\widetilde z)\big)
+ \le \rho^2(1+C\delta)N_{\rho\delta}(z-\widetilde z).
+\end{equation}
+The same estimate holds for \(T_e=A_*|_{\mathcal E}\) on the
+complexified kernel. In particular \(r(T_e)\le\rho^2\).
+The splitting of Proposition~\ref{prop:split} extends to \(X_e\),
+with the same three simple lines outside the stable disk. Restriction
+\(R_c\) intertwines the spectral projections and induces an isomorphism
+on the expanding planes.
+\end{proposition}
+
+\begin{proof}
+We first derive the equation for the difference on a smaller strip.
+Fix \(\delta\) and put \(h(t)=\rho\delta e^{\nu t}\) for
+\(0\le t\le L\). Then \(h(L)=\delta\), and dilation by
+\(a_{tu}=e^{-\nu(t-u)}\), \(u\le t\), maps
+\([-h(t),0]\) onto \([-h(u),0]\). The full growing interval of G1
+contains this strip. At each time the two solutions agree on the
+core. For their difference \(v\), the right hand side in the
+transport equation is
+\[
+ \int_0^1 D\mathcal G\big(\widetilde z(t)+\lambda v(t)\big)
+                     v(t)\,d\lambda .
+\]
+Here \(z(t),\widetilde z(t)\) denote the two evolutions before
+the sign change. We take the launch neighborhood small enough that
+the two paths and their chords stay in a bounded \(C^2\) tube
+around the reference, with regular denominators. This is possible
+by the uniform finite-slab dependence in G1. For the linearized
+equation one instead takes just \(D\mathcal G\) at the reference,
+and allows complex variations. Both equations can be read in
+integral form along dilations.
+
+\paragraph{The kernel on a closed triangle.}
+Temporarily fix a state on the chord and use a dot for variation
+in the direction \(v=(v_U,v_j)\), which vanishes on the core.
+In this paragraph write \(I p(x)=\int_x^0p(s)\,ds\) on the
+exterior. The normalization of \(J\), the values \(J(1),F(0)\)
+and the clock \(c\) have zero variation. Differentiating the
+constraints gives, for \(x\le0\),
+\begin{align*}
+ \dot J&=Jv_U,\qquad \dot Y=I(Jv_U),\\
+ \dot n&=Y^{-2} I\big(JYjv_U+Jj\dot Y+JYv_j\big)
+                    -2n\dot Y/Y,\\
+ \dot B&=2B I\big(JYn^2v_U+Jn^2\dot Y+2JYn\dot n\big),\\
+ \dot H_b&=2Y^{-3} I\big(JBY^2 n^2v_U+JY^2 n^2\dot B\big)\\
+ &\quad+4Y^{-3} I\big(JBY n^2\dot Y+JBY^2 n\dot n\big)
+                         -3H_b\dot Y/Y,\\
+ \dot F&=H_b\dot Y+Y\dot H_b .
+\end{align*}
+There is no division near the axis here. In fact \(Y(0)=1\)
+and \(Y\ge1\) on the real exterior. The two source components
+have variations
+\begin{align*}
+ \dot{\mathcal G}_1&=-\dot F,\\
+ \dot{\mathcal G}_2&=(2F-c)v_j+2j\dot F
+       +(2n^2\dot B+4Bn\dot n-3\dot H_b)Yn\\
+ &\hspace{28mm}+(2Bn^2-3H_b)(n\dot Y+Y\dot n).
+\end{align*}
+The only pointwise term in \(v\) here is \((2F-c)v_j\).
+
+For details of the remaining terms, denote by \(V_M\) the operation
+\[
+ V_M v(x)=\int_x^0 M(x,s)v(s)\,ds,\qquad -h(t)\le x\le s\le0 .
+\]
+Every \(I(av)\) has such a kernel \(a(s)\), and multiplication of
+the output by a coefficient multiplies the kernel in \(x\). A
+nested integration \(I(a V_Mv)\) has kernel
+\[
+ N(x,s)=\int_x^s a(r)M(r,s)\,dr
+       =(s-x)\int_0^1 a(x+\lambda(s-x))
+              M(x+\lambda(s-x),s)\,d\lambda .
+\]
+The first identity follows by exchanging the order on the compact
+triangle. The second gives bounds through total order two,
+including at \(x=s\), by products of the \(C^2\) bounds for \(a,M\)
+and a constant depending only on an upper bound for the width.
+There are no inverse powers of the width. By finite induction on
+the displayed constraint formulas and averaging in \(\lambda\) along
+the chord, the equation on this strip has the form
+\[
+ \mathcal T v=\operatorname{diag}(0,b_2(t,x))v+V_{M_t}v,
+ \qquad b_2=\int_0^1(2F-c)_{\widetilde z(t)+\lambda v(t)}\,d\lambda .
+\]
+The analogous linearized coefficients have the same bounds.
+Take \(M_0\) bounding \(b_2\) and its first two spatial derivatives,
+and \(M_1\) bounding all kernel derivatives through total order two
+in maximum row-sum norm. These constants can be chosen on the full
+strip, uniformly in the launches. Indeed, \(J,Y,n,B,H_b,F\) have
+uniform \(C^2\) bounds there by the elementary operations in G1,
+and inversion on the exterior uses \(Y\ge1\). This establishes the
+required bounds without compactness of a ball of \(C^2\) functions.
+
+Twice differentiating the integral with its moving lower endpoint
+gives
+\[
+ (V_Mv)''(x)=-M(x,x)v'(x)
+    -(2\partial_xM+\partial_sM)(x,x)v(x)
+    +\int_x^0\partial_x^2M(x,s)v(s)\,ds .
+\]
+All output jets through order two vanish at \(x=0\), so it can be
+extended by zero on the core. By \eqref{eq:collar-jets}, for
+\(h=h(t)\le\Delta<1\),
+\begin{equation}\label{eq:collar-volterra}
+ N_h(V_{M_t}v)\le M_1\big(h+\tfrac32h^2+\tfrac12h^3\big)N_h(v)
+                 \le 3M_1hN_h(v).
+\end{equation}
+
+\paragraph{Diagonal propagation and the endpoint weight.}
+The diagonal propagator \(D(t,u)\) applies the dilation \(a_{tu}\)
+and multiplies the second component by
+\[
+ m(t,u,x)=\exp\left(\int_u^t b_2(r,a_{tr}x)\,dr\right).
+\]
+Set \(P=LM_0\) and \(C_0=e^P(1+2P+(P+P^2)/2)\). The multiplier
+and its first two derivatives are bounded by \(e^P,Pe^P\) and
+\((P+P^2)e^P\), respectively. With \(h=h(t)\), \(a=a_{tu}\),
+the second derivative of the product has leading coefficient
+\(a^2m\), and its two remaining terms cost at most
+\[
+ a^2\left(2h\|m_x\|_\infty+\tfrac12 h^2\|m_{xx}\|_\infty\right)
+ N_{ah}(v)
+\]
+by \eqref{eq:collar-jets}. Hence
+\[
+ N_{h(t)}(D(t,u)v)\le C_0 a_{tu}^2 N_{h(u)}(v).
+\]
+For the full step one can replace \(C_0\) by \(1+C_1\delta\).
+Indeed, for the reference, periodicity of \(J(t,0)\) and
+\(\mathcal T\log J=c-\nu-F\) imply
+\[
+ \int_0^L F(t,0)\,dt=T-\nu L,\qquad
+ m(L,0,0)=e^{T-2\nu L}=q_0<.676 .
+\]
+For the nonlinear difference the chord has a single core state at
+each time. The value of \(b_2(t,0)\) uses only that state and
+depends continuously on it, uniformly over the reference slab.
+Shrink the neighborhood so that \(m(L,0,0)<1\) still holds.
+Consequently \(\|m(L,0,\cdot)\|_{\infty,[-\delta,0]}
+\le1+\delta Pe^P\). The preceding product estimate now applies
+with \(C_1=e^P(3P+(P+P^2)/2)\).
+
+\paragraph{Integration and iteration.}
+Variation of constants on each characteristic gives
+\[
+ v(t)=D(t,0)v(0)+\int_0^t D(t,u)V_{M_u}v(u)\,du .
+\]
+All terms depend continuously on time after the affine
+identification of the strips, and the spatial derivatives up to
+order two may be taken under the integral by the bounds above.
+For \(p(t)=e^{2\nu t}N_{h(t)}(v(t))\) and \(B_0=3C_0 M_1\),
+\eqref{eq:collar-volterra} gives
+\[
+ p(t)\le C_0N_{\rho\delta}(v(0))
+          +B_0\delta\int_0^t p(u)\,du
+ \le C_0e^{B_0\delta t}N_{\rho\delta}(v(0)).
+\]
+Use this latter estimate only in the integral term at \(t=L\).
+The diagonal term has the sharper coefficient just proved. The
+terminal sign flip preserves \(N_\delta\), so the resulting factor
+is at most
+\[
+ \rho^2\big(1+C_1\delta+C_0(e^{B_0\delta L}-1)\big).
+\]
+This proves \eqref{eq:collar-step} with
+\(C=C_1+C_0B_0 L e^{B_0\Delta L}\). In the linearized case, applying
+the estimate with successive output widths
+\(\Delta,\rho\Delta,\ldots,\rho^{n-1}\Delta\) gives
+\[
+ N_\Delta(T_e^n v)
+ \le \rho^{2n}\prod_{j=0}^{n-1}(1+C\rho^j\Delta)
+       N_{\rho^n\Delta}(v)
+ \le \rho^{2n}e^{C\Delta/(1-\rho)}N_\Delta(v).
+\]
+The same argument applies to two nonlinear orbits with the same
+core as long as both stay in the prescribed neighborhood. The
+linear estimate and the spectral radius formula give \(r(T_e)\le
+\rho^2\). No quantitative smallness condition on \(C\Delta\) is
+needed for this conclusion.
+
+\paragraph{Lifting the splitting.}
+Extend a strong core state to the exterior by its quadratic Taylor
+polynomial at zero, component by component. This bounded linear
+section of \(R_2\) preserves \(U(0)=0\) and gives coordinates
+\(\mathcal E\oplus X^2([0,1])\) in which
+\[
+ A_*=\begin{pmatrix}T_e&H\\0&A_{\rm core}\end{pmatrix},
+ \qquad
+ (\zeta-A_*)^{-1}=
+ \begin{pmatrix}
+ D_e&D_e H D_c\\0&D_c
+ \end{pmatrix},
+\]
+where \(D_e=(\zeta-T_e)^{-1}\), \(D_c=(\zeta-A_{\rm core})^{-1}\)
+and the formula holds whenever both exist. For
+\(|\zeta|\ge.9>\rho^2\) the exterior inverse exists. Elimination of
+the upper right block then shows that the full inverse exists
+exactly when the core inverse does. Integrate around a small circle
+enclosing one of \(1,\rho^{-1},\mu\). The resulting projection has
+blocks \(\left(\begin{smallmatrix}0&B\\0&P_c\end{smallmatrix}\right)\)
+with \(P_c\) the corresponding core projection. Idempotence yields
+\(B=BP_c\), so restriction identifies its range bijectively with
+\(\operatorname{ran}P_c\). The phase line is tangent to the
+extended reference curve by differentiating the fixed-point
+identity. Intertwining holds also for the stable projection by
+subtraction from the identity. Compatibility of the two core
+levels in Proposition~\ref{prop:split} completes the claim for
+\(R_c\).
+\end{proof}

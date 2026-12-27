@@ -1,0 +1,176 @@
+\section{Regular evolution on finite cones}\label{sec:local}
+For a radial field let \(A_j f(r)=\int_0^1 u^j f(ur)\,du\).
+Use the same notation for moments in other radial variables when
+the argument is specified. Write \(D=\partial_t-b\partial_r\),
+\(k=g/b-1\). The reduced equations and their regular form are
+\begin{align}
+ \psi&=A_0h,\quad n=\psi_r=A_1w,\quad q=rn,\quad
+ g=\exp(2r^2 A_1(n^2)),\quad b=A_0 g, \label{eq:constraints}\\
+ b_r&=(g-b)/r=bk/r=2r A_2(gn^2),\qquad
+ Dh=b_r q,\label{eq:transport}\\
+ Dw&=(2w-3n)b_r+2rgn^3 .\label{eq:w}
+\end{align}
+Indeed \((r b)_r=g,\ (\log g)_r=2rn^2\). Differentiating
+\(Dh=b_rq\) and using \(r b_{rr}=2rgn^2-2b_r\) gives
+\eqref{eq:w}. In particular \(1\le b\le g,\ b_r\ge0\), and
+\begin{equation}\label{eq:prefix}
+ rq=\int_0^r Q\,dx,\qquad rbk=2\int_0^r q^2g\,dx,\qquad
+ \frac r b DQ=(2k-1)Q+2(1+k)q^3-3kq .
+\end{equation}
+The normalization \(h(t,0)_t=w(t,0)\) in \eqref{eq:transport}
+retains the scalar shift.
+
+\begin{lemma}[Continuation in the wave norm]\label{lem:continue}
+On \(0\le r\le V\), \(0<V<\infty\), smooth initial \(h\) gives a
+unique smooth evolution up to a positive time inside the incoming
+ray from \(V\). A lower bound for this lifespan uses only \(V\)
+and \(\|w(0)\|_\infty\). On a finite interval a positive lower
+bound for the moving outer radius and a uniform bound on \(|w|\)
+suffice for smooth continuation. Nested truncations agree up to
+the smaller ray. Interior axis points have regular Cartesian charts.
+\end{lemma}
+
+\begin{proof}
+Use initial radius \(v\) as the incoming label. The following
+construction keeps \(w\) in physical units. Use as time \(x\) the
+initial label currently arriving at the axis, set \(A=V-x\),
+\(v=x+Ay,\ 0\le y\le1\), and let
+\[
+ \mathcal D=\partial_x-\frac{1-y}{A}\partial_y,\qquad
+ L=e^\ell,\quad C=L(x,0),\quad K=A_0 L,\quad r=AyK,\quad t_x=C .
+\]
+Here \(A_j\) in the label formulas acts in \(y\), and \(t(0)=0\).
+The identities \(r_y=AL,\ r_v=L\) explain the meaning of \(L\).
+Define the radial quantities without division by \(y\),
+\[
+ \begin{aligned}
+ n&=A_1(KLw)/K^2,&
+ g&=\exp(2A^2y^2 A_1(KLn^2)),\\
+ b&=A_0(Lg)/K,& B&=2Ay A_2(K^2Lgn^2)/K^2 .
+ \end{aligned}
+\]
+They are precisely \eqref{eq:constraints} and \(B=b_r\) by change
+of variable in the radial integrals. Solve
+\begin{equation}\label{eq:label}
+ \mathcal D(\ell,w)=
+ C\big(-B,\ (2w-3n)B+2rgn^3\big)=:\mathcal B_x(\ell,w),
+ \qquad (\ell,w)|_{x=0}=(0,w(0,Vy)).
+\end{equation}
+
+\paragraph{Existence and higher regularity.}
+From \(x\) back to \(\xi\le x\) the foot at fixed \(v\) is
+\((x-\xi+(V-x)y)/(V-\xi)\). Its range is in the unit interval
+and its slope in \([0,1]\). Pullback therefore contracts the
+maximum of the sup norms of derivatives through order \(j\).
+Write the integral equation by pulling the initial pair back
+to this foot and adding the integral of \(\mathcal B_\xi\) at the
+corresponding feet. No boundary data enter. On a sup ball of
+radius \(B_0=1+\|w(0)\|_\infty\), \(K,L\) lie between
+\(e^{-B_0}\) and \(e^{B_0}\). The displayed formulas give uniform
+bounds \(M_0,L_0\) for the value and Lipschitz constant of
+\(\mathcal B_x\), depending only on \(B_0,V\).
+For example every moment has operator norm at most one and a
+reciprocal at floor \(c>0\) has Lipschitz constant \(c^{-2}\).
+On continuous paths the integral map is a contraction into this
+ball for a step \(l\le V/2\) with \(l(M_0+L_0)<1\).
+Physical elapsed time is at least \(l e^{-B_0}\).
+
+The same argument applies locally in each \(C^j_y\), because
+\(\partial_y^j A_i=A_{i+j}\partial_y^j\). Uniqueness in the
+continuous norm identifies the paths. At order \(j\ge1\) the
+product and chain rules put at most one top derivative in any
+term. For bounded lower norms the \(C^j\) norm of the right side
+is bounded by \(C_j(1+\|(\ell,w)\|_{C^j})\). The foot estimate,
+integration and Gr\"onwall bound every finite order successively.
+Restart near an alleged endpoint \(x<V\) with these bounds at
+each order. This propagates smoothness throughout the continuous
+lifespan. Solving \eqref{eq:label} for \(\partial_x\) supplies
+all mixed derivatives.
+
+\paragraph{Reconstruction and continuation.}
+Using \(\partial_y\mathcal D=(\mathcal D+1/A)\partial_y\)
+and the values at \(y=0\) gives
+\((\mathcal D r)_y=-C b_y,\ \mathcal D r=-Cb\).
+Consequently \(\mathcal D=C D\). Recover \(h\) by integrating
+\(w\) in \(r\), fixing \(h(t,0)\) as above. By \eqref{eq:w},
+\(\partial_r(Dh-b_rq)=0\), and the axis value is zero.
+Conversely in any regular solution the label density satisfies
+\(DL=-b_rL\), the axis satisfies \(dx/dt=1/C\), and the same
+equations result. Restriction to a smaller incoming label thus
+agrees by uniqueness. A smooth restart retains \(h\) itself.
+The equations determine all transverse jets from that trace.
+
+Under the bounds of the lemma, \(0<L\le1\), and \(r\le V\).
+The moment formulas in physical radius bound \(b_r\) from above,
+so \(L=\exp(-\int b_r\,dt)\) stays bounded away from zero.
+The outer radius is \(\int_x^V L\,dv\le V-x\). Its positive floor
+keeps \(x\) away from \(V\). Hence the preceding continuation
+argument applies and \(t_x\) has positive lower bound.
+
+\paragraph{Einstein equations and mass.}
+For clarity, in the stated normalization put \(l=\psi_U\),
+\(\alpha=(\log g)_U,\ \beta=(b_r+2rbn^2)/2\). The scalar equation
+is \(2h_U=2bn+r(bn)_r\), equivalent to \eqref{eq:transport}.
+For \(\mathcal E=\operatorname{Ric}-4d\psi\otimes d\psi\), the
+base Christoffel symbols with upper index \(r\) in the order
+\(rr,Ur,UU\) are \(2rn^2,\beta,(b_U-b\alpha)/2+b\beta\).
+With upper index \(U\) they are \(0,0,\alpha-\beta\).
+The sphere adds \(2\Gamma^r_{ij}/r\) to the base Ricci tensor.
+Thus the angular coefficient \(1-(rb)_r/g\) and
+\(\mathcal E_{rr}\) vanish, and
+\(\mathcal E_{Ur}=\beta_r-\alpha_r+2\beta/r-4ln=0\) by
+\(\alpha_r=4rnl_r\) and the scalar equation.
+Subtracting \(b\mathcal E_{Ur}\) from \(\mathcal E_{UU}\)
+cancels the intrinsic two-dimensional Ricci term and gives
+\[
+ r\mathcal E_{UU}=b_U-b\alpha-4rl(l-bn),\qquad
+ (r^2\mathcal E_{UU})_r=4rl\{2(bn-l)+r(bn)_r-2rl_r\}=0 .
+\]
+Bounded first derivatives at zero fix the constant to zero.
+In particular differentiating \(2m=r(1-b/g)\) yields
+\begin{equation}\label{eq:mass}
+          m_r=d q^2,\qquad g Dm=-(rD\psi)^2 .
+\end{equation}
+
+\paragraph{The center.}
+Near an interior axis event solve
+\(U_r|_{\mathcal T}=-1/b,\ U(\mathcal T,0)=\mathcal T\).
+The variational equation gives \(U_{\mathcal T}>0\). Set
+\(P_0=\tfrac12\log(g/b)\), \(D_0=\log(bU_{\mathcal T})\).
+The base metric is \(e^{2P_0}(-e^{2D_0}d\mathcal T^2+dr^2)\).
+The angular, radial plus weighted time, and wave equations
+in this chart are
+\[
+ \begin{aligned}
+ r(D_0)_r&=e^{2P_0}-1,\\
+ 2r(P_0)_r+r(D_0)_r&=2r^2(\psi_r^2+e^{-2D_0}\psi_{\mathcal T}^2),\\
+ (r^2 e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_{\mathcal T})_{\mathcal T}.
+ \end{aligned}
+\]
+The metric exponents vanish at zero. If all smaller odd Taylor
+coefficients vanish along the axis, at odd order \(j\) the wave
+equation gives \(j(j+1)\psi_j=0\). Its time side starts two orders
+later and the factor \(r^2\) excludes \((D_0)_j\) on the left.
+The first two equations give
+\(j(D_0)_j=2(P_0)_j,\ (j+1)(P_0)_j=0\).
+This proves evenness to all orders, also for time derivatives.
+Even extensions are smooth functions of \(r^2\) up to zero, by
+iterating the integral formula for \(\partial_r/(2r)\).
+In Cartesian coordinates the spatial metric is
+\(\delta_{ij}+x_i x_j(e^{2P_0}-1)/r^2\), smooth by the same
+formula. At the original vertex a two-sided chart will come from
+the initial collar in Section~\ref{sec:slice}.
+\end{proof}
+
+\paragraph{Exhaustion principle.}
+It suffices on each proposed interval of length \(T\) to have
+\(|w|\le C_T\) and \(b\le C_T(1+r)^\rho\), \(\rho<1\), on each
+existing incoming truncation, independently of its initial radius
+\(V\). Indeed its edge is at least \(V-T C_T(1+V)^\rho\)
+when \(0\le\rho<1\) (increase \(\rho\) to zero if necessary).
+For sufficiently large \(V\) this exceeds any specified compact
+radius. Lemma~\ref{lem:continue} reaches the proposed time and
+nested uniqueness gives the solution on the whole slab. Every
+finite event lies in a compact regular characteristic past.
+In \((t,v)\) the base metric is \(-4gL\,dt\,dv\), so both labels
+are nondecreasing along future causal curves off the axis.

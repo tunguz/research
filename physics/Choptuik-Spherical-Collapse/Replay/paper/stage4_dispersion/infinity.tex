@@ -1,0 +1,106 @@
+\section{Radiation, Bondi time and the null boundary}\label{sec:infty}
+
+The radial decay already gives finite limits for the mass, for
+\(g\) and for \(r\psi\). We show that these are traces on a smooth
+null boundary. All differentiability at infinity below is local in
+the cut parameter, with no assertion at future timelike infinity.
+
+\begin{lemma}[A regular collar of infinity]\label{lem:scri}
+On a compact interval of \(t\) suppose the exterior \(r\ge R_*\)
+is smooth at finite radius and solves the Bondi equations with
+\(d\) bounded below by a positive constant. Suppose \(r\psi,r^2h,m\)
+and \(g,1/g\) are bounded and the trace of \(r^2h\) on one end
+cut is smooth in \(1/r\) through zero. Then all four fields
+\(r\psi,r^2h,m,g\) extend smoothly to \(1/r=0\) on that interval.
+The end cut can be either the first or the last cut.
+\end{lemma}
+
+\begin{proof}
+Put \(z=1/r,\ z_*=1/R_*,\ F=r\psi,\ H=r^2h,\ Y=(F,m,\log g)\).
+Direct substitution gives
+\begin{equation}\label{eq:scri}
+ \begin{gathered}
+ \begin{aligned}
+ F_z&=-H,& m_z&=-d(zH-F)^2,& (\log g)_z&=-2z(zH-F)^2,\\
+ d&=1-2mz,& b&=gd,& q&=z(zH-F),
+ \end{aligned}
+ \\
+ (\partial_t+bz^2\partial_z)H=(-2bz+2mgz^2)H-2mgzF .
+ \end{gathered}
+\end{equation}
+Write these equations as \(Y_z=A(z,Y,H)\) and
+\((\partial_t+c\partial_z)H=B(z,Y,H)\),
+\(c=bz^2\). All coefficient functions are smooth on a compact
+range of their arguments. A characteristic has \(dz/dt=c\), so
+\(|d(1/z)/dt|\) is bounded. Starting at a positive \(z\) one
+can follow it to the given cut or to the finite anchor \(z_*\)
+without meeting zero. The latter possibility in backward evolution
+uses only known smooth traces at finite radius.
+
+Induct on the number \(j\ge1\) of spatial derivatives. If \(H\)
+has uniform bounds through order \(j-1\), the radial equations
+give the bounds for \(Y,c\) through order \(j\), since \(c\)
+has no direct dependence on \(H\). Writing \(H_j=\partial_z^jH\)
+gives
+\[
+ (\partial_t+c\partial_z)H_j=(B_H-j\partial_z c)H_j+R_j .
+\]
+In the commutator the remaining terms use derivatives of \(c\)
+through \(j\) and of \(H\) through \(j-1\). The same bounds suffice
+for the remaining derivatives of \(B\). Thus \(R_j\) is uniformly
+bounded. The starting derivatives on the given cut and all traces
+at \(z_*\) are bounded. Integration along each characteristic
+in the required direction gives a bound independent of its
+distance from zero. This proves the induction.
+
+Given all spatial orders up to time order \(i\), the transport
+equation gives every spatial order of \(\partial_t^{i+1}H\).
+The radial system for \(\partial_t^{i+1}Y\) is then linear with
+bounded coefficients and known inhomogeneity. Integrate from
+\(z_*\) over length at most \(z_*\) and differentiate in \(z\)
+to obtain all spatial orders again. This proves bounds on every
+mixed derivative. One more spatial derivative gives uniform Cauchy
+limits at zero. The fundamental theorem of calculus in each variable
+identifies the limits as the derivatives of the extension.
+\end{proof}
+
+\paragraph{Identification of the cuts.}
+Apply the lemma from \(t=0\), where \(H\) vanishes on the collar,
+using \eqref{eq:tail} and the lapse bounds. Write
+\(g_\infty=g|_{z=0},\ \Phi=F|_{z=0}\).
+Then \(g/g_\infty=1+O(z^2)\) and
+\(b/g_\infty=1-2M_B z+O(z^2)\) by \eqref{eq:scri}.
+In the clock \(dU_B=g_\infty\,dU\) the physical mixed term is
+\(-2(1+O(z^2))\,dU_B\,dr\) and the time coefficient is
+\(-1+2M_B z+O(z^2)\). This identifies the mass normalization.
+The conformal metric is
+\[
+       z^2 ds^2=-z^2gb\,dU^2+2g\,dU\,dz+d\omega^2.
+\]
+It is smooth and nondegenerate at the null hypersurface \(z=0\).
+There the acceleration of \(\partial_U\) along a generator is
+\((\partial_U\log g_\infty)\partial_U\), so \(U_B\) is affine
+in this conformal gauge. Since \(g_\infty\ge1\) for \(t\ge0\),
+its future range is infinite. This is separate from the physical
+affine parameter on each outgoing radial ray, proportional to
+\(\int g\,dr\), also divergent. Taking that outgoing ray from
+any point, or any outgoing direction at the axis, gives a signal
+to \(\scri\).
+
+\paragraph{The final mass and radiated energy.}
+From \eqref{eq:fields}, \(F(t,r)=\int_0^r h\,dx\) and its
+time derivative give \(|\Phi|\le C/a,\ |\Phi_t|\le C/a^2\).
+In \eqref{eq:mass} we have
+\(rD\psi=F_t+b z^2 F_z+bz F\) and \(Dm=m_t+bz^2m_z\).
+Smooth traces therefore yield
+\[
+ \partial_t M_B=-\Phi_t^2/g_\infty,\qquad
+ \frac{d M_B}{dU_B}=-2\left(\frac{d\Phi}{dU_B}\right)^2,\qquad
+ M_B(U_B)=2\int_{U_B}^{\infty}
+               \left(\frac{d\Phi}{du}\right)^2du .
+\]
+In the last equality the constant at the future end vanishes by
+the uniform mass estimate of Section~\ref{sec:decay}. Thus the
+entire Bondi mass on the original cone is radiated away. This
+uses neither an interchange of late-time and large-radius limits
+nor an assumption of vanishing final mass.

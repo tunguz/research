@@ -1,0 +1,96 @@
+\section{From one weak cone to global existence}\label{sec:barrier}
+
+We now use only the hypotheses of Theorem~\ref{thm:disperse}.
+Let \(M_0=\lim_{r\to\infty}m(0,r)\). It is finite since on the
+original tail \(h=0,\ r\psi=\mathrm{const}\) and \(m_r=dq^2\)
+is integrable. On every finite incoming truncation,
+\(0\le m\le M_0\) by the two signs in \eqref{eq:mass}. In using
+this observation after a restart at \(t_w\), the starting mass
+bound follows from the following finite-radius argument.
+
+Choose \(R_*>1+4M_0\) beyond the support of the original \(h\).
+Start an incoming ray at \(V>R_*\) at time zero. While its
+radius is at least \(R_*\) on the given slab through \(t_w\),
+its mass is at most \(M_0\), hence so is the mass inside it.
+Between \(R_*\) and the ray, \(d\ge1/2\) and
+\(\int q^2\,dr\le2M_0\). Thus there
+\[
+ b\le g\le \max_{0\le t\le t_w}g(t,R_*)\,e^{4M_0/R_*}.
+\]
+This constant is finite by compact smoothness. Hence sufficiently
+large \(V\) keeps the ray arbitrarily far out through \(t_w\).
+The forward ray exists there by ordinary continuation on
+\([R_*,V]\). This proves the mass bound on the given slab and
+shows that even there backward incoming feet have finite original
+labels. No uniform hypothesis at the remote end of intermediate
+cones is implicit in Theorem~\ref{thm:disperse}.
+
+\begin{lemma}[Strict comparison]\label{lem:barrier}
+Let \(m_0=\sup_r|Q(t_w,r)|\). Choose \(\kappa>8,\ \lambda>0\)
+with \((\lambda+\kappa)m_0^2<1\). For some \(\delta>0\), on
+every subsequent incoming truncation, writing \(\sigma=t-t_w\),
+\begin{equation}\label{eq:wavebound}
+ |w(t,r)|\le
+ \frac{1}{\sqrt{\lambda(\delta+\sigma+r)^2+\kappa r^2}},
+ \qquad |Q|,\ |q|\le B:=(\lambda+\kappa)^{-1/2}.
+\end{equation}
+In the family one can take \(\lambda=1/16,\ \kappa=129/16\).
+Then \(B^2=8/65\) exceeds \((7/20)^2\) by \(3/5200\).
+\end{lemma}
+
+\begin{proof}
+At a point of positive radius where \(m_*=|Q|>0\) dominates
+\(|Q|\) at all smaller radii, \eqref{eq:prefix} gives
+\(|q|\le m_*\) and \(k\le2m_*^2\). Suppose \(m_*^2\le1/8\).
+Then
+\[
+ 1+\frac r b D\log|Q|=2k+2(1+k)q^3/Q-3kq/Q\le8m_*^2 .
+\]
+For like signs drop the last term and bound by
+\(6m_*^2+4m_*^4\). For opposite signs put \(v=|q|/m_*\le1\).
+The upper bound is \(2m_*^2(2+3v-v^3)\le8m_*^2\), since
+\(2-3v+v^3=(1-v)^2(2+v)\).
+
+For \(\epsilon>0\) put
+\[
+ y=\frac{r+\epsilon}{\delta+\sigma+r+\epsilon},\qquad
+ V(y)=\frac{y}{\sqrt{\lambda+\kappa y^2}} .
+\]
+The barrier \(V\) increases strictly in radius. First set
+\(\epsilon=\sigma=0\). On \(0<r\le r_1\) the ratio \(V/r\)
+is at least \((\lambda(\delta+r_1)^2+\kappa r_1^2)^{-1/2}\).
+Choose \(r_1\) and then \(\delta\) small enough to dominate the
+bounded initial \(|w|\) there. Decrease \(\delta\) further so
+\(V(r_1/(\delta+r_1))>m_0\), possible since \(V(1)=B>m_0\).
+This covers all \(r\ge r_1\). Increasing \(\epsilon\) preserves
+strictness and separates the barrier from zero on the axis.
+
+At a first contact on a compact truncation, \(|Q|=V>0\) is a
+prefix maximum, \(r>0\), and the incoming derivative of
+\(\log(|Q|/V)\) must be nonnegative. The backward incoming segment
+is available also at the outer boundary. But
+\[
+ \frac r b D\log y=-\frac{r}{r+\epsilon}
+ +\frac{r(b-1)}{b(\delta+\sigma+r+\epsilon)}\ge-1,\qquad
+ \frac{d\log V}{d\log y}=1-\kappa V^2>0 .
+\]
+Thus \((r/b)D\log V\ge-1+\kappa V^2>-1+8m_*^2\).
+This excludes contact. Let \(\epsilon\downarrow0\) first at positive
+radius and then use continuity of \(w\) at zero.
+The \(q\) estimate follows by averaging.
+\end{proof}
+
+\paragraph{A uniform speed bound.}
+In particular \(k\le2B^2,\ d\ge(1+2B^2)^{-1}>4/5\) everywhere
+after \(t_w\). Thus on every such truncation,
+\[
+ \int q^2\,dr\le(1+2B^2)M_0,\qquad
+ \log g\le \tfrac14\|w\|_\infty^2+2(1+2B^2)M_0 .
+\]
+In the last estimate split at radius one and use
+\(|q|\le r\|w\|_\infty/2\) inside. All integrals stop at the
+available radius. These are absolute bounds independent of the
+outer label and elapsed time. In particular \(b\le g\) is bounded.
+The exhaustion principle in Section~\ref{sec:local} now supplies
+smooth complete cones for all time. Neither high radial derivatives
+nor any regularity assumption at infinity entered the comparison.

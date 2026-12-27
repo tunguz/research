@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\hypersetup{bookmarksdepth=2,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Stage 4. Dispersion and future completeness below threshold},
+ pdfsubject={Negative branch of the spherical scalar collapse proof}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}Spherical scalar collapse}
+\fancyhead[R]{\sffamily\small\color{sea}Stage 4 \quad / \quad Negative branch}
+\fancyfoot[L]{\sffamily\footnotesize\color{deep}17 December 2026 \quad $\cdot$ \quad Conditional on the stated inputs}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifact}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\scri}{\mathcal I^+}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\noindent{\sffamily\bfseries\color{sea} PROOF SUPPLEMENT \quad / \quad 17 DECEMBER 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries\color{deep}Dispersion and future completeness below threshold\par}
+\vspace{6pt}
+\noindent\emph{Companion to A spherical threshold for scalar collapse and the final Bondi mass}\par
+\medskip\hrule\medskip
+\noindent
+When can a finite calculation certify that a wave disperses forever?
+A small derivative on a central ball leaves open the possibility of
+a large incoming pulse farther out. We first control the exterior of
+the \emph{same} solution up to one outgoing cone. A strict comparison
+on that cone then gives global continuation. Two improvements of the
+time decay suffice to bound the total change of geodesic energy.
+This also gives a short way to identify the entire Cauchy future
+on this side of the threshold.
+
+\section{Result and hypotheses}\label{sec:statement}
+In units \(R_0=1\) write \(U=2t\) for central proper time, \(r\)
+for areal radius and \(d\omega^2\) for the unit sphere metric. Use
+\[
+ ds^2=-gb\,dU^2-2g\,dU\,dr+r^2d\omega^2,\qquad
+ \operatorname{Ric}=4\,d\psi\otimes d\psi,\quad \Box\psi=0 .
+\]
+Set \(h=(r\psi)_r,\ w=h_r,\ Q=rw,\ q=h-\psi,\ d=b/g=1-2m/r\).
+A complete cone here has a regular center and covers \(0\le r<\infty\).
+The normalization at the center is \(g=b=1\).
+
+\begin{theorem}[Dispersion from one cone]\label{thm:disperse}
+Suppose the solution is smooth on compact parts of the complete cones
+\(0\le t\le t_w<\infty\), with \(h(0,\cdot)\) smooth and compactly
+supported. Suppose
+\begin{equation}\label{eq:threshold}
+             \sup_{r\ge0}|Q(t_w,r)|<1/\sqrt{8}.
+\end{equation}
+Then the regular cones continue for every \(t\ge t_w\). With
+\(a=1+t-t_w\) and constants depending on this solution,
+\[
+ \begin{aligned}
+ |w|&\le C(a+r)^{-3}, & |h|&\le C(a+r)^{-2},&
+ |\psi|&\le C/[a(a+r)],\\
+ 0\le M_B(t)&\le Ca^{-3},&
+ \|g-1\|_\infty&\le Ca^{-4},&
+ \|g_U\|_\infty+\|b_U\|_\infty&\le Ca^{-5}.
+ \end{aligned}
+\]
+Here \(M_B=\lim_{r\to\infty}m\) is the Bondi mass. Future null infinity
+is smooth on compact intervals of cuts and has infinite future Bondi
+time. Every event in the cone region can signal this end. Every
+future-inextendible causal geodesic there has infinite affine length,
+including radial
+null geodesics and geodesics passing through the center.
+\end{theorem}
+
+\noindent
+The original cone can be the weak cone itself. More generally,
+compact support is needed only on the original cone. A nonzero
+\(1/r\) tail of the scalar there is allowed. The strict threshold in
+\eqref{eq:threshold} is a sufficient condition. No optimality is claimed.
+
+\begin{corollary}[The negative window]\label{cor:window}
+For the manuscript's tapered family, fix
+\(-3.39\cdot10^{-90}\le p<0\). Subject to the initial and signed
+enclosures specified in Section~\ref{sec:weak}, the hypotheses of
+Theorem~\ref{thm:disperse} hold with \(\sup |Q(t_w,\cdot)|\le7/20\).
+With the spacelike construction and smooth Cauchy input specified in
+Section~\ref{sec:slice}, the maximal globally hyperbolic future of
+the slice is causally geodesically complete, every point can signal
+infinity and the final Bondi mass is zero.
+\end{corollary}
+
+\paragraph{How to read the proof.}
+Section~\ref{sec:local} proves local continuation in the norm controlled
+by the barrier. Section~\ref{sec:weak} and Appendix~\ref{sec:checks}
+are the application to this particular family. The general theorem
+resumes in Section~\ref{sec:barrier} and ends in
+Section~\ref{sec:geodesics}. Section~\ref{sec:slice} treats the
+earlier region between the spacelike data and the original cone,
+and proves equality of futures without assuming that equality in H4.
+The proof fixes \(p\) before any limit in time or radius. Neither the
+weak time in scaled coordinates nor the decay constants need be
+uniform as \(p\uparrow0\).
+
+\paragraph{Scope of verification.}
+Our application proves the negative assertion of [1, Theorem~1.1(1)]
+under the stated inputs, using the signed transfer arguments of [2].
+The numerical inputs concern a finite interval for each member.
+We distinguish the algebra of the reported bounds from the validity
+of the underlying enclosures. No assumption about the outcome on
+the positive branch, the critical endpoint or the final mass enters
+the proof. The joint exterior sign calculation is shared with [3].
+The theorem after the weak cut needs no further numerical evolution.
+
+\input{local}
+\input{weak}
+\input{barrier}
+\input{decay}
+\input{infinity}
+\input{geodesics}
+\input{slice}
+\appendix
+\input{checks}
+\section*{References and version}
+\begin{enumerate}
+\renewcommand\labelenumi{[\theenumi]}
+\item \emph{A spherical threshold for scalar collapse and the final Bondi mass}.
+Illustrated review version, 17 December 2026,
+\artifact{paper/four_stage_review/}, commit \artifact{4018f4be1425}.
+See the initial family in \artifact{positive.tex}, the signed window,
+weak cone and spacelike construction in \artifact{global.tex} and
+the hypotheses in \artifact{paper.tex}.
+\item Stage 4 transfer supplement, \artifact{paper/stage4_transfer/}.
+See especially \artifact{regularity.tex} and \artifact{handoff.tex}.
+\item Stage 4 positive branch supplement, \emph{From a trapped sphere
+to the final Bondi mass}, \artifact{paper/stage4_mass/}. See the
+contact polynomial in \artifact{contact.tex} and the compactified
+equations in \artifact{infinity.tex}.
+\item H.~Ringstr\"om,
+\href{https://people.kth.se/~hansr/mghd.pdf}{\emph{Existence of a
+maximal globally hyperbolic development}}, KTH notes, equations
+(2)--(3), Theorems 2.3--2.4, Definition 2.5 and \S10.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,2376 @@
+% Collected by assemble.py from paper/global_cauchy/.
+\noindent
+The numerical proof starts on an outgoing light cone. The global
+theorem concerns smooth data on a complete spacelike slice.
+Two inclusions relate these descriptions. We construct the region
+between the slice and the cone while preserving the prescribed
+future, then embed the resulting spacetime in the maximal Cauchy
+development.
+
+For the reverse inclusion we trace two radial null curves from
+each regular event in the maximal future to the spacelike slice. Their two initial points describe a compact
+past even beyond a trapped sphere. The resulting identification
+also applies to a solution whose center becomes singular in
+finite proper time.
+
+\section{Statement and inputs}\label{cauchy:sec:statement}
+
+Use signature $(-,+,+,+)$ and length unit $R_0$, the initial radius
+of the selected incoming null ray. The variables in the body of
+the proof use $R_0=1$. The physical scalar in \cite{cauchy:paper} is
+$\phi=\sqrt2\,\psi$. Thus
+\[
+ \operatorname{Ric}(g_4)=4\,d\psi\otimes d\psi,\qquad
+ \Box_{g_4}\psi=0,\qquad
+ d=1-\frac{2m}{r}=g_4^{-1}(dr,dr).
+\]
+Here $r$ is areal radius, $m$ is Hawking mass and $d$ denotes the
+displayed scalar wherever used as a coefficient. On an escaping
+outgoing cone the Bondi mass $M_B$ is the limit of $m$ at infinity.
+The final mass $M_f$ is the future limit of these cut masses.
+
+\begin{theorem}[Realization and equality of futures]\label{cauchy:thm:realization}
+For the family below, assume the smooth and analytic cone inputs,
+the indicated scalar bounds and the smooth Cauchy theorem.
+For $|p|\le4\cdot10^{-90}$ there are smooth, complete, one-ended,
+initially untrapped, asymptotically flat spacelike data on a
+common $\mathbb R^3$, with smooth parameter dependence and falloff
+as in Proposition~\ref{cauchy:prop:af-slice}. The outgoing cone from the
+center of this slice has precisely the prescribed data, including
+the additive scalar constant. In the maximal globally hyperbolic
+development the future of the slice consists exactly of
+\begin{enumerate}
+\item the region of earlier escaping cuts between the slice and
+the prescribed cone, and
+\item the union of all smooth regular compact characteristic pasts
+from that cone, with regular interiors taken as in
+Section~\ref{cauchy:sec:inclusion}.
+\end{enumerate}
+The two regions meet along the prescribed cone. Their infinities
+agree in a common conformal gauge near that cut. The earlier
+radiation satisfies $0\le (M_{\rm ADM}-M_B(0))/R_0<10^{-6}$.
+\end{theorem}
+
+\begin{corollary}[Application to the window]\label{cauchy:cor:outcomes}
+In addition assume the sign-specific transfer, comparison and
+exterior inputs in Section~\ref{cauchy:sec:branches}. For
+$-3.39\cdot10^{-90}\le p\le3.11\cdot10^{-90}$ the three
+characteristic conclusions hold in the maximal development.
+\begin{itemize}
+\item For $p<0$ the future is causally geodesically complete,
+every point can signal infinity and $M_f=0$.
+\item At $p=0$ the center has unbounded curvature in finite
+proper time. All regular outgoing cones from that center after
+the initial cut escape. Their total Bondi duration is finite.
+\item For $p>0$ a strictly trapped sphere lies in a nonempty
+black-hole region. Future null infinity is complete and
+$.02510\,p^\gamma<M_f/R_0<542130\,p^\gamma$ with
+$\gamma=T/\log\mu$, where $T$ is the physical half-period and
+$\mu$ the growing signed multiplier. Corollary~\ref{cauchy:cor:branch-sharper}
+gives the improved bounds with the replacement trapping inputs.
+\end{itemize}
+\end{corollary}
+
+Sections~\ref{cauchy:sec:regular}--\ref{cauchy:sec:reverse} prove
+Theorem~\ref{cauchy:thm:realization}. Corollary~\ref{cauchy:cor:scale-free}
+separates the realization argument from the numerical cone bounds.
+Section~\ref{cauchy:sec:branches} proves
+Corollary~\ref{cauchy:cor:outcomes}. In particular equality of the
+futures is a conclusion. It belongs outside the list of assumptions
+in H4 of \cite{cauchy:paper}.
+
+\subsection{The Cauchy theorem used here}
+
+For the smooth Einstein--scalar system we use the existence of
+a globally hyperbolic development, geometric uniqueness near
+the slice and the existence and uniqueness of a maximal one with
+the universal embedding property
+\cite[Definition 2.1, Theorems 2.3--2.4, Definition 2.5, Lemma 2.8
+and Corollary 10.2]{cauchy:Ringstrom}. In that notation take $n=3$,
+zero potential and $\Phi=2\psi$. The choice
+$K(X,Y)=g_4(N,\nabla_XY)$ with future unit normal $N$ gives
+$\bar k=-K$ in the initial constraints. In particular
+\[
+ \begin{aligned}
+ \operatorname{Scal}_\Sigma-|K|^2+(\operatorname{tr}K)^2
+ &=4\big((N\psi)^2+|\nabla_\Sigma\psi|^2\big),\\
+ -\operatorname{div}_\Sigma K+d_\Sigma\operatorname{tr}K
+ &=4(N\psi)\,d_\Sigma\psi .
+ \end{aligned}
+\]
+The slice will be constructed inside a solution, so these are
+the Gauss and Codazzi identities. The Cauchy theorem requires
+smooth data satisfying the constraints on the manifold. It
+imposes no common lifespan or compactness condition on this
+one-ended slice. An embedding preserves the marking of the
+slice, the scalar and the time orientation.
+
+We prove the symmetry and quotient facts used here directly.
+For comparison, \cite[Proposition 2.1]{cauchy:Kommemi} states a spherical
+quotient result in the charged system. Its uncharged real massless
+specialization with zero Maxwell field uses
+$\phi_{\rm K}=\psi/\sqrt{2\pi}$ in the $8\pi$ Einstein convention.
+No extension principle from that setting is assumed.
+
+\subsection{The family and the scalar bounds at infinity}
+
+Let $f$ be the rising reference wave and
+$Z$ the exact projection of the degree-192 trial wave to the
+zero-value, fixed-slope section in \cite{cauchy:paper,cauchy:graph}.
+Use the analytic reference and a regular radial chart on the
+core and up to $1+2c$, $c=10^{-50}$. In particular $f$ is analytic
+near zero. This follows from the analytic optical formula and
+the inverse function theorem there since the radius derivative
+of the chart is nonzero. The gauge functions are $f+rf'$ and the
+time derivative of the reference in its radius clock. They are
+analytic there as well. Thus the polynomial plus the two fixed
+gauge multiples defining $Z$ is analytic in a common disk.
+The family $f+pZ$ has a common convergent majorant on a smaller
+disk for bounded complex $p$.
+
+Set $e_0(x)=e^{-1/x}$ for $x>0$, zero otherwise,
+$\theta(x)=e_0(1-x)/(e_0(1-x)+e_0(x))$ and
+$\chi(r)=\theta((r-1-c)/c)$. On $\mathcal C$ put
+\[
+ \begin{aligned}
+ w_p(r)&=\chi(r)(f(r)+pZ(r))
+       +(1-\chi(r))f(1)r^{-7/2}\theta(\log r-4),\\
+ h_p(r)&=-\int_r^\infty w_p(u)\,du,\qquad
+ \psi_p(r)=\int_0^1 h_p(ur)\,du .
+ \end{aligned}
+\]
+Omit terms on which the cutoff vanishes. Thus $w_p=(h_p)_r$,
+$h_p=(r\psi_p)_r$, and for $r\ge e^5$ we have $h_p=0$ and
+$r\psi_p=C_p$. These data are smooth in $p,r$ and the scalar
+shift is fixed. The cone is untrapped by the positive exponential
+and average in \eqref{cauchy:eq:cg-cap}.
+
+We record the input bounds with enough precision to see which
+ones enter the end construction. Use the true-turn core and
+collar estimates of \cite{cauchy:edge}. For $q=h-\psi$, $Q=rw$ and
+$k=d^{-1}-1$ let $q_*,k_*$ denote the unperturbed edge values
+at $r=1$ and put $u=f(1)$. We use
+\[
+ \begin{gathered}
+ -.183093429<u<-.183093428,\qquad .659035442<f'(1)<.659035443,\\
+ .087619201<q_*<.087619202,\qquad
+ .430966162<k_*<.430966163,\\
+ |A_1f|\le3.84\ \ (0\le r\le1),\qquad
+ |f''|\le10^{34}\ \ (1\le r\le1+2c),\\
+ |pZ|\le\delta=4\cdot10^{-86},\qquad
+ |pZ'|\le\delta_1=4\cdot10^{-54}\quad(0\le r\le1+2c).
+ \end{gathered}
+\]
+Here $A_1f(r)=\int_0^1 x f(xr)\,dx$. The last two perturbation
+bounds precede tapering.
+
+\begin{lemma}\label{cauchy:lem:cone-bounds}
+For the entire construction interval,
+$|C_p|<.035$ and $.1505<M_B(0)<.1522$.
+For $x=\log r>0$ the initial data also satisfy
+\[
+ |Q(r)-e^{-5x/2}Q(1)|<.0077(1-e^{-5x/2}).
+\]
+\end{lemma}
+\begin{proof}
+On the joining interval let $P=r^{7/2}(f+pZ)$. Taylor bounds
+with $|7u/2+f'(1)|<.01821$ give $|rP'|<.019$ there.
+Indeed for $r_*=1+2c$ set
+$D=2c|f'(1)|+2c^2\,10^{34}+\delta$ and
+$D_1=2c\,10^{34}+\delta_1$. A bound for $|rP'|$ is
+$r_*^4(.01821+7D/2+2c|f'(1)|+r_*D_1)$.
+Thus $|P-u|\le B=.038c+\delta$.
+Relative to $P(1)=Q(1)$, the mixed coefficient
+$\chi P+(1-\chi)u$ costs at most $.019x$, since the second
+term enters only for $x\ge\log(1+c)$ and
+$\delta<.019c/(1+c)$. Extend the coefficient by $u$ beyond
+the join. The distant cutoff can add at most $.184$ for $x\ge4$.
+Dividing by $e^{5x/2}-1$ gives the claimed bound since
+$2(.019)/5+.184/(e^{10}-1)<.0077$.
+
+At $r=1$ we have $|q-q_*|\le\delta/2$, since $q=rA_1w$.
+The change in $\log g$ on the core is bounded by
+$e_g=(3.84+\delta/4)\delta$ by integrating the difference of
+the two squares in \eqref{cauchy:eq:cg-cap}. The same bound holds for
+the logarithm of the radial mean. Thus
+$(1+k_*)\exp(-2e_g)\le1+k(1)\le(1+k_*)\exp(2e_g)$,
+which bounds $m(0,1)=k(1)/(2(1+k(1)))$ from both sides.
+
+Set $b_1=2u/3$, $a_1=q_*+b_1$, $y=1/r$. Integration of
+$(rq)_r=Q$ gives
+\[
+ |rq-(a_1-b_1 y^{3/2})|\le
+ \varepsilon=\delta/2+2B/3+|b_1|\exp(-6)<.00031 .
+\]
+The two tail charges integrate $B r^{-5/2}$ from one and
+$|u| r^{-5/2}$ from $\exp(4)$, respectively.
+Since $rq=-C_p$ on the final tail,
+$|C_p|\le|a_1|+\varepsilon<.035$.
+The radial mass law $m_r=d q^2$ and $0<d\le1$ yield
+\[
+ .1505<m(0,1)\le M_B(0)
+ \le m(0,1)+
+ \big(\sqrt{a_1^2-4a_1b_1/5+b_1^2/4}+\varepsilon\big)^2<.1522 .
+\]
+Here the tail integral is bounded by the squared $L^2(0,1,dy)$
+norm of $rq$. The rounded inputs already suffice for these
+strict comparisons, as checked in Section~\ref{cauchy:sec:sources}.
+\end{proof}
+
+\section{Regular characteristic domains and the vertex}\label{cauchy:sec:regular}
+
+Use the normalization $\operatorname{Ric}(g_4)=4\,d\psi\otimes d\psi$,
+$\Box_{g_4}\psi=0$. Fix the vertex of the prescribed cone
+$\mathcal C$ as the zero of central proper time $U$. Write $t=U/2$
+for the outgoing label and use the radius $v$ on $\mathcal C$ as
+incoming label. In particular $r(0,v)=v$. The spherical metric has
+unit sphere factor $r^2d\omega^2$.
+
+\paragraph{The class of pasts.}
+A compact regular characteristic past is a closed triangle
+\begin{equation}\label{cauchy:eq:cg-triangle}
+ 0\le t\le T_1,\qquad v_\Gamma(t)\le v\le V,\qquad
+ v_\Gamma(0)=0,\quad v_\Gamma'>0,\quad v_\Gamma(T_1)<V .
+\end{equation}
+The lower boundary in $v$ is a regular axis. The functions are
+smooth up to every face, in the sense of continuous one-sided
+derivatives of every order. At $r>0$ we require $r_t<0$ and
+a nonsingular metric $-\Omega^2dt\,dv$ on the quotient, with both
+coordinates nondecreasing to the future. We impose the field
+equations there. Near the axis we require a smooth change to
+$(t,r)$ with $r_v>0$ and a smooth Bondi solution in central
+normalization as specified below. The radius is zero only on the
+axis. Away from it $r_v$ may vanish or become negative. The data
+include the additive constant of $\psi$. We require no bound on
+the geometry independent of the particular compact triangle.
+
+\subsection{Equivalence at the axis}
+
+Put $A_j f(r)=\int_0^1 x^j f(xr)\,dx$ with time suppressed. The
+Bondi form and equations in an axis neighborhood are
+\begin{equation}\label{cauchy:eq:cg-bondi}
+\begin{aligned}
+ g_4&=-gb\,dU^2-2g\,dU\,dr+r^2d\omega^2,\qquad
+ g(t,0)=b(t,0)=1,\\
+ h&=(r\psi)_r,\quad w=h_r,\quad n=\psi_r=A_1w,\quad
+ D=\partial_t-b\partial_r,\\
+ (\log g)_r&=2rn^2,\qquad (rb)_r=g,\qquad Dh=b_r(h-\psi).
+\end{aligned}
+\end{equation}
+Here $\partial_t$ holds radius fixed. In particular $\psi=A_0h$.
+
+\begin{lemma}[Two directions of axis regularity]\label{cauchy:lem:axis-equivalence}
+Near each interior axis event, smooth solutions of
+\eqref{cauchy:eq:cg-bondi} up to $r=0$ correspond locally to smooth
+spherical spacetimes with a regular timelike center and a smooth
+scalar. This applies to the quotient of a smooth Cauchy development
+with the usual rotation action. The outgoing label is intrinsic.
+The incoming labels from a smooth transverse section remain smooth
+with nonzero derivative up to the axis.
+\end{lemma}
+
+\begin{proof}
+First check the field equations for $r>0$. Write $l=\psi_U$,
+$\alpha=(\log g)_U$, $\beta=(b_r+2rbn^2)/2$. The radial Christoffel
+symbols in $(U,r)$ after the first radial constraint are
+\[
+ \Gamma^r_{rr}=2rn^2,\quad \Gamma^r_{Ur}=\beta,\quad
+ \Gamma^r_{UU}=(b_U-b\alpha)/2+b\beta,\quad
+ \Gamma^U_{UU}=\alpha-\beta,\quad
+ \Gamma^U_{Ur}=\Gamma^U_{rr}=0 .
+\]
+For a two-dimensional base metric $g_2$ the base part of the full
+Ricci tensor is $\operatorname{Ric}(g_2)-2\nabla^2r/r$, and the
+angular coefficient is $1-|\nabla r|^2-r\Box_{g_2}r$.
+These follow by inserting the additional mixed symbols
+$\Gamma^i_{AB}=-r\nabla^i r\,\omega_{AB}$ and
+$\Gamma^A_{iB}=r_i\delta^A_B/r$ for angular indices $A,B$.
+Thus the $rr$ and angular equations give the two radial constraints,
+and the wave equation gives
+$2(rl)_r=2bn+r(bn)_r$, equivalent to the last equation of
+\eqref{cauchy:eq:cg-bondi}. Conversely, writing
+$\mathcal E=\operatorname{Ric}-4\,d\psi\otimes d\psi$, one obtains
+\[
+ \mathcal E_{Ur}=\beta_r-\alpha_r+2\beta/r-4ln=0,\qquad
+ r\mathcal E_{UU}=b_U-b\alpha-4rl(l-bn).
+\]
+For the first equality to zero use $\alpha_r=4rn l_r$ and the
+wave equation. For the second identity use proportionality of
+the two-dimensional Ricci tensor to $g_2$ and $\mathcal E_{Ur}=0$.
+Differentiating the last formula gives
+$(r^2\mathcal E_{UU})_r=4rl[2(bn-l)+r(bn)_r-2rl_r]=0$.
+Bounded first derivatives at zero force the constant to vanish.
+
+To pass from the quotient to spacetime solve
+$U_r|_{\mathcal T}=-1/b$, $U(\mathcal T,0)=\mathcal T$.
+The solution is smooth with $U_{\mathcal T}>0$. Put
+$P=\tfrac12\log(g/b)$ and $D_0=\log(bU_{\mathcal T})$.
+The base metric becomes
+$e^{2P}(-e^{2D_0}d\mathcal T^2+dr^2)$. With radial derivatives
+now taken at fixed $\mathcal T$, the angular equation, the sum of
+the radial and $e^{-2D_0}$-weighted time equations, and the wave
+equation give respectively
+\[
+\begin{aligned}
+ r(D_0)_r&=e^{2P}-1,\\
+ 2rP_r+r(D_0)_r&=2r^2(\psi_r^2+e^{-2D_0}\psi_{\mathcal T}^2),\\
+ (r^2e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_{\mathcal T})_{\mathcal T}.
+\end{aligned}
+\]
+Here $P,D_0$ vanish on the axis. If the odd Taylor coefficients
+of all three functions below an odd order $j$ vanish identically
+in $\mathcal T$, the last equation at order $j$ gives
+$j(j+1)\psi_j=0$. A metric coefficient of order $j$ on the left
+would multiply the radial derivative of a constant. The right
+side only uses orders up to $j-2$. The same parity test on the
+first two equations gives $j(D_0)_j=2P_j$ and $(j+1)P_j=0$.
+Induction starting at $j=1$ gives smooth even extensions. Such
+functions are smooth in $r^2$ up to zero, since Taylor's integral
+formula shows that $r^{-1}\partial_r$ preserves smooth evenness.
+The same holds for $(e^{2P}-1)/r^2$. In Cartesian coordinates
+$X$ the spatial coefficients are therefore smooth,
+$\delta_{ij}+(e^{2P}-1)X_iX_j/r^2$. The equations extend by
+continuity.
+
+Conversely, the fixed axis of a smooth rotation action of the
+stated type is geodesic by uniqueness for geodesics with invariant
+initial tangent. Use proper time $\tau$ on the axis and the
+exponential map of its orthogonal spaces, trivialized by a
+parallel orthonormal frame. Rotation matrices are constant in this
+frame since isometries preserve parallel transport. Write
+$\rho=|X|$ in these coordinates. On $X=(\rho,0,0)$ the angular
+coefficient is $\rho^2 g_{22}(\tau,\rho,0,0)$, obtained by
+differentiating a unit-speed great circle. The two transverse
+coefficients are equal by isotropy, and $g_{22}$ on this line
+is smooth, even and equals one at zero. Hence
+$r=\rho e(\tau,\rho^2)$ with $e$ smooth positive, $e(\tau,0)=1$.
+The quotient in $(\tau,r)$ has smooth one-sided coefficients
+$-A\,d\tau^2+2B\,d\tau\,dr+C\,dr^2$, with $(A,B,C)=(1,0,1)$
+at zero. The scalar restricts smoothly to the line. Solve
+\[
+ \frac{d\tau}{dr}=\frac{B+\sqrt{B^2+AC}}{A},
+ \qquad \tau(U,0)=U .
+\]
+Smooth dependence and the scalar variational equation give
+$\tau_U>0$. This identifies $U$ with emission proper time.
+The transformed $rr$ coefficient is zero, the mixed coefficient
+is $-\tau_U\sqrt{B^2+AC}$ and the time coefficient is $-A\tau_U^2$.
+Thus $g,b$ are smooth positive and equal one at zero, and
+\eqref{cauchy:eq:cg-bondi} follows by the preceding field calculation.
+Finally an incoming ray satisfies $r_t|_v=-b$. Its label derivative
+solves $(r_v)_t=-b_r r_v$ and stays positive from any transverse
+ordered labeling in this chart. Between other regular transverse
+sections the characteristic flow and its inverse are smooth by
+the ordinary differential equation and transversality. In particular
+$v_\Gamma'=1/r_v$ at the axis.
+\end{proof}
+
+\subsection{Evolution on positive-radius rectangles}
+
+\begin{lemma}[Two directions of null evolution]\label{cauchy:lem:rectangles}
+On a finite label interval $v_0\le v\le V$ away from the axis,
+a regular incoming inner trace and compatible data on an outgoing
+cut give unique smooth local evolution on either side of the cut.
+The evolution continues on bounded time intervals if the profiles
+below remain bounded, $r,-r_t,\kappa$ have positive lower bounds,
+and the inner trace extends smoothly with the same margins.
+No sign condition on $r_v$ is needed.
+\end{lemma}
+
+\begin{proof}
+Write $a_-=r_t|_v$, $\kappa=-\Omega^2/(4a_-)$,
+$d=1-2m/r=-4r_t r_v/\Omega^2$,
+$\zeta=r\psi_t|_v$ and $\vartheta=r\psi_v$. Use
+\begin{equation}\label{cauchy:eq:cg-rect}
+\begin{aligned}
+ (\log(-a_-))_v&=2\kappa m/r^2,&\zeta_v&=-a_-\vartheta/r,\\
+ r_t&=a_-,& m_t&=d\zeta^2/a_-,\\
+ \kappa_t&=2\kappa\zeta^2/(ra_-),&\vartheta_t&=-\kappa d\zeta/r,\\
+ r_v&=\kappa d,&m_v&=\vartheta^2/\kappa .
+\end{aligned}
+\end{equation}
+Indeed the quotient connection has just the coefficients
+$\partial_i\log\Omega^2$ in $\Gamma^i_{ii}$, $i=t,v$.
+Its mixed Ricci component is $-(\log\Omega^2)_{tv}$.
+The angular equation gives $rr_{tv}=-\Omega^2/4-r_t r_v$.
+For $i=t,v$ the null constraints are
+$\partial_i(r_i/\Omega^2)=-2r\psi_i^2/\Omega^2$.
+Differentiation of $d$ gives the mass equations, and
+$r\psi_{tv}=-r_t\psi_v-r_v\psi_t$ gives the scalar equations.
+
+For evolution prescribe profiles $(r,m,\kappa,\vartheta)$ on
+the cut satisfying the last row, with the value of $\psi$ fixed at
+the inner end. On $v=v_0$ prescribe $a_-<0$ and $\zeta$, for
+instance from a known solution, with the other traces determined
+by the time equations from their corner values. The first row
+gives $a_-$ by exponentiation of an integral from $v_0$, then
+$\zeta$ by a second integral. The middle rows form a smooth
+time-dependent vector field on continuous profiles on the open
+set $r,\kappa>0$. On any bounded set with the stated margins its
+value and first differential are uniformly bounded by the integral
+formulas. The integral equation on a sufficiently short time
+interval in either direction contracts on a closed ball, since
+the bounds are multiplied by the interval length. In each $C^j$
+profile norm the same argument works locally. At order $j\ge1$
+the $v$ derivatives of the integrated quantities use only profile
+orders below $j$, so the time equation at the highest order is
+linear with bounded coefficients and forcing once lower orders
+are bounded. Gr\"onwall and induction give the common continuation
+criterion. The equations then supply all mixed derivatives. The
+contraction also gives smooth dependence on smooth parameters in
+each norm by inversion of the linearized integral equation, using
+finitely many subintervals on a compact regular slab.
+
+For the two constraint errors $L_0=r_v-\kappa d$ and
+$E_0=m_v-\vartheta^2/\kappa$, differentiating the evolution and
+using $d_t=2ma_-/r^2-2d\zeta^2/(ra_-)$ gives
+\[
+ (L_0)_t=0,\qquad
+ (E_0)_t=\frac{2\zeta^2}{ra_-}(mL_0/r-E_0).
+\]
+Thus both vanish. The form $(\zeta\,dt+\vartheta\,dv)/r$ is
+closed and recovers $\psi$. The two null constraints follow by
+differentiating $a_-/\Omega^2=-1/(4\kappa)$ and
+$r_v/\Omega^2=-d/(4a_-)$. The remaining mixed equation follows
+by differentiating the first equation in time and
+$(\log\kappa)_t$ in $v$ and adding,
+\[
+ (\log\Omega^2)_{tv}=-4a_-\kappa m/r^3-4\zeta\vartheta/r^2 .
+\]
+This proves equivalence even on a marginal sphere. When the
+inner trace comes from a smooth solution and the launch jets
+match, the profile jets on the seam coincide at order zero by
+the time equations and inductively at every order by the linear
+equations just proved. Their time derivatives then agree as well.
+\end{proof}
+
+\paragraph{A continuation criterion before the first marginal sphere.}
+If the inner ray is regular with nonnegative mass, the incoming
+interval has finite length and the time interval is finite, then
+a positive radius floor suffices up to a first zero of $r_v$ in
+forward evolution from an untrapped cut. Indeed $r$ decreases in
+time, $0\le m\le\sup m_{\rm initial}$ by the two mass signs, and
+$\kappa_t\le0$. The first row of \eqref{cauchy:eq:cg-rect} gives both
+bounds on $-a_-$ and a bound
+$\|\zeta\|_\infty\le C(1+\|\vartheta\|_\infty)$ on each cut.
+The equation for $\vartheta$ gives a uniform bound by Gr\"onwall
+and integration of $(\log\kappa)_t$ now gives the positive floor.
+Consequently the limiting cut is attained smoothly, even at the
+first zero.
+
+\subsection{Comparing whole pasts}
+
+\begin{proposition}[Uniqueness and enlargement]\label{cauchy:prop:triangles}
+Two compact regular pasts from the same data coincide on the
+smaller common truncation in time and outer label, including
+their axis functions there. For smooth data available slightly
+farther on $\mathcal C$, each such past can be enlarged through
+its outer and upper edges. In particular every regular top corner
+of positive radius lies in the interior of a larger past.
+\end{proposition}
+
+\begin{proof}
+On an axis cap use
+\begin{equation}\label{cauchy:eq:cg-cap}
+ \begin{aligned}
+ g&=\exp(2r^2 A_1(n^2)),\qquad b=A_0g,\qquad b_r=2r A_2(gn^2),\\
+ Dw&=(2w-3n)b_r+2rgn^3,\qquad n=A_1w .
+ \end{aligned}
+\end{equation}
+These identities follow by integration and differentiation of
+\eqref{cauchy:eq:cg-bondi}, using $rn_r=w-2n$. Conversely reconstruct
+$h$ by $h_r=w$ and $h_t(t,0)=w(t,0)$ with the prescribed initial
+value. The radial derivative of $h_t-bw-b_r rn$ is zero by
+\eqref{cauchy:eq:cg-cap}, and its axis value is zero. Thus $\psi=A_0h$
+solves \eqref{cauchy:eq:cg-bondi}.
+
+Suppose the two solutions agree through a cut. On a common small cap
+of that cut, compare at fixed $r$ in
+$0\le r\le R-C(t-t_0)$ with $C$ larger than both speeds $b$.
+Backward characteristics of the first solution stay inside the
+cap. All expressions in \eqref{cauchy:eq:cg-cap} other than transport
+are Lipschitz in the prefix sup norm of $w$ on a bounded set,
+since each average uses only smaller radii. The transport
+difference adds $(b_1-b_2)\partial_r w_2$, bounded by the
+same difference norm times a finite constant. Integration gives
+$e(t)\le C'\int_{t_0}^t e(u)\,du$ for the sup difference on the
+shrinking cap. Hence $e=0$. Recovery of $h$ fixes the scalar
+and solving $r_t|_v=-b$ fixes the incoming labels up to the
+axis. Choose a positive-radius incoming ray strictly inside the
+common cap at $t_0$. It stays there for a short time. From that
+ray out to the smaller outer label, apply Lemma~\ref{cauchy:lem:rectangles}
+using the identical trace and initial profiles. This continues
+equality through a whole short slab. Starting at $\mathcal C$ the
+initial profiles agree since $a_-=-b$, $\Omega^2=4g r_v$,
+$r_v=1$ and $d=b/g$ there. At the supremum of times of equality
+the lower boundaries agree by continuity and so do all fields.
+The smaller outer label still has positive radius there, since
+its own triangle includes the entire common time interval.
+The same short-slab argument proves uniqueness to the end.
+
+For enlargement choose a fixed inner label $v_0$ strictly between
+$v_\Gamma(T_1)$ and $V$. The rectangle from $v_0$ to $V$ is
+uniformly away from the axis by compactness. Pull back its profiles
+as functions by $v=v_0+(V'-v_0)y$ on $0\le y\le1$, retaining the
+original components in \eqref{cauchy:eq:cg-rect}. Each radial integral
+acquires just the length factor $V'-v_0$. Initial profiles depend
+smoothly on $V'$ near $V$, and the inner traces are unchanged.
+Continuous dependence along the compact slab therefore extends the
+solution through $V$ for all sufficiently close $V'>V$, with the
+same central part. Uniqueness identifies the common region.
+
+Finally start a small smooth axis cap at $T_1$. For precision the
+local construction used here is the one in \cite[Section 2]{cauchy:transfer}.
+On this cap relabel incoming rays by radius $q$ on the new cut,
+$0\le q\le R$. Set $A=Re^{-\tau}$,
+$q=R-A(1-y)$, $L=r_q$, $M=AL^2 w$, $dt/d\tau=AL(\tau,0)$.
+Writing $D_1=\partial_\tau+(y-1)\partial_y$, the equations are
+\[
+ D_1\log L=-L(\tau,0)A b_r,\qquad
+ D_1 M+M=L(\tau,0)L^2\{2(r/A)g(An)^3-3(Ab_r)(An)\}.
+\]
+The initial pair is $(0,Rw(T_1,Ry))$ for $(\log L,M)$.
+Indeed $D_1q=0$, $r=A y A_0L$, and with averages now in $y$,
+\[
+ An=\frac{A_1((A_0L)M/L)}{(A_0L)^2},\qquad
+ Ab_r=\frac{2y A_2((A_0L)^2 Lg(An)^2)}{(A_0L)^2}.
+\]
+The exponent of $g$ is $2y^2A_1((A_0L)L(An)^2)$.
+The right sides are smooth maps on bounded continuous profile
+balls and locally Lipschitz in every finite $C^j$ norm.
+The backward foot $1-(1-y)e^{-\Delta\tau}$ gives a contraction
+in each spatial norm for the free transport, including the factor
+$e^{-\Delta\tau}$ on $M$. Integrating the right sides contracts
+on a path ball for short time. Differentiated averages insert
+powers of their integration variable. The highest derivative in
+each product or composition is linear, so induction by Gr\"onwall
+extends all spatial orders on the same short interval. The equations
+give all time derivatives. The identities $r_q=L$ and
+$D_1\log L=-L(\tau,0)A b_r$ give $D_1r=-AL(\tau,0)b$ by
+differentiating in $q$ and checking $y=0$. Thus the resulting
+solution satisfies \eqref{cauchy:eq:cg-cap} and the physical clock
+is increasing. Undo the relabeling by the old smooth inverse near
+the axis. From a ray inside this cap apply Lemma~\ref{cauchy:lem:rectangles}
+to the outer portion of the new cut. At the cut all time jets agree
+by the equations in each chart. This extends through $T_1$ and
+finishes the proof.
+\end{proof}
+
+\subsection{The short collar on the earlier side}
+
+\begin{proposition}[Two-sided construction]\label{cauchy:prop:collar}
+The prescribed family admits a smooth collar on both sides of
+$\mathcal C$ through every finite label. Near the vertex the
+collar contains a spacetime neighborhood. The construction is
+smooth in $p$, with a common positive width on each fixed compact
+truncation for $|p|\le4\cdot10^{-90}$.
+\end{proposition}
+
+\begin{proof}
+Only here do we need analytic data at the vertex for an evolution
+to earlier times. On a neighborhood of zero the wave is $f+pZ$.
+The analytic echo in \cite{cauchy:paper} has an analytic radius chart
+with nonzero derivative at the axis. Its inverse, the profile
+$f$, its time derivative and $f+rf'$ are analytic there. The
+definition of $Z$ combines the last two gauge columns with a
+polynomial, with fixed coefficients. Thus $w(0,r)$ has a common
+coefficient majorant $C/(1-r/l)$, $C,l>0$, even for $p$ in a
+slightly larger complex disk. The scalar constant
+$h(0,0)=-\int_0^\infty w_p(r)\,dr$ is smooth, since the fixed
+cutoffs give a common compact support and affine dependence on $p$.
+
+Solve \eqref{cauchy:eq:cg-cap} formally for the time coefficients in
+increasing order. Each $A_j$ multiplies the coefficient of $r^k$
+by $1/(j+k+1)$. If $V$ dominates $w$ coefficientwise in absolute
+value, $V/2$ dominates $n$ and $\exp(r^2V^2)$ dominates $g,b$.
+The derivative $b_r$ is dominated using its integral expression
+by $2r V^2\exp(r^2V^2)$. Thus a positive-coefficient majorant is
+\[
+ V_t=\exp(r^2V^2)(V_r+12rV^3),\qquad V(0,r)=C/(1-r/l).
+\]
+Here $12=2(2+3)+2$ suffices even with $n$ charged by $V$ in
+the cubic factors. Convergence follows directly from the analytic
+characteristics $r'=-\exp(r^2V^2)$,
+$V'=12rV^3\exp(r^2V^2)$. The initial-foot derivative of the
+position is one at time zero, hence locally invertible. The
+majorant has nonnegative series coefficients by its recursion.
+Induction on time order therefore gives absolute convergence of
+the wave series on a common smaller bidisk, with all derivatives
+on smaller compact sets. Substitution proves the equation there,
+and reconstruction of $h$ fixes the scalar. Lemma~\ref{cauchy:lem:axis-equivalence}
+gives a smooth spacetime around the vertex. Incoming labels are
+obtained by solving $r_t|_v=-b$ through $r(0,v)=v$. The analytic
+continuation in signed radius permits this labeling also for the
+short earlier piece of axis, where $v_\Gamma(t)<0$.
+
+Choose a common small positive label strictly inside this
+neighborhood. From this inner ray out to any finite label solve
+\eqref{cauchy:eq:cg-rect} in both directions from the cone, with traces
+from the vertex solution. The initial fields are obtained from
+\eqref{cauchy:eq:cg-bondi} along the cone, in particular
+$\kappa=g/b$, $m=v(1-b/g)/2$, $\vartheta=v\psi_r$.
+The integral equations for $a_-,\zeta$ supply the transverse
+derivatives, so arbitrary transverse data are never imposed on
+the cone. The seam jets match by Lemma~\ref{cauchy:lem:rectangles}.
+The positive denominator margins and $r_v,d>0$ persist for short
+time on this finite rectangle, uniformly by compactness of the
+parameter interval. The future portion agrees with every regular
+past on the overlap by Proposition~\ref{cauchy:prop:triangles}. Different
+finite rectangles agree on their common short collars by the
+same uniqueness in either time direction.
+
+Take the truncation through $V_0+1$ with $V_0=1024$. On the
+earlier side put
+\[
+ s=r(t,V_0)-V_0,\qquad c_*=-s_t=b(t,V_0)>0,\qquad
+ a=r_s=b/c_*,\qquad \lambda=r_v .
+\]
+Here $b(t,V_0)$ denotes evaluation at the point labeled $V_0$.
+The Bondi chart covers the truncated collar after shortening it,
+since $r_v>0$. The radial metric becomes
+$\Omega_-^2 ds\,dv$ with $\Omega_-^2=4a\lambda/d$.
+These coordinates retain the trace $r(s,V_0)=V_0+s$.
+The analytic cap and the rectangle thus supply common smooth
+corner data for the construction at the end.
+\end{proof}
+
+\section{The added region and its spacelike end}\label{cauchy:sec:end}
+
+In this section $s$ increases towards the past, $v$ increases
+outwards, and $V=V_0=1024$. Write $F=r\psi$, $a=r_s$, $\lambda=r_v$,
+$d=1-2m/r$. Proposition~\ref{cauchy:prop:collar} gives $s=r(t,V)-V$ and
+$-s_t=b(t,V)>0$. In particular $r(s,V)=V+s$,
+$a=b(t,r)/b(t,V)$ there and $r(0,v)=v$. We extend the collar on
+the outside. We work in units $R_0=1$ throughout. All choices of
+cutoff and interval below are common to the parameter family.
+
+\subsection{Solving the two characteristic equations out to infinity}
+
+\begin{proposition}\label{cauchy:prop:quadrant}
+There is a smooth solution on $s\ge0,\ v\ge V$, smooth also in
+$p$, agreeing with the finite collar on an open overlap and with
+the prescribed future solution across $s=0$ wherever regular near
+that cone. In the metric
+\[
+ g_4=\Omega_-^2 ds\,dv+r^2d\omega^2,\qquad
+ \Omega_-^2=4a\lambda/d ,
+\]
+we have $2<\Omega_-^2<7$, $1\le a,\lambda\le 5/4$ and $d>.99$.
+\end{proposition}
+
+\begin{proof}
+Denote the original trace on $v=V$ by $f_b$. On a common short
+collar let $L_b$ bound $|f_b'|$. Choose $0<\ell<1$ in this
+collar with $\ell(1+L_b)^2<2^{-24}$. Take a smooth
+$0\le\chi\le1$ equal to one through $1/2$ and zero from $1$
+onwards. Extend the free trace to $s\ge0$ by
+\[
+ F_b(s)=C_p+\int_0^s\chi(u/\ell)f_b'(u)\,du .
+\]
+Thus $\|F_b\|_\infty<2$ and $\|F_b'\|_2<2^{-12}$. Here we used
+$F(0,v)=C_p$ for $v\ge V$ and $|C_p|<.035$. Set
+$Q_b=(F_b'-F_b/(V+s))^2$ and determine the trace mass by
+\[
+ m_b'+\frac{2Q_b}{V+s}m_b=Q_b,\qquad m_b(0)=m(0,V).
+\]
+The integrating factor gives $0\le m_b\le1+\int_0^\infty Q_b
+\le1+2+8/V=385/128$, using $m(0,V)\le M_B(0)<.1522$.
+The coefficients and forcing with all fixed orders of parameter
+derivatives are integrable, since beyond $\ell$ each such
+derivative of $Q_b$ is $O((V+s)^{-2})$. Differentiating the
+integrating factor and the integral solution gives smooth dependence
+in the uniform norm, including continuity of the derivatives by
+dominated convergence. The corner mass and trace are smooth in the
+parameter by the finite construction.
+
+Use the maximum norm of the four bounded continuous fields
+$(a,\lambda,F,m)$ on the entire quadrant. Take the closed ball of
+radius $1/4$ about $(1,1,F_b,m_b)$. From a trial point compute
+\begin{align*}
+ S&=s+v,\quad r=v+\int_0^s a(u,v)\,du,\quad
+ H=\frac{2a\lambda m}{r^2d},\\
+ Y&=\int_0^s(HF/r)(u,v)\,du,\qquad \vartheta=Y-\lambda F/r .
+\end{align*}
+Use the following simultaneous update, with the fields on the
+right all evaluated at the trial point,
+\begin{equation}\label{cauchy:eq:past-map}
+ \begin{aligned}
+ a^+&=1+\int_V^v H(s,x)\,dx,&
+ \lambda^+&=1+\int_0^s H(u,v)\,du,\\
+ F^+&=F_b+\int_V^v Y(s,x)\,dx,&
+ m^+&=m_b+\int_V^v (d\vartheta^2/\lambda)(s,x)\,dx .
+ \end{aligned}
+\end{equation}
+
+For a size and Lipschitz bound $[c,l]$ add componentwise, multiply
+by $[c',l']$ using $[cc',cl'+lc']$, and invert at a positive floor
+$f$ using $[1/f,l/f^2]$. These rules follow by taking differences
+of products and reciprocals. Put
+\[
+ u=[5/4,1],\quad i=[4/3,16/9],\quad j=[9/4,1],\quad
+ m_*=[417/128,1].
+\]
+The fields $a,\lambda,r/S$ admit $u$ and have floor $3/4$.
+Indeed the variation in $r/S$ costs at most $s/S$ times the
+variation in $a$. Thus their reciprocals admit $i$. For $d$ use
+$D_*=[1,0]+2m_*i/V$ and the floor $1-139/16384=16245/16384$.
+The following pairs apply pointwise,
+\[
+ \begin{array}{c|l}
+ S^2 H & H_*=2u^2m_*i^2 D_*^{-1}\\
+ v^2Y & Y_*=H_*ji/2\\
+ v\vartheta & W_*=Y_*/V+uji\\
+ v^2 d\vartheta^2/\lambda & A_*=D_*iW_*^2 .
+ \end{array}
+\]
+Indeed $\int_0^s(v+x)^{-3}dx\le1/(2v^2)$. In the two integrals
+of $H$ use $\int_V^\infty(s+x)^{-2}dx\le1/V$ and
+$\int_0^\infty(v+x)^{-2}dx\le1/V$. The remaining integrations
+cost $\int_V^\infty x^{-2}dx=1/V$.
+For clarity, $H_*=[177920/9747,15508480/185193]$,
+$Y_*=[88960/3249,96832000/555579]$ and $A_*\le[20,126]$,
+all by multiplication of the rational pairs above. Hence the
+displacement from the ball center and the Lipschitz constant
+are bounded componentwise by
+\[
+  V^{-1}\max(H_*,Y_*,A_*)=
+  [695/25992,189125/1111158]<[.027,.171] .
+\]
+The update contracts strictly into the ball. At its fixed point
+the bounds for the lapse follow already from the ball estimates
+for $a,\lambda,d$. The map is smooth on a uniform neighborhood of
+this point. Indeed $r/S$ is affine with bounded linear part,
+pointwise products and inversions are smooth in the supremum norm
+with the given floors, and all weighted integrations just used
+are bounded linear operators. The derivative of the identity
+minus the update is invertible by a geometric series. The
+implicit function theorem gives smooth parameter dependence in
+the supremum norm, since the resulting nearby solutions still lie
+inside their respective balls.
+
+\paragraph{Regularity and uniqueness on finite rectangles.}
+Write $X=(a,F,m)$ and $W=(r,\lambda,Y)$. The equations are
+\begin{equation}\label{cauchy:eq:past-rect}
+ X_v=(H,Y,d\vartheta^2/\lambda),\qquad
+ W_s=(a,H,HF/r)
+\end{equation}
+with traces $X(s,V)=(1,F_b,m_b)$ and $W(0,v)=(v,1,0)$.
+In particular $r_v=1+\int_0^s a_v\,du=\lambda$.
+On a compact rectangle where $r,\lambda,a,r-2m$ have positive
+minima, the right sides have a common finite Lipschitz bound $C$
+on the convex hull of the values of two regular solutions.
+In the norm weighted by $e^{-K(|s|+v-V)}$ integration from the
+two traces costs at most $1/K$. Thus $K>C$ gives uniqueness,
+including for a competitor outside the global ball.
+
+The continuous first derivatives $X_v,W_s$ are known.
+Differentiating the integral for $X$ in $s$ gives a linear
+integral equation for $X_s$ with continuous coefficients and
+known forcing involving $W_s$ and the trace. To justify the
+step, the difference quotients solve the same type of equation
+with coefficients averaged on segments between the two values.
+These converge uniformly on compact rectangles and the weighted
+inverse bound is at most $(1-C/K)^{-1}$. The difference quotients
+therefore converge, using one-sided differences at an edge.
+Interchanging the roles gives $W_v$. At order $j$ the equations
+directly give all derivatives with a $v$ on $X$ or an $s$ on $W$
+from order $j-1$. For the missing pure derivatives the same
+linear integral argument applies, the opposite unknown's pure
+derivative already being known. The argument also applies after
+any fixed number of parameter derivatives, inducting in their
+order, since the highest parameter variation enters linearly.
+This proves joint smoothness, including on the traces.
+
+\paragraph{The constraints and the metric.}
+Put $Z_b=F_s-aF/r$. With $\vartheta=F_v-\lambda F/r$ we obtain
+$(Z_b)_v=-a\vartheta/r$ and $\vartheta_s=-\lambda Z_b/r$.
+For $E=m_s-d Z_b^2/a$, differentiation gives
+\[
+ E_v=-2\vartheta^2E/(r\lambda).
+\]
+Indeed $d_s=-2m_s/r+2ma/r^2$ and $d_v=-2m_v/r+2m\lambda/r^2$.
+The terms in $m$ from differentiating $d$ cancel those from
+$\lambda_s=a_v=H$, and the two cross terms in $Z_b\vartheta$
+cancel. The trace equation gives $E(s,V)=0$, so both mass
+constraints hold. Now $m\ge m_b\ge0$, whence $H\ge0$ and
+$a,\lambda\ge1$.
+
+For a direct check let $D=\log(2a\lambda/d)$, the logarithm of
+the radial off-diagonal entry. The two constraints yield
+\[
+ D_s=a_s/a+2Z_b^2/(ra),\qquad
+ D_v=\lambda_v/\lambda+2\vartheta^2/(r\lambda),\qquad
+ D_{sv}=-2H/r-4Z_b\vartheta/r^2 .
+\]
+For the third formula use
+$(\log a)_{vs}=2\lambda Z_b^2/(ar^2d)-2H/r$ and
+$(2Z_b^2/(ra))_v=-4Z_b\vartheta/r^2-2\lambda Z_b^2/(ar^2d)$.
+The radial Christoffel symbols are
+$\Gamma^s_{ss}=D_s$ and $\Gamma^v_{vv}=D_v$. The sphere contributes
+$-2\nabla^2 r/r$ to the radial Ricci tensor, whose quotient term
+is $-D_{sv}$ in the mixed entry and zero on the diagonal.
+Thus these entries are exactly $4\psi_i\psi_j$.
+The angular coefficient is $1-d-2rH/e^D=0$.
+Also $F_{sv}=HF/r$ is the scalar equation. This checks the full
+equations on the quadrant.
+
+\paragraph{Matching across both initial rays.}
+At $s=0$ we have $F=C_p$, $r=v$, $\lambda=1$ and $Y=0$.
+The equation $m_v=d C_p^2/v^2$ therefore gives the prescribed mass
+from the same corner value. On this cone
+$(\log a)_v=2m/(r^2d)=(\log b)_v$, so
+$a(0,v)=b(0,v)/b(0,V)$. This fixes the lapse in the given
+normalization. On $0\le s\le\ell/2$ the inner collar satisfies
+\eqref{cauchy:eq:past-rect} with identical traces in the common rectangle
+near $V$. Hence the solutions agree on this overlap. On each
+finite $v$-interval the trace at $V$ extends smoothly to negative
+$s$ by the collar. To see existence across $s=0$, hold $W$ close
+to its trace in the uniform norm and solve the first equation
+as an ordinary differential equation in $v$ with that $W$.
+On the compact interval, the positive margins at $s=0$ and
+continuous dependence keep the solution regular for small
+perturbations. The resulting $X$ is locally Lipschitz in $W$
+by the integral difference inequality. Hence the second equation
+is a locally Lipschitz ordinary differential equation in $s$ on
+continuous profiles in $v$. This gives a common short two-sided
+strip, smooth by the preceding argument. Uniqueness matches
+both sides wherever these equations describe the regular fields.
+\end{proof}
+
+\subsection{Choosing a slice and controlling all orders at the end}
+
+\begin{proposition}\label{cauchy:prop:af-slice}
+There is an increasing spacelike graph $s=B(v)$ joining the
+central cap to infinity. The induced data on $\mathbb R^3$ are
+smooth jointly in the parameter and position, complete, one-ended
+and untrapped. In areal coordinates on the end,
+\[
+ \begin{aligned}
+ g_\Sigma&=d^{-1}dr^2+r^2d\omega^2,\qquad
+ d^{-1}=1+2M_{\rm ADM}/r+O(r^{-2}),\\
+ \psi&=F_\infty/r+O(r^{-2}),\qquad
+ N\psi=O(r^{-3}),\qquad K=O(r^{-4}).
+ \end{aligned}
+\]
+Here $N$ is the future unit normal and $K$ has convention
+$K(X,Y)=g_4(N,\nabla_XY)$. The coefficients $M_{\rm ADM},F_\infty$
+are smooth in $p$. In the remainders every $j$ spatial derivatives
+gain $r^{-j}$, also after any fixed number of parameter derivatives
+at fixed spatial position. The tensor estimates use asymptotically
+Cartesian components.
+\end{proposition}
+
+\begin{proof}
+On the central cap of diagonal time zero,
+$dt/dr=-1/(2b)$ and $dv/dr=1/(2\lambda)$ by $r_t=-b$ at fixed $v$.
+Thus $ds/dr=b(t,V)/(2b)>0$ and the cap is a graph $s=B(v)$ with
+$B(0)=0$. Its slope is positive and uniformly bounded on a common
+short segment, by compactness in $p$. Near the vertex keep this
+cap exactly. Blend its derivative by a fixed smooth convex cutoff
+to the constant $\beta=\ell/(8V)$ before the end of the segment,
+then integrate the derivative. The transition can be placed so
+close to zero that the integral of the cap contribution is less
+than $\ell/8$. Hence $0<B(V)<\ell/4$ and the graph up to $V$
+lies in the collar. Use the overlap of Proposition~\ref{cauchy:prop:quadrant}
+and for $v\ge V$ solve
+\[
+ B'=(1-\gamma(v))\beta+\gamma(v)\frac{\lambda(B(v),v)}{a(B(v),v)}
+\]
+with a fixed smooth $0\le\gamma\le1$ equal to zero near $V$ and
+one from $V+1$ onwards. The ratio is between $3/5$ and $5/3$.
+This gives a global smooth increasing graph, depending smoothly
+on $p$ on compact sets. Its squared radial line element is
+$\Omega_-^2 B'\,dv^2$. The future radial directions $-\partial_s$
+and $\partial_v$ have opposite signs of the derivative of $r$.
+Also $dr/dv=aB'+\lambda>0$, equal to $2\lambda$ on the end.
+Thus $s\asymp v\asymp r$ there. Areal radius and angle identify
+all slices with the same $\mathbb R^3$, smoothly at zero by the
+unchanged central cap and the even metric coefficients there.
+
+In particular every round sphere on the slice has positive
+outgoing and negative incoming future expansion. Even a smooth
+closed two-surface in the slice cannot be future trapped. At a
+maximum of its radius, its tangent plane is that of the level
+sphere. Orient its spatial unit normal towards increasing $r$.
+Writing $H_S$ for the tangential divergence of this normal and
+$H_r$ for that of the level normal, we have at contact
+$\Delta_S r=|\nabla_\Sigma r|(H_r-H_S)\le0$. This follows by
+tracing the spatial Hessian on the common tangent plane.
+Thus $H_S\ge H_r$, while the normal-time contribution to the
+outgoing expansion is the same trace of $-K$. The surface has
+strictly positive expansion in this null direction at contact.
+
+\paragraph{Uniform estimates before restriction to the graph.}
+In every estimate below, allow any fixed number of differentiations
+in $p$ at fixed labels. The uniform implicit function estimate
+bounds these derivatives of $a,\lambda,F,m$ and therefore of
+$r/S$. In particular the bounds
+\[
+ H=O(S^{-2}),\quad HF/r=O(S^{-3}),\quad
+ a-1=O((V+s)^{-1}),\quad \lambda-1=O(v^{-1})
+\]
+hold by the floors and the two integrations in \eqref{cauchy:eq:past-map}.
+The following induction proves full decay without assuming a
+joint smooth extension through spatial infinity. Choose either
+\[
+ (x,y,A,y_0)=(s,v,V+s,V)\quad(s>\ell),
+ \qquad (x,y,A,y_0)=(v,s,v,0)\quad(s\ge0)
+\]
+and put $P_x=r_x$, $P_y=r_y$. In each case $S\ge A$ and
+$P_x=1$ on $y=y_0$, where $F$ is constant in $x$. For every
+integer $j\ge1$ we claim
+\begin{equation}\label{cauchy:eq:pure-end}
+ \partial_x^j(P_x,F,m)=O(A^{-1-j}),\qquad
+ \partial_x^j P_y=O(S^{-2}A^{1-j}).
+\end{equation}
+Assume the bounds through $j-1$, using only the uniform bounds
+when $j=1$. Since $\partial_x^i r=\partial_x^{i-1}P_x$,
+$\partial_x^i r=O(A^{1-i})$ for $1\le i\le j$. Consequently
+$\partial_x^i r^{-k}=O(S^{-k}A^{-i})$ for $k>0$ and
+$0\le i\le j$. This follows term by term in the product rule,
+since each positive-order derivative of $r$ is divided by $r$.
+By the same rule $d^{\pm1}$ has derivatives $O(A^{-i})$
+through order $j-1$. Thus
+\[
+ \partial_x^{j-1}H=O(S^{-2}A^{1-j}),\qquad
+ \partial_x^{j-1}(HF/r)=O(S^{-3}A^{1-j}).
+\]
+The first is $\partial_x^jP_y$. Integrating the second from $y_0$
+to $y$ gives $\partial_x^j F$ since $\int_{y_0}^y (x+y')^{-3}\,dy'
+\le1/(2A^2)$.
+Next $F_x-P_xF/r$ has derivatives $O(A^{-1-i})$ through
+$i=j-1$, using the just obtained order $j$ for $F$. Applying
+$\partial_x^{j-1}$ to
+$m_x=d(F_x-P_xF/r)^2/P_x$ gives the required mass estimate.
+This also bounds the missing order $j$ of $d^{\pm1}$. Finally
+\[
+ (\log P_x)_y=2P_y m/(r^2d)
+\]
+has $j$th $x$-derivative $O(S^{-2}A^{-j})$ on the right.
+Integrating gives $O(A^{-1-j})$ for $\partial_x^j\log P_x$
+and hence for $\partial_x^jP_x$. No order $j$ derivative of
+$P_x$ entered the right side. This proves \eqref{cauchy:eq:pure-end},
+including its parameter assertion because the product estimates
+apply to each parameter variation separately.
+
+In any sector $s\asymp v$ at large radius, for every total order
+$j\ge1$ we now have
+\begin{equation}\label{cauchy:eq:mixed-end}
+ \partial_{s,v}^{j}(a,\lambda,F,m)=O(v^{-1-j}).
+\end{equation}
+Indeed the pure derivatives are known. In an induction on total
+order, compute mixed derivatives of $a,\lambda$ by $a_v=\lambda_s=H$,
+then those of $F$ by $F_{sv}=HF/r$. The necessary derivatives of
+$r$ through order $j$ are $O(v^{1-i})$ at order $i$ from the lower
+orders of $a,\lambda$. Each derivative of $H$ or $HF/r$ used here
+therefore gains one inverse power. Finally use a mass constraint
+with $j-1$ derivatives. It requires $F$ through order $j$, now
+available, and $m$ only through order $j-1$. This proves the
+mixed assertion in the same order of operations for all fixed
+parameter derivatives.
+
+\paragraph{Transporting decay to a fixed spatial manifold.}
+Set $q=\lambda/a$. In the sector just considered, $q-1=O(v^{-1})$
+and its derivatives of positive spatial order $i$ are
+$O(v^{-1-i})$, with all parameter orders allowed. On the end
+$B'=q(B,v)$. For $k\ge1$, $B_k=\partial_p^k B$ satisfies
+\[
+ B_k'=q_s(B,v) B_k+G_k .
+\]
+The direct parameter term is $O(v^{-1})$. Every other term of
+$G_k$ contains $i\ge1$ lower parameter derivatives of $B$
+multiplied by an $s$-derivative of order $i$ of a parameter
+derivative of $q$. If the lower derivatives are $O(1+\log v)$,
+these terms cost $O(v^{-1-i}(1+\log v)^i)$. Thus $G_k=O(v^{-1})$
+also for the base case $k=1$. Since $q_s=O(v^{-2})$, the linear
+integrating factor is uniformly bounded above and below. Induction
+gives $B_k=O(1+\log v)$ at every order. Also $B=v+O(1+\log v)$.
+
+Write $\mathcal R(p,v)=r(B(v),v)$ with the parameter dependence
+of the fields understood. At fixed labels
+$r-v-s=\int_0^s(a-1)\,du=O(1+\log(V+s))$ with all parameter
+derivatives. For $k\ge1$ the only term in
+$\partial_p^k\mathcal R$ using a highest derivative of the
+graph is $a B_k$. The other terms having $i\ge1$ argument
+variations use $\partial_s^i r$ with possible parameter
+derivatives. For $i=1$ the coefficient is bounded, and for
+$i\ge2$ it is $O(v^{-i})$ by \eqref{cauchy:eq:mixed-end}. Therefore
+$\partial_p^k\mathcal R=O(1+\log v)$.
+
+For precision, a field with estimates
+$\partial_{s,v}^i G=O(v^{-b-i})$ for all $i\ge0$ and all fixed
+parameter orders restricts to $O(v^{-b})$ with those parameter
+orders along $B$. Each of $i$ argument variations costs at most
+a logarithm, absorbed by $v^{-i}$. The same estimates hold with
+$j$ additional total $v$-derivatives and exponent $b+j$.
+Indeed the differential along the graph acts by
+$\partial_v+q\partial_s$, which sends the stated class of fields
+to that with exponent increased by one, by the product rule.
+In particular $\partial_v\mathcal R=2\lambda(B,v)$ has bounded
+parameter derivatives with all subsequent $j$ derivatives
+$O(v^{-j})$.
+
+Invert $\mathcal R$ on the end to get $v=\mathcal V(p,r)$.
+Its parameter derivatives of positive order at fixed $r$ are
+$O(1+\log r)$. Differentiate the inverse identity successively.
+Divide by $2\lambda\ge2$, using the previous bound for the pure
+parameter term. A term involving $i\ge1$ lower derivatives of
+$\mathcal V$ costs $O(v^{1-i}(1+\log v)^i)$ by the estimates
+for $\partial_v^i\mathcal R$, sufficient for this induction.
+In computing spatial derivatives of a field restricted to the
+graph one may first apply the operator
+\[
+ T=\frac{1}{2a}\partial_s+\frac{1}{2\lambda}\partial_v
+\]
+repeatedly, since this is differentiation by areal radius.
+It increases the decay exponent by one each time. Then
+substitute $s=B(\mathcal V)$ and $v=\mathcal V$. The preceding
+bounds absorb every resulting parameter logarithm. In particular
+$TF,Tm$ on the slice are $O(r^{-2})$ with every fixed parameter
+order. Integrating to infinity gives smooth limits
+$F_\infty,m_\infty$ with $O(r^{-1})$ errors at all parameter
+orders by uniform integrability. Here $F_\infty$ is the spatial
+limit and need not be the constant $C_p$ on the given null cone.
+
+\paragraph{Induced tensors and the mass integral.}
+On the end $Tr=1$ and the future unit normal is
+\[
+ N=\frac{\sqrt d}{2}(-a^{-1}\partial_s+\lambda^{-1}\partial_v).
+\]
+Directly $g_4(T,T)=1/d$ and $Nr=0$, so $N\psi=(NF)/r=O(r^{-3})$.
+The angular eigenvalues of $K$ vanish since $Nr=0$. For the
+radial one, the $s$ component of $\nabla_T T$ equals
+$(D_s-a_s/a-H/\lambda)/(4a^2)$, and the $v$ component equals
+$(D_v-\lambda_v/\lambda-H/a)/(4\lambda^2)$, using the connection
+in Proposition~\ref{cauchy:prop:quadrant}. Hence
+\[
+ d\,g_4(N,\nabla_T T)
+ =\frac{\sqrt d}{2r}\left(\frac{Z_b^2}{a^2}
+                    -\frac{\vartheta^2}{\lambda^2}\right)
+ =-2r(N\psi)(T\psi)=O(r^{-4}).
+\]
+All estimates persist under the differentiations just proved.
+The constraints hold by restriction from the spacetime equations.
+The radial length to infinity diverges and the inner part is
+smooth with compact radial sublevels, giving completeness.
+In Cartesian coordinates $x_i$ put $n_i=x_i/r$ and
+$f_d=d^{-1}-1$. Then $(g_\Sigma)_{ij}=\delta_{ij}+f_d n_i n_j$
+and $K_{ij}$ is its radial eigenvalue times $d^{-1}n_i n_j$.
+Spatial derivatives of order $j$ of $n_i$ are $O(r^{-j})$,
+so radial estimates give the asserted Cartesian ones.
+The ADM integrand
+$n_i(\partial_j(g_\Sigma)_{ij}-\partial_i(g_\Sigma)_{jj})$
+equals $2f_d/r$ upon summing repeated indices. The surface
+integral with factor $1/(16\pi)$ is $rf_d/2=m/d$, tending to
+$m_\infty$. Expanding $(1-2m/r)^{-1}$ gives the claimed metric
+coefficient.
+\end{proof}
+
+\subsection{Escaping cuts, energy bookkeeping and geodesics}
+
+\begin{proposition}\label{cauchy:prop:past-cuts}
+The portion $0\le s\le B(v)$ adds earlier escaping cuts with
+a smooth null end across the prescribed cut and with
+\[
+ 0\le M_{\rm ADM}-M_B(0)<10^{-6}.
+\]
+A future causal geodesic in this portion either reaches the
+prescribed cone, extends at a regular finite endpoint or has
+infinite future affine length.
+\end{proposition}
+
+\begin{proof}
+For fixed $s\ge0$ the outgoing generator in the added region
+runs to $v=\infty$ since $B$ increases without bound.
+Its radial affine differential is a positive constant times
+$\Omega_-^2\,dv$ by the radial connection. The lower lapse bound
+gives infinite affine length. To make the end regular for all
+cuts in a bounded $s$-interval, set
+\[
+ z=1/v,\quad R_1=r-v,\quad P=1+zR_1,\quad
+ J_1=Y/z^2,\quad h_1=2a\lambda m/(P^2d),\quad d=1-2mz/P.
+\]
+Then
+\begin{align*}
+ (a,F,m)_z&=(-h_1,-J_1,-d(zJ_1-\lambda F/P)^2/\lambda),\\
+ (R_1,\lambda,J_1)_s&=(a,z^2h_1,zh_1F/P).
+\end{align*}
+The second triple has trace $(0,1,0)$ at $s=0$. The first has
+a smooth trace at $z=1/V$. All fields are bounded on this strip,
+since $|R_1|\le5s/4$ and $|J_1|<28$, with $P\ge3/4$ and
+the same positive floors on $d,\lambda$ as before. On rectangles
+$z\ge\varepsilon>0$ the weighted integral and differentiated
+estimates of \eqref{cauchy:eq:past-rect} apply with $1/V-z$ replacing
+$v-V$. Their constants are uniform in $\varepsilon$ by the
+bounded lengths, uniform floors and bounded derivatives of
+the right sides on the range. Thus each derivative has a
+continuous limit at zero by the bound for the next derivative.
+The same ordinary differential equation argument as at the end
+of Proposition~\ref{cauchy:prop:quadrant} solves on a short strip across
+$s=0$ using the trace at $V$ continued from the collar and now
+including $z=0$. At every finite label the solutions agree by
+uniqueness. This gives a common smooth conformal chart through
+the prescribed cut.
+
+The rescaled metric is $-\Omega_-^2 ds\,dz+P^2d\omega^2$.
+At $z=0$, $P=d=\lambda=1$, the last identity also following
+from the second equation and its trace. The retarded time with
+unit sphere and cross term $2\,dU_B\,dz$ at the boundary satisfies
+$dU_B=-2a(s,\infty)\,ds$. This increases towards the future and
+is affine there, since the tangential derivative of the
+normalized cross coefficient vanishes. As $a\ge1$, the added
+cuts extend to unbounded negative retarded time.
+
+Let $M(s)=m(s,\infty)$ and $\mathcal F(s)=F(s,\infty)$.
+Taking the limit in the $s$ constraint gives
+\[
+ M'(s)=\mathcal F'(s)^2/a(s,\infty).
+\]
+The bound $v^2|m_v|\le20$ gives
+$|M(s)-m(s,v)|\le20/v$ uniformly even for unbounded $s$.
+Since $B$ runs through every sufficiently large $s$,
+Proposition~\ref{cauchy:prop:af-slice} implies
+$\lim_{s\to\infty}M(s)=M_{\rm ADM}$.
+Also $M(0)=M_B(0)$. By the pair for $Y$ and
+$F_{sv}=HF/r$,
+\[
+ |\mathcal F'(s)-F_b'(s)|
+ \le \int_V^\infty |HF/r|(s,x)\,dx
+ \le \frac{28}{(V+s)^2}.
+\]
+Consequently
+\[
+ 0\le M_{\rm ADM}-M_B(0)
+ =\int_0^\infty \frac{\mathcal F'(s)^2}{a(s,\infty)}\,ds
+ \le \left(2^{-12}+\frac{28}{\sqrt3\,V^{3/2}}\right)^2
+ <10^{-6},
+\]
+where $433/250<\sqrt3$ suffices. This energy belongs to cuts
+strictly earlier than the prescribed one. It contributes no
+additive term to any later Bondi mass estimate.
+
+Finally let an affinely parametrized future causal geodesic
+stay in the added region. Along it $s$ is nonincreasing and
+$v$ is nondecreasing. For bounded $v$ both labels converge.
+At positive limiting radius the angular length is finite by
+$r|\dot\omega|\le\Omega_-\sqrt{-\dot s\dot v}$
+and the arithmetic-geometric mean inequality. At the center
+the angular spheres collapse to one point. Thus there is a
+regular endpoint in a local chart, including across the cone
+if necessary. Near it a local temporal coordinate $\tau$ bounds
+all coordinate velocities by $C\dot\tau$ by compactness of the
+causal directions normalized by $\dot\tau=1$. The geodesic
+equation gives $|d\log\dot\tau/d\tau|\le C'$. If the affine
+interval is finite, the velocities remain bounded and have
+limits by the equation. This gives continuation.
+
+For $v\to\infty$ one has $\dot v>0$ on the end. A zero would
+force zero angular velocity and the geodesic would be the
+incoming radial null ray of constant $v$ by uniqueness. The
+angular equation conserves $J_\omega=r^2|\dot\omega|$ and
+$\Gamma^v_{AB}=-2ra\,\omega_{AB}/\Omega_-^2$ for the unit
+sphere metric $\omega_{AB}$. Hence
+\[
+ \ddot v=-(\log\Omega_-^2)_v\dot v^2+
+               \frac{2aJ_\omega^2}{\Omega_-^2 r^3}.
+\]
+Smoothness in $z$ on bounded $s$-intervals gives
+$|(\log\Omega_-^2)_v|\le C/v^2$ since
+$\partial_v=-z^2\partial_z$. With $r\ge3v/4$ we obtain
+\[
+ \frac{d(\dot v^2)}{dv}\le C_1v^{-2}\dot v^2+C_2J_\omega^2 v^{-3}.
+\]
+Both coefficients are integrable at infinity, so the integrating
+factor bounds $\dot v$ from above. Unbounded $v$ therefore costs
+infinite affine time.
+\end{proof}
+
+\section{From the characteristic spacetime to a Cauchy development}
+\label{cauchy:sec:inclusion}
+
+We use the universal embedding property of the smooth Cauchy
+problem to put a candidate future into the maximal
+development. To get back from the maximal development we will
+construct coordinates on it. Maximality alone would not give the
+reverse inclusion.
+
+\subsection{The region to be embedded}
+
+Fix a member of the family. Let $O$ be the center of the slice
+$\Sigma$ from Proposition~\ref{cauchy:prop:af-slice}. This is the vertex
+of $\mathcal C$. Define the regular future $\mathcal N_0$ of the
+cone by taking \emph{all} smooth regular compact characteristic
+pasts of Section~\ref{cauchy:sec:regular} with the given cone data. In
+the quotient a closed past has the form
+\begin{equation}\label{cauchy:eq:triangle}
+ 0\le t\le T_1,\qquad v_\Gamma(t)\le v\le V_1,
+ \qquad v_\Gamma(T_1)<V_1 .
+\end{equation}
+Here $t=U/2$ is half the proper time on the axis and $v$ is the
+incoming label equal to areal radius on $\mathcal C$. Use interiors
+relative to the axis and the initial cone, keeping the corresponding
+full spheres off the axis. We include a side of a compact past in
+the union whenever slightly larger regular pasts contain it.
+
+By Proposition~\ref{cauchy:prop:triangles}, two such pasts agree on
+their common part, including the axis label and the scalar constant.
+Indeed each has a full interval of times from zero and a full strip
+of incoming labels from the axis at each of these times. Agreement
+up to any common time identifies the next axis arc by the local
+construction there. At each axis point
+$v_\Gamma'=-r_t/r_v>0$ with the derivatives evaluated on the axis.
+Thus the earlier part below either top corner and inside its
+incoming ray is itself present. Finite outer labels on the initial
+cone are covered by the collar and the same regular rectangle
+construction out to each finite label. No uniform existence time
+out to infinite label is needed.
+
+This gives an ordinary domain in the $(t,v)$ plane with boundary at
+the center and at $t=0$. The topology at a center is the topology of
+shrinking round spheres in the regular coordinates of
+Lemma~\ref{cauchy:lem:axis-equivalence}. Equivalently the spatial vector
+there is $(v-v_\Gamma(t))\omega$, $\omega\in S^2$, for topological
+purposes. The smooth charts use the regular Cartesian coordinates,
+since $t$ itself need not be smooth at the center in four dimensions.
+This description gives a Hausdorff, second countable union.
+In particular there are no duplicated points associated with
+different pasts. The definition uses no root choice for $r_v$
+and no declaration that a first marginal sphere ends the solution.
+
+Adjoin
+\[
+ \mathcal N_-=\{(s,v):0\le s\le B(v),\quad v\ge0\}
+\]
+with the spheres understood, identifying $s=0$ with $t=0$.
+Write $\mathcal N^+=\mathcal N_-\cup\mathcal N_0$.
+The collar and Proposition~\ref{cauchy:prop:quadrant} give matching in an
+open neighborhood of each finite point of the common cone. In the
+quotient one uses $-s$ as outgoing time on the earlier side and
+the strictly increasing change from $-s$ to $t$ on an overlap.
+Near $O$ the slice is the smooth diagonal cap. This gluing,
+equivalently gluing along closed boundary faces with matching
+charts, preserves the Hausdorff and countability properties.
+The only boundary as a spacetime is $\Sigma$. The added part has
+no second center, since $r>0$ there away from $O$.
+
+\begin{lemma}\label{cauchy:lem:pastcurve}
+Every past-inextendible causal curve from the interior of
+$\mathcal N^+$ reaches $\Sigma$ exactly once, where curves are
+continued up to the boundary.
+\end{lemma}
+\begin{proof}
+In $\mathcal N_0$ both null coordinates are nonincreasing to
+the past. Off the center this follows from the metric and the
+nonnegative angular term. Near the center the quotient coordinates
+are locally Lipschitz functions of a regular time and the modulus
+of a spatial vector. Along portions on the center both labels have
+the same time orientation. More explicitly, an absolutely continuous
+spatial vector has zero derivative almost everywhere on its zero
+set, so the signs extend almost everywhere across arbitrarily many
+visits to the axis. We use locally Lipschitz causal parametrizations.
+
+Start in the relative interior of a compact past, with slack at its
+outer and upper sides. The two coordinates cannot leave through
+either of those sides. Both have limits. At a limiting point of
+positive radius, on a final portion of the curve one has
+\[
+  r\,|d\omega|\le \Omega\sqrt{|dt|\,|dv|}
+            \le (\Omega/2)(|dt|+|dv|)
+\]
+in $-\Omega^2dt\,dv+r^2d\omega^2$. Thus the angle has finite
+total variation and a limit. At zero radius the regular chart gives
+a single limit regardless of angle. A limit in the interior allows
+continuation by a short timelike segment. Indeed a local temporal
+coordinate bounds all coordinate speeds when used as parameter on
+a smaller compact chart. This makes the curve locally Lipschitz
+up to the endpoint. Hence the curve must reach the original cone,
+possibly at $O$, or start on the earlier side. It may run along
+the cone towards $O$.
+
+In the added part $v$ is nonincreasing and $s$ nondecreasing
+towards the past. Once there, the curve stays on that side.
+If its initial label is $v_1$, the inequalities
+$0\le s\le B(v)\le B(v_1)$ and $0\le v\le v_1$ give a compact
+region of the constructed solution. The same limit argument,
+with $s$ in place of $t$, applies there. The function $B(v)-s$
+decreases strictly on nonconstant past segments because $B'>0$
+and no nonzero causal direction is purely angular. The only
+remaining endpoint is on its zero set. Finally no future causal
+curve from the slice can return to it. In the added part the
+same difference increases, and after entry into $\mathcal N_0$
+it is impossible to reach the slice except at its original
+vertex when starting there.
+\end{proof}
+
+\subsection{A two-sided development without a uniform time collar}
+
+\begin{proposition}\label{cauchy:prop:forward}
+There is a smooth isometric embedding of $\mathcal N^+$ into
+the future $\mathcal M^+=J^+_{\mathcal M}(\Sigma)$ in the maximal
+globally hyperbolic development $\mathcal M$ of the constructed data.
+It preserves the scalar, time orientation and the prescribed
+initial embedding.
+\end{proposition}
+\begin{proof}
+Take the closed past half of any smooth globally hyperbolic
+development given by the Cauchy theorem in
+Section~\ref{cauchy:sec:statement}. It has the same data on $\Sigma$.
+For clarity, a spacetime with a smooth spacelike Cauchy slice is
+split into its two sides by the flow lines of any complete smooth
+future timelike vector field. One can make such a field complete
+by bounding its norm in a complete auxiliary Riemannian metric.
+Its integral curves are inextendible, since at a putative endpoint
+a local time coordinate would have derivative bounded below by
+a positive constant. They cross the slice exactly once. The flow
+is therefore a diffeomorphism from $\mathbb R\times\Sigma$, by
+transversality and uniqueness. The sign of flow time distinguishes
+the two chronological sides by the Cauchy property. A future
+causal curve crosses the spacelike slice only in the positive
+direction.
+
+Glue this past half to $\mathcal N^+$ along $\Sigma$. We detail
+smoothness to avoid a requirement of a uniform collar on a
+noncompact slice. Around each slice point flow by future unit
+normal geodesics in signed proper time $\xi$ on the two sides.
+Use the same spatial coordinates on the surface. On an overlap
+of these charts the footpoint change is independent of $\xi$
+near each common point of the slice by uniqueness of those
+geodesics. In $g_4=-d\xi^2+h_{ij}dx^i dx^j$, put
+$L_{ij}=\frac12\partial_\xi h_{ij}$ and $\Phi=2\psi$. The common
+data give identical values of $h,L=-K,\Phi,\partial_\xi\Phi$ at
+zero. The tangential Ricci and wave equations read
+\[
+ \begin{aligned}
+ \partial_\xi L_{ij}
+  &=\partial_i\Phi\,\partial_j\Phi-\operatorname{Ric}(h)_{ij}
+    -(\operatorname{tr}_h L)L_{ij}+2L_{ik}L^k{}_j,\\
+ \partial_\xi^2\Phi
+  &=\Delta_h\Phi-(\operatorname{tr}_h L)\partial_\xi\Phi .
+ \end{aligned}
+\]
+For example $\Gamma^\xi_{ij}=L_{ij}$ and
+$\Gamma^i_{\xi j}=L^i{}_j$. These equations successively determine
+every normal jet from the previous jets and their tangential
+derivatives. The two smooth halves therefore have equal jets of
+every order. The glued metric and scalar are smooth and satisfy
+the equations also on the slice. The closed boundary identification
+is Hausdorff, as is also seen by separating distinct points of
+the slice in disjoint local collars. Such charts need only form a
+countable cover.
+
+A timelike curve inextendible in the glued spacetime crosses
+$\Sigma$ once. To the past from the future side this follows from
+Lemma~\ref{cauchy:lem:pastcurve}. To the future from the past side it follows
+from the original Cauchy property, since any earlier endpoint in
+that side would be extendible there. The normal orientation prevents
+a second crossing. Thus we have a globally hyperbolic development
+in the Cauchy theorem's sense. Every point of the new future lies
+on a causal segment from the slice by the same lemma. Apply the
+universal embedding property and restrict the embedding to this
+future.
+\end{proof}
+
+\section{Every point of the maximal future is accounted for}
+\label{cauchy:sec:reverse}
+
+The remaining issue concerns regular points that might be missing
+from the constructed region. On a fixed spatial line through the
+center we follow both null directions all the way back to the
+spacelike slice. Their two feet give a chart in which compact pasts
+can be read off directly. This argument works for positive, zero
+and negative outgoing expansion.
+
+\subsection{A radial plane through the axis}
+
+\begin{lemma}\label{cauchy:lem:radial-plane}
+The rotation group acts smoothly on $\mathcal M$ by time-oriented
+isometries preserving the scalar. There are equivariant coordinates
+on $\mathcal M$ as a smooth product $\mathbb R\times\mathbb R^3$
+with future timelike flow lines. The fixed set of all rotations
+is one timelike line. The fixed set of rotations about a given
+diameter is a smooth timelike plane containing this line.
+\end{lemma}
+\begin{proof}
+If $i$ is the marked initial embedding and $R$ a rotation, use
+the development marked by $i\circ R^{-1}$ as source and that
+marked by $i$ as target. The universal property supplies an
+isometric embedding $I_R$ with $I_R i=iR$. Any two such maps
+agree. They have equal first jets on the slice, including the
+future normal, and commute locally with the exponential map.
+The locus of agreement of first jets is closed and open in the
+connected spacetime. This also shows $I_{R^{-1}}I_R=\mathrm{id}$
+and proves the group law. Smoothness in $R$ follows first on
+a small normal neighborhood of a slice point from the formula
+\[
+ I_R\exp_z X=\exp_{I_R z}\big((dI_R)_zX\big)
+\]
+and smoothness of the value and differential on the slice.
+Along a path to a prescribed point use a finite chain of normal
+neighborhoods. At each step both sides are defined for rotations
+near the rotation under consideration by openness of the exponential
+domain. Differentiation in the spatial variable transports smooth
+dependence of the first jet to the next base point. This proves
+joint smoothness. The embedding of Proposition~\ref{cauchy:prop:forward}
+intertwines the rotations on $\mathcal N^+$ by the same first-jet
+argument, starting with the inward normal collar of the slice.
+
+Average a future timelike vector field over normalized Haar measure.
+The future timelike cone is convex and the average is timelike by
+compactness. A complete auxiliary Riemannian metric can also be
+averaged. For any path leaving every compact set the length for the
+averaged metric dominates the average of the lengths of its rotated
+images by the quadratic mean inequality and integration. Every
+such image has infinite length in the original metric. Hence the
+average is complete, since an incomplete Riemannian geodesic of
+finite length must leave every compact set. Here one may obtain
+an initial complete metric by adding $df^2$ to any auxiliary
+metric for a smooth proper exhaustion $f$, constructed by a
+locally finite partition of unity on a compact exhaustion.
+Rescale the averaged vector field by dividing it by one plus its
+squared auxiliary norm. It is complete by bounded speed. The flow
+argument of Proposition~\ref{cauchy:prop:forward} now gives the equivariant
+product. Use the standard action on the initial $\mathbb R^3$.
+
+The orbit types are read off on the initial slice. The fixed plane
+is the product of the flow parameter line and a signed diameter of
+the initial slice. It is timelike since it contains the timelike flow
+direction. It is totally geodesic by geodesic uniqueness for initial
+vectors fixed by the stabilizer. Off the axis, invariance under this
+stabilizer eliminates the mixed angular terms of the metric, and
+each spherical orbit has a round metric of positive radius. The
+plane with opposite signed points identified thus gives the
+quotient metric, including its regular one-sided limit on the axis.
+\end{proof}
+
+\subsection{Null coordinates from two points of the initial slice}
+
+Write $(\tau,y)$ for the product coordinates on the plane, with
+$\tau$ the flow parameter, $\tau=0$ on $\Sigma$, and $y$ signed
+initial radius. The reflection $y\mapsto-y$ is induced by a
+rotation. In particular $y$ is a label transported by a timelike
+flow. It need not be the areal radius at later times. In these
+coordinates write
+\[
+ g_{\rm plane}=-A\,d\tau^2+2B_1\,d\tau\,dy+C\,dy^2,\qquad
+ A>0,\qquad B_1^2+AC>0 .
+\]
+A null line has nonzero $dy$ and its two possible slopes are
+\begin{equation}\label{cauchy:eq:null-slopes}
+ h_\pm(\tau,y)=\frac{B_1\pm\sqrt{B_1^2+AC}}{A}.
+\end{equation}
+The right-going future direction has $dy>0$ and slope $h_+$.
+The left-going one has $dy<0$ and slope $h_-$. This follows by
+testing against $\partial_\tau$. It uses no sign assumption on $C$
+away from the slice.
+
+\begin{lemma}[Two feet on the slice]\label{cauchy:lem:two-feet}
+In the closed future part of this plane let $\alpha,\beta$ be
+the initial $y$ coordinates of the right-going and left-going
+null curves through the point. They are smooth coordinates onto
+a domain in $\alpha\le\beta$, including the initial diagonal.
+Reflection interchanges $(\alpha,\beta)$ with $(-\beta,-\alpha)$.
+If $(\alpha_0,\beta_0)$ belongs to the domain then so does
+\begin{equation}\label{cauchy:eq:order}
+ \{(\alpha,\beta):\alpha_0\le\alpha\le\beta\le\beta_0\}.
+\end{equation}
+The preimage of this closed triangle is compact. The positive
+half of the plane is given by $\alpha+\beta\ge0$.
+\end{lemma}
+\begin{proof}
+Each null curve follows a smooth line field on the whole plane,
+including through $y=0$. When followed to the past from $\tau>0$
+it meets $\Sigma$ transversely. We give a justification even for a
+definition of Cauchy using only inextendible timelike curves.
+If the maximal past arc misses $\Sigma$, it has no past endpoint
+in $\mathcal M$. In fact the plane is closed and any endpoint
+would permit continuation of the smooth nonvanishing line field.
+In the product coordinates $y$ is strictly monotone on this arc.
+It either escapes in $y$ or approaches a finite $y$ where the
+graph solving \eqref{cauchy:eq:null-slopes} leaves every compact set.
+Otherwise a convergent subsequence and uniform local ODE existence
+there extend the graph.
+
+Here is a direct timelike perturbation on the entire past arc.
+Parametrize it by $u\ge0$ increasing to the past with
+$dy/du=\epsilon\in\{-1,1\}$. Write $\tau'=H(\tau,y)$ with
+$H=-h_+$ if $\epsilon=-1$ and $H=h_-$ if $\epsilon=1$.
+At this fixed $y'$ any smaller time derivative is past timelike,
+since it adds a negative multiple of the future timelike flow
+vector to the past null tangent. Choose a positive smooth $K(u)$
+strictly larger than the supremum of $|H_\tau|$ within one unit
+of flow time of each point on the arc, at the same $y$. A locally
+finite cover of the parameter interval gives such a majorant.
+For $0<\delta(0)<1$ solve $\delta'=-K\delta$. Then
+\[
+ (\tau+\delta)'=H(\tau,y)-K\delta<H(\tau+\delta,y).
+\]
+This timelike arc lies entirely in $\tau>0$ and still leaves
+every compact set at its past end, as $y$ is unchanged and the
+displacement in $\tau$ is bounded. Continue it to the future by
+a timelike flow line, smoothing the single corner locally if
+necessary. It gives an inextendible timelike curve missing the
+slice, a contradiction.
+
+Null flow to the transverse initial line gives smooth submersions
+$\alpha,\beta$ by local ODE dependence on each finite arc.
+Their kernels are the distinct null directions. Thus the map is
+a local diffeomorphism. Two prescribed opposite curves meet at most
+once. On their common $y$-interval every zero of the difference
+of their $\tau$ graphs has strictly positive derivative
+$h_+-h_-$, which precludes a second zero. This proves injectivity,
+hence continuity and smoothness of the inverse on the image.
+At the initial slice $\alpha=\beta=y$. Along a right-going future
+ray $\beta$ strictly increases, and along a left-going future ray
+$\alpha$ strictly decreases. Indeed the signs hold at the initial
+line where $h_-<0<h_+$, and the transverse differentials never
+vanish. In particular $\alpha<\beta$ at positive times.
+
+From $(\alpha_0,\beta_0)$ take the left-going line backwards
+to its foot. This fills the segment $(\alpha,\beta_0)$,
+$\alpha_0\le\alpha\le\beta_0$. From every point of the segment
+take the right-going line backwards to its foot. This fills
+\eqref{cauchy:eq:order}. The inverse image is compact because it is the
+continuous image under the inverse map of a compact triangle.
+Reflection follows from the two line fields. The fixed axis is
+exactly $\alpha+\beta=0$ by injectivity. On the connected half
+$y>0$ the sign is positive by its initial value.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(348,166)(-8,-18)
+ \small
+ % Coordinates (100,0) plus a common multiple of the two foot combinations.
+ \color{sea!30}
+ \linethickness{.65pt}
+ \put(100,3){\line(1,1){76.5}}
+ \put(100,6){\line(1,1){75}}
+ \put(100,9){\line(1,1){73.5}}
+ \put(100,12){\line(1,1){72}}
+ \put(100,15){\line(1,1){70.5}}
+ \put(100,18){\line(1,1){69}}
+ \put(100,21){\line(1,1){67.5}}
+ \put(100,24){\line(1,1){66}}
+ \put(100,27){\line(1,1){64.5}}
+ \put(100,30){\line(1,1){63}}
+ \put(100,33){\line(1,1){61.5}}
+ \put(100,36){\line(1,1){60}}
+ \put(100,39){\line(1,1){58.5}}
+ \put(100,42){\line(1,1){57}}
+ \put(100,45){\line(1,1){55.5}}
+ \put(100,48){\line(1,1){54}}
+ \put(100,51){\line(1,1){52.5}}
+ \put(100,54){\line(1,1){51}}
+ \put(100,57){\line(1,1){49.5}}
+ \put(100,60){\line(1,1){48}}
+ \put(100,63){\line(1,1){46.5}}
+ \put(100,66){\line(1,1){45}}
+ \put(100,69){\line(1,1){43.5}}
+ \color{deep!55}
+ \linethickness{.8pt}
+ \put(28,0){\line(1,1){114}}
+ \put(142,114){\line(1,-1){114}}
+ \color{deep}
+ \put(0,0){\line(1,0){281}}\put(287,0){\makebox(0,0)[l]{$\Sigma$}}
+ \multiput(100,72)(0,6){10}{\line(0,1){3}}
+ \put(100,137){\makebox(0,0){axis}}
+ \linethickness{1.25pt}
+ \color{sea}
+ \put(100,0){\line(0,1){72}}
+ \put(100,0){\line(1,1){121}}
+ \put(228,121){\makebox(0,0)[l]{$\mathcal C$}}
+ \put(100,72){\line(1,1){42}}
+ \put(142,114){\line(1,-1){36}}
+ \color{warm}
+ \put(142,114){\vector(-1,-1){30}}
+ \put(142,114){\vector(1,-1){26}}
+ \color{deep}
+ \put(100,0){\circle*{4}}\put(100,72){\circle*{4}}
+ \put(142,114){\circle*{4}}\put(178,78){\circle*{4}}
+ \put(28,0){\circle*{4}}\put(256,0){\circle*{4}}
+ \put(28,-11){\makebox(0,0){$\alpha_0=-k$}}
+ \put(100,-11){\makebox(0,0){$O$}}
+ \put(256,-11){\makebox(0,0){$\beta_0=b_0$}}
+ \put(142,125){\makebox(0,0){$P$}}
+ \put(92,74){\makebox(0,0)[r]{$t(k)$}}
+ \put(188,76){\makebox(0,0)[l]{$v(b_0)$}}
+ \put(133,66){\makebox(0,0){\shortstack{regular\\past}}}
+ \put(187,28){\makebox(0,0){earlier cuts}}
+ \put(32,53){\makebox(0,0){\shortstack{reflected\\half}}}
+\end{picture}
+\caption{The two feet of $P$ on a signed diameter. The horizontal
+and vertical coordinates are $(\beta+\alpha)/2$ and
+$(\beta-\alpha)/2$. The triangle based at the two feet lies in
+the plane by Lemma~\ref{cauchy:lem:two-feet}. Its hatched portion is
+the entire past of $P$ above the initial cone in the physical
+half. The rays locate an emission event on the axis and a sphere
+on $\mathcal C$. These are label coordinates, so a turn in
+areal radius does not fold the picture.}
+\label{cauchy:fig:feet}
+\end{figure}
+
+
+\subsection{Recovery of the complete characteristic past}
+
+\begin{proposition}\label{cauchy:prop:reverse}
+The embedding of Proposition~\ref{cauchy:prop:forward} maps
+$\mathcal N^+$ onto $\mathcal M^+$. More precisely
+\[
+ \mathcal N_0=J^+_{\mathcal M}(O),\qquad
+ \mathcal N_-\setminus\mathcal C
+      =\mathcal M^+\setminus J^+_{\mathcal M}(O)
+\]
+after this identification.
+\end{proposition}
+
+\begin{proof}
+Work on $y\ge0$. Away from the axis, future outgoing null curves
+are right-going, since they start on that side from the axis or
+the outward spatial side of the slice and the two line fields
+never coincide. Each outgoing ray from a point of the slice with
+$y>0$ has a full representative in $\mathcal N_-$, given by
+$s=B(v_{\rm start})$ and $v\ge v_{\rm start}$. Its radius tends
+to infinity by Proposition~\ref{cauchy:prop:quadrant}. Similarly the
+ray from $O$ on $\mathcal C$ has $r=v\to\infty$. These curves
+cannot end at a point of the smooth maximal development, since
+areal radius is finite and continuous there. By uniqueness of
+integral curves they exhaust the respective future rays. Hence
+the points with $\alpha>0$ are exactly the added points before
+$\mathcal C$, and $\alpha=0$ is exactly $\mathcal C$.
+Here the areal radius used in the two spacetimes coincides by
+equivariance. The image of the added region is determined by
+the initial slice and these complete rays, without an assumption
+about uniqueness from cone data to their past.
+
+Consider now $\alpha<0$ and put $k=-\alpha$, $b_0=\beta$.
+Then $0<k\le b_0$. Lemma~\ref{cauchy:lem:two-feet} puts the whole
+compact set
+\begin{equation}\label{cauchy:eq:inside-wedge}
+ 0\le k'\le k,\qquad k'\le b'\le b_0
+ \qquad\big((\alpha',\beta')=(-k',b')\big)
+\end{equation}
+in the physical half of the plane. The axis is $b'=k'$ and the
+cone is $k'=0$. Define $t(k')$ to be half the proper time from
+$O$ to $(-k',k')$ along the axis. Define $v(b')$ to be the radius
+of $(0,b')$ on $\mathcal C$. Both are smooth with strictly
+positive derivatives, one-sided at the corner. For $t$ this
+follows from the timelike axis and the null coordinate chart.
+For $v$ the prescribed cone has radius itself as regular parameter
+and $d\beta$ is nonzero along its generators. The same conclusion
+at the vertex follows from regular radial coordinates, where
+a future outgoing null vector has nonzero outward component.
+Thus \eqref{cauchy:eq:inside-wedge} becomes exactly
+\eqref{cauchy:eq:triangle} with
+\[
+ T_1=t(k),\qquad V_1=v(b_0),\qquad
+ v_\Gamma(t(k'))=v(k').
+\]
+For an axis point the outer and upper labels initially coincide
+in the foot variables. In all cases first enlarge to
+$(k+\epsilon,b_0+2\epsilon)$ with $\epsilon>0$ small in the open
+plane chart, and apply the same construction. This puts the
+original point strictly below the top and inside the outer edge.
+
+In the coordinates $(t,v)$ on this enlarged past the metric is
+$-\Omega^2dt\,dv+r^2d\omega^2$ with $\Omega>0$ smooth up to
+the axis in the radial plane. The only zero of $r$ is the
+axis. Lemma~\ref{cauchy:lem:axis-equivalence} gives the central
+regularity needed in Section~\ref{cauchy:sec:regular}. The cone has
+$r_t=-b<0$ in its central normalization. On any incoming segment
+at positive radius the null constraint is
+\[
+ \partial_t(r_t/\Omega^2)=-2r(\psi_t)^2/\Omega^2\le0 .
+\]
+Thus $r_t$ stays strictly negative all the way to the regular
+axis, where the local normalization gives $r_t=-1$. On the
+compact past the positive metric factors and $-r_t$ have
+positive minima. No inequality for $r_v$ was used away from
+the axis. This is a genuine member of the class defining
+$\mathcal N_0$, with the same initial scalar including its shift.
+
+To check that the embedding covers the point itself, on the
+constructed past the emission time is preserved by the embedding
+along the center. The incoming intersection with the cone is
+preserved on every incoming ray, and so is its radius there.
+The two null labels therefore agree with those in the maximal
+development, by the monotone changes just proved. By injectivity
+in Lemma~\ref{cauchy:lem:two-feet} the two points in the quotient coincide,
+and the entire orbit is present by equivariance. This gives
+surjectivity.
+
+Finally every point of $\mathcal N_0$ is reached from $O$ along
+the center and an outgoing ray. In the added region $s$ cannot
+increase along a future causal curve, so that no such curve from
+$O$ reaches its interior. This proves the two set identities.
+\end{proof}
+
+Every past-inextendible causal curve from the
+cone future meets $\mathcal C$ by Lemma~\ref{cauchy:lem:pastcurve}.
+From $\mathcal N_-\setminus\mathcal C$ a past timelike curve
+reaches the slice away from $O$ or starts on that part of the
+slice, then continues into its open past. From that open past a
+past flow line already avoids $\mathcal C$. Thus the cone future is also the
+future domain of dependence of $\mathcal C$. We have identified
+the whole regular future in the maximal globally hyperbolic
+development. This argument does not decide extendibility across
+a singular boundary or a Cauchy horizon.
+
+\subsection{Removing the numerical bounds from the realization step}
+
+\begin{corollary}\label{cauchy:cor:scale-free}
+Consider any single smooth radial $h$ on $[0,\infty)$, compactly
+supported and analytic near zero. Prescribe $\psi=A_0h$ on a
+complete outgoing cone with the regular radial constraints.
+For every $\varepsilon>0$ there is a smooth complete one-ended
+asymptotically flat and initially untrapped slice realizing this
+cone, with the same equality of futures and
+\[
+ 0\le M_{\rm ADM}-M_B(0)<\varepsilon .
+\]
+The construction works uniformly for a family on a compact
+parameter interval with common support bound, smooth joint
+dependence and a common jointly analytic neighborhood at the
+vertex.
+\end{corollary}
+
+\begin{proof}
+Past the support, $r\psi=C$ is constant and $q=-C/r$.
+The radial exponential stays finite there, $0<d\le1$ and
+$0\le m_r=dq^2\le C^2/r^2$. Thus the mass is finite. These
+bounds on $C$ and the mass are uniform on a compact family by
+smoothness on its common finite support interval. Choose a
+length unit $L_0$ so large that the support ends below radius
+$1024$ in that unit, $|C|/L_0<.035$ and $M_B(0)/L_0<.1522$.
+The new profile is $h(L_0\,\cdot)$, the scalar is unchanged at
+corresponding points and radius, time and mass are divided by
+$L_0$. Direct substitution preserves \eqref{cauchy:eq:cg-bondi}. The
+only near-vertex input for Proposition~\ref{cauchy:prop:collar} is a
+common analytic majorant for the wave, now the derivative of
+this rescaled profile, with a smooth scalar constant.
+
+In these units choose any larger finite matching label $V\ge1024$.
+Proposition~\ref{cauchy:prop:collar} works through $V+1$, and every
+bound for the contraction in Proposition~\ref{cauchy:prop:quadrant}
+improves or stays the same as $V$ increases. Keep the original
+pairs as upper bounds. Fix $V$ first so
+$28/(\sqrt3\,V^{3/2})<\frac12\sqrt{\varepsilon/L_0}$.
+Then choose the trace cutoff so short that
+$\|F_b'\|_2<\min(2^{-12},\frac12\sqrt{\varepsilon/L_0})$.
+This is possible since the derivative on the original finite
+collar is bounded. The positive graph slope on the finite
+transition interval may shrink with this choice. All arguments
+of Sections~\ref{cauchy:sec:end}--\ref{cauchy:sec:reverse} still apply, and
+the flux inequality in Proposition~\ref{cauchy:prop:past-cuts}, with
+the actual norm in place of $2^{-12}$, gives the result on
+multiplying masses back by $L_0$.
+\end{proof}
+
+For the prescribed family $h_p$ is affine in $p$ and analytic
+near the vertex with common radius. Hence this existence argument
+alone needs no numerical edge bounds. Lemma~\ref{cauchy:lem:cone-bounds}
+keeps the original units and fixed matching label, and supplies
+the quantitative input used in the critical-clock estimate.
+
+\section{Realization of the three outcomes}\label{cauchy:sec:branches}
+
+We now verify that the portions of spacetime used in the comparisons
+belong to the union of regular compact pasts. We work with \(R_0=1\)
+until restoring the scale in the mass bounds. Use \(U=2t\),
+\(v=r|_{\mathcal C}\) and write
+\[
+ h=(r\psi)_r,\quad w=h_r,\quad Q=rw,\quad q=h-\psi,\qquad
+ d=1-2m/r,\quad k=d^{-1}-1
+\]
+where \(r\) is a regular outgoing coordinate. The ray with initial
+label \(1\) has radius \(R(t)\), with \(R'=-b(t,R)\) in this chart.
+Use \(s=-\log R\) in this section, distinct from the earlier-region
+coordinate. A subscript \(b\) means restriction to that ray.
+
+\subsection{A compact past through successive comparisons}
+
+For a nonzero parameter in the stated window take the entry theorem
+of \cite[Theorem 1.1]{cauchy:transfer} with its analytical and numerical
+hypotheses. In its notation, \(n\) is the first \(j\) with
+\(|\eta p|\mu^j\ge U_\pm\), where \(U_+=.0003322\) and
+\(U_-=.0003624\). Thus \(44\le n<\infty\). The transfer to
+\(s=nT\) and to the appropriate terminal face uses a finite number
+of steps for this member. Neither the number of steps nor the
+higher derivative bounds need be uniform as \(p\to0\).
+The cuts at \(jT\) are prescribed values of
+the radius clock on one ray. No nonlinear graph radius is used.
+
+\begin{lemma}[Successive cuts]\label{cauchy:lem:branch-cuts}
+The transferred cores, including the terminal face at either sign,
+are smooth compact pasts down to the original cone. The same is
+true of the exact echo core through each finite value of \(s\) at
+\(p=0\).
+\end{lemma}
+\begin{proof}
+For a regular restart of radius \(B>0\) at time \(t_c\), denote
+the new incoming label by \(\xi=r(t_c,v)/B\). On the old chart
+\[
+ \partial_v r(t,v)=\exp\left(-\int_0^t b_r(t',r(t',v))\,dt'\right)>0
+\]
+as long as the ray is present in the Bondi region. Hence
+\(v\mapsto\xi\) is a smooth diffeomorphism from
+\([v_\Gamma(t_c),1]\) onto \([0,1]\). On one transfer step of
+label duration \(\tau\), write \(\xi=1-e^{-\tau}(1-y)\).
+The reconstruction of \cite[\S2]{cauchy:transfer} gives, with its
+density \(L\), momentum \(M\), and \(E=\int_0^1 L\,dy\),
+\[
+ \begin{gathered}
+ r=B e^{-\tau}\int_0^y L(\tau,y')\,dy',\qquad
+ r_\xi=B L,\qquad t_\tau=B e^{-\tau}L(\tau,0),\\
+ R=B e^{-\tau}E,\qquad B e^{-\tau}h_r=M/L^2
+ \end{gathered}
+\]
+after restoring the scalar sign. The density is positive and
+at most one. At finite \(\tau\), a positive density floor and
+a bound for \(|M/L^2|\) bound \(|w|\), keep \(R>0\) and give
+a regular time change. Equivalently they bound both variables
+\((\log L,M)\) of the fixed-interval flow. These bounds on the
+actual solution follow on every existence prefix by the strict
+comparison and its restart inequalities. In particular the late
+bounds are \(L>1/61,\ |M/L^2|<979\) on the positive paths and
+\(L>1/20,\ |M/L^2|<83\) on the negative paths. The earlier steps
+use their own bounds in \cite[\S\S4--7]{cauchy:transfer}.
+The continuation argument there propagates every spatial order
+of the smooth launch. The evolution equations give mixed derivatives.
+The actual data, including their scalar constant, pass to the next
+step. The approximating polynomials are used only in estimates.
+
+In the original variables the region of this step up to \(t_e\)
+is exactly
+\[
+ t_c\le t\le t_e,\qquad
+ v_\Gamma(t)\le v\le1,\qquad
+ \xi(v_\Gamma(t))=1-e^{-\tau(t)}.
+\]
+It appends to the preceding triangle along its entire top face.
+Equality of time jets follows by the equations in the same physical
+coordinates, starting with the radial data and
+\(h_t(t,0)=w(t,0)\). At any intermediate outer label above the
+final axis label one restricts both regions to that outer label.
+This proves the assertion by induction.
+For the echo the section wave at \(p=0\) equals the RT wave on the
+core. Uniqueness gives its exact evolution there, with the additive
+constant fixed at launch. On every bounded \(s\)-interval the
+rescaling is smooth, \(R\) has a positive lower bound and
+\(dt/ds=R/b_b>0\). This gives the same triangles directly.
+\end{proof}
+
+\subsection{Exhaustion and a common smooth null boundary}
+
+Here is the exterior input used on the three branches. The initial
+taper gives the divided bound in \cite[\S3]{cauchy:mass}, with
+\(\xi=\log(r/R)\) and \(W=Q_b\),
+\[
+ \left|\frac{Q-e^{-5\xi/2}W}{1-e^{-5\xi/2}}\right|<.0077
+ \quad(t=0,\ \xi>0).
+\]
+We use \(0\le k_b\le .536,\ |q_b|\le .340\) and the simultaneous
+bounds of \cite[\S3]{cauchy:mass} on each incident closed interval of
+\(1000 k_b\). In increasing order the right endpoints are
+\(470,490,500,510,520,525,530,536\), starting at zero. The lower
+bounds on \(1000|q_b|\) are \(0,124,150,165,180,197,208,221\),
+and the upper bounds on \(1000|W|\) are
+\(202,178,169,162,155,144,137,128\), respectively.
+The comparison through \(s=(n-4)T\) uses the errors
+\((1.7\cdot10^{-7},8.5\cdot10^{-8},1.1\cdot10^{-6})\)
+in \((W,q_b,k_b)\) against the RT trace at equal \(s\), together
+with the padded face bounds of \cite[\S3]{cauchy:mass}.
+For \(p=0\) those errors are zero on every finite prefix and the
+RT bounds repeat with simultaneous scalar reversal. The same
+early face test gives \(.26958<k_b<.50332\) in both applications.
+For negative \(p\) we require the joint tests all the way to the
+weak cut, including the predecessors and signed launch, as specified
+in \cite[\S3]{cauchy:dispersion}. The first five rows suffice whenever
+\(k_b<.520\).
+
+On each of these intervals truncate the initial cone at a finite
+label \(V>1\). Until the first failure of smooth existence, the
+smaller core agrees with Lemma~\ref{cauchy:lem:branch-cuts} by uniqueness.
+The first-contact proof of \cite[\S3]{cauchy:mass}, including its
+one-sided divided limit at the edge, gives
+\(|q|,|Q|\le.35\) outside the ray. Fix the ending time \(t_e\) with
+\(R(t_e)>0\). Then \(|w|\le .35/R(t_e)\) outside and
+\[
+ b\le g\le C(1+r)^{.245},\qquad
+ r(t,V)\ge V-Ct_e(1+V)^{.245}.
+\]
+Indeed integrate \((\log g)_r=2q^2/r\) from the core, then
+\(r_t|_v=-b\) using \(r\le V\). The constant is independent
+of \(V\). On each fixed truncation the core controls \(b_r\)
+inside, and outside \(0\le b_r=(g-b)/r\le C_V/R(t_e)\).
+Thus the exponential formula for \(r_v\) keeps a positive
+lower bound to the proposed first loss of the chart. For large
+\(V\) the edge stays away from zero. The wave-norm continuation
+lemma of \cite[\S2]{cauchy:dispersion}, or the local cap and outer
+rectangle construction of Section~\ref{cauchy:sec:regular}, gives
+the entire triangle. Its top radius
+tends to infinity with \(V\). Nested uniqueness gives all
+intermediate cones, and every finite point lies inside a larger
+such past, with local continuation at the top. In particular no
+point of a complete cut is obtained only as a limit at an infinite
+incoming label.
+
+\begin{lemma}[Compact intervals of escaping cuts]\label{cauchy:lem:branch-infinity}
+Suppose the assembled triangles cover complete, untrapped Bondi
+cones for \(0\le t\le t_e\), with finite initial mass \(M_0\)
+and compactly supported initial \(h\). Then each cut reaches the
+same smooth conformal end. The physical outgoing affine length
+is infinite, \(dU_B=g_\infty\,dU\) is the affine Bondi clock
+in the unit-sphere conformal gauge and the Bondi mass is
+\(\lim_{r\to\infty}m(t,r)\).
+\end{lemma}
+\begin{proof}
+The two mass signs imply \(0\le m\le M_0\) on each triangle,
+since each point has a finite incoming past. Choose an anchor
+\(r_*>4M_0\) beyond the original support. On \(r\ge r_*\)
+we have \(d\ge1/2\), and \(m_r=dq^2\) gives
+\(\int_{r_*}^\infty q^2\,dr\le2M_0\). Thus
+\(1\le b\le g\le g(t,r_*)\exp(4M_0/r_*)\), uniformly bounded
+on this time interval. The finite anchor is smooth by the
+assembled patches and compactness.
+
+To obtain the zeroth order estimates at infinity put
+\(z=1/r,\ F=r\psi,\ H=r^2h\). The equations are
+\[
+ F_z=-H,\qquad
+ (\partial_t+bz^2\partial_z)H=(-2bz+2mgz^2)H-2mgzF .
+\]
+Truncate at an incoming ray from large radius \(V\). Its cut in
+the \(z\) coordinate tends uniformly to zero as \(V\to\infty\)
+by the bounded speed. The radial integral from \(1/r_*\) gives
+\(\|F(t)\|_\infty\le C+r_*^{-1}\|H(t)\|_\infty\) on this strip.
+Every backward characteristic of the second equation stays in
+the strip to time zero, where \(H=0\). Hence
+\(\|H(t)\|_\infty\le C'\int_0^t(1+\|H(u)\|_\infty)\,du\).
+Gr\"onwall bounds both fields independently of \(V\).
+This verifies all the hypotheses of the smooth collar lemma
+in \cite[\S6]{cauchy:dispersion}. In its derivative induction the
+radial equations gain one derivative on \(H\), and the remaining
+transport is linear at the highest order.
+
+The limiting metric after multiplication by \(z^2\) has mixed
+term \(2g_\infty\,dU\,dz\) and round angular part. The null
+acceleration of \(\partial_U\) there is
+\((\partial_U\log g_\infty)\partial_U\). Also
+\(g/g_\infty=1+O(z^2)\) by the radial equation and
+\(b/g_\infty=1-2m(t,\infty)z+O(z^2)\).
+These give the stated clock and mass. Along a physical outgoing
+ray the affine length is proportional to \(\int g\,dr\), which
+diverges. On the added side Proposition~\ref{cauchy:prop:past-cuts}
+uses \(z_-=1/v\) and \(P=r/v\). The change to \(z=z_-/P\)
+is smooth with derivative one at zero since \(P=1\) there.
+Rescale that conformal metric by \(P^{-2}\). Match the outgoing
+time on a neighborhood of \(\mathcal C\) by the smooth clock
+at the finite anchor of the earlier construction. These two
+changes put both metrics in the same \(U,z\) chart and gauge.
+All jets agree for \(z>0\), hence also at zero by their continuous
+extensions. In particular these are intervals of one end.
+\end{proof}
+
+\subsection{Below threshold}
+
+For \(-3.39\cdot10^{-90}\le p<0\) use the 112 closed paths
+of \cite[\S3]{cauchy:dispersion} with their stated enclosures.
+At their terminal time \(t_w\) the bounds needed here are
+\[
+ R_w=R(t_w)>.01055762e^{-nT},\qquad
+ \sup_{0\le r\le R_w}|Q(t_w,r)|<.1087528 .
+\]
+The independent sweeps in \cite{cauchy:negative} can also be used with
+their own early induction inputs. They give
+\[
+ R_w/e^{-nT}\ge.010593538386,\qquad
+ \sup_{\rm core}|Q(t_w,r)|\le.108687509388 .
+\]
+They supply \(k_b\le.518262422546\) and the simultaneous tests
+for the first five rows throughout.
+Use a single comparison with its own launch budget and phase
+cover. The exhaustion argument gives the complete weak cone with
+\(\sup|Q|\le.35<1/\sqrt8\).
+
+On this cut the map \(v\mapsto r(t_w,v)\) starts at zero, has
+positive derivative and tends to infinity by exhaustion. Restarting
+at any finite radius on it therefore uses a finite original
+label. The strict barrier and speed bound of \cite[\S4]{cauchy:dispersion}
+give \(|w|\le4/(\delta+t-t_w+r)\) for some \(\delta>0\)
+and bounded incoming speeds on all subsequent finite truncations.
+For any finite time and target radius, start a larger truncation
+on the weak cut so its outer ray stays strictly above the target
+to that time. The same wave-norm continuation lemma gives its
+full past to the weak cut.
+Append the older triangle truncated at the corresponding original
+label. Thus the solution is smooth at every finite point for all
+\(t\ge0\). It exhausts the cone region since at each fixed time the
+original labels extend to infinity and agree on overlaps.
+
+The hypotheses of \cite[Theorem 1.1]{cauchy:dispersion} now hold, including
+compact support of \(h\) on \(\mathcal C\). Its decay and geodesic
+estimates give \(M_B=O((1+t-t_w)^{-3})\) after the weak cut and
+future causal geodesic completeness in the cone region. A future
+causal geodesic in the added region either reaches this region or
+is complete by the earlier-region estimate. Any causal geodesic starting
+to the past of the slice crosses it if continued maximally to the
+future. We give the argument for a possible null geodesic as well.
+A regular endpoint permits continuation by the temporal-coordinate
+velocity estimate of Proposition~\ref{cauchy:prop:past-cuts}. If a ray
+without endpoint stayed in the open past of the slice, parametrize
+it by auxiliary arc length \(u\ge0\) for the complete invariant
+metric in Lemma~\ref{cauchy:lem:radial-plane}. Its length is infinite by
+completeness of this auxiliary metric. Let \(X\) be the bounded
+future timelike field of that lemma. Move each point backwards
+along its flow by time \(\delta(u)\), with
+\(\delta'=-K(u)\delta\), \(K\ge1\) smooth and
+\(0<\delta(0)<1\). The new tangent is the transported tangent
+\(W\) plus \(K\delta X\). On each compact parameter interval the
+smooth flow for displacements in \([-1,0]\) gives
+\(g_4(W,W)\le C\delta\) and \(g_4(W,X)\le-c<0\) for sufficiently
+small displacements. Equivalently one may choose a positive
+decreasing smooth minorant of the admissible displacement sizes,
+using a locally finite cover, and take \(K\) above the absolute
+logarithmic derivative of that minorant and above \(C/c+1\)
+on each interval. Starting below the minorant makes the displaced
+curve timelike everywhere. It stays to the past of the slice
+and cannot have a future endpoint since its auxiliary displacement
+tends to zero. Extending it to the past by a flow line contradicts
+the Cauchy property.
+Every event of the slice future signals infinity along an outgoing
+ray. Events farther in the past can first follow a timelike curve
+to the slice. This proves the negative assertion in the maximal
+development.
+
+\subsection{At threshold}
+
+Set \(p=0\). For any \(s_e<\infty\) the echo core has radius
+at least \(e^{-s_e}\) through that clock value. The exterior
+comparison and exhaustion therefore apply with constants allowed
+to depend on \(s_e\). Lemma~\ref{cauchy:lem:branch-infinity} gives a smooth
+end for each such interval. With
+\[
+ t(s)=\int_0^s \frac{e^{-u}}{b_b(u)}\,du,\qquad
+ t_*=\lim_{s\to\infty}t(s),\qquad U_*=2t_*,
+\]
+where \(b_b(u)\) is evaluated at radius clock \(u\), we have
+\(0<t_*<\infty\) and \(U_*-U\le2R\).
+The regular scalar has \(\psi_U=\psi_r\) at zero in the Bondi
+chart since the derivative at fixed diagonal time vanishes there.
+Consequently
+\[
+ \mathrm{Scal}\big|_{r=0}=-4\psi_r^2,\qquad
+ -R^2\mathrm{Scal}\big|_{r=0}=4(R\psi_r)^2 .
+\]
+The function \(R\psi_r\) at the axis is the rescaled central wave
+divided by two. Its sign reverses every \(T\), and its derivative
+in \(s\) at zero is nonzero by the rising turn. Thus at a fixed
+small positive phase repeated each half-period the absolute
+curvature diverges. More quantitatively, using the central window
+enclosure in \cite[\S6]{cauchy:paper}, the right side exceeds
+\(4(1.40438)^2>7.88\) throughout
+\([jT+.08,(j+1)T-.08]\) for each \(j\ge0\).
+Only the nonzero derivative is needed for unbounded curvature.
+
+For \(r\ge R\) we have \(|q|\le .35\). The radial equation
+\(rk_r=(1+k)(2q^2-k)\) thus gives \(0\le k\le .51\)
+from the edge bound. On \(r\ge1\) this implies
+\(\int_1^\infty q^2\,dr\le1.51M_0\), where
+\(M_0=M_B(0)<.1522\). Integrating \((\log g)_r=2q^2/r\)
+first to \(1\), then to infinity, gives
+\[
+ 1\le \frac{g_\infty}{b_b}
+ \le 1.51 e^{3.02 M_0} R^{-.245}.
+\]
+Since \(dU_B/dR=-2g_\infty/b_b\), this proves existence of the
+finite future clock limit and
+\[
+ 2R\le U_{B,*}-U_B\le 4 e^{3.02 M_0}R^{.755}<6.34 R^{.755}.
+\]
+For the last numerical inequality one can sum the exponential
+through degree six at \(x=3.02(.1522)\) and add
+\(x^7/[7!(1-x/8)]\).
+
+Every regular event beyond the added region has a past reaching
+the axis in the same development. A triangle with emission time
+at or beyond \(t_*\) would contain a smooth axial segment through
+\(t_*\), contradicting the curvature sequence. Equivalently the
+single Cauchy axis cannot have a later proper-time point without
+such an intermediate point. Thus the earlier cuts just constructed
+exhaust the future emitted cones in the maximal globally hyperbolic
+development. No smoothness at the limiting cut, visibility of its
+vertex or extension through it follows.
+
+\subsection{Above threshold}
+
+\paragraph{The finite trapped event.}
+For \(0<p\le3.11\cdot10^{-90}\) use the signed terminal bounds
+on all 288 positive paths and the closed-leaf inclusions of
+\cite[\S2]{cauchy:mass}. In particular the log density and momentum
+errors on the specified terminal interpolants are below \(.000277\)
+and \(.000262\), respectively. The restart at \(t_c\) on this face
+has physical radius \(B=R(t_c)>0\). The new incoming coordinate
+\(\xi=r(t_c,v)/B\) is fixed for the whole next calculation.
+Use \(\widetilde r=r/B\) and
+\[
+ z=.1-\widetilde r(t,.1),\qquad
+ dz/dt=b(t,B(.1-z))/B>0 ,
+\]
+where the second argument of \(\widetilde r\) is the incoming
+label \(\xi\), and that of \(b\) is physical radius.
+This clock is supplied by the regular central solution. Its
+incoming edge \(\xi=.1\) stays at radius at least \(.043 B\)
+through \(z=.057\) and the strict central inclusion bounds
+\(B|w|\). Compact continuation and the common data supply a smooth
+seam with an inner regular axis.
+
+In the annulus \(.1\le\xi\le1\), write its metric in restart units
+as \(-e^\ell dz\,d\xi+\widetilde r^2d\omega^2\). For the original
+994-leaf calculation the required inputs through the stopping time
+\(z_T\le13737/256000<.057\) include all the slope and seam
+inclusions, with
+\[
+ \begin{gathered}
+ S=\widetilde r^2>.002121,\quad
+ \mathcal H=-\widetilde r\widetilde r_z>.04633,\quad
+ |\ell|<7.187,\\
+ J=\widetilde r\widetilde r_\xi,\qquad J(z_T,1)<-10^{-6}.
+ \end{gathered}
+\]
+The radial integral equations and diagonal constraints of
+\cite[\S2]{cauchy:mass} give a regular solution up to this face.
+In particular all spatial orders propagate since the integrated
+variables at order \(j\) use derivatives of the evolving fields
+through order \(j-1\). At the seam the differentiated evolution
+gives identical ordinary differential equations for the two
+transverse jets at each order, with the same starting data, after
+the lower orders have been matched. Neither this argument nor
+the change from \(\xi\) to \(v\) divides by \(J\).
+Indeed \(v\mapsto\xi\) was defined on the earlier regular cut
+and \(\Omega^2=B^2 e^\ell (dz/dt)(d\xi/dv)>0\)
+in the original labels.
+
+Let \(v_a\) be the label carried to \(.1\) on the restart.
+For \(t_c\le t\le t(z_T)\) the central interval
+\([v_\Gamma(t),v_a]\) joins the annular interval \([v_a,1]\).
+Their union appended to the triangle through \(t_c\) gives
+exactly \(0\le t\le t(z_T),\ v_\Gamma(t)\le v\le1\).
+By Proposition~\ref{cauchy:prop:triangles} it extends locally past the
+finite outer and top faces. Since \(J(0,1)=1\) and
+\(J_z=-e^\ell/4<0\), the selected ray has a first zero of
+outgoing expansion at \(A\), then a strictly trapped sphere
+at the stopping face. Both are interior events of the development.
+In particular a possible failure of the Bondi coordinate beyond
+the center patch has no effect on the inclusion.
+
+\paragraph{All escaping cuts and the limiting mass.}
+The exterior comparison starts earlier, at the time \(t_i\)
+when \(R=R_i=e^{-iT}\), \(i=n-4\). The exhaustion above supplies
+that entire cone. Put \(D=3000R_i\) and use
+\(u=(t-t_i)/D,\ x=r/D,\ \bar v=r(t_i,v)/D\).
+On \(v\ge1\) the last map is a smooth increasing bijection onto
+\([1/3000,\infty)\). Hence a finite rectangle of the exterior
+argument in \cite[\S4]{cauchy:mass} has a finite original right label
+\(V\). The inner trace comes from the already constructed ray
+\(v=1\), including its transverse jets by the constraint evolution.
+More explicitly, the exterior determines its \(v\)-derivatives on
+the seam by the same differentiated equations and initial data
+as the regular inner collar, as in Lemma~\ref{cauchy:lem:rectangles}.
+Write \(t_A\) for the emission time of \(A\). For each available
+rectangle ending at \(t_i\le t_e\le t_A\), join the three pieces
+\[
+ \begin{array}{ll}
+ 0\le t\le t_i & v_\Gamma(t)\le v\le V,\\
+ t_i\le t\le t_e & v_\Gamma(t)\le v\le1,\\
+ t_i\le t\le t_e & 1\le v\le V.
+ \end{array}
+\]
+This is an entire smooth past. Let \(t_H\) denote the supremum of
+escaping times. An escaping cut cannot contain \(A\) by outgoing
+focusing, nor can one come later since its incoming past would
+force unbounded radii already at \(t_A\). The argument applies
+also to all finite rectangles ending at \(t_H\le t_A\).
+Indeed the continuation proof of \cite[\S4]{cauchy:mass} on the
+escaping side uses \(x\ge r_A/D>0\), bounded mass and the smooth
+inner trace, and is valid at a limiting zero of \(r_{\bar v}\).
+It requires no regular limit at infinite label.
+
+For clarity, an unbounded cut must have strictly positive outgoing
+expansion by outgoing null focusing. The same holds for earlier
+cuts by their larger radii at fixed label and inclusion of the
+incoming past. Thus Lemma~\ref{cauchy:lem:branch-infinity} applies to
+each compact interval before \(t_H\). The escape lemma in
+\cite[\S4]{cauchy:mass} bounds \(r(t_H,v)\le2M_f\) for all \(v\ge1\).
+For the interior labels the same bound follows from outgoing
+focusing and \(r_v(t_H,1)\ge0\) by continuity from escaping cuts.
+Every later regular point belongs to a triangle containing the
+same label at \(t_H\), and \(r_t|_v<0\). Hence later radii stay
+bounded by \(2M_f\). Future causal curves cannot decrease emission
+time. This excludes any further escaping portion of the end and
+places the strictly trapped sphere in its black-hole region.
+
+Now \cite[\S\S3--8]{cauchy:mass} applies with its exterior trial, face,
+transport and flux estimates. Its cylinder clock tends to infinity,
+the Bondi clock dominates it up to a constant factor, and the
+normalized transverse affine lengths diverge. Its uniform mass
+tail on the escaping interval for each fixed member identifies
+the late cylinder limit with the final Bondi mass. Earlier added
+cuts leave this limit unchanged. With the original correlated
+leaf bounds \(r_A>.00340118R_n\) and \(m_A=r_A/2\), these estimates
+give, restoring units,
+\[
+ .02510\,p^\gamma < m_A/R_0\le M_f/R_0 <542130\,p^\gamma ,
+ \qquad \gamma=T/\log\mu .
+\]
+The upper bound uses the first row of the full-precision table of
+\cite[\S8]{cauchy:mass}, with coefficient at most \(542129.567633867\).
+
+\begin{corollary}[Replacement trapping enclosures]\label{cauchy:cor:branch-sharper}
+Under the independent full-box and scale hypotheses of
+\cite[\S\S2--8]{cauchy:trapping} in place of the original trapping
+calculation, retaining the exterior estimates,
+\[
+ .030\,p^\gamma<M_f/R_0<527446\,p^\gamma .
+\]
+\end{corollary}
+\begin{proof}
+The 992-leaf cover of \cite{cauchy:trapping} gives the same strict interior
+conditions and the stronger paired estimates \(r_A>.004R_n\)
+and \(m_A>.030R_0p^\gamma\). The same assembly applies on its own
+stopping faces. For the upper estimate, in the last row of the
+mass table the fixed upward terms are
+\(y=.009134556062110\) for the energy and
+\(b_*=.001408916300719\) for its late contribution.
+That calculation adds \(b_*\) before rounding \(y\) upward, so
+\(y-b_*\) bounds the remaining terms. The late bound scales as
+the inverse square root of the radius lower bound. Thus use
+\(y'=y-b_*(1-.921955)\) since \(\sqrt{.0034/.004}<.921955\).
+The coefficient is bounded by
+\(533813.399(1-e^{-2y'})/(1-e^{-2y})<527445.473\)
+using the degree-three upper and degree-four lower Taylor bounds
+for the two differences as in \cite[\S9]{cauchy:trapping}.
+\end{proof}
+
+\section{Cauchy identification and its hypotheses}\label{cauchy:sec:sources}
+
+The characteristic evolution in this argument is maximal among
+regular compact pasts. The proofs in Sections~\ref{cauchy:sec:inclusion}
+and \ref{cauchy:sec:reverse} identify precisely this union with the
+corresponding part of the Cauchy future. The narrower regions
+reached by explicit estimates suffice for their respective
+outcomes. In particular we do not assume that the trapping solver
+describes the future interior of the black hole.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.14\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}
+ >{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Identifier & Topic & Proof or source\\
+\midrule
+CG-1 & Two directions at the center, regular pasts through $r_v=0$
+& Lemmas~\ref{cauchy:lem:axis-equivalence} and \ref{cauchy:lem:rectangles},
+Proposition~\ref{cauchy:prop:triangles}\\
+CG-2 & Every comparison has a smooth past down to the original cone
+& Section~\ref{cauchy:sec:branches}, including the terminal annulus
+and limiting exterior cut\\
+CG-3, 4 & Exact Cauchy input, falloff, role of symmetry
+& Section~\ref{cauchy:sec:statement}, Proposition~\ref{cauchy:prop:af-slice}
+and Lemma~\ref{cauchy:lem:radial-plane}\\
+CG-5, 6 & Infinite end, all derivatives, parameter dependence,
+geodesics & Propositions~\ref{cauchy:prop:quadrant},
+\ref{cauchy:prop:af-slice} and \ref{cauchy:prop:past-cuts}\\
+CG-7 & Earlier radiation and final mass
+& Proposition~\ref{cauchy:prop:past-cuts} and Section~\ref{cauchy:sec:branches}\\
+CG-8 & Sources and hypotheses
+& Theorem 1.1 of \cite{cauchy:paper} and related proofs\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Arithmetic and symbolic checks.}
+The program \artifact{paper/global_cauchy/check_bounds.py}
+uses rational arithmetic to check the data bounds, contraction,
+ADM flux allowance and critical-clock inequality. It reads
+the edge and axis evidence for selected enclosures. The separate
+\artifact{check_identities.py} tests the differential identities
+by exact symbolic differentiation. The proofs of existence,
+compactness, smooth dependence and causal statements are analytic.
+Neither program verifies a spacetime by sampling trajectories.
+
+\paragraph{Scope.}
+The estimates on the supplied echo, direction, linearization,
+nonlinear evolution, trapping and exterior comparisons retain
+their own hypotheses. They are not recomputed in this supplement.
+The Cauchy identification itself requires no quantitative graph
+radius, nonlinear solver, uniqueness of a possible singular
+extension or classification of the interior end state. The mass
+in the result is the limiting Bondi mass. Nothing here identifies
+it with an event-horizon area or decides visibility of a critical
+singularity.
+
+\begin{thebibliography}{12}\small\raggedright
+\bibitem{cauchy:paper}
+\emph{A spherical threshold for scalar collapse and the final Bondi mass},
+17 December 2026, commit \texttt{4018f4be}, Theorem 1.1 and
+Sections 4--6.
+\artifact{paper/four_stage_review/paper.tex}.
+The identifiers CG-1 to CG-8 refer to the analysis of 17 December in
+\artifact{review/four-stage-independent-2026-12-17/referees/cauchy-global/FINDINGS.md}
+and \artifact{DERIVATIONS.md}. See in particular the reverse axis argument.
+
+\bibitem{cauchy:Ringstrom}
+H.~Ringstr\"om,
+\href{https://people.kth.se/~hansr/mghd.pdf}
+{\emph{Existence of a maximal globally hyperbolic development}},
+KTH notes, pp.~5--7 and Corollary 10.2, p.~25.
+The local results quoted there are Theorems 14.2 and 14.3 of
+\href{https://doi.org/10.4171/053}{\emph{The Cauchy Problem in General
+Relativity}}, European Mathematical Society, 2009. For maximality we
+use the proof in the notes, which address the issue with the
+earlier proof in Chapter 16.
+
+\bibitem{cauchy:Kommemi}
+J.~Kommemi, The global structure of spherically symmetric charged
+scalar field spacetimes, \emph{Commun. Math. Phys.}
+\textbf{323} (2013), 35--106.
+\href{https://arxiv.org/pdf/1107.0949v2}{arXiv:1107.0949v2},
+equations (2)--(6) and Proposition 2.1.
+
+\bibitem{cauchy:graph}
+\emph{The graph of profiles retained by the echo},
+\artifact{paper/stage3_graph/stage3-graph.tex}, Sections 1--4.
+The analytic background is that of M.~Reiterer and E.~Trubowitz,
+\href{https://doi.org/10.1007/s00220-019-03413-8}{Choptuik's
+critical spacetime exists}, \emph{Commun. Math. Phys.}
+\textbf{368} (2019), 143--186, with the specific turn and
+error estimates of \cite{cauchy:paper}.
+
+\bibitem{cauchy:edge}
+True-turn and edge inputs, \artifact{review/escape-independent/boundary/edge.py}
+and \artifact{edge.json}, with the axis data in
+\artifact{review/retention-independent/axis.json}.
+
+\bibitem{cauchy:transfer}
+\emph{Continuum transfer and uniform nonlinear induction in Stage 4},
+\artifact{paper/stage4_transfer/stage4-transfer.tex}.
+
+\bibitem{cauchy:mass}
+\emph{From a trapped sphere to the final Bondi mass},
+\artifact{paper/stage4_mass/stage4-mass.tex}.
+
+\bibitem{cauchy:dispersion}
+\emph{Dispersion and future completeness below threshold},
+\artifact{paper/stage4_dispersion/stage4-dispersion.tex}.
+
+\bibitem{cauchy:negative}
+\emph{From the incoming estimates to the negative weak cut},
+\artifact{review/negative-independent/join.md} with its early
+comparison, interval sweeps and joint edge estimates.
+
+\bibitem{cauchy:trapping}
+\emph{Independent verification of the Stage 4 trapping enclosures},
+\artifact{paper/stage4_trapping/stage4-trapping.tex}, with the
+two records in \artifact{review/trapping-independent/}.
+\end{thebibliography}

@@ -1,0 +1,70 @@
+{
+  "assumes": [
+    "RT reference plus weighted and scalar 2^-277 correction and exact parity",
+    "optical linearization and variable identifications",
+    "Python and FLINT/Arb enclosure semantics"
+  ],
+  "bounds": {
+    "H_to_H": "153.539094463153085",
+    "J_floor": "0.353818101767945",
+    "L2_to_H": "125.364145667903645",
+    "NQ": "0.077621351149141",
+    "clock_floor": "0.247098189617238",
+    "signed_high": "0.010267161194276"
+  },
+  "comparison_limits": {
+    "H_to_H": "172.504639202",
+    "J_floor": "0.352452295",
+    "L2_to_H": "140.849448102",
+    "NQ": "0.085351774",
+    "clock_floor": "0.247096914",
+    "signed_high": "0.011927694"
+  },
+  "dilation_gap_floor": "0.051532188332583",
+  "hardy_bits": 640,
+  "phase_cells": 4096,
+  "precision": 160,
+  "profile_units": "millionths of high norm, 1024 equal phase sectors",
+  "q2_q4_ray_tail_units_1e-40": [
+    [
+      "708078257982",
+      "835164349105939",
+      "1035819669419443706",
+      "1516306069468707806937",
+      "3220238562912691376301778"
+    ],
+    [
+      "636841227411",
+      "764327504811528",
+      "973198423684809857",
+      "1578065899360701848225",
+      "5327745491994128493398805"
+    ]
+  ],
+  "radial_cells": 2048,
+  "rectangles": 8388608,
+  "reference_sha256": "db50272899ebff4a20bb916a3f488a72fff60fa28c0db2c221765fa150efdea9",
+  "retained_maxima": [
+    97,
+    180
+  ],
+  "sha256": {
+    "hardy.csv": "eadbdeac9e75537e28f519f99f7e0fc191b6dc8c30180c56f5aab9d48a860fce",
+    "phase.csv": "d138ebb680a6a7213692e792e3c2f27e3b7be87268dc1b1530e5a29fdb9cde25",
+    "profile.json": "329f22cf03e0c1c508de40f5df963df33c8311623a0f48f2825917f3a889f4de"
+  },
+  "status": "PASS_CONDITIONAL",
+  "versions": {
+    "flint": "3.6.0",
+    "python": "3.12.16",
+    "python_flint": "0.9.0"
+  },
+  "zero_based_extremal_phase": {
+    "H_to_H": 1152,
+    "J_floor": 1790,
+    "L2_to_H": 1152,
+    "NQ": 861,
+    "clock_floor": 1216,
+    "signed_high": 889
+  }
+}

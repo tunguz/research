@@ -1,0 +1,550 @@
+% Collected by assemble.py from paper/stage4_trapping/.
+\noindent
+A negative expansion at the last grid point establishes trapping
+only if the enclosures contain the solution at every preceding step.
+Starting from the terminal polynomial data, a second implementation
+constructs and checks each intervening enclosure. One calculation
+uses an adaptive cover of the positive branch. A second tests the
+bounds at 994 prescribed cuts.
+
+\section{Result and scope}
+\begin{theorem}
+Assume the regular signed arrival of the transfer supplement,
+the joint error bounds below for the specified terminal data,
+the scalar normalization \(\operatorname{Ric}=4\,d\psi\otimes d\psi\),
+and the scale data of Section~\ref{trapping:sec:scale}. On every positive
+member of the prescribed window \(0<p\le3.11\cdot10^{-90}\), the
+distinguished incoming ray contains a first marginal sphere \(A\)
+followed by a strictly future trapped sphere in a regular patch.
+In physical units,
+\[
+ \boxed{\quad r_A>.004R_n,\qquad m_A=r_A/2>.030\,R_0p^\gamma .\quad}
+\]
+\end{theorem}
+
+\noindent
+Here \(R_0\) is the initial radius of the ray, \(R_n=R_0e^{-nT}\)
+is its radius at entry to the positive comparison, and
+\(\gamma=T/\log\mu\). The regularity, matching and constraint
+arguments are those of Section~\ref{mass:sec:trap}. The calculation
+below supplies the numerical enclosures required there, under the
+signed transport hypotheses and the arithmetic assumptions of
+Section~\ref{trapping:sec:arithmetic}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Calculation & Phase leaves & Time steps & Accepted boxes\\
+\midrule
+Independent cover & 992 & 982,602 & 4,329,504,330\\
+Prescribed cuts & 994 & 1,572,706 & 9,664,278,370\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The first run determines its own subdivision and stopping times.
+Only the second uses the prescribed domains. Each box
+count includes a separate point enclosure at the outer endpoint of
+every time step. The records store minima, maxima and counts per
+leaf. Verification of the entire interior requires running the
+programs. Neither run uses the original crossing solver or its source code.
+
+\paragraph{Construction of the enclosures.}
+We transfer the phase interpolant to fixed areal radius and derive
+the boundary values at the regular center. The stepwise enclosure
+then gives the margins used in the mass conversion in
+Section~\ref{trapping:sec:scale}. All displayed decimal bounds are
+exact rationals.
+
+\clearpage
+\section{Inputs and outward arithmetic}\label{trapping:sec:arithmetic}
+
+\paragraph{Incoming estimates.}
+Each of the 47 closed phase groups has one or two interpolation
+patches. On each patch let \(L_p,M_p\) denote its terminal proposal.
+The true fields \(L,M\) are smooth, \(L>0\), and throughout the
+closed patch and \(0\le y\le1\) we use
+\[
+ |\log(L/L_p)|\le \delta=1/2000,\qquad
+ |M-M_p|\le\varepsilon=1/2500.
+\]
+The signed transport gives the tighter \(.000277,.000262\).
+The checker binds the reported bounds to all 288 positive bins.
+The proof that they hold between nodes belongs to the transfer
+supplement. No derivative of the error is charged here.
+
+\paragraph{Identification of the terminal data.}
+The raw clock proposals determine the last slab, phase split,
+endpoint speeds and ordered node identities. The program checks
+the canonical list of 575 terminal identities against a fixed digest.
+With the signed build supplied, the digest is also reconstructed
+from its pinned node and extension streams, checking the entire
+positive suffix, the affine speeds and the shared nodes.
+These checks link the proposal to the transport without reading
+any output of a trapping calculation.
+
+On each of the 66 patches sum the time powers at \(+1\) in the
+first two arrays, scaled by \(2^{-104}\). The result at each phase
+node is a Chebyshev series in \(2y-1\) of degree at most 192.
+Let \(\omega\) be group phase and \([j/d,(j+1)/d]\) the leaf.
+In the local coordinate \(\lambda=2d\omega-2j-1\) the nine
+interpolation nodes have integer coordinates \(0,\ldots,8\) in
+\(t=8(m\omega-p_0)\), for \(m\) patches and patch index \(p_0\).
+The exact rational change of basis is verified on \(1,t,\ldots,t^8\).
+Every converted interval endpoint is checked by integer cross
+multiplication against the rational coefficient. See \file{terminal.py}.
+
+\paragraph{Interval kernel.}
+Assume correctly rounded binary64 addition, subtraction,
+multiplication and division with gradual underflow, and a compiler
+respecting dynamic rounding without contraction. The worker tests
+rounding and subnormal arithmetic, runs in upward mode and rejects
+invalid, overflow and division-by-zero flags. To bound a lower
+endpoint, negate the upper bound on the negated expression.
+Products use the four corners or equivalent sign cases, including
+endpoint reversal for a negative multiplier. Reciprocals require
+separation from zero.
+
+For \(0\le x\le10\) split \(x=i/256+r\) with \(0\le r<1/256\).
+The subtraction is exact by the factor-of-two criterion when
+\(i>0\). Tabulate powers of an enclosure of \(e^{1/256}\)
+using the degree-12 Taylor sum with tail below \(2^{-104}\).
+For \(e^r\) the degree-five sum has tail below \(2^{-56}\).
+Use reciprocals for negative arguments. For logarithms reduce
+by powers of two to \(1\le y\le2\) and set \(u=(y-1)/(y+1)\).
+The sum \(2\sum_{i=0}^{24}u^{2i+1}/(2i+1)\) has remainder at most
+\(2u^{51}/(51(1-u^2))<2^{-80}\). All these bounds are directed
+interval evaluations. No system exponential or logarithm is used.
+
+\clearpage
+\section{Physical data on the restart cone}
+
+In units of the restart radius, write \(A_i f(y)=\int_0^1t^if(ty)\,dt\),
+\(K=A_0L,\ R=yK,\ E=R(1),\ D=M/L\). The physical radius is
+\(X=R/E\). The transfer identities \(h_y=D,\ h=(X\psi)_X\) give
+\[
+ X_y=L/E,\qquad W=h_X=ED/L,\qquad
+ n=\psi_X=\frac{E}{R^2}\int_0^y RD
+   =\frac{E}{K^2}A_1(KD).
+\]
+The last formula includes the axis, and uses no division by \(X\).
+The following are the enclosures implemented in \file{restart.hpp}.
+
+\paragraph{Block Taylor expansions.}
+Use 128 radial blocks with label cells refining their endpoints.
+At block centers evaluate \(T_k=2T_{\lfloor k/2\rfloor}
+T_{\lceil k/2\rceil}-T_{k\bmod 2}\) for \(k\ge2\).
+For Chebyshev coefficients \(c_k\) of the \(i\)-th derivative
+divided by \(i!\), the next row is
+\[
+ c'_k=\frac{4-2\mathbf1_{k=0}}{i+1}
+   \sum_{m>k,\ m-k\ {\rm odd}}m c_m .
+\]
+This follows by expanding \(T'_m(\cos\theta)=m\sin(m\theta)/\sin\theta\)
+and using \(d(2y-1)/dy=2\). Bound the final normalized derivative
+by its absolute coefficient sum. Taylor's formula now encloses the
+value throughout a cell. For derivative bounds use the Taylor
+formula of the derivative with the same last derivative bound.
+The first three phase powers use orders \(6,4,3\). Higher powers
+use absolute coefficient sums with the corresponding index factor
+for a phase derivative.
+
+\paragraph{Prefix integrals and midpoint tightening.}
+For the average \(A_i f\) at a partial label cell, the previous
+average is mixed with an element of the new cell range divided
+by \(i+1\). The new weight \(1-(a/y)^{i+1}\), with left endpoint
+\(a\), increases with \(y\). The hull of the entering and full-cell
+enclosures suffices. The first cell uses the range divided by \(i+1\).
+
+At \(\lambda=0\), on a label cell of width \(2b\) and midpoint \(c\),
+enclose the whole and left half integrals of \(f\), respectively, by
+\[
+ 2bf(c)+\tfrac{(2b)^3}{24}[f''],\qquad
+ bf(c)-\tfrac{b^2}{2}f'(c)+\tfrac{b^3}{6}[f''].
+\]
+The weights of the second derivative remainder are nonnegative.
+Apply this first to \(L\), then \(RD\), using
+\((RD)'=M+RD'\) and \((RD)''=L'D+2LD'+RD''\).
+Bound \(D',D''\) from \(LD=M\) by differentiation.
+Extend the midpoint estimate on the annulus by
+\(n_X=(W-2n)/X\), first over the cell and then over its intersection
+with each physical bin. Only the explicit midpoint polynomial
+is differentiated in this step.
+
+
+\clearpage
+\section{Changing phase and data at fixed radius}
+
+The physical label giving a prescribed \(X\) moves when the data
+change. First vary the proposal from phase zero to \(\lambda\)
+within the leaf, then join it to the actual solution by a segment
+in \((\log L,M)\) at each fixed label. Both parameter lengths
+are at most one. Dots denote changes at fixed label. Since
+\(L\dot y=X\dot E-\dot R\), variation of the integral defining
+\(n\), including its upper endpoint, gives
+\[
+ \frac{dn(X)}{d\lambda}
+ =(W-n)\frac{\dot E}E-W\frac{\dot K}K+
+ \frac E{K^2}A_1(\dot K D+K\dot D),
+ \qquad \dot D=(\dot M-D\dot L)/L.
+\]
+The same notation applies to the parameter on the second segment.
+There \(|\dot L|\le\delta L,\ |\dot E|\le\delta E\),
+\(|\dot M|\le\varepsilon\). Positivity is checked on the whole
+path. Every step uses simultaneous value bounds on the fields.
+
+\paragraph{A second bound retaining cancellation.}
+Define \(P(y)=\int_0^y D\),
+\(A=P-X((1-X)W+X n)\), \(B=P+XW\).
+Substitution of \(\dot D\) and reversal of the order in
+\(\int_0^y\dot R D\) give the equivalent expression
+\[
+ \frac{E}{K^2}A_1(K\dot M/L)+
+ \frac{W-n}E\int_y^1\dot L+
+ \frac1{X^2E}\int_0^y(A(y)-B(s))\dot L(s)\,ds .
+\]
+Here \(RD/L=XW\), and splitting \(\dot E\) at \(y\) accounts
+for the second term. The first two terms together cost at most
+\(\varepsilon E A_1(K/L)/K^2+\delta|W-n|(1-X)\).
+
+For each label cell \(i\) let \(m_i\) bound its width times
+\(\sup L\), let \(b_i\) be a chosen center for the enclosure of
+\(B\), and let \(r_i\) bound \(|B-b_i|\). For \(y\) in cell \(j\)
+the last integral in absolute value is bounded by
+\[
+ \delta\max_{a\in\{\inf[A],\sup[A]\}}
+ \left(\sum_{i\le j}m_i |a-b_i|+\sum_{i\le j}m_i r_i\right).
+\]
+Convexity gives the endpoint test. Including the whole incident
+cell is safe after taking absolute values. In the prefix, let
+\(M,J\) be sums of \(m_i,m_i b_i\) and \(M_-,J_-\) the sums
+restricted to \(b_i\le a\). The first sum equals
+\(a(2M_- -M)+J-2J_-\). A binary indexed tree ordered by center
+computes these sums while cells enter in label order. Intersect
+the resulting bound with the direct variation bound.
+
+\paragraph{Coverage.}
+Send each enclosed image in \(X\) to every closed physical bin
+it can meet. Require every bin to be hit in each applicable
+comparison. Combine the midpoint range and both variation charges
+at fixed physical radius and intersect with the direct range.
+The search orders the physical bins only. It requires no monotonicity
+of the computed image endpoints. Treat \(X=1\) separately as well.
+
+\clearpage
+\section{The center and the characteristic seam}
+
+Put \(a=1/10,\ z=a-r(u,a),\ H=a-z,\ \xi=r/H\) in restart
+units. The scalar variables are \(U=h_r,\ k=\psi_r=A_1U\).
+Write \(g=\exp(2\int_0^r s k(s)^2\,ds)\),
+\(b=r^{-1}\int_0^r g\), \(G=g/b(H)\), \(B=b/b(H)\) and
+\(D=2A_2(k^2G)\). Along an incoming characteristic,
+\[
+ r'=-B,\qquad U'=rF,\qquad
+ F=D(2U-3k)+2Gk^3,\qquad B_r=rD .
+\]
+These follow from the radial constraints and the differentiated
+scalar equation as in Section~\ref{mass:subsec:seam}.
+
+\paragraph{Closure through \(z_*=.057\).}
+For a candidate interval \(T_c\) for \(U\) put
+\(K_c=\sup|T_c|/2,\ g_+=e^{a^2K_c^2},\
+\beta=3/(2+g_+),\ D_+=2g_+K_c^2/3\).
+Convexity gives \(g(r)\le1+(g_+-1)r^2/a^2\), hence
+\(\beta\le B\le1,\ \beta\le G\le g_+,\ 0\le D\le D_+\).
+The force is evaluated on 16 adjoining subintervals of \(T_c/2\)
+for \(k\), taking the hull. With \(T_0\) the initial range,
+\file{center.hpp} requires
+\[
+ T_0+[0,z_*(a-z_*/2)] [F]\subset\operatorname{int} T_c,\qquad
+ a^2D_+<1,\quad\beta>1/2 .
+\]
+Since \(r\le H\), this excludes first contact. The minimum distance
+to either endpoint is checked to exceed \(2^{-19}\).
+The regular core continuation criterion applies with \(H\ge.043\).
+
+\paragraph{Full strips in time.}
+From \(0\le B_\xi\le H^2D_+\) and \(B(1)=1\), integration of
+\((\log(1-\xi))'=(B-\xi)/(H(1-\xi))\) gives
+\[
+ (1-\xi)H/a\le 1-\xi_0
+ \le(1-\xi)(H/a)e^{D_+z(a-z/2)} .
+\]
+Both factors multiplying \(1-\xi\) decrease, and at the seam
+\(\xi_0=1\). The drift \(\int_0^z r(t)\,dt\) lies between
+\(z(H\xi+\beta z/2)\) and \(z(H\xi+z/2)\) by the speed bounds.
+Both expressions increase in \(\xi,z\) since
+\(a-(2-\beta)z_*>0\). Combine every possible initial cell with
+the force times this drift interval. The weight of \(U(s)\)
+in \(p_c=\psi_z(z,a)=\int_0^1 Bk\,d\xi\) is
+\(s\int_s^1 B(\xi)\xi^{-2}\,d\xi\), between \(\beta(1-s)\)
+and \(1-s\). Apply the factor \([\beta,1]\) before integrating
+\(1-s\) exactly over each cell.
+
+\paragraph{Corner normalization.}
+For \(v\) in cell \(i\) of width \(\Delta\) on \([0,a]\), the
+partial depth \(P(v)=\int_v^{(i+1)\Delta}2s n(s)^2\,ds\)
+has cell mean in \([n^2]_i(3i+2)\Delta^2/3\). Enclose its
+exponential by \(1-P\le e^{-P}\le1-P+P^2/2\), bounding \(P^2\)
+by the square of the whole upper charge. Multiply by the exponential
+of the negative depth beyond this cell. The logarithm of four
+divided by the resulting mean over \([0,a]\) gives \(q_c\).
+
+\clearpage
+\section{Strict inclusions on the entire null annulus}
+
+Use \(v=r\) initially on \([a,1]\), with metric
+\(-e^q\,dz\,dv+r^2d\omega^2\). Define
+\[
+ Y=(S,J,V,q)=(r^2,rr_v,r\psi_v,q),\qquad
+ (\mathcal H,\mathcal Z,B)=(-rr_z,r\psi_z,q_z),\qquad e=e^q/4.
+\]
+Here \(q,B\) are metric variables. Initialize
+\(Y=(v^2,v,v n(v),q_c+\int_a^v2s n(s)^2\,ds)\).
+On each radial cell \([v_0,v_1]\) use the whole weight
+\(v_1^2-v_0^2\) to advance the integral. For any partial length
+the integral is enclosed by the hull of its two face ranges.
+Start each radial sweep with
+\((\mathcal H,\mathcal Z,B)=(H,Hp_c,-2Hp_c^2)\).
+The angular Einstein equation gives \(rr_{zv}=-e-r_zr_v\).
+The mixed equation gives \(q_{zv}=-2r_{zv}/r-4\psi_z\psi_v\).
+Using also \(r\psi_{zv}=-r_z\psi_v-r_v\psi_z\), one gets
+\[
+\begin{aligned}
+ \mathcal H_v&=e,\qquad
+ \mathcal Z_v=\mathcal H(V/S),\\
+ B_v&=2\big(e-\mathcal H(J/S)\big)/S-4\mathcal Z(V/S),\\
+ Y_z&=(-2\mathcal H,-e,-\mathcal Z(J/S),B).
+\end{aligned}
+\]
+In particular the negative sign on the scalar term follows from
+the mixed equation. The system never divides by \(J\).
+
+\paragraph{Validated time step.}
+Let \(C_i\) enclose the entering profile on bin \(i\), and \(P_i\)
+be a proposed four-component slope interval. Form
+\(Y_i=C_i+[0,\Delta z]P_i\). The time step is wholly in one
+seam strip, including shared endpoints. For every such \(Y_i\)
+require \(\inf S>0,\ |q|<8\). Integrate the first three equations
+in the displayed order. Add the derivative interval times
+\([0,\Delta v]\) to the entering value for the whole cell,
+using that partial enclosure in the next derivative. Require
+\(\inf\mathcal H>0\). Let \(F_i\) be the resulting enclosure of
+the last row. Test both endpoints of all four components for
+\(F_i\subset\operatorname{int}P_i\).
+
+On failure only the proposal changes. On success use \(\Delta v\)
+times the three spatial derivatives for the next radial face,
+and \(C_i+\Delta z F_i\) for the next time face.
+Upstream cells use no later data. Thus the accepted boxes hold
+simultaneously, including a last bin of zero width at \(v=1\).
+
+\paragraph{Enclosure of the solution.}
+Radial integration defines a locally Lipschitz vector field on
+continuous profiles on the region \(S>0\). Starting with the
+entering profile constant in time, Picard iteration stays in the
+tested boxes, by the inclusions just proved. Successive differences
+are bounded by the initial bound times \((L\Delta z)^k/k!\).
+Their uniform limit solves the integral equations. Uniqueness
+and induction give the entire verified interval.
+Section~\ref{mass:subsec:annulus} gives smooth compatibility with the center
+and propagation of both diagonal constraints through \(J=0\).
+
+
+\clearpage
+\section{Two complete calculations}
+
+\paragraph{Independent cover.}
+The first run uses 16 equal leaves in every group and bisects
+a leaf if the comparison or a targeted margin fails. The accepted
+denominators \(16,32,64,128\) occur \(661,68,193,70\) times.
+The program checks closed coverage in rational phase
+coordinates, including containment in each relevant upstream bin
+and interpolation patch. There are no omitted failures.
+At each leaf the first accepted time face with
+\(\sup J(z_T,1)<-2^{-16}\) gives a witness. This is an enclosure
+test, not a claim that the preceding face is untrapped.
+
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Mesh & Labels & Core & Strips & Annulus & Time divisions\\
+\midrule
+Through \(d=64\)&16,384&768&128&4,096&1,536\\
+\(d=128\)&32,768&1,024&192&6,144&2,304\\
+Prescribed cuts&32,768&1,024&256&6,144&\(2N_t\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Time divisions partition \([0,.057]\). The primary run checks
+all accepted space and time boxes up to its own stopping faces.
+The following values are rounded in the unfavorable direction.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Bound & Independent cover & Prescribed cuts\\
+\midrule
+Core inclusion slack, lower & \(1.9074\,10^{-6}\) & \(1.9188\,10^{-6}\)\\
+\(a^2D_+\), upper & .095426 & .095347\\
+\(S\) throughout, lower & .00213171 & .00213039\\
+\(\mathcal H\) throughout, lower & .04645117 & .04633984\\
+\(|q|\) throughout, upper & 6.739774 & 6.591570\\
+Smallest slope margin, lower & \(1.2876\,10^{-10}\)&\(4.1809\,10^{-11}\)\\
+Latest \(z_T\), upper & .05354883 & .05366016\\
+\(J(z_T,1)\), upper & \(-.0000180622\)& \(-.01554490\)\\
+\(S(z_T,1)\), lower & .06252687 & .06289929\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Comparison at the prescribed cuts.}
+For a prescribed time \(z_T=.057 k/N_t\) the second run advances
+exactly \(2k\) steps, without an early stopping test. The only
+prescribed trapping inputs to each worker are the domain indices
+and time. Every endpoint interval for \(S,J,V,q\) is contained in
+the corresponding reference interval. The smallest gain in the
+lower bound on \(S(z_T,1)\) exceeds .01085670. The smallest gain
+on the upper endpoint of \(J(z_T,1)\) exceeds .01540958.
+All 994 comparisons also verify the density floor, the two interior
+lower bounds, the interior metric cap and the core geometric cap.
+The minimum gain on \(\mathcal H\) is zero, which is allowed.
+Strict slope and core margins are checked independently.
+
+The two computations prove the needed continuum inequalities.
+They do not reconstruct the original solver's trial slopes
+or certify every operation of its execution.
+
+\clearpage
+\section{Converting the enclosures to the mass scale}\label{trapping:sec:scale}
+
+On the outer ray \(J(0,1)=1,\ J_z=-e<0\) and
+\(r_z=-\mathcal H/r<0\). Each leaf therefore gives a unique
+marginal crossing followed by a strictly trapped sphere. Earlier
+regular Bondi evolution keeps the outgoing derivative positive.
+At the crossing the Hawking identity gives \(m_A=r_A/2\).
+Let \(s_I\) be the certified lower endpoint on \(S(z_T,1)\).
+
+\paragraph{Density and elapsed time.}
+Integrate the proposed density exactly in label using the moments
+of \(T_k(2y-1)\), zero for odd indices and
+\(1/(1-k^2)\) for even indices. Convert the resulting degree-eight
+polynomial to Bernstein form on the leaf. Its smallest ordinate is
+a lower bound by positivity and partition of unity. Multiply by
+the degree-five Taylor lower sum for \(e^{-1/2000}\) to get
+\(E_I\). For the largest endpoint speed \(\beta_I\) of the affine
+clock on this leaf set
+\[
+ \tau_I=(240+N_g\beta_I)/500,\qquad
+ D_I= E_I\left(\sum_{k=0}^{15}\frac{(-\tau_I/4)^k}{k!}\right)^4 .
+\]
+The positive sum is a lower bound for \(e^{-\tau_I/4}\) by Taylor's
+theorem. Both \(E_I,D_I\) are rounded down to 24 decimal places.
+Thus \(R_b/R_n\ge D_I\) and \(r_A/R_n>D_I\sqrt{s_I}\).
+
+\paragraph{Joint phase and radius bounds.}
+Use the scale relation \(R_n/R_0=(\eta p/(\mu\epsilon x))^\gamma\)
+with \(\epsilon=.0000151\), the upper phase \(x_I\) on the leaf and
+\(B_I=(1-1.12\cdot10^{-15})/(100.154\,\epsilon x_I)>1\).
+The supplied multiplier and overlap bounds justify these endpoints.
+For \(\theta=43/115\), the degree-32 positive sum for \(e^{T_-/\theta}\)
+exceeds \(100.154\) at the lower period endpoint. Hence
+\(\gamma=T/\log\mu>\theta\). The lower coefficient
+\(C_I=D_I\sqrt{s_I}\,B_I^\theta/2\) can be rounded down by an integer
+root since \(C_I^{230}=(D_I^2s_I/4)^{115}B_I^{86}\). This gives
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Lower bounds & \(D_I\)& \(r_A/R_n\)&\(m_A/(R_0p^\gamma)\)\\
+\midrule
+Independent cover & .01108336 & .00411136 & .03010450\\
+Prescribed cuts & .01108336 & .00404856 & .03010669\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The last column takes a minimum only after the product on each
+leaf. Both rows prove the theorem. The original coefficient .02510
+is also checked directly with the weaker exponent \(37/100\).
+
+The distinction between the two minima is visible in the
+independent cover. Its smallest radius bound occurs in group 46
+on \([5/16,6/16]\) in group phase. Its smallest mass coefficient
+occurs in group 5 on \([18/64,19/64]\). The latter uses the
+phase endpoint of that same interval.
+
+\clearpage
+\section{Final mass bound and reproducibility}
+
+\paragraph{Separate exterior corollary.}
+Assume also the exterior estimates and limiting argument of
+Supplement~\ref{supp:mass}. Then the same positive family satisfies
+\[
+ \boxed{\quad .030\,p^\gamma<M_f/R_0<527446\,p^\gamma.\quad}
+\]
+Indeed \(M_f\ge m_A\). The last row of the table in Section~\ref{mass:subsec:scalar}
+gives upward bounds on the energy and late pairing
+at \(a_0=.0034\). Denote them respectively by
+\[
+ y=.009134556062110,\qquad b=.001408916300719 .
+\]
+The early and direct terms are independent of \(a_0\).
+Only the late bound changes, by the factor
+\(\sqrt{.0034/.004}<t=.921955\). Thus \(y'=y-b(1-t)\)
+is an upward bound on the new energy. In the final mass estimate
+the factor depending on the energy is \(1-e^{-2y}\).
+With \(P_n(y)=-\sum_{k=1}^n(-2y)^k/k!\), the common scale factor
+cancels in the ratio. The new upper coefficient is at most
+\[
+ 533813.399\,\frac{1-e^{-2y'}}{1-e^{-2y}}
+ \le 533813.399\,\frac{P_3(y')}{P_4(y)}
+ <527445.473 .
+\]
+The last step is a rational comparison in \file{review_records.py}.
+This corollary needs the exterior proof. It plays no role in the
+two trapping runs.
+
+\paragraph{Reproducibility.}
+The programs are in \file{review/trapping-independent/}.
+The standard-library Python drivers compile a C++20 worker with
+strict dynamic rounding and floating-point contraction disabled.
+The inputs include the archived raw clock tree. To compare with
+a fresh build of the signed streams, add
+\texttt{--stage4} \file{tmp/new-review/stage4} to each of the first two runs.
+\begin{small}
+\begin{verbatim}
+s=review/trapping-independent
+python3 -B -S "$s/derive.py" --workers 8 --compare "$s"
+python3 -B -S "$s/check_claims.py" --workers 8 --compare "$s"
+python3 -B -S "$s/review_records.py"
+\end{verbatim}
+\end{small}
+The comparison with saved outputs occurs after the computation.
+The short third check tests the hashes, coverage, margins and
+rational products. It does not reintegrate the equations.
+
+Each numerical calculation was repeated with an independently
+restored proposal tree in a minimal directory. The primary run
+excluded the original trapping directory. The second used the
+prescribed list of cuts and bounds. Both summaries and compressed leaf records reproduced
+byte for byte. The tests include an independent rational oracle for
+the mixed derivative and a compiled sign mutation. These controls
+supplement the analytic enclosure argument.
+
+\paragraph{Source data and dependencies.}
+The calculations use the following sources.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Initial data and Theorem 1.1 & \file{paper/four_stage_review/}\\
+Signed transport and induction & \file{paper/stage4_transfer/}\\
+Trapping and exterior estimates & \file{paper/stage4_mass/}
+\end{tabular}
+\end{center}
+The trapping calculation assumes positive entry. The two-sided
+threshold also requires Section~\ref{sec:global} and the Cauchy
+identification in Supplement~\ref{supp:cauchy}.

@@ -1,0 +1,219 @@
+\section{Four predecessors, the signed cut and the phase cover}\label{sec:handoff}
+
+\subsection{A moving-section estimate away from zero}
+
+On \(|t|\le3.63\cdot10^{-6}\) we can return to the uncorrected
+degree-four stencil. For every nonnegative row or jump majorant of
+Section~\ref{sec:shape}, put \(\delta_0=2\cdot10^{-25}\). Then
+\[
+ b_0+b_1|t|+b_*t^2
+ \le(t^2+\delta_0)\left(b_0/\delta_0+
+                  b_1/(8\cdot10^{-13})+b_*\right)
+\]
+since \(2\sqrt{\delta_0}>8\cdot10^{-13}\). Thus a common forcing
+column times \(t^2+\delta_0\) and an independent weighted input
+column suffice. An absolute floor is safe here because only four
+applications remain before the signed cut.
+
+Let \(P_0\) be the raw dyadic approximation to \(f\).
+The predecessor target is \(P=P_0+m_*tW_1+(m_*t)^2Q_2\).
+The final target on each sign is the degree-eight interpolant of
+the reflected cut waves. On the terminal slab use the proposed time
+\(a(t)\) and reconstruct \(E,X\) by integrating the proposed \(L\).
+Enclose the signed quantities
+\[
+ H=EM+L^2P(X),\qquad C_0=a(t)-\log E-T
+\]
+\emph{after} substituting \(a(t)\). In particular no assumption about
+the convergence of the algorithm proposing this time is needed.
+Write \(J_w,J_c\) for upper bounds on \(|H|/L^2\) in weight units
+and on \(|C_0|\) respectively, allowing the weight of the true
+moving image throughout. The nominal signed-cut wave bound, if
+unweighted, is multiplied by 41.
+
+\paragraph{Composition and tails.}
+The estimates in \artifact{reset/proposal.json} use powers through
+degree 9 on the predecessors and 13 on the final cuts. To see the
+tail rule, use the scaled complex amplitude variable \(s\) and its
+prescribed disk of radius \(d_*\). Write \(Y=\int_0^y L\) after time
+substitution. If \(e=\sum_{j>0}|E_j^{\rm pol}|d_*^j<E_0^{\rm pol}\),
+then on the disk, suppressing the superscript,
+\[
+ |X(s)-X(0)|\le b'=
+ \frac{\sum_{j>0}\|Y_j E_0-Y_0 E_j\|_\infty d_*^j}
+      {E_0(E_0-e)} .
+\]
+The sum of distances of \(2X-1\) from the two foci is at most
+\(2+4b'\). In the representation \(2X-1=(z+z^{-1})/2,\ |z|\ge1\),
+that sum is \(|z|+|z|^{-1}\). Thus mode \(i\) costs at most
+\((1+2b'+2\sqrt{b'(1+b')})^i\). For the log variation use
+\(-\log(1-e/E_0)\). Cauchy's coefficient estimate gives the
+tail multiplier \(q^N/(1-q)\), \(q=|s|/d_*\), starting at omitted
+order \(N\). This argument bounds the numerator on the complex
+disk. Division by \(L^2\) uses only the positive real-domain floor.
+
+For the kept coefficients the recurrence for \(T_i(2X-1)\),
+separated at degree zero, has homogeneous argument in \([-1,1]\).
+An error inserted \(l\) steps earlier is multiplied by the
+second-kind polynomial \(U_l\), of absolute value at most \(l+1\)
+by its trigonometric formula and continuity. At degree \(j\) one
+therefore sums the rounding and discarded-product masses and the
+convolutions of all lower-order errors with the positive-degree
+argument masses, with this propagation factor. This explains the
+finite composition bounds used as inputs. In the predecessor variable
+\(q=r/.00075\), where \(r\) is the physical amplitude cap.
+
+\begin{lemma}[Secant comparison]\label{lem:secant}
+Suppose a proposed time lies at distance at least \(d_*>0\) from
+the ends of a terminal window. On that window let the nominal clock
+speed be at least \(c>0\), and let the log-density error be at most
+\(b_T\). If \(J_c+b_T<cd_*\), a true crossing exists in the window.
+The weighted discrepancy there is at most \(J_w+J_hJ_c\) plus the
+physical response of the flow columns, where \(J_h\) bounds the
+weighted nominal derivative ratio
+\((w_\tau+P'X_\tau)/S_\tau\).
+\end{lemma}
+\begin{proof}
+At either end the nominal clock change from the proposed time has
+magnitude at least \(cd_*\). Positivity of averaging gives
+\(|\Delta\log E|\le b_T\). Thus the true clock brackets \(T\),
+and its strict monotonicity gives a unique crossing. At each label
+take \(f_0\) equal to the nominal secant of \(w+P(X)\) against \(S\)
+between the proposed and actual times. The Cauchy mean value theorem
+bounds it by the stated ratio, also by continuity for coincident
+times. Now \(\Phi\) has identical nominal values at both times.
+At the actual time apply \eqref{eq:row} along the state segment
+holding \(f_0\) fixed. The true clock term is zero. The nominal
+clock term at the proposed time costs at most \(J_hJ_c\).
+\end{proof}
+
+Here the nominal windows have \(L>.218,\ E>.298,\ S_\tau>3.30\)
+and margins \(10^{-7}\) for predecessors and \(9\cdot10^{-6}\)
+for cuts. The terminal column bounds are below \(10^{-9}\) after
+scaling. All row coefficients include the window and the intervening
+state segment, with the minimum weight taken over every incident
+image cell. The guard is tested on the \emph{whole} path as well.
+
+\subsection{Amplitude tracking and closed groups}
+
+Put \(u_*=|t_{n-1}|,\ x=u_*/\epsilon\). First exit implies
+\[
+ x\in[7/32,22]\quad(+),\qquad x\in[15/64,24]\quad(-),
+ \qquad
+ \frac{R_n}{R_0}
+ =\left(\frac{\eta|p|}{\mu\epsilon x}\right)^{T/\log\mu}.
+\]
+Indeed \(\mu^n=\mu\epsilon x/(\eta|p|)\) and \(R_n/R_0=e^{-nT}\).
+Equality \(|t_n|=U\) uses the earliest index. The upper ends of
+the displayed phase intervals include limiting values from the other
+side of a change of index. No continuity of \(n\) is used.
+
+Take any group containing \(x\), and write \(v\) for \(\epsilon\)
+times its upper endpoint. Let \(\mu_\pm=m_*\pm5.5\cdot10^{-14}\)
+and \(B_0=41(2\cdot10^{-39})\), using
+\(\|P_0-f\|_\infty<2\cdot10^{-39}\).
+Start with
+\[
+ r=v/\mu_-^4,\qquad
+ h=B_0+105(1.85\cdot10^{-17})r+.015r^2 .
+\]
+At \(n-5\) the comparison amplitude is exactly \(t_{n-5}\).
+Its absolute value is at most \(r\). The error bound \(h\)
+against the polynomial template follows from Theorem~\ref{thm:entry}'s
+already proved estimate at \(n-5\), with slack. For each of four
+steps use the nominal amplitude multiplied by \(m_*\). Given bounds
+\(r,h\), the next bounds are
+\begin{equation}\label{eq:reset}
+ h_{\rm new}=A_h^{\rm sec}(h+B_0)+F_h^{\rm sec}(r^2+\delta_0)
+                 +J_w(r)+J_h J_c(r),\qquad r_{\rm new}=m_*r .
+\end{equation}
+The extra \(B_0\) permits either base convention at launch.
+Lemma~\ref{lem:secant} gives this recurrence with the physical
+gains in \artifact{reset/transfer.json}, below 1412.895 and
+\(2.949\cdot10^{-6}\) respectively. The proof uses the full
+upper endpoints. The graph entry in this file denotes a polynomial
+template. It carries no hypothesis about a nonlinear invariant graph.
+
+At the end the nominal amplitude is \(m_*^4 t_{n-5}\), while the
+required one is \(\mu^4 t_{n-5}\). Their difference is bounded by
+\[
+ \Delta=v\max\{(m_*/\mu_-)^4-1,\ 1-(m_*/\mu_+)^4\}.
+\]
+Add \(B_0+\Delta(\normw{W_1}+(v+r)\normw{Q_2})\) to \(h\),
+by factoring the difference of squares. Thus there is no accumulated
+substitution of \(m_*\) for \(\mu\) for an unbounded number of
+returns. In the four applications \(r<3.63\cdot10^{-6}\) at
+input and \(h+B_0<10^{-11}\). After detuning \(h<10^{-11}\).
+
+For the signed cut use the three physical gains with multipliers
+\(1,v/(24\epsilon),h\). Add the nominal bound of
+Lemma~\ref{lem:secant}, the reserve \(41\cdot10^{-14}\) and, on
+the positive side, the appropriate refit bound below
+\(2.20\cdot10^{-22}\). The refit compares two degree-eight
+polynomials after affine restriction, hence there is no alias term.
+At a seam charge each neighboring group's own fit. Every bound
+in this recursion is nondecreasing in the amplitude cap. The exact
+aggregation in \artifact{check_handoff.py} gives the following
+upward bounds relative to \artifact{flow/launches.json}.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Branch & Closed groups & Paths & Maximum fraction used\\
+\midrule
+Positive & 47 & 288 & .727066901988\\
+Negative & 14 & 112 & .733102005960\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Coverage and the last comparison.}
+The positive atlas partitions its phase interval by 47 closed
+groups, each within a single length-eight fit. The first 22 use
+four equal bins and the other 25 use eight. On the negative side
+the endpoints, multiplied by 64, are
+\[
+ 15,20,24,32,48,64,96,128,192,256,384,512,768,1024,1536.
+\]
+Each group has eight bins. The first negative prefix uses the larger
+interval \([3/16,3/8]\), which contains the required first group.
+The initial weighted error is required only on the actual group.
+A prefix enclosure on a larger interval applies pointwise to every
+member of that group. The suffix bins lie entirely within the
+corresponding half whenever a positive chart splits, since the bin
+count is even. At coincident endpoints both restrictions are valid.
+Uniqueness identifies solutions across these choices.
+
+The prefix starts at \(L=1\), with the degree-eight phase
+interpolant of its own nine reflected cut templates as nominal
+momentum. This is exactly the target of the reset comparison after
+the positive refit when applicable. The first prefix face pays its
+own jump from these data, in addition to the initial weighted error.
+Use the maximum of the polygonal weight on each closed origin bin.
+The grid includes every weight knot. Thus the launch bound
+dominates every physical input without any interpolation of the
+unknown solution in phase.
+
+Proposition~\ref{prop:strip} now applies successively on each linked
+path from its verified launch. Positive terminal discrepancies in
+log density and momentum are below .000277 and .000262, at fixed
+label over the last slab. Its right face is at label time
+\(.48+N_g\beta_g(x)/500\), with \(\beta_g\) affine between the
+atlas speeds in units of \(2^{-24}\). The joint
+negative edge test is required on the negative predecessors, cut
+and paths. Its diagnostic on a positive path is immaterial to
+this implication. For the negative weak cut with suffix length
+\(N=320,275,230\) according to the schedule, the path time is
+\(\tau=(120+4N)/500\). The restart bound on the scaled derivative
+is the terminal radius ratio times the cap on \(|M/L^2|\), divided
+by \(e^{-\tau}\). The odd degree-eleven Taylor polynomial at
+\(-\tau/8\) is a positive lower bound for \(e^{-\tau/8}\);
+raising it to the eighth power yields the bound .79316 for that
+product after division. These are inputs for the later exterior
+arguments.
+
+This proves Theorem~\ref{thm:entry}. Each nonzero \(p\) requires
+only finitely many continuations, each justified before the next
+one is used. The constants are uniform in their number. For \(p=0\)
+the core is RT on every compact regular prefix by uniqueness.
+No exit time is assigned at zero, and no limit through the
+accumulation event has been taken.

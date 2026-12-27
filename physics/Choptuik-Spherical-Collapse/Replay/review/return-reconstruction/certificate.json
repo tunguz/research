@@ -1,0 +1,188 @@
+{
+  "algebra_sha256": "e3fa79a86456c45aaf10159ce560d79051d089d1d3829459132256511046b999",
+  "assumptions": [
+    "Analytic RT solution with weighted error <= 2^-277 and parities",
+    "Normalized Bondi and optical identities and the hand proofs",
+    "Python integers, C++ signed arithmetic with overflow traps, compiler and input integrity"
+  ],
+  "axis_sha256": "55726bd77898dbe599dd03447f94f30ef99729975d29688f95f15be2ce38e776",
+  "compilation": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-ftrapv",
+    "-pthread"
+  ],
+  "inputs": {
+    "output/verification/inputs/rt/RefAplusB.dat.xz": "96ab2eec8410d1bf22d6f8256952c0c903b5f3b55080594c24ec0508f036fd11",
+    "plan/centre_cone/results/bondi_stage4_refined_mode.json": "02cf6b1db42259bf997f7b5268712dada586768a2b50c47d91ff2a57f5503018"
+  },
+  "meshes": {
+    "check": {
+      "grid": {
+        "clock_fee": 965,
+        "fields": {
+          "2": {
+            "cell_fees": [
+              135071,
+              1520979,
+              10901728,
+              64440445,
+              343365730
+            ],
+            "errors_2m96": [
+              1,
+              1,
+              26,
+              244771,
+              4463304365,
+              72319429199642,
+              986217314890661908
+            ],
+            "mass_upper": [
+              2,
+              6,
+              27,
+              97,
+              342,
+              1206,
+              4265
+            ]
+          },
+          "4": {
+            "cell_fees": [
+              269020,
+              2887185,
+              20405166,
+              120799007,
+              644370094
+            ],
+            "errors_2m96": [
+              1,
+              1,
+              79,
+              758916,
+              13838921766,
+              224222861845710,
+              3057680406248275676
+            ],
+            "mass_upper": [
+              3,
+              14,
+              53,
+              185,
+              648,
+              2290,
+              8101
+            ]
+          }
+        },
+        "nr": 1024,
+        "nt": 2048,
+        "raw_sha256": "db50272899ebff4a20bb916a3f488a72fff60fa28c0db2c221765fa150efdea9",
+        "scale": 17179869184,
+        "synthesis_sha256": "e9d860d1c9d0e2a055bd77879e7f1c6590cfdaa4326509df6c8b679d419f513c"
+      },
+      "inward_lower": "554033081/8589934592",
+      "nr": 1024,
+      "nt": 2048,
+      "radii": {
+        "box": "2113/5000000000000",
+        "single": "1219/2500000000000"
+      },
+      "rectangles": 2097152,
+      "slabs_sha256": "711cb72d2c696555087527497c48bfd68c661bd946cb077170f796e7a63c93ce",
+      "steps": 2138,
+      "time_sha256": "7f85989aeec6930f679cef87440dcf88498003cbe861373988dda4a519ce27eb"
+    },
+    "full": {
+      "grid": {
+        "clock_fee": 185,
+        "fields": {
+          "2": {
+            "cell_fees": [
+              2280,
+              23935,
+              170509,
+              1007052,
+              5365259
+            ],
+            "errors_2m96": [
+              1,
+              1,
+              26,
+              244771,
+              4463304365,
+              72319429199642,
+              986217314890661908
+            ],
+            "mass_upper": [
+              2,
+              6,
+              27,
+              97,
+              342,
+              1206,
+              4265
+            ]
+          },
+          "4": {
+            "cell_fees": [
+              4373,
+              45282,
+              319000,
+              1887654,
+              10068452
+            ],
+            "errors_2m96": [
+              1,
+              1,
+              79,
+              758916,
+              13838921766,
+              224222861845710,
+              3057680406248275676
+            ],
+            "mass_upper": [
+              3,
+              14,
+              53,
+              185,
+              648,
+              2290,
+              8101
+            ]
+          }
+        },
+        "nr": 8192,
+        "nt": 16384,
+        "raw_sha256": "db50272899ebff4a20bb916a3f488a72fff60fa28c0db2c221765fa150efdea9",
+        "scale": 17179869184,
+        "synthesis_sha256": "67ffb18f6bddf6c455d820821a2f3fc23ba20088505c212ff0bad3af77c49cbe"
+      },
+      "inward_lower": "1198597405/17179869184",
+      "nr": 8192,
+      "nt": 16384,
+      "radii": {
+        "box": "1627/2000000000000",
+        "single": "4711/5000000000000"
+      },
+      "rectangles": 134217728,
+      "slabs_sha256": "e99a4598efb06b626a4e69e3807ebd73a052a7d98facbcabb3f5b98c14ce096c",
+      "steps": 17084,
+      "time_sha256": "01366d63dfbee69f396771c2cd13433e5f5ff3c2101ca15cd9c882cdf3d6d21a"
+    }
+  },
+  "scope": "One core return only. No spectral input or quantitative retention claim.",
+  "sources": {
+    "bounds.hpp": "2717e3051a332df6da373ba81f766d91dd07b524648fdd1f359bfcd1ea4f119d",
+    "grid.py": "6b87f689d9a05196e8d74340646ff33b7d5694dc4f11d732c85c95508c608ac1",
+    "interval.hpp": "61de26f3e43c247b4558e759e77f6162875c2b3f10c801c7b442f8c07e25ac73",
+    "rays.hpp": "6797af76b642fd14c1c5b4734e43c6473f912da072495db4582549d2de2e6513",
+    "rebuild.py": "07e3617b03346eafb4fe75955568f88b85f9fec1e09ddf7bea60ae8f3dd59d74",
+    "slabs.cpp": "d535626407ea027ad7a9b1c8983188d9982f3baa1edcd568712a9637bf61be7c",
+    "time/audit.py": "a5d63358f43770961bd352009283bae8732f4ecba5cd77625de1a6acb654f966"
+  },
+  "status": "PASS_STAGE3_RETURN_GIVEN_RT"
+}

@@ -1,0 +1,232 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\hypersetup{bookmarksdepth=2,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Stage 3. The graph of profiles retained by the echo},
+ pdfsubject={Local dynamics of spherical scalar collapse}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}Spherical scalar collapse}
+\fancyhead[R]{\sffamily\small\color{sea}Stage 3 \quad / \quad Local retention}
+\fancyfoot[L]{\sffamily\footnotesize\color{deep}17 December 2026 \quad $\cdot$ \quad Conditional on the stated inputs}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\artifact}[1]{{\small\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\noindent{\sffamily\bfseries\color{sea} PROOF SUPPLEMENT \quad / \quad 17 DECEMBER 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries\color{deep}The graph of profiles retained by the echo\par}
+\vspace{6pt}
+\noindent\emph{Companion to A spherical threshold for scalar collapse and the final Bondi mass}\par
+\medskip\hrule\medskip
+\noindent
+The echo returns with its scalar sign reversed. To compare successive
+profiles one must find the next zero at the center and restore the
+original radial scale. Both operations move the points at which the
+wave is evaluated. The difficulty in proving a smooth graph is that
+differentiating such a motion costs a spatial derivative.
+
+We iterate the wave together with its labels at fixed optical times.
+This preserves both derivatives. We solve for the launch in a weaker
+space and lift the resulting condition to the original space.
+An exact change of labels then identifies the physical returns. In the
+converse direction the same formula keeps track of a single generator
+even when the cumulative error in the return times is large.
+
+\section{The local assertion}\label{sec:claim}
+The notation and the statement correspond to Proposition 4.1 of
+\cite{paper}. The six questions G1--G6 refer to the retention review
+\cite{referee}. Let $C^i$ carry the maximum of the suprema of all
+derivatives of orders $0$ through $i$, with one-sided derivatives at
+endpoints. Product norms use the maximum unless otherwise specified.
+The real spaces are complexified for analyticity and spectrum.
+
+In a chosen incoming generator's units, $s$ is logarithmic radius
+time and $y$ is radius relative to that generator. The center is
+$y=0$ and the generator is $y=1$. For
+$A_k h(y)=\int_0^1 u^k h(uy)\,du$ the radius equation is
+\begin{equation}\label{eq:physical}
+\begin{aligned}
+ n&=A_1w,\quad g=\exp(2y^2 A_1(n^2)),\quad
+ G=g/(A_0g)(1),\quad b=A_0G,\\
+ S&=2A_2(n^2G),\qquad b_y=yS,\qquad
+ \mathcal R=2yn^3G-3b_y n,\\
+ [\partial_s+(y-b)\partial_y]w&=(2b_y-1)w+\mathcal R .
+\end{aligned}
+\end{equation}
+We use the reference echo $w_*$ at its rising axial zero. Put
+$f=w_*(0,\cdot)$, $a=\partial_s w_*(0,\cdot)$ and $v_b=f+yf'$.
+An incoming ray has equation $y'=y-b$. The small interval of data
+outside $1$ is called the collar.
+
+\paragraph{A return.}
+Fix $0<d\le10^{-50}$. Write $D_d=[0,1+d]$ and
+\[
+ \Sigma_d=f+E_d,\qquad
+ E_d=\{g\in C^2(D_d):g(0)=g'(0)=0\}.
+\]
+Evolve from $w\in\Sigma_d$ in unit generator coordinates to the first
+subsequent axial zero. Reverse the scalar there and denote this
+profile by $W$. Put
+\[
+ l=\sqrt{f'(0)/W'(0)},\qquad
+ \mathcal P(w)(y)=lW(ly),\qquad y\in D_d .
+\]
+The return is defined locally when the crossing is simple with the
+opposite orientation and the evolution covers $lD_d$. At each step
+we need only radii whose incoming feet lie in the preceding data.
+The construction below specifies a local single-valued map by this
+rule.
+
+\paragraph{The section direction.}
+For a variation $g$ define
+\[
+ P_tg=g-a\,g(0)/a(0),\qquad
+ P_sg=P_tg-v_b(P_tg)'(0)/(2f'(0)),\qquad Z=P_sW_1 .
+\]
+Here $W_1=2N_1+yN_1'$ is the prescribed polynomial direction in
+\cite{paper}. Use its polynomial continuation to $D_d$ and the
+exact jets of the background. In particular $Z\in E_d$. We specify
+the continuous functional $\ell_s$ below.
+
+\begin{theorem}[Retention for each fixed collar]\label{thm:graph}
+Under the reference and linear inputs of Section~\ref{sec:inputs},
+$\ell_s Z=1$. For each fixed $d$ as above there exist a retention
+radius $\delta_d>0$, an initial neighborhood $\mathcal V_d$ of
+$f$ in $\Sigma_d$ and a $C^1$ function $p_d$ on a neighborhood of
+zero in $E_d\cap\ker\ell_s$, with $p_d(0)=Dp_d(0)=0$, such that
+for $w=f+h+pZ\in\mathcal V_d$ with $\ell_s h=0$,
+\[
+ \left.
+ \begin{array}{l}
+ \mathcal P^n(w)\;\mathrm{is\ defined\ and}\\
+ \|\mathcal P^n(w)-f\|_{C^2(D_d)}<\delta_d
+       \;\mathrm{for\ every}\;n\ge0
+ \end{array}\right\}
+ \quad\Longleftrightarrow\quad p=p_d(h).
+\]
+On this graph $\|\mathcal P^n(w)-f\|_{C^2(D_d)}\le C_d(w)\,.95^n$,
+where $C_d(w)\to0$ as $w\to f$ along the graph.
+The graph has codimension one in $\Sigma_d$ and is transverse to
+$f+pZ$. The retention radius may be chosen arbitrarily small with a
+corresponding reduction of the initial neighborhood.
+\end{theorem}
+
+The statement is local for each $d$. We choose neighborhoods subject
+to margins of order $d$. There is no claimed lower bound on their
+size uniform in $d$, nor an identification of either radius with a
+one-return estimate. No Stage 4 outcome or nonlinear graph radius
+enters the argument.
+
+\section{Variables and imported results}\label{sec:inputs}
+Let $L=2\pi$, $\nu>0$ be the scale of the Reiterer--Trubowitz
+solution, $\rho=e^{-\nu L}$, $T$ the corresponding physical
+log-radius increment, and $q_0=e^T\rho^2$. The label $x$ increases
+inward, from $x=0$ at the generator to $x=1$ at the axis.
+Negative $x$ describes the collar. Write
+$X^i(I)=\{(U,j)\in C^i(I)^2:U(0)=0\}$, $X^i=X^i([0,1])$,
+and $\mathcal I h(x)=\int_x^1h(v)\,dv$. In optical time $t$ set
+\begin{equation}\label{eq:optical}
+\begin{aligned}
+ J&=e^U/\int_0^1 e^U,\quad Y=\mathcal I J,\quad
+ n=\mathcal I(JYj)/Y^2,\\
+ B&=\nu J(1)\exp(2\mathcal I(JYn^2)),\quad
+ K=\mathcal I(JB)/Y,\quad c=K(0),\\
+ H_b&=2\mathcal I(JBY^2n^2)/Y^3,\qquad F=YH_b,\\
+ \mathcal T&=\partial_t+\nu x\partial_x,\qquad
+ \mathcal T(U,j)=
+ \big(F(0)-F,\ (2F-c)j+(2Bn^2-3H_b)Yn\big)=:\mathcal G(U,j).
+\end{aligned}
+\end{equation}
+The same $n$ is evaluated at $y=Y(x)$. The first two review
+questions concern the interpretation of this system for perturbed
+data. In particular $Y_x=-J$, $Y(0)=1$, $Y(1)=0$. Use
+$\mathcal S(U,j)=(U,-j)$ for reversal.
+
+\paragraph{R. Reference solution and geometry.}
+Use the regular analytic echo and its physical and optical identities
+from Stage 1 of \cite{paper} and the rising-turn and collar enclosures
+of \cite{jets}. Its optical state $z_t$ solves \eqref{eq:optical},
+is smooth on $-10^{-12}\le x\le1$, and satisfies
+$z_{t+L}=\mathcal S z_t$. Its chart and clock are strictly regular
+there, with $ds/dt=c>0$. The initial state is
+$z_0=(U_0,f\circ Y_0)$, $J_0=-Y_0'$. The axial trace has exactly
+two simple zeros per $2L$, at $0,L$ modulo $2L$, with opposite
+orientations. We use
+\[
+ \begin{gathered}
+ a(0)>37.45,\qquad f'(0)>160.54,\qquad
+ 3.037863<J_0(0)<3.037864,\\
+ |J_0'|<8689\quad(-10^{-12}\le x\le0),\qquad
+ 2.87<\rho^{-1}<2.88,\quad q_0<.676 .
+ \end{gathered}
+\]
+The reference extension follows also by real analyticity of its radial
+identities across $x=0$ on the indicated regular interval.
+Set
+\[
+ \Delta=\frac{2d}{3J_0(0)},\qquad I_t=[-\Delta e^{\nu t},1].
+\]
+Then $4\Delta<10^{-12}$. Choose $\epsilon_0>0$ small enough that
+$e^{\nu(L+\epsilon_0)}<4$. We use a second, strictly smaller input
+width $D=3\Delta/4$ in the restart proof. For $0\le h\le4\Delta$,
+\[
+ |Y_0(-h)-1-J_0(0)h|\le8689 h^2/2 .
+\]
+In particular
+\begin{equation}\label{eq:room}
+ Y_0(-\Delta)<1+.667d,\qquad
+ Y_0(-D/\rho)>1+1.43d .
+\end{equation}
+The respective linear contributions are $2d/3$ and $d/(2\rho)$.
+The second inequality keeps a positive output margin even after
+reserving one quarter of the launch collar.
+
+\paragraph{H. Anchored linear information.}
+Use the signed endpoint $A$ defined by the linear equation of Stage 2
+of \cite{paper} at this very turn. Its action is identified in
+Proposition~\ref{prop:physical-count} below. On the complex space
+$H=H^1(0,1)$ with $\|g\|_H^2=|g(0)|^2+\int_0^1|g'|^2$ assume
+$|z|=.9$ lies in the resolvent and the exterior Riesz space has
+dimension three. Assume a simple real eigenvalue $\mu>100$ with
+\[
+ Av=\mu v,\quad \Lambda A=\mu\Lambda,\quad
+ \Lambda v=1,\quad \|\Lambda\|<60.40,\quad
+ \|D_{\rm tr}-v\|_H<1.85\cdot10^{-17},
+ \qquad D_{\rm tr}=\mathcal J_0W_1 ,
+\]
+where $\mathcal J_0g=J_0^2(g\circ Y_0)$. We take the real eigenpair
+and functional on the real subspace, with the normalization of
+\cite{linear}. The trial $D_{\rm tr}$ is called $D$ in the spectral
+calculation. No strong-space spectral count is imported. Put
+\[
+ \eta=\Lambda\mathcal J_0(Z|_{[0,1]}),\qquad
+ \ell_s h=\eta^{-1}\Lambda\mathcal J_0(h|_{[0,1]}).
+\]
+The proof of $\eta\ne0$ precedes any use of this quotient.
+
+\paragraph{Proof order.}
+G1 and G2 construct the flow. G3 transfers the count and identifies
+the gauges. We then separate the label freedom on the core. G4 treats
+the exterior of the core. A sequence equation gives a graph in the
+label variables. G5 and G6 prove the two inclusions in the physical
+assertion. All constants denoted by $C$ below are finite local bounds
+and may change between occurrences. Uniformity in a return index
+will always be required. Dependence on fixed $d$ is allowed.
+
+\input{flow}
+\input{spectral}
+\input{split}
+\input{collars}
+\input{graph}
+\input{restart}
+\input{converse}
+\input{references}
+\end{document}

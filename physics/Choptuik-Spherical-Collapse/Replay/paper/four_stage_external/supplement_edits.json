@@ -1,0 +1,470 @@
+{
+  "graph": [
+    [
+      "The notation and the statement correspond to Proposition 4.1 of\n\\cite{graph:paper}. The six questions G1--G6 refer to the retention review\n\\cite{graph:referee}. Let",
+      "The notation and statement follow Proposition 4.1 in \\cite{graph:paper}.\nSection~\\ref{graph:sec:ledger} lists the proof steps. For a related\nanalysis of retention see \\cite{graph:referee}. Let"
+    ],
+    [
+      "Variables and imported results",
+      "Variables and hypotheses"
+    ],
+    [
+      "The same $n$ is evaluated at $y=Y(x)$. The first two review\nquestions concern the interpretation of this system for perturbed\ndata. In particular",
+      "We evaluate the same $n$ at $y=Y(x)$. The change of variables\nrelates the optical system to the physical flow for perturbed data\nas in Section~\\ref{graph:sec:optical-flow}. In particular"
+    ],
+    [
+      "\\paragraph{Proof order.}\nG1 and G2 construct the flow. G3 transfers the count and identifies\nthe gauges. We then separate the label freedom on the core. G4 treats\nthe exterior of the core. A sequence equation gives a graph in the\nlabel variables. G5 and G6 prove the two inclusions in the physical\nassertion.",
+      "\\paragraph{Proof structure.}\nWe construct the flow, transfer the spectral count and separate the\ngauges and label freedom. The collar estimates and a sequence equation\ngive a graph in label variables. Sections~\\ref{graph:sec:restart}\nand~\\ref{graph:sec:converse} prove both inclusions for physical returns."
+    ],
+    [
+      "G1--G2. The optical and physical flows",
+      "The optical and physical flows"
+    ],
+    [
+      "G3. The linear return on the core",
+      "The linear return on the core"
+    ],
+    [
+      "G4. The exterior collar and the strong splitting",
+      "The exterior collar and the strong splitting"
+    ],
+    [
+      "G5. From an optical orbit to genuine physical returns",
+      "From optical orbits to physical returns"
+    ],
+    [
+      "G6. The converse with a single generator",
+      "The converse with a single generator"
+    ],
+    [
+      "The optical flow and fixed-duration variation were justified in\nG1--G3.",
+      "Sections~\\ref{graph:sec:optical-flow}--\\ref{graph:sec:g3} justify the\noptical flow and fixed-duration variation."
+    ],
+    [
+      "Uniqueness in G1 therefore implies that restriction intertwines the",
+      "By Proposition~\\ref{graph:prop:optical-flow}, uniqueness implies that restriction intertwines the"
+    ],
+    [
+      "The full growing interval of G1\ncontains this strip.",
+      "This strip lies in the expanding interval of\nSection~\\ref{graph:sec:optical-flow}."
+    ],
+    [
+      "uniform finite-slab dependence in G1.",
+      "uniform dependence on finite slabs in Section~\\ref{graph:sec:optical-flow}."
+    ],
+    [
+      "by the elementary operations in G1,",
+      "by the operations in Section~\\ref{graph:sec:optical-flow},"
+    ],
+    [
+      "What the argument uses",
+      "Numerical hypotheses and proof structure"
+    ],
+    [
+      "Issue & Proof step & Location",
+      "Step & Argument & Location"
+    ],
+    [
+      "A short arithmetic check.",
+      "Rational bounds."
+    ],
+    [
+      "The companion script \\artifact{paper/stage3_graph/check_inputs.py}",
+      "The program \\artifact{paper/stage3_graph/check_inputs.py}"
+    ],
+    [
+      "This check compares the inputs of the\nproof. The existence of the echo, the rigor of the input\nenclosures and the anchored resolvent theorem remain upstream\nobligations.",
+      "This calculation compares the stated bounds. It assumes\nthe existence of the echo, the validity of the input enclosures\nand the anchored resolvent theorem."
+    ],
+    [
+      "illustrated review edition, 17 December 2026, Theorem 1.1 and\nSections 2--4. Repository revision \\texttt{4018f4be}, source",
+      "17 December 2026, Theorem 1.1 and Sections 2--4.\nCommit \\texttt{4018f4be},"
+    ],
+    [
+      "The joint error and the chosen chart are supplied by the project.",
+      "Section~\\ref{sec:rt} specifies the joint error and the chart."
+    ],
+    [
+      "All constants denoted by $C$ below are finite local bounds\nand may change between occurrences. Uniformity in a return index\nwill always be required. Dependence on fixed $d$ is allowed.",
+      "The finite local constants $C$ may vary from line to line and\ndepend on fixed $d$, but are uniform in the return index."
+    ],
+    [
+      "The local assertion",
+      "Local retention and the graph theorem"
+    ]
+  ],
+  "transfer": [
+    [
+      "Statement and logical inputs",
+      "Statement and hypotheses"
+    ],
+    [
+      "Take the smooth family of the companion paper, in units of the",
+      "Consider the smooth family of Section~\\ref{sec:positive}, in units of the"
+    ],
+    [
+      "The references are the 17 December 2026 illustrated review packet,\nin particular \\artifact{paper/four_stage_review/positive.tex}\nat the repository root.",
+      "The numerical inputs follow the specification of 17 December 2026\nin \\artifact{paper/four_stage_review/positive.tex}, relative to\nthe repository root."
+    ],
+    [
+      "in the spacelike realization argument of the paper.",
+      "in the spacelike construction of Supplement~\\ref{supp:cauchy}."
+    ],
+    [
+      "require the separate double-null argument of the paper.  This\nBondi continuation criterion gives no extension through a marginal\nsphere.",
+      "require the separate double-null construction of\nSection~\\ref{mass:subsec:annulus}. The continuation criterion in\nBondi coordinates alone gives no extension through a marginal sphere."
+    ],
+    [
+      "For clarity, the following regularity argument applies \\emph{given}\nthe regular annular solution and strict bounds in that separate\nargument.  In the paper's annular notation set",
+      "For the following regularity argument, we assume the existence of\nthe regular annular solution and the strict bounds of\nSection~\\ref{mass:sec:trap}. In the double-null coordinates of that\nsection, set"
+    ],
+    [
+      "For the negative weak cut, assume the paper's interior bounds to\nthat cut and exterior first-contact estimates on each existing\ntruncation.",
+      "For the negative weak cut, assume the interior bounds up to that cut\nand the exterior first-contact estimates of Section~\\ref{sec:global}\non each existing truncation."
+    ],
+    [
+      "same argument uses the paper's barrier",
+      "same argument uses the barrier of Section~\\ref{sec:global}"
+    ],
+    [
+      "What the nodes prove between phases",
+      "Enclosures between phase nodes"
+    ],
+    [
+      "The companion manuscript fixes the family, its normalization and\nthe theorem to which this argument applies. This supplement\nexpands the continuum enclosure and arrival lemma in\n\\artifact{paper/four_stage_review/positive.tex}. The edge estimates\nare used in that file and in \\artifact{paper/four_stage_review/global.tex}.\nThe following division of the numerical premises is useful when\nchecking the argument independently.",
+      "Theorem~\\ref{transfer:thm:entry} applies to the family and normalization\nof Section~\\ref{sec:positive}. The continuum enclosure and arrival\nestimates extend the calculation in\n\\artifact{paper/four_stage_review/positive.tex}. The edge estimates\nalso enter \\artifact{paper/four_stage_review/global.tex}.\nThe table identifies the numerical inputs to each part of the argument."
+    ],
+    [
+      "and the identification of the working streams.",
+      "and the identification of the input streams."
+    ],
+    [
+      "The new programs use Python integers and rational arithmetic.",
+      "The programs use Python integers and rational arithmetic."
+    ],
+    [
+      "Making the strict guard visible.",
+      "Strict inclusion on accepted steps."
+    ],
+    [
+      "recompiles the packet's range and sweep",
+      "recompiles the range and sweep"
+    ],
+    [
+      "The construction of the input enclosures, the internal test\n\\(E_i(T)\\le T_i\\), the accuracy of the reported maxima and the\nnominal terminal estimates remain numerical proof obligations.\nThe source directory gives the commands and required input layout.",
+      "The proof therefore requires separate justification of the input\nenclosures, the internal test \\(E_i(T)\\le T_i\\), the reported maxima\nand the nominal terminal estimates. The source directory specifies\nthe commands and input layout."
+    ],
+    [
+      "Why the growing vector has a slope",
+      "Spatial regularity of the growing vector"
+    ],
+    [
+      "This use of zero radius pays for all constraint errors at the",
+      "The zero-radius estimate accounts for all constraint errors at the"
+    ],
+    [
+      "No failed step advances the proof.",
+      "Only accepted steps enter the induction."
+    ]
+  ],
+  "trapping": [
+    [
+      "The positive branch previously required an interior calculation\nfrom the crossing solver. A negative expansion at the last grid\npoint would say little if one of the preceding intervals failed to\ncontain the solution. Here a second implementation constructs and\nchecks every intervening enclosure from the terminal polynomial\ndata. A separate run tests the published claims at their own cuts.",
+      "A negative expansion at the last grid point establishes trapping\nonly if the enclosures contain the solution at every preceding step.\nStarting from the terminal polynomial data, a second implementation\nconstructs and checks each intervening enclosure. One calculation\nuses an adaptive cover of the positive branch. A second tests the\nbounds at 994 prescribed cuts."
+    ],
+    [
+      "arguments are those of the mass supplement, Section 2.\nThis addendum discharges its numerical enclosure premise by a\nnew calculation. It retains the hypotheses of the preceding\nsigned transport and the assumptions on arithmetic in Section 2 below.",
+      "arguments are those of Section~\\ref{mass:sec:trap}. The calculation\nbelow supplies the numerical enclosures required there, under the\nsigned transport hypotheses and the arithmetic assumptions of\nSection~\\ref{trapping:sec:arithmetic}."
+    ],
+    [
+      "Published cuts & 994",
+      "Prescribed cuts & 994"
+    ],
+    [
+      "Only the second uses the domains in the published list.",
+      "Only the second uses the prescribed domains."
+    ],
+    [
+      "Neither run needs the old crossing executable or its code.",
+      "Neither run uses the original crossing solver or its source code."
+    ],
+    [
+      "\\paragraph{Reading guide.}\nSections 2--4 follow the data from the phase interpolant to fixed\nareal radius. Section 5 derives the boundary values supplied by the\nregular center, and Section 6 proves the stepwise enclosure. Sections\n7--9 give the checked margins, mass conversion and reproduction\ninstructions. All displayed decimal bounds are exact rationals.",
+      "\\paragraph{Construction of the enclosures.}\nWe transfer the phase interpolant to fixed areal radius and derive\nthe boundary values at the regular center. The stepwise enclosure\nthen gives the margins used in the mass conversion in\nSection~\\ref{trapping:sec:scale}. All displayed decimal bounds are\nexact rationals."
+    ],
+    [
+      "\\section{Inputs and outward arithmetic}",
+      "\\section{Inputs and outward arithmetic}\\label{trapping:sec:arithmetic}"
+    ],
+    [
+      "What the incoming estimates supply.",
+      "Incoming estimates."
+    ],
+    [
+      "Identifying the input.",
+      "Identification of the terminal data."
+    ],
+    [
+      "scalar equation as in Section 2.2 of the mass supplement.",
+      "scalar equation as in Section~\\ref{mass:subsec:seam}."
+    ],
+    [
+      "and induction give the entire verified interval. Section 2.3 of\nthe mass supplement gives smooth compatibility with the center",
+      "and induction give the entire verified interval.\nSection~\\ref{mass:subsec:annulus} gives smooth compatibility with the center"
+    ],
+    [
+      "The final program checks closed coverage",
+      "The program checks closed coverage"
+    ],
+    [
+      "Independent comparison with the published targets.",
+      "Comparison at the prescribed cuts."
+    ],
+    [
+      "For a published time",
+      "For a prescribed time"
+    ],
+    [
+      "published trapping inputs to each worker",
+      "prescribed trapping inputs to each worker"
+    ],
+    [
+      "corresponding published interval.",
+      "corresponding reference interval."
+    ],
+    [
+      "They do not reconstruct the old program's particular trial slopes",
+      "They do not reconstruct the original solver's trial slopes"
+    ],
+    [
+      "Consequence for the final mass and reproduction",
+      "Final mass bound and reproducibility"
+    ],
+    [
+      "Assume also the exterior estimates and limiting argument of the\nmass supplement.",
+      "Assume also the exterior estimates and limiting argument of\nSupplement~\\ref{supp:mass}."
+    ],
+    [
+      "The last row of Section 8.4 of the mass\nsupplement gives upward bounds on the energy and late pairing",
+      "The last row of the table in Section~\\ref{mass:subsec:scalar}\ngives upward bounds on the energy and late pairing"
+    ],
+    [
+      "\\paragraph{Evidence and reruns.}\nAll new verifier files are in",
+      "\\paragraph{Reproducibility.}\nThe programs are in"
+    ],
+    [
+      "Use the raw clock tree in the review release. To verify against",
+      "The inputs include the archived raw clock tree. To compare with"
+    ],
+    [
+      "had no old trapping directory. The second added the published\nclaim list.",
+      "excluded the original trapping directory. The second used the\nprescribed list of cuts and bounds."
+    ],
+    [
+      "\\paragraph{References within the project.}\nThe manuscript and companion proofs are available in these directories.",
+      "\\paragraph{Source data and dependencies.}\nThe calculations use the following sources."
+    ],
+    [
+      "The Cauchy realization and the other branches remain separate\nreview obligations.",
+      "The trapping calculation assumes positive entry. The two-sided\nthreshold also requires Section~\\ref{sec:global} and the Cauchy\nidentification in Supplement~\\ref{supp:cauchy}."
+    ],
+    [
+      "\\file{--stage4 tmp/new-review/stage4}",
+      "\\texttt{--stage4} \\file{tmp/new-review/stage4}"
+    ],
+    [
+      "Why this encloses the solution.",
+      "Enclosure of the solution."
+    ],
+    [
+      "Keeping the phase and radius together.",
+      "Joint phase and radius bounds."
+    ]
+  ],
+  "mass": [
+    [
+      "All conclusions here are conditional on the one cylinder bound",
+      "All conclusions here assume the single cylinder bound"
+    ],
+    [
+      "All estimates of Section~\\ref{mass:sec:barriers} now\nhold unconditionally on the escaping interval under the stated\nlaunch and trapping inputs.",
+      "This closes the bootstrap. Under the stated launch and\ntrapping inputs, all estimates of Section~\\ref{mass:sec:barriers} hold\nthroughout the escaping interval."
+    ],
+    [
+      "Hence this calculation validates\nevery \\(E_I\\) used below, conditional on the signed transport error.",
+      "Given the signed transport error bound,\nthis calculation validates every \\(E_I\\) used below."
+    ],
+    [
+      "In particular the argument is conditional on the measured\nface errors being bounds for the actual family at the same radius\nclock, and on validity of the numerical enclosures on whole cells.",
+      "In particular, we assume that the measured face errors\nbound those of the actual family at the same radius clock and that\nthe numerical enclosures hold throughout each cell."
+    ],
+    [
+      "The conclusions in the maximal globally hyperbolic Cauchy development\nrequire also the identification of that characteristic region and its\nend with the Cauchy future. That identification is a separate obligation.",
+      "The conclusions in the maximal globally hyperbolic development\nalso require the identification of the characteristic region and\nits end with the Cauchy future in Supplement~\\ref{supp:cauchy}."
+    ],
+    [
+      "Guide to the argument.",
+      "Continuation and mass limits."
+    ],
+    [
+      "Sections \\ref{mass:sec:trap} and \\ref{mass:sec:exterior} can be read independently.\nSection~\\ref{mass:sec:escape} joins them before any late-time estimates.",
+      "Section~\\ref{mass:sec:escape} combines the trapping estimate of\nSection~\\ref{mass:sec:trap} with the exterior construction of\nSection~\\ref{mass:sec:exterior} before any late-time estimates."
+    ],
+    [
+      "What is assumed and what is checked",
+      "Numerical hypotheses and scope of the checks"
+    ],
+    [
+      "The crossing solver's full interior arithmetic remains a numerical\npremise.",
+      "The estimates assume the validity of the crossing solver's\ninterval arithmetic throughout the interior."
+    ],
+    [
+      "\\subsection{The seam supplied by a smooth center}",
+      "\\subsection{The seam supplied by a smooth center}\\label{mass:subsec:seam}"
+    ],
+    [
+      "\\subsection{A regular double-null annulus}",
+      "\\subsection{A regular double-null annulus}\\label{mass:subsec:annulus}"
+    ],
+    [
+      "\\subsection{Directed scalar arithmetic from the edge to the final mass}",
+      "\\subsection{Directed scalar arithmetic from the edge to the final mass}\\label{mass:subsec:scalar}"
+    ],
+    [
+      "We use the smooth complete initial data in the companion paper,\nits collar bounds in \\artifact{boundary/edge.json}, and the core\ncontinuation and edge errors in the Stage 4 transfer supplement.",
+      "The initial data are the smooth complete data of \\cite{mass:paper}.\nWe use the collar bounds in \\artifact{boundary/edge.json}, together\nwith the core continuation and the estimates for the errors along\nthe inner generator in Supplement~\\ref{supp:transfer}."
+    ],
+    [
+      "Which cuts reach the asymptotic end?",
+      "Escaping cuts and the asymptotic end"
+    ],
+    [
+      "They do not import the review solvers.",
+      "They do not import the solvers used in the original calculation."
+    ],
+    [
+      "With the additional raw working tree the checker compares both",
+      "Given the raw proposals, the checker compares both"
+    ],
+    [
+      "The following distinctions locate the remaining numerical obligations\nfor a referee who wishes to check the implications independently.",
+      "The table distinguishes the estimates derived in this supplement\nfrom the inputs required at each step."
+    ],
+    [
+      "illustrated review manuscript, 17 December",
+      "17 December"
+    ],
+    [
+      "companion proof supplement, 17 December",
+      "proof supplement, 17 December"
+    ],
+    [
+      "It also pays for a late-time\nflux estimate on a much larger cylinder.",
+      "The same lower bound controls the\nlate-time flux estimate on a much larger cylinder."
+    ],
+    [
+      "Why the interval test gives an actual solution.",
+      "Existence within the interval bounds."
+    ],
+    [
+      "The reference release is \\artifact{four-stage-illustrated-2026-12-17}.",
+      "Archive \\artifact{four-stage-illustrated-2026-12-17}."
+    ]
+  ],
+  "dispersion": [
+    [
+      "What remains conditional for the family.",
+      "Remaining assumptions for the family."
+    ],
+    [
+      "When can a finite calculation certify that a wave disperses forever?\nA small derivative on a central ball leaves open the possibility of\na large incoming pulse farther out.",
+      "A small derivative on a central ball does not exclude a large\nincoming pulse farther out."
+    ],
+    [
+      "This also gives a short way to identify the entire Cauchy future\non this side of the threshold.",
+      "These estimates enter the identification of the Cauchy future\non the dispersive side of the threshold."
+    ],
+    [
+      "For the manuscript's tapered family, fix",
+      "For the tapered family of Section~\\ref{sec:positive}, fix"
+    ],
+    [
+      "\\paragraph{How to read the proof.}\nSection~\\ref{dispersion:sec:local} proves local continuation in the norm controlled\nby the barrier. Section~\\ref{dispersion:sec:weak} and Appendix~\\ref{dispersion:sec:checks}\nare the application to this particular family. The general theorem\nresumes in Section~\\ref{dispersion:sec:barrier} and ends in\nSection~\\ref{dispersion:sec:geodesics}. Section~\\ref{dispersion:sec:slice} treats the\nearlier region between the spacelike data and the original cone,\nand proves equality of futures without assuming that equality in H4.",
+      "\\paragraph{Proof of dispersion and its application.}\nSection~\\ref{dispersion:sec:local} proves local continuation in the norm\ncontrolled by the barrier. Sections~\\ref{dispersion:sec:barrier}--\\ref{dispersion:sec:geodesics}\nderive global existence, decay and geodesic completeness.\nSections~\\ref{dispersion:sec:weak} and~\\ref{dispersion:sec:checks} treat\nthe prescribed family. Section~\\ref{dispersion:sec:slice} constructs\nthe region between the spacelike data and the original cone and proves\nequality of futures. H4 does not assume that equality."
+    ],
+    [
+      "Theorem 1.1 and Sections 4, 6 and 7 of the Stage 4 transfer\nsupplement [2].",
+      "Theorem~\\ref{transfer:thm:entry} and Sections~\\ref{transfer:sec:comparison},\n\\ref{transfer:sec:transient} and~\\ref{transfer:sec:handoff} of Supplement~\\ref{supp:transfer} [2]."
+    ],
+    [
+      "as in Section 3 of the mass supplement.",
+      "as in Section~\\ref{mass:sec:exterior}."
+    ],
+    [
+      "Here we detail the other checks and their boundary of validity.",
+      "The following tests concern the numerical inputs and their scope."
+    ],
+    [
+      "A check using the records",
+      "Verification of the numerical records"
+    ],
+    [
+      "Controls and remaining inputs",
+      "Control tests and numerical hypotheses"
+    ],
+    [
+      "Remaining assumptions for the family.",
+      "Compatibility of the numerical inputs."
+    ],
+    [
+      "No conclusion here certifies the other alternatives of [1].",
+      "The argument concerns only the negative branch of [1]."
+    ],
+    [
+      "\\section*{References and version}",
+      "\\section*{References for \\thesupp}"
+    ],
+    [
+      "Illustrated review version, 17 December 2026,",
+      "17 December 2026,"
+    ],
+    [
+      "Why this suffices for the maximal development",
+      "Identification with the maximal development"
+    ]
+  ],
+  "cauchy": [
+    [
+      "There are two questions between them. Can one fill the region\nfrom the slice to the cone without changing the prescribed future?\nCould the maximal Cauchy development contain further regular\nevents missing from the characteristic construction?\n\nWe construct the earlier region, then answer the second question\nby following two radial null curves from each event to the\nspacelike slice.",
+      "Two inclusions relate these descriptions. We construct the region\nbetween the slice and the cone while preserving the prescribed\nfuture, then embed the resulting spacetime in the maximal Cauchy\ndevelopment.\n\nFor the reverse inclusion we trace two radial null curves from\neach regular event in the maximal future to the spacelike slice."
+    ],
+    [
+      "What is established and what is imported",
+      "Cauchy identification and its hypotheses"
+    ],
+    [
+      "Review item & Issue & Argument here",
+      "Identifier & Topic & Proof or source"
+    ],
+    [
+      "CG-8 & Manuscript being supplemented\n& Illustrated edition \\cite{cauchy:paper}, with the local companions\nlisted below",
+      "CG-8 & Sources and hypotheses\n& Theorem 1.1 of \\cite{cauchy:paper} and related proofs"
+    ],
+    [
+      "\\paragraph{Review checks.}\nThe companion \\artifact{paper/global_cauchy/check_bounds.py}",
+      "\\paragraph{Arithmetic and symbolic checks.}\nThe program \\artifact{paper/global_cauchy/check_bounds.py}"
+    ],
+    [
+      "illustrated review edition, 17 December 2026, revision\n\\texttt{4018f4be}, Theorem 1.1 and Sections 4--6.",
+      "17 December 2026, commit \\texttt{4018f4be}, Theorem 1.1 and\nSections 4--6."
+    ],
+    [
+      "See the 17 December independent review,",
+      "The identifiers CG-1 to CG-8 refer to the analysis of 17 December in"
+    ],
+    [
+      "and \\artifact{DERIVATIONS.md}, especially the reverse axis argument.",
+      "and \\artifact{DERIVATIONS.md}. See in particular the reverse axis argument."
+    ]
+  ]
+}

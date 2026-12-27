@@ -1,0 +1,498 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\newcommand{\paperauthor}{Bojan Tunguz}
+\newcommand{\paperaffiliation}{TabulAI}
+\newcommand{\paperemail}{bojan@tabul.ai}
+\newcommand{\paperkeywords}{Critical collapse, massless scalar field, discrete self-similarity, Bondi mass}
+\hypersetup{bookmarksdepth=2,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={A spherical threshold for scalar collapse and the final Bondi mass},
+  pdfsubject={A computer-assisted proof with independent numerical enclosures},
+  pdfauthor={\paperauthor},pdfkeywords={\paperkeywords},
+  pdfinfo={Affiliation={\paperaffiliation},Email={\paperemail}}}
+\title{\color{deep}\bfseries A spherical threshold for scalar collapse\\[3pt]
+  and the final Bondi mass\\[7pt]
+  {\large\mdseries\itshape A computer-assisted proof in four stages}}
+\author{\paperauthor\\[2pt]
+  \normalsize\paperaffiliation\\[-2pt]
+  \small\href{mailto:\paperemail}{\texttt{\paperemail}}}
+\date{\normalsize 26 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\itshape\color{deep}Scalar collapse and Bondi mass}
+\fancyhead[R]{\small\color{deep}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\providecommand{\mathscr}{\mathcal}
+\newcommand{\artifact}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip 7pt\small\noindent{\sffamily\bfseries\color{sea}#1.}\enspace #2\par}
+\makeatother
+\newcommand{\illustrate}[3]{%
+  \begin{figure}[!htbp]
+  \centering
+  \pdfbookmark[2]{Figure \number\numexpr\value{figure}+1\relax. #2}{art.#1}%
+  \input{figures/#1}\par
+  \hypersetup{pdfview=Fit}%
+  \caption[#2]{\textbf{#2} #3}\label{fig:#1}
+  \end{figure}}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\setcounter{tocdepth}{1}
+\widowpenalty=5000
+\clubpenalty=5000
+\definecolor{warm}{HTML}{B54C21}
+\newcommand{\normw}[1]{\left\|#1\right\|_w}
+\newcommand{\scri}{\mathcal I^+}
+\newcommand{\file}[1]{{\small\nolinkurl{#1}}}
+\newcounter{supp}
+\renewcommand{\thesupp}{S\arabic{supp}}
+\newcommand{\collectproof}[4]{%
+ \clearpage\begingroup
+ \refstepcounter{supp}\label{supp:#1}
+ \pdfbookmark[0]{\thesupp. #2}{supplement.#1}
+ \fancyhead[R]{\small\color{deep}\thesupp\enspace #3}
+ \setcounter{section}{0}\setcounter{equation}{0}
+ \renewcommand{\thesection}{\thesupp.\arabic{section}}
+ \renewcommand{\theHsection}{supp.\arabic{supp}.\arabic{section}}
+ \renewcommand{\theequation}{\thesupp.\arabic{equation}}
+ \renewcommand{\theHequation}{supp.\arabic{supp}.\arabic{equation}}
+ \renewcommand{\refname}{References for \thesupp}
+ \noindent{\sffamily\bfseries\color{sea}PROOF SUPPLEMENT \thesupp}\par
+ \medskip\noindent{\Large\bfseries\color{deep}#2\par}
+ \medskip{\small\noindent\textbf{Role in the proof.} #4\par}
+ \medskip\hrule\medskip
+ \input{supplements/#1}\clearpage\endgroup}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Choptuik found two patterns in numerical simulations of a collapsing
+scalar field. As he tuned the initial pulse towards the threshold
+of black hole formation, the central wave repeated itself on smaller
+and smaller scales. Just above threshold, the black hole mass
+fell towards zero with an exponent near \(0.37\). We give a
+computer-assisted proof connecting these observations in spherical
+symmetry for a real massless scalar field in \(3+1\) dimensions.
+
+Starting from the analytic echo of Reiterer and Trubowitz, we count
+one growing physical mode and prove a nonlinear converse. The nearby
+core profiles that stay close at every return form a \(C^1\)
+hypersurface. We construct one smooth, asymptotically flat Cauchy
+family crossing it at \(p=0\), with a prescribed exterior.
+In an explicit interval the negative side disperses, the critical
+member develops unbounded central curvature, and the positive
+side forms a~trapped~sphere.
+
+A half echo shrinks radius by \(e^{-T}\) and multiplies the growing
+mode by \(\mu\). On the positive side the first marginal sphere on
+a chosen incoming ray gives a lower bound. Controlling later infall
+gives the upper bound. For the final Bondi mass \(M_f\) after all
+accretion we obtain
+\[
+ .03010450 < \frac{M_f}{R_0p^\gamma} < 345755,\qquad
+ \gamma=\frac{T}{\log\mu}=0.373960716012574\ldots .
+\]
+These bounds imply a vanishing mass gap and determine the logarithmic
+exponent for this family. They establish neither a log-periodic
+prefactor nor universality across families.
+
+\medskip
+\noindent\textit{Keywords.} \paperkeywords.
+\end{abstract}
+
+\vfill
+\begin{center}
+ \input{figures/echoes}\par
+ \small\raggedright
+ {\sffamily\bfseries\color{sea}Three echoes.} Each strip between
+ vertical lines spans one full echo in log radius. The field gradient
+ repeats in rescaled coordinates as the physical core shrinks.
+ Figure~\ref{fig:wave} gives the axes and color scale for one cycle.
+\end{center}
+\clearpage
+\begingroup\small\tableofcontents\endgroup
+\medskip
+\noindent{\large\bfseries\color{deep}Proof supplements}\par
+\smallskip
+\newcommand{\guideentry}[2]{\noindent\hyperref[supp:#1]{\ref*{supp:#1}\quad #2}\enspace\dotfill\enspace\pageref{supp:#1}\par}
+\guideentry{graph}{Local dynamics and the converse for retained profiles}
+\guideentry{transfer}{From polynomial bounds to a uniform nonlinear induction}
+\guideentry{trapping}{Enclosing the first marginal sphere}
+\guideentry{mass}{Exterior flux, completeness and the final mass}
+\guideentry{dispersion}{Dispersion, decay and geodesic completeness}
+\guideentry{cauchy}{Spacelike data and both Cauchy inclusions}
+\bigskip
+\noindent{\large\bfseries\color{deep}Structure of the proof}\par\smallskip
+\noindent
+Theorem~\ref{thm:main} on page~\pageref{thm:main} separates the
+local result under H1--H2 from the global conclusions under H1--H4.
+Section~\ref{sec:comparison} on page~\pageref{sec:comparison} compares
+the departure scale, the first marginal sphere and the final Bondi
+mass in the recent literature.
+
+The spectral splitting of Section~\ref{sec:spectrum} underlies the
+local graph construction in Section~\ref{sec:graph} and
+Supplement~\ref{supp:graph}. The global mass law uses a separate
+quantitative induction. Section~\ref{sec:positive} specifies the family
+and the return index. Supplement~\ref{supp:transfer} proves uniformity
+in that index. At the last restart the proof splits by sign. Both
+branches require the Cauchy identification in Supplement~\ref{supp:cauchy}.
+
+For positive parameters, Supplement~\ref{supp:trapping} encloses the
+first marginal sphere and Supplement~\ref{supp:mass} controls later
+infall. The bounds in Theorem~\ref{thm:main} use the adaptive cover
+of 992 intervals. The 994 prescribed cuts give a separate comparison.
+For negative parameters, Supplement~\ref{supp:dispersion} derives
+dispersion and completeness from the estimates on a single cone.
+
+\bigskip
+\noindent{\large\bfseries\color{deep}Scope of verification}\par\smallskip
+\noindent
+Theorem~\ref{thm:main} assumes the numerical enclosures
+and the smooth Cauchy theory specified in Section~\ref{sec:main}.
+Appendix~\ref{sec:audit} distinguishes the calculations reproduced
+in full from those checked on selected samples. These tests assess
+numerical reproducibility. They do not independently validate the
+entire proof or certify the software.
+\clearpage
+\section{Introduction}\label{sec:main}
+
+Can a pulse of scalar radiation form a black hole of arbitrarily
+small mass while the energy of the pulse stays bounded away from zero?
+In 1993 Choptuik \cite{Choptuik} studied this question numerically
+by varying one parameter in the initial data. On one side of a
+critical value the pulse dispersed. On the other it formed a black
+hole. As he tuned the parameter towards the threshold, two striking
+patterns emerged.
+
+First, the central part of the wave repeated itself on successively
+smaller scales. Finer tuning revealed more of these \emph{echoes}.
+Second, the black hole mass decreased towards zero approximately
+as the distance to threshold raised to the power \(0.37\).
+Different initial pulses exhibited much the same echoing pattern
+and exponent. This apparent universality made it natural to look
+for a common dynamical explanation.
+
+Figure~\ref{fig:wave} shows one echo. To follow the shrinking core,
+measure radius in units of its moving outer radius \(R\). A vertical
+slice through the color plot then shows the whole core, from the
+center at the bottom to the outer edge at the top.
+
+\illustrate{wave}{One echo of the scalar field.}{%
+Read from left to right as \(s=\log(R_0/R)\) increases. The two
+peaks at the center reappear as troughs after time \(T\). After
+\(2T\) the original profile returns, now at about \(3.2\%\) of
+the initial radius. The colors show the signed gradient of
+\(\psi=\phi/\sqrt2\) in \(y=r/R\). Both panels use samples of the
+Reiterer--Trubowitz reference solution \cite{RT} in the coordinates
+of Section~\ref{sec:rt}. Interpolation is for display only.}
+
+\clearpage
+\subsection{From numerical observations to analytical results}
+
+\paragraph{A single unstable direction.}
+Reiterer and Trubowitz \cite{RT} proved that the Einstein equations
+with a real massless scalar field admit an analytic, discretely
+self-similar solution from the regular center through the past light
+cone of the accumulation point. Discrete self-similarity means that
+the same profile recurs after a fixed rescaling. Their proof left
+open how nearby solutions behave. Gundlach's numerical perturbation
+analysis \cite{Gundlach} identified a single growing spherical mode
+and predicted a mass exponent near \(0.374\). Gon\c calves
+\cite[Main Theorem, part~(2)]{Goncalves} reports a computer-assisted
+count of one physical growing mode for radially analytic Floquet profiles.
+
+Under H1 and H2 below we obtain this count for the linearized
+half-return. Two other nondecaying directions correspond to
+changes of phase and radial scale. With these choices fixed,
+nearby core profiles stay
+close at every return if and only if they lie on a particular \(C^1\)
+hypersurface. Their rescaled profiles then converge to the echo.
+Locally, one scalar equation defines the hypersurface. A family
+that crosses it transversely can therefore reach it by tuning one
+parameter. Figure~\ref{fig:graph} illustrates the crossing.
+
+\paragraph{The departure scale.}
+A full echo has period \(2T\simeq3.44545\) in logarithmic radius.
+In half an echo the reference radius shrinks by a factor \(e^{-T}\)
+and the scalar wave reverses sign. We undo this sign change before
+comparing profiles. In this \emph{signed half-return} the growing
+mode is multiplied by \(\mu\simeq100.15\). Reducing its initial
+amplitude by a factor of \(\mu\) therefore delays its arrival at a
+fixed amplitude by one half echo in the linearized evolution.
+Choose \(p=0\) at the transverse crossing and let \(n\) count the
+half echoes up to this reference amplitude. Starting from radius
+\(R_0\), we obtain
+\[
+ n=\frac{\log(1/|p|)}{\log\mu}+O(1),\qquad
+ \frac{R_n}{R_0}=e^{-nT}\asymp |p|^{T/\log\mu}.
+\]
+Here \(\asymp\) means bounds in both directions by fixed positive
+factors. Section~\ref{sec:positive} proves that the nonlinear
+solution reaches the required amplitude range at this scale
+(Figure~\ref{fig:departure}).
+
+\paragraph{The effect of later infall.}
+The mass left after radiation has escaped to infinity is the
+\emph{final Bondi mass}. A trapped sphere of radius comparable to
+\(R_n\) gives a lower bound. As P\"urrer, Husa and Aichelburg
+\cite[pp.~8--9 in the preprint]{PHA} emphasize, a horizon estimate
+leaves matter outside it unaccounted for. Later infall could
+overwhelm the scale \(R_n\). We prescribe
+the exterior together with the core and bound the incoming radiation
+up to the last escaping cone. This keeps the final mass comparable
+to \(R_n\) arbitrarily close to threshold. Figure~\ref{fig:mass}
+shows how the two bounds determine the exponent.
+
+\illustrate{outcomes}{Three futures for one family.}{%
+The arrows sketch dispersion and collapse. At \(p=0\) the core
+echoes on ever smaller scales and central curvature becomes unbounded.}
+
+\clearpage
+\subsection{A threshold and a mass law for one family}
+
+Crespo, de Oliveira and Winicour \cite[Fig.~10]{Crespo} observed scaling
+of the final Bondi mass down to their numerical resolution. Luk, Oh and
+Yang \cite[Corollary~1.6]{LOY} proved that the ratio of final to initial
+Bondi mass has infimum zero over spherical characteristic data forming
+trapped surfaces and black holes. This leaves open the rate along a
+single family.
+
+\paragraph{Observables at threshold.}
+For analytic cone data, Hernanz \cite{Hernanz} reports a power law
+for the length at departure from the echo. Matuzas
+\cite{Matuzas,MatuzasPulses} studies the Hawking mass of the first
+marginal sphere on a marked incoming ray. Under additional global
+hypotheses his law bounds the final Bondi mass from below. Here we
+bound the final mass from both sides for one smooth family.
+Section~\ref{sec:comparison} compares the data and hypotheses.
+
+In geometrical units with signature \((-,+,+,+)\), write
+\[
+  \operatorname{Ric}(g_4)=2\,d\phi\otimes d\phi,\qquad
+  \Box_{g_4}\phi=0,\qquad
+  1-\frac{2m}{r}=g_4^{-1}(dr,dr).
+\]
+Here \(r\) is areal radius and \(m\) is Hawking mass. On an outgoing
+cone reaching future null infinity, \(M_B=\lim_{r\to\infty}m\)
+is its Bondi mass. The final Bondi mass \(M_f\) is the limit of
+\(M_B\) along these cones towards the future end. The black hole
+region consists of points that cannot signal future null infinity.
+
+\begin{theorem}[Local dynamics and global outcomes]\label{thm:main}
+Under H1 and H2 below, the signed half-return about the analytic echo has
+one simple expanding physical direction after the two coordinate
+directions are removed. On the normalized \(C^2([0,1+d])\) section
+of Section~\ref{sec:graph}, for each fixed \(0<d\le10^{-50}\), the nearby profiles
+that remain close at every return form locally a codimension-one
+\(C^1\) graph. Their returns converge to the echo in \(C^2\).
+The neighborhood may depend on \(d\).
+
+Under H1--H4, there is a smooth family of complete, one-ended,
+initially untrapped, asymptotically flat spherical Cauchy data on
+\(\mathbb R^3\) with regular center, realizing the cone of
+Section~\ref{sec:positive}. Let \(p\) be the coefficient of the
+prescribed projected direction \(Z\) there and \(R_0\) the initial
+areal radius of the selected incoming generator (common units \(R_0=1\)). In the maximal
+globally hyperbolic development, throughout the closed interval
+\[
+        -3.39\cdot10^{-90}\ \le p\le\ 3.11\cdot10^{-90},
+\]
+the following alternatives hold.
+\begin{enumerate}
+\item For \(p<0\) the future is causally geodesically complete, every
+point can signal infinity, and \(M_B\) tends to zero.
+\item At \(p=0\) central curvature is unbounded in finite central
+proper time. Every earlier outgoing cone escapes, with finite total
+Bondi duration from the prescribed cone to the limiting cut.
+\item For \(p>0\) there is a strictly trapped sphere, a black hole
+region and complete future null infinity. With \(T\) the physical
+log-radius half-period and \(\mu\) the growing signed multiplier,
+\begin{gather}
+  .03010450\,p^\gamma < M_f/R_0 < 345755\,p^\gamma ,
+ \qquad \gamma=T/\log\mu ,\label{eq:main}\\
+ .3739607160125740501777636897 < \gamma
+ < .3739607160125741071499643380 .\label{eq:gamma}
+\end{gather}
+\end{enumerate}
+Zero is the unique threshold in the interval. The family crosses the graph transversely.
+\end{theorem}
+
+\clearpage
+\subsection{No mass gap and the scope of the result}
+
+The constants in \eqref{eq:main} suffice to prove both limits
+\[
+ \lim_{p\downarrow0} M_f(p)=0,\qquad
+ \lim_{p\downarrow0}\frac{\log(M_f(p)/R_0)}{\log p}=\gamma .
+\]
+The initial Bondi mass stays bounded away from zero. By radial
+monotonicity it dominates the Hawking mass at \(R_0\), which is
+positive at \(p=0\) by Section~\ref{sec:global} and continuous in
+\(p\). Thus the fraction of the initial mass that remains also
+tends to zero along this family.
+
+The estimates allow \(M_f/(R_0p^\gamma)\) to oscillate. They do not
+imply convergence along sequences with \(\log p\) fixed modulo
+\(\log\mu\), as required for the modulation suggested by
+\cite{Gundlach,HodPiran}.
+Section~\ref{sec:comparison} distinguishes Theorem~\ref{thm:main}
+from the stronger claims in the notes on modulation. The hypersurface
+describes the rescaled core locally. Extending the mass bounds to
+other data would require control of their exteriors as well.
+
+Rigorous threshold constructions in other settings include extremal
+collapse for Einstein--Maxwell--Vlasov matter \cite{KehleUnger}, the charged setting near extremality \cite{AKU}, and
+scalar collapse in \(2+1\) dimensions with a negative cosmological
+constant \cite{Cicortas}.
+
+\subsection{Hypotheses and structure of the proof}
+
+\begin{description}
+\item[H1. Background.] The residual, inverse, exterior and geometry
+bounds of Section~\ref{sec:rt} enclose the stated quantities for
+the same reference coefficients and joint error ball.
+\item[H2. Linear and local estimates.] The trial, panel, gain and
+finite matrix inequalities of Section~\ref{sec:spectrum}, including
+the numerical bounds on the tails, and the section and derivative
+inequalities used in Proposition~\ref{prop:local-graph} hold in
+their specified norms on their stated domains. The additional
+estimate in Lemma~\ref{lem:single-turn} is separate.
+\item[H3. Finite-amplitude estimates.] The coefficient, defect,
+jump, response, restart and interval inequalities in
+Sections~\ref{sec:positive} and~\ref{sec:global} hold on the listed
+closed sets, including the simultaneous bounds at common faces.
+\item[H4. Smooth Cauchy theory.] We use smooth local existence,
+geometric uniqueness and the existence and universal property of
+the marked maximal globally hyperbolic development for Einstein--scalar
+data \cite{Ringstrom}.
+\end{description}
+
+H1--H3 concern the validity of the numerical enclosures, including
+their arithmetic. The spectral count, transfer to actual solutions,
+iteration for arbitrarily small nonzero \(p\) and both inclusions
+identifying the Cauchy future are deductions. In particular H4
+supplies no global comparison between a cone and a spacelike slice.
+See Section~\ref{sec:global} and \ref{supp:cauchy} for that argument.
+
+After \(j\) returns the bound \(O(41.25^j)\) on the remaining modes
+gives decay relative to \(\mu^j\). The spectral count at radius
+\(.9\) gives absolute decay once the gauges are fixed. The parameter window follows from a
+separate nonlinear induction and requires no numerical graph radius. Appendix~\ref{sec:audit} details the arithmetic and replay.
+Decimal bounds are rational endpoints. The symbol \(\simeq\)
+marks approximations. File paths are relative to \artifact{review/}
+unless otherwise specified.
+
+\clearpage
+\subsection{Conventions and quantitative dependencies}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.205\linewidth}p{.745\linewidth}@{}}
+\toprule
+Quantity & Convention throughout the proof\\
+\midrule
+Scalar & \(\psi=\phi/\sqrt2,\ h=(r\psi)_r\). Thus
+\(q=h-\psi=r\psi_r\) and \(Q=rh_r\) in physical radius.\\[2pt]
+Time & Central proper time is \(U\) in Section~\ref{sec:global}.
+Characteristic transport there uses \(t=U/2\). The radius clock
+is \(s=\log(R_0/R_b)\) on the selected generator.\\[2pt]
+Echo & \(\nu\) is the RT scale. Optical duration \(2\pi\)
+corresponds to radius time \(T\), with a scalar sign reversal.
+The growing multiplier of the signed map is \(\mu\).\\[2pt]
+Profile & In the core \(y=r/R_b\) and \(w=h_y\).
+In physical radius \(w=h_r\) in Section~\ref{sec:global}.
+These agree initially in units \(R_0=1\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Precision of the numerical bounds.}
+A smaller upper error can replace a larger one in an increasing
+majorant. In expressions involving cancellation or high powers,
+rounding an input can invalidate a strict inequality.
+\begin{description}
+\item[Echo.] The joint correction is smaller than \(2^{-286}\).
+The geometry and the later charts can still charge \(2^{-277}\).
+\item[Growing mode.] The combined trial estimate is below
+\(6.101761\cdot10^{-16}\). The gain argument allows
+\(6.104\cdot10^{-16}\). The multiplier bounds themselves appear
+at full precision in \eqref{eq:spec-mu}.
+\item[Entry into the last returns.] The sign-specific window tests
+raise the upper multiplier to the 43rd power. A rounded value of
+\(100.154\) works in the later mass lower bound but loses the
+positive window test. The last sixteen small steps give
+\(E_{n-5}<.001629612\), inside the .015 allowance used at launch.
+\item[Dispersion.] The largest terminal core bound for \(|Q|\)
+is .108687509388. The bound .35 on a complete cone needs a
+separate argument outside the core.
+\item[Collapse.] The lower coefficient uses the phase and radius
+of the same interval. The upper coefficient uses the exterior
+energy endpoint before rounding to .005898. The two estimates
+meet only after passing to the mass at infinity.
+\end{description}
+\noindent
+Sections~\ref{sec:positive} and~\ref{sec:global} follow different
+parts of the same solution. We normalize the radius at each restart
+before applying the bounds and restore physical units before comparing
+masses. Appendix~\ref{sec:audit} lists the corresponding computations
+and their common inputs.
+
+\clearpage
+\input{echo}
+\input{spectrum}
+\input{graph}
+\input{positive}
+\input{global}
+\input{scope}
+\appendix
+\input{audit}
+\input{refs}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\collectproof{graph}{Local dynamics and the converse for retained profiles}{Local dynamics}{%
+For each fixed collar, the spectral splitting in Section~\ref{sec:spectrum},
+the fixed-time graph and the comparison of moving returns yield the
+equivalence in Section~\ref{sec:graph}. The separate one-return estimates
+in that section give no radius for the graph.}
+\collectproof{transfer}{From polynomial bounds to a uniform nonlinear induction}{Uniform induction}{%
+Section~\ref{sec:positive} supplies the reconstructed one-turn and
+launch inequalities. The induction makes these finite tests uniform
+in the number of preceding returns. At the common early edge the
+comparison is at equal log-radius \(s\). The reset displacement
+requires the speed floor \(3.30462\) in the main argument. The
+rounded value \(3.30\) alone is insufficient.}
+\collectproof{trapping}{Enclosing the first marginal sphere}{Trapping}{%
+The adaptive cover of 992 closed intervals supplies the lower
+constant in Theorem~\ref{thm:main}. The calculation at 994 prescribed
+cuts provides a separate comparison. The exterior bound uses the
+radius and matching scale of Section~\ref{sec:positive} together.}
+\collectproof{mass}{Exterior flux, completeness and the final mass}{Exterior and mass}{%
+The characteristic continuation and limiting arguments below include
+the 994-interval calibration. For the sharper upper bound in
+Theorem~\ref{thm:main}, Section~\ref{sec:positive} combines the
+992-interval radius with its corresponding exterior estimate and
+barrier constant. Supplement~\ref{supp:cauchy} identifies the end.}
+\collectproof{dispersion}{Dispersion, decay and geodesic completeness}{Dispersion}{%
+The bounds on the 112 intervals in Section~\ref{sec:global} imply
+the weak-cut hypothesis. Section~\ref{dispersion:sec:checks} gives
+a separate comparison. The late bound uses \(\max(k_b,.245)\).}
+\collectproof{cauchy}{Spacelike data and both Cauchy inclusions}{Cauchy realization}{%
+H4 supplies the smooth Cauchy theory. The construction establishes
+regularity at the center and the end and identifies the relevant
+regions on all three branches. The comparisons include the 994-interval
+case. For Theorem~\ref{thm:main}
+we apply the identification to the same data with the bounds of
+Sections~\ref{sec:positive} and~\ref{sec:global}.}
+\end{document}

@@ -1,0 +1,137 @@
+\section{Decay in radius and time}\label{sec:decay}
+
+All constants below can depend on the given prehistory through
+\(t_w\). Every estimate is uniform in radius and in the indicated
+time range. We first use the incoming equation for \(h\) to gain
+radial decay, then use the equation for \(w\) with its linear
+term kept on the left. This avoids differentiating any asymptotic
+estimate.
+
+\subsection{Transport from the original tail}
+
+Use \(R_*\) from Section~\ref{sec:barrier}. At all times and
+\(r\ge R_*\), we have
+\(d\ge1/2,\ 0\le k=2m/(rd)\le4M_0/r\).
+To start the estimates, \(|q|\) is uniformly bounded after \(t_w\)
+by the barrier. On the earlier interval, Cauchy--Schwarz gives
+\[
+ |\psi(t,r)-\psi(t,R_*)|
+ \le\left(\int_{R_*}^\infty q^2\,dx\right)^{1/2}R_*^{-1/2}
+ \le(2M_0/R_*)^{1/2}.
+\]
+The trace at \(R_*\) is bounded by compactness. Along the incoming
+ray through \((t,r)\), parameterize by its radius \(x\), decreasing
+from its original foot \(v\ge r\). The equations are
+\begin{equation}\label{eq:ray}
+ \frac{dh}{dx}=-\frac{k}{x}(h-\psi),\qquad
+ \frac{dw}{dx}+\frac{2k}{x}w
+       =\frac{3kq-2(1+k)q^3}{x^2}.
+\end{equation}
+Since \(\int_r^v k\,dx/x\le4M_0/r\), the first equation with
+\(h(0,v)=0\) bounds \(h\), hence \(q\), uniformly on the earlier
+interval as well.
+
+Now use \(|q|\le C\) in the first equation for all times. It gives
+\(h=O(r^{-1})\) and a uniform bound for \(\psi=h-q\) at \(R_*\).
+Integrating \((r\psi)_r=h\) from this fixed radius gives
+\(\psi,q=O((1+\log r)/r)\). A second integration along incoming
+rays gives \(h=O((1+\log r)/r^2)\), integrable in radius. Thus
+\(r\psi=O(1)\), then \(q=O(r^{-1})\) and \(h=O(r^{-2})\).
+The right side of the second equation in \eqref{eq:ray} is now
+\(O(x^{-4})\) and the integrating factor ratio is bounded by
+\(e^{8M_0/r}\). Since \(w(0,v)=0\), we have proved
+\begin{equation}\label{eq:tail}
+ |r\psi|+r|q|+r^2|h|+r^3|w|\le C
+ \qquad (t\ge0,\ r\ge R_*).
+\end{equation}
+The backward paths in both integrations go to \(t=0\).
+In particular \(h(t,\infty)=0\) holds with the original scalar
+normalization, even though \(h(t_w,\cdot)\) need not have compact
+support.
+
+\subsection{Two improvements of decay in time}
+
+\begin{lemma}\label{lem:improve}
+If \(|w|\le C(a+r)^{-\alpha}\) for \(t\ge t_w\),
+\(a=1+\sigma\) and \(1\le\alpha\le3\), the same estimate holds
+with a new constant and exponent \(\min(3,7\alpha/3)\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:tail} and the barrier on bounded radii,
+\(|w|\le C(1+r)^{-3}\) uniformly after \(t_w\). Put
+\(A=1+\sigma/2\). During the last half of the elapsed time
+\(\sigma\), at every radius \(x>0\) we have
+\[
+ |Q|\le C\min(x A^{-\alpha},x^{-2})
+ \le J(x):=C\min(x A^{-\alpha},A^{-2\alpha/3}).
+\]
+The two terms in the first minimum cross at \(x=A^{\alpha/3}\).
+The increasing majorant \(J\) controls the whole radial prefix,
+so \(|q|\le J,\ k\le2J^2\) by \eqref{eq:prefix}.
+The derivative \(dw/dx\) on a ray is at most \(C'J^3/x^2\)
+in absolute value by \eqref{eq:ray}, using
+\(k\le2B^2\) and \(xw=Q\) in the linear term. Consequently the
+change of \(w\) on this incoming segment is at most a constant
+times
+\[
+ A^{-3\alpha}\int_0^{A^{\alpha/3}}x\,dx+
+ A^{-2\alpha}\int_{A^{\alpha/3}}^\infty x^{-2}\,dx
+ =\tfrac32 A^{-7\alpha/3}.
+\]
+The estimate extends to the axis. The starting radius at half
+time is at least \(r+\sigma/2\), since the incoming speed is
+at least one. The spatial bound there contributes \(O(A^{-3})\).
+For \(r\le a\), \(a+r\le4A\), which proves the claimed power.
+For \(r>a\) use the uniform spatial bound directly.
+\end{proof}
+
+Lemma~\ref{lem:barrier} starts this argument at \(\alpha=1\),
+with a constant depending on \(\delta\). The next two exponents
+are \(7/3\) and \(3\).
+
+\subsection{Mass, field and time derivatives of the metric}
+
+From the improved bound and integration from infinity for \(h\),
+\begin{equation}\label{eq:fields}
+ \begin{aligned}
+ |h|&\le C(a+r)^{-2},& |\psi|&\le C/[a(a+r)],\\
+ |\psi_r|&\le\frac C{r^2}\int_0^r\frac{x\,dx}{(a+x)^3}
+ =\frac C{2a(a+r)^2},& |q|&=r|\psi_r|.
+ \end{aligned}
+\end{equation}
+These formulas include the center by continuity.
+Since \(0<d\le1\), the following integrals with \(x=au\) give
+\[
+ 0\le m(t,r)\le M_B(t)\le\int_0^\infty q^2\,dx=O(a^{-3}),
+ \qquad
+ 0\le\log g\le2\int_0^\infty q^2\,\frac{dx}{x}=O(a^{-4}).
+\]
+Thus \(g-1,b-1=O(a^{-4})\) uniformly. In particular all the
+fixed-radius masses and their supremum tend to zero. The vanishing
+of the scalar on a fixed ball alone would not imply the latter.
+
+For the time derivatives use \(h_t=bw+bk\,q/r\).
+At \(r\le a\), \(k\) is bounded and \(q/r=O(a^{-3})\).
+At \(r\ge a\), \(k=2m/(rd)\le C a^{-3}/r\).
+It follows that
+\[
+ |h_t|\le C(a+r)^{-3},\qquad
+ \|\psi_t\|_\infty+\|q_t\|_\infty\le C a^{-3},\qquad
+ \int_0^\infty|\psi_r|\,dr\le C a^{-2}.
+\]
+Differentiate the lapse on a finite prefix,
+\[
+ (\log g)_t(t,r)=4\int_0^r q_t\psi_r\,dx .
+\]
+Averaging \(g_t\) gives \(b_t\). In particular
+\begin{equation}\label{eq:metric-time}
+ \|g_U\|_\infty+\|b_U\|_\infty\le C a^{-5},
+ \qquad \partial_U=\tfrac12\partial_t .
+\end{equation}
+On \(0\le t\le t_w\) the same norms are bounded. Indeed
+\eqref{eq:tail}, the mass bound and the bounded lapse there give
+\(h_t=O(r^{-3})\) outside \(R_*\), and compact smoothness covers
+the rest. Thus \(q_t\) is bounded and \(\psi_r\) is uniformly
+integrable in radius on this finite interval. This supplies
+integrability in \(U\) on the \emph{entire} cone region.

@@ -1,0 +1,227 @@
+{
+  "arb_tests": {
+    "code": 0,
+    "command": "-m pytest -q -p no:cacheprovider review/trial-reconstruction/arbcheck",
+    "sha256": "7561cfa19e98bb67d8b55440f88199299f71b6c2676e9588867d9b378e69860d"
+  },
+  "boundary_tests": {
+    "code": 0,
+    "command": "-S review/turn-reconstruction/boundary/test_boundary.py -v",
+    "sha256": "8095483036dcc1569337b93e4bb74c54101576ffda79011efe173aa199fdfb6a"
+  },
+  "cylinder": {
+    "code": 0,
+    "command": "-S review/positive-reconstruction/cylinder/test_cylinder.py -v",
+    "sha256": "aa7aa56c235314b94a2ec1ba97e4d1b9ee316e52000d3d9d55adc748813c9926"
+  },
+  "gain": {
+    "code": 0,
+    "command": "review/gain-reconstruction/verify.py --prior review/spectral-independent/finite.json",
+    "sha256": "873e2d4fa7c6d68e5166f5cc692e922c3b78b57065ea2495443727fbdb551ea6"
+  },
+  "gain_tests": {
+    "code": 0,
+    "command": "-m pytest -q -p no:cacheprovider review/gain-reconstruction",
+    "sha256": "252a752abe8a59450d68afc459dc8eb643582e6a9817401eb0916a3053bf733d"
+  },
+  "global_cauchy_check_bounds": {
+    "code": 0,
+    "command": "-S paper/global_cauchy/check_bounds.py",
+    "sha256": "538532ce4e52d5143d399185917324dcf24ed423599a54c6eb838f6ffc907d1e"
+  },
+  "global_cauchy_check_identities": {
+    "code": 0,
+    "command": "paper/global_cauchy/check_identities.py",
+    "sha256": "131475c6de38a5b906a42eca264d4c43e10adb7c4ddd8587024f99d9aaeab6e3"
+  },
+  "global_cauchy_test_controls": {
+    "code": 0,
+    "command": "-S paper/global_cauchy/test_controls.py",
+    "sha256": "d094b1bd2c8318c96097f80c50da282add5b2972970a77046de8db6c8935f6ca"
+  },
+  "negative_early": {
+    "code": 0,
+    "command": "-S review/negative-independent/early_tests.py -v",
+    "sha256": "09d4a1f54b77dea05853ac812a907a52154c271869ba0a74fe5e5d6f0388648c"
+  },
+  "negative_join": {
+    "code": 0,
+    "command": "review/negative-independent/test_join.py -v",
+    "sha256": "d6d6d3866ea5043dd70207edeba9f9ff848c234d24a25775180c320f89d6e1f1"
+  },
+  "negative_kernel": {
+    "code": 0,
+    "command": "-S review/negative-independent/test_kernel.py -v",
+    "sha256": "56169fec70bb12691714e184d1f5fc79d465a9b3b8d18971ed58839150935772"
+  },
+  "negative_section": {
+    "code": 0,
+    "command": "review/negative-independent/section_tests.py -v",
+    "sha256": "c957841b0b8149276cec11d12036d0f95519a6c550e955f2964c252e58f86c5e"
+  },
+  "packet_tests": {
+    "code": 0,
+    "command": "-S -m unittest discover -s review/trial-reconstruction/packets -v",
+    "sha256": "7b328c9b925d896e80ca1046b3da721fa12c402d235b4392282cd2f5efb74311"
+  },
+  "paper_claims": {
+    "code": 0,
+    "command": "-S paper/four_stage_review/check_claims.py",
+    "sha256": "243f7ae40c3d5c895464efdba7f8b69bfc93efb59e0e6b4a07f1d7cfd3cf19b6"
+  },
+  "periodic": {
+    "code": 0,
+    "command": "review/positive-reconstruction/periodic/test_periodic.py -v",
+    "sha256": "7cf3d336bd3ce232395cfa22432e1013f4d9071731ddc3fee6565a215232313c"
+  },
+  "raw_inventory": {
+    "code": 0,
+    "command": "-S paper/four_stage_review/bundle.py --verify-inputs",
+    "sha256": "85795494bb711630b271ae4394c4a4fabae248b90d76fcd740b26f0a2a60fa9a"
+  },
+  "records": {
+    "code": 0,
+    "command": "-S review/trapping-independent/review_records.py",
+    "sha256": "b1dbc8060bb88b6e157fc814ba20e0d1ad741815f7eabd71c3c88da07c1ece1c"
+  },
+  "release_replay": {
+    "code": 0,
+    "command": "-S review/chain-audit/replay.py",
+    "sha256": "cbe79d9000488fb4ef6ae4e7477349bf2ea3a1cf0e75ef50d0dab67fe02df26f"
+  },
+  "rt": {
+    "code": 0,
+    "command": "-S review/rt-reconstruction/verify.py --match",
+    "sha256": "0addd8b3cca5bcceea74a3962862bf128405a95a7685fcbe8c9215bd42aaacc1"
+  },
+  "rt_prior": {
+    "code": 0,
+    "command": "-S review/rt-independent/verify.py",
+    "sha256": "a48f30ab1f8a145fa18b189fe8c6d264f205aee6b7adb1fd8c133f726e6dd9a6"
+  },
+  "spectral": {
+    "code": 0,
+    "command": "review/spectral-reconstruction/verify.py",
+    "sha256": "daf9d2c5f8f2c4b8dabf70a3a53bc52811188818eac602fc3a9c751828f09943"
+  },
+  "spectral_tests": {
+    "code": 0,
+    "command": "-m pytest -q -p no:cacheprovider review/spectral-reconstruction",
+    "sha256": "e94b07352fa617ab42e0273c97a50c487fd0d5aecb8e15fdf9803f86ab2f3d8c"
+  },
+  "stage3_graph_check_inputs": {
+    "code": 0,
+    "command": "-S paper/stage3_graph/check_inputs.py",
+    "sha256": "29d3d5085221455af54970cc06932d88ffc3b006a13cdc74de831575b902c4da"
+  },
+  "stage3_graph_test_controls": {
+    "code": 0,
+    "command": "-S paper/stage3_graph/test_controls.py",
+    "sha256": "6f283ee6225d2cef4c0127d95456a6f954c45141c92b97dd89016cb1c630e8f4"
+  },
+  "stage4_dispersion_check_cuts": {
+    "code": 0,
+    "command": "-S paper/stage4_dispersion/check_cuts.py",
+    "sha256": "eb838004c1bc2aec9ef464c26674fcf73ea8ac07b4b5e4ee7e2e1143c7987ec4"
+  },
+  "stage4_dispersion_check_identities": {
+    "code": 0,
+    "command": "paper/stage4_dispersion/check_identities.py",
+    "sha256": "582f6633f3488c3be02256d0361f549e4c9a3733dd5f4bd1821eccf92bdcc54b"
+  },
+  "stage4_dispersion_check_strips": {
+    "code": 0,
+    "command": "-S paper/stage4_dispersion/check_strips.py",
+    "sha256": "169c0d911514b7a31c55ba64a9bf83665226583fe7896cae0f6004318074a2ff"
+  },
+  "stage4_dispersion_test_cuts": {
+    "code": 0,
+    "command": "-S paper/stage4_dispersion/test_cuts.py",
+    "sha256": "2cdf2d750df332d025e1ea121ff356639838401a6b2dd145a15fcbe96f6dbfab"
+  },
+  "stage4_mass_check_contact": {
+    "code": 0,
+    "command": "-S paper/stage4_mass/check_contact.py",
+    "sha256": "fb015c8dc5c039bb880cf48e43ec39e5cb28f0cf5018a380ba5cd954515149c3"
+  },
+  "stage4_mass_check_leaves": {
+    "code": 0,
+    "command": "-S paper/stage4_mass/check_leaves.py --clock tmp/stage4-clock",
+    "sha256": "b7011ad2550820a7efd807d13fb8af0d84a6082d354062ac3408845b73736b74"
+  },
+  "stage4_mass_check_mass": {
+    "code": 0,
+    "command": "-S paper/stage4_mass/check_mass.py",
+    "sha256": "4f1dac603675fb5be33497bbe6950bf5b6e998ff3284d10f0f5261cf9a0e0e33"
+  },
+  "stage4_mass_check_periodic": {
+    "code": 0,
+    "command": "paper/stage4_mass/check_periodic.py",
+    "sha256": "b54a40ecc4eb402b3ebdaec8b95eef0aab77611f7630dfea0184253054e56b53"
+  },
+  "stage4_mass_test_controls": {
+    "code": 0,
+    "command": "-S paper/stage4_mass/test_controls.py",
+    "sha256": "c931d59577ece99d5df94ea68ad707b97bd1447bfecc9f055ab0df0dc4d4167c"
+  },
+  "stage4_transfer_check_bounds": {
+    "code": 0,
+    "command": "-S paper/stage4_transfer/check_bounds.py",
+    "sha256": "2ccbd068fcec2562026b037eb9979ed5673d2528b380ffbaafcfe61f6f0d6062"
+  },
+  "stage4_transfer_check_guards": {
+    "code": 0,
+    "command": "-S paper/stage4_transfer/check_guards.py paper/stage4_transfer/strict-guards.csv.gz",
+    "sha256": "8bb49fd9258f38b508c94b28c80201ae4bac3e6af830ebe5854128dbcd4dc79e"
+  },
+  "stage4_transfer_check_handoff": {
+    "code": 0,
+    "command": "-S paper/stage4_transfer/check_handoff.py",
+    "sha256": "035f378da2666188b0fef64353c16afb58b260fa383ce9da077ef37a334e39c2"
+  },
+  "stage4_transfer_test_controls": {
+    "code": 0,
+    "command": "-S paper/stage4_transfer/test_controls.py",
+    "sha256": "c3a3c0e6faf143e47b4dbceabc5a6abd509adf7d27300b9e7140031f914a2450"
+  },
+  "template_tests": {
+    "code": 0,
+    "command": "-S review/turn-reconstruction/templates/test_templates.py -v",
+    "sha256": "4a4a29f43395bc5b6777e6f3315153c3c9893d683a3975918dac9cd0197f75c3"
+  },
+  "trap_range": {
+    "code": 0,
+    "command": "-S review/trapping-independent/test_range.py -v",
+    "sha256": "6efa31d33cf5589433d7ef2451acb0b9bfd98e2eef5907ad168e84ee6de72cf7"
+  },
+  "trap_records": {
+    "code": 0,
+    "command": "-S review/trapping-independent/test_records.py -v",
+    "sha256": "105055b4cc85044ba563bb2e9737526bee5868c852a1ab32acda821b55044a57"
+  },
+  "trap_restart": {
+    "code": 0,
+    "command": "-S review/trapping-independent/test_restart.py -v",
+    "sha256": "6ed64b1c08d19192edeaf36f127759ab377dfe54324fe909ac714ae63ddec0e5"
+  },
+  "trap_terminal": {
+    "code": 0,
+    "command": "-S review/trapping-independent/test_terminal.py -v",
+    "sha256": "bf65e266a9128c3b7865897010e8e095507cac2e863f8ce0366afbb356709339"
+  },
+  "trial_tests": {
+    "code": 0,
+    "command": "-S review/trial-reconstruction/test_trial_reconstruction.py -v",
+    "sha256": "99965a3ce5fcbd21cb0f4f01184590f1b208044fe5a2338fc19a0832ac2ebd56"
+  },
+  "turn_tests": {
+    "code": 0,
+    "command": "review/turn-reconstruction/test_turn.py -v",
+    "sha256": "20896c7ceb46c8f5bbf002fdf39de79e2431f33007e4c8d16e816e2a9afefa92"
+  },
+  "window_tests": {
+    "code": 0,
+    "command": "-S review/turn-reconstruction/window/test_bracket.py -v",
+    "sha256": "a1b169d29e5d10044954a780eaeec69e61ca86c7cedfcc7e27abe38e7c93afb1"
+  }
+}

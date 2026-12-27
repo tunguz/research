@@ -1,0 +1,192 @@
+\section{The two optical graphs and the section equation}
+\label{sec:stable}
+
+We now prove the dynamical implication of the splitting. A graph
+with two normal directions in optical variables will yield a graph
+with one normal direction in the physical section. We give the
+capture argument explicitly because the converse will only locate
+the orbit near the \emph{whole} reference curve.
+
+\subsection{A decaying sequence at an unknown phase}
+
+Work on the weak core $X_w=X^1$ or the strong extension $X_e$.
+Let $P_-,P_0,P_+$ be the spectral projections of $A_*$ on the
+stable part, the phase line, and the expanding plane, respectively.
+Set $P_c=P_-+P_0$ and $P_b=P_0+P_+$. They are real on the real
+subspaces by conjugation invariance. By Propositions~\ref{prop:split}
+and \ref{prop:collar}, for $\beta=.925$ there is $K<\infty$ with
+\[
+ \|A_*^nP_-\|\le K\beta^n,\qquad
+ \|A_*^{-n}P_b\|\le K \qquad (n\ge0).
+\]
+The first estimate follows by integrating
+$\zeta^n(\zeta I-A_*)^{-1}$ on $|\zeta|=\beta$. The inverse powers
+in the second act only on the three simple lines.
+
+Use $\alpha=.95$ and the Banach space $\mathcal D_\alpha(X)$ of
+sequences indexed by $n\ge0$ with norm
+$\|\xi\|_\alpha=\sup_n\alpha^{-n}\|\xi_n\|_X$. For a phase $\theta$
+near zero and $b_-\in P_-X$ small, solve
+\begin{equation}\label{eq:seq}
+ \left(P_-\xi_0,\
+   \big(\xi_{n+1}-[\mathcal F(z_\theta+\xi_n)-\mathcal F(z_\theta)]
+                         \big)_{n\ge0}\right)=(b_-,0).
+\end{equation}
+The target space is $P_-X\times\mathcal D_\alpha(X)$. Since
+$\mathcal F(z_\theta)=z_\theta$, a solution gives the full orbit
+$z_\theta+\xi_n$. On a sufficiently small ball the first three
+derivatives of the analytic time map are bounded by continuity at
+$z_0$. Write the bracket as
+$\int_0^1 D\mathcal F(z_\theta+u\xi_n)\xi_n\,du$.
+The explicit factor $\xi_n$ or its variation supplies a factor
+$\alpha^n$ in every derivative through order two, including two
+phase derivatives. Taylor's formula in the product variables thus
+gives a uniform quadratic remainder for the first differential
+in the weighted norm, as well as its continuity. The shift is
+bounded with norm at most $\alpha$.
+
+The derivative in $\xi$ at zero sends $\xi$ to
+$(P_-\xi_0,(\xi_{n+1}-A_*\xi_n)_n)$. Its inverse is
+\[
+ (b_-,h)\longmapsto
+ A_*^n b_-+\sum_{j<n} A_*^{n-1-j}P_-h_j
+              -\sum_{j\ge n} A_*^{n-1-j}P_bh_j
+ \quad(n\ge0).
+\]
+In the weighted norm the two sums cost at most
+$K/(\alpha-\beta)$ and $K/(1-\alpha)$ times $\|h\|_\alpha$.
+Direct substitution verifies the recurrence and initial projection.
+In the homogeneous problem forward iteration fixes the stable
+part. Backward iteration on $P_b$ gives zero because its inverse
+powers are bounded and the sequence tends to zero. Thus the inverse
+is two-sided.
+
+The Banach implicit function theorem gives a unique small $C^1$
+solution $\xi(\theta,b_-)$. It is zero at $(\theta,0)$, so
+$\|\xi(\theta,b_-)\|_\alpha\le C\|b_-\|$ by boundedness of its
+local derivative. At the origin the differential of the initial
+state $z_\theta+\xi_0$ is $\dot z_0\,d\theta+db_-$. Projecting
+onto $P_c X$ gives an isomorphism. A second application of the
+inverse function theorem gives a $C^1$ graph
+\begin{equation}\label{eq:optgraph}
+ \mathcal W_X=\{z_0+c_1+\Gamma_X(c_1): c_1\in P_cX
+                \text{ small}\},\qquad
+ \Gamma_X(0)=D\Gamma_X(0)=0,\qquad \Gamma_X(c_1)\in P_+X .
+\end{equation}
+Every such orbit converges at rate $\alpha^n$ to its own fixed
+$z_\theta$ and stays uniformly close to $z_0$ as $c_1\to0$.
+
+\subsection{Capture by a tube around the whole fixed curve}
+
+\begin{lemma}\label{lem:capture}
+For either space there exist a neighborhood of $z_0$ and a radius
+$\varepsilon_*>0$ such that an initial point in the neighborhood
+whose successive signed optical samples are defined and within
+$\varepsilon_*$ of the reference curve belongs to $\mathcal W_X$.
+\end{lemma}
+\begin{proof}
+On the stable part take the equivalent norm
+$\sup_{n\ge0}\alpha^{-n}\|A_*^n b_-\|$. Use the maximum with the
+absolute coordinates on the three simple lines. Then
+$\|A_*|_{P_c X}\|\le1$ and the minimum expansion on $P_+X$ is
+$m=\rho^{-1}>2$. In this norm take a convex ball of radius $R$
+around $z_0$ with $\|D\mathcal F-A_*\|<e$, where
+$1+e<m-e$. For points in the ball whose difference $v$ satisfies
+$\|P_cv\|\le\|P_+v\|$, the new difference $v'$ satisfies
+\[
+ \|P_cv'\|\le(1+e)\|v\|,\qquad
+ \|P_+v'\|\ge(m-e)\|v\|,\qquad
+ \|v'\|\le M\|v\|,\quad M=\|A_*\|+e .
+\]
+These inequalities follow by integrating the differential along
+the segment. Thus this cone of differences is invariant and
+nonzero differences in it grow.
+
+The reference curve is compact and $z_0$ occurs only at phase zero
+modulo $2L$. Indeed equality forces an axial zero, and the opposite
+turn has opposite orientation, also distinguished by the signed
+radial slope. Since $\dot z_0\ne0$ and $P_+\dot z_0=0$, there
+exist $r_*,K_*>0$ such that
+\[
+ \|P_+(z_\theta-z_0)\|\le K_*\|z_\theta-z_0\|^2
+ \quad\text{whenever }\|z_\theta-z_0\|<r_* .
+\]
+To see this, use the phase component as a local coordinate,
+Taylor expand twice and use compact separation of the remaining
+phases.
+
+Choose $\epsilon>0$ so that
+$(M+1)\epsilon<\min(R,r_*)$ and
+$K_*(M+1)^2\epsilon<1/2$. Compare the point to the graph point
+with the same $P_c$ coordinate. Shrink the initial neighborhood
+so the entire graph orbit is within $\epsilon/10$ of $z_0$ and the
+initial difference has norm below $\epsilon$. A nonzero difference
+starts in the expanding plane. There must then be a first sample
+with difference at least $\epsilon$, as both orbits are inside
+the ball at all preceding samples. Its norm is at most $M\epsilon$
+and its expanding component realizes its norm. The sample of the
+tested orbit has expanding displacement from $z_0$ at least
+$.9\epsilon$. A reference point within $\epsilon/4$ of it would
+have distance at most $(M+1)\epsilon$ from $z_0$ and expanding
+displacement at least $.65\epsilon$, contrary to the quadratic
+bound. This proves the assertion after converting the tube
+radius back to the original norm.
+\end{proof}
+
+\paragraph{Compatibility across two different spaces.}
+Write $\mathcal W_w,\mathcal W_e$ for the two graphs. Locally
+\begin{equation}\label{eq:lift}
+ z\in\mathcal W_e\quad\Longleftrightarrow\quad R_c z\in\mathcal W_w .
+\end{equation}
+Indeed the strong graph restricts to a weak orbit as close as
+desired to $z_0$, giving one implication by Lemma~\ref{lem:capture}.
+For the other choose the strong graph point with the same $P_c$
+coordinate as $z$. Both restrictions now lie in $\mathcal W_w$ and
+their difference lies in its expanding plane by intertwining. They
+have the same $P_c$ coordinate there, so they coincide by the graph
+property. Proposition~\ref{prop:collar} gives injectivity on the
+strong expanding plane, as required. This argument does not require
+an extension of arbitrary weak data to the strong space.
+
+\subsection{Removing the generator parameter}
+
+Write $w=f+h+pZ$, $h\in E_d\cap\ker\ell_s$. Since $\ell_s Z=1$,
+these are unique coordinates on the section. For $r$ near one set
+\[
+ \mathcal L(w,r)=(U_0,r w(rY_0))\quad\text{on } I_0 .
+\]
+The argument stays in $D_d$ with upper slack by \eqref{eq:room}.
+The map is continuous into $X_e$ and $C^1$ into $X_w$ after
+restriction. Indeed the wave variation is
+\[
+ r\,\delta w(rY_0)+\delta r\,[w(rY_0)+rY_0 w'(rY_0)] .
+\]
+The first coefficient is continuous in operator norm from $C^2$
+to $C^1$ by the uniform bound on the second derivative of the
+unit ball. The second is continuous in $C^1$ by uniform continuity
+of the fixed $w''$ and bounded composition on the nearby charts.
+Integrating this directional derivative on segments proves the
+Fr\'echet assertion. Strong continuity follows by splitting off
+the increment in $w$ and then shifting the fixed $w''$. No strong
+differential is used.
+
+For $v=R_c\mathcal L(w,r)-z_0$ solve
+\[
+ P_+v-\Gamma_w(P_cv)=0
+\]
+in the weak expanding plane. At $(h,p,r)=(0,0,1)$ the derivative
+on the launch variation is $P_+$. By \eqref{eq:Q0} after quotienting,
+$Q$ intertwines the expanding projections, as follows also by
+integrating the resolvent identity. Thus the $r$ column maps to
+$[v_b]$, the nonzero $\rho^{-1}$ eigenvector modulo phase, and the
+$p$ column has growing coefficient $\Lambda\mathcal J_0 Z=\eta\ne0$.
+These two columns are a basis. The implicit function theorem gives
+locally unique $C^1$ functions $p_d(h),r(h)$ with values $0,1$ at
+zero. Projecting the differentiated equation onto the growing
+coefficient gives $\eta Dp_d(0)h=0$. This proves the tangent and
+transversality assertions for the candidate graph.
+
+By strong continuity and \eqref{eq:lift}, each sufficiently small
+solution of the two equations launches on $\mathcal W_e$.
+It remains to prove that this graph gives exactly physical
+retention. The next two sections give the two implications.

@@ -1,0 +1,229 @@
+\section{What the nodes prove between phases}\label{sec:phase}
+
+\subsection{The seven identities on a closed slab}
+
+A node supplies a polynomial on an entire rectangle, with coordinates
+\(z=2h(\tau-\tau_0)/\beta-1,\ x=2y-1\) in \([-1,1]^2\).
+Here \(h>0\) denotes a subdivision count, unrelated to the scalar,
+and the speed \(\beta>0\) is affine in the phase on the chart.
+In this section only, \(L,M,W,K,N,G,d\) denote proposed fields.
+Set \(C=L(0)\) (axis evaluation), \(F_1=(yK)_y\) and
+\(H=2yKLGN^2\). Write the defects in the following order,
+with clock factors still attached to the last two.
+\begin{equation}\label{eq:defects}
+\begin{aligned}
+ &K-A_0 L,\qquad LW-M,\qquad K^2N-A_1(KW),\\
+ &G-1-\int_0^y H,\qquad K^2d-2y A_2(K^2LGN^2),\\
+ &\beta(DL+CLd),\qquad
+ \beta\big((D+1)M-CLN(H-3Ld)\big).
+\end{aligned}
+\end{equation}
+In particular the coefficient of \(N^3\) uses the actual product
+of the proposed factors. There is no substitution of an approximate
+constraint into a different residual without an error charge.
+
+For a polynomial in \(z^i T_j(x)\) write \(|\cdot|_c\) for the sum
+of absolute coefficients. This dominates the uniform norm, also on
+both faces. The Chebyshev product formula proves submultiplicativity.
+For rows numbered \(0,2,3,4\), respectively, one may take
+\[
+\begin{gathered}
+ |F_1-L|_c,\quad \tfrac12|K(2F_1N+KyN_y-W)|_c,\\
+ |G(0)-1|_c+|G_y-H|_c,\quad
+ \tfrac12|K(2F_1d+Kyd_y-H)|_c .
+\end{gathered}
+\]
+Indeed multiply the first identity by \(y\) and the second and
+fourth by \(y^2\), then differentiate and integrate from zero.
+For example the fourth derivative so obtained is
+\(yK(2F_1d+Kyd_y-H)\). The factors \(1/2\) are
+\(y^{-2}\int_0^y r\,dr\). All singular quotients extend continuously
+to zero. Differentiation here is on the original polynomials, before
+any truncation. In particular an enclosure of values alone would
+give no enclosure of derivatives.
+
+\subsection{The continuum estimate}
+
+\begin{lemma}[Defect of an interpolated field]\label{lem:alias}
+Interpolate each field at \(\xi_j=(j-4)/4\), \(0\le j\le8\), at fixed
+\((z,y)\). Denote the resulting residual in any row of
+\eqref{eq:defects} by \(P=\sum_i P_i\xi^i\), and write \(I\) for
+degree-eight interpolation. Given nodal uniform bounds \(d_j\)
+and bounds \(B_i\ge\|P_i\|_\infty\) for \(i>8\), a valid bound on
+the entire chart is
+\[
+ {\cal L}\max_j d_j+\sum_{i=9}^{65}\omega_i B_i,\qquad
+ {\cal L}\ge\max_\xi\sum_j|\ell_j(\xi)|,\quad
+ \omega_i\ge\max_\xi|\xi^i-I(\xi^i)|,
+\]
+where \(\ell_j\) are the cardinal polynomials. Divide the last two
+row bounds by \(\min\beta\) after this operation.
+\end{lemma}
+
+\begin{proof}
+Evaluation at a node commutes with spatial and reference-time
+derivatives and primitives. Also \(\beta\partial_\tau=2h\partial_z\).
+Thus \(IP=\sum_j\ell_j P(\xi_j)\) uses the given defects exactly.
+Subtract this identity from \(P\). Reproduction up to degree eight
+gives the stated formula by the triangle inequality.
+
+For clarity, replace field symbols by their nonnegative phase mass
+series, taking the coefficient norm in space and reference time at
+each order. Evaluate the axis before taking masses for \(C\).
+Put \(B=\beta_0+|\beta_1|\xi\) for \(\beta=\beta_0+\beta_1\xi\)
+and \(H_0=KLN^2G\). The following series majorize the high
+coefficients, in order, with products now ordinary convolutions.
+\[
+\begin{gathered}
+ 0,\quad LW,\quad K^2N+KW/2,\quad H_0,\quad
+ K^2d+2KH_0/3,\\
+ BCLd+|\beta_1|a_L\xi^9,\qquad
+ BCLN(2H_0+3Ld)+|\beta_1|a_M\xi^9 .
+\end{gathered}
+\]
+Here \(a_L,a_M\) bound the masses of \((y-1)\partial_y L_8\)
+and \(((y-1)\partial_y+1)M_8\). These extra terms account for
+the affine speed. The integral factors follow from
+\(\|A_i\|\le1/(i+1)\) and \(\int_0^y2r\,dr\le1\).
+There are at most eight degree-eight factors and one affine factor.
+This proves the degree cutoff, including variable slab lengths.
+\end{proof}
+
+For reproducibility, \(8!\ell_j=(-1)^j{8\choose j}
+\prod_{i\ne j}(4\xi+4-i)\).
+On each equal subinterval write \(u\in[0,1]\) for its affine coordinate.
+For \(\sum a_i u^i\) of degree at most \(m\), Bernstein ordinate \(k\)
+is \(\sum_{i\le k}a_i {k\choose i}/{m\choose i}\), by binomial
+expansion. The Bernstein basis forms a partition of unity by
+nonnegative functions. Taking the largest joint one-norm of
+the vector ordinates on \(128\) cells gives \({\cal L}<10.976\).
+For the scalar defects take \(64\) cells and degree \(i\), then
+round each bound up to the \(2^{-64}\) lattice. Each is below .588.
+The calculation uses the individual bounds, not a substitution of
+these printed maxima for the actual charges.
+
+\paragraph{Faces and incidence.}
+At a chart change the parent phase is an affine function of the
+child phase. Restrict the parent at \(z=1\) by this map, and
+subtract the child at \(z=-1\) at the very same physical label.
+This is a polynomial of degree at most eight. Exact rational
+evaluation at the child nodes followed by the cardinal bound is
+therefore sufficient. If several charts meet, each estimate
+uses its own closed face. The exact solution has no jump.
+
+\paragraph{Signed cuts.}
+Write \(\theta=|t|/.0003624\), with \(\theta_j=j/8\). On the first three unit-speed signed slabs,
+use the cardinals at \(2\theta-1\). For a scalar rate or jump
+split off \(\ell_0(2\theta-1)P(0)\) and assign the entire interpolation
+defect to the constant budget. The remaining interpolant divided by
+\(\theta\) is the degree-seven interpolant of \(P(\theta_j)/\theta_j\)
+on the eight positive nodes. This proves the split, including the
+removable value at zero, whenever the normalized column is used.
+Its cardinal sum is bounded by \(255\). Indeed put \(u=8\theta\).
+On \([0,1]\), \(\prod_{i=1,i\ne j}^8|u-i|\le8!/j\).
+On \([1,8]\) the \(k\)-th nearest remaining node is at distance
+at most \(k\), since at least \(k+1\) original nodes are within
+that distance. Thus the product is at most \(7!\le8!/j\).
+Divide by \((j-1)!(8-j)!\) and sum. The first face is exceptional.
+Write the difference \(p_0(\theta)\) from the prescribed launch
+polynomial as \(p_0(0)+\theta q(\theta)\). Here the eight data for
+\(q\) are \((p_0(\theta_j)-p_0(0))/\theta_j\).
+Use this direct comparison for both fields and suppress the ordinary
+and normalized first jumps. This first jump is counted once.
+The two density parts together cost at most \(1/(1-\delta)\)
+times their absolute errors in logarithmic coordinates when their
+sum is bounded by \(\delta<1\) about density one.
+
+For specificity, expand the divided first-face difference \(q\)
+in powers of \(2\theta-1\). Sum absolute masses for the positive
+powers. Its constant coefficient is a radial series
+\(\sum a_jT_j(x)\). On a cell of width \(2/m\) the chord error is
+at most \((2m^2)^{-1}\sum |a_j|D_j\), where on \(|x|\le b\)
+\[
+ D_j=\min\{j^2(j^2-1)/3,\ 2j^2/(1-b^2)\}
+\]
+and the second choice is omitted for \(b=1\). Indeed \(T'_j=jU_{j-1}\)
+has a nonnegative Chebyshev expansion by the finite sine sum,
+so \(\|T''_j\|_\infty=T''_j(1)=j^2(j^2-1)/3\) and
+\(\|T'_j\|_\infty=j^2\). The differential equation
+\((1-x^2)T''_j=xT'_j-j^2T_j\) gives the interior estimate.
+The chord claim follows by the two-point interpolation remainder.
+Thus exact endpoint evaluation, with this allowance on each of
+4096 cells, suffices for the first-face comparison.
+
+\subsection{The five-node stencil and its exact low orders}\label{sec:shape}
+
+On each of 129 slabs use unit speed and the field polynomial of
+degree four through \(t=jh_s\), \(j=-2,\ldots,2\), \(h_s=2^{-27}\).
+Here extrapolation far beyond the five nodes is needed. Set
+\(T_0=3.63\cdot10^{-6}\) and \(A_0^{\rm amp}=3.63\cdot10^{-14}\).
+For a row of degree at most 32 let \(B_j\) be the high coefficient
+bounds of Lemma~\ref{lem:alias} with degree four and constant speed.
+Reduction of \(u^j\) modulo \(u^5-5u^3+4u\) preserves its values
+at the five nodes. The remainder coefficients satisfy
+\(r_{ji}=\delta_{ji}\) for \(j\le4\) and
+\(r_{ji}=5r_{j-2,i}-4r_{j-4,i}\) subsequently.
+Thus a bound for coefficient \(i\le4\) is the absolute interpolation
+row applied to the five nodal bounds in physical powers of \(t\),
+plus
+\[
+ \sum_{j=5}^{32}|r_{ji}|h_s^{j-i}B_j .
+\]
+For higher orders take \(b_j=B_j\) and denote the low bounds by
+\(b_i\). Faces are subtracted directly coefficient by coefficient.
+Every row or jump is bounded on \(|t|\le T_0\) by
+\(b_0+b_1|t|+b_*t^2\), where
+\(b_*=\sum_{i\ge2} b_i T_0^{i-2}\).
+This is a polynomial identity estimate even outside the node hull.
+
+\begin{lemma}[Removal of a numerical error floor]\label{lem:low}
+Let \(P\) be the vector of these field polynomials. Let \(B\) be
+the exact base fields and \(A\) their exact first variation for
+initial wave direction \(V\), both in the same label coordinates.
+For the initial wave \(f+tV+t^2Q_2\) use the reference
+\[
+ P^c=P+(B-P_0^{\rm field})+t(A-P_1^{\rm field})
+     =B+tA+t^2 H_2(t).
+\]
+Every residual and face jump vanishes through order one. If charges
+are formed as below at \(a=A_0^{\rm amp}\), they may be multiplied
+simultaneously by \(t^2/a^2\) throughout \(|t|\le a\).
+\end{lemma}
+
+\begin{proof}
+Every primitive in \eqref{eq:defects} is evaluated with the replaced
+fields inside the integral. Consequently the constant and linear
+coefficients are precisely the equation and its first variation.
+The same two coefficients agree across faces and at launch. This uses
+one variation of the exact trajectory, with no differentiation of
+a numerical error bound. Existence of that variation at fixed label
+follows from the integral equations of Section~\ref{sec:regularity}.
+
+Let \(p\) be the vector of mass series and \(\Delta_0,\Delta_1\)
+uniform bounds for the two vector corrections. For each unsigned
+product majorant \(U\) above use the coefficients of
+\[
+ U(p+\Delta_0+s\Delta_1)-U(p),\qquad s=|t|.
+\]
+Expand before subtracting. Each remaining term contains at least
+one correction, and has nonnegative coefficient. It bounds the
+corresponding signed change by multilinearity and the primitive
+norm bounds. Only powers at least two are retained. Linear
+transport derivatives contribute no such powers. Add these costs
+at \(s=a\) to \(a^2 b_*\). High jump coefficients are unchanged.
+Every retained monomial \(s^k\) satisfies
+\(s^k\le (s/a)^2a^k\). Common scaling of the positive comparison
+in Section~\ref{sec:comparison} proves the claim.
+\end{proof}
+
+The two low correction bounds can be obtained in separate passes.
+First compare the exact base with the constant proposal. Then evaluate
+the linear defects at that base by the same product difference with
+only \(\Delta_0\), keeping order one. For the density error in this
+second pass divide \(A_L-P_{1,L}^{\rm field}\) by \(B_L\).
+In differentiating this quotient the term proportional to
+\(D B_L/B_L\) cancels the undifferentiated density term in the
+linearized equation. A jump is divided by the continuous \(B_L\).
+Thus the log-density Jacobian applies to this pass. For the last
+pass log conversion uses a common positive lower bound for density.
+No logarithm of a polynomial is being treated as a polynomial.

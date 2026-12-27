@@ -1,0 +1,438 @@
+\section{Transport to a complete exterior launch}\label{sec:exterior}
+
+Fix a positive member. Write \(i=n-4\ge40\), \(R_j=R_0e^{-jT}\).
+The exterior comparison starts on the original complete cone.
+Its new initial surface will be the cut on which the chosen
+incoming generator has radius \(R_i\). This precedes the signed
+launch at \(R_n\). All the scalar traces used here have the physical
+sign restored. The estimates concern the actual solution on a
+continuum of radii.
+
+\subsection{Edge variables and input data}
+
+Use half central proper time \(u\), and write \(R_b\) for the changing
+radius of the chosen generator, \(R_b'=-b_b\). A subscript \(b\)
+means evaluation at that generator. In this section put
+\[
+\begin{gathered}
+ s=\log(R_0/R_b),\qquad \xi=\log(r/R_b),\qquad
+ a=e^{-\xi}b/b_b,\qquad D=\partial_u-b\partial_r,\\
+ q=h-\psi=r\psi_r,\qquad Q=rh_r,\qquad
+ d=b/g=1-2m/r,\qquad k=d^{-1}-1 .
+\end{gathered}
+\]
+On a regular Bondi patch \(D=(b_b/R_b)\mathcal T\), where
+\(\mathcal T=\partial_s+(1-a)\partial_\xi\), since \(ds/du=b_b/R_b\).
+The radial constraints and scalar equation give
+\begin{equation}\label{eq:ex-system}
+\begin{aligned}
+ q_\xi&=Q-q,& k_\xi&=(1+k)(2q^2-k),& a_\xi&=(k-1)a,\\
+ \mathcal T Q&=a\mathcal F(k,Q,q),\qquad
+ &\mathcal F(k,Q,q)&=(2k-1)Q+2(1+k)q^3-3kq .
+\end{aligned}
+\end{equation}
+Indeed \((\log g)_\xi=2q^2,\ (\log b)_\xi=k,\ Dh=b_r q\).
+Differentiating the last identity gives \(D h_r=b_r h_r+(b_rq)_r\).
+Together with \(Dr=-b\) this proves the transport equation, including
+the term \(-Q\).
+
+\paragraph{Trace bounds on the initial cone and the inner generator.}
+We use the smooth complete initial data in the companion paper,
+its collar bounds in \artifact{boundary/edge.json}, and the core
+continuation and edge errors in the Stage 4 transfer supplement.
+In \(R_0\) units let \(f\) be the rising RT wave, \(Z_{\rm in}\) the
+prescribed section direction, \(c=10^{-50}\), \(u_0=f(1)\).
+On \(1\le r\le1+2c\) put \(F=r^{7/2}(f+pZ_{\rm in})\).
+The initial bounds give
+\[
+ |u_0|<.184,\quad |F(1)-u_0|\le4\cdot10^{-86},
+ \quad |rF'|<.019,\quad |F|<.184 .
+\]
+The slope uses the cancellation \(|7f(1)/2+f'(1)|<.01821\)
+before inserting the variation over the collar.
+The initial \(e^{5\xi/2}Q\) interpolates by a convex combination
+from \(F\) to \(u_0\), with the latter first used at \(r=1+c\).
+It then equals \(u_0\) through \(\xi=4\), and tapers to zero by
+\(\xi=5\). Since \(4\cdot10^{-86}<.019\log(1+c)\), its difference
+from \(F(1)\) is at most \(.019\xi\) before the distant taper, and
+at most \(.019\xi+.184\) thereafter. In particular
+\begin{equation}\label{eq:ex-initial}
+ \left|\frac{Q(0,\xi)-e^{-5\xi/2}Q_b(0)}{1-e^{-5\xi/2}}\right|
+ \le .019/(5/2)+.184/(e^{10}-1)<.0077 .
+\end{equation}
+The fixed additive constant gives \(h=0\) on the initial tail.
+There \(r\psi\) is constant and \(m_r=dq^2=O(r^{-2})\), so the
+initial mass is finite. This argument needs no small upper bound
+on that total mass.
+
+Through \(0\le s\le iT\) the core comparison gives the errors in
+\((Q_b,q_b,k_b)\) against RT at the \emph{same} radius clock,
+bounded by \((1.7\cdot10^{-7},8.5\cdot10^{-8},1.1\cdot10^{-6})\).
+Write \(W=Q_b,\ n_b=q_b\). The joint face enclosures give
+\[
+ .26958<k_b<.50332,\qquad |n_b|\le .340,\qquad |W|\le .202 .
+\]
+More precisely, on every incident closed interval for \(1000k_b\)
+in the first row below the other two rows apply, including both
+neighbors at a knot.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(1000k_b\)&0--470&470--490&490--500&500--510&510--520&520--525&525--530&530--536\\
+\midrule
+\(1000|n_b|\) at least&0&124&150&165&180&197&208&221\\
+\(1000|W|\) at most&202&178&169&162&155&144&137&128\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only intervals reached by the early edge are needed here.
+
+For clarity about the continuum premise, the face comparison uses
+the same periodic polynomial as the transport below. Its difference
+at \(\xi=0\) from the RT trace, composed with the forward physical
+clock in optical time, is real and \(4\pi\)-periodic, with definite
+parity under translation by \(2\pi\). For each field the numerical
+inputs are a bound \(B\) on the analytic strip of half-width \(1/40\)
+and a sample maximum \(G_0\) on \(N_0=32768\) equally spaced points
+per half-cycle. Shifting Fourier integrals to the two strip edges
+bounds the omitted tail beyond frequency \(j_0/2,\ j_0=4600\), by
+\[
+ R_{\rm tail}=\frac{2B e^{-(j_0+1)/80}}{1-e^{-1/80}} .
+\]
+For the truncated polynomial \(P\), the trigonometric Bernstein
+bound is \(\|P''\|_\infty\le(j_0/2)^2\|P\|_\infty\).
+Indeed in the \(2\pi\)-periodic variable a real polynomial of
+degree \(j\) cannot have slope exceeding \(j\) times its uniform
+norm. Otherwise match its value there by a shifted sinusoid of
+frequency \(j\), slightly larger amplitude than that norm and
+same slope sign. Their difference alternates strictly at the
+\(2j\) extrema of the sinusoid. In the interval containing the
+matched point the steeper crossing requires two additional zeros,
+contradicting the degree bound. Apply this twice and rescale.
+At an absolute maximum of \(P\) its derivative vanishes. The
+nearest sample is within \(\pi/N_0\) by parity. Consequently the
+uniform discrepancy in each of \(Q,q,k,a\) is bounded by
+\[
+ \frac{G_0+R_{\rm tail}}{1-(j_0\pi/(2N_0))^2/2}
+             +R_{\rm tail}<2\cdot10^{-14}.
+\]
+The face record encloses the trial values between samples by the
+physical clock gap times the first absolute temporal moment.
+Enlarging by the last discrepancy and the three core tolerances
+gives the joint tests above. Periodicity with scalar reversal
+allows the same RT comparison at every turn. The error bounds
+on the actual core are required separately throughout the interval.
+
+\subsection{A strict divided comparison including the edge}
+
+\begin{lemma}\label{lem:ex-launch}
+The actual cone is complete out to infinite radius at \(s=iT\).
+Through that cut, for all \(\xi\ge0\),
+\[
+ |Q-e^{-5\xi/2}W|\le .35(1-e^{-5\xi/2}),\qquad
+ |Q|,|q|\le .35,\qquad 0\le k\le k_b .
+\]
+\end{lemma}
+\begin{proof}
+First truncate at a finite incoming generator outside the edge.
+Set \(z=e^{-\xi/4},\ f_e=z^{10},\ L_0=.35\) and
+\(A=(Q-f_eW)/(1-f_e)\). This extends smoothly to
+\(A(s,0)=W+2Q_\xi(s,0)/5\) by division by the simple zero.
+At first contact with \(|A|=L_0\) reflect all scalar variables if
+necessary so \(A=L_0\). Initial contact is excluded by
+\eqref{eq:ex-initial}. On the radial prefix integrate \(q_\xi=Q-q\):
+\[
+ q=z^4 n_b+B_z W+(1-z^4-B_z)p_0,\qquad
+ B_z=2(z^4-z^{10})/3,\qquad |p_0|\le L_0 .
+\]
+The three weights are nonnegative and sum to one since they arise
+from the positive integration kernel acting on \(f_e,1-f_e\)
+and the initial value. Hence \(2q^2\le.245<1/4\).
+
+For \(j=0,1\) use constant sources \(c_j=j/4\) in place of \(2q^2\).
+From \(d_\xi=1-(1+2q^2)d\) and \((\log g)_\xi=2q^2\),
+larger sources lower \(d\) and raise \(g\), hence also raise \(b\)
+by \((rb)_r=g\). The independent intervals for \(k,a\) have endpoints
+\[
+ D_j=1+k_b+(c_j-k_b)z^{4+j},\qquad
+ K_j=(1+c_j)(1+k_b)/D_j-1,\qquad
+ X_j=z^{4-j}D_j/(1+c_j) .
+\]
+Here \(D_j\) is positive, lying between \(1+c_j\) and \(1+k_b\).
+At a positive contact with \(\xi>0\),
+\(\mathcal T A=H(k,a)/(1-f_e)\), where
+\[
+\begin{aligned}
+ H(K,X)={}&X\mathcal F(K,f_eW+(1-f_e)L_0,q)\\
+ &-f_e\big[\mathcal F(k_b,W,n_b)
+              +\tfrac52(1-X)(L_0-W)\big].
+\end{aligned}
+\]
+This follows from \(\partial_s W=\mathcal F(k_b,W,n_b)\) and
+\(\mathcal T f_e=-\tfrac52(1-a)f_e\).
+Separate affinity bounds \(H\) by its four corner values, even
+though the actual \(a,k\) are correlated.
+
+The polynomial check in Section~\ref{subsec:contact} proves the
+strict bound, for every corner,
+\[
+ \frac{D_j H(K_j,X_l)}{(1-z)z^{4-l}}<-.001 .
+\]
+The factor \(z^{4-l}\) divides both terms after clearing \(D_j\).
+At \(z=1\) the two terms agree, giving the other exact factor.
+For each metric interval use both signs of \(n_b\), four equal
+subintervals of \(p_0\), and both halves of the \(z\)-interval.
+The \(W\)-interval is symmetric. In each affine unit coordinate
+the degree-\(d_0\) Bernstein ordinates of \(x^j\) are
+\(\binom{k}{j}/\binom{d_0}{j}\) for \(k\ge j\) and zero otherwise.
+The tensor basis is a nonnegative partition of unity. Thus the
+certified upper bound on the 3,391,488 ordinates over 512 boxes
+suffices at every phase and radius. It implies \(\mathcal T A<0\)
+at every finite interior or outer contact.
+
+At edge contact, evaluate the transport identity at that time
+for \(\xi>0\) and take the limit. Replacing \(A\) by \(L_0\) in
+its numerator after division produces an error bounded by
+\[
+ \left(|a(2k-1)|+\tfrac52 f_e |1-a|/(1-f_e)\right)|A-L_0| .
+\]
+This vanishes by continuity and the radial equation for \(a\).
+The corner bound gives upper limit at most
+\(-.001/(10\cdot1.25)\), since \(D_j\to1+c_j\).
+This excludes contact on the edge as well. At either moving
+endpoint the incoming characteristic lies in the domain to its
+past, so a first positive contact must have nonnegative
+characteristic derivative. This proves the strict comparison on
+every compact interval of existence.
+
+The \(q\) bound now follows on every radial prefix, and the radial
+\(k\) equation preserves \([0,k_b]\) since \(2q^2<k_b\).
+Until launch, \(r\ge R_i>0\) outside the core, so
+\(|h_r|\le.35/R_i\) there. The core is smooth for this fixed
+member through the specified cut. On any existing truncation
+\(b\le g\le C_p(1+r)^{.245}\) by the radial log integral, with
+\(C_p\) independent of the truncation. The required central time
+is finite since \(-R_b'=b_b\ge1\). A ray starting at a large
+radius \(V\) remains above \(V-C_p(1+V)^{.245}\Delta u\) up
+to that time \(\Delta u\). This lower bound tends to infinity
+with \(V\). The compact continuation and nested uniqueness
+criterion of the transfer supplement therefore exhausts the
+whole cone. Mass monotonicity along untrapped incoming rays bounds
+the mass by the finite initial mass. Each cut has increasing
+radius to infinity and \(g\ge1\), so its outgoing affine length
+is infinite.
+\end{proof}
+
+\subsection{The region reached from the controlled edge}
+
+Use \(C=3000,\ V_*=2\cdot10^{17}\). We need the periodic comparison
+only through \(\xi=\log(CV_*)\). The radial \(a\) equation gives
+\(e^{-\xi}\le a\le e^{-(1-k_b)\xi}\le e^{-.49\xi}\).
+Also \(g/b_b\le1.51e^{\xi/4}\), so integrating \((rb)_r=g\)
+from the edge gives
+\[
+ a\le e^{-2\xi}\big[1+1.51(e^{5\xi/4}-1)/(5/4)\big]
+ \le1.23e^{-.75\xi}.
+\]
+Along an incoming ray,
+\(\xi'=1-a\ge(1-k_b)(1-e^{-\xi})\) by concavity in \(1-k_b\).
+Thus \(\log(e^\xi-1)\) grows at rate at least \(1-k_b\).
+
+Write \(D_0(s)=\int_0^s(1-k_b)\,ds'\). For the RT metric
+\(\int_0^T(1-k_*)\,ds=2\pi\nu\). Indeed the derivative of the
+relative incoming flow at the edge is
+\(\exp\int_0^T(1-k_*)\,ds\), while the backward foot at that
+edge has derivative \(e^{-2\pi\nu}\) by the optical chart.
+The metric is \(T\)-periodic. With \(\xi_0=6\cdot10^{-6}\)
+the actual edge error therefore gives
+\[
+ D_0(12T)\ge12(2\pi\nu-1.1\cdot10^{-6}T)>12.6900>
+ \log\frac{e-1}{e^{\xi_0}-1}.
+\]
+Define \(s_*=0\) through \(\xi_0\), then
+\(s_*(\xi)=D_0^{-1}(\log[(e^\xi-1)/(e^{\xi_0}-1)])\)
+through \(1\). Continue it continuously beyond 1 with derivative
+\(1/(1-1.23e^{-.75\xi})\). The travel estimates give
+\[
+ s_*(\log(CV_*))\le
+ 12T+\log(CV_*)-1-\tfrac43\log(1-1.23e^{-.75})
+ <68.677<40T\le iT .
+\]
+On the closed region \(s_*(\xi)\le s\le iT\) inward radial segments
+stay in the region by monotonicity. Along backward incoming rays
+the excess \(D_0(s)-\log[(e^\xi-1)/(e^{\xi_0}-1)]\) cannot decrease
+for \(\xi_0\le\xi\le1\). Above 1 the same is true of \(s-s_*(\xi)\).
+This proves the required dependence on smaller radii. In particular
+there is no free incident boundary term at large \(\xi\) in the
+comparison on this region.
+
+\subsection{Phase errors for the periodic approximation}
+
+For \(0\le\xi\le8\) denote the proposed fields by tildes. They are
+the last four arrays of the raw periodic proposal in
+Section~\ref{sec:periodic-check}, identified also by
+\artifact{boundary/edge.json}. Their radial basis is
+\(T_j(1-\xi/4)\) and temporal frequencies are integer multiples
+of \(\pi/T\). Use the following numerical inputs.
+\begin{itemize}
+\item The uniform absolute residuals in the three radial equations
+of \eqref{eq:ex-system} are at most \(r_0=1.02\cdot10^{-11}\).
+The proposed transport residual is at most \(r_1=5.1\cdot10^{-12}\).
+The face errors against RT are below \(2\cdot10^{-14}\).
+\item The cell bounds on
+\((|\widetilde Q|,|\widetilde q|,|\widetilde k|,|\widetilde Q_\xi|)\)
+are globally below \((.19,.35,.51,.52)\), respectively.
+The smaller local bounds are used in the computation below.
+\end{itemize}
+
+For the transfer of these inputs, lift each cosine and sine to its
+two exponential coefficients in the radial angle and temporal phase.
+The sum of absolute real and imaginary parts dominates the supremum.
+In a product of \(m\le5\) factors the mode \((j,l)\) can be indexed
+by \(341(j+60m)+(l+34m)\). Since \(|l|\le170\), these indices are
+distinct and add under multiplication. It suffices to check both
+endpoints of the temporal frequency interval by convexity of the
+residual norm in this frequency. For the cell estimates use linear
+interpolation on a \(1536\) by \(256\) mesh in the two angles.
+Each chord error is bounded by the absolute second frequency
+moment times the squared angular spacing divided by eight.
+The interpolation operators have supremum norm one, so the two
+errors add. Half-period parity gives the missing endpoint in phase.
+The trial satisfies \(\widetilde k,\widetilde a>0\). Up to a first
+zero, their radial equations and the face bounds give the lower estimates
+\(.25e^{-1.51\xi}-\xi r_0\) and
+\((1-2\cdot10^{-14})e^{-\xi}-\xi r_0\), both positive through 8.
+
+Let differences mean actual minus proposed, and set
+\[
+ w=|\Delta Q|,\qquad z_1=|\Delta q|,\qquad
+ P_0=|\Delta\log(1+k)|+\frac{|\Delta a|}{1.1a}.
+\]
+For a cell take \(Q_*,D_*\) bounding the proposed \(|Q|,|Q_\xi|\).
+While \(z_1,P_0\le.001\), bound the two \(q\)'s and \(k\)'s by
+\(q_*,K_*\), using the trial suprema enlarged by .001 and .002,
+capped at .35 and .51. This works since
+\(|\Delta k|\le(1+K_*)|\Delta\log(1+k)|\), first using the global
+cap .51. Define
+\[
+\begin{aligned}
+ A_*&=\max(0,2K_*-1),\qquad
+ B_*=\max(6(1+K_*)q_*^2,3K_*),\\
+ G_*&=\max\big\{(1+K_*)(2Q_*+3q_*),\\
+ &\hspace{29mm}1.1(Q_*+D_*+2(1+K_*)q_*^3+3K_*q_*)\big\}.
+\end{aligned}
+\]
+The upper derivatives in the respective directions satisfy
+\begin{equation}\label{eq:ex-errors}
+\begin{aligned}
+ (z_1)_\xi&\le w+r_0-z_1,& (P_0)_\xi&\le4q_*z_1+r_0(1+e^\xi),\\
+ a^{-1}\mathcal T w&\le A_*w+B_*z_1+G_*P_0+r_1 e^\xi .
+\end{aligned}
+\end{equation}
+Indeed the log difference contributes \(-|\Delta k|\) in its
+absolute derivative, whereas the derivative of
+\(|1-\widetilde a/a|/1.1\) costs at most
+\((\widetilde a/a)|\Delta k|/1.1+r_0/(1.1a)\).
+Here \(\widetilde a/a\le1+1.1P_0<1.1\).
+For transport, separate the actual diagonal in \(\Delta Q\).
+The \(q\) coefficient is bounded by \(B_*\) since it is a difference
+of two nonnegative terms. The \(k\) change at fixed trial scalar
+fields costs \((2Q_*+3q_*)|\Delta k|\). The speed discrepancy
+contributes \(\Delta a(\widetilde{\mathcal F}+\widetilde Q_\xi)\).
+The last two costs multiply different summands of \(P_0\), giving
+the maximum in \(G_*\). The inequalities hold also at zeros by
+upper one-sided derivatives, or by integration of the absolute
+values along each line.
+
+Through \(\xi_0\), Lemma~\ref{lem:ex-launch} and
+\(2.5(.35+.202)+.52<1.901\) give
+\(w\le1.7\cdot10^{-7}+2\cdot10^{-14}+1.901\xi_0\).
+Integrate the first two inequalities there with damping dropped,
+from \(z_1\le8.5\cdot10^{-8}+2\cdot10^{-14}\) and
+\(P_0\le1.1\cdot10^{-6}+4\cdot10^{-14}\) at the edge.
+The resulting bounds are below .001, by first contact.
+
+Divide \([\xi_0,8]\) into 6144 equal steps in \(\log\xi\). On each
+cell \([l,r]\) of width \(h_0=r-l\) in \(\xi\) take the largest
+bounds over all incident angular cells. Let \(W_l,Z_l,P_l\) bound
+\(w,z_1,P_0\) on the left face and let \(W_c\) be the supremum
+of \(w\) on any prefix satisfying the bootstrap. Inward radial and
+backward characteristic closure of the region gives
+\[
+\begin{aligned}
+ Z_c&=Z_l+h_0(W_c+r_0),&
+ P_c&=P_l+h_0(4q_*Z_c+r_0(1+e^r)),\\
+ W_c&\le W_l+\frac{h_0}{D_c}
+      (A_*W_c+B_*Z_c+G_*P_c+r_1 e^r),&
+ D_c&=\max(e^{.49l},e^{.75l}/1.23)-1 .
+\end{aligned}
+\]
+Here \(Z_c,P_c\) are prefix bounds, and \(a/(1-a)\le1/D_c\)
+accounts for changing the characteristic variable to \(\xi\).
+After substitution the coefficient left on \(W_c\) is
+\[
+ 1-\frac{h_0}{D_c}
+       \big[A_*+h_0(B_*+4q_*h_0G_*)\big]>.9998 .
+\]
+At the right face retain the sharper bound
+\(e^{-h_0}Z_l+(1-e^{-h_0})(W_c+r_0)\) for \(z_1\).
+Take the resulting \(W_c,P_c\) for the other two bounds.
+Section~\ref{sec:periodic-check} checks these inequalities with
+directed arithmetic using the raw trial. The prefix maximum for
+\(z_1,P_0\) is below .00035. Since this holds also for a prefix
+ending at a putative first equality, the bootstrap closes
+by increasing radius.
+
+\subsection{The incident harmonic and the cylinder at launch}
+
+The endpoint estimates at \(\xi=8\) give
+\[
+ w<.000298,\qquad |q|<.002,\qquad k<.00032,\qquad a<.00055.
+\]
+For these last three bounds add \(z_1\) to the trial \(q\) cap,
+use \(1+k\le(1+\widetilde k)e^{P_0}\), and
+\(a\le\widetilde a/(1-1.1P_0)\). These are uniform endpoint
+bounds on the region. Let \(G\) be the real first harmonic of
+\(\widetilde Q(s,8)\). The alternating Chebyshev sums and temporal
+Fourier coefficients at that face give
+\[
+ |G|<.00253,\quad |G'|<.0047,\quad
+ |\widetilde Q(s,8)-G(s)|<3.7\cdot10^{-8}.
+\]
+Beyond 8 assume \(|Q|\le .003\) on a radial prefix. Then
+\(|q|\le.003,\ k\le.00032,\ a\le .00055e^{-.99968(\xi-8)}\).
+In particular \(|\mathcal F|<.0031\).
+On the backward incoming ray let \(s_8\) be the time at radius 8.
+The excess time \(s-s_8-(\xi-8)=\int_{s_8}^s a\,ds'\)
+is bounded by \(.00055/[.99968(1-.00055)]\), using \(d\xi/ds=1-a\).
+Consequently
+\[
+ |Q-G(s-\xi+8)|\le
+ .000298+3.7\cdot10^{-8}
+ +(.0031+.0047)\frac{.00055}{.99968(1-.00055)}<.00031 .
+\]
+The implied bound \(|Q|<.00284\) excludes first contact.
+
+Now use \(R=C R_i\) as unit of radius, time and mass. Reset \(u=0\)
+at the exterior launch \(s=iT\), and write \(x=r/R\).
+Incoming rays are labelled by their launch radius \(v\) in these
+units. In particular the same chosen generator has \(v_0=1/C\).
+As \(e^8<C\), all \(1\le v\le V_*\) lie in the controlled
+harmonic range on the launch cone. Thus
+\begin{equation}\label{eq:launch-incident}
+\begin{aligned}
+ |Q(0,v)-G(iT-\log(Cv)+8)|&<.00031,\qquad
+ |Q(0,v)|<.00284 &&(1\le v\le V_*),\\
+ |Q(0,v)|&\le.35 &&(v>V_*) .
+\end{aligned}
+\end{equation}
+At \(x=1\), use \((x(1-d))_x=2dq^2\) from \(x=e^8/C\)
+to 1. With subscript 1 denoting this cylinder, we have
+\[
+ Y_1(0):=q_1(0)^2-\tfrac12\log d_1(0)
+ \le .003^2-\tfrac12\log\big(1-.00032 e^8/C-2(.003)^2\big)<.00018 .
+\]
+The oscillatory comparison has been used only on a finite range
+of launch labels. The exterior beyond that range still has its
+own incoming data, controlled here by the divided comparison.

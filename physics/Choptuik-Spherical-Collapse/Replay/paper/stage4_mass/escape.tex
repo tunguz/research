@@ -1,0 +1,183 @@
+\section{Which cuts reach the asymptotic end?}\label{sec:escape}
+
+Use launch units \(R=C R_i\) from now on, including for mass.
+The launch is \(u=0\), \(v=x(0,v)\), \(x=r/R\).
+The wedge outside \(v_0=1/C\) is attached to the actual inner solution.
+A smooth increasing change of outgoing time, if used in the
+restart, is undone on the common core. In particular \(u_A\) denotes
+the time of the marginal sphere in these coordinates. Set
+\[
+ a_0=.0034,\qquad \alpha=a_0e^{-4T}/C,\qquad
+ x_A=r_A/R>\alpha,\qquad M_0=\sup_{v\ge v_0}m(0,v)<\infty .
+\]
+The argument works also with \(a_0=.0028\).
+Section~\ref{sec:trap} supplies a regular inner trace through \(u_A\)
+with \(x(u,v_0)\ge x_A\) there. Only the trace and its compact
+past are needed. We do not presume regular outgoing areal coordinates
+on the whole cut through \(A\).
+
+\subsection{Continuation without division by the expansion}
+
+Write the metric in units \(R^2\) as
+\(-\Omega^2 du\,dv+x^2d\omega^2\). Put
+\[
+ a_-=x_u<0,\quad \kappa=-\Omega^2/(4a_-)>0,\quad
+ \lambda=x_v,\quad d=1-2m/x,\quad
+ \zeta=x\psi_u,\quad\vartheta=x\psi_v .
+\]
+Here each partial derivative holds the opposite null label fixed.
+The equations needed on a finite label rectangle are
+\begin{equation}\label{eq:ex-rect}
+\begin{aligned}
+ (\log(-a_-))_v&=2\kappa m/x^2,&
+ \zeta_v&=-a_-\vartheta/x,\\
+ x_u&=a_-,&m_u&=d\zeta^2/a_-,\\
+ \kappa_u&=2\kappa\zeta^2/(xa_-),&
+ \vartheta_u&=-\kappa d\zeta/x,\\
+ \lambda&=\kappa d,&m_v&=\vartheta^2/\kappa .
+\end{aligned}
+\end{equation}
+These follow from the mixed radius equation, the wave equation
+and the two null constraints as in \eqref{eq:trap-null}--\eqref{eq:trap-flux}.
+For clarity, integrate the first row from \(v_0\) using the given inner
+trace, then solve the next two rows as an ODE on continuous profiles
+in \(v\). The integrals, products, exponentiation and reciprocals
+are locally Lipschitz on sets with bounded profiles and \(x,-a_-,\kappa\)
+bounded below by positive constants. For smooth data the last row
+propagates. In fact the errors \(L=x_v-\kappa d\),
+\(E=m_v-\vartheta^2/\kappa\) satisfy
+\[
+ L_u=0,\qquad E_u=\frac{2\zeta^2}{xa_-}(mL/x-E).
+\]
+The scalar differential is then closed by the two scalar equations.
+Conversely, differentiating \(\Omega^2=-4a_-\kappa\) gives
+\[
+ (\log\Omega^2)_{uv}
+ =-4a_-\kappa m/x^3-4\zeta\vartheta/x^2,\qquad
+ (a_-/\Omega^2)_u=-2x\psi_u^2/\Omega^2 .
+\]
+Together with \(x_{uv}=2a_-\kappa m/x^2\) and the outgoing
+constraint below, these recover the Einstein equations even at
+\(d=0\).
+The integral formulas use derivatives of the profiles of order at
+most \(j-1\) for \(j\) derivatives of \(a_-,\zeta\) in \(v\).
+Differentiating the ODE \(j\) times therefore gives a linear
+top-order estimate with bounded lower-order terms. Local construction
+in each \(C^j\) and uniqueness in \(C^0\) justify this argument.
+The transverse jets at the inner edge agree by the same equations
+and the common launch data.
+
+Up to a first zero of \(\lambda\) and through \(u_A\) if reached,
+\(x\ge x_A\), and \(0\le m\le M_0\) by the two mass signs
+and the positive inner mass. Indeed, on the inner ray alone the
+flux before its first zero gives \(m(u,v_0)\ge m(u_A,v_0)=x_A/2\).
+Also \(\kappa\le\kappa(0,v)\).
+On each finite rectangle the first integral in \eqref{eq:ex-rect}
+bounds \(-a_-\) above and away from zero by the smooth inner
+trace. The second gives
+\(\|\zeta\|_\infty\le C_V(1+\|\vartheta\|_\infty)\)
+on each slice up to label \(V\). Grönwall's inequality for
+\(\vartheta\) bounds both, and integration of \((\log\kappa)_u\)
+then bounds \(\kappa\) away from zero. These bounds yield a smooth
+limit and local continuation even at \(\lambda=0\). None of these
+continuation constants has to be uniform in \(V\) or in the member.
+On the limiting rectangles,
+\[
+ \lambda_u=2a_-\kappa m/x^2\le0,\qquad
+ \partial_v(\lambda/\Omega^2)=-2x\psi_v^2/\Omega^2\le0 .
+\]
+The second identity follows by differentiating \(-d/(4a_-)\).
+Thus an outgoing cut attaining unbounded radii has positive expansion
+throughout. On such cuts \(0<\lambda\le1\).
+
+\subsection{The endpoint and the lower bound}
+
+\begin{lemma}\label{lem:escape}
+The escaping cuts from launch form an interval \([0,u_H)\) with
+\(0<u_H\le u_A\). Each finite rectangle has a regular limit at
+\(u_H\). For the mass in launch units,
+\[
+ \mathcal M(u)=\lim_{v\to\infty}m(u,v),\qquad
+ m_f=\lim_{u\uparrow u_H}\mathcal M(u),
+\]
+both limits exist and
+\begin{equation}\label{eq:escape-floor}
+ M_0\ge\mathcal M(u)\ge m_f\ge m_A/R=x_A/2,\qquad
+ x(u_H,v)\le 2m_f\quad(v\ge v_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call a cut escaping if it exists on every finite truncation in the
+regular characteristic development and reaches unbounded radius.
+The launch escapes by Section~\ref{sec:exterior}. The incoming past of
+each regular point is present, and \(a_-<0\), so all previous cuts
+reach at least the same radii. No cut through or after the marginal
+point on the inner ray can escape. At \(A\) this follows from
+outgoing focusing, and later unbounded radii would force unbounded
+radii already on that cut. Equivalently one can first take the
+supremum only through \(u_A\) and use the finite-radius conclusion
+below to exclude later escape.
+
+Here is the openness argument, including uniformity over the
+unbounded label interval. Suppose a cut in the closure of an initial
+escaping interval reaches \(x>2M_0\) at some finite \(V\).
+The preceding continuation estimates give that cut on the full
+finite rectangle. At \(V\), \(d>0\), hence \(\lambda>0\) and
+outgoing focusing gives strict positivity all the way in to
+\(v_0\). In particular the time is strictly less than \(u_A\).
+Continue this rectangle slightly farther, keeping \(\lambda>0\)
+and \(x(u,V)\ge R_*>2M_0\) throughout. On any larger finite
+truncation a first zero beyond \(V\) would require \(x=2m\le2M_0\)
+at radius at least \(R_*\), which is impossible. Continuation thus
+covers that truncation to the same time. Moreover for \(v\ge V\),
+\[
+ \log\frac{\kappa(0,v)}{\kappa(u,v)}
+ =\int_0^u\frac{2(-m_u)}{x-2m}\,du'
+ \le\frac{2M_0}{R_*-2M_0}.
+\]
+Since \(\kappa(0,v)=1/d(0,v)\ge1\), this gives a uniform positive
+lower bound for \(\lambda=\kappa d\) there. Integrating in \(v\)
+proves escape. This argument applies at launch itself. It excludes
+escape at the supremum and shows that \(x(u_H,v)\le 2M_0\) for
+every finite \(v\ge v_0\).
+
+On the escaping interval \(m_v\ge0,\ m_u\le0\), so both limits
+exist by monotonicity, and on each cut
+\[
+ \mathcal M(u)\ge m(u,v_0)\ge m(u_A,v_0)=x_A/2 .
+\]
+For the sharper horizon estimate restart the openness argument
+at any \(u'<u_H\) with bound \(\mathcal M(u')\) in place of \(M_0\).
+On the tail at \(u'\), \(\kappa(u',v)\) is uniformly positive by
+the preceding logarithmic estimate starting at launch with a
+sufficiently large label. On any remaining finite interval it has
+a positive minimum. Thus \(x(u_H,v)\le2\mathcal M(u')\).
+Let \(u'\uparrow u_H\) at fixed \(v\). This gives
+\eqref{eq:escape-floor} without interchanging the two limits.
+\end{proof}
+
+Every later point with a regular incoming past from the launch
+has bounded radius, by comparison on its label with \(u_H\)
+(or with \(v_0\) for smaller labels). Future causal curves have
+nondecreasing outgoing time. Once the asymptotic end is constructed
+in Section~\ref{sec:infty}, these facts give the horizon for that
+end. The regular trapped sphere lies strictly on the nonescaping
+side. This reasoning is within the characteristic future, subject
+to the identification specified in Section~\ref{sec:scope}.
+
+\paragraph{Fields used on the escaping side.}
+Now use \((u,x)\), \(b=-a_-\), \(g=b/d\). The incoming derivative
+is \(D=\partial_u-b\partial_x\). Define
+\[
+ Z=-xD\psi/b,\qquad W=q-Z=(x/b)\partial_u\psi|_x,\qquad
+ P=Q+kq=(x/b)\partial_u h|_x,\qquad Y=q^2-\tfrac12\log d .
+\]
+Here \(Z\) is unrelated to the initial section direction.
+The identity for \(P\) uses \(Dh=b_x q\). In particular
+\begin{equation}\label{eq:escape-fields}
+ m_x=dq^2,\quad Dm=-bdZ^2,\quad
+ \partial_u m|_x=bd(q^2-Z^2),\quad x(\log b)_x=k .
+\end{equation}
+We next bound \(Y\) at \(x=1\) for the entire escaping interval.
+No estimate on the duration of that interval is assumed.

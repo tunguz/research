@@ -1,0 +1,438 @@
+\clearpage
+\section{Numerical verification and independent checks}\label{sec:audit}
+
+\subsection{Numerical inputs and their dependencies}
+
+The data for the theorem consist of a particular dyadic reference,
+an anchor, a polygonal weight, trial profiles and a prescribed
+exterior. The residual and inverse inequalities test the accuracy of
+each Newton approximation in the specified function spaces, with
+the indicated signs and error bounds. The polynomial nodes determine
+interpolants. Comparison estimates relate these interpolants to
+solutions of the field equations.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.20\linewidth}p{.75\linewidth}@{}}
+\toprule
+Hypothesis & Numerical reconstruction and dependencies\\
+\midrule
+H1, Section~\ref{sec:rt} &
+\artifact{rt-reconstruction/} bounds the finite columns and exterior
+rectangles. Its final contraction uses the four
+\artifact{rt-independent/} residual rows. The geometry also uses the
+same table. The stronger joint radius \(2^{-286}\) lies inside
+the \(2^{-277}\) allowance retained downstream.\\[4pt]
+H2, Section~\ref{sec:spectrum} &
+\artifact{trial-reconstruction/} rebuilds the chart and combines it
+with the defect and transport proof in \artifact{trial-independent/}.
+\artifact{spectral-reconstruction/} supplies high modes and panels.
+\artifact{gain-reconstruction/} consumes the rebuilt blocks and
+bounds the contour, rank and growing line.\\[4pt]
+H2, Section~\ref{sec:graph} &
+\artifact{return-reconstruction/} checks the axis, section, times
+and return inequalities. The graph calculation uses the trial
+transport adapter in \artifact{turn-reconstruction/}. The adapter
+requires Stage 2 data only.\\[4pt]
+H3, Sections~\ref{sec:positive}--\ref{sec:global} &
+\artifact{turn-reconstruction/} verifies the window, boundary,
+reset and signed launch data. \artifact{negative-independent/}
+and \artifact{positive-reconstruction/} verify the paths and
+exterior estimates. \artifact{trapping-independent/} encloses the
+interior crossing. The two signs share arithmetic.\\[4pt]
+Arithmetic &
+\raggedright\arraybackslash The primitive tests in \artifact{interval-independent/} cover the earlier calculations.
+\artifact{whole-reconstruction-audit/} tests the reconstructed
+implementations and verifies their interfaces.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The earlier \artifact{spectral-independent/},
+\artifact{retention-independent/} and \artifact{escape-independent/}
+calculations give comparisons. In particular, 6,941 entries of
+an earlier Gram comparison lack componentwise inclusion. The
+quadratic-form order required here comes from a simultaneous matrix
+bound. Subtraction in a mixed observation uses the two-sided Gram
+enclosure \emph{before} an upper-only replacement. Intersections
+of reported clock intervals are also just consistency tests. The
+identification uses the same table, isolated axis turn, reflection
+and physical log-radius clock.
+
+\subsection{From integer products to continuous residual bounds}
+
+We give details for the largest set of polynomial calculations.
+The notation here is local to this appendix. See
+\artifact{negative-independent/defects.md} and
+\artifact{positive-reconstruction/proof.md} for the two schedules. There are 10,685 ordinary charts
+with nine nodes each, or 96,165 node occurrences among 95,020
+distinct inputs. Seven residual bounds per occurrence give 673,155
+bounds. The separate shape stencil adds 4,515.
+
+On a time step of length \(\beta/h\), with \(\beta>0\), set
+\(z=2h(\tau-\tau_0)/\beta-1,\ x=2y-1\). The trial fields are
+in \(z^i T_j(x)\). Their absolute coefficient sum bounds the sup
+norm throughout the cell and is submultiplicative. Write
+\(B=\partial_\tau+(y-1)\partial_y\), and denote the seven proposed
+fields by \(L,M,W,K,N,G,D\), with \(G,D\) approximating \(g,d\)
+of Section~\ref{sec:positive}. Set
+\(C=L(0),\ F=(yK)_y,\ H=2yKLGN^2\). The residuals are
+\[
+ \begin{aligned}
+ &K-A_0L, &&LW-M,\\
+ &K^2N-A_1(KW), &&G-1-\int_0^y H(r)\,dr,\\
+ &K^2D-2yA_2(K^2LGN^2),&&\beta(BL+CLD),\\
+ &\beta\big((B+1)M-CLN(H-3LD)\big).
+ \end{aligned}
+\]
+For clarity, integrating the differentiated errors in rows involving
+a primitive gives the following sup majorants, in the order
+\(K,N,G,D\), with coefficient norms on the right,
+\[
+ \begin{gathered}
+ \|F-L\|,\qquad \tfrac12\|K(2FN+KyN_y-W)\|,\\
+ \|G(0)-1\|+\|G_y-H\|,\qquad
+ \tfrac12\|K(2FD+KyD_y-H)\|.
+ \end{gathered}
+\]
+For the last one differentiate \(y^2 K^2D\), subtract \(yKH\),
+integrate and divide by \(y^2\), continuing to the axis by continuity.
+The two time residuals will be divided by the lower speed bound
+after interpolation. All differentiated inputs are formed exactly
+before allowing any truncation.
+
+\paragraph{Signed coefficients.}
+Substitute \(T_j=(u^j+u^{-j})/2\), storing both Laurent halves and
+one central coefficient. Mass is unchanged. The two terms at
+frequency \(\pm j\), \(j>0\), add \(4j\) times the positive-frequency
+coefficient at \(j-1,j-3,\ldots,1-j\) under \(\partial_y\).
+Axis evaluation is the alternating sum. Ordinary and shape inputs
+are integer multiples of \(2^{-104}\) and \(2^{-164}\), respectively.
+Use working units \(2^{-p}\) with \(p=144\) for the positive
+calculation and \(p=211,154,132\) for the stencil, signed cut and
+ordinary negative prefix or suffix, respectively.
+For masses \(a,b\) and absolute errors \(e,f\), all in integer units,
+the propagated product error costs at most
+\[
+ \left\lceil 2^{-p}(af+be+ef)\right\rceil.
+\]
+Signed multipliers cost their absolute values. Omit a nonzero pair
+of time rows only when the sum of the bit lengths of the row masses
+is at most \(p\), paying one unit.
+
+Strip common powers of two of total order \(s\) from the two
+operands. For nonzero operands take a radix \(A=2^{64k}\) with
+\(64k\ge\operatorname{bits}(a)+\operatorname{bits}(b)-s+1\).
+The total absolute product mass before restoring scale is strictly
+below \(A/2\). Pack positive and negative digits separately, subtract
+and multiply the packed integers. Align origins by powers of \(A\)
+before adding into each time row. Modulo \(A\) the digit of magnitude
+less than \(A/2\) is unique. Subtract that digit and divide by \(A\)
+to recover the next one. This proves exact signed decoding by
+induction, including cancellation between summands. On restoring
+scale, truncation at Laurent radius \(r\) costs at most \(2r+1\)
+integer units. The half factors from radial integration use one
+more denominator bit. For speed \(\beta=a_0/b_0\) allow a further
+factor \(b_0\) in the denominator of the dynamic rows.
+
+\paragraph{Interpolation in amplitude.}
+Interpolate each field at \(x_j=(j-4)/4\), \(0\le j\le8\), in a new
+variable \(\xi\in[-1,1]\). The cardinal polynomials satisfy
+\[
+ 8!\ell_j(\xi)=(-1)^j\binom8j\prod_{i\ne j}(4\xi+4-i).
+\]
+For each residual \(P=\sum_i P_i\xi^i\) of these interpolated fields,
+the triangle inequality gives
+\[
+ \sup_{|\xi|\le1}\|P\|
+ \le\Lambda\max_j\|P(x_j)\|+
+ \sum_{i=9}^{65}\|P_i\|\,
+ \Big\|\xi^i-\sum_j x_j^i\ell_j(\xi)\Big\|_\infty .
+\]
+Here \(\Lambda=\sup\sum_j|\ell_j|\) and the integrated residuals
+use the sup norm after integration. The highest product contains at
+most eight fields and one affine speed. Bound the high coefficients
+by convolution of the nonnegative mass series for the fields. For
+example, the \(D\) row costs at most the corresponding coefficients
+of \(K^2D+2K^2LGN^2/3\) in this convention. Include the ninth
+degree term from multiplying a linear transport expression by
+the speed. For the cardinal vector and each scalar defect use
+Bernstein ordinates on the interval. The largest joint one-norm
+of a vector ordinate bounds the entire vector by convexity. Exact
+midpoint subdivision to depths seven and six gives \(\Lambda<10.976\)
+and scalar defects below \(.588\), respectively. Retain the
+individual defect prices in the sum. Divide the two dynamic rows
+by the minimum speed only after forming this bound. The rebuilt
+sweeps charge the final costs upward in units of \(10^{-80}\).
+Small nodal defects alone would say little about the total cost.
+In particular the interpolation remainder can dominate the forcing.
+
+\illustrate{nodes}{What can happen between nine nodes?}{%
+The left curve is \(\sum_j|\ell_j(\xi)|\).
+The right curve is the largest absolute interpolation error among
+the monomials of degrees \(9\) through \(65\). The dots mark values
+at the nodes. The largest errors occur near the ends, between
+nodes. The dashed bounds come from the Bernstein argument above,
+independently of the resolution of these plots.}
+
+On a face evaluate at \(z=\pm1\) and restrict the outgoing
+polynomial to the next chart's nodes by rational cardinal
+evaluation. Subtract before taking norms. The jumps have degree
+at most eight and hence zero interpolation defect. On each signed
+cut write \(\theta=|t|/.0003624\). Keep the zero node contribution
+and the whole interpolation defect in the constant column. For
+the part vanishing at zero, division by \(\theta\) gives the
+degree-seven interpolant of \(8P_j/j\), \(1\le j\le8\), with
+Lebesgue bound 255 up to and including zero. For the initial face
+subtract the entire zero-node polynomial from the discrepancy with
+the chosen launch profile. Bound its constant coefficient by endpoint
+and chord estimates on 4096 radial cells, adding absolute masses for
+the higher powers. The two density errors together pay the factor
+\(1/(1-\delta)\) for total error \(\delta<1\), once at this face.
+This separation is needed to propagate small amplitudes through
+the signed cut.
+
+\subsection{Continuous field ranges and stepwise checks}
+
+\paragraph{A closed cell.}
+Restrict each phase polynomial to its tile before bounding it by a
+Bernstein hull. If \(B_{ih}\) sends nodal values to Bernstein row
+\(i\), put \(b_{ikj}=\sum_h B_{ih}a_{hkj}\) for time power \(k\)
+and radial degree \(j\), and
+\(M_i=\sum_{hkj}|B_{ih}a_{hkj}|\). On widths \(2/s,2/n\)
+enlarge the four vertex values for that row by
+\[
+ C_i=\sum_{kj}|b_{ikj}|\left(
+ \frac{k(k-1)}{2s^2}+\frac{j^2(j^2-1)}{6n^2}\right).
+\]
+Each successive linear chord operator has norm one and costs the
+second derivative times squared width divided by eight. Here
+\(\|T_j''\|_\infty=T_j''(1)=j^2(j^2-1)/3\), by the nonnegative
+Chebyshev expansion and the differential equation. Positivity and
+unit sum of the Bernstein basis justify taking the hull over rows.
+This is also why endpoint sampling alone cannot bound a face.
+
+For the ranges in \artifact{negative-independent/ranges.md}, compute
+the Chebyshev recurrence at dyadic vertices on a \(2^{-60}\) lattice.
+An error propagated by \(l\) steps is multiplied by \(U_l\), bounded
+by \(l+1\). Thus recurrence error at degree \(j\le272\) costs at most
+\(j(j-1)2^{-61}\), below \(2^{-44}\) including conversion.
+For \(u=2^{-52}\) write \(\gamma_k=ku/(1-ku)\).
+The operation counts in that proof give, with hats for computed values,
+\[
+\begin{aligned}
+ C_i&\le (1+2^{-38})\widehat C_i+1200\gamma_{17}M_i,\\
+ |\Delta_{\rm vertex}|&\le[\gamma_{350}+(1+\gamma_{350})2^{-44}]M_i .
+\end{aligned}
+\]
+The sum of coefficients on \(M_i\) is below \(4.7\,10^{-12}\),
+whereas \(2^{-37}(1-\gamma_{6600})>7.2\,10^{-12}\). This covers
+assembly and endpoint rounding in the pad
+\((1+2^{-37})\widehat C_i+2^{-37}\widehat M_i\).
+On the extrapolated stencil, apply the integer transformation
+before converting its coefficients. Its five nodes cover only a
+fraction of the amplitude domain. The entire predecessor range
+requires the absolute masses of powers one through four evaluated
+at \(2^{27}\cdot3.63\,10^{-6}\) in the scaled variable.
+
+\paragraph{Conditions for acceptance of a step.}
+For every incident characteristic, include all closed source cells
+it can visit. Form the comparison rates at a fixed candidate vector.
+The positive excess above that vector satisfies a homogeneous
+integral inequality on the prefix before first guard contact.
+Zero initial excess keeps it zero. Substituting the resulting bound
+gives strict clearance, excluding first contact. A larger candidate
+after a failed attempt needs a new simultaneous test. Use the
+entire last slab when the evaluation time moves. The proof and the
+order of the momentum update are in \ref{supp:transfer}.
+
+The former 400 path summaries did not contain a witness for each
+successful guard. A collector checking only their maxima could
+miss a faulty accepted step. The present calculations retain plans,
+step traces, ranges and terminal arrays. On the positive side,
+\artifact{positive-reconstruction/collect.py} reconstructs the
+plans, checks lengths, clocks and terminal states, and takes the
+largest of the two recorded error-to-guard ratios across each
+trace. All 335 path records have ratio strictly below one.
+The negative collector checks trace lengths, rows and the joined
+edge conditions. The seven one-turn comparisons each satisfy
+\(\max\mathrm{used}<\min\mathrm{guard}\). These are distinct
+tests. To check the generation of the recorded inequalities one
+must also inspect or independently evaluate the sources and
+updates. A valid digest cannot detect an incorrectly computed rate.
+
+\paragraph{At the last face.}
+The conversion in \artifact{whole-reconstruction-audit/faces.py}
+starts from the 575 raw clock faces. It reconstructs the restriction to
+each of the 992 intervals by Newton forward differences, verifying
+the map on monomials of degrees zero through eight. Integer division
+with remainder gives the two adjacent binary64 bounds for each
+rational, coincident when exact. The packed streams agree on
+3,446,208 interval pairs. This checks the transfer of coordinates
+to the crossing solver. Strict interior inclusion up to the stopping
+cut uses the annular argument in \ref{supp:trapping}. The minimum
+mass coefficient must be taken \emph{after} combining radius,
+redshift and phase on the same interval.
+
+\subsection{Arithmetic and the scope of independence}\label{sec:audit-arithmetic}
+
+\paragraph{Signed operations.}
+For a scalar \(c<0\), \(c[l,h]=[ch,cl]\) before rounding.
+For arbitrary intervals the extrema of the four corner products
+suffice. Round the upper endpoint upward and the negated lower
+endpoint upward. For reciprocal bounds first exclude zero. A square
+straddling zero has lower endpoint zero. The historical failure to
+reverse endpoints at \(c=-2\) invalidates the legacy oscillatory
+incoming record as evidence. Neither that record nor the 207-step
+legacy transcript is used here. Reproducing the same output would
+also reproduce the arithmetic error.
+
+The native comparisons assume the specified binary64 environment,
+including subnormals and rounding-mode support, without reassociation
+or fused contraction where prohibited. For instance at
+\(0<h\le1/64\) the alternating sums of orders nine and eight bracket
+\(e^{-h}\). The absolute clock is checked separately by taking fourth
+powers of bounds from orders 19 and 20 at a quarter argument. Reusing
+a relative step enclosure indefinitely would require a separate
+accumulation argument.
+
+\paragraph{Limits of the tests.}
+The primitive audit includes the old signed-product failure as a
+control. It also exposes two restrictions on reuse. Taking the
+absolute value of the least signed 64-bit integer in the same type
+can overflow. An unsigned remainder in a decimal printer is unsafe
+for negative arguments. The bounded stencil inputs and nonnegative
+printer calls exclude those cases here. In the window kernel the
+integer constructor scales by \(2^{44}\) without checking
+\(|k|<2^{18}\). Its callers use \(0\le k\le32\). Each worker must
+establish its own rounding mode. A test on the verification host found
+that a new thread could start in nearest rounding even with an
+upward-rounding parent. See \artifact{neon-2026-12-18/arithmetic.md}.
+
+The trial chart tests compare 301,575 function enclosures across
+three precisions. Further checks exercise 175,469 signed operations
+on eight components in the expanded source tree. Such tests are
+finite. They do not establish the correctness of a library or a
+compiler. The calculations rely, where used, on integer
+arithmetic including GMP, ball arithmetic including FLINT/Arb,
+the compiler, the processor rounding environment, parsing and
+serialization. Separate source trees can share a mathematical
+mistake. The two signs share comparison kernels, and both share the
+same physical normalization. Tests of agreement cannot prove the
+identification of those inputs with the field equations.
+
+\clearpage
+\subsection{Reproducibility and analytical dependencies}
+
+\paragraph{Data inventory.}
+The full inventory contains 95,698 proposal payloads. The two sets
+of 59,647 and 35,106 nodes have 120 in common. With 1,032 further
+turn nodes this gives 95,665 distinct polynomials and 669,655 distinct
+scalar charges. The other 33 payloads define cuts. Counting reused
+nodes by occurrence gives the different totals in Appendix~A.2.
+
+The reconstruction audit links 19 comparison records and reports
+56 successful checks. In this modular computation some solvers
+used previously computed integer streams. The audit required
+byte-for-byte agreement with streams regenerated from the raw
+coefficients. Verification of the earlier five-package calculation
+combined retained files and logs with selected recomputations.
+The original launch list serves only for comparison. The entrance
+inequalities follow from the moving sections, polynomial data and
+analytical allowances. The tests check the compatibility of the
+prescribed weight and anchor.
+
+\paragraph{Reconstruction procedure.}
+The following command, run from the repository root, checks the
+saved exact comparisons and their implications for the stated bounds.
+\begin{quote}\small
+\verb|python3 -E -B -S paper/four_stage_external/check_claims.py|
+\end{quote}
+\artifact{whole-reconstruction-audit/COMMANDS.md} describes the full
+reconstruction, which also requires the raw proposal archive.
+It pairs the RT residuals with the inverse bounds and the trial
+transport with the chart. The gain estimates use the high-mode
+blocks, and both nonlinear comparisons use the section and one-turn
+data. After regenerating the node streams and running the sweeps,
+the audit compares the full traces and checks the restart and both
+exterior arguments. The 17 December archive alone does not contain
+all the required calculations.
+
+\paragraph{Analytical arguments.}
+The six supplements address differentiability and the converse
+(\ref{supp:graph}), uniformity under unboundedly many restarts
+(\ref{supp:transfer}), strict inclusion through trapping
+(\ref{supp:trapping}), flux and both orders of the late limits
+(\ref{supp:mass}), weak-field continuation and completeness
+(\ref{supp:dispersion}), and the marked Cauchy development
+(\ref{supp:cauchy}). Related derivations appear in
+\artifact{whole-reconstruction-audit/linear.md} and the related
+notes on retention, transfer and global geometry. The audit record
+identifies the source files for the paper, supplements and numerical
+checks. Separate manifests identify the archives of 18 December.
+These records document provenance. They do not verify the analytical
+arguments.
+
+\clearpage
+\subsection{Independent checks and their scope}\label{sec:neon}
+
+Neon reports rerunning the original solvers for the 233-page edition of
+18 December 2026. The logs record 56 successful checks and the same
+numerical receipt. This agreement tests reproducibility. The extent
+of independent verification depends on which inequalities Neon
+derived using separate code.
+
+\paragraph{Margins in the strict inequalities.}
+In each row the margin is the ceiling minus the computed upper
+bound. For the trial rows use the rounded transport budgets and the
+full chart gains in \eqref{eq:spec-trial}. Both rows compare against
+the spectral budget \(\delta\). Only the combined row is used.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Ceiling & Margin exceeds\\
+\midrule
+Primary low defect & .457786 & \(1.48\cdot10^{-7}\)\\
+Primary inverse, two passes & 318.797 & \(4.14\cdot10^{-4}\)\\
+Trial, separate charges & \(6.104\cdot10^{-16}\) & \(8.75\cdot10^{-20}\)\\
+Trial, combined primitive & \(6.104\cdot10^{-16}\) & \(2.23\cdot10^{-19}\)\\
+Positive entry, step 43 & .0003322 & \(1.55\cdot10^{-9}\)\\
+Negative entry, step 43 & .0003624 & \(2.93\cdot10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses tighter bounds than the low-defect and one-pass
+rows in Neon's report. Lemma~\ref{lem:exponent} gives the two exponent
+margins. The program \artifact{neon-2026-12-18/check_margins.py}
+uses exact fractions and identifies seven failed comparisons of
+alternative inputs by name. None is a required inequality.
+
+\paragraph{Range enclosures and sampling.}
+Neon examined 132 negative traces covering 130,304 strips.
+The count of 68,829,184 range cells came from file lengths.
+A separate rational test evaluated all seven fields at three cell
+midpoints in one block. Such samples can expose a wrong enclosure.
+They cannot establish a bound throughout a cell. The full range
+bound requires the polynomial calculation and the continuum
+argument in \ref{supp:transfer}.
+
+\paragraph{Sensitivity to errors in the input records.}
+The two signs share range and source kernels. The positive crossing
+driver calls the trapping solver and depends on the terminal tube
+checks in the collector. Counting that driver separately would count
+the same solver twice. Several of the 36 reported fault tests
+checked substitute predicates. In a follow-up test the production
+collector rejected a changed plan and a changed terminal clock on
+path \artifact{p15}, and accepted the restored data each time.
+In Neon's separate test B3, a modified producer suppressed
+a guard and recorded a fictitious passing value. The collector
+accepted that trace, although its digest differed from the original.
+Checking the computation of each guard remains essential.
+
+\paragraph{Scope of the analytical conclusions.}
+Neon's report includes arguments for the graph theorem and the global
+geometry. Five point evaluations in one chart cannot establish
+differentiability on a neighborhood. The converse under H1--H2
+requires the argument in Supplement~\ref{supp:graph}. The two Cauchy
+inclusions used under H1--H4 require Supplement~\ref{supp:cauchy}.

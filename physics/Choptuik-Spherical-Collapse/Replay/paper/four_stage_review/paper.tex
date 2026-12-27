@@ -1,0 +1,338 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\hypersetup{bookmarksdepth=2,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={A spherical threshold for scalar collapse and the final Bondi mass},
+  pdfsubject={A conditional computer-assisted proof with independent numerical enclosures},
+  pdfauthor={Choptuik project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}Spherical scalar collapse}
+\fancyhead[R]{\sffamily\small\color{sea}Manuscript for mathematical review}
+\fancyfoot[L]{\sffamily\footnotesize\color{deep}17 December 2026 \quad $\cdot$ \quad Conditional result}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\providecommand{\mathscr}{\mathcal}
+\newcommand{\artifact}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip 7pt\small\noindent{\sffamily\bfseries\color{sea}#1.}\enspace #2\par}
+\makeatother
+\newcommand{\illustrate}[3]{%
+  \begin{figure}[!htbp]
+  \centering
+  \pdfbookmark[2]{Figure \number\numexpr\value{figure}+1\relax. #2}{art.#1}%
+  \input{figures/#1}\par
+  \hypersetup{pdfview=Fit}%
+  \caption[#2]{\textbf{#2} #3}\label{fig:#1}
+  \end{figure}}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\setcounter{tocdepth}{1}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\sffamily\bfseries CHOPTUIK PROJECT \hfill 17 DECEMBER 2026\par}
+\vspace{5pt}{\color{sea}\hrule height 1.3pt}\vspace{19pt}
+\noindent{\color{deep}\LARGE\bfseries A spherical threshold for scalar collapse\\[4pt]
+and the final Bondi mass\par}
+\vspace{9pt}
+\noindent{\large\itshape A conditional computer-assisted proof in four stages\par}
+\vspace{14pt}
+\noindent\textbf{Abstract.}
+In numerical simulations of spherical scalar collapse, Choptuik
+found that finer tuning towards the threshold of black hole formation
+reveals successive echoes of the same wave on smaller scales.
+The black hole mass followed an approximate power law in the
+distance to threshold, with exponent near \(0.37\).
+We give a conditional computer-assisted proof linking these two
+observations for the Einstein equations coupled to a real massless
+scalar field in spherical symmetry.
+
+Reiterer and Trubowitz proved that the echoing solution exists.
+Why should tuning one parameter suffice to approach it? We prove
+that exactly one physical perturbation mode grows. We also show
+that the nearby core profiles that stay close through every echo
+form a \(C^1\) hypersurface. A single nonlinear condition on the
+initial profile therefore selects these evolutions.
+
+We construct a smooth family of asymptotically flat initial data
+that crosses this hypersurface at \(p=0\). For small negative \(p\)
+the field disperses. At zero the central curvature becomes unbounded
+in finite proper time. For small positive \(p\) a black hole forms.
+By controlling subsequent infall we prove that the final Bondi mass
+\(M_f\) satisfies
+\[
+ c\,p^\gamma \le M_f \le C\,p^\gamma,\qquad
+ \gamma=\frac{T}{\log\mu}=0.373960716012574\ldots ,
+\]
+with fixed \(c,C>0\). During each half echo the radius shrinks by
+a factor \(e^{-T}\) and the growing mode is amplified by \(\mu\).
+These bounds give a logarithmic scaling exponent and exclude a
+positive mass gap for this family. Universality across families
+remains open.
+
+\medskip
+\noindent{\sffamily\bfseries\color{sea}Review status.}
+The argument depends on the enclosures and geometric hypotheses of
+Section~\ref{sec:main}. Five independent numerical implementations
+and their audit accompany the paper. The hand proofs and arithmetic
+assumptions await external review.
+\begingroup\small\tableofcontents\endgroup
+\clearpage
+\section{Introduction}\label{sec:main}
+
+Can a pulse of scalar radiation form a black hole of arbitrarily
+small mass while the energy of the pulse stays bounded away from zero?
+In 1993 Choptuik \cite{Choptuik} studied this question numerically
+by varying one parameter in the initial data. On one side of a
+critical value the pulse dispersed. On the other it formed a black
+hole. As he tuned the parameter towards the threshold, two striking
+patterns emerged.
+
+First, the central part of the wave repeated itself on successively
+smaller scales. Finer tuning revealed more of these \emph{echoes}.
+Second, the black hole mass decreased towards zero approximately
+as the distance to threshold raised to the power \(0.37\).
+Different initial pulses exhibited much the same echoing pattern
+and exponent. This apparent universality made it natural to look
+for a common dynamical explanation.
+
+Figure~\ref{fig:wave} shows one echo. To follow the shrinking core,
+measure radius in units of its moving outer radius \(R\). A vertical
+slice through the color plot then shows the whole core, from the
+center at the bottom to the outer edge at the top.
+
+\illustrate{wave}{One echo of the scalar field.}{%
+Read from left to right as \(s=\log(R_0/R)\) increases. The two
+peaks at the center reappear as troughs after time \(T\). After
+\(2T\) the original profile returns, now at about \(3.2\%\) of
+the initial radius. The colors show the signed gradient of
+\(\psi=\phi/\sqrt2\) in \(y=r/R\). Both panels use samples of the
+Reiterer--Trubowitz reference solution \cite{RT} in the coordinates
+of Section~\ref{sec:rt}. Interpolation is for display only.}
+
+\clearpage
+\subsection{From numerical observations to analytical results}
+
+\paragraph{Why does tuning one parameter suffice?}
+Reiterer and Trubowitz \cite{RT} proved that the Einstein equations
+with a real massless scalar field admit an analytic, discretely
+self-similar solution from the regular center through the past light
+cone of the accumulation point. Discrete self-similarity means that
+the same profile recurs after a fixed rescaling. Their proof left
+open how nearby solutions behave. Gundlach's numerical perturbation
+analysis \cite{Gundlach} identified a single growing spherical mode
+and predicted a mass exponent near \(0.374\).
+
+We prove this mode count for the full linearized evolution under
+the hypotheses below. Two other nondecaying directions correspond to
+changes of phase and radial scale. Once these choices are fixed, the
+nonlinear problem has a precise answer. Nearby core profiles stay
+close at every return if and only if they lie on a particular \(C^1\)
+hypersurface. Their rescaled profiles then converge to the echo.
+Locally, one scalar equation defines the hypersurface. A family
+that crosses it transversely can therefore reach it by tuning one
+parameter. Figure~\ref{fig:graph} illustrates the crossing.
+
+\paragraph{How does the growth rate set a length scale?}
+A full echo has period \(2T\simeq3.44545\) in logarithmic radius.
+In half an echo the reference radius shrinks by a factor \(e^{-T}\)
+and the scalar wave reverses sign. We undo this sign change before
+comparing profiles. In this \emph{signed half-return} the growing
+mode is multiplied by \(\mu\simeq100.15\). Reducing its initial
+amplitude by a factor of \(\mu\) therefore delays its arrival at a
+fixed amplitude by one half echo in the linearized evolution.
+Choose \(p=0\) at the transverse crossing and let \(n\) count the
+half echoes up to this reference amplitude. Starting from radius
+\(R_0\), we obtain
+\[
+ n=\frac{\log(1/|p|)}{\log\mu}+O(1),\qquad
+ \frac{R_n}{R_0}=e^{-nT}\asymp |p|^{T/\log\mu}.
+\]
+Here \(\asymp\) means bounds in both directions by fixed positive
+factors. Section~\ref{sec:positive} proves that the nonlinear
+solution reaches the required amplitude range at this scale
+(Figure~\ref{fig:departure}).
+
+\paragraph{Why does the final mass follow this scale?}
+The mass left after radiation has escaped to infinity is the
+\emph{final Bondi mass}. A trapped sphere of radius comparable to
+\(R_n\) gives a lower bound on this mass. Matter still outside the
+sphere could fall in later and overwhelm that scale. We prescribe
+the exterior together with the core and bound the incoming radiation
+up to the last escaping cone. This keeps the final mass comparable
+to \(R_n\) arbitrarily close to threshold. Figure~\ref{fig:mass}
+shows how the two bounds determine the exponent.
+
+\illustrate{outcomes}{Three futures for one family.}{%
+The arrows sketch dispersion and collapse. At \(p=0\) the core
+echoes on ever smaller scales and central curvature becomes unbounded.}
+
+\clearpage
+\subsection{A threshold and a mass law for one family}
+
+Crespo, de Oliveira and Winicour \cite[Fig.~10]{Crespo} observed
+numerically that the scaling extends to the final Bondi mass.
+Luk, Oh and Yang \cite[Corollary~1.6 and the discussion following it]{LOY}
+proved that the ratio of final to initial Bondi mass can be arbitrarily
+small among black-hole-forming data. They distinguished this result from
+the question of whether the mass tends to zero at a definite rate
+as one tunes a single family to its threshold.
+
+\paragraph{What is new.}
+We give conditional proofs of three results that, to our knowledge,
+were open for the Choptuik solution in \(3+1\) dimensions. Exactly
+one physical mode grows in spherical symmetry. A single nonlinear
+condition selects the nearby core profiles that continue echoing.
+Finally, we construct a smooth family crossing from dispersion to
+collapse in which the growth rate of that mode determines the
+exponent of the final Bondi mass.
+
+In geometrical units with signature \((-,+,+,+)\), write
+\[
+  \operatorname{Ric}(g_4)=2\,d\phi\otimes d\phi,\qquad
+  \Box_{g_4}\phi=0,\qquad
+  1-\frac{2m}{r}=g_4^{-1}(dr,dr).
+\]
+Here \(r\) is areal radius and \(m\) is Hawking mass. On an outgoing
+cone reaching future null infinity, \(M_B=\lim_{r\to\infty}m\)
+is its Bondi mass. The final Bondi mass \(M_f\) is the limit of
+\(M_B\) along these cones towards the future end. The black hole
+region consists of points that cannot signal future null infinity.
+
+\begin{theorem}[Local dynamics and global outcomes]\label{thm:main}
+Under H1 and H2 below, the signed half-return about the analytic echo has
+one simple expanding physical direction after the two coordinate
+directions are removed. On the normalized \(C^2([0,1+d])\) section
+of Section~\ref{sec:graph}, \(0<d\le10^{-50}\), the nearby profiles
+that remain close at every return form locally a codimension-one
+\(C^1\) graph. Their returns converge to the echo in \(C^2\).
+
+Under H1--H4, there is a smooth family of complete, one-ended,
+initially untrapped, asymptotically flat spherical Cauchy data on
+\(\mathbb R^3\) with regular center, realizing the cone of
+Section~\ref{sec:positive}. Let \(p\) be the coefficient of the
+prescribed projected direction \(Z\) there and \(R_0\) the initial
+areal radius of the selected incoming generator. In the maximal
+globally hyperbolic development, throughout the closed interval
+\[
+        -3.39\cdot10^{-90}\ \le p\le\ 3.11\cdot10^{-90},
+\]
+the following alternatives hold.
+\begin{enumerate}
+\item For \(p<0\) the future is causally geodesically complete, every
+point can signal infinity, and \(M_B\) tends to zero.
+\item At \(p=0\) central curvature is unbounded in finite central
+proper time. Every earlier outgoing cone escapes, with finite total
+Bondi duration from the prescribed cone to the limiting cut.
+\item For \(p>0\) there is a strictly trapped sphere, a black hole
+region and complete future null infinity. With \(T\) the physical
+log-radius half-period and \(\mu\) the growing signed multiplier,
+\begin{gather}
+ .02510\,p^\gamma < M_f/R_0 < 542130\,p^\gamma ,
+ \qquad \gamma=T/\log\mu ,\label{eq:main}\\
+ .373960716012574048787209 < \gamma
+ < .373960716012574108540519 .\label{eq:gamma}
+\end{gather}
+\end{enumerate}
+Zero is the unique threshold in the interval. The family crosses the graph transversely.
+\end{theorem}
+
+\clearpage
+\subsection{No mass gap and the scope of the result}
+
+The constants in \eqref{eq:main} suffice to prove both limits
+\[
+ \lim_{p\downarrow0} M_f(p)=0,\qquad
+ \lim_{p\downarrow0}\frac{\log(M_f(p)/R_0)}{\log p}=\gamma .
+\]
+The initial Bondi mass stays bounded away from zero. By radial
+monotonicity it dominates the Hawking mass at \(R_0\), which is
+positive at \(p=0\) by Section~\ref{sec:global} and continuous in
+\(p\). Thus the fraction of the initial mass that remains also
+tends to zero along this family.
+
+The estimates allow \(M_f/(R_0p^\gamma)\) to oscillate. The periodic
+modulation suggested by numerical work \cite{Gundlach,HodPiran} and
+universality across families remain open here. The hypersurface
+describes the rescaled core locally. Extending the mass law to
+other data would require control of their exteriors as well.
+Section~\ref{sec:scope} discusses these limits of the result.
+
+Rigorous threshold constructions in other settings include extremal
+collapse for Einstein--Maxwell--Vlasov matter \cite{KehleUnger} and
+scalar collapse in \(2+1\) dimensions with a negative cosmological
+constant \cite{Cicortas}.
+
+\subsection{Hypotheses and structure of the proof}
+
+\begin{description}
+\item[H1. Background.] The residual, inverse and complementary
+bounds of Section~\ref{sec:rt} hold in the stated norms. The geometry,
+clock and coordinate estimates use the same dyadic reference,
+solution and joint error bound.
+\item[H2. Return.] The trial and operator bounds of
+Section~\ref{sec:spectrum} enclose the signed linear evolution at the
+actual turn, including the infinite complement. The phase,
+derivative and finite-time estimates of Section~\ref{sec:graph}
+hold on their stated domains.
+\item[H3. Nonlinear evolution.] The residuals, jumps, response
+bounds and interval comparisons of Sections~\ref{sec:positive}
+and~\ref{sec:global} hold simultaneously for the prescribed family,
+including the changes of labels and scales.
+\item[H4. Geometry.] We use smooth local existence, geometric
+uniqueness and the maximal development theorem for the Einstein--scalar
+Cauchy problem \cite{Ringstrom}. Section~\ref{sec:global} identifies
+the characteristic construction with the Cauchy future.
+\end{description}
+
+After \(j\) returns the bound \(O(41.25^j)\) on the remaining modes
+gives decay relative to \(\mu^j\). The spectral count at radius
+\(.9\) gives absolute decay once the gauges are fixed. The parameter window follows from a
+separate nonlinear induction and requires no numerical graph radius. Appendix~\ref{sec:audit} details the arithmetic and replay.
+Decimal bounds are rational endpoints. The symbol \(\simeq\)
+marks approximations. File paths are relative to \artifact{review/}
+unless otherwise specified.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.205\linewidth}p{.745\linewidth}@{}}
+\toprule
+Quantity & Convention throughout the proof\\
+\midrule
+Scalar & \(\psi=\phi/\sqrt2,\ h=(r\psi)_r\). Thus
+\(q=h-\psi=r\psi_r\) and \(Q=rh_r\) in physical radius.\\[2pt]
+Time & Central proper time is \(U\) in Section~\ref{sec:global}.
+Characteristic transport there uses \(t=U/2\). The radius clock
+is \(s=\log(R_0/R_b)\) on the selected generator.\\[2pt]
+Echo & \(\nu\) is the RT scale. Optical duration \(2\pi\)
+corresponds to radius time \(T\), with a scalar sign reversal.
+The growing multiplier of the signed map is \(\mu\).\\[2pt]
+Profile & In the core \(y=r/R_b\) and \(w=h_y\).
+In physical radius \(w=h_r\) in Section~\ref{sec:global}.
+These agree initially in units \(R_0=1\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\input{echo}
+\input{spectrum}
+\input{graph}
+\input{positive}
+\input{global}
+\input{scope}
+\appendix
+\input{audit}
+\input{refs}
+\end{document}

@@ -1,0 +1,73 @@
+\clearpage
+\section{What the argument uses}\label{sec:ledger}
+The numerical inputs are the reference and anchored data in
+Section~\ref{sec:inputs}, including the true turn. The
+$C^1$ and $C^2$ spectral transfer uses the definition of the
+linear operator. The collar and sequence estimates use finite
+constants and strict inequalities. They give no effective lower
+bound for $\delta_d$. In particular the separate numerical
+one-turn box in Lemma 4.2 of \cite{paper} is not a premise.
+The result gives no comparison between the graph neighborhood
+and the parameter window of Stage 4.
+
+\medskip
+\noindent
+\begin{tabular}{@{}p{.075\linewidth}p{.47\linewidth}p{.38\linewidth}@{}}
+\toprule
+Issue & Proof step & Location\\
+\midrule
+G1 & Analytic flow on growing intervals &
+Proposition~\ref{prop:optical-flow}\\
+G2 & Physical uniqueness and regularity &
+Proposition~\ref{prop:physical-flow} and Corollary~\ref{cor:optical-event}\\
+G3 & Transfer of the anchored count &
+Propositions~\ref{prop:physical-count} and \ref{prop:split}\\
+G4 & Nested exterior estimates &
+Proposition~\ref{prop:collar}\\
+G5 & Successive normalized returns &
+Lemma~\ref{lem:chart-change} and Proposition~\ref{prop:restarts}\\
+G6 & Uniform charts and converse &
+Proposition~\ref{prop:reconstruction} and Lemma~\ref{lem:capture}\\
+\bottomrule
+\end{tabular}
+
+\paragraph{A short arithmetic check.}
+The companion script \artifact{paper/stage3_graph/check_inputs.py}
+checks the common phase, clock and scale intervals, the stated
+jet, multiplier and projection bounds, and the scalar inequalities
+in the collar, restart and sequence estimates using rational
+arithmetic. After dividing the Taylor remainder by $d$ its worst
+case is at $d=10^{-50}$. This check compares the inputs of the
+proof. The existence of the echo, the rigor of the input
+enclosures and the anchored resolvent theorem remain upstream
+obligations.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{paper}
+\emph{A spherical threshold for scalar collapse and the final Bondi mass},
+illustrated review edition, 17 December 2026, Theorem 1.1 and
+Sections 2--4. Repository revision \texttt{4018f4be}, source
+\artifact{paper/four_stage_review/graph.tex}.
+
+\bibitem{referee}
+\emph{Independent referee report, illustrated four-stage proof},
+17 December 2026, Stage 3 findings F1--F7 and derivations,
+\artifact{review/four-stage-independent-2026-12-17/referees/stage3-retention/}.
+The supporting graph argument is in
+\artifact{review/retention-independent/graph.md}.
+
+\bibitem{jets}
+\emph{Background turns, section and exterior margins},
+\artifact{review/retention-independent/axis.md} and
+\artifact{axis.json}. See also M.~Reiterer and E.~Trubowitz,
+Choptuik's critical spacetime exists, \emph{Communications in
+Mathematical Physics} \textbf{368} (2019), 143--186,
+\href{https://doi.org/10.1007/s00220-019-03413-8}{doi:10.1007/s00220-019-03413-8}.
+The joint error and the chosen chart are supplied by the project.
+
+\bibitem{linear}
+\emph{Independent Stage 2 spectral certificate},
+\artifact{review/spectral-independent/continuum.md} and
+\artifact{certificate.json}. The true-turn trial comparison uses
+\artifact{review/trial-independent/}.
+\end{thebibliography}

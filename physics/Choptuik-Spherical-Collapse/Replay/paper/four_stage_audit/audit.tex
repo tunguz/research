@@ -1,0 +1,253 @@
+\section{Computer-assisted bounds and verification record}\label{sec:audit}
+
+This appendix states what the numerical comparisons mean. File references
+are relative to the reduced directory unless otherwise indicated.
+The supplemental archive contains the detailed mathematical notes,
+sources, reports, test evidence and two product streams. The much
+larger optional packet archive supplies the remaining active polynomial
+proposals. The inventories distinguish computations made for the
+current verification from earlier computation records.
+
+\subsection{Polynomial inequalities at a phase node}
+
+Here \(t\in[-1,1]\) denotes normalized step time, \(y\in[0,1]\) the
+radial label and \(x\in[-1,1]\) the local phase. The input arrays
+\(l,m,w,k,n,g,d\) are polynomials in powers of \(t\) and
+\(T_j(2y-1)\), with integer coefficients in units of \(2^{-104}\).
+They interpolate in \(x\) through nine nodes \(x_i=(i-4)/4\). Use a
+base step \(h=1/250\) at the cut and \(1/500\) elsewhere, with
+positive affine speed \(\beta\) and duration \(h\beta\). Put
+\[
+ F=(yk)_y,\qquad c=l(t,0),\qquad H=2yglkn^2,\qquad
+ V=2h^{-1}\partial_t+\beta(y-1)\partial_y .
+\]
+For fixed phase write \(|P|_1\) for the sum of the absolute time
+and Chebyshev coefficients. The seven required upper bounds are
+\begin{align*}
+ K &: |F-l|_1, & W &: |lw-m|_1,\\
+ N &: \tfrac12|k(kyn_y+2Fn-w)|_1,
+ & G &: |g(t,0)-1|_1+|g_y-H|_1,\\
+ D &: \tfrac12|k(kyd_y+2Fd-H)|_1,
+ & L &: |Vl+\beta cld|_1,\\
+ M &: |Vm+\beta(m-cln(H-3ld))|_1 .
+\end{align*}
+The axis term in \(G\) is indispensable. The two final equations carry
+the same time scaling in the reaction and transport terms.
+To justify the primitive residuals, recall that
+\(A_0F=k\), \(A_1(2+y\partial_y)v=v\), and
+\((2+y\partial_y)(k^2v)=k(2Fv+kyv_y)\).
+Apply these identities to the rows for \(n,d\), use
+\(\|A_1\|_\infty\le1/2\), and integrate \(g_y-H\) from zero.
+The resulting bounds are for ordinary sup norms. The use of the metric
+primitive in a derivative estimate is justified separately in
+\artifact{signed_transfer.md}.
+
+\paragraph{Integer products.}
+With \(2y-1=(z+z^{-1})/2\), use
+\(T_j=(z^j+z^{-j})/2\) on \(|z|=1\). Symmetric Laurent coefficient
+mass equals the Chebyshev mass and is submultiplicative. Use
+\(U=2^{152}\), storing a midpoint \(A/U\) and error \(e/U\) in
+that mass. If \(A_*,B_*\) are the integer midpoint masses and \(e,f\)
+the integer error radii, the triangle inequality charges
+\[
+ \left\lceil\frac{(A_*+e)(B_*+f)-A_*B_*}{U}\right\rceil
+\]
+units of error before omission or rounding of the midpoint product.
+All differentiated input arrays are obtained before inexact products.
+A derivative bound on the error of a rounded product would require
+additional degree factors.
+
+The C++ producer in \artifact{audit_integer.cpp} takes out common
+binary shifts of total size \(s\) and groups time rows by output
+degree. A pair with product of shifted masses \(D_{ij}\), including
+multiplicity, costs one unit if omitted with \(2^sD_{ij}<U\).
+For the retained sum put \(D_*=\sum D_{ij}\). If nonzero, pack at
+base \(B=2^{32(1+\lfloor\operatorname{bitlength}(D_*)/32\rfloor)}\).
+Then every signed output digit has absolute value at most
+\(D_*<B/2\). Align the zero frequencies before summing, add \(B/2\)
+to each digit and decode unsigned, subtracting the bias. The bounds
+exclude a carry from any biased digit. Symmetry and total width are
+checked. Rescaling costs at most one unit per frequency when division
+truncates. Induction on this product tree proves the error invariant
+subject to exact integer execution. With \(\beta=a/b\) reduced, all
+seven outputs have denominator \(2Ub\). The implementation limits
+and derivative recurrences are in \artifact{audit_integer_math.md}.
+
+\subsection{From the nodes to the continuum of phases}
+
+The Lagrange cardinal \(L_i(x)\) satisfies
+\[
+ 8! L_i(x)=(-1)^i\binom8i\prod_{j\ne i}(4x+4-j).
+\]
+Apply this integer matrix before taking coefficient absolute values.
+For the trace \(c\) take the alternating radial sum first. For any
+component \(R(x)=\sum R_jx^j\) of the primitive residual, and the
+degree-eight interpolant \(I\),
+\[
+ R=IR+\sum_{j=9}^{65}R_j(x^j-Ix^j).
+\]
+Hence if the nodal bounds are \(v_i\) and \(P\) majorizes the high
+phase coefficients in sup norm, then
+\[
+ \sup_x\|R(x)\|_\infty
+ \le \frac{649653219527}{59190018048}\max_i v_i
+    +\sum_{j=9}^{65}E_j[X^j]P .
+\]
+The first constant bounds \(\sup_x\sum_i|L_i(x)|\) and \(E_j\)
+bounds \(\|x^j-Ix^j\|_\infty\). The rational proof in
+\artifact{audit_transfer_constants.md} verifies the bounds by
+polynomial enclosure and a secant estimate. On an interval of length
+\(\delta\) the interpolation error is at most
+\(\delta^2\sup|f''|/8\), by comparison with a quadratic vanishing at
+both endpoints. The largest tabulated \(E_j\) is below \(.588\).
+
+Now use lower-case letters for nonnegative coefficient majorants,
+\(B_\beta=\beta(0)+|\beta'|X\) and \(H_*=kn^2lg\).
+By convolution, the seven majorants before the linear transport
+correction are
+\[
+ 0,\quad lw,\quad k^2n+kw/2,\quad H_*,\quad
+ k^2d+2kH_*/3,\quad B_\beta cld,\quad
+ 2B_\beta cl^2n^3kg+3B_\beta cl^2nd .
+\]
+The last has degree at most \(65\). At order nine add
+\(|\beta'|\|((y-1)\partial_y+i)p_8\|_\infty\) for
+\((p,i)=(l,0),(m,1)\), using the exact Chebyshev derivative
+before taking the norm. Divide only the last two final prices by the
+minimum speed. Interface jumps require a separate comparison of the
+two face polynomials after mapping them to the same phase coordinate.
+Near zero amplitude retain the separated scalar and slope errors
+rather than divide an ordinary enclosure by a vanishing number.
+The constructions are in \artifact{audit_transfer.md},
+\artifact{audit_transfer_early.md} and \artifact{audit_integer_negative.md}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Active region & Charts & Node occurrences & Scalar bounds\\
+\midrule
+Positive cut &129&1,161&8,127\\
+Positive prefixes &720&6,480&45,360\\
+Positive clocks &6,007&54,063&378,441\\
+Negative cut &129&1,161&8,127\\
+Negative prefix &120&1,080&7,560\\
+Negative suffixes &3,580&32,220&225,540\\
+\midrule
+Total &10,685&96,165&673,155\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are 95,020 distinct active paths. The 896 positive repetitions
+and 249 shared zero-amplitude packets must reproduce the same prices
+with the same clocks. The 96,165 ordinary continuum budget comparisons,
+24 separated entries and 32,768 launch allowances are strict in the
+integer audit. Two zero-amplitude slacks are \(2^{-146}\) and
+\(13661536060610139679\,2^{-199}\). Printing a ratio at ordinary
+floating precision can obscure either one. The result establishes
+coverage for this atlas. No monotonicity in physical phase was assumed.
+
+\subsection{Independence and arithmetic assumptions}
+
+The full integer run used standalone GNU MP and a separate product
+grouping. The positive \(K\) bounds agree with the previous witness
+on 61,704 occurrences, and the remaining 370,224 individual bounds
+are strictly smaller. Negative comparisons to older evidence are at
+the continuous charge level only. An independent Python calculation
+at \(2^{-174}\) uses the center node of the last chart of each of
+67 families. It recovers 67 equal linear and 402 strictly smaller
+nonlinear bounds. This checks selected inputs with a second arithmetic
+implementation. The common schedule, ansatz and transport allowances
+remain shared. Binary64 allowances from a prior export are decoded
+exactly. Whether they suffice for the subsequent evolution is a
+separate question.
+
+The non-nodal calculations still use interval, directed floating-point
+and native integer arithmetic. The reports in \artifact{kernels.md}
+record checks on 291 streams of signed Jacobians, including
+163,847,340,032 matrix entries, and a separate integer check of
+168,311,128,064 propagation product positions. The latter represents
+each nonnegative finite binary64 input by an integer mantissa times
+a power of two, rounds each charge up in units fixed by the proposed
+upper bound and rejects an overspent budget. This verifies the
+inequality on the represented operands. The analytic derivative bound
+and the choice of those operands remain separate. The probes in
+\artifact{machine_kernel.md} rely on controlled rounding, gradual
+underflow, valid domains, masked traps and compiler settings excluding
+fast math and contraction. They test a finite collection of cases.
+The execution assumptions include compiler and runtime correctness,
+GNU MP, the interval libraries where used, and SHA-256 as a means of
+identifying inputs. No claim of a wholly FLINT-free proof is made.
+
+\subsection{Final checks, corrections and remaining obligations}
+
+The cross-stage inventory links 58 ordinary reports from the spacelike
+window and checks eleven compressed ledgers with their specified byte
+conventions. A digest graph identifies dependencies between files.
+It cannot establish a theorem about their contents.
+The separate arithmetic in \artifact{audit_whole.py} checks the
+endpoint index, signed early recurrences, stream counts, exponent,
+all 863 trapping prices and the revised exterior comparison. The
+least downward floor in units of \(10^{-12}\) is \(21917187690\) at
+\((6,8,32)\), and the exterior calculation gives an upward integer
+ceiling of \(558509\). These justify the outward rounding in
+\eqref{eq:main} conditional on the estimates feeding them.
+
+Three connections require special care.
+First, the exact clock containment has clearance only about
+\(2.10\,10^{-38}\). Equality of binary64 midpoints would not prove it.
+Second, comparisons of spatial maxima cannot certify agreement of full
+trajectories. The additional checks in \artifact{audit_nonlinear.py}
+address the 258 dual tubes, 129 forced shape updates and separated
+launch costs. Third, the original alternative RT block inverse needs a
+degree allowance \(249+749=998\). The primary inverse used in
+Section~\ref{sec:rt} is different. The explicit window uses the
+inner forced estimate even though the qualitative small-parameter
+comparison only needs a relative spectral gap.
+
+The final run repeated the cross-stage audit, background, spectral
+and nonlinear audit scripts, the threshold and quantitative window
+replays, and the integer transfer and historical comparisons on saved
+product streams. The selected regression suite passed 717 tests.
+The terminal records reproduce the status
+\artifact{PASS_CONDITIONAL}. Replaying those records leaves the
+large upstream enclosures as inputs. In particular the original full
+product generation, inverse generation, and large signed matrix
+runs belong to the accumulated evidence. The certificate identifies
+the checks repeated at issuance.
+
+\paragraph{Reproduction in a separate directory.}
+For this release the RT input replay recomputed the residual using
+43 modular products, the exterior estimate and the geometry, and
+checked the source handoff. It retained the stored low inverse.
+The 67 Python challenges were regenerated and compared byte for byte.
+An isolated copy reproduced the cross-stage and challenge results.
+For the full transfer from saved products it also needed the archived
+producer binary for a digest comparison and 800 unused prefix packets
+for a historical commitment. With those inputs and the optional
+proposal archive it reproduced both the integer certificate and the
+historical comparison. The 800 packets do not enter the active
+product count. No executable from the archive is needed to multiply
+the polynomials again if the native library is freshly compiled.
+
+\paragraph{Evidence needed for stronger conclusions.}
+An independent reader must still verify the function-space and
+regularity arguments through the graph and the global causal
+identification, check that the numerical kernels enclose the indicated
+operators on the whole domains, and reproduce the upstream inputs and
+calculations from a documented clean environment. The latter task
+extends beyond the supplied active nodal data. Formalization could
+reduce the trust placed in long chains of estimates, but a formal
+proof is not a prerequisite for a mathematical proof. The substantive
+issue is the validity of those estimates and their composition.
+The verification certificate is limited to the checks stated in it.
+
+\paragraph{Data and editorial note.}
+The source tree is based on \artifact{ac8bfd0c486a} with local changes.
+The named revision alone cannot reproduce this report. The companion
+manifest identifies the files used here. Start with
+\artifact{README.md}, \artifact{replay.md}, \artifact{audit_whole.md}
+and \artifact{audit_integer.md} in the reduced directory. The manuscript
+is an AI-assisted synthesis of project material. No author attribution,
+external review, digital signature or journal acceptance is implied.

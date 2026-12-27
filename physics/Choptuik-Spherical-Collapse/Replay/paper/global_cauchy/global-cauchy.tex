@@ -1,0 +1,255 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{142F47}
+\definecolor{sea}{HTML}{006A6B}
+\definecolor{warm}{HTML}{B54C21}
+\hypersetup{bookmarksdepth=2,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Global Cauchy realization and regularity},
+ pdfsubject={From a prescribed scalar cone to the maximal globally hyperbolic future}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{deep}Spherical scalar collapse}
+\fancyhead[R]{\sffamily\small\color{sea}Global geometry \quad / \quad Cauchy realization}
+\fancyfoot[L]{\sffamily\footnotesize\color{deep}17 December 2026 \quad $\cdot$ \quad Conditional on the stated inputs}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\artifact}[1]{{\small\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\noindent{\sffamily\bfseries\color{sea} PROOF SUPPLEMENT \quad / \quad 17 DECEMBER 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries\color{deep}Global Cauchy realization and regularity\par}
+\vspace{6pt}
+\noindent\emph{Companion to A spherical threshold for scalar collapse and the final Bondi mass}\par
+\medskip\hrule\medskip
+\noindent
+The numerical proof starts on an outgoing light cone. The global
+theorem concerns smooth data on a complete spacelike slice.
+There are two questions between them. Can one fill the region
+from the slice to the cone without changing the prescribed future?
+Could the maximal Cauchy development contain further regular
+events missing from the characteristic construction?
+
+We construct the earlier region, then answer the second question
+by following two radial null curves from each event to the
+spacelike slice. Their two initial points describe a compact
+past even beyond a trapped sphere. The resulting identification
+also applies to a solution whose center becomes singular in
+finite proper time.
+
+\section{Statement and inputs}\label{sec:statement}
+
+Use signature $(-,+,+,+)$ and length unit $R_0$, the initial radius
+of the selected incoming null ray. The variables in the body of
+the proof use $R_0=1$. The physical scalar in \cite{paper} is
+$\phi=\sqrt2\,\psi$. Thus
+\[
+ \operatorname{Ric}(g_4)=4\,d\psi\otimes d\psi,\qquad
+ \Box_{g_4}\psi=0,\qquad
+ d=1-\frac{2m}{r}=g_4^{-1}(dr,dr).
+\]
+Here $r$ is areal radius, $m$ is Hawking mass and $d$ denotes the
+displayed scalar wherever used as a coefficient. On an escaping
+outgoing cone the Bondi mass $M_B$ is the limit of $m$ at infinity.
+The final mass $M_f$ is the future limit of these cut masses.
+
+\begin{theorem}[Realization and equality of futures]\label{thm:realization}
+For the family below, assume the smooth and analytic cone inputs,
+the indicated scalar bounds and the smooth Cauchy theorem.
+For $|p|\le4\cdot10^{-90}$ there are smooth, complete, one-ended,
+initially untrapped, asymptotically flat spacelike data on a
+common $\mathbb R^3$, with smooth parameter dependence and falloff
+as in Proposition~\ref{prop:af-slice}. The outgoing cone from the
+center of this slice has precisely the prescribed data, including
+the additive scalar constant. In the maximal globally hyperbolic
+development the future of the slice consists exactly of
+\begin{enumerate}
+\item the region of earlier escaping cuts between the slice and
+the prescribed cone, and
+\item the union of all smooth regular compact characteristic pasts
+from that cone, with regular interiors taken as in
+Section~\ref{sec:inclusion}.
+\end{enumerate}
+The two regions meet along the prescribed cone. Their infinities
+agree in a common conformal gauge near that cut. The earlier
+radiation satisfies $0\le (M_{\rm ADM}-M_B(0))/R_0<10^{-6}$.
+\end{theorem}
+
+\begin{corollary}[Application to the window]\label{cor:outcomes}
+In addition assume the sign-specific transfer, comparison and
+exterior inputs in Section~\ref{sec:branches}. For
+$-3.39\cdot10^{-90}\le p\le3.11\cdot10^{-90}$ the three
+characteristic conclusions hold in the maximal development.
+\begin{itemize}
+\item For $p<0$ the future is causally geodesically complete,
+every point can signal infinity and $M_f=0$.
+\item At $p=0$ the center has unbounded curvature in finite
+proper time. All regular outgoing cones from that center after
+the initial cut escape. Their total Bondi duration is finite.
+\item For $p>0$ a strictly trapped sphere lies in a nonempty
+black-hole region. Future null infinity is complete and
+$.02510\,p^\gamma<M_f/R_0<542130\,p^\gamma$ with
+$\gamma=T/\log\mu$, where $T$ is the physical half-period and
+$\mu$ the growing signed multiplier. Corollary~\ref{cor:branch-sharper}
+gives the improved bounds with the replacement trapping inputs.
+\end{itemize}
+\end{corollary}
+
+Sections~\ref{sec:regular}--\ref{sec:reverse} prove
+Theorem~\ref{thm:realization}. Corollary~\ref{cor:scale-free}
+separates the realization argument from the numerical cone bounds.
+Section~\ref{sec:branches} proves
+Corollary~\ref{cor:outcomes}. In particular equality of the
+futures is a conclusion. It belongs outside the list of assumptions
+in H4 of \cite{paper}.
+
+\subsection{The Cauchy theorem used here}
+
+For the smooth Einstein--scalar system we use the existence of
+a globally hyperbolic development, geometric uniqueness near
+the slice and the existence and uniqueness of a maximal one with
+the universal embedding property
+\cite[Definition 2.1, Theorems 2.3--2.4, Definition 2.5, Lemma 2.8
+and Corollary 10.2]{Ringstrom}. In that notation take $n=3$,
+zero potential and $\Phi=2\psi$. The choice
+$K(X,Y)=g_4(N,\nabla_XY)$ with future unit normal $N$ gives
+$\bar k=-K$ in the initial constraints. In particular
+\[
+ \begin{aligned}
+ \operatorname{Scal}_\Sigma-|K|^2+(\operatorname{tr}K)^2
+ &=4\big((N\psi)^2+|\nabla_\Sigma\psi|^2\big),\\
+ -\operatorname{div}_\Sigma K+d_\Sigma\operatorname{tr}K
+ &=4(N\psi)\,d_\Sigma\psi .
+ \end{aligned}
+\]
+The slice will be constructed inside a solution, so these are
+the Gauss and Codazzi identities. The Cauchy theorem requires
+smooth data satisfying the constraints on the manifold. It
+imposes no common lifespan or compactness condition on this
+one-ended slice. An embedding preserves the marking of the
+slice, the scalar and the time orientation.
+
+We prove the symmetry and quotient facts used here directly.
+For comparison, \cite[Proposition 2.1]{Kommemi} states a spherical
+quotient result in the charged system. Its uncharged real massless
+specialization with zero Maxwell field uses
+$\phi_{\rm K}=\psi/\sqrt{2\pi}$ in the $8\pi$ Einstein convention.
+No extension principle from that setting is assumed.
+
+\subsection{The family and the scalar bounds at infinity}
+
+Let $f$ be the rising reference wave and
+$Z$ the exact projection of the degree-192 trial wave to the
+zero-value, fixed-slope section in \cite{paper,graph}.
+Use the analytic reference and a regular radial chart on the
+core and up to $1+2c$, $c=10^{-50}$. In particular $f$ is analytic
+near zero. This follows from the analytic optical formula and
+the inverse function theorem there since the radius derivative
+of the chart is nonzero. The gauge functions are $f+rf'$ and the
+time derivative of the reference in its radius clock. They are
+analytic there as well. Thus the polynomial plus the two fixed
+gauge multiples defining $Z$ is analytic in a common disk.
+The family $f+pZ$ has a common convergent majorant on a smaller
+disk for bounded complex $p$.
+
+Set $e_0(x)=e^{-1/x}$ for $x>0$, zero otherwise,
+$\theta(x)=e_0(1-x)/(e_0(1-x)+e_0(x))$ and
+$\chi(r)=\theta((r-1-c)/c)$. On $\mathcal C$ put
+\[
+ \begin{aligned}
+ w_p(r)&=\chi(r)(f(r)+pZ(r))
+       +(1-\chi(r))f(1)r^{-7/2}\theta(\log r-4),\\
+ h_p(r)&=-\int_r^\infty w_p(u)\,du,\qquad
+ \psi_p(r)=\int_0^1 h_p(ur)\,du .
+ \end{aligned}
+\]
+Omit terms on which the cutoff vanishes. Thus $w_p=(h_p)_r$,
+$h_p=(r\psi_p)_r$, and for $r\ge e^5$ we have $h_p=0$ and
+$r\psi_p=C_p$. These data are smooth in $p,r$ and the scalar
+shift is fixed. The cone is untrapped by the positive exponential
+and average in \eqref{eq:cg-cap}.
+
+We record the input bounds with enough precision to see which
+ones enter the end construction. Use the true-turn core and
+collar estimates of \cite{edge}. For $q=h-\psi$, $Q=rw$ and
+$k=d^{-1}-1$ let $q_*,k_*$ denote the unperturbed edge values
+at $r=1$ and put $u=f(1)$. We use
+\[
+ \begin{gathered}
+ -.183093429<u<-.183093428,\qquad .659035442<f'(1)<.659035443,\\
+ .087619201<q_*<.087619202,\qquad
+ .430966162<k_*<.430966163,\\
+ |A_1f|\le3.84\ \ (0\le r\le1),\qquad
+ |f''|\le10^{34}\ \ (1\le r\le1+2c),\\
+ |pZ|\le\delta=4\cdot10^{-86},\qquad
+ |pZ'|\le\delta_1=4\cdot10^{-54}\quad(0\le r\le1+2c).
+ \end{gathered}
+\]
+Here $A_1f(r)=\int_0^1 x f(xr)\,dx$. The last two perturbation
+bounds precede tapering.
+
+\begin{lemma}\label{lem:cone-bounds}
+For the entire construction interval,
+$|C_p|<.035$ and $.1505<M_B(0)<.1522$.
+For $x=\log r>0$ the initial data also satisfy
+\[
+ |Q(r)-e^{-5x/2}Q(1)|<.0077(1-e^{-5x/2}).
+\]
+\end{lemma}
+\begin{proof}
+On the joining interval let $P=r^{7/2}(f+pZ)$. Taylor bounds
+with $|7u/2+f'(1)|<.01821$ give $|rP'|<.019$ there.
+Indeed for $r_*=1+2c$ set
+$D=2c|f'(1)|+2c^2\,10^{34}+\delta$ and
+$D_1=2c\,10^{34}+\delta_1$. A bound for $|rP'|$ is
+$r_*^4(.01821+7D/2+2c|f'(1)|+r_*D_1)$.
+Thus $|P-u|\le B=.038c+\delta$.
+Relative to $P(1)=Q(1)$, the mixed coefficient
+$\chi P+(1-\chi)u$ costs at most $.019x$, since the second
+term enters only for $x\ge\log(1+c)$ and
+$\delta<.019c/(1+c)$. Extend the coefficient by $u$ beyond
+the join. The distant cutoff can add at most $.184$ for $x\ge4$.
+Dividing by $e^{5x/2}-1$ gives the claimed bound since
+$2(.019)/5+.184/(e^{10}-1)<.0077$.
+
+At $r=1$ we have $|q-q_*|\le\delta/2$, since $q=rA_1w$.
+The change in $\log g$ on the core is bounded by
+$e_g=(3.84+\delta/4)\delta$ by integrating the difference of
+the two squares in \eqref{eq:cg-cap}. The same bound holds for
+the logarithm of the radial mean. Thus
+$(1+k_*)\exp(-2e_g)\le1+k(1)\le(1+k_*)\exp(2e_g)$,
+which bounds $m(0,1)=k(1)/(2(1+k(1)))$ from both sides.
+
+Set $b_1=2u/3$, $a_1=q_*+b_1$, $y=1/r$. Integration of
+$(rq)_r=Q$ gives
+\[
+ |rq-(a_1-b_1 y^{3/2})|\le
+ \varepsilon=\delta/2+2B/3+|b_1|\exp(-6)<.00031 .
+\]
+The two tail charges integrate $B r^{-5/2}$ from one and
+$|u| r^{-5/2}$ from $\exp(4)$, respectively.
+Since $rq=-C_p$ on the final tail,
+$|C_p|\le|a_1|+\varepsilon<.035$.
+The radial mass law $m_r=d q^2$ and $0<d\le1$ yield
+\[
+ .1505<m(0,1)\le M_B(0)
+ \le m(0,1)+
+ \big(\sqrt{a_1^2-4a_1b_1/5+b_1^2/4}+\varepsilon\big)^2<.1522 .
+\]
+Here the tail integral is bounded by the squared $L^2(0,1,dy)$
+norm of $rq$. The rounded inputs already suffice for these
+strict comparisons, as checked in Section~\ref{sec:sources}.
+\end{proof}
+
+\input{regular}
+\input{end}
+\input{development}
+\input{maximal}
+\input{branches}
+\input{sources}
+\end{document}

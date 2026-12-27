@@ -1,0 +1,123 @@
+\section{What is established and what is imported}\label{sec:sources}
+
+The characteristic evolution in this argument is maximal among
+regular compact pasts. The proofs in Sections~\ref{sec:inclusion}
+and \ref{sec:reverse} identify precisely this union with the
+corresponding part of the Cauchy future. The narrower regions
+reached by explicit estimates suffice for their respective
+outcomes. In particular we do not assume that the trapping solver
+describes the future interior of the black hole.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.14\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}
+ >{\raggedright\arraybackslash}p{.38\linewidth}@{}}
+\toprule
+Review item & Issue & Argument here\\
+\midrule
+CG-1 & Two directions at the center, regular pasts through $r_v=0$
+& Lemmas~\ref{lem:axis-equivalence} and \ref{lem:rectangles},
+Proposition~\ref{prop:triangles}\\
+CG-2 & Every comparison has a smooth past down to the original cone
+& Section~\ref{sec:branches}, including the terminal annulus
+and limiting exterior cut\\
+CG-3, 4 & Exact Cauchy input, falloff, role of symmetry
+& Section~\ref{sec:statement}, Proposition~\ref{prop:af-slice}
+and Lemma~\ref{lem:radial-plane}\\
+CG-5, 6 & Infinite end, all derivatives, parameter dependence,
+geodesics & Propositions~\ref{prop:quadrant},
+\ref{prop:af-slice} and \ref{prop:past-cuts}\\
+CG-7 & Earlier radiation and final mass
+& Proposition~\ref{prop:past-cuts} and Section~\ref{sec:branches}\\
+CG-8 & Manuscript being supplemented
+& Illustrated edition \cite{paper}, with the local companions
+listed below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Review checks.}
+The companion \artifact{paper/global_cauchy/check_bounds.py}
+uses rational arithmetic to check the data bounds, contraction,
+ADM flux allowance and critical-clock inequality. It reads
+the edge and axis evidence for selected enclosures. The separate
+\artifact{check_identities.py} tests the differential identities
+by exact symbolic differentiation. The proofs of existence,
+compactness, smooth dependence and causal statements are analytic.
+Neither program verifies a spacetime by sampling trajectories.
+
+\paragraph{Scope.}
+The estimates on the supplied echo, direction, linearization,
+nonlinear evolution, trapping and exterior comparisons retain
+their own hypotheses. They are not recomputed in this supplement.
+The Cauchy identification itself requires no quantitative graph
+radius, nonlinear solver, uniqueness of a possible singular
+extension or classification of the interior end state. The mass
+in the result is the limiting Bondi mass. Nothing here identifies
+it with an event-horizon area or decides visibility of a critical
+singularity.
+
+\begin{thebibliography}{12}\small\raggedright
+\bibitem{paper}
+\emph{A spherical threshold for scalar collapse and the final Bondi mass},
+illustrated review edition, 17 December 2026, revision
+\texttt{4018f4be}, Theorem 1.1 and Sections 4--6.
+\artifact{paper/four_stage_review/paper.tex}.
+See the 17 December independent review,
+\artifact{review/four-stage-independent-2026-12-17/referees/cauchy-global/FINDINGS.md}
+and \artifact{DERIVATIONS.md}, especially the reverse axis argument.
+
+\bibitem{Ringstrom}
+H.~Ringstr\"om,
+\href{https://people.kth.se/~hansr/mghd.pdf}
+{\emph{Existence of a maximal globally hyperbolic development}},
+KTH notes, pp.~5--7 and Corollary 10.2, p.~25.
+The local results quoted there are Theorems 14.2 and 14.3 of
+\href{https://doi.org/10.4171/053}{\emph{The Cauchy Problem in General
+Relativity}}, European Mathematical Society, 2009. For maximality we
+use the proof in the notes, which address the issue with the
+earlier proof in Chapter 16.
+
+\bibitem{Kommemi}
+J.~Kommemi, The global structure of spherically symmetric charged
+scalar field spacetimes, \emph{Commun. Math. Phys.}
+\textbf{323} (2013), 35--106.
+\href{https://arxiv.org/pdf/1107.0949v2}{arXiv:1107.0949v2},
+equations (2)--(6) and Proposition 2.1.
+
+\bibitem{graph}
+\emph{The graph of profiles retained by the echo},
+\artifact{paper/stage3_graph/stage3-graph.tex}, Sections 1--4.
+The analytic background is that of M.~Reiterer and E.~Trubowitz,
+\href{https://doi.org/10.1007/s00220-019-03413-8}{Choptuik's
+critical spacetime exists}, \emph{Commun. Math. Phys.}
+\textbf{368} (2019), 143--186, with the specific turn and
+error estimates of \cite{paper}.
+
+\bibitem{edge}
+True-turn and edge inputs, \artifact{review/escape-independent/boundary/edge.py}
+and \artifact{edge.json}, with the axis data in
+\artifact{review/retention-independent/axis.json}.
+
+\bibitem{transfer}
+\emph{Continuum transfer and uniform nonlinear induction in Stage 4},
+\artifact{paper/stage4_transfer/stage4-transfer.tex}.
+
+\bibitem{mass}
+\emph{From a trapped sphere to the final Bondi mass},
+\artifact{paper/stage4_mass/stage4-mass.tex}.
+
+\bibitem{dispersion}
+\emph{Dispersion and future completeness below threshold},
+\artifact{paper/stage4_dispersion/stage4-dispersion.tex}.
+
+\bibitem{negative}
+\emph{From the incoming estimates to the negative weak cut},
+\artifact{review/negative-independent/join.md} with its early
+comparison, interval sweeps and joint edge estimates.
+
+\bibitem{trapping}
+\emph{Independent verification of the Stage 4 trapping enclosures},
+\artifact{paper/stage4_trapping/stage4-trapping.tex}, with the
+two records in \artifact{review/trapping-independent/}.
+\end{thebibliography}

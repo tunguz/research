@@ -1,0 +1,345 @@
+\section{The exponent and the scope of the result}\label{sec:scope}
+
+\subsection{Consequences of a bounded mass ratio}
+
+The sign reversal after one physical half-period makes the background a
+fixed point for the signed map. After two steps the scalar returns
+without reflection. The corresponding duration and growing multiplier
+are \(2T\) and \(\mu^2\), so that the exponent is unchanged. Replacing
+\(T\) by \(2T\) alone would double it. The optical duration \(L\)
+is a third quantity and does not measure the shrinking of an areal radius.
+
+\begin{lemma}[Numerical exponent]\label{lem:exponent}
+Use the \(2^{-400}\)-unit axis enclosure of the duration \(T\) in
+Proposition~\ref{prop:rt-local} and the two endpoints in
+\eqref{eq:spec-mu} for the growing multiplier \(\mu\) of
+Proposition~\ref{prop:spectrum-local}. Then \(T/\log\mu\) satisfies
+\eqref{eq:gamma}.
+\end{lemma}
+\begin{proof}
+Take the dyadic duration (units \(2^{-400}\)) from the axis
+construction in \artifact{return-reconstruction/axis/certificate.json}
+and retain the multiplier endpoints in \eqref{eq:spec-mu}. Use
+\[
+\begin{aligned}
+ T_-&=1.7227262011139106749857559727881918622210,\\
+ T_+&=1.7227262011139106749857559727881918622211,\\
+ \mu_-&=100.15346556405215960413113262973839,\\
+ \mu_+&=100.15346556405222989408696737026161.
+\end{aligned}
+\]
+For \(1<x\le2\) put \(z=(x-1)/(x+1)\). Integration of the geometric
+series for \(2/(1-z^2)\) gives
+\[
+ S(x)=2\sum_{j=0}^{59}\frac{z^{2j+1}}{2j+1},\qquad
+ S(x)<\log x\le S(x)+\frac{2z^{121}}{121(1-z^2)}=:S^+(x).
+\]
+Apply this to \(2\) and \(\mu_\pm/64\). Exact rational substitution gives
+\[
+\begin{aligned}
+ .3739607160125740501777636897
+ &<\frac{T_-}{6 S^+(2)+S^+(\mu_+/64)}
+ <\gamma,\\
+ \gamma &<\frac{T_+}{6S(2)+S(\mu_-/64)}
+ <.3739607160125741071499643380 .
+\end{aligned}
+\]
+The outer gaps exceed \(4.22\cdot10^{-29}\) and \(9.31\cdot10^{-29}\),
+respectively. Replacing either input by its shorter proposition bound
+(\(10^{-14}\) for the duration or \(3.5145\cdot10^{-14}\) for
+\(|\mu-m|\)) loses both endpoint comparisons.
+\artifact{paper/four_stage_external/check_claims.py} checks these
+claims by rational arithmetic. A second evaluation in
+\artifact{whole-reconstruction-audit/joins.py} uses
+\(7\log2-\log(128/\mu)\) and the dyadic duration directly. The
+orientation of both intervals matters, since the exponent decreases
+with the multiplier.
+\end{proof}
+
+\begin{corollary}
+Subject to the positive-branch hypotheses, the threshold has zero
+limiting mass gap on this family, and
+\[
+  \lim_{p\downarrow0}\frac{\log(M_f(p)/R_0)}{\log p}=\gamma.
+\]
+For a reparametrization \(p=a q^\ell(1+o(1))\) with \(a,\ell>0\) as
+\(q\downarrow0\), the limit with denominator \(\log q\) is \(\ell\gamma\).
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:main} and \(\gamma>0\) first give \(M_f/R_0\to0\).
+The absolute difference between the displayed quotient and \(\gamma\)
+is at most
+\[
+ \frac{\max\{|\log .03010450|,|\log 345755|\}}{|\log p|}.
+\]
+Also \(\log p=\ell\log q+\log a+o(1)\). This proves both limits.
+\end{proof}
+In particular a smooth change with nonzero first derivative preserves
+the exponent. The small numerical window has meaning only together
+with the normalization of \(Z\). Its size says little about the physical
+range in a different family.
+
+\illustrate{mass}{What the mass bounds determine.}{%
+Both panels show the same inequalities \eqref{eq:main}, over
+different ranges of \(p\). On the left, the allowed band has
+constant width on a logarithmic mass scale. On the right, division
+by \(\log p\) squeezes the band onto \(\gamma\) as \(p\) decreases.
+No particular mass curve inside the band is assumed.}
+
+The ratio limit above is distinct from a limit of a derivative.
+To see how much information is lost, consider a test function
+\(F(p)=p^\gamma(2+\sin((\log p)^2))\) on \(0<p<1\).
+It satisfies both mass comparisons. The multiplier of \(p^\gamma\)
+has no limit, and the logarithmic derivative of \(F\) equals
+\(\gamma+\log p\) when \((\log p)^2\) is an integer multiple of
+\(2\pi\). Moreover for \(x=-\log p\) the sine attains \(1\) and
+\(-1\) on pairs of sequences with separation tending to zero.
+Uniform continuity excludes an asymptotic continuous periodic
+prefactor in \(x\) for this example. This is a logical test of the
+inequalities, with no claim that \(F\) solves the field equations.
+
+\subsection{Comparison with the literature}\label{sec:comparison}
+
+A common exponent can describe the length at departure, the mass of
+a marginal sphere and the final mass at null infinity. This comparison
+of the stated results makes no priority claim and supplies no
+independent verification of the proofs or software.
+
+\paragraph{Background and instability.}
+Choptuik's discovery \cite{Choptuik} was numerical and concerned
+universality across different families. Reiterer and Trubowitz
+\cite{RT} rigorously constructed an analytic discretely self-similar
+solution in a region containing the past light cone and explicitly
+left perturbations outside their study. We use their reference tables
+and re-establish control in the norms required for the return.
+Reiterer \cite{Reiterer} develops a linear finite-codimension
+framework for time-periodic hyperbolic equations.
+
+The perturbative explanation of scaling has precedents in
+radiation-fluid collapse \cite{Koike} and in Gundlach's numerical
+analysis of the scalar field \cite{Gundlach}. The geometry repeats
+after half a scalar echo, \(T=\Delta/2\). Gundlach
+\cite[p.~13 in the preprint]{Gundlach} predicted the spacing
+\(\Delta/(2\gamma)\) in the natural logarithm of the distance
+to threshold. Hod and Piran \cite{HodPiran} found numerical evidence
+for this modulation. In four dimensions
+Ecker and collaborators \cite[eqs.~(69), (71) in the preprint]{Ecker}
+estimate \(\Delta=3.445453\pm10^{-6}\) and
+\(\gamma=0.373961\pm10^{-6}\). Both \(2T\) and \(\gamma\) here
+lie within their estimated errors. Sun \cite[eqs.~(15)--(16)]{Sun}
+computes the echo and its spherical spectrum numerically by evolving
+null data through half a period, obtaining \(\gamma\simeq0.3739608\).
+
+\paragraph{Floquet modes and the evolution of initial data.}
+Gon\c calves \cite[Main Theorem, part~(2)]{Goncalves} reports one
+growing spherical Floquet mode modulo gauge. Such a mode is an
+exponential in time multiplied by a periodic profile.
+His profiles are smooth in time and analytic in the radial variable
+across the light cone, with a common complex neighborhood for all
+times \cite[Remark~3.2(c)]{Goncalves}. His growth-rate interval
+\([2.674040,2.674115]\) \cite[Remark~3.1]{Goncalves} contains
+\(\log\mu/T\) here. Gon\c calves explicitly limits his conclusion
+to the Floquet spectrum in \cite[Remark~3.2(a), p.~11]{Goncalves}.
+He draws no conclusion about the linearized evolution semigroup or
+the nonlinear dynamics.
+
+Our linear question is how an arbitrary initial perturbation
+\(u\in H^1(0,1)\) evolves over successive half echoes.
+Section~\ref{sec:spectrum} constructs the constrained signed
+half-return \(A\). For every \(j\ge0\), \eqref{eq:spec-powers}
+bounds both \(A^j u\) and the remainder after subtracting
+\(\mu^j v\Lambda u\). This estimate requires no Floquet expansion
+of the initial data. The spectral subspace
+outside \(|z|=.9\) has dimension three. Section~\ref{sec:graph}
+identifies two coordinate directions, leaving one physical growing
+direction. These estimates concern a discrete return operator.
+The agreement of growth rates is a consistency check. We use no
+spectral conclusion from the preprint.
+
+\paragraph{The scale at departure.}
+Hernanz \cite[Theorems~1, 14--15 and Corollary~16]{Hernanz}
+reports a computer-assisted analysis of analytic data on part of
+an outgoing cone. After allowing for phase and the choice of ingoing
+ray, he finds one physical unstable mode and an analytic hypersurface
+of data that stay near the orbit. For a transverse \(C^1\) family
+with continuous initial cone scale, the length at departure scales
+as \(|p-p_*|^\gamma\) times a positive periodic function of
+\(\log|p-p_*|\), up to relative error \(o(1)\).
+For his unstable multiplier \(\mu_1\), a period is \(\log\mu_1\)
+and \(\gamma=\Delta/(2\log\mu_1)\in[0.373956,0.373965]\).
+His \(T\) measures similarity time and differs from the physical
+log-radius decrement \(\Delta/2\).
+His discussion of a first marginal radius assumes a subsequent
+nondegenerate crossing at every phase \cite[Section~7, p.~37]{Hernanz}.
+Black hole formation, global dispersion and final mass remain open
+in that report.
+
+Our local result under H1--H2 is a \(C^1\) graph for retention
+in a normalized \(C^2\) section with a collar
+(Proposition~\ref{prop:local-graph}). It does not decide the global
+outcome for every family crossing that graph. The estimates under
+H1--H4 follow one such family beyond departure.
+
+\newpage
+\paragraph{The first marginal sphere on a marked ray.}
+Hamad\'e and Stewart \cite[p.~11, eq.~(4.1) in the preprint]{HamadeStewart}
+measured the Hawking mass numerically at an apparent horizon on a
+fixed incoming ray. Matuzas \cite[Proposition~6 and Theorem~8]{Matuzas}
+reports one physical growing multiplier, denoted by \(m\) in his
+paper, and an analytic hypersurface of retained data near the orbit. His
+computer-assisted scaling law \cite[Theorem~1 and Section~11]{Matuzas}
+concerns an analytic family of real analytic profiles
+\(h=\partial_r(r\phi)\) on an outgoing cone. The family crosses the
+hypersurface transversely at \(p_*\). On the critical member the past
+light cone of the singularity cuts the data cone at radius \(r_*\).
+He follows the incoming ray from \(r_*\) in every member.
+
+On the collapsing side the first zero of outgoing expansion on the
+ray gives the Hawking mass \(M_{\rm ray}=r_{\rm marg}/2\).
+Trapped spheres follow.
+On the other side the interior stays regular until the ray reaches
+the center. The length \(L_{\rm cen}=(2/\max|\mathrm{Scal}|)^{1/2}\)
+uses the central scalar curvature up to that time. Under the stated
+arithmetic assumptions, with \(\delta=|p-p_*|\), the respective laws are
+\[
+ M_{\rm ray}=C\delta^{\gamma_{\rm M}}F_-(\log\delta+b)(1+o(1)),
+ \qquad
+ L_{\rm cen}=C\delta^{\gamma_{\rm M}}F_+(\log\delta+b)(1+o(1)).
+\]
+For his family constants \(\lambda_0>0\) and \(A\ne0\), the common
+scale is \(C=\lambda_0|A|^{\gamma_{\rm M}}\) and the phase is
+\(b=\log|A|\). The subscripts give the sign of \(A(p-p_*)\).
+The positive continuous \(F_\pm\) are shared
+across this class, each with least period \(P_{\rm M}=\log m\)
+\cite[Sections~1.2 and 10.1]{Matuzas}.
+
+\paragraph{Entry from prescribed pulses.}
+The sequel \cite[Theorem~1, Table~1 and Section~1.2]{MatuzasPulses}
+uses analytic data \(\phi(0,r)=p f(r)\) on an outgoing cone.
+The profiles are the Gaussian \(e^{-r^2}\), shell \(r^2e^{-r^2}\),
+rational pulse \((1+r^2)^{-2}\) and the spherical wave simulated by
+Gundlach, Baumgarte and Hilditch \cite[eqs.~(11)--(12)]{GBH}.
+In each specified interval \(|p-p_0|\le W\) Matuzas reports exactly
+one amplitude whose solution stays near the orbit from the entry
+cone onward. The two laws apply for sufficiently small nonzero
+\(\delta\). The sequel assumes results of the first paper and its own
+arithmetic conditions \cite[Table~2 and Sections~2.3, 9]{MatuzasPulses}.
+Reiterer--Trubowitz coefficients enter the first calculation as trial
+data \cite[Appendix~C]{Matuzas}. The laws cover neither spacelike
+nor merely finitely differentiable data. Regularity inside the ray
+leaves global dispersion open.
+
+\paragraph{The final mass after accretion.}
+For a one-ended asymptotically flat extension satisfying the hypotheses
+\(A'\) through \(\Sigma T'\) of Dafermos \cite{Dafermos}, with the
+initial cone reaching future null infinity, Matuzas deduces black hole
+formation and \(M_f\ge M_{\rm ray}\)
+\cite[Corollary~4 and Sections~1.3--1.4]{Matuzas}.
+Matter outside the ray can fall in later. Neither preprint gives
+an upper bound for \(M_f\). Here Proposition~\ref{prop:positive-crossing}
+also uses a first marginal sphere for the lower bound.
+Proposition~\ref{prop:positive-mass} controls the exterior flux and
+takes the late-time limit at fixed \(p>0\) before we let \(p\downarrow0\).
+Section~\ref{sec:global} identifies this evolution in the Cauchy
+development and proves dispersion on the negative branch.
+These steps use the prescribed exterior of Section~\ref{sec:positive}
+and give no final-mass law for the four pulses.
+
+\paragraph{Comparison of the numerical enclosures.}
+Our half echo gives a step \(\log\mu=\Delta/(2\gamma)\) in \(\log p\).
+Matuzas writes \(K\) for the physical half echo and \(T\) for \(P_{\rm M}\).
+His bounds are \cite[eq.~(1.1)]{Matuzas}
+\[
+ \gamma_{\rm M}=0.3739607160125741\pm10^{-16},\qquad
+ P_{\rm M}=4.6067036652480514\pm2\cdot10^{-16}.
+\]
+The exponent intervals of Matuzas and Hernanz both contain our
+interval \eqref{eq:gamma}. Taking logarithms in \eqref{eq:spec-mu}
+gives an interval containing the one for \(P_{\rm M}\).
+Both of Matuzas's intervals lie within the corresponding enclosures
+in the notes on modulation \cite{PhaseNotes}. These checks do not identify
+the leading mass functions. Even for a common exponent, family, ray
+and normalization with \(p_*=0\), equality would require
+\mbox{\(M_f-M_{\rm ray}=o(R_0p^\gamma)\)}.
+Equation~\eqref{eq:main} supplies no such estimate.
+
+\newpage
+\paragraph{Log-periodic modulation of the final mass.}
+For the compact taper of \(w_p\) in Section~\ref{sec:positive},
+the unrefereed notes \cite{PhaseNotes} claim
+\[
+ \frac{M_f(p)}{R_0p^{\gamma_*}}
+   =\mathcal H\!\left(\frac{\log p}{P_*}\right)+o(1),
+ \qquad P_*=\log\mu_*=\frac{\Delta}{2\gamma_*},\qquad p\downarrow0 .
+\]
+The notes assert that \(\mathcal H\) is positive, continuous and
+nonconstant with least period one, so the least period in \(\log p\)
+is \(P_*\). The claimed \(o(1)\) is uniform in the fractional phase.
+This requires uniform control of the remaining accretion.
+The fixed-core comparison \cite[eqs.~(1)--(2)]{ExteriorNote} claims
+the same leading function and phase upon adding \(r^{-1}B(p,\log r)\)
+to \(w_p\) in units \(R_0=1\). It requires real smooth \(B(p,\xi)\)
+supported in \(1\le\xi\le S\) for some finite \(S>1\) independent
+of \(p\), with \(|B|\le .018\) and \(|\partial_\xi B|\le1\)
+for \(|p|\le10^{-90}\). The core scalar is fixed up to a constant shift.
+
+The claims in both notes depend on the spherical arguments and
+certificates they cite. A signed interval error invalidated
+the incoming record used in the early two-ray test. The corrected
+replay failed at step~139 of~207. The revised full-cycle calculation
+uses a different clock \cite{PhaseAudit}.
+Appendix~\ref{sec:audit-arithmetic} excludes the old record.
+Theorem~\ref{thm:main} proves neither the phase limit nor exterior
+invariance.
+
+\paragraph{Global geometry and censorship.}
+For numerical continuation of the critical solution see \cite{Global}.
+The review \cite[p.~38]{Review} distinguishes the past-cone
+construction from regularity up to the Cauchy horizon. Escape of
+all earlier cones in bounded Bondi time does not construct an
+outgoing geodesic from the singular vertex, establish regularity
+at a future Cauchy horizon or decide uniqueness of extensions.
+Christodoulou's instability theorem \cite{Christodoulou} concerns
+the exceptional character of singular outcomes in its own data
+class. A specially tuned member neither settles a generic censorship
+assertion nor contradicts that result.
+Cicortas and Kehle \cite{CicortasKehle} construct discretely
+self-similar exteriors smooth on the past cone under a uniformly
+small mass aspect ratio. Filling the interior from smooth data and
+identifying our limiting vertex remain separate problems.
+
+\paragraph{Universality and symmetry.}
+The nonspherical analysis \cite{GM} concerns degrees of freedom
+absent here. Even with a fixed spherical core up to a given cut,
+arbitrary exterior changes can affect the late Bondi mass.
+Extending the argument to an open class requires uniform control
+of entry, exit phase and incoming history on both sides.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.355\linewidth}p{.595\linewidth}@{}}
+\toprule
+\textbf{Property} & \textbf{Hypotheses and scope}\\
+\midrule
+Analytic echo through the past cone & Established separately in \cite{RT}.
+The joint correction and clock are covered by H1.\\[3pt]
+One physical unstable direction & Under H1--H2, the count for the stated
+signed spherical evolution includes the infinite complement.\\[3pt]
+Local codimension one & Under H1--H2, retention in a physical section
+defines a local graph. The proof gives no explicit radius.\\[3pt]
+Two-sided threshold and mass law & Under H1--H4, both hold for one spacelike
+family in the stated interval. The mass is the limiting Bondi mass.\\[3pt]
+Periodic correction, universality and general perturbations &
+Unresolved here, as are uniqueness among critical spacetimes and
+identification with a final horizon area mass.\\[3pt]
+Future horizon of the critical member & No extension theorem or
+generic censorship conclusion follows.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The growing mode sets the departure scale. The first marginal sphere
+gives the lower mass bound. Control of later infall gives the upper
+bound and hence the logarithmic exponent for the final Bondi mass
+of one family. The local graph alone cannot identify a threshold
+hypersurface for complete asymptotically flat data.

@@ -1,0 +1,416 @@
+\section{Regular characteristic domains and the vertex}\label{sec:regular}
+
+Use the normalization $\operatorname{Ric}(g_4)=4\,d\psi\otimes d\psi$,
+$\Box_{g_4}\psi=0$. Fix the vertex of the prescribed cone
+$\mathcal C$ as the zero of central proper time $U$. Write $t=U/2$
+for the outgoing label and use the radius $v$ on $\mathcal C$ as
+incoming label. In particular $r(0,v)=v$. The spherical metric has
+unit sphere factor $r^2d\omega^2$.
+
+\paragraph{The class of pasts.}
+A compact regular characteristic past is a closed triangle
+\begin{equation}\label{eq:cg-triangle}
+ 0\le t\le T_1,\qquad v_\Gamma(t)\le v\le V,\qquad
+ v_\Gamma(0)=0,\quad v_\Gamma'>0,\quad v_\Gamma(T_1)<V .
+\end{equation}
+The lower boundary in $v$ is a regular axis. The functions are
+smooth up to every face, in the sense of continuous one-sided
+derivatives of every order. At $r>0$ we require $r_t<0$ and
+a nonsingular metric $-\Omega^2dt\,dv$ on the quotient, with both
+coordinates nondecreasing to the future. We impose the field
+equations there. Near the axis we require a smooth change to
+$(t,r)$ with $r_v>0$ and a smooth Bondi solution in central
+normalization as specified below. The radius is zero only on the
+axis. Away from it $r_v$ may vanish or become negative. The data
+include the additive constant of $\psi$. We require no bound on
+the geometry independent of the particular compact triangle.
+
+\subsection{Equivalence at the axis}
+
+Put $A_j f(r)=\int_0^1 x^j f(xr)\,dx$ with time suppressed. The
+Bondi form and equations in an axis neighborhood are
+\begin{equation}\label{eq:cg-bondi}
+\begin{aligned}
+ g_4&=-gb\,dU^2-2g\,dU\,dr+r^2d\omega^2,\qquad
+ g(t,0)=b(t,0)=1,\\
+ h&=(r\psi)_r,\quad w=h_r,\quad n=\psi_r=A_1w,\quad
+ D=\partial_t-b\partial_r,\\
+ (\log g)_r&=2rn^2,\qquad (rb)_r=g,\qquad Dh=b_r(h-\psi).
+\end{aligned}
+\end{equation}
+Here $\partial_t$ holds radius fixed. In particular $\psi=A_0h$.
+
+\begin{lemma}[Two directions of axis regularity]\label{lem:axis-equivalence}
+Near each interior axis event, smooth solutions of
+\eqref{eq:cg-bondi} up to $r=0$ correspond locally to smooth
+spherical spacetimes with a regular timelike center and a smooth
+scalar. This applies to the quotient of a smooth Cauchy development
+with the usual rotation action. The outgoing label is intrinsic.
+The incoming labels from a smooth transverse section remain smooth
+with nonzero derivative up to the axis.
+\end{lemma}
+
+\begin{proof}
+First check the field equations for $r>0$. Write $l=\psi_U$,
+$\alpha=(\log g)_U$, $\beta=(b_r+2rbn^2)/2$. The radial Christoffel
+symbols in $(U,r)$ after the first radial constraint are
+\[
+ \Gamma^r_{rr}=2rn^2,\quad \Gamma^r_{Ur}=\beta,\quad
+ \Gamma^r_{UU}=(b_U-b\alpha)/2+b\beta,\quad
+ \Gamma^U_{UU}=\alpha-\beta,\quad
+ \Gamma^U_{Ur}=\Gamma^U_{rr}=0 .
+\]
+For a two-dimensional base metric $g_2$ the base part of the full
+Ricci tensor is $\operatorname{Ric}(g_2)-2\nabla^2r/r$, and the
+angular coefficient is $1-|\nabla r|^2-r\Box_{g_2}r$.
+These follow by inserting the additional mixed symbols
+$\Gamma^i_{AB}=-r\nabla^i r\,\omega_{AB}$ and
+$\Gamma^A_{iB}=r_i\delta^A_B/r$ for angular indices $A,B$.
+Thus the $rr$ and angular equations give the two radial constraints,
+and the wave equation gives
+$2(rl)_r=2bn+r(bn)_r$, equivalent to the last equation of
+\eqref{eq:cg-bondi}. Conversely, writing
+$\mathcal E=\operatorname{Ric}-4\,d\psi\otimes d\psi$, one obtains
+\[
+ \mathcal E_{Ur}=\beta_r-\alpha_r+2\beta/r-4ln=0,\qquad
+ r\mathcal E_{UU}=b_U-b\alpha-4rl(l-bn).
+\]
+For the first equality to zero use $\alpha_r=4rn l_r$ and the
+wave equation. For the second identity use proportionality of
+the two-dimensional Ricci tensor to $g_2$ and $\mathcal E_{Ur}=0$.
+Differentiating the last formula gives
+$(r^2\mathcal E_{UU})_r=4rl[2(bn-l)+r(bn)_r-2rl_r]=0$.
+Bounded first derivatives at zero force the constant to vanish.
+
+To pass from the quotient to spacetime solve
+$U_r|_{\mathcal T}=-1/b$, $U(\mathcal T,0)=\mathcal T$.
+The solution is smooth with $U_{\mathcal T}>0$. Put
+$P=\tfrac12\log(g/b)$ and $D_0=\log(bU_{\mathcal T})$.
+The base metric becomes
+$e^{2P}(-e^{2D_0}d\mathcal T^2+dr^2)$. With radial derivatives
+now taken at fixed $\mathcal T$, the angular equation, the sum of
+the radial and $e^{-2D_0}$-weighted time equations, and the wave
+equation give respectively
+\[
+\begin{aligned}
+ r(D_0)_r&=e^{2P}-1,\\
+ 2rP_r+r(D_0)_r&=2r^2(\psi_r^2+e^{-2D_0}\psi_{\mathcal T}^2),\\
+ (r^2e^{D_0}\psi_r)_r&=r^2(e^{-D_0}\psi_{\mathcal T})_{\mathcal T}.
+\end{aligned}
+\]
+Here $P,D_0$ vanish on the axis. If the odd Taylor coefficients
+of all three functions below an odd order $j$ vanish identically
+in $\mathcal T$, the last equation at order $j$ gives
+$j(j+1)\psi_j=0$. A metric coefficient of order $j$ on the left
+would multiply the radial derivative of a constant. The right
+side only uses orders up to $j-2$. The same parity test on the
+first two equations gives $j(D_0)_j=2P_j$ and $(j+1)P_j=0$.
+Induction starting at $j=1$ gives smooth even extensions. Such
+functions are smooth in $r^2$ up to zero, since Taylor's integral
+formula shows that $r^{-1}\partial_r$ preserves smooth evenness.
+The same holds for $(e^{2P}-1)/r^2$. In Cartesian coordinates
+$X$ the spatial coefficients are therefore smooth,
+$\delta_{ij}+(e^{2P}-1)X_iX_j/r^2$. The equations extend by
+continuity.
+
+Conversely, the fixed axis of a smooth rotation action of the
+stated type is geodesic by uniqueness for geodesics with invariant
+initial tangent. Use proper time $\tau$ on the axis and the
+exponential map of its orthogonal spaces, trivialized by a
+parallel orthonormal frame. Rotation matrices are constant in this
+frame since isometries preserve parallel transport. Write
+$\rho=|X|$ in these coordinates. On $X=(\rho,0,0)$ the angular
+coefficient is $\rho^2 g_{22}(\tau,\rho,0,0)$, obtained by
+differentiating a unit-speed great circle. The two transverse
+coefficients are equal by isotropy, and $g_{22}$ on this line
+is smooth, even and equals one at zero. Hence
+$r=\rho e(\tau,\rho^2)$ with $e$ smooth positive, $e(\tau,0)=1$.
+The quotient in $(\tau,r)$ has smooth one-sided coefficients
+$-A\,d\tau^2+2B\,d\tau\,dr+C\,dr^2$, with $(A,B,C)=(1,0,1)$
+at zero. The scalar restricts smoothly to the line. Solve
+\[
+ \frac{d\tau}{dr}=\frac{B+\sqrt{B^2+AC}}{A},
+ \qquad \tau(U,0)=U .
+\]
+Smooth dependence and the scalar variational equation give
+$\tau_U>0$. This identifies $U$ with emission proper time.
+The transformed $rr$ coefficient is zero, the mixed coefficient
+is $-\tau_U\sqrt{B^2+AC}$ and the time coefficient is $-A\tau_U^2$.
+Thus $g,b$ are smooth positive and equal one at zero, and
+\eqref{eq:cg-bondi} follows by the preceding field calculation.
+Finally an incoming ray satisfies $r_t|_v=-b$. Its label derivative
+solves $(r_v)_t=-b_r r_v$ and stays positive from any transverse
+ordered labeling in this chart. Between other regular transverse
+sections the characteristic flow and its inverse are smooth by
+the ordinary differential equation and transversality. In particular
+$v_\Gamma'=1/r_v$ at the axis.
+\end{proof}
+
+\subsection{Evolution on positive-radius rectangles}
+
+\begin{lemma}[Two directions of null evolution]\label{lem:rectangles}
+On a finite label interval $v_0\le v\le V$ away from the axis,
+a regular incoming inner trace and compatible data on an outgoing
+cut give unique smooth local evolution on either side of the cut.
+The evolution continues on bounded time intervals if the profiles
+below remain bounded, $r,-r_t,\kappa$ have positive lower bounds,
+and the inner trace extends smoothly with the same margins.
+No sign condition on $r_v$ is needed.
+\end{lemma}
+
+\begin{proof}
+Write $a_-=r_t|_v$, $\kappa=-\Omega^2/(4a_-)$,
+$d=1-2m/r=-4r_t r_v/\Omega^2$,
+$\zeta=r\psi_t|_v$ and $\vartheta=r\psi_v$. Use
+\begin{equation}\label{eq:cg-rect}
+\begin{aligned}
+ (\log(-a_-))_v&=2\kappa m/r^2,&\zeta_v&=-a_-\vartheta/r,\\
+ r_t&=a_-,& m_t&=d\zeta^2/a_-,\\
+ \kappa_t&=2\kappa\zeta^2/(ra_-),&\vartheta_t&=-\kappa d\zeta/r,\\
+ r_v&=\kappa d,&m_v&=\vartheta^2/\kappa .
+\end{aligned}
+\end{equation}
+Indeed the quotient connection has just the coefficients
+$\partial_i\log\Omega^2$ in $\Gamma^i_{ii}$, $i=t,v$.
+Its mixed Ricci component is $-(\log\Omega^2)_{tv}$.
+The angular equation gives $rr_{tv}=-\Omega^2/4-r_t r_v$.
+For $i=t,v$ the null constraints are
+$\partial_i(r_i/\Omega^2)=-2r\psi_i^2/\Omega^2$.
+Differentiation of $d$ gives the mass equations, and
+$r\psi_{tv}=-r_t\psi_v-r_v\psi_t$ gives the scalar equations.
+
+For evolution prescribe profiles $(r,m,\kappa,\vartheta)$ on
+the cut satisfying the last row, with the value of $\psi$ fixed at
+the inner end. On $v=v_0$ prescribe $a_-<0$ and $\zeta$, for
+instance from a known solution, with the other traces determined
+by the time equations from their corner values. The first row
+gives $a_-$ by exponentiation of an integral from $v_0$, then
+$\zeta$ by a second integral. The middle rows form a smooth
+time-dependent vector field on continuous profiles on the open
+set $r,\kappa>0$. On any bounded set with the stated margins its
+value and first differential are uniformly bounded by the integral
+formulas. The integral equation on a sufficiently short time
+interval in either direction contracts on a closed ball, since
+the bounds are multiplied by the interval length. In each $C^j$
+profile norm the same argument works locally. At order $j\ge1$
+the $v$ derivatives of the integrated quantities use only profile
+orders below $j$, so the time equation at the highest order is
+linear with bounded coefficients and forcing once lower orders
+are bounded. Gr\"onwall and induction give the common continuation
+criterion. The equations then supply all mixed derivatives. The
+contraction also gives smooth dependence on smooth parameters in
+each norm by inversion of the linearized integral equation, using
+finitely many subintervals on a compact regular slab.
+
+For the two constraint errors $L_0=r_v-\kappa d$ and
+$E_0=m_v-\vartheta^2/\kappa$, differentiating the evolution and
+using $d_t=2ma_-/r^2-2d\zeta^2/(ra_-)$ gives
+\[
+ (L_0)_t=0,\qquad
+ (E_0)_t=\frac{2\zeta^2}{ra_-}(mL_0/r-E_0).
+\]
+Thus both vanish. The form $(\zeta\,dt+\vartheta\,dv)/r$ is
+closed and recovers $\psi$. The two null constraints follow by
+differentiating $a_-/\Omega^2=-1/(4\kappa)$ and
+$r_v/\Omega^2=-d/(4a_-)$. The remaining mixed equation follows
+by differentiating the first equation in time and
+$(\log\kappa)_t$ in $v$ and adding,
+\[
+ (\log\Omega^2)_{tv}=-4a_-\kappa m/r^3-4\zeta\vartheta/r^2 .
+\]
+This proves equivalence even on a marginal sphere. When the
+inner trace comes from a smooth solution and the launch jets
+match, the profile jets on the seam coincide at order zero by
+the time equations and inductively at every order by the linear
+equations just proved. Their time derivatives then agree as well.
+\end{proof}
+
+\paragraph{A continuation criterion before the first marginal sphere.}
+If the inner ray is regular with nonnegative mass, the incoming
+interval has finite length and the time interval is finite, then
+a positive radius floor suffices up to a first zero of $r_v$ in
+forward evolution from an untrapped cut. Indeed $r$ decreases in
+time, $0\le m\le\sup m_{\rm initial}$ by the two mass signs, and
+$\kappa_t\le0$. The first row of \eqref{eq:cg-rect} gives both
+bounds on $-a_-$ and a bound
+$\|\zeta\|_\infty\le C(1+\|\vartheta\|_\infty)$ on each cut.
+The equation for $\vartheta$ gives a uniform bound by Gr\"onwall
+and integration of $(\log\kappa)_t$ now gives the positive floor.
+Consequently the limiting cut is attained smoothly, even at the
+first zero.
+
+\subsection{Comparing whole pasts}
+
+\begin{proposition}[Uniqueness and enlargement]\label{prop:triangles}
+Two compact regular pasts from the same data coincide on the
+smaller common truncation in time and outer label, including
+their axis functions there. For smooth data available slightly
+farther on $\mathcal C$, each such past can be enlarged through
+its outer and upper edges. In particular every regular top corner
+of positive radius lies in the interior of a larger past.
+\end{proposition}
+
+\begin{proof}
+On an axis cap use
+\begin{equation}\label{eq:cg-cap}
+ \begin{aligned}
+ g&=\exp(2r^2 A_1(n^2)),\qquad b=A_0g,\qquad b_r=2r A_2(gn^2),\\
+ Dw&=(2w-3n)b_r+2rgn^3,\qquad n=A_1w .
+ \end{aligned}
+\end{equation}
+These identities follow by integration and differentiation of
+\eqref{eq:cg-bondi}, using $rn_r=w-2n$. Conversely reconstruct
+$h$ by $h_r=w$ and $h_t(t,0)=w(t,0)$ with the prescribed initial
+value. The radial derivative of $h_t-bw-b_r rn$ is zero by
+\eqref{eq:cg-cap}, and its axis value is zero. Thus $\psi=A_0h$
+solves \eqref{eq:cg-bondi}.
+
+Suppose the two solutions agree through a cut. On a common small cap
+of that cut, compare at fixed $r$ in
+$0\le r\le R-C(t-t_0)$ with $C$ larger than both speeds $b$.
+Backward characteristics of the first solution stay inside the
+cap. All expressions in \eqref{eq:cg-cap} other than transport
+are Lipschitz in the prefix sup norm of $w$ on a bounded set,
+since each average uses only smaller radii. The transport
+difference adds $(b_1-b_2)\partial_r w_2$, bounded by the
+same difference norm times a finite constant. Integration gives
+$e(t)\le C'\int_{t_0}^t e(u)\,du$ for the sup difference on the
+shrinking cap. Hence $e=0$. Recovery of $h$ fixes the scalar
+and solving $r_t|_v=-b$ fixes the incoming labels up to the
+axis. Choose a positive-radius incoming ray strictly inside the
+common cap at $t_0$. It stays there for a short time. From that
+ray out to the smaller outer label, apply Lemma~\ref{lem:rectangles}
+using the identical trace and initial profiles. This continues
+equality through a whole short slab. Starting at $\mathcal C$ the
+initial profiles agree since $a_-=-b$, $\Omega^2=4g r_v$,
+$r_v=1$ and $d=b/g$ there. At the supremum of times of equality
+the lower boundaries agree by continuity and so do all fields.
+The smaller outer label still has positive radius there, since
+its own triangle includes the entire common time interval.
+The same short-slab argument proves uniqueness to the end.
+
+For enlargement choose a fixed inner label $v_0$ strictly between
+$v_\Gamma(T_1)$ and $V$. The rectangle from $v_0$ to $V$ is
+uniformly away from the axis by compactness. Pull back its profiles
+as functions by $v=v_0+(V'-v_0)y$ on $0\le y\le1$, retaining the
+original components in \eqref{eq:cg-rect}. Each radial integral
+acquires just the length factor $V'-v_0$. Initial profiles depend
+smoothly on $V'$ near $V$, and the inner traces are unchanged.
+Continuous dependence along the compact slab therefore extends the
+solution through $V$ for all sufficiently close $V'>V$, with the
+same central part. Uniqueness identifies the common region.
+
+Finally start a small smooth axis cap at $T_1$. For precision the
+local construction used here is the one in \cite[Section 2]{transfer}.
+On this cap relabel incoming rays by radius $q$ on the new cut,
+$0\le q\le R$. Set $A=Re^{-\tau}$,
+$q=R-A(1-y)$, $L=r_q$, $M=AL^2 w$, $dt/d\tau=AL(\tau,0)$.
+Writing $D_1=\partial_\tau+(y-1)\partial_y$, the equations are
+\[
+ D_1\log L=-L(\tau,0)A b_r,\qquad
+ D_1 M+M=L(\tau,0)L^2\{2(r/A)g(An)^3-3(Ab_r)(An)\}.
+\]
+The initial pair is $(0,Rw(T_1,Ry))$ for $(\log L,M)$.
+Indeed $D_1q=0$, $r=A y A_0L$, and with averages now in $y$,
+\[
+ An=\frac{A_1((A_0L)M/L)}{(A_0L)^2},\qquad
+ Ab_r=\frac{2y A_2((A_0L)^2 Lg(An)^2)}{(A_0L)^2}.
+\]
+The exponent of $g$ is $2y^2A_1((A_0L)L(An)^2)$.
+The right sides are smooth maps on bounded continuous profile
+balls and locally Lipschitz in every finite $C^j$ norm.
+The backward foot $1-(1-y)e^{-\Delta\tau}$ gives a contraction
+in each spatial norm for the free transport, including the factor
+$e^{-\Delta\tau}$ on $M$. Integrating the right sides contracts
+on a path ball for short time. Differentiated averages insert
+powers of their integration variable. The highest derivative in
+each product or composition is linear, so induction by Gr\"onwall
+extends all spatial orders on the same short interval. The equations
+give all time derivatives. The identities $r_q=L$ and
+$D_1\log L=-L(\tau,0)A b_r$ give $D_1r=-AL(\tau,0)b$ by
+differentiating in $q$ and checking $y=0$. Thus the resulting
+solution satisfies \eqref{eq:cg-cap} and the physical clock
+is increasing. Undo the relabeling by the old smooth inverse near
+the axis. From a ray inside this cap apply Lemma~\ref{lem:rectangles}
+to the outer portion of the new cut. At the cut all time jets agree
+by the equations in each chart. This extends through $T_1$ and
+finishes the proof.
+\end{proof}
+
+\subsection{The short collar on the earlier side}
+
+\begin{proposition}[Two-sided construction]\label{prop:collar}
+The prescribed family admits a smooth collar on both sides of
+$\mathcal C$ through every finite label. Near the vertex the
+collar contains a spacetime neighborhood. The construction is
+smooth in $p$, with a common positive width on each fixed compact
+truncation for $|p|\le4\cdot10^{-90}$.
+\end{proposition}
+
+\begin{proof}
+Only here do we need analytic data at the vertex for an evolution
+to earlier times. On a neighborhood of zero the wave is $f+pZ$.
+The analytic echo in \cite{paper} has an analytic radius chart
+with nonzero derivative at the axis. Its inverse, the profile
+$f$, its time derivative and $f+rf'$ are analytic there. The
+definition of $Z$ combines the last two gauge columns with a
+polynomial, with fixed coefficients. Thus $w(0,r)$ has a common
+coefficient majorant $C/(1-r/l)$, $C,l>0$, even for $p$ in a
+slightly larger complex disk. The scalar constant
+$h(0,0)=-\int_0^\infty w_p(r)\,dr$ is smooth, since the fixed
+cutoffs give a common compact support and affine dependence on $p$.
+
+Solve \eqref{eq:cg-cap} formally for the time coefficients in
+increasing order. Each $A_j$ multiplies the coefficient of $r^k$
+by $1/(j+k+1)$. If $V$ dominates $w$ coefficientwise in absolute
+value, $V/2$ dominates $n$ and $\exp(r^2V^2)$ dominates $g,b$.
+The derivative $b_r$ is dominated using its integral expression
+by $2r V^2\exp(r^2V^2)$. Thus a positive-coefficient majorant is
+\[
+ V_t=\exp(r^2V^2)(V_r+12rV^3),\qquad V(0,r)=C/(1-r/l).
+\]
+Here $12=2(2+3)+2$ suffices even with $n$ charged by $V$ in
+the cubic factors. Convergence follows directly from the analytic
+characteristics $r'=-\exp(r^2V^2)$,
+$V'=12rV^3\exp(r^2V^2)$. The initial-foot derivative of the
+position is one at time zero, hence locally invertible. The
+majorant has nonnegative series coefficients by its recursion.
+Induction on time order therefore gives absolute convergence of
+the wave series on a common smaller bidisk, with all derivatives
+on smaller compact sets. Substitution proves the equation there,
+and reconstruction of $h$ fixes the scalar. Lemma~\ref{lem:axis-equivalence}
+gives a smooth spacetime around the vertex. Incoming labels are
+obtained by solving $r_t|_v=-b$ through $r(0,v)=v$. The analytic
+continuation in signed radius permits this labeling also for the
+short earlier piece of axis, where $v_\Gamma(t)<0$.
+
+Choose a common small positive label strictly inside this
+neighborhood. From this inner ray out to any finite label solve
+\eqref{eq:cg-rect} in both directions from the cone, with traces
+from the vertex solution. The initial fields are obtained from
+\eqref{eq:cg-bondi} along the cone, in particular
+$\kappa=g/b$, $m=v(1-b/g)/2$, $\vartheta=v\psi_r$.
+The integral equations for $a_-,\zeta$ supply the transverse
+derivatives, so arbitrary transverse data are never imposed on
+the cone. The seam jets match by Lemma~\ref{lem:rectangles}.
+The positive denominator margins and $r_v,d>0$ persist for short
+time on this finite rectangle, uniformly by compactness of the
+parameter interval. The future portion agrees with every regular
+past on the overlap by Proposition~\ref{prop:triangles}. Different
+finite rectangles agree on their common short collars by the
+same uniqueness in either time direction.
+
+Take the truncation through $V_0+1$ with $V_0=1024$. On the
+earlier side put
+\[
+ s=r(t,V_0)-V_0,\qquad c_*=-s_t=b(t,V_0)>0,\qquad
+ a=r_s=b/c_*,\qquad \lambda=r_v .
+\]
+Here $b(t,V_0)$ denotes evaluation at the point labeled $V_0$.
+The Bondi chart covers the truncated collar after shortening it,
+since $r_v>0$. The radial metric becomes
+$\Omega_-^2 ds\,dv$ with $\Omega_-^2=4a\lambda/d$.
+These coordinates retain the trace $r(s,V_0)=V_0+s$.
+The analytic cap and the rectangle thus supply common smooth
+corner data for the construction at the end.
+\end{proof}

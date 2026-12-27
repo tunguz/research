@@ -2,6 +2,8 @@
 
 **Bojan Tunguz · TabulAI · bojan@tabul.ai · 26 December 2026**
 
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.scalar-collapse-bondi-mass-threshold) · [DOI 10.83249/cmmy-xs58](https://doi.org/10.83249/cmmy-xs58) · [BibTeX](CITATION.bib)
+
 [Read the full paper](Submission/choptuik-spherical-threshold.pdf) · [Download the LaTeX source](Submission/choptuik-latex.zip) · [Abstract and metadata](Submission/metadata.txt)
 
 This paper studies the threshold of black hole formation for a spherically symmetric massless scalar field. For one specified family of smooth Cauchy data, it relates the unstable mode of the critical solution to two-sided bounds on the final Bondi mass after accretion. Theorem 1.1 and hypotheses H1–H4 state the scope of the results.
@@ -42,4 +44,10 @@ python3 -B tools/check-typesetting.py
 python3 -B tools/extract-supplements.py build/reading-copies
 ~~~
 
-TeX resources and font versions can affect the rendered comparison. These checks cover typesetting and file integrity. The numerical audit and its assumptions are described in the manuscript. The large computational inputs and original audit archives are stored separately and are unnecessary for compiling the paper.
+TeX resources and font versions can affect the rendered comparison. These checks cover typesetting and file integrity. The numerical audit and its assumptions are described in the manuscript. Compiling the paper requires no numerical inputs.
+
+## Numerical evidence and code
+
+The [replay guide](Replay/README.md) explains how to check the saved evidence, rebuild the supplements, redraw the figures and run the numerical programs. The [article check](Replay/prepare.py) requires only the source tree and two reference tables from [Reiterer and Trubowitz](https://arxiv.org/abs/1203.3766v1). The larger checks use separate data archives containing 95,698 numerical inputs.
+
+See the [verification record](Replay/README.md#what-was-checked-for-this-release) for the checks run on this distribution and the limits of those checks. The [license notice](Replay/NOTICE.md) covers the data, documentation and software. The Python tools in `tools/` also use [Apache License 2.0](Replay/LICENSE-APACHE-2.0.txt).
