@@ -1,0 +1,318 @@
+\section{Constant terms and projection at the second scale}
+\label{sec:projection}
+
+In the repeated-root case we have \(Y=\rho X\), \(y=s^2/\rho\)
+and \(v(y)>0\). Write \(L(Y)\) for the constant-term logarithm
+after \(X=Y/\rho\). Its coefficients decay, so at every fixed
+precision \(L(Y)\) is a polynomial. We shall express it as a sum
+of rational functions at that precision. Their principal parts
+must cancel, and the locations of their poles will tell us which
+terms can cancel one another.
+
+Recall from Section~\ref{sec:repeated} that at least one of \(M,B\)
+is a unit. We expand in the small parameters \(\sigma=(p,E,q,\ell,\rho)\),
+where
+\[
+ p=d/\rho-M,\quad E=e/\rho^2,\quad
+ q=g/\rho-\rho MB,\quad \ell=2i/\rho-2\rho MB .
+\]
+All lie in \(\mm\), and \((p,E,q)\ne(0,0,0)\). The pole locations
+depend on \(M,B\) and on the axes on which we extract negative
+Laurent powers.
+
+\subsection{Two expansions on each axis}
+
+The change of scale suggests expanding in \(1/X=\rho/Y\).
+On each axis we use the variable \(V_j\) defined by
+\[
+ a_0=\frac{\rho}{Y}=\frac1X,\qquad
+ w_j=\frac{Z_j}{X},\qquad V_j=\frac{Y_{0,j}}{X}=1+a_0-w_j,
+ \qquad S_j=\frac{(w_j-2)^2}{V_j}.
+\]
+Write \(H'_j=H_j/Y_{0,j}\) and \(F'_j=F_j/Y_{0,j}\).
+With \((j,k,n)\) running over the cyclic permutations of \((1,2,3)\),
+\eqref{eq:repeated-axis} and \eqref{eq:walks-tensor} give
+\begin{equation}\label{eq:projection-R}
+\begin{aligned}
+ L_j&=1-MYw_j+\rho M^2Y,\\
+ H'_j&=L_j-2pY+(p+2\rho E)YS_j,\\
+ F'_j&=L_j+BYw_j+(\ell-2p-2q)Y+(p+q+\rho E)YS_j,\\
+ R=\frac{P}{\prod_jY_{0,j}}
+ &=\prod_j F'_j+\sum_{\rm cyc}(H'_j-F'_j)F'_k F'_n\\
+ &\quad-EY^2(1-a_0)^2
+        \sum_{\rm cyc}\frac{(w_j-w_k)^2}{V_jV_k}F'_n .
+\end{aligned}
+\end{equation}
+Since \(\CT\log Y_{0,j}=0\) for each \(j\), it suffices to take
+the constant term of \(\log R\).
+
+The original constant term is taken at \(X=0\). To express its
+rational continuation at \(X=\infty\), we compare two operations
+on a Laurent polynomial \(f\) in one variable \(V\). Define
+\[
+\begin{aligned}
+ \Omega f&=\CT_z f\big((1-\sqrt{a_0}z)(1-\sqrt{a_0}/z)\big),\\
+ \Omega_+f&=\CT_{z=\infty}f\big((1-z)(1-a_0/z)\big),
+ &\Xi&=\Omega_+-\Omega .
+\end{aligned}
+\]
+In both expressions we expand first in \(\sqrt{a_0}\) at zero.
+For \(\Omega_+\) we then expand in \(1/z\) at zero.
+The binomial theorem gives, for every integer \(j\),
+\begin{equation}\label{eq:projection-moments}
+ \Omega V^j=\sum_{r\ge0}\binom{j}{r}^{\!2}a_0^r,\qquad
+ \Xi V^j=
+ \begin{cases}
+  0 & (j\ge0),\\
+  -\Omega V^j & (j<0).
+ \end{cases}
+\end{equation}
+Indeed, for \(j<0\) the second substitution gives strictly
+negative powers of \(z\).
+
+For \(j\ge0\) the spatial constant term of \(V^j\) is already a
+polynomial in \(1/X\), namely \(\Omega V^j\). Negative powers
+require a change of sign.
+For \(k>0\) Lemma~\ref{lem:moment} gives
+\[
+ \CT_z V^{-k}=\frac{X^k N_k(X)}{(1-X)^{2k-1}},\qquad
+ N_k(X)=\sum_{r=0}^{k-1}\binom{k-1}{r}^{\!2} X^r .
+\]
+Since \(N_k\) is palindromic of degree \(k-1\), replacing \(X\)
+by \(1/a_0\) gives \(-N_k(a_0)/(1-a_0)^{2k-1}=-\Omega V^{-k}\).
+The operation on the full Laurent polynomial is therefore
+\(\Omega+2\Xi\).
+
+Call an axis \emph{active} if we apply \(\Xi\) and \emph{inactive}
+if we apply \(\Omega\). Thus an active axis retains only negative
+powers of \(V_j\), while an inactive axis uses all powers.
+Expanding \((\Omega+2\Xi)^{\otimes3}\) gives
+\(\binom{3}{m}2^m\) times the contribution with the first \(m\)
+axes active, by symmetry. Hence
+\begin{equation}\label{eq:projection-sum}
+ \begin{aligned}
+ J_m&=(\Xi^{\otimes m}\otimes\Omega^{\otimes(3-m)})\log R,
+       \qquad 0\le m\le3,\\
+ L(Y)&=J_0+6J_1+12J_2+8J_3 .
+ \end{aligned}
+\end{equation}
+We justify both the change of expansion point and the summation
+over weights. Fix weight \(j\) in \(u,b,d,e,g,i\), giving \(e\)
+weight two and the other variables weight one. The corresponding
+part of \(\log R\) is a Laurent polynomial in the \(V_i\) and
+\(X\). Its full spatial constant term is a polynomial in \(X\)
+of degree at most \(j\) by Lemma~\ref{lem:repeated-degree}.
+Expansion at infinity therefore recovers it exactly, even though
+the separate contributions to the \(J_m\) may have infinite tails
+in \(1/X\).
+
+Under the change of parameters each monomial of weight \(j\)
+acquires at least \(j\) powers of \(\rho\) before \(X=Y/\rho\).
+In particular the substitutions
+\[
+ g=\rho q+\rho^2 MB,\qquad i=\rho\ell/2+\rho^2 MB
+\]
+can supply extra powers. Replacing \(X^a\) by \(Y^a\rho^{-a}\)
+shows that a term \(Y^a\rho^r\) can arise only from weights
+\(j\le a+r\), even for \(a<0\). Thus only finitely many weights
+contribute to each pair of exponents, and \(a\ge-r\). This justifies
+regrouping in \eqref{eq:projection-sum} and bounds the negative
+\(Y\)-powers at each parameter degree.
+
+\subsection{Integral norms and possible poles}
+
+The advantage of \eqref{eq:projection-sum} is that each active
+axis imposes a lower bound on the parameter degree and fixes one
+row of the matrix that determines the poles.
+
+\begin{lemma}\label{lem:projection-poles}
+For \(0\le m\le3\), \(J_m\) has zero constant term in \(\sigma\)
+and order at least \(m\) in \((p,E,q)\). The coefficient of each
+monomial in \(\sigma\) is rational in \(Y\), with denominator
+dividing a product of powers of \(Y\) and \(D_m\), where
+\[
+ D_0=1,\qquad
+ D_m=(1-(M-B)Y)^{m-1}(1-(M+(m-1)B)Y)
+ \quad (1\le m\le3).
+\]
+The same denominator bound holds for \(\exp J_m\) and
+\(\Dop_Y J_m\), with integral numerators after clearing denominators.
+\end{lemma}
+
+\begin{proof}
+First consider the Laurent expansion of \(\exp J_m\) at \(Y=0\).
+Give \(Y\) degree one and each variable in \(\sigma\) degree three,
+so \(\sqrt{a_0}\) has degree one. Choose independently on each axis
+the substitution in \(\Omega\) or \(\Omega_+\). In every case
+\(R-1\) has positive degree by \eqref{eq:projection-R}, and at
+each degree only finitely many monomials in the parameters and
+\(Y\) occur, allowing half powers temporarily. The phase exponents
+at that degree have finite support for \(\Omega\) and are bounded
+above for \(\Omega_+\), since we expand inverse powers of \(1-z\)
+at infinity. Thus Lemma~\ref{lem:norm} applies in its version for
+bounded phase exponents. Expanding each \(\Xi=\Omega_+-\Omega\)
+expresses \(\exp J_m\) as a product of integral norms and their
+inverses. Only integer exponents remain by
+\eqref{eq:projection-moments}.
+
+For rationality, expand \(\log R\) in \(\sigma\) about
+\(R_*=R|_{\sigma=0}\), keeping the \(V_j\) independent. Direct
+expansion identifies \(R_*\) as the determinant of the matrix
+whose row \(j\) has diagonal entry \(1-MY(1-V_j)\) and
+off-diagonal entries \(-BY(1-V_j)\). Apart from Laurent monomials,
+only powers of \(R_*\) occur in the denominators of the terms
+of positive parameter degree.
+
+On each active axis \(\Xi\) uses only strictly negative powers
+of \(V_j\), so each coefficient requires only finitely many Taylor
+coefficients of \(R_*^{-1}\) at \(V_j=0\). On each inactive axis
+the coefficient of \(a_0^r\) in \(\Omega\) acts by
+\[
+ f\longmapsto
+ \left.\binom{\Dop_V}{r}^{\!2} f(V)\right|_{V=1}
+\]
+by \eqref{eq:projection-moments}. These operations agree with
+expanding first in \(Y\), since \(R_*|_{Y=0}=1\). Thus we evaluate
+the determinant at \(V_j=0\) on the active axes and \(V_j=1\)
+on the inactive ones. Each inactive row is a row of the identity
+matrix. The active submatrix is
+\((1-(M-B)Y)I_m-BY\mathbf{1}\mathbf{1}^{\top}\), where
+\(\mathbf{1}\) is the column of ones. Its determinant is \(D_m\).
+The term \(\log R_*\) has no negative powers of any \(V_j\), so
+only \(J_0\) can receive a contribution from it. At
+\(V_1=V_2=V_3=1\) its value is zero and its positive-order
+derivatives are rational with the stated denominator bound.
+This also proves vanishing at \(\sigma=0\).
+
+Each monomial in \eqref{eq:projection-R} with
+phase exponents \(\nu_j\) has degree at least
+\(\sum_j\max(0,-\nu_j)\) in \((p,E,q)\). For the term coupling
+two axes this follows from
+\[
+ \frac{(w_j-w_k)^2}{V_jV_k}=\frac{V_j}{V_k}+\frac{V_k}{V_j}-2.
+\]
+The bound persists under products and in the logarithm expanded
+about the part at \(p=E=q=0\), which has no negative powers.
+A term retained by all \(m\) active operations must therefore
+have degree at least \(m\).
+
+Since \(J_m\) has zero constant parameter term, exponentiation
+preserves the indicated denominator set.  The logarithmic derivative
+\(\Dop_Y J_m=(\Dop_Y\exp J_m)/\exp J_m\) is also integral in its
+Laurent expansion.  Multiplying either series coefficient by the
+indicated clearing factors gives a polynomial with integral
+coefficients, as claimed.
+\end{proof}
+
+\subsection{Separation of factors and evaluation}
+
+Group the factors \(1-\alpha Y\) of the \(D_m\) by the residue of
+\(\alpha\), the reciprocal of the pole when \(\alpha\ne0\).
+For each \(c\in\kk^\times\), let \(\Pi_c\) denote projection onto
+the proper fractions in the group \(\bar\alpha=c\). By
+Lemma~\ref{lem:decay} this projection is integral and commutes with
+\(\Dop_Y\). The group denominator has unit leading coefficient and
+the complementary denominators act invertibly modulo it. The same
+argument works over a power series ring in additional small
+parameters, with reduction modulo its maximal ideal. In particular
+we may vary \(M,B\) within their residue classes.
+
+Apply Lemma~\ref{lem:split} to any of the norms \(\exp J_m\)
+or to their product with the multiplicities in
+\eqref{eq:projection-sum},
+\[
+ \exp L=(\exp J_0)(\exp J_1)^6(\exp J_2)^{12}(\exp J_3)^8 .
+\]
+The chosen norm \(Z\) factors as \(Z=Z_A Z_C\) with integral factors
+equal to one in parameter degree zero, such that \(Z_A-1\) is
+proper in the chosen group and \(Z_C-1\) is in the complement.
+In particular \(\Pi_c\log Z=\log Z_A\).  When there is a single
+distinct factor \(u=1-\alpha Y\) in the group, write
+\(Z_A=1+\sum_{k\ge1}a_k u^{-k}\).
+The coefficients of \(u^{-1},u^{-2}\) in the projected logarithm
+are \(a_1,a_2-a_1^2/2\), both integral at three.  The same
+integrality holds for any unit multiple of \(u\) as coordinate,
+and for varying \(\alpha\) in the power series ring.
+
+We may now evaluate at the given small parameters. The logarithm
+of each integral norm or factor loses at most
+\(\lfloor\log_3 d\rfloor\) in valuation at parameter degree \(d>0\).
+This applies to each \(J_m\) by Lemma~\ref{lem:projection-poles}.
+Thus only finitely many parameter degrees contribute at any fixed
+precision, uniformly in the \(Y\)-degree.
+At a match,
+\[
+ L(Y)=-w\sum_{n\ge1} f_{2n} y^nY^n,\qquad
+ v([Y^n]L(Y))\ge v(w)+nv(y)-v(2n).
+\]
+Since \(v(y)>0\), Lemma~\ref{lem:decay} gives
+\begin{equation}\label{eq:projection-vanish}
+ \Pi_c L(Y)=0\qquad(c\in\kk^\times)
+\end{equation}
+after evaluation.
+
+For \(Z=\exp L\), Lemma~\ref{lem:split} applied at infinity now
+gives \(Z_A=1\) after evaluation. In the case \(M=1\) and \(B\in\mm\)
+all factors of the \(D_m\) belong to the single group \(c=1\).
+Equivalently, we may first expand in \(B\) about zero, leaving
+only the factor \(1-Y\). Both \(L\) and \(Z\) then agree after
+evaluation with Laurent polynomials at every precision. Since
+all reciprocal poles are units, the expansions at zero and
+infinity give the same evaluated coefficients. This holds also
+for the Euler derivatives, and division by a fixed scalar loses
+at most a fixed amount of precision. We use this change of
+expansion point in Section~\ref{sec:straight}.
+
+\subsection{The divided derivative}
+
+The multiplicities in \eqref{eq:projection-sum} include factors
+of three. To retain the information lost by reducing them modulo
+three, we divide the full derivative before evaluation. By
+Proposition~\ref{prop:walks-rooted} and Lemma~\ref{lem:repeated-degree},
+\begin{equation}\label{eq:projection-rooted}
+ -\frac16\Dop_Y L(Y)
+ =\frac12\sum_{n\ge1}\frac{T_{2n}}{\rho^n}Y^n
+\end{equation}
+has integral coefficients in the parameters.  At each parameter
+monomial, clearing the denominators from
+Lemma~\ref{lem:projection-poles} therefore gives an integral
+numerator.  In particular any nonzero group projection of
+\eqref{eq:projection-rooted} is integral.
+
+First take \(M=1\) and expand in \(B\) about zero. Put
+\(J=J_1+2J_2+\tfrac43 J_3\).  As \(J_0\) has no nonzero group,
+\(\Dop_Y\Pi_1 J=\Pi_1\Dop_Y L/6\) is integral.  If \(A_k\)
+denotes the coefficient of \((1-Y)^{-k}\) in \(\Pi_1 J\), then
+\(kA_k\) is integral by Corollary~\ref{cor:principal}.
+In particular \(A_1,A_2\) are integral. At a match every \(A_k\)
+vanishes after evaluation by \eqref{eq:projection-vanish}.
+
+Suppose now that \(\bar B\ne0\).  The three possible reciprocal
+residues \(\bar M,\bar M+\bar B,\bar M-\bar B\) are distinct.
+Whenever nonzero, the first isolates \(J_1\), and the second
+isolates \(J_2\).  Their respective projections vanish at a match
+by \eqref{eq:projection-sum} and \eqref{eq:projection-vanish}
+in characteristic zero.  For later use, the part of \(J_1\)
+linear in \((p,E,q)\) at \(\ell=\rho=0\) is
+\begin{equation}\label{eq:projection-linear}
+ -\frac{Yp-2Y^2 E}{1-MY}.
+\end{equation}
+Indeed the inactive axes set \(V_2=V_3=1\).  The coefficient of
+\(V_1^{-1}\) in the linear variation of \(R\) is \(Yp\) from
+\(H'_1\) and \(-EY^2\) from each of the two crossed pairs meeting
+axis one.  Division by \(R_*|_{V_1=0}=1-MY\) and the minus sign
+from \(\Xi\) give the formula.
+
+Still assuming \(\bar B\ne0\), suppose \(c=\bar M-\bar B\ne0\)
+and put \(\Pi=\Pi_c\). Since \(\bar M+2\bar B=c\) in characteristic
+three, this group contains contributions from both \(J_2\) and
+\(J_3\). Projecting \eqref{eq:projection-rooted} at a match gives
+\begin{equation}\label{eq:projection-divided}
+ -2\Dop_Y\Pi J_2-\frac43\Dop_Y\Pi J_3=0 .
+\end{equation}
+Both summands are integral coefficientwise before evaluation.
+For the first this follows from the norm \(\exp J_2\). Subtracting
+it from the integral projection of \eqref{eq:projection-rooted}
+proves integrality of the second. We can therefore reduce the two
+summands separately in the common group without taking a fractional
+power of a norm.

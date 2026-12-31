@@ -1,0 +1,587 @@
+\section{The straight direction and a second boundary}\label{sec:straight}
+
+The remaining direction in the repeated-root case has \(M=1\)
+and \(B\in\mm\) by Section~\ref{sec:mixed}. In the notation of
+Section~\ref{sec:projection} a match gives
+\[
+ Y=\rho X,\qquad y=s^2/\rho,\qquad
+ L=J_0+6J_1+12J_2+8J_3=-wF_3(\sqrt{yY}).
+\]
+Here \(v(y)>0\). On an inactive axis the straight factor is
+\(1+\rho Y-Yw_j\), and the even moments of \(Yw_j\) are powers
+of \(\rho Y\) times central binomial coefficients. This suggests
+examining the pole at \(\rho Y=1\). To do so we first prove that
+\(\rho\) has strictly smaller valuation than \(p,E,\ell+2q\)
+and the target scale \(y\).
+The target coefficients will then still decay in the variable
+\(x=\rho Y\). Four coefficients of the principal part at \(x=1\)
+will yield the contradiction.
+
+\subsection{Two estimates at the first pole}
+
+Set \(U_j=F'_j-H'_j\), \(\ell'=\ell+2q\) and
+\[
+ h'=\min\{v(\rho),v(p),v(E),v(\ell')\}.
+\]
+All six parameters \(\rho,p,E,\ell',B,q\) lie in \(\mm\), and
+\(\rho\ne0\). Expanding in all six puts the unit poles in a
+single group at \(Y=1\). Write \(A_k\) for the coefficient
+of \((1-Y)^{-k}\) in the proper part of
+\[
+ J=(L-J_0)/6=J_1+2J_2+\tfrac43 J_3 .
+\]
+By Section~\ref{sec:projection}, \(A_1,A_2\) have integral
+coefficients and vanish after evaluation. The double pole will
+bound \(q\), after which the simple pole relates \(p\) and \(E\).
+
+\begin{lemma}\label{lem:straight-first}
+We have
+\[
+ v(q)\ge\min\{v(p),v(E),v(\ell'),v(B)\},
+ \qquad v(2p-E)>h'.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:projection-poles} every term in \(A_k\)
+contains \(p,E\) or \(q\). We first count degree in
+\(p,E,\ell',B,q\), retaining the full dependence on \(\rho\).
+In degree zero the tensor determinant is \(\prod L_j\), with
+\[
+ L_j=(1-\rho)(1-Y)+YV_j .
+\]
+The linear variation of its logarithm is the sum of the variations
+of \(H'_j\) divided by \(L_j\), together with the crossed terms
+in \eqref{eq:projection-R} divided by \(\prod L_j\). Each summand
+has a negative power on at most one axis, at worst \(V_j^{-1}\).
+Thus only \(J_1\) contributes in degree one. On the active axis
+we evaluate \(1/L_j\) at \(V_j=0\), obtaining
+\(1/((1-\rho)(1-Y))\). On the inactive axes we expand
+\(L_i=1+\rho Y-Yw_i\) about one. The averages there are
+Laurent polynomials in \(Y\) at each order in \(\rho\).
+Consequently the linear term has at most a simple pole to every
+order in \(\rho\). At \(\rho=0\) it is, by \eqref{eq:projection-linear},
+\[
+ -\frac{Yp-2Y^2 E}{1-Y}.
+\]
+
+Next isolate the terms involving only \(B,q\) by setting
+\(p=E=\ell'=\rho=0\). The inactive average now evaluates
+\(H'_i,F'_i\) at \(V_i=1\), where both equal one. With just one
+active axis the determinant therefore equals \(L_1\), so \(J_1=0\)
+for arbitrary \(B,q\). Since \(J_m\) has order at least \(m\)
+in \((p,E,q)\), no monomial \(q B^b\), \(b\ge0\), occurs in
+either \(A_1\) or \(A_2\). Set also \(B=0\). With two active
+axes the determinant is \(L_1L_2-U_1U_2\), where
+\(U_j=qY(V_j^{-1}-2+V_j)\).
+The two negative moments both give \(-1\) on \(V_j^{-1}\).
+Thus the quadratic term of \(2J_2\) is
+\(-2q^2Y^2/(1-Y)^2\), giving \(-2q^2\) in \(A_2\).
+
+If \(v(q)\) were smaller than all four valuations in the first
+inequality, \(-2q^2\) would be the unique term of least valuation
+in \(A_2\), contrary to \(A_2=0\).
+
+To compare with \(h'\), observe that every term of \(A_2\)
+containing \(p\) or \(E\) has valuation \(>h'\) by the absence
+of a linear term. The same holds for terms containing \(q\)
+together with \(\rho\) or \(\ell'\). Among the remaining
+\(q^a B^b\), only \(-2q^2\) can have valuation at most \(2v(q)\)
+when \(q\ne0\). Thus \(A_2=0\) also forces \(2v(q)>h'\).
+In \(A_1\) only \(-p+2E\) remains modulo terms of valuation
+\(>h'\). Hence \(v(p-2E)>h'\), which gives the second inequality
+since \(2p-E=2(p-2E)+3E\).
+\end{proof}
+
+\subsection{Degree at infinity and specialization}
+
+We first allow any of \(\rho,p,E,\ell'\) to attain the minimum
+\(h'\). Choose \(\chi\) with \(v(\chi)=h'\) and put \(x=\chi Y\).
+For a monomial \(\mu\) in the six parameters write
+\[
+ d'(\mu)=\deg_{\rho,p,E,\ell'}\mu,\qquad
+ b'(\mu)=\deg_{B,q}\mu .
+\]
+Substitution of \(Y=x/\chi\) costs \(nh'\) in valuation at
+degree \(n\). To control this loss we expand the rational
+coefficients of \(L\), \(Z=\exp L\) and \(\Dop_Y L/3\) at
+\(Y=\infty\), where the positive powers of \(Y\) are bounded.
+Section~\ref{sec:projection} justifies this change of expansion
+point at a match. At each precision the sums become Laurent
+polynomials once the proper parts vanish. For \(Z\) the proper
+factor has constant term one and zero formal logarithm at infinity,
+so it is one. Since the nonzero poles at the expansion base are
+units, the two expansions give the same coefficient of every
+\(Y^n\) after evaluation.
+
+\begin{lemma}\label{lem:straight-degree}
+For each of the three series the coefficient of \(\mu\) at infinity
+has \(Y\)-degree at most \(d'(\mu)\). For \(Z\) and \(\Dop_Y L/3\)
+its Laurent coefficients there are integral. In particular, after
+rescaling, a contribution of \(\mu\) to degree \(n\) in either
+of these two series has valuation at least
+\begin{equation}\label{eq:straight-gain}
+ (d'(\mu)-n)h' + b'(\mu)\epsilon ,
+\end{equation}
+where \(\epsilon>0\) is any common lower bound for \(v(B),v(q)\).
+Only \(d'(\mu)=n\), \(b'(\mu)=0\) can survive reduction.
+\end{lemma}
+
+\begin{proof}
+We track each positive power of \(Y\) back to one of the four
+parameters counted by \(d'\). On an inactive axis put
+\(W_j=Yw_j\). Its odd moments vanish
+and
+\[
+ \Omega W_j^{2i}=\binom{2i}{i}(\rho Y)^i .
+\]
+With \(a_0=\rho/Y\), \(V_j=1+a_0-W_j/Y\), put
+\(K_j^*=Y(S_j-4)=(W_j^2/Y-4\rho)/V_j\).
+Equation~\eqref{eq:projection-R} gives
+\begin{align*}
+ H'_j&=1+\rho Y-W_j+2pY+8\rho EY+(p+2\rho E)K_j^*,\\
+ U_j&=BW_j+\ell'Y-4\rho EY+(q-\rho E)K_j^* .
+\end{align*}
+On an active axis write \(u_j=1-V_j\), so \(w_j=u_j+a_0\).
+Divide the determinant by \(-Yu_j\) for each such axis.
+This normalization preserves the required negative powers of
+the logarithm. Indeed we can first divide by the straight factor
+\(L_j\), whose logarithm has no negative \(V_j\)-powers, and
+\(L_j/(-Yu_j)\) is a unit at infinity with the same property.
+We have
+\[
+ \frac{L_j}{-Yu_j}=1-\frac{1-\rho+\rho Y}{Yu_j}.
+\]
+The normalized \(H'_j,U_j\) involve no positive powers of \(Y\)
+on this axis, since \(S_j=(w_j-2)^2/V_j\).
+For a crossed pair \(j,k\), remove the common multiplier
+\(-E(1-a_0)^2/(V_jV_k)\) and the complementary normalized
+\(F'\). The remaining factors for zero, one and two active
+indices, taking \(j\) active in the middle case, are
+\[
+ (W_j-W_k)^2,\qquad
+ -Y(w_j-w_k)^2/u_j,\qquad
+ (V_j-V_k)^2/(u_ju_k).
+\]
+In the middle term the positive power of \(Y\) comes with \(E\).
+
+These formulas allow us to expand the normalized determinant in
+\[
+ Y^{-1},\quad W_j\ \text{(inactive)},\quad B,\ q,\quad
+ \rho Y,\ pY,\ EY,\ \ell'Y,
+\]
+writing, for example, \(p=(pY)Y^{-1}\). Give \(\rho Y\) degree
+two and all other variables degree one. The determinant has
+constant term one in this grading, and taking moments of the
+\(W_j\) preserves degree.
+
+On an active axis, \(1/u_j\) is a Taylor series in \(V_j\).
+At fixed total degree the negative powers of \(V_j\) are bounded,
+so a finite Taylor truncation suffices to recover all negative
+coefficients. This gives the same expansion as taking the
+original rational coefficients at infinity. In particular,
+\[
+ \frac1{L_j}=-\frac{Y^{-1}}{u_j}
+ \sum_{b\ge0}\left(\frac{(1-\rho)Y^{-1}+\rho}{u_j}\right)^b.
+\]
+Uniqueness of the inverse of \(L_j/(-Yu_j)\) shows that the
+Taylor expansion in \(V_j\) here agrees with expansion first at
+\(V_j=0\) and then at infinity. Active moments add only powers
+of \(a_0=\rho/Y\). Inactive moments replace \(W_j^{2i}\) by an
+integer multiple of \((\rho Y)^i\). Every positive power of \(Y\)
+is now accounted for, proving the bound for \(L\). The bound
+persists under Euler differentiation and exponentiation, since
+the parameter constant term of \(L\) is zero and \(d'\) is additive.
+
+For \(Z\) and \(\Dop_Y L/3\) the rational coefficients have
+integral numerators over powers of \(Y,1-Y\) by
+Section~\ref{sec:projection}. Both denominators have unit leading
+coefficients. Their expansions at infinity are therefore integral,
+including the division by three in the derivative. Substituting
+\(Y=x/\chi\) at degree \(n\) costs \(nh'\), giving
+\eqref{eq:straight-gain}. For fixed \(n\) the bound tends to
+infinity with the total parameter degree. This proves convergence
+and the asserted reduction.
+\end{proof}
+
+\subsection{The limiting determinant and the target}
+
+We now determine which parameters can attain \(h'\).
+For this calculation let \(R,D,e,C\) denote the residues of
+\(\rho/\chi,2p/\chi,E/\chi,\ell'/\chi\), respectively.
+Here \(R\) is a scalar, distinct from the tensor determinant.
+By Lemma~\ref{lem:straight-first}, \(e=D\).
+To retain the terms with \(d'=n\), \(b'=0\), use independent
+lifts of the four residues to characteristic zero. Make the
+replacements
+\[
+ \rho Y=Rx,\qquad 2pY=Dx,\qquad EY=ex,\qquad \ell'Y=Cx
+\]
+and then set \(1/Y=B=q=0\). By the degree bound, selecting the
+highest allowed power of \(Y\) in this way respects products and
+takes \(\Dop_Y\) to \(\Dop_x\). We divide by three in characteristic
+zero. Lemma~\ref{lem:straight-degree} ensures that the resulting
+coefficients are integral polynomials in the lifts, so we may
+choose \(e=D\) when computing the reduction.
+
+On inactive axes define
+\[
+ W_j=\sqrt{Rx}(z_j+z_j^{-1}),\qquad
+ L_j=1+(R+D)x-W_j .
+\]
+The limiting \(H'_j,F'_j\) are \(L_j,L_j+Cx\), respectively.
+Both normalized active factors equal one. A crossed pair contributes
+only with exactly one active index \(j\), in which case its
+coefficient is \(ex(V_j^{-1}-1)\) times the complementary \(F'\).
+Put
+\[
+ P_m=\prod_{j=1}^m(L_j+Cx)
+       -Cx\sum_{j=1}^m\prod_{k\ne j}(L_k+Cx),
+ \qquad N_m(D,C)=\Norm(P_m),
+\]
+with the norm taken over the \(m\) inactive phases. In particular
+\(P_1=L_1\) and \(P_2=L_1L_2-C^2x^2\).
+Writing \(t_j=1/V_j\) on active axes, the four limiting
+determinants in order of increasing number of active axes are
+\[
+\begin{array}{cl}
+ 0 & P_3,\\
+ 1 & L_2L_3-C^2x^2+ex(t_1-1)(L_2+L_3+2Cx),\\
+ 2 & L_3+ex(t_1+t_2-2),\\
+ 3 & 1 .
+\end{array}
+\]
+The logarithms have polynomial coefficients in the \(t_j\).
+At \(a_0=0\), \(\Xi\) takes a polynomial \(f(t_j)\) to
+\(f(0)-f(1)\). For example, the determinant with one active
+axis takes the values
+\((L_2-ex)(L_3-ex)-(C+e)^2x^2\) and \(L_2L_3-C^2x^2\).
+The difference of logarithms thus produces a quotient of norms.
+Applying all the active operations with the multiplicities in
+\eqref{eq:projection-sum} and putting \(e=D\) gives a lift of
+the reduced norm
+\begin{equation}\label{eq:straight-N}
+ N=N_3(D,C)
+ \left(\frac{N_2(0,C+D)}{N_2(D,C)}\right)^6
+ \left(\frac{N_1(-D,C)N_1(D,C)}{N_1(0,C)^2}\right)^{12}.
+\end{equation}
+This computation on lifts gives both the reduction of \(Z\)
+and, via \(\Dop_x\log N/3\), that of the divided derivative.
+
+For every \(n\ge2\) a match prescribes the coefficient
+\[
+ [x^n]\Dop_x L/3=-2w z_{2n}(y/\chi)^n .
+\]
+For \(n=2\cdot3^j\), Lemma~\ref{lem:euler} makes \(z_{2n}\)
+a unit. Integrality therefore requires
+\[
+ v(w)+2\cdot3^j\bigl(v(y)-h'\bigr)\ge0
+ \qquad\text{for every }j\ge0.
+\]
+Letting \(j\) increase gives \(h'\le v(y)\). In case of equality
+take \(\chi=y\). Then the
+coefficient at \(n=2\) is \(-2w\), so \(w\in\Z_3\). Define
+\(s_0=-\bar w\) in this case, and \(s_0=0\) when \(h'<v(y)\).
+
+In the strict case let \(\delta=v(y/\chi)>0\). For integral \(w\)
+all divided derivative targets vanish in residue and the target
+norm \(\Lambda(\sqrt{yx/\chi})^{-w}\) reduces to one by binomial
+expansion. If \(v(w)=-r<0\), then \(r\) is a positive integer by
+rationality. Degree two implies \(2\delta\ge r\), so the targets
+in degrees \(n\ge3\) vanish in residue. The norm again reduces to
+one. Indeed \(\Lambda(\sqrt{x})=1+3x^2+22x^3+\cdots\) is integral.
+Every coefficient in the \(j\)th binomial term for \(j>0\) has
+valuation at least
+\[
+ j\bigl(\min\{1+2\delta,3\delta\}-r\bigr)-v_3(j!)
+ \ \ge\ j/2-v_3(j!)>0 .
+\]
+
+We can now compare the divided derivatives in residue. The
+degree-two target is needed only when \(h'=v(y)\).
+\[
+\begin{array}{ccl}
+ \toprule
+ n &[x^n]\Dop_x\log N/3 & \text{target}\\
+ \midrule
+ 2 & DC+C^2 & 2s_0\ \text{if }h'=v(y)\\
+ 3 & C^3 & s_0\\
+ 4 & -RDC^2+RC^3-D^3C+DC^3 & s_0\\
+ 5\ (C=0) & RD^4 & 0\\
+ 6 & -C^3(R^3+D^3+C^3) & s_0\\
+ \bottomrule
+\end{array}
+\]
+To obtain the middle column, take the logarithm of
+\eqref{eq:straight-N}. Through degree twelve in \(\sqrt x\),
+each \(\log N_m\) is the phase average of
+\(-\sum_{j=1}^{12}(1-P_m)^j/j\). On each axis this average
+replaces \(W_i^{2a}\) by \(\binom{2a}{a}(Rx)^a\) and odd powers
+by zero. Multiply the combined coefficient at \(x^n\) by
+\(n/3\) before reducing. The last column uses
+\(n f_{2n}/3=2z_{2n}\) from Section~\ref{sec:arithmetic}.
+
+If \(C\ne0\), degree three forces \(h'=v(y)\) and \(C^3=s_0\ne0\).
+Since \(s_0\in\F_3\), we have \(C=s_0=\pm1\). Degrees two and six
+give \(D+C=-1\) and \(R=0\). Now \(D\in\F_3\), so the middle entry
+in degree four vanishes, contradicting \(s_0\ne0\). Hence
+\(C=s_0=0\) and degree five gives \(RD=0\).
+
+The condition \(s_0=0\) still allows \(h'=v(y)\) with \(3\mid w\)
+in \(\Z_3\). The norm detects this possibility even when the
+divided derivative vanishes in residue. By \eqref{eq:arithmetic-lambda},
+\[
+ \Lambda(\sqrt{x})\equiv 1+x^3+x^6+O(x^7)\pmod 3 .
+\]
+At equality write \(w=3^a u\), \(a\ge0,\ u\in\Z_3^\times\).
+By Frobenius the first nonconstant term of the reduced target
+norm is \(-\bar u x^{3^{a+1}}\). In particular this norm cannot
+be one. If \(D\ne0\) then \(R=0\), and \eqref{eq:straight-N}
+reduces to
+\[
+ (1+Dx)^9(1-Dx)^{18}=1-T-T^2+T^3,\qquad T=(Dx)^9 .
+\]
+Thus equality holds and \(a=1\). The ratio of the degree-eighteen
+coefficient to the square of the degree-nine coefficient is \(2\).
+For the target, writing \(k=-w/3\), the ratio in residue is
+\(\bar k(\bar k+1)/(2\bar k^2)\), either one or zero. This excludes
+\(D\ne0\).
+
+Now \(D=e=C=0\), and each \(L_j\) factors as
+\((1-\sqrt{Rx}z_j)(1-\sqrt{Rx}/z_j)\). Its norm is one.
+Thus \(N=1\) in residue and equality is impossible. At least one
+of the four residues is nonzero by the choice of \(\chi\), so
+\(R\ne0\). We have proved
+\begin{equation}\label{eq:straight-strict}
+ v(\rho)<\min\{v(p),v(E),v(\ell'),v(y)\}.
+\end{equation}
+
+\subsection{The straight pole on the new scale}
+
+By \eqref{eq:straight-strict} we can take \(\chi=\rho\) and
+retain \(v(y/\rho)>0\). Put \(x=\rho Y\), \(\tau=1-x\).
+From here on \(D,e,V\) denote the parameters
+\[
+ D=2p/\rho+8E,\qquad e=E/\rho,\qquad
+ V=\ell'/\rho+2B-4E .
+\]
+The scalar \(V\) has no subscript. By \eqref{eq:straight-strict}
+these parameters lie in \(\mm\). Put
+\[
+ m=\min\{v(D)/2,v(e)/2,v(V)/2,v(B)\}.
+\]
+Since
+\[
+ p=\rho(D-8E)/2,\qquad E=\rho e,\qquad
+ \ell'=\rho(V-2B+4E),
+\]
+Lemma~\ref{lem:straight-first} gives \(v(q)\ge m\). If \(m\)
+were infinite then \(p=E=q=0\), contrary to
+\eqref{eq:repeated-nonzero}.
+
+For \(k\ge1\) let \(S_k=[\tau^{-k}](L/3)\), extracting the
+coefficient separately on each monomial in \(D,e,V,B,q,\rho\).
+We will apply Corollary~\ref{cor:principal} to show that \(kS_k\)
+is integral coefficientwise and \(S_k\) vanishes at a match.
+This requires identifying the poles after the change of scale
+and checking integrality of the full divided derivative.
+
+On inactive axes use
+\[
+\begin{aligned}
+ W_j&=\sqrt x(z_j+z_j^{-1}), & L_j&=1+x-W_j,\\
+ V_j&=1+\rho^2/x-\rho W_j/x, &
+ K_j&=(W_j^2-4x)/(xV_j).
+\end{aligned}
+\]
+The exact equations become
+\begin{equation}\label{eq:straight-factors}
+\begin{aligned}
+ H'_j&=L_j+Dx+\rho(p+2\rho E)K_j,\\
+ U_j&=B(\tau-L_j)+Vx+\rho(q-\rho E)K_j,\\
+ xV_jK_j&=\tau^2-2(1+x)L_j+L_j^2 .
+\end{aligned}
+\end{equation}
+Divide by the straight factor \(L_j\) on every axis. On inactive
+axes \(\CT\log L_j=0\) by factorization. On active axes this
+division is the normalization used in the proof of
+Lemma~\ref{lem:straight-degree}, followed by division by
+\(L_j/(-Yu_j)\). The latter has constant term one in \(\rho\)
+and inverse with no negative \(V_j\)-powers.
+
+To compare the expansions at \(Y=\infty\) and \(x=0\), give
+\(\sqrt x,D,e,V,B,q\) degree one
+and \(\rho\) degree three. Under \(Y=x/\rho\) every series
+variable in the proof of Lemma~\ref{lem:straight-degree} has
+positive degree. Indeed \(Y^{-1}=\rho/x\) and the inactive
+\(W_j\) have degree one, \(\rho Y=x\) has degree two, and
+\(pY,EY,\ell'Y\) have degree at least three. Thus substitution
+commutes with the moment operations degree by degree. In this
+grading the inactive \(L_j^{-1}\) expands at \(x=0\), so its
+moments there give the rescaled expansion from \(Y=\infty\).
+
+At each parameter monomial the active moments leave a Laurent
+polynomial in \(x\) and the inactive \(L_j\). Indeed, on an
+inactive axis each coefficient of \(1/V_j\) in \(\rho\) is a
+polynomial in \(L_j\) over Laurent polynomials in \(x\).
+On the active axes the normalized inverses use \(1/Y=\rho/x\)
+and the moments use \(a_0=\rho^2/x\). After division by the
+straight factors the determinant has parameter constant term
+one, so taking its logarithm preserves this form. Nonnegative
+powers of inactive \(L_j\) have polynomial moments. For the
+negative powers Lemma~\ref{lem:moment} gives
+\[
+ \CT L_j^{-n}=
+ \frac{\sum_{i=0}^{n-1}\binom{n-1}{i}^{\!2}x^i}
+      {\tau^{2n-1}}\qquad(n\ge1).
+\]
+Thus the only possible nonzero pole is at \(x=1\), and it
+comes from negative powers of inactive straight factors.
+
+The divided derivative \(\Dop_x L/3\) is coefficientwise integral
+in the new parameters. Indeed, in the substitution above every
+old monomial \(\mu\) supplies at least \(d'(\mu)\) powers of
+\(\rho\) before \(Y=x/\rho\). At fixed \(x^n\rho^a\) this
+requires \(n\le d'(\mu)\le n+a\) by
+Lemma~\ref{lem:straight-degree}. Fixing the remaining parameter
+degrees also bounds \(b'(\mu)\) since the original \(B,q\)
+are unchanged. Hence this coefficient is a finite sum of integral
+terms. Clearing powers of \(x,1-x\) preserves integrality.
+Since \(v(y/\rho)>0\), the target coefficients decay.
+Corollary~\ref{cor:principal} now applies. In detail, the
+coefficient of \(\tau^{-k}\) in the divided derivative is
+\((k-1)S_{k-1}-kS_k\), with zero first summand at \(k=1\).
+It is integral at every parameter monomial and vanishes after
+evaluation by Lemma~\ref{lem:decay}. Induction in characteristic
+zero yields \(kS_k\) integral and \(S_k=0\) at the match for
+every \(k\ge1\). We use \(k=1,7,2,10\), all prime to three, so
+\(S_k\) itself is integral in each case.
+
+\subsection{Weights and the four principal coefficients}
+
+We separate the contributions according to the number of inactive
+axes that supply a pole. Give \(D,e,V\) weight two, \(B,q\)
+weight one, and \(\rho\) weight zero. Expand each term of the
+logarithm in powers of the inactive \(L_j\). Mark the axes whose
+final exponents are negative, say \(-n_j\), and let \(r\) be
+their number. An active axis in the sense of
+Section~\ref{sec:projection} thus never receives a mark.
+In addition to the parameter weights, give \(\tau\) weight one
+and \(L_j\) weight two on marked axes, zero on unmarked axes.
+Laurent powers of \(x=1-\tau\) expand with nonnegative weight.
+
+For any fixed choice of marks every product in the logarithm
+of the normalized determinant has nonnegative total weight.
+Indeed, the part of \eqref{eq:projection-R} preceding the crossed
+terms can be written
+\begin{equation}\label{eq:straight-cubic}
+ \prod_j H'_j-\sum_{\rm cyc}H'_i U_j U_k-2\prod_j U_j .
+\end{equation}
+On a marked axis \eqref{eq:straight-factors} gives \(K_j\) weight
+at least two, and \(H'_j,U_j\) weight at least two before
+division by \(L_j\). On an unmarked axis the denominator costs
+zero and \(U_j\) costs at least one. The same lower bounds
+of zero and one hold for normalized \(H'_j,U_j\) on active
+axes by \eqref{eq:projection-R}. A crossed pair of inactive
+axes has the factor
+\[
+ -\frac{\rho e(1-a_0)^2(L_j-L_k)^2}{V_jV_k L_jL_k}.
+\]
+With both axes marked, the square has weight four. With just
+one marked, the factor \(e\) covers the denominator cost.
+A crossed pair involving an active axis likewise has a factor
+\(e\) and at most one marked denominator. This verifies the
+bound for each factor even with the marking determined only
+after multiplication.
+
+Consequently a term of parameter weight \(\omega\) containing
+\(\tau^a\) and these marked powers satisfies
+\[
+ \omega+a\ge 2\sum_j n_j,\qquad
+ k\le 2\sum_j n_j-r-a
+\]
+if it contributes to \(S_k\), by the moment formula. In
+particular \(r\ge1\) and
+\begin{equation}\label{eq:straight-weight}
+ \omega\ge k+r .
+\end{equation}
+Equality requires total weight zero and the leading pole of
+every marked moment.
+
+Choose \(\theta\) of valuation \(m\) in a finite extension if needed.
+In initial forms we use the same letters for the residues after
+dividing each parameter of weight \(a>0\) by \(\theta^a\).
+At least one of \(D,e,V,B\) has nonzero such residue.
+For each of the four \(k\), a lower bound \(\omega_0\) on the
+weights in \(S_k\) allows us to divide by \(\theta^{\omega_0}\)
+and reduce. By integrality only terms of weight \(\omega_0\)
+free of \(\rho\) survive. To raise the bound from \(k+1\) to
+\(k+2\) for even \(k\), we must therefore exclude weight \(k+1\)
+at every order in \(\rho\).
+
+\paragraph{One marked axis.}
+At weight \(k+1\) we must have \(r=1\). The part of total weight
+zero of the normalized determinant is then \(1+A/L_j\),
+where \(A\) is linear in \(D,e\) and independent of
+\(\tau,L_j\). Indeed, any \(U_j\) in \eqref{eq:straight-cubic}
+requires an unmarked \(U\), and the extra \(K_j\) term of \(H'_j\)
+costs at least four before division. The crossed shifts are
+obtained by putting \(\tau=L_j=0\) in their numerators and unit
+denominators. For an inactive partner the square in the crossed
+term then cancels its unmarked denominator. Thus the only
+source of a pole at weight \(k+1\) is the leading moment of
+\(L_j^{-n_j}\) in the logarithm of \(1+A/L_j\). Its order
+\(2n_j-1\) is odd. This excludes weight \(k+1\) for even \(k\)
+at every order in \(\rho\).
+
+For \(k=2n-1\), \(n=1,4\), set \(\rho=0\) in the initial form.
+An inactive partner contributes zero to \(A\), while each active
+partner \(i\) gives \(e(1/V_i-1)\) in addition to the shift
+\(D\). The \(n\)th logarithm power and the leading pole of the
+moment give the equation
+\[
+\begin{aligned}
+ 0&=\frac{(-1)^{n+1}}{n}\binom{2n-2}{n-1}
+ \Bigl[D^n+4\bigl((D-e)^n-D^n\bigr)\\
+ &\hspace{42mm}{}+4\bigl((D-2e)^n-2(D-e)^n+D^n\bigr)\Bigr].
+\end{aligned}
+\]
+Here the multiplicities for zero, one and two active partners
+are \(3,6\cdot2,12\) before division by three, and each active
+operation takes the difference of evaluations at zero and one
+in \(1/V_i\). For \(n=1\) this gives \(D=4e=e\) in residue.
+At \(n=4\) substitution gives \(-25e^4=0\), hence \(D=e=0\).
+
+\paragraph{Two marked axes.}
+For \(k=2,10\) the lower bound is now \(k+2\), so we may set
+\(D=e=\rho=0\) in these initial forms. The inactive factors
+are \(H'_j=L_j\), \(U_j=B(\tau-L_j)+Vx\). On an active axis
+the normalized \(U_i\) is \(-B-q(1/V_i-1)\), of weight at least
+one. If just one axis is marked, each factor supplying its
+denominator in the logarithm expansion must also contain an
+unmarked \(U\). It supplies at most one such denominator.
+At least two are needed for a pole of order \(k\ge2\), so the
+total weight is at least two and \(\omega\ge k+3\).
+Three marked axes are excluded by \eqref{eq:straight-weight}.
+
+With two marked axes the part of total weight zero is
+\[
+ 1-\frac{(V+B\tau)^2}{L_1L_2}.
+\]
+It is independent of the third axis, so only \(J_0\) contributes
+and the three choices of the pair cancel the outer three.
+Write \(c_j=\binom{2j-2}{j-1}\). For \(k=2n-2\), the \(j\)th
+logarithm power gives two moments of pole order \(2j-1\).
+The numerator must supply \(4j-2n\) powers of \(\tau\), giving
+\[
+ 0=-\sum_{j=\lceil n/2\rceil}^{n}
+     \frac{c_j^2}{j}\binom{2j}{4j-2n}
+     V^{2n-2j}B^{4j-2n}.
+\]
+Compute the coefficients before reduction. For \(n=2\) the
+right side is \(-V^2-2B^4\), hence \(V^2=B^4\) in residue.
+For \(n=6\) the unsigned coefficients in order are
+\(12,7000,44100,10584\). Only the term in \(V^4B^4\)
+survives. Thus \(V=B=0\) in residue as well, contradicting
+the definition of \(m\). This excludes the straight direction
+and completes the repeated-root argument.

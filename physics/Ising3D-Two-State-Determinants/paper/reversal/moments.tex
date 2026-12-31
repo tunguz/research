@@ -1,0 +1,642 @@
+\section{Three moments at the last pole}\label{sec:moments}
+
+We return to the last residue class of Section~\ref{sec:reduction}
+and reset the local notation. Here the characteristic polynomial
+of $A-C$ reduces to $T^2$. We allow its two roots to separate
+in characteristic zero.
+
+\begin{proposition}\label{prop:moments}
+There is no match with $v(s)>0$ and integral invariants satisfying
+\[
+ r\equiv 1,\qquad a\equiv h\equiv-1,\qquad
+ b\equiv d\equiv e\equiv g\equiv i\equiv0\pmod{\mm}.
+\]
+\end{proposition}
+
+Suppose there is such a match. Divide the blocks and $s$ by the unit
+$(a+c)/2$, so that now $(a+c)/2=1$. We use the coordinates
+\[
+\begin{aligned}
+ a&=1+x, & c&=1-x, & \det(A-C)&=x^2+J,\\
+ p&=d-x-J/2, & q&=g-b, & \gamma&=2i+2q-4e .
+\end{aligned}
+\]
+Indeed $a-c$ and $d+f-ac+h=\det(A-C)$ vanish in residue, so
+$\mathbf y=(x,J,q,p,e,\gamma,b)$ lies in $\mm^7$.
+The inverse substitution uses
+\[
+ d=x+p+J/2,\quad g=b+q,\quad
+ i=\gamma/2-q+2e,\quad h=(1+J-x^2)/2-p.
+\]
+The discriminant of $A-C$ is $-4J$. We keep $J$ free throughout.
+
+The proof uses the matching equations at arbitrarily large orders.
+For a fixed putative match, decay of the traces first gives an
+equation for every coefficient of the principal part at $X=1$.
+If one of $p,e,\gamma,b$ is nonzero, we rescale these four
+parameters so that at least one has nonzero residue. Three pole
+orders, chosen together using the valuations of this match, force
+the residues of $p,e$ to vanish. We then use every sufficiently
+large pole order prime to three to eliminate the other two
+residues. This contradiction gives $p=e=\gamma=b=0$ in
+characteristic zero. On that locus the traces through order
+sixteen suffice to finish the proof.
+
+\subsection{Expansion at the pole}
+
+On a single axis with phase $\zeta$ put
+\[
+\begin{aligned}
+ X&=t^2,\qquad \tau=1-X,\qquad Z=t(\zeta+\zeta^{-1}),\\
+ D&=1+X-Z,\qquad D_x=1+x^2 X-xZ,\\
+ W&=\frac{Z^2-4X}{D_x}
+   =\frac{\tau^2-2(2-\tau)D+D^2}{D_x}.
+\end{aligned}
+\]
+Write $H,F$ for the corresponding factors of
+\eqref{eq:walks-tensor} divided by $D_x$ on this axis.
+Substitution of the seven coordinates and collection of the
+coefficients of $1,Z,Z^2$ give
+\[
+\begin{aligned}
+ H&=D+(2p+8e)X(1+JX/D_x)+(p+2e)W\\
+  &\hspace{2em}+\frac{J}{2D_x}(\tau^2+D^2-2D),\\
+ U&=(\gamma X+b(\tau-D))(1+JX/D_x)+(q-e)W,\\
+ F&=H+U,\qquad
+ \Delta=1+(2J-2x^2)X+(x^2+J)^2X^2 .
+\end{aligned}
+\]
+Here $\Delta=\det(I-X(A-C)^2)$. Subscripts specify the axes
+$\zeta_1,\zeta_2,\zeta_3$. Expanding the tensor formula in $H,U$
+gives
+\begin{equation}\label{eq:moments-R}
+\begin{aligned}
+ R&=\frac{P}{\prod_j D_jD_{x,j}},\\
+ D_1D_2D_3 R
+ &=\prod_j H_j-\sum_{\mathrm{cyc}} H_j U_k U_l-2\prod_j U_j\\
+ &\quad-e\Delta\sum_{\mathrm{cyc}}
+    \frac{(D_j-D_k)^2}{D_{x,j}D_{x,k}}F_l .
+\end{aligned}
+\end{equation}
+Each removed factor splits as $(1-ut\zeta)(1-ut/\zeta)$ for
+$u=1$ or $x$. Its logarithm has zero constant term in the phase,
+so $L=\CT\log R$. The division isolates the source of the pole.
+At each parameter monomial only negative powers of the $D_j$
+can give a pole at $X=1$ after taking constant terms.
+
+Expand first in $\mathbf y$. Since
+$D_x=(1-x)^2+x(1-x)\tau+xD$, its reciprocal has polynomial
+coefficients in $\tau,D$ at each order in $x$. Thus $R$ is a
+power series in $\mathbf y$ over
+\[
+ \Z_{(3)}[\tau,D_1^{\pm1},D_2^{\pm1},D_3^{\pm1}],
+ \qquad R|_{\mathbf y=0}=1 .
+\]
+Here we may treat $\tau,D_1,D_2,D_3$ as indeterminates, since the
+three phase sums are algebraically independent over $\Q(t)$.
+The expansion of $-\log R$ in the parameters agrees after substitution
+with its expansion in $t$, as $R-1$ vanishes both at $t=0$ and at
+$\mathbf y=0$.
+
+For $n\ge0$ the constant term of $D^n$ is a polynomial in $X$ over
+$\Z$. For negative powers the geometric series in the phase sum gives
+\[
+ \CT (D-u)^{-1}
+   =\bigl(\tau^2-2(2-\tau)u+u^2\bigr)^{-1/2}.
+\]
+Indeed the even powers of $\zeta+\zeta^{-1}$ have central binomial
+constant terms and the odd powers have zero constant term.
+Substituting $u=\tau^2 y$ and multiplying by $\tau$ gives
+$(1-4y+2\tau y+\tau^2 y^2)^{-1/2}$. Its linear coefficient in
+$\tau$ is $-(y/2)\partial_y(1-4y)^{-1/2}$. Thus for $j\ge1$,
+\begin{equation}\label{eq:moments-axis}
+\begin{aligned}
+ \CT D^{-j}&=\tau^{1-2j}(c_j+s_j\tau+O(\tau^2)),\\
+ c_j&=\binom{2j-2}{j-1},\qquad s_j=-\frac{j-1}{2}c_j .
+\end{aligned}
+\end{equation}
+The factor in parentheses is a polynomial in $\tau$.
+Both $c_j/j$ and $s_j/j$ are $3$-integral since the former is
+a Catalan number.
+
+For each $k\ge1$ set $P_k=[\tau^{-k}](-L/3)$, extracting
+the coefficient separately on each parameter monomial. By
+\eqref{eq:moments-axis} each extraction is from a Laurent
+polynomial in $\tau$. The pole orders may grow with the
+parameter degree. Nevertheless, for the same fixed match and
+every $k\ge1$ we have
+\begin{equation}\label{eq:moments-P}
+ kP_k\in\Z_{(3)}[[\mathbf y]],\qquad P_k(\mathbf y)=0
+ \quad\text{at the match}.
+\end{equation}
+Indeed, by \eqref{eq:walks-derivative} and the inverse substitution,
+$\Dop_X(-L/3)=\sum_{n\ge1}T_{2n}X^n$ has integral coefficients
+in the parameters. Clearing powers of $\tau$ at each parameter
+monomial thus gives a polynomial over $\Z_{(3)}$. The coefficient
+of $\tau^{-k}$ in the derivative is $(k-1)P_{k-1}-kP_k$, with
+the first summand zero at $k=1$. Induction gives integrality
+of $kP_k$ and hence convergence of each $P_k$ at the match.
+
+The matching equations $T_{2n}=Qz_{2n}s^{2n}$ for $n\ge2$ give
+$v(T_{2n})\ge v(Q)+2nv(s)$ by Lemma~\ref{lem:euler}. Thus at
+each valuation precision the derivative agrees with a polynomial
+in $X$. Only finitely many parameter monomials survive at that
+precision, so Lemma~\ref{lem:decay} makes the entire principal
+part of the derivative vanish. Induction again, this time in
+characteristic zero after evaluation, gives \eqref{eq:moments-P}
+as in Corollary~\ref{cor:principal}.
+
+\subsection{Weights and the contribution of one axis}
+
+As in Section~\ref{sec:straight}, the number of axes supplying
+a pole controls the least possible parameter weight. Give
+$p,e,\gamma$ weight two, $b$ weight one and $q,J,x$ weight zero.
+In this section an axis is active in a Laurent monomial of
+$-\log R$ if the exponent of its $D_j$ is negative. A monomial
+of parameter weight $w_0$ with $l$ active axes can contribute
+to $P_k$ only if
+\begin{equation}\label{eq:moments-weight}
+ l\ge1,\qquad w_0\ge k+l .
+\end{equation}
+
+To prove this, choose any subset of axes and augment the weights
+by giving $\tau$ weight one and $D_j$ weight two on that subset,
+zero elsewhere. Every term of $R$ has nonnegative total weight.
+Indeed $D_x^{-1}$ has nonnegative weight, and on the chosen axes
+both $W$ and $\tau^2+D^2-2D$ have weight at least two. Thus
+$H_j/D_j,U_j/D_j,F_j/D_j$ all have nonnegative weight.
+In the last sum of \eqref{eq:moments-R} the quotient
+$(D_j-D_k)^2/(D_j D_k)$ has weight at least $-2$, which the factor
+$e$ compensates. The same nonnegativity follows for the logarithm.
+Now take the chosen subset to be the active axes of the monomial.
+If its $\tau$-degree is $u$ and its negative exponents are $-n_j$,
+then $w_0+u\ge 2\sum n_j$. By \eqref{eq:moments-axis} the pole order
+is at most $2\sum n_j-l-u$, proving \eqref{eq:moments-weight}.
+
+Suppose some member of $(p,e,\gamma,b)$ is nonzero. Put
+\[
+ m=\min\{v(p)/2,v(e)/2,v(\gamma)/2,v(b)\}>0 .
+\]
+Choose $\chi$ with $v(\chi)=m$ in a finite extension and write
+\[
+ (\bar p,\bar e,\bar\gamma,\bar b)
+   =\overline{(p/\chi^2,e/\chi^2,\gamma/\chi^2,b/\chi)} .
+\]
+At least one of these residues is nonzero. Our aim is to extract
+the contribution of two active axes, which first occurs at weight
+$k+2$. For $3\nmid k$, \eqref{eq:moments-P} gives integrality
+of the full coefficient $P_k$. Thus terms of higher weight have
+valuation strictly above $(k+2)m$. At weight $k+2$ we can set
+$q=J=x=0$ in the combined coefficient before dividing by
+$\chi^{k+2}$ and reducing. At weight $k+1$ the same substitution
+could lose information, since $v(q),v(J),v(x)$ may be smaller
+than $m$.
+
+By \eqref{eq:moments-weight} only one axis is active at weight
+$k+1$. To control its contribution for arbitrary $k$, we factor
+in $D_1$. The root near $D_1=0$ determines all the negative
+powers of $D_1$ in the logarithm. Put
+\[
+\begin{gathered}
+ S=\Z_{(3)}[\tau,D_2^{\pm1},D_3^{\pm1}],\\
+ D_1R=D_1+\delta(D_1),\qquad
+ \delta\in(\mathbf y)S[D_1][[\mathbf y]] .
+\end{gathered}
+\]
+Indeed \eqref{eq:moments-R} has at most a simple pole in $D_1$
+at each parameter monomial, and $R$ equals one at zero parameters.
+Starting at zero, iteration of $\eta\mapsto-\delta(\eta)$ stabilizes
+one further parameter degree at every step, giving a unique root
+$\eta\in(\mathbf y)S[[\mathbf y]]$. Taking the divided difference
+of $\delta$ at $D_1$ and $\eta$ gives
+$D_1R=(D_1-\eta)E$, where $E\in S[D_1][[\mathbf y]]$ equals one
+modulo $(\mathbf y)$. Thus the entire negative part in $D_1$ of
+$-\log R$ is
+\[
+ \sum_{j\ge1}\frac{\eta^j}{jD_1^j}.
+\]
+To retain just one active axis, let $\pi_+$ discard negative
+exponents of either $D_2$ or $D_3$ before taking constant terms.
+For $u\ge0$ define $\mathcal I_u$ on monomials in $D_2,D_3$ by
+\[
+ \mathcal I_u(D_2^iD_3^j)
+  =[\tau^u]\CT_{\zeta_2,\zeta_3}\pi_+(D_2^iD_3^j).
+\]
+Extend this map linearly over the parameters and any explicit
+powers of $\tau$, so it extracts only the powers arising from
+the inactive axes. These maps are integral and preserve the ideal
+$(q,J)^r$ for every $r$. The three choices of one axis cancel the
+factor $1/3$ in $P_k$. Their combined contribution is therefore
+\begin{equation}\label{eq:moments-single}
+ [\tau^{-k}]\sum_{j\ge1}\frac{\CT D^{-j}}{j}
+                 \sum_{u\ge0}\tau^u\mathcal I_u(\eta^j).
+\end{equation}
+
+Give $D_1$ weight two and $D_2,D_3$ weight zero. Since $D_1R$ has
+weight at least two, replacing $D_1$ by any series of weight at least
+two in $-\delta(D_1)$ preserves this bound. It follows that $\eta$
+starts in weight at least two.
+Write $\eta_d$ for the part of total weight $d$. Then
+\[
+ \eta_2=A_0+A_1\tau+A_2\tau^2,\qquad
+ \operatorname{wt}(A_j)=2-j,\qquad A_1,A_2\in(q,J).
+\]
+Set $q=J=0$. For $j=2,3$, the weight-zero parts of $H_j/D_j$,
+$F_j/D_j$ and $U_j/D_j$ are $1,1,0$, respectively.
+On the first axis $H_1$ starts with $D_1+2p+8e$. Only the two
+pairs containing this axis contribute in weight two to the last
+sum of $D_1R$. Using $\Delta|_{\tau=J=0}=(1-x^2)^2$ gives
+\begin{equation}\label{eq:moments-root}
+ \left.\eta_2\right|_{q=J=0}
+ =-(2p+8e)+e(1+x)^2\sum_{j=2,3}
+             \frac{D_j}{(1-x)^2+xD_j}.
+\end{equation}
+This is independent of $\tau$ and linear in $p,e$ to every order
+in $x$. In particular, every factor of $\eta_2$ that supplies
+a positive power of $\tau$ also supplies a factor of $q$ or $J$.
+This observation will control the lower weight at large $k$.
+
+At weight $k+1$ equality in the pole bound requires $\eta_2$ in
+every factor, the leading term of \eqref{eq:moments-axis} and $u=0$
+in \eqref{eq:moments-single}. This gives
+\begin{equation}\label{eq:moments-lower}
+ \sum_{j\ge1}\frac{c_j}{j}
+       [\tau^{2j-1-k}]\mathcal I_0(\eta_2^j).
+\end{equation}
+At $k=1$ we reduce this expression at valuation $2m$, setting
+$q=J=x=0$. Then $\eta_2$ becomes
+\[
+ A_0=-(2p+8e)+e(D_2+D_3).
+\]
+Only $j=1$ contributes, and $\mathcal I_0(D_j)=2$ for $j=2,3$.
+Since $P_1=0$ we obtain
+\begin{equation}\label{eq:moments-relation}
+ 2\bar p+4\bar e=0 .
+\end{equation}
+
+\subsection{A uniform estimate for the three indices}
+
+We choose three orders at which the entire contribution of
+weight $k+1$ disappears upon division by $\chi^{k+2}$ and
+reduction. The choice depends on the putative match. Fix its
+valuations and set
+\[
+ \mu=\min\{v(q),v(J)\},\qquad
+ h_0=\lfloor m/\mu\rfloor ,
+\]
+with $h_0=0$ when $\mu=\infty$. Take any positive integer $t_0$
+subject to the bound below and use a common $N$ for the three
+orders given by
+\[
+\begin{gathered}
+ t_0>m+v((2h_0)!),\qquad N=3^{t_0},\\
+ M=\ell N,\qquad k=2M-2,\qquad \ell\in\{1,2,5\}.
+\end{gathered}
+\]
+All three indices $k$ are prime to three. We claim that
+\eqref{eq:moments-lower} has valuation strictly above $(k+2)m$
+for each of them.
+
+Write $j=M+h$. The required power of $\tau$ is $2h+1$, so $h\ge0$.
+In a contributing term let $r$ be the number of factors chosen
+from $A_1\tau+A_2\tau^2$. Then $h+1\le r\le 2h+1$. If $q=J=0$
+all such terms vanish. Otherwise the valuation of this contribution
+is at least
+\[
+ (k+1)m+r\mu+v\binom{M+h}{r}.
+\]
+Indeed, choosing the $r$ positions gives the binomial coefficient.
+The factors in these positions belong to $(q,J)$, the map
+$\mathcal I_0$ preserves the resulting ideal power, and $c_j/j$
+is integral.
+
+For $h\ge h_0$ the factors alone suffice, since
+$r\mu\ge(h+1)\mu>m$. This bound also proves convergence as
+$h\to\infty$. For $0\le h<h_0$ we use the binomial coefficient.
+The $r$ consecutive integers ending at $M+h$ include $M$ because
+$r\ge h+1$, and $r\le2h_0$. Since $v(M)=t_0$ for all three
+choices of $\ell$,
+\[
+ v\binom{M+h}{r}\ge t_0-v((2h_0)!)>m .
+\]
+This proves the claim simultaneously for the three orders.
+
+At weight $k+2$ we now specialize $q=J=x=0$ in the full coefficient
+as justified by \eqref{eq:moments-P}. We compute the contributions
+of one and two active axes separately, checking integrality of each.
+For one axis, $\eta_2=A_0$ is independent of $\tau$. Relative to
+weight $k+1$ we can use one factor $\eta_3$, the next term $s_j$
+in \eqref{eq:moments-axis}, or the map $\mathcal I_1$.
+Thus for any $k$ the contribution of one axis at weight $k+2$,
+summed over the three choices, is
+\begin{equation}\label{eq:moments-upper}
+\begin{aligned}
+ &\sum_{j\ge1}c_j[\tau^{2j-1-k}]
+                     \mathcal I_0(A_0^{j-1}\eta_3)\\
+ &\qquad+\sum_{2j-2=k}
+   \left(\frac{s_j}{j}\mathcal I_0(A_0^j)
+        +\frac{c_j}{j}\mathcal I_1(A_0^j)\right).
+\end{aligned}
+\end{equation}
+The $j$ choices for $\eta_3$ cancel the logarithmic divisor.
+All coefficients displayed are integral. The root is identically
+zero for every $\tau$ at zero parameters, so $\eta_3$ has
+$\tau$-degree at most two after this specialization.
+
+For $k=2M-2$ we show that all three terms in
+\eqref{eq:moments-upper} vanish after scaling and reduction.
+Only $j=M$ is possible in either sum, since the
+first requires $\tau$-degree $2(j-M)+1$. The valuation of $c_M$ is
+the number of carries in adding $M-1$ to itself in base three,
+by the factorial valuation formula. The last $t_0$ digits are all
+two, so $3\mid c_M$ and the first sum vanishes in residue.
+For $\ell=2,5$ the next digit is one and the incoming carry
+creates at least one more carry. Thus $3\mid c_M/M$ and also
+$3\mid s_M/M$ in these two cases. For $\ell=1$ the term
+involving $s_M/M$ vanishes by Frobenius, since
+\[
+ \overline{\chi^{-2N}\mathcal I_0(A_0^N)}
+   =(-2\bar p-4\bar e)^N=0
+\]
+by \eqref{eq:moments-relation}. Here $A_0$ has no negative powers
+of $D_2,D_3$, so no projection is needed. Finally, after scaling
+and reduction the constant term of $A_0^M$ is the cube of the
+constant term of $A_0^{M/3}$ for every $M$ under consideration.
+The latter is a polynomial in $X$, so its cube is a polynomial
+in $1-\tau^3$. Its linear coefficient in $\tau$ vanishes, which
+accounts for the last term $\mathcal I_1(A_0^M)$.
+
+\subsection{The contribution of a pair}
+
+Only the contributions of pairs remain at the three chosen orders.
+We compute them for general $k$, since we shall need the same
+formula again at all sufficiently large orders prime to three.
+For two active axes, say $1,2$, weight $k+2$ requires equality in
+\eqref{eq:moments-weight}. We retain total weight zero in $R$, the
+leading term of each active constant term and the value at $\tau=0$
+on the inactive axis. We still have $q=J=x=0$. Put
+$C_0=2p+8e$. On the two active axes the lowest parts of $H_j,U_j$
+are $D_j+C_0,\gamma+b\tau$. On the third axis the weight-zero
+parts of $H_3/D_3,U_3/D_3$ are $1,0$. In the last sum of
+\eqref{eq:moments-R} only the pairs involving the third axis
+contribute. Hence the weight-zero part of $R$, multiplied by
+$D_1D_2$, is
+\[
+\begin{aligned}
+ &(D_1+C_0)(D_2+C_0)-(\gamma+b\tau)^2\\
+ &\qquad-eD_3\bigl(D_1+D_2+2C_0+2(\gamma+b\tau)\bigr)\\
+ &\quad=(D_1+C)(D_2+C)-(\omega+b\tau)^2,\\
+ &\hspace{2em} C=C_0-eD_3,\qquad \omega=\gamma+eD_3.
+\end{aligned}
+\]
+The separate logarithms of $1+C/D_j$ involve at most one active
+axis. The part of the negative logarithm involving both axes is
+therefore
+\[
+ \sum_{j\ge1}\frac{(\omega+b\tau)^{2j}}
+                   {j(D_1+C)^j(D_2+C)^j}.
+\]
+Again the three choices of pair cancel $1/3$.
+
+Use $z$ to record parameter weight, and set
+$V=bz+\omega z^2$. Since the total weight is zero and both active
+constant terms use their leading powers, a term of parameter weight
+$d$ has power $\tau^{2-d}$ after these operations. Thus we can
+suppress explicit powers of $\tau$ when reading off weight $k+2$.
+The expansion of one denominator contributes
+\[
+ \sum_{r\ge0}\binom{j+r-1}{r}c_{j+r}(-Cz^2)^r
+   =c_j(1+4Cz^2)^{1/2-j},
+\]
+by the binomial formula, or by comparing successive coefficients.
+On the third axis use $D_3=2-Z_3$ with
+$Z_3=\zeta_3+\zeta_3^{-1}$, taking $t=1$ to evaluate its constant
+term at $X=1$. The pair contribution is
+\begin{equation}\label{eq:moments-pair}
+ [z^{k+2}]\CT_{\zeta_3}\sum_{j\ge1}\frac{c_j^2}{j}
+       V^{2j}(1+4Cz^2)^{1-2j}.
+\end{equation}
+This is integral by $c_j/j\in\Z$.
+
+For the rest of the moment calculation use $p,e,b,\gamma$ for
+their scaled residues in $\kk$. By \eqref{eq:moments-relation},
+\[
+ C=e(2+Z_3),\qquad \omega=\gamma+e(2-Z_3).
+\]
+The coefficient $c_j^2/j$ vanishes in $\kk$ whenever $3\mid c_j$,
+by integrality of $c_j/j$. Otherwise the digits of $j-1$ in base
+three are all zero or one, by the same carry test. Then $c_j^2=1$
+in $\kk$, and $1/j$ is $1$ or $-1$ according as the last digit is
+zero or one. Consequently
+\[
+ \sum_{j\ge1}\frac{c_j^2}{j}T^j
+ =T(1-T)\prod_{r\ge1}(1+T^{3^r})
+ =\frac{T(1-T)}{(1+T)^{3/2}} .
+\]
+Indeed the product starting at $r=0$ satisfies
+$\Phi=(1+T)\Phi^3$, and the product starting at $r=1$ is $\Phi^3$.
+All square roots of series here have constant term one.
+Writing
+\[
+ D_*=1+Cz^2,\qquad F_*=D_*^2+V^2,\qquad
+ \Psi=V^2(D_*^2-V^2)F_*^{-3/2},
+\]
+we see by taking $T=V^2/D_*^2$ that \eqref{eq:moments-pair}
+reduces to $[z^{k+2}]\CT_{\zeta_3}\Psi$. The preceding estimates,
+\eqref{eq:moments-weight} and $P_k=0$ now yield
+\begin{equation}\label{eq:moments-three}
+ M_\ell:=[z^{2\ell N}]\CT_{\zeta_3}\Psi=0
+ \qquad(\ell=1,2,5)
+\end{equation}
+for the same $N$. Thus for each fixed match these three equations
+hold together for every sufficiently large power $N$ of three.
+
+\subsection{Eliminating the four residues}
+
+We first eliminate $e$ and $p$ in the residue field. The common
+power $N$ lets us express all three moments in terms of the same
+three coefficients of a polynomial. To see this, put
+\[
+ G=F_*^{-1/2},\qquad
+ H_*=V^2(D_*^2-V^2)F_*^{(N-3)/2},\qquad \Psi=H_*G^N .
+\]
+The polynomial $H_*$ has no constant term and has degree at most
+$2N+2<3N$ in $z$. Its coefficient at $z^d$ uses powers of
+$\zeta_3$ of absolute exponent at most $d/2$, as is true of $D_*$
+and $V$. Both exponents in $G^N$ are multiples of $N$ by Frobenius.
+Thus only degrees $N,2N$ of $H_*$ contribute to
+\eqref{eq:moments-three}. Write $L_*,K_*$ for the respective
+constant terms in $\zeta_3$. Only at degree $2N$ can the powers
+$\zeta_3^{\pm N}$ also contribute, with common coefficient
+\[
+ R_*=2e^3(2e^2)^{(N-3)/2}.
+\]
+To see this, retain just the terms at exponent $d/2$ in degree
+$d$, and write $y=e\zeta_3 z^2$. The factors $V^2,D_*+V,D_*-V,F_*$
+then become $y^2,1,1+2y,1+2y+2y^2$, respectively. Taking degree
+$N$ in $y$ gives the formula, and inversion of $\zeta_3$ gives
+the other sign.
+
+Define $S_j=[z^j]\CT_{\zeta_3}G$ and
+$T'_j=[z^j]\CT_{\zeta_3}(Z_3G)$. The support calculation gives
+\begin{equation}\label{eq:moments-decomp}
+ M_\ell=L_*S_{2\ell-1}^N+K_*S_{2\ell-2}^N+
+                   R_*(T'_{2\ell-2})^N .
+\end{equation}
+We have $S_0=1$, $S_1=T'_0=0$. In characteristic three,
+$G=F_*G^3$ implies
+\[
+ T'_2=e,\qquad S_9=S_3^3+S_3S_2^3,\qquad T'_8=eS_2^3 .
+\]
+Indeed, writing $F_{*,j}=[z^j]F_*$, we get
+$T'_2=\CT_{\zeta_3} Z_3(2C+b^2)=4e=e$ and
+$S_3=\CT_{\zeta_3}F_{*,3}$ since $[z]G=0$.
+At degree nine only $F_{*,0},F_{*,3}$ can multiply the cube,
+and at degree eight only $F_{*,2}$ can do so. The exponents in
+$F_{*,3}$ and $Z_3F_{*,2}$ have absolute value below three, so
+only their constant terms can pair with the cube.
+
+The choice $\ell=1$ gives $M_1=K_*$. The choices $\ell=2,5$
+bring in $S_3$ and $S_9$, respectively, which are related by
+the preceding cube identity. Subtracting the known contributions
+in succession gives
+\[
+\begin{aligned}
+ A_*&=M_2-K_*S_2^N=L_*S_3^N+R_*e^N,\\
+ B_*&=M_5-K_*S_8^N-A_*S_2^{3N}=L_*S_3^{3N}.
+\end{aligned}
+\]
+Eliminating the common term by cubing gives
+\begin{equation}\label{eq:moments-elim}
+ A_*^3-L_*^2 B_*=(R_*e^N)^3
+      =2^{3(N-1)/2} e^{6N}.
+\end{equation}
+This identity holds even when $L_*$ or $S_3$ vanishes.
+By \eqref{eq:moments-three} its left side is zero, so $e=0$ in
+residue, and \eqref{eq:moments-relation} gives $p=0$ in residue.
+
+We now restore the bars and return to the fixed match. To
+eliminate $\bar b,\bar\gamma$ we need a statement about all
+large $k$ prime to three. The vanishing just proved gives a
+stronger estimate for \eqref{eq:moments-lower}.
+We have $\bar p=\bar e=0$, whence
+\[
+ \epsilon=\min\{v(q),v(J),v(p)-2m,v(e)-2m\}>0
+\]
+with infinity allowed. By \eqref{eq:moments-root} every term in
+each $A_j$ of $\eta_2$ has valuation at least $(2-j)m+\epsilon$.
+Thus every factor of $\eta_2$ gives an additional $\epsilon$ in
+valuation, including factors independent of $\tau$. In
+\eqref{eq:moments-lower} a nonzero summand requires
+$j\ge(k+1)/2$, so its valuation is at least
+\[
+ (k+1)m+(k+1)\epsilon/2>(k+2)m
+\]
+whenever $(k+1)\epsilon>2m$. For every such $k>1$ with
+$3\nmid k$, we can again specialize the weight $k+2$ part at
+$q=J=x=0$. Now $A_0$ vanishes in scaled residue, so
+\eqref{eq:moments-upper} vanishes there for $k>1$. Indeed the
+only possible term without an $A_0$ factor would have $j=1$
+in the first sum, requiring $1-k\ge0$.
+
+It follows from \eqref{eq:moments-pair} that $[z^{k+2}]\Psi=0$
+for every sufficiently large $k$ prime to three, where now
+$C=0$ and $V=\bar b z+\bar\gamma z^2$ are independent of $\zeta_3$.
+The coefficient at $z^k$ in $\Dop_z(z^{-2}\Psi)$ is
+$k[z^{k+2}]\Psi$. For $3\mid k$ the factor $k$ vanishes in
+$\kk$, and for all sufficiently large $k$ prime to three the
+other factor vanishes. Hence this derivative is a polynomial.
+Since $F_*^{-3/2}$ is a cube,
+differentiation gives
+\[
+ \Dop_z(z^{-2}\Psi)
+    =\frac{z V(-\bar\gamma z+\bar b V^2)}
+                 {z^2(1+V^2)^{3/2}} .
+\]
+If $(\bar b,\bar\gamma)\ne(0,0)$, then $V$ is nonconstant and the
+numerator is nonzero. Indeed the parenthesis has a nonzero linear
+term if $\bar\gamma\ne0$, and otherwise equals $\bar b^3z^2$.
+Thus $\sqrt{1+V^2}$ would be rational over $\kk(z)$ and hence a
+polynomial $g_0$ by unique factorization. But then
+$(g_0-V)(g_0+V)=1$, forcing both factors and therefore $V$ to be
+constant. This contradiction forces $\bar b=\bar\gamma=0$.
+All four residues would vanish, against the choice of $m$.
+We conclude that $p=e=b=\gamma=0$ exactly.
+
+\subsection{An exact identity on the residual locus}
+
+The argument at unbounded orders has reduced the match to a
+locus on which $x,J,q$ are still free. We finish in characteristic
+zero using only the equations through order sixteen. On this locus
+\[
+ d=x+J/2,\qquad g=q,\qquad h=(1+J-x^2)/2,\qquad i=-q .
+\]
+To compare these equations in a single homogeneous degree,
+introduce independent scalar variables $A,B,U,V,Y$, to be evaluated
+at $x^2,x,J/2,q,s^2$ respectively. For $n=4,6,\ldots,16$, form
+the specialized $T_n$ as a polynomial in $x,U,V$ and replace
+each monomial according to
+\[
+ x^uU^jV^k\longmapsto A^{(u-l)/2}B^l U^j V^k,
+ \qquad l=n-u-2j-2k .
+\]
+In these seven rows $0\le l\le u$ and $u-l$ is even.
+The resulting forms $L_n$ are homogeneous of degree $n/2$ and
+have respectively $4,6,15,24,41,62,92$ nonzero terms. In particular
+\[
+\begin{aligned}
+ L_4&=4(B-A)U+2U^2+8V^2,\\
+ L_6&=6(B^2-A^2)U+12AU^2+24(B+U)V^2-16V^3 .
+\end{aligned}
+\]
+For a direct computation of the support and coefficients, substitute
+the above invariants with $a=1+x$, $c=1-x$, $b=e=0$, $J=2U$,
+$q=V$ in \eqref{eq:walks-tensor}. With $P^{[j]}=[t^j]P$ in this
+calculation, compute the Laurent polynomials
+\[
+ E_n=-nP^{[n]}-\sum_{j=1}^{n-1}P^{[j]} E_{n-j}
+ \qquad (1\le n\le16).
+\]
+These are the coefficients of $-t\partial_t\log P$. Take
+$\CT E_n/6$ and collect terms before testing the exponents and
+applying the replacement.
+
+With the values of $z_n$ from Section~\ref{sec:arithmetic} set
+\[
+ g_n=L_n-z_nY^{n/2-2}L_4,\qquad n=6,8,10,12,14,16 .
+\]
+We use the finite polynomial identity
+\begin{equation}\label{eq:moments-certificate}
+ L_4^6\in(g_6,g_8,g_{10},g_{12},g_{14},g_{16})
+                \subset\Q[A,B,U,V,Y].
+\end{equation}
+We describe the construction of the certificate. At each degree
+order exponent tuples lexicographically in increasing order, using
+the variables as displayed. Let $M$ have columns indexed by the
+$1820$ monomials of degree twelve. For increasing even $n$ from
+six to sixteen, append the coefficient rows of $u g_n$ for every
+monomial $u$ of degree $12-n/2$.
+There are $1946$ rows. Let $b_*$ be the coefficient row of $L_4^6$.
+
+Take the pivot columns of $M^{\mathsf T}$ and of $M$ modulo $1009$
+to obtain row and column sets $I$ and $J_0$, respectively, each
+of size $1567$. The submatrix $M_{I,J_0}$ is invertible modulo
+$1009$, since the chosen rows span the row space and the chosen
+columns are independent. Solve
+\[
+ M_{I,J_0}^{\mathsf T}u=(b_*|_{J_0})^{\mathsf T}
+ \quad\text{over }\Q .
+\]
+The least common denominator $d_*$ of the entries of $u$ has
+$4476$ bits. The integer row
+\[
+ (d_*u)^{\mathsf T}M_{I,:}-d_*b_*
+\]
+has zero entries in all $1820$ positions. This verifies
+\eqref{eq:moments-certificate} over $\Q$ without any inference
+about the rational rank from the modular rank.
+
+At the indicated evaluation $L_n=T_n$. Since $z_4=1$,
+$T_n=z_n s^{n-4}T_4$ makes every $g_n$ vanish. The identity forces
+$T_4=0$, contradicting $T_4=Qs^4\ne0$. This proves
+Proposition~\ref{prop:moments}.

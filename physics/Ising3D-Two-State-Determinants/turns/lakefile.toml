@@ -1,0 +1,12 @@
+name = "turns"
+version = "0.1.0"
+defaultTargets = ["Turns"]
+
+[[require]]
+name = "ising3d"
+git = "https://github.com/DavetheSlayer/3d-ising-formalization-evidence.git"
+rev = "3c6e9293e33e4cb5f704ebbdc4cbae9515d0adb4"
+subDir = "3d-ising-lean"
+
+[[lean_lib]]
+name = "Turns"

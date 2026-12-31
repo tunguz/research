@@ -1,0 +1,453 @@
+\section{Excluding the shared eigenvalue}\label{sec:shared}
+
+We now exclude the first pole. Write $s_1$ for the scale reached
+in Section~\ref{sec:first}, where we proved that
+\[
+ K=A-C=\operatorname{diag}(u,\delta),\qquad
+ \rho(A+C)=u\rho,\qquad \rho B=0,\qquad \rho=(1,l).
+\]
+Here $u=1$ and $\delta,b,r,i\in\mm$. The eigenvector equations
+allow us to express every walk polynomial in eight quadratic
+quantities, all small at scale $s_1$. We will rescale until one of
+them is a unit. At this second scale $u$ has negative valuation,
+which is why we keep it explicit throughout.
+
+\subsection{A determinant in five variables}
+
+Put $x=\delta+2r$ and $\eta=(u-\delta)/2$. The eigenvector equations
+give $C_{11}=-l C_{21}$ and $C_{12}=l(\eta-C_{22})$, so
+$f=\eta C_{11}=2r^2$. Also $B=(-l,1)^{\mathsf T}(B_{21},B_{22})$ and
+$i=2rb+l\eta B_{21}$. Since $\tr(C^2)=0$, we get
+\[
+ \begin{gathered}
+ a=u+x,\qquad d=ux-2r^2,\qquad e=0,\\
+ h=\tr(KC)=2xr,\qquad g=\tr(KB)+i=(x+2r)b-i .
+ \end{gathered}
+\]
+Here $d$ follows by expanding $\det(K+C)$ and
+$\tr(KB)=\delta b-2l\eta B_{21}$.
+By Propositions~\ref{prop:walks-rooted} and~\ref{prop:walks-determinant},
+the traces and the determinant depend only on these invariants.
+They are realized by the following triple, which makes the rank
+constraint on $B$ explicit.
+\begin{equation}\label{eq:shared-triple}
+ A=\begin{pmatrix}u&1\\2r^2&x\end{pmatrix},\quad
+ B=\begin{pmatrix}0&0\\2rb-i&b\end{pmatrix},\quad
+ C=\begin{pmatrix}0&-1\\2r^2&2r\end{pmatrix}.
+\end{equation}
+For this triple $K$ is upper triangular with diagonal $u,\delta$
+and upper right entry $2$.
+
+On one axis, with spatial variable $z$, use the local notation
+\[
+ \begin{gathered}
+ U=t(z+z^{-1}),\quad D_v=1-vU+v^2X,\quad L_v=(U-2vX)/D_v,\\
+ \omega=\frac{z-ut}{1-utz},\qquad
+ Z=X\bigl(z\omega+(z\omega)^{-1}\bigr)
+   =2X+\frac{U^2-4X}{D_u}.
+ \end{gathered}
+\]
+Define $S=D_x-2r^2Z$ and
+\[
+ V=\frac{b(U-2xX)+2iX-(i-2rb)Z}{S}.
+\]
+Since $B$ has rank at most one, the coupling between axes reduces
+to a determinant of size three. With $J$ the three-by-three
+all-ones matrix and subscripts denoting axes, we obtain
+\begin{equation}\label{eq:shared-det}
+ P=\Bigl(\prod_{j=1}^3 D_{u,j}S_j\Bigr)
+       \det\bigl(I-\operatorname{diag}(V_1,V_2,V_3)(J-I)\bigr).
+\end{equation}
+
+Indeed, extracting $K$ on the two rays of an axis gives $D_uD_\delta$.
+Summing the two ray resolvents as in Section~\ref{sec:first} gives
+\[
+ \mathcal L=\sum_{\epsilon=\pm1}
+  tz^\epsilon(I-tz^\epsilon K)^{-1}
+ =\begin{pmatrix}L_u&F\\0&L_\delta\end{pmatrix},
+ \qquad F=2\frac{L_u-L_\delta}{u-\delta}.
+\]
+The remaining diagonal and off-diagonal blocks in that block row are
+$M=I-\mathcal L C$ and $-\mathcal L B$. With $e_2=(0,1)^{\mathsf T}$
+we obtain
+\[
+ \begin{aligned}
+ D_\delta(F-L_uL_\delta)&=Z-2X,\\
+ \det M&=1-2rL_\delta-2r^2(F-L_uL_\delta)=S/D_\delta,\\
+ \operatorname{adj}(M)\mathcal L e_2
+   &=(F-L_uL_\delta,L_\delta)^{\mathsf T}.
+ \end{aligned}
+\]
+Thus $(2rb-i,b)M^{-1}\mathcal L e_2=V$. Factoring out the three
+$M$ blocks and applying the determinant lemma to the rank-one
+couplings $M^{-1}\mathcal L e_2(2rb-i,b)$ proves~\eqref{eq:shared-det}.
+
+\begin{lemma}\label{lem:shared-generators}
+For the triple~\eqref{eq:shared-triple}, $T_{2n}$ is a homogeneous
+polynomial of degree $n$ with integer coefficients in
+\begin{equation}\label{eq:shared-generators}
+ x^2,\quad b^2,\quad xb,\quad ux,\quad ub,\quad r^2,\quad rb,\quad i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying each block of~\eqref{eq:shared-triple} by a nonzero
+scalar $\sigma$ and conjugating by $\operatorname{diag}(1,\sigma)$
+replaces $(u,x,r,b,i)$ by $(\sigma u,\sigma x,\sigma r,\sigma b,\sigma^2i)$.
+Thus $T_{2n}$ has weight
+$2n$ when $i$ has weight two and the other four variables weight one.
+
+We must show that every factor $u$ can be paired with an $x$ or
+a $b$. The $D_u$ factors in \eqref{eq:shared-det} have zero
+constant-term logarithm. In the remaining logarithm $u$ occurs
+only through $Z$, and every $U$ is accompanied by $x$ or $b$.
+The key observation is that on one axis $\CT(U^m Z^n)$ has
+$u$-degree at most $m$, with each exponent congruent to $m$ modulo
+two. Indeed, for
+$p>0$ the expansion of
+\[
+ (z\omega)^p=z^p(z-ut)^p(1-utz)^{-p}
+\]
+has $z$-degree $2p-a+c$ and $u$-degree $a+c$ in each term,
+where $0\le a\le p$ and $c\ge0$. The first degree exceeds the second by $2(p-a)\ge0$. To be
+cancelled by a power of $z$ in $U^m$, it must be at most $m$
+and have the parity of $m$. Inverting $z$ treats negative powers
+of $z\omega$, and the zeroth power is immediate.
+
+Consequently, in a monomial $u^\alpha x^\beta r^j b^\gamma i^k$,
+with $\epsilon=j\bmod 2$, we have
+\[
+ \gamma\ge\epsilon,\qquad
+ \alpha\le\beta+\gamma-\epsilon .
+\]
+Indeed $r$ occurs only through $r^2$ and $rb$, and a $b$ paired
+with $r$ is separate from those accompanying $U$. Reserve $b^\epsilon$
+for $r^\epsilon$, pair each $u$ with an $x$ or $b$, and pair the
+remaining $x,b$ arbitrarily. Their total remaining degree is even
+by homogeneity, counting $i$ twice. This factors every monomial
+as required. Its coefficient is integral by the rooted walk formula
+applied to~\eqref{eq:shared-triple}.
+\end{proof}
+
+\subsection{A second scale and the residue equations}
+
+At scale $s_1$ all eight quantities in~\eqref{eq:shared-generators}
+belong to $\mm$, since $u=1$ and $x,b,r,i\in\mm$. By
+Lemma~\ref{lem:shared-generators} their minimum valuation $m$ is
+finite, since otherwise $T_4$ would vanish. Multiply the blocks by
+a scalar of valuation $-m/2$ and denote the resulting total scale by
+$s$. The variables $u,x,r,b$ scale linearly and $i$ quadratically.
+The eight generators are now integral with at least one unit,
+and $v(u)=-m/2<0$. The lemma ensures that all the traces remain
+integral. Consequently $v(s)\ge0$, since otherwise $Qz_n s^n$
+would have negative valuation for large $n=4\cdot3^j$ by
+Lemma~\ref{lem:euler}.
+
+For the rest of this section $V_n$ denotes the scaled walk
+polynomial $T_n$. Put
+\[
+ y=s^2,\qquad \theta=1/u,\qquad D=ux,\qquad E=ub .
+\]
+We have $\theta\in\mm$, $x=D\theta$, $b=E\theta$ and
+\begin{equation}\label{eq:shared-match}
+ V_n=V_4 z_n y^{n/2-2}\quad(n\ge4\text{ even}),\qquad V_4\ne0.
+\end{equation}
+Multiplying the blocks and $s$ by the same unit preserves these
+equations. The finite calculations below use $V_n$ through order
+$34$. The supplement obtains them by substituting the invariants
+of~\eqref{eq:shared-triple} into the rooted walk polynomials of
+Section~\ref{sec:walks}. One can also apply the rooted recurrence
+directly to~\eqref{eq:shared-triple} over $\Z[u,x,r,b,i]$.
+
+In the monomial notation of Lemma~\ref{lem:shared-generators},
+the substitution for $u,x,b$ introduces the factor
+$\theta^{\beta+\gamma-\alpha}$. Only terms with
+$\alpha=\beta+\gamma$ can survive reduction. The lemma forces $j$
+even for these terms, which become $D^\beta E^\gamma R^{j/2}i^k$
+with $R=r^2$. We suppress bars in this residue computation. In
+particular, the equation at order six has left side $V_6=i^3$.
+
+If $y$ and $V_4$ are units, normalize $s=1$, so $y=1$. Then
+$q=\overline{Q}=\overline{V_4}$ lies in $\F_3^\times$ by rationality
+of $Q$, and $i=-q$ by $z_6=11$. For each $q$ take the polynomials
+$V_n-qz_n$ at $n=4,8,10,12$, replacing the last by its cube root
+(all its exponent vectors are multiples of three). Over $\F_3$
+in graded reverse lexicographic order $D>E>R$ the reduced
+Gr\"obner bases and the remainders of $V_{14}-qz_{14}$ are
+\[
+ \begin{array}{ccl}
+ q&\text{basis}&\text{remainder}\\ \hline
+ 1& R^2-1,\ D,\ E-1&-R\\
+ 2& R^2-R-1,\ D-R,\ E-1&R-1 .
+ \end{array}
+\]
+For $q=1$ the remainder would require $R=0$, contrary to $R^2=1$.
+For $q=2$ it would require $R=1$, contrary to $R^2-R-1=0$.
+
+Thus at least one of $y,V_4$ is small. By~\eqref{eq:shared-match}
+and Lemma~\ref{lem:euler}, all even $V_n$ from order $6$ onwards
+vanish in residue. In particular $i=0$ in residue. If $r$ is a
+unit, normalize $r=1$. At orders $8,10,12$ the left sides, again
+taking the cube root of the last, become
+\[
+ E^2-D^3,\qquad D^4+D^3-DE^2,\qquad D-E-1 .
+\]
+Substituting $E^2=D^3$ in the second gives $D^3=0$, so $D=E=0$,
+violating the third. Thus $r,i\in\mm$. Since $x,b$ are also
+small, only $D,E$ can supply the required unit among the eight
+generators. Taking a square root of a unit, we may normalize
+$D=1$ if $D$ is a unit, or $E=1$ otherwise. These are the two
+charts considered below.
+
+\subsection{The chart \texorpdfstring{$ux=1$}{ux = 1}}
+
+Here $x=\theta$ and $b=E\theta$. Our first aim is to show that
+$b^2$ has strictly lower valuation than either $r$ or $i$. For
+even $4\le n\le22$ and each monomial
+$u^\alpha x^\beta r^j b^\gamma i^k$ of $V_n$, put
+\[
+ m=j+k,\qquad p=\gamma+2m-4 .
+\]
+Inspection of the exponents in these walk polynomials gives
+$p\ge0$ and $p+\beta-\alpha\ge0$. For $m\le2$ we can therefore
+write the monomial as
+\[
+ E^p\theta^{p+\beta-\alpha}r^j i^k(b^2)^{2-m}.
+\]
+Put $q=\min\{v(r),v(i),2v(b)\}>0$. Each term displayed above has
+valuation at least $2q$, since its total degree in $r,i,b^2$ is
+two. For $m>2$ the original power $\gamma+\beta-\alpha$ of
+$\theta$ is nonnegative, so these terms have valuation at least
+$mq$. In particular $V_4\ne0$ implies that $q$ is finite.
+
+Take $\pi$ of valuation $q$ and let $R_0,I_0,B_0$ be the residues
+of $r/\pi,i/\pi,b^2/\pi$. Keeping $m\le2$ and
+$p+\beta-\alpha=0$ gives the following values, with $E$ reduced
+in the right column.
+\[
+ \begin{array}{c|l}
+ n&\overline{V_n/\pi^2}\\ \hline
+ 4&B_0^2+R_0^2+2I_0^2\\
+ 6&0\\
+ 8&2E^2 I_0^2+E B_0 I_0+2R_0^2\\
+ 10&E^2 I_0^2+R_0^2+2I_0^2\\
+ 14&E^2 I_0^2+E B_0 I_0+2R_0^2
+ \end{array}
+\]
+Since $z_6$ is a unit, the zero in row $6$ gives $v(yV_4)>2q$.
+Equation~\eqref{eq:shared-match} then forces all subsequent rows
+in the table to vanish. Subtracting rows $8$ and $14$ gives
+$EI_0=0$, and rows $8,10$ then imply $R_0=I_0=0$.
+At least one residue is nonzero by the choice of $q$, so $B_0\ne0$.
+Row $4$ now gives $v(V_4)=2q$, whence $v(y)>0$.
+
+Thus $b\ne0$ and both $r/b^2$ and $i/b^2$ are small. We introduce
+new coordinates by writing
+\[
+ r=b^2R,\qquad i=b^2(I+2bR),\qquad R,I\in\mm .
+\]
+Here $R$ replaces the earlier notation for $r^2$. For $6\le n\le22$
+even, define
+\[
+ L_n=\frac{V_n-z_n y^{n/2-2}V_4}{b^4}.
+\]
+The equations to be solved are $L_n=0$. To see that the quotients
+are polynomials, observe that division by $b^4$ after substitution
+sends each original monomial of $V_n$ to
+\begin{equation}\label{eq:shared-subst}
+ E^p\theta^{p+\beta-\alpha}R^j(I+2E\theta R)^k.
+\end{equation}
+For instance,
+\[
+ V_4/b^4=4-8R^2+8I^2+32bRI+(32b^2+8\theta^2)R^2+8b^4R^4.
+\]
+
+We compare the lowest valuation terms of these equations separately
+according as $E$ is a unit or a nonunit. In each case we use a
+positive multiple $\nu$ of $v$. A form $F$ for $G$ at grade $d$
+means that $\nu(G-F)>d$. In particular, when $G=0$ we must have
+$\nu(F)>d$.
+
+All such comparisons below can be verified from the exponents in
+\eqref{eq:shared-subst}. Expand $G-F$ and collect coefficients over
+the integers. For each remaining monomial the scalar product of its
+exponent vector with the stated valuation bounds is at least $d$.
+In case of equality, either the coefficient is divisible by three
+or one of the variables present satisfies a strict bound. This
+argument uses only $\nu(3)>0$.
+
+\paragraph{When $E$ is a unit.}
+Take $h=\min\{v(I),2v(R),16v(\theta)\}$ and measure valuations in
+units of $h/16$, writing $\nu=16v/h$. Thus
+$\nu(I)\ge16$, $\nu(R)\ge8$, $\nu(\theta)\ge1$, $\nu(y)>0$.
+The form of $L_6+44y$ at grade two is $32E^2\theta^2$.
+Since $L_6=0$ and $44$ is a unit, $\nu(y)\ge2$, with strict
+inequality if $\nu(\theta)>1$. In that case the grade-$16$ forms
+of $L_{20},L_{22}$ are
+\[
+ EI-R^2,\qquad R^2 ,
+\]
+respectively. Their vanishing in grade $16$ forces $\nu(I)>16$ and
+$\nu(R)>8$, contrary to the choice of $h$. Hence $\nu(\theta)=1$.
+With $\nu(\theta)=1$ and $\nu(y)\ge2$, three lower orders now give
+\[
+ \begin{array}{ccl}
+ \text{row}&\text{grade}&\text{form}\\ \hline
+ L_6&2&y-E^2\theta^2\\
+ L_8&4&2E^2\theta^4+y^2\\
+ L_{14}&10&(2E^{10}+2E^9+E^7+E^2)\theta^{10}+y^5 .
+ \end{array}
+\]
+Divide each row by the corresponding power of $\theta$ and reduce.
+The first two rows give $\overline{y/\theta^2}=\overline E^{\,2}=1$,
+using that $E$ is a unit. Substituting these values in the third
+row gives $1$, a contradiction.
+
+\paragraph{When $E$ is a nonunit.}
+When $E$ is small we must also allow its valuation to vary relative
+to that of $I$. Put
+\[
+ h=\min\{v(EI),2v(I),2v(R),6v(\theta)\},\qquad \nu=6v/h .
+\]
+Then $\nu(\theta)\ge1$, $\nu(R)\ge3$, and
+$(\nu(E),\nu(I))$ dominates a point of the segment
+$(a,6-a)$ with $0<a\le3$, coordinate by coordinate. Indeed we
+may take $a=\min\{\nu(E),3\}$. The weight of each monomial is
+affine along this segment, so it suffices to check the endpoints
+$(0,6)$ and $(3,3)$. Equality with the grade only at the first
+endpoint gives a strict inequality throughout the allowed segment.
+If equality holds at both endpoints, the check at the second
+supplies strictness from the coefficient or another variable.
+
+With $\nu(y)>0$ the form of $L_6+44y$ at grade two is zero.
+Thus $\nu(y)>2$, and the grade-six forms are
+\[
+ \begin{array}{c|l}
+ L_{20}&EI-R^2\\
+ L_{22}&R^2-I^2\\
+ L_{10}&R^2-I^2+\theta^6 .
+ \end{array}
+\]
+Subtracting the last two shows $\nu(\theta)>1$.
+By the definition of $h$, at least one of $EI,R^2,I^2$ must now
+attain grade six. The first two rows force all three to do so,
+hence $\nu(E)=\nu(I)=\nu(R)=3$. At these bounds, with
+$\nu(\theta)>1$ and $\nu(y)>2$, a linear combination of three
+equations isolates a single term of grade twelve,
+\[
+ \nu\bigl(110L_{16}-264L_{20}+160L_{22}
+           -161920 E^2I^2\bigr)>12 .
+\]
+The coefficient $161920$ is a unit and $\nu(E^2 I^2)=12$.
+This contradiction excludes the chart $ux=1$.
+
+\subsection{The chart \texorpdfstring{$ub=1$}{ub = 1}}
+
+It remains to take $E=1$ and $D\in\mm$. Write $P_n$ for $V_n$
+after setting
+\[
+ u=1/\theta,\qquad x=D\theta,\qquad b=\theta,\qquad i=j+2\theta r.
+\]
+The four variables $\theta,D,r,j$ are small. Give them weights
+$(1,0,3,6)$, respectively. We will show that $v(r)>3v(\theta)$
+and $v(j)>6v(\theta)$. For this purpose we take six successive
+differences, each subtracting $D$ times the preceding even order.
+This cancels all terms of weight less than twelve in the orders
+we need. For $n=24,26,\ldots,34$ put
+\[
+ \begin{aligned}
+ H_n&=\sum_{k=0}^6\binom6k(-D)^{6-k}P_{n-12+2k},\\
+ W_n&=\sum_{k=0}^6\binom6k(-D)^{6-k}y^k z_{n-12+2k}.
+ \end{aligned}
+\]
+By~\eqref{eq:shared-match} we have
+\begin{equation}\label{eq:shared-difference}
+ H_n=P_4 y^{n/2-8}W_n .
+\end{equation}
+
+To see the cancellation, replace each monomial
+$u^\alpha x^\beta r^a b^\gamma i^c$ by the sum over $0\le k\le c$ of
+\[
+ \binom ck 2^{c-k}
+ \theta^{\beta+\gamma-\alpha+c-k}D^\beta r^{a+c-k} j^k .
+\]
+Since $D$ has weight zero, truncation at weight twelve commutes
+with $P_n\mapsto P_n-DP_{n-2}$. After six iterations all coefficients
+below weight twelve vanish. At weight twelve the part independent
+of $D$ is
+\[
+ \begin{array}{c|r@{\qquad}c|r}
+ n&H_n&n&H_n\\ \hline
+ 24&960r^4+288j^2 &26&-1248r^2j\\
+ 28&1344r^4+392j^2 &30&-1680r^2j\\
+ 32&1792r^4+512j^2 &34&-2176r^2j
+ \end{array}
+\]
+Choose $\tau$ with
+$v(\tau)=\min\{v(\theta),v(r)/3,v(j)/6\}$. Let $R,J$ now denote
+the residues of $r/\tau^3,j/\tau^6$. Since $D\in\mm$, the six
+values of $\overline{H_n/\tau^{12}}$ in increasing order of $n$ are
+\begin{equation}\label{eq:shared-six}
+ 0,\qquad 0,\qquad 2J^2,\qquad 0,\qquad
+ R^4+2J^2,\qquad 2R^2J .
+\end{equation}
+
+We next use the right sides of \eqref{eq:shared-difference} to show
+that the last two entries in \eqref{eq:shared-six} must vanish.
+All $W_n$ are integral homogeneous sextics in $D,y$ by
+Lemma~\ref{lem:euler}. We need their coefficients only for the
+first three indices, which use pressure data through order $28$.
+These sextics reduce modulo three to
+\[
+ \begin{aligned}
+ W_{24}&\equiv 2D^3(D+y)^3,\\
+ W_{26}&\equiv 2D^6+D^3y^3+2y^6,\\
+ W_{28}&\equiv y^3(y-D)^3 .
+ \end{aligned}
+\]
+If $y$ is a unit then
+$W_{26}$ is a unit, and row $26$ of~\eqref{eq:shared-six} gives
+$v(P_4)>12v(\tau)$ by~\eqref{eq:shared-difference}. Integrality
+of the sextics gives the same strict bound for $H_{32},H_{34}$.
+
+If $v(y)>0$,
+put $c_0=\min\{v(D),v(y)\}$, which is finite since $s\ne0$.
+Every $W_n$ has valuation at least $6c_0$. Equality holds for
+$n=24$ or $28$ since the first and third reduced sextics have no
+common projective zero. Indeed, divide both coordinates by an element
+of valuation $c_0$ and reduce. For this index $n$ the factor
+$y^{n/2-8}$ has exponent at most six, whereas the corresponding
+exponents at $32,34$ are eight and nine. Consequently $H_{32}$
+and $H_{34}$ have strictly greater valuation than $H_n$, whose
+valuation is at least $12v(\tau)$ by \eqref{eq:shared-six}.
+
+The last two forms in~\eqref{eq:shared-six} now force $R=J=0$.
+It follows that
+\[
+ T=v(\theta)=v(\tau),\qquad v(r)>3T,\qquad v(j)>6T .
+\]
+These strict bounds allow us to return to the original equations
+at low orders. Write $[P_n]_{\le k}$ for the terms of weight at
+most $k$ before differencing. The same substitution gives
+\[
+ \begin{aligned}
+ [P_4]_{\le4}&=4\theta^4,\\
+ [P_6]_{\le6}&=(32+12D^2)\theta^6-12D^2r^2,\\
+ [P_8]_{\le8}&=-16D^3r^2+64\theta^2(Dj-r^2)\\
+   &\quad +(24D^4+176D^2+384D+180)\theta^8,\\
+ [P_{10}]_{\le8}&=-20D^4r^2+120\theta^2D^2j-240\theta^2Dr^2 .
+ \end{aligned}
+\]
+Thus $v(P_4)=4T$ and $v(P_6)=6T$. Since $z_6=11$ and $z_8=125$
+are units, matching gives $v(y)=2T$ and $v(P_8)=8T$.
+In $P_8$ only $-16D^3r^2$ can have valuation at most $8T$,
+since $3\mid180$. Consequently
+\[
+ 3v(D)+2v(r)=8T,\qquad 0<v(D)<2T/3 .
+\]
+In $P_{10}$ the first displayed term has valuation $8T+v(D)<9T$.
+The second has valuation greater than $8T+2v(D)$ and the third
+greater than $8T+v(D)$. All omitted terms have valuation at least
+$9T$. Hence $v(P_{10})<9T$, contradicting the lower bound
+$10T$ from~\eqref{eq:shared-match}. This exhausts the two charts
+and excludes the first pole case.

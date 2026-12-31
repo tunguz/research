@@ -1,0 +1,386 @@
+\section{Direction-dependent turns}\label{sec:rotations}
+
+The three half-turns about coordinate axes determine which extra
+rules occur in Theorem~\ref{thm:rotations}. In one case the state
+transforms as a spinor. In the other, a turn can distinguish the
+two cyclic orders of the axes. These alternatives lead to different
+coefficient tests.
+
+\subsection{Reduction by cubic rotations}
+
+Write $V\triangleleft G$ for the Klein four group consisting of
+the identity and the three coordinate half-turns. For a signed unit
+vector $u$ put $U_u=-\mathrm i\,\boldsymbol{\sigma}\cdot u$,
+where $\boldsymbol{\sigma}$ denotes the three Pauli matrices.
+We use local scalar coordinates for the blocks throughout this section.
+
+\begin{lemma}\label{lem:orbit}
+Under \eqref{eq:intro-action}, $L_T$ is realized by a rule of
+one of the following forms.
+\begin{enumerate}
+\item The turning matrix is uniform.
+\item The straight and reversal blocks are scalar and
+\begin{equation}\label{eq:spin-rule}
+ B_{uv}=bI+xU_u+yU_v+wU_uU_v .
+\end{equation}
+\item In cyclic axis labels $j\in\Z/3\Z$, the blocks $A,C$ are
+diagonal and the turns from $j$ to $j+1$ and $j-1$ are, respectively,
+$M$ and $SMS^{-1}$, independently of the ray signs. Here
+$S=\operatorname{diag}(1,-1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If the common centralizer of the blocks consists of scalars,
+$R_{gh}^{-1}R_gR_h$ is scalar. We obtain a homomorphism
+$\rho:G\to\mathrm{PGL}_2(\C)$.
+
+Otherwise choose a nonscalar matrix commuting with the blocks.
+If it has distinct eigenvalues, all blocks are diagonal in its
+eigenbasis. Unless they are all scalar, a nonscalar block determines
+the pair of eigenlines. Every implementer permutes them, and its
+permutation is uniquely determined by the rotation. The permutation
+matrices give an action in this case. If all blocks are scalar,
+transitivity on turns gives uniformity. If the commuting matrix has
+a repeated eigenvalue, the blocks lie in $\C I+\C N$ with $N^2=0$.
+The diagonal parts of the turns coincide by trace invariance.
+Ordering the states first makes the entire matrix block triangular,
+so deleting the nilpotent parts gives a uniform rule with the same
+determinant.
+
+We can now assume that $\rho$ is defined. The three nonidentity
+elements of $V$ are conjugate, so the restriction to $V$ is either
+faithful or trivial.
+
+\smallskip\noindent\emph{Faithful restriction.}
+Diagonalize one projective involution as $[\operatorname{diag}(1,-1)]$.
+A distinct commuting projective involution must exchange the two
+lines. A diagonal conjugation makes it the swap. The third involution
+is their product, giving the three projective Pauli matrices. A
+matrix commuting with both lifts in the ordinary sense is scalar.
+This proves the assertion about $A,C$ in case~2.
+
+The kernel of $\rho$ centralizes $V$ by faithfulness on $V$.
+The centralizer of $V$ in $G$ is $V$ itself, since a rotation
+commuting with all coordinate half-turns preserves all three axes.
+Thus $\rho$ is faithful. Conjugation permutes the three Pauli
+lines with signs, since each Pauli matrix squares to $I$. The
+identity $\sigma_1\sigma_2\sigma_3=\mathrm i I$ forces determinant
+$+1$ on their span. The Pauli matrices have scalar commutant, so
+this action identifies the two groups of order 24 by an automorphism
+of $G$.
+
+Every such automorphism is inner. Indeed $G\simeq S_4$ by its
+action on body diagonals, and the normalizers of the four subgroups
+of order three are the four point stabilizers. An automorphism
+permutes these stabilizers, on which conjugation acts faithfully.
+After an internal basis change we therefore have
+$R_g U_uR_g^{-1}=U_{gu}$. The proper rotations act freely and
+transitively on ordered perpendicular pairs. For one such pair
+$I,U_u,U_v,U_uU_v$ form a basis, giving \eqref{eq:spin-rule}
+on the entire orbit.
+
+\smallskip\noindent\emph{Trivial restriction.}
+The elements of $V$ can change either sign in an ordered
+perpendicular pair. The blocks therefore depend only on the axes
+and the action factors through $G/V\simeq S_3$. Choose lifts $H,S$
+of $j\mapsto j+1$ and $j\mapsto-j$, with $H^3=S^2=I$.
+If $SHS^{-1}=\zeta H^{-1}$ then $\zeta^3=1$, and replacing $H$
+by $\zeta H$ removes the scalar. Change basis by $H^j$ on both
+rays of axis $j$. This leaves $A,C$ unchanged and makes each
+forward turn
+\[
+ H^{-j}B_{j,j+1}H^{j+1}=B_{01}H=M .
+\]
+The reverse cyclic turn is $SMS^{-1}$. Scalar $S$ gives uniform
+turns. Otherwise we diagonalize $S$ with entries $1,-1$, which
+also diagonalizes $A,C$.
+\end{proof}
+
+\subsection{The sharp spinor obstruction}
+
+\begin{proposition}\label{prop:spinor}
+For the spinor rule \eqref{eq:spin-rule} with scalar straight and
+reversal blocks, the first impossible order is fourteen.
+\end{proposition}
+
+\begin{proof}
+Write $A=aI$ and $C=cI$. A match through degree four has
+$\lambda\ne0$. The second moment $12c^2$ forces $c=0$.
+Use the spectral projectors
+$P_{u,s}=(I-s\mathrm i U_u)/2$, $s=\pm1$. In a turn from $u$ to $v$,
+the coefficient of $P_{u,s}P_{v,r}$ is
+$k_{sr}=b+\mathrm i s x+\mathrm i r y-sr w$.
+Every closed trace has as many changes from $+$ to $-$ as from
+$-$ to $+$. Only $k_{++},k_{--}$ and $k_{+-}k_{-+}$ matter.
+Set
+\[
+ m=(b-w)/2,\qquad n=(x+y)/2,\qquad
+ d^2=((b+w)^2+(x-y)^2)/4 .
+\]
+The turn $(m+d)I+n(U_u+U_v)+(d-m)U_uU_v$ preserves the three
+quantities, including when one off-diagonal coefficient vanishes.
+Changing the sign of $d$ preserves all traces. Reversing all rays
+changes the sign of $n$ and preserves the constant term.
+Consequently $S_k=\tfrac1{12}\CT\tr((DT)^k)$ is a polynomial in
+$a,m,p=n^2,q=d^2$ of weights $1,1,2,2$.
+In particular $S_4=-16(m^4-6m^2(p+q)+(p+q)^2)$.
+The equations are $\lambda S_4=-1$ and $E_k=S_k-z_kS_4=0$
+for $k=6,8,10,12,14$.
+
+The certificate in the formal supplement gives integer polynomials
+$W_k$ and a nonzero integer $D_*$ such that
+\begin{equation}\label{eq:spin-certificate}
+ \sum_{k=6,8,\ldots,14} W_k E_k=D_*S_4^3 .
+\end{equation}
+The rows can be computed by fixing the initial ray
+$+1$, summing products by displacement and last ray and including
+the transition back to $+1$. Take the scalar part in the basis
+$I,-\mathrm i\sigma_1,-\mathrm i\sigma_2,-\mathrm i\sigma_3$.
+Transitivity on the six rays and the factor two in the trace give
+the normalization above. To recover the certificate, homogenize
+$E_k$ by multiplying its $S_4$ term by $H^{k/2-2}$ with $H$ of
+weight two. Express $H^{11}S_4^3$ in the span of the monomial
+multiples of the five homogeneous rows of total weight 34.
+Clear denominators and set $H=1$. The supplied check multiplies
+out \eqref{eq:spin-certificate} directly. This contradicts $S_4\ne0$.
+
+For sharpness, at $(a,m,p,q)=(27,11,30,16)$ modulo 37 one finds
+\[
+ S_4=9,\qquad(E_6,E_8,E_{10},E_{12},E_{14})=(0,0,0,0,28).
+\]
+The Jacobian determinant of the first four equations in these
+variables is $30$ modulo 37. Hensel lifting gives a common zero of
+those four equations with $S_4E_{14}\ne0$ over $\Q_{37}$.
+Adjoining the equation $Y S_4 E_{14}=1$ shows that the rational
+ideal is proper, so there is also a complex solution. Take square
+roots of $p,q$ and use $\lambda=-1/S_4$. Odd moments vanish by
+bipartiteness, giving agreement through thirteen.
+\end{proof}
+
+\subsection{Cyclic turns and the finite reduction}
+
+\begin{proposition}\label{prop:cyclic}
+No rule of type~3 in Lemma~\ref{lem:orbit} gives a match.
+\end{proposition}
+
+If either off-diagonal entry of $M$ vanishes, ordering by state
+makes the symbol block triangular. Its diagonal blocks give the
+uniform rule with turning matrix $\operatorname{diag}(M_{11},M_{22})$,
+excluded by Theorem~\ref{thm:main}. Suppose henceforth that the
+off-diagonal product is nonzero. We retain this condition under
+specialization by adjoining an inverse for the product. The proof
+of Proposition~\ref{prop:arithmetic-rational} uses only the trace
+equations and thus applies here.
+
+As $\tr(C^2)=0$, exchanging the labels if necessary we can write
+\[
+ A=\operatorname{diag}(a+\mathrm i b,a-\mathrm i b),\quad
+ C=\operatorname{diag}((1-\mathrm i)c,(1+\mathrm i)c),\quad
+ M=\begin{pmatrix}x+\mathrm i y&u\\v&x-\mathrm i y\end{pmatrix},
+ \qquad d=uv .
+\]
+We distinguish the entry $v$ from the valuation $v(\cdot)$ by
+context. Each closed state sequence uses the same number of $u$ and
+$v$ factors, so we may take $u=v=\sqrt d$. Label exchange then
+removes $\mathrm i$ from the coefficients of the trace polynomials.
+Cyclic axis permutations and independent sign changes act transitively
+on the six initial rays. Thus $T_n$ is an integral polynomial obtained
+by fixing the first ray and including the closing transition. The
+weights of $(a,b,x,y,c,d)$ are $(1,1,1,1,1,2)$.
+
+Multiply the blocks by $s$ as in Section~\ref{sec:reduction}, taking
+$s=1$ for integral coordinates and otherwise choosing minimal positive
+valuation for integrality. We reuse the letters for the scaled
+coordinates, in particular $d$ acquires a factor $s^2$. Write
+$m=v(Q)\in\Z$. Again $T_n=Qz_ns^n$. Use the rows of orders
+\[
+ 4,\ 6,\ 8,\ 10,\ 12,\ 14,\ 18,\ 24 .
+\]
+At 18 replace the trace by $U=(T_{18}-T_6^3)/3$. As before let
+$R_n$ be the reduced row, taking its cube root when $6\mid n$,
+and let $D_n$ be the resulting weight. These operations can all
+be checked by integer multiplication. In particular
+\begin{equation}\label{eq:cyclic-six}
+ R_6=d+x^2-y^2-c(x+y).
+\end{equation}
+
+Here are the precise membership tests used in this reduction.
+If $s=1$ and $m=0$, take $q\in\{1,2,4,5,7,8\}$ representing
+$Q\bmod 9$. Form the rows $R_n-r_n Z^{D_n/2}$ with $Z$ of
+weight two, $r_{18}=\overline{u(q)}$ as defined in
+Section~\ref{sec:reduction}, and $r_n=\bar q\bar z_n$ otherwise.
+Eliminate $d$ using \eqref{eq:cyclic-six}, namely
+$d=2\bar qZ-x^2+y^2+c(x+y)$. For each of the six values of $q$
+the remaining ideal contains $Z^{12}$, contradicting $Z=1$.
+
+If $s=1$ and $m>0$, all ordinary rows vanish in residue and
+we omit $U$. If $v(s)>0$, omit the fourth row instead. Indeed
+$m+4v(s)\ge0$ and every higher ordinary row vanishes in residue.
+The divided row $s^{18}u(Q)$ also vanishes. For $m\ge0$ use
+integrality of $u(Q)$, and for $m<0$ use
+$18v(s)+3m-1\ge-3m/2-1>0$.
+For either omission let $I$ be the ideal of the retained rows
+with zero right sides and $d$ eliminated. The remaining twelve
+memberships are
+\begin{equation}\label{eq:cyclic-memberships}
+ x^{15},y^{15}\in I+(c),\qquad
+ c^{11}h^{11}\in I\quad(h=a-c,b+c,x-c,y+c).
+\end{equation}
+All eighteen identities are supplied as cofactor products in the
+formal supplement. The procedure of Section~\ref{sec:verification}
+recovers them in weights 24, 15 and 22, respectively. Thus either
+$c=x=y=d=0$ in residue, or after a unit rescaling the reduced
+point is $(1,-1,1,-1,1,0)$ in the coordinate order above.
+
+\subsection{The exceptional point and the straight locus}
+
+At the exceptional point the two states separate. Within each
+state all transitions have the same weight. The reduced determinant
+therefore lifts to
+\[
+ P_*=(1-(1-\mathrm i)tW)(1-(1+\mathrm i)tW),
+ \qquad W=\sum_{j=1}^3(z_j+z_j^{-1}).
+\]
+By parity and cancellation the logarithm of $\Norm(P_*)$ has
+only degrees $4j$. Counting equal numbers of steps of each sign
+on each axis and using Vandermonde's identity gives
+\[
+ [t^{4j}]\log\Norm(P_*)=
+ -\frac{2(-4)^j}{4j}\binom{4j}{2j}
+       \sum_{r=0}^{2j}\binom{2j}r^2\binom{2r}r .
+\]
+For $1\le j\le9$ the residues are $0,0,0,0,0,0,0,0,2$.
+Since $k-v_3(k!)>0$ for $k\ge1$, exponentiation preserves the
+first nonzero residue through degree 36. By Lemma~\ref{lem:norm}
+this gives $\overline{\Norm(P)}=1+2t^{36}+O(t^{37})$.
+At a pole this contradicts Lemma~\ref{lem:unit-factor}. At unit
+scale with $m>0$, the first nonconstant term of
+$\overline{\Lambda(st)}$ has degree six. Raising to the power
+$-Q/2$ moves this degree to $6\cdot3^m$ by Frobenius, which
+cannot equal 36.
+
+On the straight locus the nonstraight entries are small.
+Removing the straight product leaves a logarithm bounded below
+in valuation by $\min_{j\ge1}(j\epsilon-v_3(j))$ for some
+$\epsilon>0$. This excludes unit scale by Lemma~\ref{lem:straight}.
+At a pole at least one straight entry is a unit. If both are units
+Lemma~\ref{lem:backward} applies. Indeed its recurrence uses only
+the straight denominator, the two rows per ray and the smallness
+of the other entries. None of these changes with the cyclic signs.
+
+\subsection{The single unit entry}
+
+Normalize $A-C=\operatorname{diag}(1,\delta)$ with $\delta$ small,
+absorbing the unit factor in $s$. On the axes let $H$ have ones
+off the diagonal and zeros on it, and let $K_{j,j\pm1}=\pm1$,
+$K_{jj}=0$. The identities $H^2=2I+H$, $K^2=H-2I$ and $HK=KH=-K$
+show that matrices of the form
+\[
+ B_0=\begin{pmatrix}c_1I+x_1H&uK\\vK&c_2I+x_2H\end{pmatrix}
+\]
+form a unital algebra. Here $c_i$ and $x_i$ are the diagonal
+entries of the reversal and turn blocks. Put $X=t^2$,
+$Z_j=t(z_j+z_j^{-1})$ and $L_{r,j}=(Z_j-2rX)/(1-rZ_j+r^2X)$.
+Combining the two signs of an axis sums the two fractions
+$tz^{\pm1}/(1-rtz^{\pm1})$ to $L_{r,j}$. By the determinant lemma,
+removing the straight product for $A-C$ thus leaves
+$\det(I-\operatorname{diag}(L_1,L_\delta)B_0)$, with the axis
+functions written as diagonal matrices.
+
+Separate the constant parts by setting
+\[
+\begin{gathered}
+ \tau=1-X,\quad \Delta_j=1-Z_j+X,\quad h_0=2/(1-\delta),
+ \quad U_0=\operatorname{diag}(-I,h_0I),\\
+ G_j=1+L_{1,j}=\tau/\Delta_j,\qquad V_j=L_{\delta,j}-h_0,\\
+ R=B_0(I-U_0B_0)^{-1}
+  =\begin{pmatrix}\alpha I+\gamma H&\xi K\\
+      \eta K&u_3 I+u_4H\end{pmatrix},\qquad \kappa=-\xi\eta .
+\end{gathered}
+\]
+All entries of $R$ are small and $B_0=R(I+U_0R)^{-1}$.
+Factoring out $I-U_0B_0$ gives $-L/3=\Phi(X)-\Phi(0)$, where
+\[
+ \Phi=\sum_{r\ge1}\frac1{3r}\CT\tr
+          \big[(\operatorname{diag}(G,V)R)^r\big].
+\]
+
+Treat the six entries parametrizing $R$ and the scalar $\delta$
+as independent variables. At each fixed $\delta$-degree,
+\[
+ V_j=\frac{(\delta-1)\tau-(1+\delta)\Delta_j}
+           {(1-\delta)(1-\delta Z_j+\delta^2X)}
+\]
+has coefficients polynomial in $\tau,\Delta_j$.
+By Lemma~\ref{lem:moment}, at parameter degree $N$ all Laurent
+coefficients in $\tau$ and Taylor coefficients in $X$ have valuation
+at least $N\epsilon-1-\log_3 N$ after evaluation, where $\epsilon$
+is a positive lower bound for the valuations of the parameters.
+Indeed only $3r$ in the logarithm can introduce denominators.
+The derivative $\Dop_X\Phi$ is integral coefficientwise by rooting
+the trace on one ray, since the inverse formula for $B_0$ is
+integral in the formal parameters. Corollary~\ref{cor:principal}
+therefore gives
+\[
+ P_k=[\tau^{-k}]\Phi=0\quad(k\ge1),\qquad
+ kP_k\ \text{integral coefficientwise}.
+\]
+The equalities refer to evaluation at the putative match.
+
+Give weight one to $\alpha,\gamma,\kappa$ and zero to the other
+parameters after pairing $\xi,\eta$ in each trace. This weight counts
+visits to state one. For $n_j>0$ visits on axis $j$ the power
+$G_j^{n_j}$ gives pole order at most $n_j-1$ by
+Lemma~\ref{lem:moment}. A term visiting $\ell$ such axes in $P_k$
+thus has weight at least $k+\ell$. Weight $k+1$ uses one axis
+and contains no $\gamma$.
+
+At this weight omit additional small factors by setting
+$\delta=u_3=u_4=0$. For the unique first-state axis $j$ the
+Schur complement gives
+$1-G_j(\alpha+\kappa\sum_{h\ne j}(Z_h-2))$.
+Taking the top pole coefficient sets $X=1$ in the other two axes.
+The three choices of $j$ cancel the divisor three. The result is
+\[
+ \frac1{k+1}\binom{2k}{k}\CT_{z,w}
+   (\alpha+\kappa W')^{k+1},\qquad W'=z+z^{-1}+w+w^{-1}-4 .
+\]
+For $k=1,2$ the forms reduce to
+$(\alpha-\kappa)^2+\kappa^2$ and $2(\alpha-\kappa)^3$,
+using $\CT W'=-4$, $\CT (W')^2=20$ and Frobenius.
+They have no common projective zero.
+
+Put $m_0=\min(v(\alpha),v(\kappa))$ and $g=v(\gamma)$.
+If $m_0<4g/3$, higher weights in $P_1,P_2$ have valuations
+at least $3\min(m_0,g)>2m_0$ and $4\min(m_0,g)>3m_0$,
+respectively. The terms omitted at minimum weight have an extra
+small factor. Dividing by the corresponding powers of an element
+of valuation $m_0$ and reducing gives the impossible common zero.
+Hence $m_0\ge4g/3$.
+
+If $g$ is finite, weight nine in $P_8$ has valuation at least
+$12g$, and weights above ten have valuation at least $11g$.
+The only possible term at valuation $10g$ is $\gamma^{10}$.
+It alternates between two axes, visiting each five times.
+Its coefficient is
+\[
+ \frac{3\cdot2}{3\cdot10}\binom84^2=980\not\equiv0\pmod3 .
+\]
+This contradicts $P_8=0$. Thus $\alpha=\gamma=\xi\eta=0$.
+The inverse formula for $B_0$ now gives $uv=0$, contrary to
+the preserved nonzero product. This proves
+Proposition~\ref{prop:cyclic}.\hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{thm:rotations}]
+The ray changes of basis preserve \eqref{eq:intro-ct}.
+Lemma~\ref{lem:orbit} reduces the identity to Theorem~\ref{thm:main}
+and Propositions~\ref{prop:spinor} and~\ref{prop:cyclic}.
+For the cutoff, the coefficient differences for all transition
+blocks and multipliers generate an ideal in a polynomial ring in
+finitely many variables. By Noetherianity the ascending chain of
+ideals obtained by retaining orders through $N$ stabilizes.
+Agreement through that $N$ would imply agreement at every order
+for the same parameters. The first impossible order is even by
+bipartiteness. The spinor example shows it is at least fourteen.
+\end{proof}

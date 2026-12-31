@@ -1,0 +1,323 @@
+\section{The first pole and a shared eigenvalue}\label{sec:first}
+
+At the first pole of Section~\ref{sec:reduction} we have \(v(s)>0\) and
+\[
+ a\in\OO^\times,\qquad b,r,d,e,g,h,i\in\mm .
+\]
+The matrix \(A-C\) then has one unit eigenvalue. We will show
+that \(A+C\) shares this eigenvalue and, up to simultaneous
+transposition of the blocks, has a corresponding left eigenvector
+that annihilates \(B\). The argument uses three coefficients of the
+principal part at \(X=1\). Decay forces these coefficients to vanish,
+and counting visits to the two eigenspaces of \(A-C\) identifies
+the terms that can contribute at lowest valuation.
+
+\subsection{Coordinates at the unit eigenvalue}
+
+Put \(K=A-C\). Its trace \(a-c\) is a unit and its determinant
+\(d+f-ac+h\) is small. The characteristic polynomial therefore has
+two distinct roots in residue, one of them zero. Dividing all three
+blocks and \(s\) by the unit eigenvalue and choosing an eigenbasis
+gives
+\[
+ K=\operatorname{diag}(1,\delta),\qquad \delta\in\mm .
+\]
+We next choose the eigenbasis so that every entry of \(B,C\) is
+small. Since \(\tr(C^2)=0\), we have \(\tr(KC)=h\) and
+\(\tr(KB)=g-i\). For each of \(C,B\) the trace and the trace
+against \(K\) determine the two diagonal entries by a linear system
+with unit determinant up to sign, \(1-\delta\). Both traces are
+small, hence so are the diagonal entries.
+
+The determinants now show that \(C_{12}C_{21}\) and \(B_{12}B_{21}\)
+are small. The two mixed products \(C_{12}B_{21}\) and \(B_{12}C_{21}\)
+have small sum by \(i=\tr(BC)\), and their product is small by the
+determinant calculation. Thus they are roots of a monic quadratic
+reducing to \(T^2\), so both are small as well.
+
+Let \(u_+\) and \(u_-\) be the minimum valuations of the upper
+and lower off-diagonal entries, respectively, taken over both
+matrices. The four products give \(u_++u_->0\). After a finite
+extension we may choose \(\theta\) with
+\(-u_+<v(\theta)<u_-\), allowing infinite endpoints.
+Conjugation by \(\operatorname{diag}(\theta,1)\) multiplies the upper
+entries by \(\theta\) and the lower ones by \(\theta^{-1}\), making
+every entry of \(B,C\) small while fixing \(K\).
+
+We call the internal labels \(1,2\) fast and slow, respectively.
+Only the fast label will give a pole at \(X=1\). For each axis
+\(j\) put
+\[
+ \begin{aligned}
+ X&=t^2,\qquad \tau=1-X,\qquad Z_j=t(z_j+z_j^{-1}),\\
+ \Delta_j&=1-Z_j+X,\qquad
+ L_{u,j}=\frac{Z_j-2uX}{1-uZ_j+u^2X}.
+ \end{aligned}
+\]
+Write \(L_u=\operatorname{diag}_j(L_{u,j})\).
+Let \(M\) have diagonal blocks \(C\) and off-diagonal blocks \(B\)
+on the three axes, and reorder its coordinates with the internal
+label first. As in Proposition~\ref{prop:walks-determinant},
+extracting \(I-tz_j^{\pm1}K\) on each ray leaves the determinant
+\[
+ \det\bigl(I-\operatorname{diag}(L_1,L_\delta)M\bigr).
+\]
+Indeed the two rays of each axis contribute the sum of
+\(tz_j^{\pm1}/(1-ut z_j^{\pm1})\) over the signs, which is
+\(L_{u,j}\). Each extracted determinant has zero constant-term
+logarithm.
+
+We separate a constant matrix so that the fast factor has a
+numerator divisible by \(\tau\) and the slow factor vanishes at
+\(\tau=\Delta_j=0\). Put
+\[
+ \begin{aligned}
+ h_0&=\frac{2}{1-\delta},&
+ U_0&=\operatorname{diag}(-I_3,h_0 I_3),\\
+ G_j&=1+L_{1,j}=\frac{\tau}{\Delta_j},&
+ V_j&=L_{\delta,j}-h_0 .
+ \end{aligned}
+\]
+With \(G,V\) the diagonal matrices of these entries, define
+\[
+ R=M(I-U_0M)^{-1},\qquad
+ \Phi=-\frac13\CT\log\det\bigl(I-\operatorname{diag}(G,V)R\bigr).
+\]
+Factoring \(I-U_0M\) on the right contributes a determinant
+independent of \(t\). Since \(L(0)=0\), we obtain
+\(-L/3=\Phi(X)-\Phi(0)\). The entries of \(M\) are small, so
+\(I-U_0M\) is invertible over \(\OO\) and \(R\) also has small
+entries. Expanding in these entries gives
+\begin{equation}\label{eq:first-trace}
+ \Phi=\sum_{m\ge1}\frac{1}{3m}
+ \CT\tr\!\left(\bigl(\operatorname{diag}(G,V)R\bigr)^m\right).
+\end{equation}
+The choice of \(h_0\) ensures that
+\begin{equation}\label{eq:first-V}
+ V_j=\frac{(\delta-1)\tau-(1+\delta)\Delta_j}
+ {(1-\delta)(1-\delta Z_j+\delta^2 X)} .
+\end{equation}
+In particular, at each order in \(\delta\), \(V_j\) is an integral
+polynomial in \(\tau,\Delta_j\) with zero constant term. This
+vanishing will bound the pole order when a walk visits the same
+axis on both labels.
+
+Let \(H\) have zeros on the diagonal and ones elsewhere on the
+three axes. Since \(H^2=2I_3+H\), the span of \(I_3,H\) is closed
+under multiplication. Each block of \(M\) in the internal labels
+belongs to this span, and the same holds for \(R\). Write
+\[
+ R=\begin{pmatrix}
+ \alpha I_3+\gamma H & u_1 I_3+\xi H\\
+ u_2 I_3+\eta H & u_3 I_3+u_4H
+ \end{pmatrix},
+ \qquad \kappa=\xi\eta .
+\]
+The eight parameters of these blocks are small. We treat them and
+\(\delta\) as nine independent formal variables, with \(\kappa\)
+always denoting the product \(\xi\eta\).
+
+\subsection{The principal part at \texorpdfstring{\(X=1\)}{X = 1}}
+
+For \(k\ge1\) put \(P_k=[\tau^{-k}]\Phi\), extracting the coefficient
+separately for each parameter monomial. The factor \(1/(3m)\) in
+\eqref{eq:first-trace} makes it important to distinguish individual
+walk contributions from their sum.
+
+\begin{lemma}\label{lem:first-principal}
+Each \(kP_k\) has \(3\)-integral coefficients in the nine variables.
+At a match all the series \(P_k\) converge and vanish.
+\end{lemma}
+
+\begin{proof}
+For \(j\ge1\) and \(\Delta=(1-tz)(1-t/z)\), Lemma~\ref{lem:moment}
+gives
+\[
+ \CT_z\Delta^{-j}=\sum_{n\ge0}\binom{n+j-1}{j-1}^{\!2}X^n .
+\]
+This series has a single pole, of order \(2j-1\) at \(X=1\),
+with leading coefficient \(\binom{2j-2}{j-1}\) in \(\tau\).
+Equivalently, the coefficient of \(X^n\) is a polynomial in \(n\)
+of degree \(2j-2\) with leading coefficient \(1/((j-1)!)^2\).
+Expansion in the basis \(\binom{n}{a}\) gives the same pole order
+and leading coefficient. Multiplication by \(\tau^{2j-1}\) gives
+an integral numerator. Nonnegative powers of \(\Delta\) have
+constant terms in \(\Z[X]\).
+
+Consequently, by \eqref{eq:first-trace} and \eqref{eq:first-V},
+each monomial of degree
+\(m>0\) in the entries of \(R\), at any fixed order in \(\delta\),
+has coefficient in \((3m)^{-1}\Z[X,\tau^{-1}]\) in \(\Phi\).
+At total parameter degree \(N\) we have \(m\le N\), so the loss
+in valuation is at most \(1+\log_3 N\), uniformly in the degree
+in \(X\). This gives the precision bound of Lemma~\ref{lem:decay}.
+At a match \(v(s)>0\), so the coefficients of \(L=-wF_3(st)\)
+decay. Since the positive-degree part of \(\Phi\) is \(-L/3\),
+the lemma gives convergence and vanishing of every \(P_k\).
+
+To recover integrality after summing the walks, use the inverse
+substitution
+\(M=R(I+U_0R)^{-1}\). It is integral as a formal series and retains
+the same diagonal and off-diagonal block structure on the axes.
+It therefore defines common blocks \(C,B\), with \(A=K+C\), even
+when the nine variables vary independently. The rooted walk
+formula of Proposition~\ref{prop:walks-rooted} applies before
+imposing \(\tr(C^2)=0\). It gives integral Taylor coefficients in
+\[
+ \Dop_X\Phi=\sum_{n\ge1}T_{2n}X^n .
+\]
+As in Corollary~\ref{cor:principal}, clearing the denominator of
+each parameter coefficient by a power of \(\tau\) thus leaves an
+integral polynomial. The coefficient of \(\tau^{-k}\) in the
+derivative is
+\((k-1)P_{k-1}-kP_k\), with the first term absent at \(k=1\).
+Induction proves the assertion. We may therefore use
+\(3\)-integrality of \(P_k\) for \(3\nmid k\) after collecting
+all contributions to each monomial.
+\end{proof}
+
+\subsection{Counting visits}
+
+For a monomial \(\mu\) define its weight by
+\[
+ \operatorname{wt}(\mu)=\deg_\alpha\mu+\deg_\gamma\mu
+       +\min(\deg_\xi\mu,\deg_\eta\mu).
+\]
+Thus we count each pair \(\xi\eta\) once. After removing all
+factors \(\alpha,\gamma,\kappa\) in this way, any remaining
+variable, including an unpaired \(\xi\) or \(\eta\), is small.
+
+\begin{lemma}\label{lem:first-weight}
+In the trace expansion of \(\Phi\), a cyclic word contributing
+to \(P_k\) and visiting \(l\) distinct axes on the fast label
+has weight at least \(k+l\). At weight \(k+1\) there is no
+\(\gamma\). The sum at this weight with no remaining variables
+after pairing is
+\begin{equation}\label{eq:first-initial}
+ \frac{1}{k+1}\binom{2k}{k}\CT_{y,z}(\alpha+\kappa W)^{k+1},
+ \qquad W=y+y^{-1}+z+z^{-1}-4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On one axis with \(n>0\) fast visits and \(m\) slow visits, the
+phase factor is \(G_j^n V_j^m\). Its constant term has pole order
+at most
+\[
+ n-1-\min(n,m),
+\]
+where a negative upper bound requires vanishing at \(\tau=0\).
+Indeed each term at fixed \(\delta\)-degree has the form
+\(\tau^{n+a}\Delta_j^{b-n}\) times a scalar, with \(a,b\ge0\)
+and \(a+b\ge m\) by \eqref{eq:first-V}. If \(b\ge n\), the
+factor \(\tau^n\) remains. If \(b<n\), the bound on inverse
+powers of \(\Delta_j\) gives pole order at most
+\(2(n-b)-1-n-a\le n-1-m\).
+Axes visited only on the slow label yield polynomials.
+
+Write \(n_j,m_j\) for the two counts on axis \(j\).
+Constant terms factor over the axes, so
+\[
+ k+l\le\sum_{j:n_j>0}\bigl(n_j-\min(n_j,m_j)\bigr).
+\]
+Read transitions from row to column. Among the \(n_j\) transitions
+leaving fast visits on axis \(j\), those carrying \(u_1\) enter
+distinct slow visits there and number at most \(\min(n_j,m_j)\).
+The others carry \(\alpha,\gamma\) or \(\xi\). Thus the right
+side is bounded by the sum of the exponents of these three
+variables. Counting transitions entering fast visits gives the
+same bound with \(\eta\) in place of \(\xi\). Taking the minimum
+proves the weight bound. A pole needs \(l\ge1\), and a factor
+\(\gamma\) needs \(l\ge2\).
+
+At weight \(k+1\) fix the unique fast axis \(j\).
+To compute the terms without further variables we set
+\(u_1,\ldots,u_4,\delta,\gamma\) to zero. Every excursion from
+the fast label now makes one slow visit on another axis and
+returns, contributing \(\kappa V_a\) for \(a\ne j\).
+More explicitly, restricting to this fast coordinate and all
+slow coordinates, the slow diagonal block of the determinant
+is the identity. Its Schur complement is
+\[
+ 1-G_j\Bigl(\alpha+\kappa\sum_{a\ne j}(Z_a-2)\Bigr).
+\]
+This counts the logarithm with its correct cyclic multiplicities.
+Its term of weight \(k+1\) uses \(G_j^{k+1}\), whose constant
+term has leading coefficient \(\binom{2k}{k}\) at order \(k\).
+We may therefore set \(t=1\) in the remaining phase factors
+when extracting this coefficient. The three choices of \(j\)
+cancel the divisor three, giving \eqref{eq:first-initial}.
+\end{proof}
+
+\subsection{Three vanishing coefficients}
+
+Put \(m=\min(v(\alpha),v(\kappa))\) and \(g_0=v(\gamma)\),
+allowing infinity. Formula~\eqref{eq:first-initial} for \(k=1,2\)
+reduces modulo three to
+\[
+ (\alpha-\kappa)^2+\kappa^2,\qquad 2(\alpha-\kappa)^3 .
+\]
+Indeed \(\CT W=-4\), \(\CT W^2=20\), and cubing in the residue
+field commutes with taking constant terms. The two forms have
+no common projective zero.
+
+Suppose \(m<4g_0/3\), so \(m\) is finite. In \(P_1,P_2\) the
+terms above the respective minimum weights have valuations at
+least
+\[
+ 3\min(m,g_0)>2m,\qquad 4\min(m,g_0)>3m ,
+\]
+by Lemmas~\ref{lem:first-principal} and~\ref{lem:first-weight}.
+At the minimum weights there is no \(\gamma\), and each term
+omitted from \eqref{eq:first-initial} has a further small factor.
+Choose \(\sigma\) of valuation \(m\). Dividing the two vanishing
+equations by \(\sigma^2,\sigma^3\) and reducing gives a common
+zero of the two forms at the residues of
+\((\alpha/\sigma,\kappa/\sigma)\), one of which is nonzero.
+This proves \(m\ge4g_0/3\).
+
+If \(g_0\) is finite, consider \(P_8\), which is \(3\)-integral.
+Terms of weight nine have no \(\gamma\) and have valuation at least
+\(9m\ge12g_0\). Terms of weight above ten have valuation at least
+\(11g_0\). At weight ten every occurrence of \(\alpha\) or
+\(\kappa\) contributes strictly more than \(g_0\), so only the pure
+term in \(\gamma^{10}\) can have valuation \(10g_0\).
+It visits exactly two fast axes by the weight bound and alternates
+between them, with five visits on each. There are three pairs
+and two starting axes per pair. The coefficient is therefore
+\[
+ [\gamma^{10}]P_8=\frac{3\cdot2}{3\cdot10}
+                   \binom84^{\!2}=980\equiv2\pmod3
+\]
+with all other variables set to zero. This contradicts \(P_8=0\).
+Thus \(g_0=\infty\) and the preceding inequality gives
+\(\alpha=\gamma=\kappa=0\) exactly.
+
+\subsection{The left eigenvector}
+
+Since \(\xi\eta=0\), we may arrange \(\xi=0\) by simultaneously
+transposing the three blocks if necessary. This preserves the
+determinant by \(\det(I-tDT)=\det(I-tT^{\mathsf T}D)\)
+and cyclic interchange of the factors. It fixes the diagonal
+\(K\) and transposes \(R\), since
+\(R=(I-MU_0)^{-1}M\).
+Now \(R_{11}=0\) and \(R_{12}=u_1 I_3\). The top block row
+of \(R=M+RU_0M\) reads
+\[
+ M_{11}+u_1h_0M_{21}=0,\qquad
+ M_{12}+u_1h_0M_{22}=u_1 I_3 .
+\]
+Taking the off-diagonal and diagonal entries on the axes gives,
+for \(l=u_1h_0\) and \(\rho=(1,l)\),
+\[
+ \rho B=0,\qquad \rho C=(0,u_1).
+\]
+Since \(l(1-\delta)=2u_1\), we obtain the shared eigenvalue
+condition
+\[
+ K=\operatorname{diag}(u,\delta),\qquad u=1,\qquad
+ \rho(A+C)=\rho(K+2C)=u\rho,\qquad \rho B=0 .
+\]
+At this scale \(x=\delta+2r,b,r,i\) are small, \(v(s)>0\)
+and \(T_4=Qs^4\ne0\). We use these conditions in
+Section~\ref{sec:shared}.

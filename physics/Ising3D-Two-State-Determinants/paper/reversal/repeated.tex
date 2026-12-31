@@ -1,0 +1,357 @@
+\section{A repeated root and a second scale}\label{sec:repeated}
+
+At the second pole of Section~\ref{sec:reduction} we have
+\[
+  \bar r=\bar a=\bar h=1,\qquad
+  \bar b=\bar d=\bar e=\bar g=\bar i=0.
+\]
+The characteristic polynomial of $K=A-C$ reduces to $(T-1)^2$.
+The issue is whether this double root can split in characteristic
+zero. To isolate the splitting, put $x=(a-c)/2$. Since $\bar x=1$
+and $\det K=d+f-ac+h\equiv1\pmod{\mm}$, we may divide the blocks
+and $s$ by $x$ and retain the same residues. In the normalized
+coordinates $\tr K=2$, and we write
+\begin{equation}\label{eq:repeated-coordinates}
+ \begin{aligned}
+   a&=1+u,\qquad c=u-1,\qquad f=c^2/2,\\
+   J&=\det K-1,\qquad h=1+J-d-f+ac .
+ \end{aligned}
+\end{equation}
+All seven parameters $u,b,d,e,g,i,J$ lie in $\mm$, and $v(s)>0$.
+The characteristic polynomial is now $(T-1)^2+J$. We compare the
+given point with the point obtained by setting $J=0$ in the
+invariant polynomials and fixing the other six parameters.
+A degree bound at $J=0$ will imply decay there and supply the scale
+for the six parameters once we have proved that $J$ vanishes.
+
+\subsection{A degree bound at \texorpdfstring{$J=0$}{J = 0}}
+
+As in Section~\ref{sec:walks}, write $X=t^2$ and
+$Z_j=t(z_j+z_j^{-1})$. On one axis, suppressing the index, put
+\[
+  Y_0=1+X-Z,\qquad \tau=1-X,\qquad
+  R_0=\frac{(Z-2X)^2}{Y_0}
+     =Y_0-2\tau+\frac{\tau^2}{Y_0}.
+\]
+For the expansion about the residue point we give $e$ weight two
+and $u,b,d,g,i$ weight one. In this grading the factor $e$ in
+\eqref{eq:walks-tensor} accounts for the quadratic factor coupling
+two axes.
+
+\begin{lemma}\label{lem:repeated-degree}
+At $J=0$, for every $m\ge0$ the weight-$m$ part of $L$ is a
+polynomial in $X$ of degree at most $m$. The same bound holds for $\Norm(P)$ and
+$-\Dop_X L/3$, both of which have coefficients in
+$\Z[1/2][u,b,d,e,g,i]$ as series in $X$.
+\end{lemma}
+
+\begin{proof}
+At $J=0$ we have $\tr K=2$, $\det K=1$, and
+$\det(I-XK^2)=\tau^2$. Substitution in the single-axis factors
+of~\eqref{eq:walks-tensor} gives
+\begin{equation}\label{eq:repeated-axis}
+ \begin{aligned}
+ \frac{F}{Y_0}
+   &=1-(u-b)Z+\bigl(u^2+2(u-d)-2g+2i\bigr)X\\
+   &\quad +(d-u+e-ub+g)R_0,\\
+ \frac{H}{Y_0}
+   &=1-uZ+\bigl(u^2+2(u-d)\bigr)X+(d-u+2e)R_0 .
+ \end{aligned}
+\end{equation}
+For the last term of \eqref{eq:walks-tensor} we use
+\[
+ \frac{\tau^2(Z_j-Z_k)^2}{Y_{0,j}Y_{0,k}}
+ =Y_{0,j}R_{0,k}+Y_{0,k}R_{0,j}
+   -2(Z_j-2X)(Z_k-2X).
+\]
+Thus $P/\prod_jY_{0,j}$ has weight-zero part one, and its
+weight-$m$ part has total degree at most $m$ in $X,Z_j,R_{0,j}$.
+The same bound holds for its formal logarithm since weights and
+degree bounds add under multiplication.
+
+For $k\ge0$, applying the binomial theorem and Lemma~\ref{lem:moment}
+to $Y_0=(1-tz)(1-t/z)$ gives
+\begin{equation}\label{eq:repeated-moments}
+  \CT Y_0^k=N_{k+1}(X),\qquad
+  \CT Y_0^{-k-1}=\frac{N_{k+1}(X)}{\tau^{2k+1}} .
+\end{equation}
+
+Replacing $Z$ by $1+X-Y_0$ and $R_0$ by $Y_0-2\tau+\tau^2/Y_0$
+preserves the degree bound if we count $X,Y_0,\tau^2/Y_0$ as
+generators of degree one. Pairing $Y_0$ with $\tau^2/Y_0$ gives
+$\tau^2$ of degree two. For any remaining power $k\ge1$,
+\eqref{eq:repeated-moments} gives $N_{k+1}(X)$ or $\tau N_k(X)$
+as its constant term, both of degree $k$. Taking constant terms
+one axis at a time therefore preserves the bound.
+Since $\CT\log Y_{0,j}=0$, this proves the claim for $L$.
+Exponentiation and Euler differentiation preserve the bound.
+Integrality follows from Lemma~\ref{lem:norm} and
+Proposition~\ref{prop:walks-rooted}, respectively, under
+substitution~\eqref{eq:repeated-coordinates}.
+\end{proof}
+
+\subsection{The double root in characteristic zero}
+
+Write
+\[
+  W(J)=-\tfrac13\Dop_X L(J)=\sum_{n\ge1}T_{2n}(J)X^n .
+\]
+Choose $\epsilon>0$ so that each of $u,b,d,e,g,i$ has valuation
+at least its weight times $\epsilon$. Every monomial in $[X^n]W(0)$
+has weight at least $n$ by Lemma~\ref{lem:repeated-degree}, whence
+$v([X^n]W(0))\ge n\epsilon$. At a match the coefficients of $W(J)$
+also decay by \eqref{eq:reduction-match}. Thus the coefficients of
+$W(J)-W(0)$ must decay.
+
+To detect a nonzero $J$, form the polynomial quotient
+$(W(J)-W(0))/J$ coefficientwise before reduction. Its coefficients
+are integral by Proposition~\ref{prop:walks-rooted}. Since all seven
+parameters are small, the reduction of this quotient is the reduction
+of $[J]W(J)$ at $u=b=d=e=g=i=0$. We compute the latter coefficient
+in characteristic zero.
+At these parameter values $F=H=Y_0$ when $J=0$, and
+\[
+  H=Y_0+J(XZ-X^2)-J^2X^2 .
+\]
+In the first variation of~\eqref{eq:walks-tensor} the $F$ derivatives
+cancel. Passing to the logarithm and taking constant terms gives
+three equal contributions from the $H$ derivatives, cancelling the
+divisor three in $W$. We obtain
+\[
+  -\Dop_X\CT\frac{XZ-X^2}{Y_0}
+   =-\Dop_X\frac{X^2}{1-X},
+\]
+using $Z=1+X-Y_0$. The coefficient at $X^n$ is $-n$ for $n\ge2$.
+If $J\ne0$, the coefficients of $W(J)-W(0)$ would therefore have
+valuation exactly $v(J)$ whenever $n\ge2$ and $3\nmid n$, contrary
+to decay. Thus $J=0$ and the characteristic polynomial of $K$ is
+$(T-1)^2$ for either Jordan form.
+
+\subsection{The second scale}
+
+The degree bound now lets us rescale the six remaining parameters
+according to their weights. They cannot all vanish, since this would
+give $P=\prod_j Y_{0,j}$ and $T_4=0$. Choose $\rho$ with
+\[
+  v(\rho)=\min\bigl(v(u),v(b),v(d),v(e)/2,v(g),v(i)\bigr)>0,
+\]
+extending the field if necessary. Here $B,D,I$ denote scalar
+coordinates, and $V_n$ denotes a rescaled walk coefficient. Put
+\begin{equation}\label{eq:repeated-scale}
+ \begin{aligned}
+ (M,B,D,E,G,I)&=(u/\rho,b/\rho,d/\rho,e/\rho^2,g/\rho,i/\rho),\\
+ Y&=\rho X,\qquad y=s^2/\rho,\qquad V_n=T_n/\rho^{n/2}
+ \quad (n\text{ even}).
+ \end{aligned}
+\end{equation}
+The six coordinates are integral and at least one is a unit.
+By Lemma~\ref{lem:repeated-degree} every monomial of $T_{2n}$
+and of $[X^n]\Norm(P)$ has weight at least $n$. Hence each acquires
+a factor $\rho^n$, cancelling the denominator in $X^n=Y^n/\rho^n$.
+At each $Y$-degree the norm and the divided derivative are therefore
+integral polynomials in the normalized coordinates and $\rho$.
+For every even $n\ge4$ the matching equations become
+\begin{equation}\label{eq:repeated-match}
+   V_n=V_4 z_n y^{n/2-2},\qquad V_4=Qy^2\ne0 .
+\end{equation}
+For $n=4\cdot3^j$, Lemma~\ref{lem:euler} gives
+$0\le v(V_n)=v(Q)+(n/2)v(y)$. Letting $j$ tend to infinity
+shows that $v(y)\ge0$. If $v(y)=0$, we may take $\rho=s^2$ in
+\eqref{eq:repeated-scale} and hence $y=1$.
+
+\begin{lemma}\label{lem:repeated-residues}
+At a match we have
+\[
+  \bar D=\bar M,\qquad \bar E=\bar G=\bar I=0,\qquad
+  (\bar M,\bar B)\ne(0,0).
+\]
+\end{lemma}
+
+\begin{proof}
+For even $n\ge4$ write $A_n\in\F_3[M,B,D,E,G,I]$ for the form
+whose value on the reduced coordinates is $\bar V_n$. To compute
+$A_n$, substitute in the walk polynomial $T_n$ the expressions
+\[
+ \begin{aligned}
+ a&=1+\rho M,& b&=\rho B,& r&=(\rho M-1)/2,\\
+ d&=\rho D,& e&=\rho^2 E,& g&=\rho G,\\
+ h&=(\rho^2 M^2-1)/2+\rho(M-D),&&& i&=\rho I .
+ \end{aligned}
+\]
+and reduce the coefficient of $\rho^{n/2}$ modulo three. The result
+is homogeneous of weight $n/2$ with $E$ of weight two and all other
+variables of weight one. For $n=6,12,18,24,30$ we check after
+collecting terms that every exponent in $A_n$ is a multiple of
+three. Dividing these exponents by three gives $A_n^{1/3}$.
+In particular
+\[
+ \begin{aligned}
+ A_4&=M^2-D^2+E-I^2,\qquad A_6=I^3,\qquad A_{18}=I^9,\\
+ A_{12}^{1/3}
+    &=M^2-D^2+E+I^2+B(M-D+G)+DG+G^2 .
+ \end{aligned}
+\]
+
+If $y=1$ and $V_4$ is a unit, put $\theta=\bar V_4$. Since
+$\bar z_6=\bar z_{18}=-1$, the equations at lengths six and
+eighteen give $\bar I^3=\bar I^9=-\theta$. Thus
+$(-\theta)^3=-\theta$, so $\theta=\pm1$ and $\bar I=-\theta$.
+In all other cases
+$\bar V_n=0$ for even $n\ge6$ by~\eqref{eq:repeated-match} and
+integrality of $z_n$. Then $\bar I=0$ and we set $\theta=0$,
+leaving $\bar V_4$ unrestricted.
+
+For $\theta=\pm1$ introduce a homogenizing variable $Z$ of weight one and
+put $I=-\theta Z$. Form the homogeneous ideal generated by
+\[
+    A_n-\theta\bar z_n Z^{n/2},
+     \qquad n\in\{4,8,10,12,14,16,20,22\},
+\]
+replacing the entire generator at $12$ by its cube root.
+At $Z=1$ all these generators vanish on the reduced coordinates.
+For $\theta=0$ omit $Z$, put $I=0$ and take $A_n$ for every even
+$n$ from $8$ to $32$ except $18$, replacing the generators at
+$12,24,30$ by their cube roots. In each case taking cube roots
+preserves the zero set. The following ideal memberships suffice.
+\[
+\begin{array}{ccl}
+ \toprule
+ \theta & \text{weight} & \text{targets} \\
+ \midrule
+  1 &27 & Z^{27} \\
+ -1 &27 & Z^{27} \\
+  0 &20 & E^{10},\ G^{20},\ (D-M)^{20} \\
+ \bottomrule
+\end{array}
+\]
+For a target of weight $m$, form a matrix whose rows are the
+coefficient vectors of each generator of weight $d\le m$ multiplied
+by every monomial of weight $m-d$. Index columns by exponent vectors
+in $(E,G,D,B,M,Z)$, omitting $Z$ in the last case. Row reduction
+over $\F_3$ leaves zero remainder for each target. The graded
+reductions of Section~\ref{sec:verification} implement the same
+membership test.
+
+The first two rows of the table rule out $\theta=\pm1$ by
+evaluation at $Z=1$. The last row gives $\bar E=\bar G=0$ and
+$\bar D=\bar M$. Since $\bar I=0$ in this case, at least one of
+$M,B$ must be a unit.
+\end{proof}
+
+The computational supplement extracts the same generators using
+the original walk weights. In the substitution for $T_n$ above,
+set $\rho=1$, restore the repeated root $x$ by writing
+\[
+ a=M+x,\qquad r=(M-x)/2,\qquad
+ h=(M^2-x^2)/2+Mx-D ,
+\]
+and take $i=B^2+E-\theta Z$. The variable $Z$ has weight two in
+the walk grading and one in the new grading. In the latter grading
+using $B^2+E$ in place of a factor $I$ raises the weight, so by
+Lemma~\ref{lem:repeated-degree} it cannot affect the weight-$n/2$
+part. If a monomial has exponents $m,b',e',j$ on $M,B,E,x$,
+respectively, let $d'$ be its new weight after setting $x=1$.
+Homogeneity in the walk grading gives
+$2d'-n=m+b'+2e'-j$. Thus we keep exactly the terms for which
+this difference is zero. The same rule applies after taking a cube
+root and dividing all degrees by three.
+
+\subsection{Decay at the second scale}
+
+To prove $v(y)>0$ it remains to exclude $y=1$. We do so by
+bounding the coefficients of the logarithm of
+$\mathcal C_\rho(Y)=\Norm(P)|_{X=Y/\rho}$ uniformly from below
+in valuation.
+
+First we claim $\mathcal C_\rho(Y)\equiv1\pmod{\mm}$. Only the
+weight-$m$ part of $[X^m]\Norm(P)$ contributes to the residue of
+$[Y^m]\mathcal C_\rho$. By integrality and
+Lemma~\ref{lem:repeated-residues} we may compute it on lifts with
+$D=M$ and $E=G=I=0$. This sets $d=u$ and $e=g=i=0$.
+Now~\eqref{eq:repeated-axis} becomes
+\[
+ \frac F{Y_0}=1-(u-b)Z+u^2X-ubR_0,\qquad
+ \frac H{Y_0}=1-uZ+u^2X .
+\]
+The cross term proportional to $e$ vanishes. Any use of $u^2X$
+or $ubR_0$ in the logarithm gives degree strictly below the weight
+by the proof of Lemma~\ref{lem:repeated-degree}. The remaining
+terms at weight $m>0$ are homogeneous of degree $m$ in the $Z_j$.
+Their constant terms vanish or have degree $m/2<m$ in $X$.
+The strict degree bound persists on exponentiating in characteristic
+zero, proving the claim for the integral norm.
+
+For a uniformizer $\pi$ we now have
+$\mathcal C_\rho-1\in\pi Y\OO[[Y]]$. Expanding the logarithm
+bounds all its coefficient valuations below by
+$\inf_{k\ge1}(k v(\pi)-v_3(k))>-\infty$. If $y=1$, then for $n\ge2$
+\[
+ [Y^n]\log\mathcal C_\rho=-3V_4 z_{2n}/n .
+\]
+At $n=2\cdot3^j$ this has valuation $1+v(V_4)-j$ by
+Lemma~\ref{lem:euler}, contradicting the uniform lower bound.
+Consequently $v(y)>0$, so the coefficients of the logarithm
+decay also in the variable $Y$.
+
+\subsection{The remaining parameters}
+
+The residues in Lemma~\ref{lem:repeated-residues} suggest measuring
+the deviations from $D=M$ and $E=G=I=0$. We use the coordinates
+\[
+ p=D-M,\qquad q=G-\rho MB,\qquad \ell=2I-2\rho MB .
+\]
+All of $p,E,q,\ell,\rho$ lie in $\mm$. The shifts by $\rho MB$
+ensure that the terms involving $R_0$ in \eqref{eq:repeated-axis}
+vanish when $p=E=q=0$. Our last task at this scale is to show that
+\begin{equation}\label{eq:repeated-nonzero}
+              (p,E,q)\ne(0,0,0).
+\end{equation}
+Suppose all three vanish. Then $d=u$, $e=0$, $g=ub$ and
+$2i=2ub+\rho\ell$. In~\eqref{eq:repeated-axis} we get
+$H_j/Y_{0,j}=L_j$ and $F_j/Y_{0,j}=L_j+U_j$, where
+\[
+ L_j=1-uZ_j+u^2X,\qquad U_j=bZ_j+\rho\ell X .
+\]
+Consequently~\eqref{eq:walks-tensor} gives
+\[
+  R=\frac{P}{\prod_jY_{0,j}}
+   =\prod_j L_j-\sum_{\rm cyc} L_jU_kU_n-2\prod_j U_j .
+\]
+If $U_j$ vanishes identically, the factorization
+$L_j=(1-utz_j)(1-ut/z_j)$ gives $\CT\log R=0$, contradicting
+$T_4\ne0$. Otherwise we can reduce to two cases by replacing $t$
+by $\kappa t$ and absorbing $\kappa$ into $u$. For $b\ne0$ take
+$\kappa=b^{-1}$, so that
+$U_j=Z_j+\nu X$ with $\nu=\rho\ell/b^2$. For $b=0$ take
+$\kappa^2=(\rho\ell)^{-1}$, giving $U_j=X$.
+
+For either normalized expression let $C_n=-n[t^n]\CT\log R/6$.
+Since the removed $Y_{0,j}$ have zero constant-term logarithm,
+$C_n=\kappa^n T_n$. Thus with $\xi=(\kappa s)^2$ and
+$\omega=C_4^{-1}$ we must have
+\[
+  1-\omega C_4=0,\qquad
+  C_n-z_n C_4\xi^{n/2-2}=0\qquad(n=6,8,10,12).
+\]
+To compute these five polynomials, write $R_m=[t^m]R$ and use
+the recurrence for $t(\partial_t R)/R$ successively for $1\le m\le12$,
+\[
+  B_m=mR_m-\sum_{j=1}^{m-1}R_j B_{m-j},\qquad
+  C_m=-\CT B_m/6 .
+\]
+On each axis replace $(z_j+z_j^{-1})^k$ independently by zero for
+odd $k$ and by $\binom{k}{k/2}$ for even $k$. Equivalently, evaluate
+$T_m$ at
+\[
+ (a,b,r,d,e,g,h,i)
+ =\left(1+u,b,\frac{u-1}2,u,0,ub,\frac{u^2-1}2,ub+\frac\eta2\right)
+\]
+with $(b,\eta)=(1,\nu)$ or $(0,1)$.
+In the first case $C_4=2(2u+\nu)^2+4$ and in the second
+$C_4=2$, $C_6=6u^2+2$. The four ratios $z_n$ in order are
+$11,125,1650,24044$. In both cases the reduced Gr\"obner basis over
+$\Q$ is $\{1\}$ in graded reverse lexicographic order on
+$(\nu,u,\xi,\omega)$, omitting $\nu$ in the second case. Thus
+neither system has a solution. This proves~\eqref{eq:repeated-nonzero}
+and allows us to use the finite minimum of $v(p),v(E),v(q)$ in
+the pole comparisons that follow.

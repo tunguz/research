@@ -1,0 +1,380 @@
+\section{From coefficient decay to exact equations}\label{sec:decay}
+
+Rescaling a putative match can force its coefficients to tend to
+zero at a place over three. We use this decay in two ways. First
+it determines the reduction of $\exp L$ whenever $P$ is integral.
+Then, for expansions in small parameters, it forces entire groups
+of principal parts to vanish in characteristic zero. In the latter
+argument the truncation in the parameters must work simultaneously
+in every degree of the series.
+
+By Proposition~\ref{prop:arithmetic-rational} we may fix a match
+over a number field. Choose a place over three and work
+in a finite extension of its completion, enlarging it when needed.
+Write $\OO$ for the valuation ring, $\mm=(\pi)$ for its maximal ideal,
+$\kk$ for the residue field and $v(3)=1$, $v(0)=+\infty$. A bar
+denotes reduction. We call elements of $\mm$ small and elements
+of $\OO$ integral. A sequence decays if its valuations tend
+to $+\infty$. We use $v(n)=v_3(n)$ for rational integers and set
+$\Z_{(3)}=\{a/b:a,b\in\Z,\ 3\nmid b\}$.
+A required rational valuation can always be realized in a finite
+extension by adjoining a root of a power of three.
+No uniform bound on the ramification index is needed.
+
+Multiply all three blocks by $s\ne0$. We retain $P,L,T_n$ for
+the resulting determinant, logarithm and traces. Homogeneity gives
+\begin{equation}\label{eq:scaled}
+ L=-w F_3(st),\qquad T_n=Qz_ns^n,\qquad
+ -\tfrac13\Dop_X L=\sum_{n\ge1} T_{2n} X^n,\qquad X=t^2,
+\end{equation}
+where $\Dop_X=X\partial_X$ and the middle equality holds for
+every even $n\ge4$. By Lemma~\ref{lem:euler}, at all such orders
+\[
+ v([t^n]L)\ge v(w)+nv(s)-v_3(n),\qquad
+ v(T_n)\ge v(Q)+nv(s)
+\]
+and the odd coefficients vanish. Hence for $v(s)>0$ both $L$ and
+its divided derivative have decaying coefficients. These estimates
+require no upper bound on the order of the coefficient.
+
+\subsection{The multiplicative constant term}
+
+Although the logarithm involves denominators of arbitrarily high
+valuation, its constant term can be exponentiated by a construction
+over the coefficient ring. We denote this operation by $\Norm$.
+
+\begin{lemma}\label{lem:norm}
+For $P\in 1+tR[\mathbf z^{\pm1}][[t]]$ over a commutative ring
+there is a multiplicative operation $P\mapsto\Norm(P)\in 1+tR[[t]]$
+commuting with ring maps. Over a $\Q$-algebra it is
+$\exp(\CT\log P)$.
+\end{lemma}
+\begin{proof}
+In order of increasing degree $d$ remove one factor
+$1-a_{d,\nu}t^d\mathbf z^\nu$ for each monomial of the current
+degree, choosing $a_{d,\nu}$ to leave coefficient zero on division.
+This constructs a unique product, finite through any fixed order.
+Define $\Norm(P)$ by retaining just the factors with $\nu=0$.
+The construction uses integer polynomials in the coefficients
+of $P$ and thus commutes with ring maps. Over a $\Q$-algebra the
+logarithmic identity follows because a positive multiple of a nonzero
+exponent vector never vanishes. Multiplicativity then holds as a
+polynomial identity in universal coefficients over $\Z$, hence over $R$.
+\end{proof}
+
+The same construction works with a positive grading on the monomials
+of several parameters, provided only finitely many occur at any
+bounded degree. We will also use phases expanded at infinity, with
+each exponent bounded above at each degree. To compute a constant
+term through fixed degree one may discard sufficiently negative
+exponents first. Indeed a product uses boundedly many nonconstant
+factors, all with a common upper bound on each phase exponent. A
+discarded power cannot be compensated by the others. This proves
+stabilization of each coefficient, including for products and inverses
+of norms.
+
+To detect the first nontrivial factor of a reduced norm, we follow
+one sequence of indices obtained by successive multiplication by three.
+
+\begin{lemma}\label{lem:unit-factor}
+If $P$ is integral and the coefficients of $\Dop_t\log\Norm(P)$
+decay, then $\overline{\Norm(P)}=1$.
+\end{lemma}
+\begin{proof}
+Write $\Norm(P)=\prod_{d\ge1}(1-a_dt^d)$. If $D$ is the first
+index with $a_D$ a unit, take $n=D3^j$. In
+\[
+ -[t^n]\Dop_t\log\Norm(P)=\sum_{d\mid n}d\,a_d^{n/d}
+\]
+the term with $d=D$ has valuation $v(D)$. Every other divisor
+with $v(d)\le v(D)$ divides $D$ properly. There are finitely many
+such divisors, and $a_d\in\mm$ for each of them. Their terms
+therefore decay as $j\to\infty$. All remaining terms have valuation
+at least $v(D)+1$. For all sufficiently large $j$ the sum has
+valuation exactly $v(D)$, contradicting decay.
+\end{proof}
+
+\subsection{Precision and projection}
+
+We will expand the logarithm in small parameters, with coefficients
+that are rational functions of a series variable $Y$. The orders
+of their poles can increase with the parameter degree. To extract a
+principal part after evaluation we first work modulo a fixed power
+of $\pi$, where a uniform estimate reduces the expansion to a finite
+sum of rational functions.
+
+Two estimates control the denominators in formal logarithms.
+If $Z\equiv1$ modulo the parameter ideal and its coefficients
+are integral, a coefficient of parameter degree $m>0$ in $\log Z$
+loses at most $\lfloor\log_3 m\rfloor$ in valuation, since only
+powers $1,\ldots,m$ of $Z-1$ occur. For $\log(1+E)$, suppose
+instead that $E$ has zero constant term in $t$ and every coefficient
+has valuation at least $\eta>0$. The term $(-1)^{j-1}E^j/j$ then
+has valuation at least
+\begin{equation}\label{eq:tail}
+ j\eta-v_3(j)
+\end{equation}
+uniformly in the $t$-degree. After evaluation at small parameters,
+the first bound likewise gives a valuation tending to infinity with
+$m$. Both bounds permit truncation before taking constant terms.
+
+Let $\mathcal S$ be a finite set in $\OO$ and put
+\[
+ \mathcal R=\OO[Y,Y^{-1},(1-cY)^{-1}:c\in\mathcal S].
+\]
+For each nonzero $\xi\in\kk$, group together all factors $1-cY$
+with $\bar c=\xi$. Their poles reduce to $\xi^{-1}$. Denote by
+$\Pi_\xi$ the projection onto fractions whose denominators are
+products of factors in this group and whose numerator degree is
+strictly less than the denominator degree. Its complement is the
+ring obtained by omitting the group's factors from $\mathcal R$.
+Factors reducing to one always belong to the complement.
+
+\begin{lemma}[Uniform precision]\label{lem:decay}
+This projection is defined integrally, commutes with $\Dop_Y$ and
+respects reduction modulo every $\pi^b$. Let $u$ be a finite tuple
+of small elements and consider
+\[
+ H(Y)=\sum_\alpha u^\alpha h_\alpha(Y),\qquad
+ h_\alpha\in \mathcal R[1/3].
+\]
+Suppose $\pi^{b_m} h_\alpha\in\mathcal R$ for $|\alpha|=m$ and
+$m\epsilon-b_m v(\pi)\longrightarrow+\infty$, where
+$\epsilon=\min v(u_i)>0$ after zero entries are omitted.
+If the coefficients of the expansion of $H$ at zero decay in
+positive degree, then $\Pi_\xi H=0$ for every nonzero $\xi$.
+\end{lemma}
+\begin{proof}
+We first construct the projection on $\mathcal R$.
+Let $A$ be a product of the factors in the group and $B$ a
+product of complementary factors, including powers of $Y$ if
+needed. The leading coefficient of $A$ is a unit. On the finite
+free module $\OO[Y]/(A)$, multiplication by $B$ is invertible
+modulo $\mm$ by coprimality, hence invertible over $\OO$. For
+$N/(AB)$ take the remainder of $NB^{-1}$ modulo $A$ as the
+numerator over $A$. Subtracting this proper fraction leaves a
+fraction over $B$. Uniqueness follows from the same remainder
+calculation on a common denominator, both over $\OO$ and over
+$\OO/\pi^b$. In particular the projection is independent of the
+chosen denominator and commutes with reduction. Each summand is
+closed under products and preserved by $\Dop_Y$, so $\Pi_\xi$
+commutes with $\Dop_Y$.
+
+Now multiply $H$ by a fixed power of $\pi$ to clear any initial
+losses. The bound $m\epsilon-b_m v(\pi)$ ensures that for each
+$b\ge1$ the sum modulo $\pi^b$ has only finitely many nonzero
+terms, uniformly in the exponent of $Y$. This defines the
+projection of the sum by reduction at each precision.
+
+Fix $b$. The expansion map from the reduction of $\mathcal R$ to
+$(\OO/\pi^b)((Y))$ is injective, as one sees by clearing a common
+denominator. The finite sum has bounded negative support at zero,
+and decay makes its positive tail zero modulo $\pi^b$. Its
+expansion is therefore a Laurent polynomial. By injectivity the
+sum itself equals this Laurent polynomial at the chosen precision,
+so its projection vanishes. Letting $b$ tend to infinity and
+cancelling the fixed power of $\pi$ proves the assertion. The
+argument allows unbounded pole orders and keeps all poles with
+the same residue together.
+\end{proof}
+
+When the only possible pole away from zero and infinity is at
+$Y=1$, we can apply the lemma to a derivative and recover the
+principal coefficients of the original series individually.
+
+\begin{corollary}\label{cor:principal}
+Suppose the coefficients of a formal series $\Phi$ in small
+parameters are rational functions with only Laurent powers of $Y$
+and powers of $\tau=1-Y$ in their denominators. Suppose the
+expansion of $\Dop_Y\Phi$ at zero is integral coefficientwise
+in the parameters and decays in positive $Y$-degree after evaluation.
+For $k\ge1$, let $P_k$ be the coefficient of $\tau^{-k}$ in
+$\Phi$ before evaluation. Then $kP_k$ is integral coefficientwise,
+$P_k$ converges at the given parameters and its value is zero.
+\end{corollary}
+\begin{proof}
+Clearing the denominator of each rational coefficient of
+$\Dop_Y\Phi$ leaves an integral polynomial by its Laurent
+expansion at zero. Thus the derivative has coefficients in
+$\mathcal R$ with $\mathcal S=\{1\}$. Since
+$\Dop_Y=(\tau-1)\partial_\tau$, the coefficient of $\tau^{-k}$
+in the derivative is
+\[
+ (k-1)P_{k-1}-kP_k
+\]
+with the first summand interpreted as zero for $k=1$. Induction
+gives integrality of $kP_k$, hence convergence for each fixed $k$.
+By Lemma~\ref{lem:decay} the derivative has zero projection after
+evaluation. Taking the coefficient of $\tau^{-k}$ at each precision
+shows that the displayed difference vanishes after evaluation.
+A second induction, now in characteristic zero, gives $P_k=0$
+at the chosen parameters for every $k\ge1$.
+\end{proof}
+
+Uniformity in $Y$ is essential here. For example, at $u=\pi$
+the Taylor series of
+$(1-Y)^{-1}-\sum_{j\ge0}(u/\pi)^jY^j$ is zero, whereas projection
+before evaluation retains the entire pole. The polynomial tail
+violates the uniform hypothesis.
+
+For a multiplicative constant term, the same projection isolates a
+factor of the norm. Expansion at infinity makes it possible to
+recover that factor from its logarithm after evaluation.
+
+\begin{lemma}[Separation of a norm]\label{lem:split}
+Let $Z\in1+(\mathbf u)\mathcal R[[\mathbf u]]$ and fix one
+nonzero group. There is a unique factorization $Z=Z_A Z_B$ into
+series with constant term one whose positive parameter coefficients
+belong respectively to the proper part and its complement. We have
+$\Pi_\xi\log Z=\log Z_A$. If this projected logarithm vanishes
+after evaluation at small parameters, the evaluated $Z_A$ equals one.
+\end{lemma}
+\begin{proof}
+At each parameter degree subtract the product terms already fixed
+at lower degrees. The unique additive decomposition of the remainder
+determines the new coefficients of $Z_A$ and $Z_B$. Each summand
+is closed under products, so applying $\Pi_\xi$ to
+$\log Z=\log Z_A+\log Z_B$ leaves precisely $\log Z_A$.
+Evaluation converges by the parameter-degree bound on logarithms.
+
+Expand the proper part at infinity, where each element is in
+$Y^{-1}\OO[[Y^{-1}]]$ because the leading coefficients are units.
+This expansion is injective at every precision by clearing
+denominators. Each coefficient of the logarithm at infinity uses
+only finitely many products of the coefficients of $Z_A-1$.
+It therefore commutes with evaluation. The formal logarithm on
+$1+Y^{-1}\mathrm{Frac}(\OO)[[Y^{-1}]]$ is injective, proving the
+claim.
+\end{proof}
+
+\subsection{One-axis moments and straight factors}
+
+The straight product of Section~\ref{sec:walks} separates the three
+axes. The basic constant term for one pair of opposite rays has
+a single pole at $X=1$. Its symmetric numerator will also be used
+when changing the point of expansion.
+
+\begin{lemma}\label{lem:moment}
+Let $D=(1-tz)(1-t/z)$ and $X=t^2$. For every $j\ge1$,
+\[
+ \CT_z D^{-j}=\frac{N_j(X)}{(1-X)^{2j-1}},\qquad
+ N_j(X)=\sum_{a=0}^{j-1}\binom{j-1}{a}^{\!2}X^a .
+\]
+In particular $N_j(1)=\binom{2j-2}{j-1}$.
+\end{lemma}
+\begin{proof}
+Put $m=j-1$. Expanding both factors and matching their powers gives
+\[
+ \CT_z D^{-j}=\sum_{n\ge0}\binom{n+m}{m}^{\!2}X^n
+ =\frac{1}{m!}\left(\frac{\dd}{\dd X}\right)^m
+       \frac{X^m}{(1-X)^{m+1}} .
+\]
+By the product rule the numerator over $(1-X)^{2m+1}$ is
+\[
+ \sum_{r=0}^m\binom mr\binom{m+r}{r}X^r(1-X)^{m-r}.
+\]
+Use Vandermonde's identity
+$\binom{m+r}{r}=\sum_{a=0}^r\binom ma\binom ra$ and sum first
+over $r$. Since $\binom mr\binom ra=\binom ma\binom{m-a}{r-a}$,
+the binomial theorem gives the claimed numerator. Vandermonde's
+identity at $X=1$ gives its stated value.
+\end{proof}
+
+For the rest of this subsection suppose $a,d\in\OO$ and $P$ is
+integral with $\bar P=\overline{P_0}$, where we write the straight
+product of Section~\ref{sec:walks} as
+\[
+ F(U)=1-aU+dU^2,\qquad
+ P_0=\prod_{\nu=1}^3 F(tz_\nu)F(t/z_\nu).
+\]
+Put $E=P-P_0$. Since $\CT\log P_0=0$, we have
+\begin{equation}\label{eq:decay-straight}
+ L=\sum_{j\ge1}\frac{(-1)^{j-1}}{j}\CT\frac{E^j}{P_0^j}.
+\end{equation}
+The inverse of $P_0$ is integral and $E$ has zero constant term
+in $t$. Every coefficient of $E/P_0$ has valuation at least
+$\eta=v(\pi)>0$. Thus \eqref{eq:tail} bounds the $j$th summand
+uniformly in the degree. We first compare the resulting bound on
+$L$ with the exact valuations along $4\cdot3^k$.
+
+\begin{lemma}\label{lem:straight}
+Under these assumptions a match with $v(s)=0$ is impossible.
+\end{lemma}
+\begin{proof}
+The quantity $c_*=\min_{j\ge1}(j\eta-v_3(j))$ is finite, so
+$v([t^n]L)\ge c_*$ for every $n$. For $n=4\cdot3^k$ this gives
+\[
+ v(T_n)=v\bigl(-n[t^n]L/6\bigr)\ge k-1+c_* .
+\]
+At unit scale, \eqref{eq:scaled} and Lemma~\ref{lem:euler} give
+$v(T_n)=v(Q)$ for every such $n$, contradicting the bound as
+$k\to\infty$.
+\end{proof}
+
+For $v(s)>0$ the coefficients already decay. If $d$ is a unit,
+the rational functions obtained by truncating
+\eqref{eq:decay-straight} satisfy recurrences that propagate any
+eventual valuation bound back to degree one.
+
+\begin{lemma}\label{lem:backward}
+If $d$ is a unit, decay of the coefficients of $L$ implies $L=0$.
+In particular there is no match with $v(s)>0$ in this case.
+\end{lemma}
+\begin{proof}
+Fix a precision $M>0$. By \eqref{eq:tail} we may truncate
+\eqref{eq:decay-straight} at some $J$ with an error of valuation
+at least $M$ in every coefficient. The choice of $J$ may depend
+on $M$ and the valuation of $\pi$ and is independent of the
+coefficient index.
+
+For fixed $j$, every monomial of $E^j$ has a representation
+\[
+ \prod_{\nu=1}^3(tz_\nu)^{r_\nu}(t/z_\nu)^{s_\nu},
+ \qquad 0\le r_\nu,s_\nu\le 2j .
+\]
+Indeed, in $P$ each ray supplies only two rows to the determinant,
+and the factors of $P_0$ obey the same bound. Choose one such
+representation per monomial. Set $h_n=[U^n]F(U)^{-j}$ for $n\ge0$
+and $h_n=0$ for $n<0$. On one axis with exponents $r,s'$ we get
+\[
+ \CT_z\frac{(tz)^r(t/z)^{s'}}{F(tz)^j F(t/z)^j}
+   =\sum_{k\ge0}h_{k-r}h_{k-s'}X^k .
+\]
+Writing $F(U)^j=1+\sum_{i=1}^{2j}c_iU^i$, we have
+$h_n=-\sum_{i=1}^{2j}c_i h_{n-i}$ for every $n\ge1$.
+Thus $H_k=(h_k,\ldots,h_{k-2j+1})^{\mathsf T}=C_j^k H_0$
+for $k\ge0$, with companion matrix $C_j$ invertible over $\OO$
+because $c_{2j}=d^j$ is a unit.
+
+For $k\ge1$, each of $h_{k-r},h_{k-s'}$ is a fixed integral
+linear form in $H_{k-1}$. A shift from $1$ through $2j$ selects
+an entry, and shift zero uses the recurrence. Consequently the
+single-axis series is
+\[
+ h_{-r}h_{-s'}+
+ X\ell\bigl(I-X(C_j\otimes C_j)\bigr)^{-1}(H_0\otimes H_0)
+\]
+for an integral row $\ell$. Since $C_j\otimes C_j$ is invertible
+over $\OO$, the determinant in the denominator has constant term
+one and unit leading coefficient. Its degree
+is the size of the matrix, so the adjugate formula bounds the
+numerator degree by the denominator degree.
+
+Multiplying over axes and taking a common denominator over all
+monomials and $j\le J$ preserves these properties. Write the
+truncation as $A(X)/B(X)$, where $B\in\OO[X]$, $B(0)=1$,
+$\deg A\le m=\deg B$ and $B_m=[X^m]B$ is a unit. The logarithm
+divisors may occur in $A$. For $b_n=[X^n](A/B)$ we have
+\[
+ B_m b_n=-\sum_{k=0}^{m-1}B_k b_{n+m-k}\qquad(n\ge1),
+ \qquad B_k=[X^k]B .
+\]
+Indeed $n+m>\deg A$. Decay of $L$ and the truncation bound give
+$v(b_n)\ge M$ for all sufficiently large $n$. The right side
+uses only indices strictly greater than $n$. Since $B_m$ is a
+unit, descending induction gives the same bound for every $n\ge1$.
+Transferring it back to $L$ and letting $M$ tend to
+infinity proves $L=0$, since $L(0)=0$. At a match with $v(s)>0$
+we have decay by \eqref{eq:scaled} and Lemma~\ref{lem:euler},
+yet $[t^4]L=-3ws^4\ne0$.
+\end{proof}

@@ -1,0 +1,165 @@
+\section{Introduction}\label{sec:intro}
+
+On the square lattice, the Kac--Ward formula expresses the Ising
+pressure as a sum over closed walks. A complex phase at each turn
+accounts for the cancellations in this sum. Can two internal states
+per direction play the same role on the simple cubic lattice?
+We prove that they cannot if the local rule respects the proper
+rotations of the cube in the sense specified below.
+We require equality only after summing over all closed walks of a
+given length and taking the infinite-volume limit. A discrepancy
+for an individual walk or a finite graph could disappear in this sum.
+
+Let $K$ be the common nearest-neighbour coupling in units of thermal
+energy and put $t=\tanh K$. Write $F_3(t)$ for the zero-field pressure
+per site on $\Z^3$ after subtraction of $\log 2+3\log\cosh K$.
+Section~\ref{sec:arithmetic} defines it by a coefficientwise limit of
+free boxes. The first terms are
+\[
+ F_3(t)=3t^4+22t^6+\tfrac{375}{2}t^8+O(t^{10}).
+\]
+Each step has a direction $u\in\mathcal U_0=\{\pm1,\pm2,\pm3\}$ and
+two internal states. We identify $u$ with the corresponding signed
+coordinate vector and write $z^u=z_{|u|}^{\operatorname{sgn}(u)}$.
+For a transition matrix $T$ with $2\times2$ blocks let
+\begin{equation}\label{eq:intro-ct}
+ D=\operatorname{diag}_{u\in\mathcal U_0}(z^u I_2),\qquad
+ L_T(t)=\CT_{\mathbf z}\log\det(I_{12}-tDT).
+\end{equation}
+The constant term in the three independent Laurent variables selects
+walks of zero net displacement. In particular,
+$-n[t^n]L_T=\CT_{\mathbf z}\tr((DT)^n)$ for $n\ge1$.
+
+\begin{theorem}[Uniform turns]\label{thm:main}
+Let $A,B,C\in M_2(\C)$ and assign
+\begin{equation}\label{eq:intro-rule}
+ T_{uv}=A\quad(v=u),\qquad
+ T_{uv}=B\quad(u\perp v),\qquad
+ T_{uv}=C\quad(v=-u).
+\end{equation}
+Then $F_3(t)\ne\lambda L_T(t)$ in $\C[[t]]$ for every $\lambda\in\C$.
+\end{theorem}
+
+The matrices are constant. They may be singular and need not commute.
+For a generic triple, simultaneous conjugation removes three parameters,
+leaving ten including $\lambda$. The theorem also covers exceptional
+orbits, forbidden reversals ($C=0$) and the prescribed multiplier
+$\lambda=1/4$.
+
+\subsection{Rotation symmetry and direction-dependent turns}
+
+A single turning matrix cannot record the orientation of a turn.
+We therefore replace $B$ by a separate $B_{uv}$ for each of the
+24 ordered perpendicular pairs, keeping $A$ and $C$ common to all
+directions. Let $G$ be the proper rotation group of the cube.
+We say that the rule has a \emph{common internal action} if for
+each $g\in G$ there exists $R_g\in\mathrm{GL}_2(\C)$ with
+\begin{equation}\label{eq:intro-action}
+ R_g A R_g^{-1}=A,\qquad R_g C R_g^{-1}=C,\qquad
+ R_g B_{uv}R_g^{-1}=B_{gu,gv}\quad(u\perp v).
+\end{equation}
+One matrix $R_g$ must implement $g$ on every ray. We impose no
+group law on the choices $R_g$. We also allow an independent basis
+change $P_u$ on each ray. This replaces $T_{uv}$ by
+$P_u^{-1}T_{uv}P_v$ and leaves $L_T$ invariant because
+$\operatorname{diag}(P_u)$ commutes with $D$.
+
+\begin{theorem}[Direction-dependent turns]\label{thm:rotations}
+If a rule has a common internal action in some choice of ray bases,
+then $F_3(t)\ne\lambda L_T(t)$ for every complex multiplier.
+A single finite order $N$ suffices to detect failure for all such
+rules and multipliers. The least such $N$ is even and at least $14$.
+\end{theorem}
+
+The bound $14$ is sharp for the spinor family defined in
+Section~\ref{sec:rotations}. We do not determine the least cutoff
+for the whole class. Rotation symmetry of the scalar pressure alone
+does not imply \eqref{eq:intro-action}. Even a rotation-equivariant
+rule lies outside the theorem if no choice of ray bases makes both
+the straight and reversal blocks independent of direction.
+Existence with 24 unrestricted turning matrices remains open.
+
+\subsection{Relation to earlier work}
+
+Onsager's solution of the square-lattice model \cite{Onsager}
+has a closed-walk interpretation through the Kac--Ward formula
+\cite{KW,KacWard}. In the present normalization the planar formula is
+\[
+ F_2(t)=\tfrac12\CT_{z,w}
+ \log\!\big((1+t^2)^2-t(1-t^2)(z+z^{-1}+w+w^{-1})\big).
+\]
+Here straight moves have weight one, reversals are forbidden, and
+left and right turns carry phases $\exp(\pm\mathrm i\pi/4)$.
+The displayed polynomial is the determinant of the resulting
+four-direction Fourier matrix. At each fixed length the proportion
+of starting sites affected by a free boundary tends to zero.
+
+In three dimensions, Regge and Zecchina \cite{RZ} express the finite
+partition function using a signed sum of Pfaffians indexed by spin
+structures. Loebl and Masbaum \cite{LM} establish optimality results
+for the Arf invariant formula for even-subgraph polynomials.
+In such representations the sum precedes the logarithm. Our question
+concerns a single determinant of fixed size, but asks it to recover
+only one bulk series, after all bond variables have been identified.
+This specialization allows cancellations between different edge sets.
+
+The distinction between the isotropic pressure and related functions
+also matters for differential equations. Tu \cite{Tu} treats a wider
+class of formulas at generic anisotropy. An identity on the isotropic
+line need not extend to independent couplings. Li, Li, Qi and Sun
+\cite[Theorem~4.1]{Li} prove a non-holonomicity result for the
+isotropic partition function per site. Passing to the logarithm
+changes the question. The present exclusion leaves D-finiteness of
+the isotropic pressure undecided.
+
+\subsection{How the proof uses infinitely many coefficients}
+
+The main difficulty already occurs with uniform turns. The coefficient
+equations are polynomial, but a hypothetical complex solution need
+not be integral at any prescribed prime. We first pass to a number
+field and prove that the multiplier is rational. We then work at a
+place above three. Clearing the denominators by a common scale makes
+the equations amenable to reduction. If the scale has positive
+valuation, it also forces the target coefficients to decay in the
+local field.
+
+This decay imposes exact conditions on the determinant. At fixed
+arithmetic precision we can discard a tail of the expansion in the
+small parameters, with a cutoff independent of the Taylor order.
+The surviving rational expression must agree with a polynomial at
+that precision. Its principal parts therefore vanish as the precision
+increases. The uniformity is essential because the pole orders in
+the discarded tail can grow. A separate sequence of pressure
+coefficients with known valuations prevents repeated rescaling from
+losing all information.
+
+For reference set $P=\det(I_{12}-tDT)$, $L=L_T$, $X=t^2$ and
+$\Dop_X=X\partial_X$, with the same convention for other variables.
+Write $f_n=[t^n]F_3$ and $V_n=nf_n$. We call a proposed identity a
+\emph{match}. The fourth coefficient forces $\lambda\ne0$, and for
+even $n\ge4$ we use
+\begin{equation}\label{eq:intro-normalization}
+ z_n=\frac{V_n}{12},\qquad T_n=-\frac n6[t^n]L,\qquad
+ Q=-\frac2\lambda,\qquad w=\frac Q2.
+\end{equation}
+Thus $z_4=1$, and a match gives $T_n=Qz_n$, $L=-w F_3$ and
+$T_2=-[t^2]L/3=0$. We reset the local coordinates in each case.
+
+\begin{table}[htbp]
+\centering
+\caption{Structure of the proof and the three pole cases.}\label{tab:intro-map}
+\small
+\begin{tabular}{@{}p{.145\linewidth}p{.82\linewidth}@{}}
+\toprule
+Sections & Main step \\
+\midrule
+\ref{sec:arithmetic}--\ref{sec:walks} & Prove rationality of the multiplier and integrality of the walk polynomials.\\[5pt]
+\ref{sec:decay}--\ref{sec:reduction} & Establish uniform decay estimates and isolate three poles at the prime three.\\[5pt]
+\ref{sec:first}--\ref{sec:shared} & First pole. Force a shared eigenvalue of $A+C$ and $A-C$ and exclude both charts.\\[5pt]
+\ref{sec:repeated}--\ref{sec:straight} & Second pole. Force a double root and exclude both branches at a finer scale.\\[5pt]
+\ref{sec:moments} & Third pole. Compare three moments of unbounded order for arbitrary discriminant.\\[5pt]
+\ref{sec:conclusion}--\ref{sec:rotations} & Assemble the uniform proof and exclude the additional rules allowed by rotations.\\[5pt]
+\ref{sec:verification} & Describe the finite certificates and the Lean proofs of both theorems.\\
+\bottomrule
+\end{tabular}
+\end{table}

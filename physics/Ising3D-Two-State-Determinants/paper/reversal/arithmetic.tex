@@ -1,0 +1,374 @@
+\section{Arithmetic of the pressure}\label{sec:arithmetic}
+
+The arithmetic input to the proof comes from the integrality of
+$\exp F_3$. Its logarithmic derivative satisfies congruences at
+every prime. At three these give control of $z_n$ for all even
+$n\ge4$ and determine its valuation on the subsequence $4\cdot3^j$.
+Using the congruences at varying primes, we also show that any
+match has rational multiplier and admits a realization over a
+number field. The finite calculations require the exact pressure
+coefficients through degree $28$ and the residue of $z_{30}$.
+
+\subsection{Free boxes and integrality}
+
+For a finite graph $G$ let $\partial S$ be the set of vertices of
+odd degree in an edge set $S$, and write
+\[
+ E_G(t)=\sum_{\partial S=\varnothing}t^{|S|}.
+\]
+We use the nearest-neighbour graph of the free box
+$B_{\ell}=\prod_{i=1}^3\{1,\ldots,\ell_i\}\subset\Z^3$ and abbreviate
+$E_{B_{\ell}}$ to $E_{\ell}$. The side lengths count sites. With
+$t=\tanh K$, the zero-field partition function on this graph is
+\[
+  2^{|B_{\ell}|}(\cosh K)^{m_{\ell}} E_{\ell}(t),
+\]
+where $m_{\ell}$ is its number of edges. Expanding the factors
+$1+t\sigma_x\sigma_y$ and summing over spins retains exactly the
+even edge sets. Since $m_{\ell}/|B_{\ell}|$ tends to three, the
+reduced pressure is the coefficientwise limit
+\[
+ F_3(t)=\lim_{\min_i\ell_i\to\infty}
+          \frac{\log E_{\ell}(t)}{|B_{\ell}|}.
+\]
+We establish this limit and the integrality of its exponential by
+counting translates of the support of each monomial. All logarithms
+of series with constant term one and exponentials of series with
+zero constant term are formal.
+
+First assign each edge its own variable. A monomial in the logarithm
+with nonzero coefficient has connected edge support. Indeed, setting
+all variables outside its support to zero factors the even-set
+polynomial over the connected components, so the logarithm splits
+as a sum. This restriction also shows that translations preserve the
+coefficient. The exponents describe a multigraph with all vertex
+degrees even, since every term in the logarithmic expansion is a
+product of even-set monomials.
+
+Let $s_i$ be the coordinate spans of this support, measured in steps.
+Each of the $s_i$ cuts between consecutive layers in direction $i$
+is crossed at least once by connectedness. Summing the multigraph
+degrees on one side of the cut shows that the number of crossings,
+counted with multiplicity, is even. Thus the total degree $n$ satisfies
+\begin{equation}\label{eq:arithmetic-span}
+  n\ge 2(s_1+s_2+s_3).
+\end{equation}
+In particular there are finitely many translation classes at each degree. A class
+has $\prod_i\max(\ell_i-s_i,0)$ placements in $B_\ell$, so its
+multiplicity per site tends to one. This proves the limit, also when
+each axis has its own variable $t_i$. Write $\mathcal F(\mathbf t)$
+for the resulting series and $E_\ell(\mathbf t)$ for the corresponding
+box polynomial. Both specialize on the diagonal to the series above.
+
+Let $\Delta_i$ denote the backward difference in $\ell_i$. Fix any
+degree bound $N$. For $\min_i\ell_i\ge\lfloor N/2\rfloor+2$, the
+placement count in direction $i$ is linear in $\ell_i$ on both
+boxes entering $\Delta_i$ for every class of degree at most $N$.
+Taking one difference in each direction therefore gives multiplicity
+one for each such class. Hence
+\begin{equation}\label{eq:arithmetic-box}
+ \mathcal F(\mathbf t)
+ \equiv \Delta_1\Delta_2\Delta_3\log E_\ell(\mathbf t)
+ \pmod{(t_1,t_2,t_3)^{N+1}} .
+\end{equation}
+Exponentiating the right side gives a product of the eight box
+polynomials, each raised to the power $1$ or $-1$. Each polynomial
+has integer coefficients and constant term one, as does its inverse.
+Since $N$ was arbitrary,
+$\exp\mathcal F(\mathbf t)$ has integer coefficients and constant
+term one. Permuting the axes of a cube shows that it is symmetric.
+
+\subsection{Exact coefficients through degree 28}
+
+Put $f_n=[t^n]F_3$. Bipartiteness makes all odd coefficients zero.
+The even coefficients in Table~\ref{tab:arithmetic-pressure}
+agree with those of Arisue and Fujiwara
+\cite[Table~I]{AF}. In particular, the three orientations of a
+unit square give $f_4=3$.
+
+\begin{table}[htbp]
+\centering
+\caption{Coefficients of the reduced pressure in $t=\tanh K$.}
+\label{tab:arithmetic-pressure}
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+$n$ & $f_n$ & $n$ & $f_n$\\
+\midrule
+ 2 & $0$          & 16 & $18\,059\,031/4$\\
+ 4 & $3$          & 18 & $201\,010\,408/3$\\
+ 6 & $22$         & 20 & $5\,162\,283\,633/5$\\
+ 8 & $375/2$      & 22 & $16\,397\,040\,750$\\
+10 & $1\,980$     & 24 & $266\,958\,797\,382$\\
+12 & $24\,044$    & 26 & $4\,437\,596\,650\,548$\\
+14 & $319\,170$   & 28 & $525\,549\,581\,866\,326/7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an independent computation of the table, a second difference
+in each direction reduces the size of the boxes needed. Extend
+$\log E_\ell$ by zero if any side is nonpositive. The second backward difference of
+$\max(\ell_i-s_i,0)$ is the indicator of $\ell_i=s_i+1$. Hence
+$\prod_i\Delta_i^2$ selects exactly the classes whose smallest
+containing box has side lengths $\ell_i$. By
+\eqref{eq:arithmetic-span} it suffices to compute
+\begin{equation}\label{eq:arithmetic-inclusion}
+ F_3(t)\equiv
+ \sum_{\substack{\ell_1,\ell_2,\ell_3\ge1\\
+                   \ell_1+\ell_2+\ell_3\le17}}
+   \Delta_1^2\Delta_2^2\Delta_3^2\log E_{\ell}(t)
+ \pmod{t^{29}} .
+\end{equation}
+The triples in this sum are ordered, although permutations of the
+same side lengths give identical box polynomials.
+
+The transfer proceeds by layers perpendicular to a longest side.
+For each subset $S$ of the current layer, let $U_S$ count partial
+edge sets by size with odd vertices exactly $S$ and all earlier
+layers even. Initially $U_\varnothing=1$ and all other entries are
+zero. Each edge $xy$ within the layer gives the simultaneous update
+\[
+ U_S\ \longleftarrow\ U_S+t U_{S\mathbin{\triangle}\{x,y\}}
+ \qquad\text{for every }S.
+\]
+The two terms correspond to omitting and taking the edge. To leave
+the current layer even, the bonds to the next layer must start
+precisely at the vertices of $S$. Thus the transfer replaces
+$U_S$ by $t^{|S|}U_S$ and identifies $S$ with the corresponding sites
+of the next layer. After the last layer $E_\ell=U_\varnothing$.
+All operations are taken modulo $t^{29}$. Only even cardinalities of $S$ occur, and the
+degree of each term modulo two is the size modulo two of the
+intersection of $S$ with either colour class of the layer. The latter
+follows by summing vertex degrees on one colour class of the box.
+These two restrictions reduce storage by a factor of about four.
+
+To justify arithmetic modulo $2^{64}$ in the transfer, it suffices
+to bound the final coefficients of each box polynomial. Each box
+in \eqref{eq:arithmetic-inclusion} has at most $180$ vertices.
+Let $R_j$ count walks from the origin
+back to itself in $\Z^3$ with $j$ steps and no consecutive opposite
+steps, including the last and first pair. There are at most
+$180R_j/(2j)$ simple cycles of length $j$ in the box. Each even set
+decomposes into edge-disjoint simple cycles. Counting all subsets of
+distinct cycles, then bounding $1+t^j$ coefficientwise by $\exp(t^j)$,
+gives
+\[
+ [t^k]E_\ell(t)\le b_k,\qquad
+ \sum_{k\ge0} b_k t^k
+  =\exp\biggl(90\sum_{j\ge1}R_j\,t^j/j\biggr).
+\]
+For the computation of $R_j$, fix the first step in the first
+positive coordinate direction. Group the counts by position and
+last direction, extending by all steps except the reverse of the last.
+Then $R_j$ is six times the count at the origin at length $j$ with
+last step different from the reverse of the initial step.
+Starting at $b_0=1$, the recursion $k b_k=90\sum_{j=1}^k R_j b_{k-j}$
+gives
+\[
+ \max_{0\le k\le28}b_k
+   =2\,606\,979\,290\,349\,917\,880<2^{63}.
+\]
+Since the transfer uses only additions and shifts, we may lift the
+final residues to their least nonnegative representatives regardless
+of the size of intermediate counts. For $p_n=[t^n]E_\ell$ compute
+$h_n=[t^n]\log E_\ell$ over $\Q$ by
+\[
+ n h_n=n p_n-\sum_{j=1}^{n-1}j h_j p_{n-j}.
+\]
+Substitution in \eqref{eq:arithmetic-inclusion} yields the table.
+
+\subsection{Euler factors and divisibility}
+
+The first difference formula \eqref{eq:arithmetic-box} gives two
+divisibility properties. Symmetry in the three couplings supplies
+a factor of three, and the Euler product for the diagonal series
+relates indices that differ by a prime factor.
+
+\begin{lemma}\label{lem:euler}
+Let $\Lambda(t)=\exp F_3(t)$ and $V_n=n f_n$ for
+$n\ge1$. Then $\Lambda\in1+t\Z[[t]]$, $V_n\in3\Z$ and for even $n\ge4$
+$z_n\in\Z_3$. For every prime $p$ we have
+\[
+ V_{pn}-V_n\in p^{1+v_p(n)}\Z .
+\]
+With the normalization $v(3)=1$, we have
+$v(z_{4\cdot3^j})=0$ for every $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+We have proved integrality of $\mathcal U=\exp\mathcal F$ and hence
+of its diagonal specialization $\Lambda$. The three series
+$t_i(\partial_{t_i}\mathcal U)/\mathcal U$ are integral. On setting
+$t_1=t_2=t_3=t$, they coincide by symmetry and sum to
+$t F_3'(t)$. Thus $3$ divides every $V_n$, giving $z_n\in\Z_3$.
+
+Write $\Lambda=\prod_{k\ge1}(1-t^k)^{-u_k}$ with $u_k\in\Z$.
+After removing the factors of lower degree, the coefficient of
+$t^k$ in the remaining series determines $u_k$. Taking the
+logarithmic derivative yields $V_n=\sum_{k\mid n}k u_k$. Each divisor
+of $pn$ that fails to divide $n$ is divisible by $p^{1+v_p(n)}$,
+which proves the congruence for every $n\ge1$.
+
+For the subsequence at three, $V_4=12$ and
+$V_{12}=12\cdot24\,044$ both have valuation one at three. For
+$j\ge2$, successive values at $4\cdot3^{j-1}$ and $4\cdot3^j$ differ
+by a multiple of nine. Their valuation therefore stays one, and
+division by $12$ gives the assertion.
+\end{proof}
+
+For later use, write $a_n=[t^n]\Lambda$. Starting with $a_0=1$,
+the recurrence $n a_n=\sum_{j=1}^n V_j a_{n-j}$ determines $a_n$
+by exact division before reduction. Table~\ref{tab:arithmetic-pressure}
+then gives
+\begin{equation}\label{eq:arithmetic-lambda}
+ \Lambda(t)\equiv 1+t^6+t^{12}+2t^{24}\pmod{(3,t^{25})}.
+\end{equation}
+
+\subsection{The residue at degree 30}
+
+For the remaining residue $z_{30}\bmod 3$, the cyclic symmetry of
+the cube reduces the required degree from $30$ to $10$. We apply
+this symmetry to \eqref{eq:arithmetic-box} with $N=30$ and
+$\ell=(17,17,17)$ after exponentiation. Let $G_m$ be the quotient of the
+free cube of side $m$ by cyclic rotation of its three coordinates.
+The vertices and edges are the respective orbits, keeping all
+parallel edges. Rotation preserves the two colour classes, so no
+loops arise. To construct the edges, take all bonds in the first
+coordinate direction and replace both endpoints by their vertex
+orbits. This lists each edge orbit exactly once.
+
+Every edge orbit has size three. In an invariant edge set the degree
+at a vertex equals the quotient degree for an orbit of size three
+and three times the quotient degree for a fixed vertex. Thus the
+invariant even sets correspond exactly to even sets in $G_m$. All
+other sets in the even-set sum occur in triples, giving
+\[
+ E_{m,m,m}(t)\equiv E_{G_m}(t^3)\pmod 3 .
+\]
+Each noncubic shape in the eight boxes occurs three times with
+the same sign. Applying Frobenius to these factors gives
+\[
+ \Lambda(t)\equiv H(t^3)\pmod{(3,t^{31})},\qquad
+ H(Y)=\frac{E_{G_{17}}(Y)E_{17,16,16}(Y)}
+            {E_{G_{16}}(Y)E_{17,17,16}(Y)} .
+\]
+Through degree $30$ the quotient $\Lambda(t)/H(t^3)$ has the form
+$1+3B$ with $B\in t\Z_3[[t]]$. Its formal logarithm through that
+degree has coefficients in $3\Z_3$, since $j-v_3(j)\ge1$ for
+$j\ge1$. In particular,
+\begin{equation}\label{eq:arithmetic-z30}
+ z_{30}=\frac{10}{4} f_{30}
+ \equiv \frac14[Y^{10}]\frac{YH'(Y)}{H(Y)}
+ \pmod 3.
+\end{equation}
+
+The logarithmic derivative on the right can be evaluated by edge
+deletion. For a graph $G$ let $C_{ab}(G)$ be the generating
+polynomial of edge sets with odd vertices $a,b$, divided by $E_G(Y)$.
+We use the empty boundary for $a=b$, so $C_{aa}(G)=1$.
+For $a\ne b$, choose any
+edge $e=az$ incident to $a$ and put $G'=G-e$. Separating edge sets
+according to their use of $e$ in numerator and denominator gives
+\[
+ C_{ab}(G)
+ =\frac{C_{ab}(G')+Y C_{zb}(G')}{1+Y C_{az}(G')}.
+\]
+For $a\ne b$ the ratio vanishes if $a$ is isolated. Each edge set
+with boundary $a,b$ contains a path between them. Thus the ratio
+also vanishes through degree $k$ when their distance before any
+deletions exceeds $k$. In the quotient a lower bound on
+this distance is the minimum lattice distance between representatives,
+since any path lifts one edge at a time by rotating a representative
+edge to the current vertex.
+
+Counting a marked edge of an even set now gives
+\[
+ \frac{Y E'_G(Y)}{E_G(Y)}
+ =\sum_{e=ab\in E(G)}
+       \frac{Y C_{ab}(G-e)}{1+Y C_{ab}(G-e)} ,
+\]
+where $E(G)$ denotes the edge set. For degree ten it suffices to
+compute each $C_{ab}(G-e)$ through degree nine.
+In the recursion the first numerator term
+needs the current degree bound, and the two terms multiplied by
+$Y$ need one degree less. If the numerator starts in degree $d$,
+only degrees through $k-d$ of the denominator are required. The
+denominators have constant term one, so ordinary series division
+uses integer arithmetic throughout. Adding the two logarithmic
+derivatives for the numerator of $H$ and subtracting the other two
+gives
+\[
+ \frac{YH'(Y)}{H(Y)}
+ \equiv 2Y^2+26Y^4+374Y^6+6282Y^8+111402Y^{10}
+ \pmod{Y^{11}}.
+\]
+Consequently \eqref{eq:arithmetic-z30} gives $z_{30}\equiv0\pmod 3$.
+
+\subsection{Specialization and the multiplier}
+
+For a match with algebraic parameters, the congruences of
+Lemma~\ref{lem:euler} force Frobenius to fix the multiplier at
+almost every prime. To pass from complex to algebraic parameters
+we specialize the ring generated by the entries and the multiplier.
+This preserves the equations in every degree under a single map.
+
+\begin{proposition}\label{prop:arithmetic-rational}
+If $F_3=\lambda L$ holds over $\C$ to all orders, then
+$\lambda\in\Q^\times$ and the identity holds for blocks over a
+number field with the same multiplier.
+\end{proposition}
+
+\begin{proof}
+Put $W_n=\CT\tr((DT)^n)$. Logarithmically differentiating
+$\det(I-tDT)$ gives $V_n=-\lambda W_n$ for every $n\ge1$.
+These are polynomial
+equations over $\Q$ in the entries and the multiplier. In particular
+$-\lambda W_4=12$.
+
+First suppose all parameters belong to a finite Galois extension
+$K/\Q$. Exclude the finitely many rational primes that ramify in
+$K$, divide $12$, or lie below a pole of a parameter. At every
+prime of $K$ above a remaining $p$, the residue classes satisfy
+$W_{pn}=W_n^p$. Indeed, in the trace of the $p$th power of
+$(DT)^n$, group the summands by cyclic rotation of the $p$ indices.
+Only constant index sequences survive modulo $p$. Taking a Laurent
+constant term commutes with the $p$th power in characteristic $p$.
+Hence by Lemma~\ref{lem:euler}, in this residue field
+\[
+ -\lambda W_4^p=V_{4p}=V_4=V_4^p=-\lambda^p W_4^p .
+\]
+Both $\lambda$ and $W_4$ are integral at this prime and their
+product is $-12$, a unit. Cancelling $W_4^p$ gives
+$\lambda^p=\lambda$ in the residue field.
+
+For each $\sigma\in\operatorname{Gal}(K/\Q)$, the Chebotarev density
+theorem \cite[Theorem~28.9]{Chebotarev} gives infinitely many such
+$p$ with Frobenius in the conjugacy class of $\sigma$. By choosing
+the prime above $p$ we realize $\sigma$ itself as arithmetic
+Frobenius. Thus $\sigma(\lambda)-\lambda$ vanishes modulo infinitely
+many primes and is zero. This proves rationality for algebraic
+parameters by passing to a Galois closure.
+
+For a general complex match, take the field generated over $\Q$
+by the parameters.
+Choose a transcendence basis $\mathbf x$ containing $\lambda$ if it
+is transcendental. By clearing denominators in monic equations for
+the parameters over $\Q(\mathbf x)$, we find a nonzero polynomial $h$
+such that the parameters are integral over
+$\Q[\mathbf x,1/h]$. Adjoining them gives a finite integral extension
+of this ring. Specialize $\mathbf x$ to algebraic values avoiding
+$h=0$, choosing a nonrational algebraic value for $\lambda$ if it
+belongs to the basis. This is possible since each coordinate has
+infinitely many choices. The image of the base ring is a number
+field. By lying over, the specialization extends to the larger ring
+with values in a finite extension of that field.
+
+Each equation $V_n=-\lambda W_n$ holds in the larger ring, so
+the specialized blocks give a match in every degree. By the
+algebraic case its multiplier is rational. This contradicts the
+chosen specialization if $\lambda$ is transcendental. If $\lambda$
+is algebraic, its minimal polynomial over $\Q$ now has a rational
+root and must be linear. Thus $\lambda$ is rational and the
+specialization fixes it. For a prescribed rational multiplier
+the specialization argument alone suffices.
+\end{proof}
