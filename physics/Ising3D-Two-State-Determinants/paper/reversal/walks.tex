@@ -1,0 +1,381 @@
+\section{Rooted walks and the determinant}\label{sec:walks}
+
+We express both the normalized traces $T_n$ and the determinant $P$
+as integral polynomials in nine invariants of the blocks. The two
+descriptions serve different purposes. Fixing the first ray of a
+closed walk accounts for the factor six in the trace sum before
+reduction modulo three. Grouping opposite rays in the determinant
+isolates the dependence on each Laurent phase. Both descriptions
+remain available when only the invariants are integral at three.
+
+\subsection{Invariant coordinates and rooted walks}
+
+Recall that $T_{uv}$ is $A$ for $v=u$, $C$ for $v=-u$ and $B$
+otherwise. The corresponding diagonal blocks of $D$ for rays
+$+j,-j$ are $z_j I_2,z_j^{-1}I_2$. We write $P=\det(I-tDT)$,
+$L=\CT\log P$, taking the constant term in all three Laurent
+variables. Our coordinates are
+\[
+\begin{aligned}
+ (a,b,c)&=(\tr A,\tr B,\tr C),\\
+ (d,e,f)&=(\det A,\det B,\det C),\\
+ (g,h,i)&=(\tr(AB),\tr(AC),\tr(BC)).
+\end{aligned}
+\]
+Here $f$ without a subscript denotes the reversal determinant.
+We give the three traces weight one and the other six coordinates
+weight two. Denote the polynomial ring in these coordinates over
+$\Z$ by $\mathcal A$.
+
+We will use polynomial identities in these coordinates over both
+$\Z$ and $\F_3$. To justify passing from identities in the matrix
+entries to identities in $\mathcal A$, observe that over any
+algebraically closed field of characteristic different from two,
+every point of this nine-dimensional space is attained.
+Indeed, for $U_0=U-\frac12(\tr U)I$ we have
+\[
+ \tr(U_0^2)=\tfrac12(\tr U)^2-2\det U,\qquad
+ \tr(U_0 V_0)=\tr(UV)-\tfrac12\tr U\tr V .
+\]
+At fixed traces the remaining coordinates therefore specify an
+arbitrary Gram matrix of three vectors for the form $\tr(UV)$ on
+traceless matrices. This form is nondegenerate, with Gram determinant
+$-2$ in the basis $E_{11}-E_{22},E_{12},E_{21}$, where the $E_{ij}$
+are matrix units. Diagonalization by congruence realizes every
+symmetric Gram matrix, including those of deficient rank. Thus
+substitution of the generic matrix entries is injective on
+$\mathcal A$, and remains injective on $\mathcal A/3\mathcal A$
+after reduction.
+
+\begin{proposition}\label{prop:walks-rooted}
+For each $n\ge1$, the coefficient $T_n=-n[t^n]L/6$ is a homogeneous
+element of $\mathcal A$ of weight $n$. It vanishes for odd $n$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathbf e_1,\mathbf e_2,\mathbf e_3$ be the standard basis
+of $\Z^3$ and put $\mathbf e_{-j}=-\mathbf e_j$. The step of
+ray $u\in\{\pm1,\pm2,\pm3\}$ is $\mathbf e_u$.
+For a sequence $u_1,\dots,u_n$ put $u_{n+1}=u_1$. The formal trace
+expansion gives
+\[
+ -n[t^n]L=\CT\tr((DT)^n)
+ =\sum_{\sum_j\mathbf e_{u_j}=0}
+        \tr\!\left(\prod_{j=1}^n T_{u_j u_{j+1}}\right).
+\]
+The displacement condition forces even length. Signed permutations
+of the axes preserve all the blocks and act transitively on the first
+ray. The six choices of first ray therefore contribute equal sums,
+and $T_n$ is the sum restricted to $u_1=+1$.
+
+To reduce each product we use Cayley--Hamilton and its polarization,
+\[
+\begin{aligned}
+ U^2&=(\tr U)U-(\det U)I,\\
+ VU&=-UV+(\tr U)V+(\tr V)U\\
+   &\hspace{2em}+\big(\tr(UV)-\tr U\tr V\big)I .
+\end{aligned}
+\]
+Ordering the letters as $A,B,C$, each step reduces the length or,
+at fixed length, the number of inversions. The resulting products are
+linear combinations over $\mathcal A$ of
+\[
+ I,\ A,\ B,\ AB,\ C,\ AC,\ BC,\ ABC .
+\]
+The identities preserve the three block degrees separately. Of the
+eight traces only $\tr(ABC)$ remains to be eliminated. Write
+$T_n=p+q\tr(ABC)$ with $p,q\in\mathcal A$.
+
+Reversing the order of $u_2,\ldots,u_n$ reverses the product because
+$T_{uv}=T_{vu}$. Hence simultaneous transposition of the three blocks
+fixes the sum. It also fixes every generator of $\mathcal A$ and
+interchanges $\tr(ABC)$ and $\tr(ACB)$, giving
+\[
+ q\big(\tr(ABC)-\tr(ACB)\big)=0 .
+\]
+The second factor is one at $(E_{12},E_{21},E_{11})$. Working in
+the domain of generic entries and using injectivity gives $q=0$.
+The block degrees give the asserted weight.
+\end{proof}
+
+For the finite calculations we group the partial walks by their
+displacement $v$ and last ray $u$. The initial step gives the
+product $I$ at $(\mathbf e_1,+1)$. Each extension by a ray $j$
+adds the reduced product obtained by right multiplication by
+$T_{uj}$ to the sum at $(v+\mathbf e_j,j)$. At length $n$, the
+products at displacement zero must still include the transition
+back to the first ray. Right multiplication by $T_{u,+1}$ followed
+by summation and trace gives $T_n$. For a cutoff $N$ the state
+$(v,u)$ can be discarded after $n$ steps if $\lVert v\rVert_1>N-n$,
+since no extension through length $N$ can return to the origin.
+
+\subsection{The equations in degrees two and four}
+
+Since $f_2=0$ and $\lambda\ne0$, matching gives
+$T_2=\tr(C^2)=c^2-2f=0$. We put
+\[
+ c=2r,\qquad f=2r^2 .
+\]
+This leaves the eight independent coordinates $a,b,r,d,e,g,h,i$.
+The substitution preserves integrality, and $2$ is a unit at three.
+The fourth equation fixes the normalization of all higher traces.
+At length four the three returns along the first axis contribute
+$\tr(C^4)+2\tr((AC)^2)$. The twelve remaining returns contribute
+$4\tr(B^4)+8\tr((BC)^2)$. Consequently
+\[
+\begin{aligned}
+ T_4={}&4(b^4-4b^2e+2e^2)+2(h^2-2df)\\
+       &+8(i^2-2ef)-2f^2 .
+\end{aligned}
+\]
+Since $f_4=3$, the unscaled value of $T_4$ is $Q=-2/\lambda$.
+Multiplying all three blocks by $s$ replaces $t$ by $st$ in the
+determinant. We retain the names for the scaled invariants. With
+$w=Q/2$ and $z_n=n f_n/12$, a match then gives, for every even
+$n\ge4$,
+\[
+ T_n=Q z_n s^n,\qquad L=-w F_3(st).
+\]
+For any blocks, Proposition~\ref{prop:walks-rooted} expresses the
+divided derivative in $X=t^2$ by integral walk polynomials,
+\begin{equation}\label{eq:walks-derivative}
+ -\tfrac13\Dop_X L=\sum_{n\ge1}T_{2n}X^n .
+\end{equation}
+
+\subsection{Compression to three axes}
+
+The two rays on each axis have identical transitions to the other
+axes. We exploit this symmetry twice, first combining opposite
+rays and then factoring out the common dependence on the turn
+block $B$. In this calculation $c,f$ are again independent and
+$z_1,z_2,z_3$ denote Laurent phases. For a $2\times2$ matrix $U$ put
+\[
+\begin{gathered}
+ K=A-C,\qquad R=A-B,\qquad Z_j=t(z_j+z_j^{-1}),\\
+ V=I-XK^2,\qquad \Delta=\det V,\qquad W(Z)=ZI-2XK,\\
+ L_U(Z)=V-W(Z)U,\qquad f_U(Z)=\det L_U(Z),\\
+ F=f_R,\qquad H=f_A+2e\det W .
+\end{gathered}
+\]
+Subscripts on $F,H,W$ indicate evaluation at $Z_j$.
+
+\begin{proposition}\label{prop:walks-determinant}
+The coefficients of $P$ in $t$ and the Laurent phases belong to
+$\mathcal A$. More precisely, summing over the three cyclic
+permutations $(j,k,\ell)$ of $(1,2,3)$, we have
+\begin{equation}\label{eq:walks-tensor}
+\begin{aligned}
+ P={}&\prod_{j=1}^3 F_j+
+       \sum_{\mathrm{cyc}}(H_j-F_j)F_kF_\ell\\
+     &-e\Delta\sum_{\mathrm{cyc}}(Z_j-Z_k)^2 F_\ell .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\Pi$ be the block incidence matrix with block $I_2$ in row $u$,
+column $|u|$, and zero elsewhere. Let $M$ have diagonal blocks $C$
+and off-diagonal blocks $B$. Then
+$T=I_6\otimes K+\Pi M\Pi^{\mathsf T}$. Factor out
+$I-tD(I_6\otimes K)$ in the determinant and apply
+$\det(I-EG)=\det(I-GE)$ to the remaining update. The factor removed
+has determinant $\prod_j\det N_j$, where
+$N_j=I-Z_jK+XK^2$. The compressed resolvent is block diagonal, with
+blocks
+\[
+ \sum_{\zeta\in\{z_j,z_j^{-1}\}} t\zeta(I-t\zeta K)^{-1}
+      =N_j^{-1}W_j .
+\]
+Multiplying the block rows by $N_j$ absorbs the removed determinant.
+Since $C-B=R-K$ and $N_j+W_jK=V$, the result is the determinant of
+the matrix with blocks
+\[
+ \delta_{jk} L_R(Z_j)-W_j B ,
+\]
+where $\delta_{jk}$ is the Kronecker delta. Factoring out the block
+diagonal part and applying the same determinant identity once more
+gives
+\[
+ P=\Big(\prod_j F_j\Big)\det\!\left(I-\sum_j Y_j B\right),
+ \qquad Y_j=L_R(Z_j)^{-1}W_j .
+\]
+The terms involving a single axis follow from
+$\det(I-Y_jB)=f_A(Z_j)/F_j$. The determinant has size two, so
+only terms involving pairs of axes remain. To compute them,
+work over the rational function field. From
+$Y_j^{-1}=W_j^{-1}V-R$ we get
+\[
+ Y_j^{-1}-Y_k^{-1}=(Z_k-Z_j)W_j^{-1}W_k^{-1}V .
+\]
+Taking determinants and using $\det Y_j=\det W_j/F_j$ gives
+\[
+ \det(Y_j-Y_k)=\frac{(Z_j-Z_k)^2\Delta}{F_jF_k}.
+\]
+In the $2\times2$ determinant the cross term for the pair $j,k$ is
+\[
+ e\big(\det Y_j+\det Y_k-\det(Y_j-Y_k)\big).
+\]
+Each index belongs to two pairs. Thus the individual determinants
+acquire the correction $2e\det W_j$ in their numerators, and the
+differences give the last sum of \eqref{eq:walks-tensor}.
+
+It remains to express the factors in $\mathcal A$.
+Put $\alpha=\tr K=a-c$,
+$\beta=\det K=d+f-ac+h$. Then
+\[
+ \Delta=1+(2\beta-\alpha^2)X+\beta^2 X^2,\qquad
+ \det W=Z^2-2\alpha XZ+4\beta X^2 .
+\]
+For $u=\tr U$, $v=\det U$ and $y=\tr((\operatorname{adj}K)U)$,
+expansion of $\det(I-ZU+XK(2U-K))$ gives
+\begin{equation}\label{eq:walks-general}
+\begin{aligned}
+ f_U(Z)={}&1+(2\alpha u-2y-\alpha^2+2\beta)X\\
+   &+\beta(4v-2y+\beta)X^2\\
+   &-\big[u+(\beta u+\alpha(2v-y))X\big]Z+vZ^2 .
+\end{aligned}
+\end{equation}
+Indeed the mixed coefficient is
+$-\tr((\operatorname{adj}U)K(2U-K))$, which simplifies by
+$K^2=\alpha K-\beta I$ and $\tr((\operatorname{adj}U)K)=y$.
+For $U=A$ we have $y=\beta+d-f$. For $U=R$ the three inputs are
+\[
+\begin{aligned}
+ u&=a-b,\qquad v=\delta=d+e-ab+g,\\
+ y&=\xi=\beta+d-f-\alpha b+\theta,\qquad
+ \theta=\tr(KB)=g-i .
+\end{aligned}
+\]
+Thus all the factors are integral in the nine invariants. As
+\eqref{eq:walks-tensor} is now a polynomial identity, it holds
+also at specializations where the intermediate inverses fail to exist.
+\end{proof}
+
+We now restore the second-order relation $c^2=2f$.
+Substitution in \eqref{eq:walks-general} yields
+\begin{equation}\label{eq:walks-factors}
+\begin{aligned}
+ F(Z)={}&1+(a^2-2d-2\theta)X
+           +\beta(4\delta-2\xi+\beta)X^2\\
+       &-\big[a-b+(\beta(a-b)+\alpha(2\delta-\xi))X\big]Z
+           +\delta Z^2,\\
+ H(Z)={}&1+(a^2-2d)X+\beta(2d+2f-\beta+8e)X^2\\
+       &-\big[a+(\beta c+\alpha(d+f+4e))X\big]Z
+           +(d+2e)Z^2 .
+\end{aligned}
+\end{equation}
+
+\subsection{The straight product}
+
+If only straight transitions are allowed, each ray contributes
+one factor to $P$. We identify two loci in invariant space where
+the determinant agrees with this product. Set $p(U)=1-aU+dU^2$ and
+\[
+ P_0=\prod_{j=1}^3 p(tz_j)p(t/z_j).
+\]
+Each logarithm in this product has strictly positive or strictly
+negative Laurent exponents in a single variable, so $\CT\log P_0=0$.
+When $b=e=g=i=0$, we have $F=H=f_A$ and $P=\prod_j f_A(Z_j)$.
+By \eqref{eq:walks-factors},
+\[
+\begin{aligned}
+ f_A(Z_j)-p(tz_j)p(t/z_j)
+  ={}&(af-ch)XZ_j\\
+    &+\big(2df+f^2-(ac-h)^2\big)X^2 .
+\end{aligned}
+\]
+At $h=ar$ the difference is $r^2(4d+4r^2-a^2)X^2$.
+In particular $P=P_0$ on both loci
+\[
+ b=e=g=i=0,\qquad h=ar,\qquad
+ r=0\ \text{or}\ 4d=a^2-4r^2 .
+\]
+These identities also hold in residue, even if the original entries
+cannot be reduced individually. In Section~\ref{sec:decay} we use
+the vanishing of $\CT\log P_0$ to estimate the logarithm for
+integral $P$ reducing to $P_0$.
+
+\subsection{Cubes in the rooted sums}
+
+Section~\ref{sec:reduction} uses cube roots of the reduced walk
+polynomials and a divided relation at length eighteen. The
+calculation there verifies the required identities coefficient by
+coefficient. The following orbit argument explains why the same
+identities hold at arbitrary lengths divisible by three and nine,
+respectively. It is essential to work with rooted sums, since the
+full trace $6T_n$ vanishes identically modulo three.
+
+\begin{lemma}\label{lem:walks-cube}
+For $m,k\ge1$, the polynomial $T_{3m}$ reduces to a cube modulo three.
+Moreover
+\[
+ \frac{T_{9k}-T_{3k}^3}{3}
+\]
+has integral coefficients and also reduces to a cube. In particular
+this applies to $(T_{18}-T_6^3)/3$, and with $c=2r$, $f=2r^2$ we have
+$T_6\equiv(i-b^2-e)^3\pmod3$.
+\end{lemma}
+
+\begin{proof}
+First work in the twelve independent entries, before the substitution
+for $c,f$. Expand each trace into monomials by assigning a state
+$s_j\in\{1,2\}$ to each ray in the sequence. The weight is the product
+of the entries $(T_{u_j u_{j+1}})_{s_j s_{j+1}}$ with cyclic indices.
+Let $\sigma$ cycle the three positive axes and act on their negatives
+by the same permutation. The group $\Gamma$ generated by $\sigma$
+and simultaneous sign reversal acts simply transitively on rays.
+It leaves the states fixed. Thus $T_n$ sums one weight per
+$\Gamma$-orbit of closed labelled sequences, as each has a unique
+representative starting with $+1$.
+
+At length $3m$, cyclic shift by $m$ positions commutes with
+$\Gamma$ and preserves the weight. Its orbits on the classes have
+size one or three. Only fixed classes contribute modulo three.
+On such a class the shift acts on a representative by some
+$\gamma\in\Gamma$ with $\gamma^3=1$. Hence the entries in the
+product repeat three times. Each surviving weight is a cube,
+so their sum is a cube in the entry ring modulo three.
+
+For $m=2$ and
+$\gamma=1$ the sum of the cube roots of the weights is $\tr(C^2)$.
+For $\gamma=\sigma$ or $\sigma^{-1}$ the three rotated displacements
+add to zero precisely when the displacement of the first two steps
+has coordinate sum zero. Thus the second ray can be any negative ray.
+For each of the two rotations, summing over states for these three
+choices gives the traces of $CB,BC,B^2$ in some order.
+The total root is thus
+$\tr(C^2)+2(2i+b^2-2e)$, giving the stated formula for $T_6$.
+
+To retain one more power of three, shift by $k$ at length $9k$.
+Orbits of size nine contribute
+zero modulo nine. In a size-three orbit the shift by $3k$ fixes the
+class, so its weight has the form $y^3$. A fixed class for the shift
+by $k$ has $\gamma^9=1$, whence $\gamma^3=1$ in $\Gamma$. It is
+therefore a threefold repetition of a sequence of length $3k$,
+itself closed since the total displacement is zero in $\Z^3$.
+This gives a bijection with the fixed classes for the shift by $k$
+at length $3k$. If their weights at length $3k$ are $x_j^3$, we
+obtain, with one $y_l$ per size-three orbit at length $9k$,
+\[
+ T_{9k}\equiv\sum_j x_j^9+3\sum_l y_l^3\pmod9,\qquad
+ T_{3k}\equiv\sum_j x_j^3\pmod3 .
+\]
+Cubing the second congruence gives a congruence modulo nine,
+since changing an integer polynomial by a multiple of three
+changes its cube by a multiple of nine. The polynomial
+$E(v)=(\sum_j v_j^3-(\sum_j v_j)^3)/3$ is integral, so the difference
+$T_{9k}-T_{3k}^3$ is divisible by three and its quotient reduces to
+$E((x_j^3)_j)+\sum_l y_l^3$, a cube.
+
+Divisibility descends to $\mathcal A$ by injectivity modulo three.
+For the cube assertions we use that the invariant map in characteristic
+three has differential of rank nine at a generic triple. Indeed in
+traceless coordinates the Gram map is $N\mapsto N^{\mathsf T} M N$
+for an invertible symmetric $M$. At invertible $N$ its differential
+is onto the symmetric matrices, since $N^{\mathsf T}M\,\dd N$ can
+be arbitrary and two is invertible. The three traces vary freely.
+By the chain rule, if an invariant polynomial becomes a cube in the
+entries, all nine partial derivatives vanish identically. Over
+$\F_3$ this says exactly that the polynomial is a cube.
+Substitution of $c=2r$, $f=2r^2$ preserves both conclusions.
+\end{proof}

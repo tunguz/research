@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
+*.xz binary
+
+# Large generated certificate tables are included verbatim.
+turns/Turns/ReversalFiniteQ*.lean linguist-generated=true -diff
+turns/Turns/ReversalPolesRadEval*.lean linguist-generated=true -diff
+turns/Turns/SpinCertSharpPart*.lean linguist-generated=true -diff
+turns/Turns/ReversalMomentExactData.lean linguist-generated=true -diff
+turns/Turns/ReversalRepeatFin*.lean linguist-generated=true -diff
+turns/Turns/ReversalSharedUbData.lean linguist-generated=true -diff
+turns/Turns/CycleFiniteData.lean linguist-generated=true -diff
+turns/Turns/AxisMPlus18.lean linguist-generated=true -diff
+turns/Turns/AxisMMinus18.lean linguist-generated=true -diff
+turns/Turns/AxisUPlus18.lean linguist-generated=true -diff

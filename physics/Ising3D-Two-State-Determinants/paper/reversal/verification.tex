@@ -1,0 +1,217 @@
+\section{Certificates and formal verification}\label{sec:verification}
+
+Two supplements accompany the paper. The computational supplement
+reconstructs the finite identities in the proof of
+Theorem~\ref{thm:main}. The formal supplement gives Lean proofs of
+both main theorems, including the arguments at unbounded orders.
+They use different finite certificates for some of the same steps.
+
+\subsection{Orders used in the uniform calculation}
+
+The following orders refer to powers of $t$ in the computational
+supplement.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.246\linewidth}p{.15\linewidth}p{.534\linewidth}@{}}
+\toprule
+Quantity & Orders & Use\\
+\midrule
+Pressure $f_n$ & through 28 &
+Exact values from the free boxes. Only $z_{30}\bmod 3$ is needed
+in addition, from \eqref{eq:arithmetic-z30}.\\[3pt]
+Walk polynomials $T_n$ & through 34 &
+The main homogeneous identities use orders through 30. The second
+scale uses 32, and the shared eigenvalue calculation uses 34.\\[3pt]
+$\Norm(P)$ at seven points & through 72 &
+The four entries per point in Table~\ref{tab:reduction-points}
+come from a degree-twelve determinant.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two highest walk orders have no corresponding numerical
+pressure input. At these orders divisibility from Lemma~\ref{lem:euler}
+suffices. In particular, the argument gives no assertion that
+matching the first 34 coefficients alone is impossible.
+
+\subsection{Reconstructing the polynomial identities}
+
+For independent reproduction one can use the free-box transfer
+of Section~\ref{sec:arithmetic} and the rooted recurrence of
+Section~\ref{sec:walks}. With the second-order equation imposed, the
+walk archive contains $3\,239\,727$ nonzero integer coefficients.
+For each monomial the weight must equal the walk length. In forming
+the divided row at eighteen the integer subtraction and exact division
+must precede reduction. The cube roots used after reduction have
+no scalar ambiguity over $\F_3$.
+
+To reconstruct the homogeneous certificates, consider generator
+weights $d_i$ and target weight $D$.
+Let $\mathcal M_j$ be the monomials of weight $j$, empty for $j<0$.
+Form the matrix with row $(i,m)$, $m\in\mathcal M_{D-d_i}$, and
+column $u\in\mathcal M_D$ equal to $[u](mG_i)$. Reducing a target
+row to zero gives multipliers $A_i$ by retaining the row operations.
+This is equivalent to membership since the weight-$D$ component of
+any expression in the generators is an expression of this form.
+
+One may reduce the working dimension by keeping the unpivoted
+monomials at each lower weight. Multiplication by a variable
+propagates every established congruence modulo the ideal. If a
+monomial can be obtained by two multiplication paths, the difference
+of the two reductions is again a relation. At each weight adjoin
+the new generators and eliminate with these relations. Inductively
+every substitution retains an expression for the difference in
+the original ideal. Using only some of the path differences preserves
+this implication. Thus a zero remainder proves membership even if
+the retained monomials have unrecognized dependencies. We draw
+no conclusion from a nonzero remainder in such a calculation.
+
+For the seven largest identities the supplied sparse cofactors
+allow a simpler check. For each $i$, add the exponent vectors of
+every term of $A_i$ and every term of $G_i$ and accumulate the
+coefficient products in the corresponding column. Subtract the
+target and reduce modulo three. The product counts are given in
+Section~\ref{sec:reduction}. Neither a monomial order nor an
+assumption on the rank is needed for this check. For the smaller
+calculations in Lemma~\ref{lem:repeated-residues} the graded
+implementation gives the following sizes at the target weight.
+The ranks here describe the rows kept by that implementation.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$\theta$ & Columns & Rows & Rank & Targets reduced to zero\\
+\midrule
+$1$ & 449 & 1318 & 330 & 1\\
+$-1$ & 574 & 1687 & 420 & 1\\
+$0$ & 99 & 218 & 71 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{A separate check of the seven norms}
+
+There is a way to verify Table~\ref{tab:reduction-points} directly
+in characteristic three, without the logarithmic recurrences.
+Realize the invariants over $\F_9$ by fixing
+$C=\left(\begin{smallmatrix}1&1\\-1&1\end{smallmatrix}\right)$
+and enumerating $A,B$ with the specified traces, determinants and
+pair traces. Take the product of the resulting $P$ over the phase
+triples in $(\F_{81}^{\times})^3$. Through degree $72$ this gives
+$\Norm(P)^{-1}$.
+
+Indeed the factors $1-a t^d\mathbf z^\nu$ in Lemma~\ref{lem:norm}
+satisfy $|\nu_j|\le d$, a support bound preserved by multiplication
+and inversion. If $\nu\ne0$ and the character $\mathbf z^\nu$ has
+order $m$, then $80\mid m\nu_j$ for every $j$, so $md\ge80$.
+The product of this factor over the triples is
+$(1-a^m t^{md})^{80^3/m}$, invisible through order $72$.
+The remaining factors give $\Norm(P)^{80^3}$. Since $81\mid80^3+1$,
+Frobenius proves the assertion. Inverting the product gives the
+four entries in each row of the table.
+
+\subsection{Reproducing the finite checks}
+
+The computational supplement provides the integral walk rows,
+sparse cofactors, pressure table and verification programs. The
+certificate check multiplies the cofactors by the reconstructed
+generators and includes a negative control. It verifies the five
+Gr\"obner basis charts of Lemma~\ref{lem:reduction-locus}, compares
+the exceptional points with a separate finite-field computation
+and checks the subsidiary systems. For the final identity
+\eqref{eq:moments-certificate}, the calculation of
+Section~\ref{sec:moments} constructs a solution over $\Q$.
+One can also verify it over $\Z$ by multiplying the six $g_n$
+by the supplied integer cofactors, which have $1\,495$ nonzero
+terms in total. The result must be $d_* L_4^6$.
+
+The certificate check regenerates box coefficients through order 12
+and walk polynomials through order 16, then reads the higher rows
+from the archives. The full check reconstructs both tables to their
+last orders. Both modes compute $z_{30}\bmod 3$ separately.
+Testing individual powers of three illustrates the moment formulas
+but cannot replace the estimate in Section~\ref{sec:moments}. The
+choice of a sufficiently large power depends on the valuations
+of the hypothetical solution.
+
+\subsection{Formal statements and the all-orders estimates}
+
+The formalization uses Lean~4 \cite{Lean}, Mathlib \cite{Mathlib}
+and the library accompanying the work of Li, Li, Qi and Sun \cite{IsingLean}.
+The latter provides the isotropic series in the variable $t^2$ and
+the arithmetic infrastructure for the pressure. The formalization
+identifies the resulting series with the coefficientwise limit of
+free boxes used here. In particular the coefficient table is not
+an additional hypothesis of the theorems.
+
+The statements in \texttt{Turns/Conclusion.lean} use the constant
+term of a formal log determinant as in \eqref{eq:intro-ct}. The
+names in the table are relative to the namespace \texttt{Turns}.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.63\linewidth}@{}}
+\toprule
+Declaration & Statement\\
+\midrule
+\texttt{no\_uniform} & Theorem~\ref{thm:main} over $\C$.\\
+\texttt{quarter\_excluded} & Direct proof for $\lambda=1/4$ as in
+Remark~\ref{rem:quarter}.\\
+\texttt{no\_uniform\_match} & Uniform moment exclusion over every
+field of characteristic zero.\\
+\texttt{no\_common} & Exclusion in Theorem~\ref{thm:rotations} allowing a separate
+basis on each ray.\\
+\texttt{common\_discrepancy} & One bound $N$ works for all admissible rules and
+multipliers. Each differs from the pressure at some order $k\le N$.\\
+\texttt{common\_cutoff} & The first impossible order is even and at least 14.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof of the uniform case uses a shorter list of primary
+rows through 24 together with the cube-root row at 30. It omits the
+numerical pressure inputs at 26 and 28. For the shared eigenvalue it
+uses eight even orders from 4 to 18. These differences concern the
+finite identities. Both proofs use the coefficient equations at
+unbounded orders.
+
+For the straight branch of Section~\ref{sec:straight}, write
+\texttt{Jet} for \texttt{Turns.Reversal.Straight.Infinity.Jet}.
+Fix a monomial with exponent vector $d=(d_0,\ldots,d_5)$ in
+$(p,E,\ell',B,q,\rho)$, so $d_5$ is the exponent of $\rho$.
+Write $|d|=\sum_i d_i$. By \texttt{Jet.stable\_F\_at}, a logarithm
+truncation of length $N\ge4|d|+2d_5+1$ suffices for \emph{every}
+Taylor coefficient in $Y$ for this monomial. In the second expansion,
+for a fixed exponent vector $b$ in $(D,e,V,B,q,\rho)$, \texttt{Jet.Stable.at\_degree}
+gives the moment identity at every degree in $x=\rho Y$ once
+$N>|b|$ and the inverse on the active axes is truncated at length
+at least $3N$. The transfer first compares the determinants at
+a prescribed precision. Stabilization of the coefficients on the
+marked axes removes the dependence on the degree in $x$. For the
+four principal coefficients, a common bound over finitely many
+monomials suffices.
+
+\paragraph{Availability and verification.}
+The computational supplement contains the finite certificates and
+instructions for checking them. The formal supplement contains the
+Lean sources, a pinned dependency manifest and a replay script.
+The checks for Propositions~\ref{prop:spinor} and~\ref{prop:cyclic}
+include \texttt{SpinCertSharpCheck.lean} and
+\texttt{CycleFiniteChecks.lean} in the \texttt{Turns} directory.
+The following SHA-256 digests identify the accompanying archives.
+\begin{quote}
+\small\ttfamily\raggedright
+ising-reversal-supplement.zip\\
+aa0c95213dd3833eeb0e27eabdddcec862b9e1765cefc57beb655768f7ddea3f\\[3pt]
+ising-turns-lean.zip\\
+a9813626dce25e4e10afd66af2f15f0bc8ce42aefc117a76693ba9458e000b1c
+\end{quote}
+The formal audit checks the axioms of every project declaration
+and the dependencies of the principal exclusions. The only axioms
+used are propositional extensionality, classical choice and quotient
+soundness. The proof for $\lambda=1/4$ bypasses the general rationality
+theorem, and the uniform exclusion is independent of the spinor and
+cyclic cases.
+
+\paragraph{Use of AI tools.}
+AI systems assisted with mathematical development, writing,
+software and formalization. The formal verification concerns the
+stated Lean theorems. The correspondence between those statements
+and the mathematical model is described above.

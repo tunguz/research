@@ -1,0 +1,58 @@
+\section{Proof of the uniform exclusion}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose a match exists. Since $f_4=3$, the multiplier is nonzero.
+By Proposition~\ref{prop:arithmetic-rational} we can retain this
+rational multiplier and take the entries of the blocks in a number
+field. Choose a place above three. The second coefficient gives
+$\tr(C^2)=0$, so the integral walk polynomials of
+Section~\ref{sec:walks} apply in the eight coordinates
+$(a,b,r,d,e,g,h,i)$. All the equations survive the common rescaling
+\eqref{eq:scaled}.
+
+At unit scale, $Q=T_4$ is integral. If $Q$ is a unit, one of the
+six unit certificates of Lemma~\ref{lem:reduction-memberships} gives
+a contradiction. Otherwise the trace residues vanish. At positive
+scale valuation the divided equation and the seventh certificate
+give the same vanishing through degree thirty. We can now apply
+Lemma~\ref{lem:reduction-locus}. The multiplicative constant term
+eliminates the seven isolated points. On the two remaining strata,
+Lemmas~\ref{lem:straight} and~\ref{lem:backward} force $v(s)>0$
+and $d\in\mm$.
+
+It remains to consider the three rows at the end of
+Section~\ref{sec:reduction}.
+
+\smallskip\noindent\emph{First pole.}
+By Section~\ref{sec:first}, up to transposition, $A+C$ has a left
+eigenvector for the unit eigenvalue of $A-C$ and this vector
+annihilates $B$. Both charts for this configuration are excluded in
+Section~\ref{sec:shared}.
+
+\smallskip\noindent\emph{Second pole.}
+Section~\ref{sec:repeated} forces an exact double root. At the second
+scale $v(y)>0$ and at least one of the local coordinates $M,B$ is a
+unit. With the projection of Section~\ref{sec:projection},
+Proposition~\ref{prop:mixed-exclusion} rules out a unit $B$.
+Section~\ref{sec:straight} then rules out the straight direction.
+
+\smallskip\noindent\emph{Third pole.}
+Proposition~\ref{prop:moments} gives a contradiction for unrestricted
+discriminant. This exhausts the possible reductions.
+\end{proof}
+
+\begin{remark}[The multiplier $1/4$]\label{rem:quarter}
+For this prescribed value the proof uses only one local prime.
+Specialize the blocks with $\lambda=1/4$ held fixed, so $Q=-8$.
+At unit scale only the certificate for $q=-8$ is needed. At positive
+scale valuation, $T_4=-8s^4$ already has zero residue and
+$\Norm(P)=\Lambda(st)^4$ reduces to one. The same zero locus
+and three pole arguments apply. The density theorem enters the
+general proof solely to establish rationality.
+\end{remark}
+
+A constant rescaling of $t$ can be absorbed into the three blocks.
+Taking all three blocks diagonal gives two scalar walk determinants
+with independent transition weights and a common multiplier.
+To go beyond uniform turns we must allow rotations to act on the
+internal coordinates.

@@ -1,0 +1,119 @@
+\documentclass[10pt,twoside,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.02in,top=1.02in,
+  hcentering,headheight=15pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{linkink}{HTML}{1B4668}
+\usepackage[unicode,colorlinks=true,allcolors=linkink,bookmarksnumbered=true,
+  pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={An obstruction to two-state determinant formulas for the cubic Ising pressure},
+  pdfauthor={Bojan Tunguz},
+  pdfsubject={The isotropic high-temperature series, cubic rotations and a proof by reduction at three},
+  pdfkeywords={Ising model, cubic lattice, Kac-Ward determinant, p-adic valuation, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\Norm}{\mathcal C}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\CT}{CT}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}\,\nolinkurl{#1}}}
+\urlstyle{same}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\parindent}{1.25em}
+\setcounter{tocdepth}{2}
+\setlength{\belowcaptionskip}{5pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Two-state determinants and the cubic Ising pressure}
+\fancyhead[CO]{\small\itshape\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An obstruction to two-state determinant formulas\\[3pt]
+for the cubic Ising pressure\par}
+\par\vspace{.85em}
+{\large Bojan Tunguz\par}
+\vspace{.2em}
+{\small TabulAI\quad$\cdot$\quad
+\href{mailto:bojan@tabul.ai}{\texttt{bojan@tabul.ai}}\quad$\cdot$\quad
+31 December 2026\par}
+\end{center}
+\begin{abstract}
+We rule out a class of single-determinant formulas for the reduced
+zero-field pressure of the isotropic Ising model on the simple cubic
+lattice. The determinant describes a nearest-neighbour walk with two
+internal states per direction. We assume that, in a suitable basis
+for each direction, the straight and reversal matrices are independent
+of direction and each proper cubic rotation acts by a common change
+of internal basis on all six directions. Under these assumptions,
+no complex multiple of the constant term of the log determinant
+equals the formal high-temperature series of the infinite-volume
+pressure. For uniform turns, reduction at the prime three
+leaves three cases, which we exclude by all-orders estimates. For
+direction-dependent turns, two further families arise. The spinor
+family can match through degree thirteen but fails at degree fourteen.
+We exclude the cyclic family by a separate all-orders argument.
+Both exclusion theorems are formalized in Lean~4.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Ising model, cubic lattice, Kac--Ward formula,
+closed walks, $3$-adic valuations.\par}
+
+\input{intro}
+
+\input{arithmetic}
+
+\input{walks}
+
+\input{decay}
+
+\input{reduction}
+
+\input{first}
+
+\input{shared}
+
+\input{repeated}
+
+\input{projection}
+
+\input{mixed}
+
+\input{straight}
+
+\input{moments}
+
+\input{conclusion}
+
+\input{rotations}
+
+\input{verification}
+
+\input{references}
+\end{document}
