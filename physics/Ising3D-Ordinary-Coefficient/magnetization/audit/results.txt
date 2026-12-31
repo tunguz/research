@@ -1,0 +1,72 @@
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Manuscript SHA-256 9b8ff4ee4bbf1ed5df3786c360f8b48c1695ca336031bdf886e835833c20a412
+Project snapshot SHA-256 e6ad2fead454c18042441de43ef2db1050f5fddd01f4997edf722ba2d28c482c
+Supplement snapshot SHA-256 3eb399f77372633a2f91d32798c6afabaa8a89a585aad034a5609f6714a94270
+ising3d 3c6e9293e33e4cb5f704ebbdc4cbae9515d0adb4
+mathlib e62b985f6c61653ebb17cb81d85565022fb1103d
+plausible 0d8633efc105d6b15b59a8103614ae0291ee8827
+LeanSearchClient 146200e1ecbf7397e361475b5c0905adc5fe0670
+importGraph cf947504529b8e2ee114e852133d13e4ac923e9b
+proofwidgets 197b8bdfd8bbfea6dff6ac04170a710b231c3aaa
+aesop 637fdbb8689a3387a82568b07355231f892144d7
+Qq ad0c9f87cfe7b41b93446472004724a1646a22f4
+batteries 1804c8a02e64fdd55b24db6de5738ffa128d1ec1
+Cli c830de39b67d5d447d854a4e390fff9bb0a9c897
+Outer derivative signs, low degree first: +++++++----
+Scaled minima on 20 intervals (294 positive coefficients):
+   59141 2224 7 7 111
+   119265 6589 108 108 1138
+   195090 14480 588 354 2227
+   261277 18772 585 585
+   219
+Scaled tangent margins: (0, 2) (40, 90) (59, 41) (66, 37) (312, 278) (1447, 5469)
+Marked torus prescription: orders 1, 2 and 3 reproduced.
+Order 2: evaluated row 2068/2187, Bernstein rank 98/99, ordinary entry 1.
+Order 64: ordinary change > 0.099, maximum rank change < 8e-13 at j=256.
+Figure 1: both sets of 41 plotted ordinates agree with main.tex.
+All exact checks passed.
+Build completed successfully (21963 jobs).
+Checked 3951 declarations in 261 project modules.
+'Magnetization.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.spontaneous_magnetization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.spontaneous_magnetization_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.field_response_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.Certificate.cubic_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.Separation.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Main proof reaches all 14 Appendix A checkpoints.
+'Magnetization.AppendixA.response_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.RC.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.RC.torus_test_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.Fourier.green_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.Fourier.infrared_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Magnetization.Fourier.D_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.activity_eq_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.activity_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.frequency_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.frequency_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.real_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.complex_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.block_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.derivative_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.block_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.physical_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.response_lub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.boxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.appendix_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.dini_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.spin_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.all_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.llqs_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.polynomial_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperAudit.wang_floor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting 175 roots with their transitive dependencies.
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 80395 declarations with no errors

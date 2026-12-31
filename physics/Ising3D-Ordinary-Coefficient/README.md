@@ -29,6 +29,25 @@ The script verifies the [checksums](SHA256SUMS) and matches the archived source 
 
 These finite checks supplement the analytic proof. They do not formally verify the infinite-volume or large-order arguments.
 
+## Lean formalization
+
+The Lean project proves the single-coefficient formula and its uniform
+convergence rate. The proof of Appendix A uses random-current switching,
+the torus infrared estimate, and Fourier convergence to the lattice
+Green function. The correspondence audit maps the manuscript's numbered
+results to Lean and records the external Nanoda check.
+[Lean project](magnetization/README.md) · [Correspondence audit](magnetization/audit/README.md)
+
+With [elan](https://github.com/leanprover/elan) and Git installed, run
+
+```sh
+./magnetization/check.sh
+```
+
+For the full audit, including the paper's arithmetic checks and an
+isolated rebuild, run `./magnetization/audit/run.sh --fresh` with
+Python 3.9+, `leanexport`, and `nanoda_bin` on your path.
+
 ## Rebuild the paper and export the data
 
 ```sh
