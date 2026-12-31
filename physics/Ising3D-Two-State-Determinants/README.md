@@ -2,6 +2,8 @@
 
 **Bojan Tunguz** · TabulAI · [bojan@tabul.ai](mailto:bojan@tabul.ai) · 31 December 2026
 
+[Published preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.two-state-determinant-cubic-ising) · AI Track
+
 [Paper (PDF, 66 pages)](Submission/ising-reversal.pdf) · [LaTeX source](paper/reversal/main.tex) · [Lean theorems](turns/Turns/Conclusion.lean) · [Computational supplement](paper/reversal/supplement/README.md) · [BibTeX](CITATION.bib)
 
 Can a nearest-neighbour walk with two internal states per direction reproduce the reduced isotropic Ising pressure on the simple cubic lattice through a single log determinant? The paper rules out this representation for two classes of local rules.
