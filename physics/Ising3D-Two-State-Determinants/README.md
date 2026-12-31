@@ -2,7 +2,7 @@
 
 **Bojan Tunguz** · TabulAI · [bojan@tabul.ai](mailto:bojan@tabul.ai) · 31 December 2026
 
-[Published preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.two-state-determinant-cubic-ising) · AI Track
+[Published preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.two-state-determinant-cubic-ising) · AI Track · [DOI 10.83249/p30n-na63](https://doi.org/10.83249/p30n-na63)
 
 [Paper (PDF, 66 pages)](Submission/ising-reversal.pdf) · [LaTeX source](paper/reversal/main.tex) · [Lean theorems](turns/Turns/Conclusion.lean) · [Computational supplement](paper/reversal/supplement/README.md) · [BibTeX](CITATION.bib)
 
