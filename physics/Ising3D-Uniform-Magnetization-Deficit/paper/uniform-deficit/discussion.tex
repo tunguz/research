@@ -48,8 +48,8 @@ We do not claim an optimal constant.
 
 The accompanying Lean~4 sources use mathlib~\cite{Lean,mathlib} and
 the pinned CLMX libraries~\cite{CLMXLean}. The main declarations are
-\texttt{Ising3D.uniform\_magnetization\_deficit} and
-\texttt{Ising3D.scaling\_limit\_deficit}. The second theorem invokes
+\href{https://github.com/tunguz/research/blob/9e3c5e4919fe87ad34adf981b9e0678f46b4b285/physics/Ising3D-Uniform-Magnetization-Deficit/research/jacobi_bounds/clmx/UniformDeficit.lean#L23}{\texttt{Ising3D.uniform\_magnetization\_deficit}} and
+\href{https://github.com/tunguz/research/blob/9e3c5e4919fe87ad34adf981b9e0678f46b4b285/physics/Ising3D-Uniform-Magnetization-Deficit/research/jacobi_bounds/clmx/ScaleLimit.lean#L89}{\texttt{Ising3D.scaling\_limit\_deficit}}. The second theorem invokes
 the first and retains its $A$, $H_N$, $B$ and $\delta$ before
 quantifying over subsequences. In particular a single threshold
 works for every positive field in~\eqref{eq:deficit}, while the
@@ -76,31 +76,33 @@ Integral and subsequential theorem & \texttt{ScaleTail}, \texttt{ScaleIntegral},
 \end{tabular}
 \end{center}
 
-The supplement includes a separate statement in
-\texttt{ScaleStatement.lean}. It expands the finite Gibbs weights,
-partition functions, signed means and generating functions directly.
-The audit checks definitional equality against the theorem.
-The real logarithmic derivative in Lean is
-$\operatorname{Re} f'(t)/\operatorname{Re} f(t)$, equal to
-$f'(t)/f(t)$ because $f$ is real and positive on the real axis.
-The conditional argument of Section~\ref{sec:other} lies outside
-the formal claims.
+In \href{https://github.com/tunguz/research/blob/9e3c5e4919fe87ad34adf981b9e0678f46b4b285/physics/Ising3D-Uniform-Magnetization-Deficit/research/jacobi_bounds/clmx/ScaleStatement.lean}{\texttt{ScaleStatement.lean}},
+a separate statement expands the Gibbs weights, partition functions,
+signed means and generating functions. The audit checks its definitional
+equality with the scaling theorem. Lean uses the real logarithmic derivative
+$\operatorname{Re} f'(t)/\operatorname{Re} f(t)$, equal to $f'(t)/f(t)$
+since $f$ is real and positive on the real axis.
+The conditional argument in Section~\ref{sec:other} is outside the formalization.
 
-The recorded run rebuilt 90 local modules against the pinned libraries
-and traced 200,086 declarations from the scaling theorem. Only
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
-occur as axioms. Four deliberate changes to the statement were
-rejected, including replacement of the universal quantifier over limits
-by an existential one. The exported proof also passed replay by the
-independent Rust type checker
-\href{https://github.com/ammkrn/nanoda_lib}{\texttt{nanoda\_bin} 0.4.31}.
+The \href{https://github.com/tunguz/research/blob/9e3c5e4919fe87ad34adf981b9e0678f46b4b285/physics/Ising3D-Uniform-Magnetization-Deficit/research/jacobi_bounds/clmx/scale_evidence.txt}{scaling audit} rebuilt 90 local modules and traced
+200,086 declarations from the scaling theorem. The only axioms were
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The audit rejected four altered statements, including one that replaced
+the universal quantifier over limits by an existential one.
+The independent Rust checker
+\href{https://github.com/ammkrn/nanoda_lib}{\texttt{nanoda\_bin} 0.4.31}
+replayed the exported proof.
 
 \paragraph{Availability.}
-The supplement \texttt{ising-uniform-deficit-lean.zip}
-includes the Lean sources, dependency revisions, verification logs,
-checksums and instructions for rebuilding and replaying the proofs.
+See \href{https://github.com/tunguz/research/tree/main/physics/Ising3D-Uniform-Magnetization-Deficit}{\nolinkurl{github.com/tunguz/research}} for the
+\href{https://github.com/tunguz/research/blob/9e3c5e4919fe87ad34adf981b9e0678f46b4b285/physics/Ising3D-Uniform-Magnetization-Deficit/LEAN.md}{Lean formalization},
+\href{https://github.com/tunguz/research/blob/9e3c5e4919fe87ad34adf981b9e0678f46b4b285/physics/Ising3D-Uniform-Magnetization-Deficit/research/jacobi_bounds/clmx/deficit_evidence.txt}{audit} and
+\href{https://github.com/tunguz/research/tree/main/physics/Ising3D-Uniform-Magnetization-Deficit/Submission}{supplements}.
+At revision \texttt{9e3c5e49},
+\href{https://github.com/tunguz/research/raw/9e3c5e4919fe87ad34adf981b9e0678f46b4b285/physics/Ising3D-Uniform-Magnetization-Deficit/Submission/ising-uniform-deficit-lean.zip}{\texttt{ising-uniform-deficit-lean.zip}}
+has SHA-256 digest
+\par\nobreak\noindent{\small\texttt{677a85ccaa127aef6d199ef3fe2b56bf1a0c38303db77e008ad58203db3e7042}}.
 
 \paragraph{Use of AI.}
-OpenAI's Codex assisted with the mathematical arguments, literature
-search, Lean formalization, verification and preparation of the
-manuscript.
+Under the author's direction, GPT-6 in OpenAI Codex searched the literature,
+developed the arguments, formalized and checked the proofs in Lean, and drafted the manuscript.
