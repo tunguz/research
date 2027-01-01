@@ -1,0 +1,1050 @@
+\documentclass[10pt,twoside,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.02in,top=1.02in,
+  hcentering,headheight=15pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{linkink}{HTML}{1B4668}
+\usepackage[unicode,colorlinks=true,allcolors=linkink,bookmarksnumbered=true,
+  pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={A uniform magnetization deficit on critical cubic Ising tori},
+  pdfauthor={Bojan Tunguz},
+  pdfsubject={Finite-size effects in the critical magnetic response of the three-dimensional Ising model},
+  pdfkeywords={Ising model, critical magnetization, periodic boundary conditions, finite-size scaling, Lean 4}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}\,\nolinkurl{#1}}}
+\urlstyle{same}
+\numberwithin{equation}{section}
+\linespread{1.04}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\parindent}{1.25em}
+\setcounter{tocdepth}{2}
+\setlength{\belowcaptionskip}{5pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{\thesection.\enspace #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Magnetization on critical cubic Ising tori}
+\fancyhead[CO]{\small\itshape\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A uniform magnetization deficit\\[3pt]
+on critical cubic Ising tori\par}
+\vspace{.85em}
+{\large Bojan Tunguz\par}
+\vspace{.2em}
+{\small TabulAI\quad$\cdot$\quad
+\href{mailto:bojan@tabul.ai}{\texttt{bojan@tabul.ai}}\quad$\cdot$\quad
+1 January 2027\par}
+\end{center}
+\begin{abstract}
+How much magnetization is lost when the critical cubic Ising model is
+placed in a periodic box? Let $m_N(h)$ and $m(h)$ denote the signed
+mean spin on the torus of side $N$ and in the bulk, and let $p$ be the
+bulk pressure. We prove that for one constant $A>0$, all sufficiently
+large integers $N$ and all positive reduced fields $h$,
+\[
+ 1-\frac{m_N(h)}{m(h)}
+ \ \ge\ \frac{1}{1+\exp\!\big(A N^3[p(h)-p(0)]\big)} .
+\]
+Thus the loss is at least a fixed positive fraction of the bulk response
+throughout each bounded critical magnetic window. Integration controls
+the pressure excess even between fields that approach one another
+as the box grows. Every subsequential scaling limit has a strictly
+positive, integrable response deficit, with total integral at least
+$(\log 2)/A$. The proof uses a four-spin comparison on two-sheeted
+covers and two evaluations of the bulk pressure at different field
+strengths. It requires no uniqueness assumption for the torus scaling
+limit. The finite-volume theorem and the scaling-limit corollary are
+formalized in Lean~4.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Ising model, critical magnetization,
+periodic boundary conditions, finite-size scaling, graph covers.\par}
+
+% ---- intro ----
+\section{Introduction}\label{sec:intro}
+
+At any fixed positive field the magnetization of a large periodic cube
+approaches its bulk value. Near the critical point the approach depends
+on how quickly the field is turned off. We ask whether a cube can recover
+almost all the bulk magnetization while the field still changes the bulk
+log partition function by only a bounded amount on the scale of that cube.
+The answer is negative. A single inequality controls the loss throughout
+this range, down to arbitrarily small positive fields.
+
+\subsection{Model and results}
+
+Let $\Lambda_N=(\mathbb Z/N\mathbb Z)^3$, $V=N^3$ and
+$S_N=\sum_{x\in\Lambda_N}\sigma_x$, where $\sigma_x\in\{-1,1\}$.
+At the zero-field critical coupling $K_c$ of the nearest-neighbor
+ferromagnet on $\mathbb Z^3$, set
+\begin{equation}\label{eq:partition}
+ Z_N(h)=\sum_\sigma\exp\left(
+ K_c\sum_{x\in\Lambda_N}\sum_{i=1}^{3}\sigma_x\sigma_{x+e_i}
+ +hS_N\right),\qquad p_N(h)=V^{-1}\log Z_N(h).
+\end{equation}
+We use the threshold for positive spontaneous magnetization with plus
+boundary conditions. Each positive coordinate step counts one bond.
+Write $p$ for the limiting pressure on free cubes, which agrees with
+the periodic limit. For $h\ge0$ let $m(h)$ be the limit of the central
+mean spin on free cubes. The finite-volume observables are
+\[
+ m_N(h)=p_N'(h)=V^{-1}\mathbb E_{N,h} S_N,\qquad
+ \chi_N=m_N'(0)=V^{-1}\mathbb E_{N,0}S_N^2.
+\]
+The sign of $S_N$ matters. In particular $m_N(0)=0$ by spin reversal,
+whereas $V^{-1}\mathbb E_{N,0}|S_N|$ is positive.
+
+We use two quantities on the scale of the whole box,
+\begin{equation}\label{eq:cost}
+ X_N(h)=V[p(h)-p(0)],\qquad D_N(h)=V[p_N(h)-p(h)] .
+\end{equation}
+The first measures the bulk pressure increment and the second the
+periodic excess. The normalized partition function
+$F_N(h)=Z_N(h)/Z_N(0)$ satisfies
+\begin{equation}\label{eq:accounting}
+ X_N(h)-\log F_N(h)=D_N(0)-D_N(h).
+\end{equation}
+
+\begin{theorem}[Uniform deficit]\label{thm:main}
+There exist $A,C>0$ and $N_0$ such that for every integer $N\ge N_0$
+and every $h>0$, $m(h)>0$ and
+\begin{equation}\label{eq:deficit}
+ 1-\frac{m_N(h)}{m(h)}\ge\frac{1}{1+e^{A X_N(h)}} .
+\end{equation}
+For these same sizes and all $0\le x\le y$,
+\begin{equation}\label{eq:drop}
+ D_N(x)-D_N(y)\ge
+ \frac1A\log\frac{1+e^{-A X_N(x)}}{1+e^{-A X_N(y)}} .
+\end{equation}
+At every real field,
+\begin{equation}\label{eq:profile}
+ \frac1A\log(1+e^{-A X_N(h)})\le D_N(h)\le D_N(0)\le C.
+\end{equation}
+\end{theorem}
+
+In particular $p_N(0)-p(0)$ lies between $(\log 2)/(A N^3)$
+and $C/N^3$. The theorem allows the guaranteed relative deficit to
+be exponentially small in $V$ at a fixed positive field. Its main
+content is on the scale where $X_N$ stays bounded.
+
+We choose a field $H_N$ by normalizing a smoothed spin average on
+the infinite lattice, as in~\eqref{eq:input-normalization} below.
+There are constants $B>0$ and $3<\delta<5$ such that, with
+$q=1+1/\delta$,
+\begin{equation}\label{eq:calibration}
+ H_N\longrightarrow0^+,\qquad
+ X_N(tH_N)\longrightarrow Bt^q\quad(t\ge0).
+\end{equation}
+We retain this calibration throughout. It does not require a pure
+power law for $H_N$.
+
+\begin{corollary}[Moving fields]\label{cor:window}
+For each $T>0$ there is $\varepsilon_T>0$ such that, for all sufficiently
+large $N$,
+\begin{align}
+ m_N(h)&\le(1-\varepsilon_T)m(h) &&(0<h\le TH_N),\label{eq:window}\\
+ D_N(x)-D_N(y)&\ge\varepsilon_T[X_N(y)-X_N(x)]
+ &&(0\le x\le y\le TH_N).\label{eq:moving}
+\end{align}
+\end{corollary}
+
+Taking $x=aH_N$ and $y=bH_N$ with $0\le a<b$ gives a strictly positive
+limit inferior for the drop. Equation~\eqref{eq:moving} also controls
+the drop relative to the bulk increment when the two scaled fields
+coalesce. The next result identifies the two limiting slopes and
+separates them at each positive argument.
+
+\begin{corollary}[Every subsequential scaling curve]\label{cor:limit}
+Set $f_N(z)=\mathbb E_{N,0}\exp(zH_NS_N)$ for $z\in\mathbb C$.
+Every sequence of integer sides tending to infinity admits a subsequence
+along which $f_N$ converges locally uniformly on $\mathbb C$.
+For every such limit $f$, the function $f$ is entire, $f(0)=1$,
+and $f(t)$ is real and at least one for real $t$. Set
+\[
+ G(t)=Bt^q-\log f(t),\qquad u(t)=Bqt^{q-1}\qquad(t\ge0).
+\]
+Along the convergent subsequence, for $t\ge0$,
+\begin{equation}\label{eq:G}
+ D_N(0)-D_N(tH_N)\longrightarrow G(t),\qquad
+ \frac1A\log\frac{2}{1+e^{-ABt^q}}\le G(t)\le C .
+\end{equation}
+For $t>0$ the responses satisfy
+\begin{gather}
+ V H_N m(tH_N)\longrightarrow u(t),\qquad
+ V H_N m_N(tH_N)\longrightarrow \frac{f'(t)}{f(t)},\label{eq:slopes}\\
+ G'(t)=u(t)-\frac{f'(t)}{f(t)}
+ \ \ge\ \frac{u(t)}{1+e^{ABt^q}}>0 .\label{eq:slope-gap}
+\end{gather}
+The difference is integrable on $(0,\infty)$ and
+\begin{equation}\label{eq:mass}
+ \frac{\log 2}{A}\le\int_0^\infty G'(t)\,dt\le C .
+\end{equation}
+\end{corollary}
+
+\subsection{Relation to earlier work}
+
+In earlier work~\cite[Appendix~A]{TunguzMagnetization}, we bounded
+the rate at which the bulk magnetization approaches the spontaneous
+magnetization as $h\downarrow0$, uniformly in the coupling strength.
+Here we fix the coupling at $K_c$ and quantify the relative deficit
+of the periodic magnetization $m_N(h)$ compared with its bulk value
+$m(h)$ as $N$ grows and $h$ tends to zero.
+
+Finite-size scaling functions in a magnetic field have been studied
+numerically, for example by Karsch, Neumann and Sarkar~\cite{KNS}
+for models in the three-dimensional $Z(2)$ and $O(n)$ universality
+classes. Here both observables come from the nearest-neighbor Ising
+Hamiltonian~\eqref{eq:partition}. A related question in two dimensions
+is the absolute integrability of the difference of the periodic and
+bulk scaling responses. Camia, El Dakkak and Peccati
+\cite[Theorem~5.1]{CEP} prove this under their hypothesis~H.
+Corollary~\ref{cor:limit} bounds the difference pointwise in dimension
+three and treats each limiting curve separately.
+
+Watanabe~\cite[Corollary~6.8 and Theorem~6.9]{Watanabe} proves
+strict comparisons of susceptibility and positive-field magnetization
+for the connected nontrivial torus covers considered here.
+A quantitative estimate can be extracted from the positive current
+sum in that proof. An anonymous preprint~\cite{Torus} also uses
+the cover comparison and gives a critical susceptibility ratio under
+inputs from Huang and Goel~\cite{Huang,Goel}. Together these arguments
+give a short alternative derivation of~\eqref{eq:deficit}, discussed
+in Section~\ref{sec:discussion}. We separate that deduction from the
+proof used here.
+
+Our proof first turns a gain in zero-field susceptibility under
+enlargement into a bound at every positive field. A classical four-spin
+change of variables makes this step elementary for a tower of double
+covers. The three-dimensional input is the existence of \emph{one}
+fixed enlargement that at least doubles susceptibility, uniformly
+in the original side length. We obtain it from a bounded pressure excess
+and two evaluations of~\eqref{eq:calibration}. Section~\ref{sec:inputs}
+derives these ingredients from the critical lattice estimates of
+Chang, Liu, Ma and Xu~\cite{CLMX1,CLMX2,CLMXLean}. This avoids assuming
+a susceptibility ratio limit or a unique scaling law on the torus.
+
+% ---- comparison ----
+\section{From zero-field susceptibility to positive-field response}
+\label{sec:cover}
+
+We first work with finite graphs and nonnegative bond couplings.
+A two-sheeted cover replaces each vertex by two copies and each edge
+by two edges with the original coupling. The edges either preserve
+the sheet or exchange it. Call the latter choice a twist.
+For a base partition function $Z$ and a cover partition function $W$,
+both with uniform reduced field, write
+\[
+ F_P(h)=\frac{P(h)}{P(0)},\qquad
+ M_P(h)=\frac{P'(h)}{P(h)},\qquad Q_P=\frac{P''(0)}{P(0)}
+ \quad(P=Z,W).
+\]
+Here $M_P$ is the total mean spin, and $Q_P$ the second moment of the
+total spin at zero field.
+
+\begin{lemma}[Two sheets]\label{lem:two}
+For each $h>0$,
+\begin{equation}\label{eq:two}
+ 0\le h(Q_W-2Q_Z)\le F_W(h)F_Z(h)^2\,[M_W(h)-2M_Z(h)] .
+\end{equation}
+Moreover $W(h)/Z(h)^2$ is nondecreasing on $[0,\infty)$ and
+$1\le F_Z(h)^2\le F_W(h)$ there.
+\end{lemma}
+
+\begin{proof}
+Compare the given cover with the disjoint union of two copies of
+the base. The quantity to control is
+\begin{equation}\label{eq:J}
+ J(s)=W'(s)Z(s)^2-W(s)(Z^2)'(s)
+ =\left.\partial_t\left[W(s+t)Z(s-t)^2\right]\right|_{t=0}.
+\end{equation}
+At a vertex let $a,b$ be the two spins of the cover and $c,d$ those
+of the disjoint pair. Use the orthogonal transformation
+\begin{equation}\label{eq:quad}
+ \begin{pmatrix}g\\u\\v\\w\end{pmatrix}
+ =\frac12
+ \begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ -1&1&1&-1
+ \end{pmatrix}
+ \begin{pmatrix}a\\b\\c\\d\end{pmatrix}.
+\end{equation}
+This is a classical four-spin transformation from the theory of
+correlation inequalities~\cite{EMN,ENO}. The feature we need is its
+behavior under a twist. An untwisted bond contributes its coupling
+times the dot product of the transformed endpoint vectors. Exchanging
+$a,b$ at one endpoint exchanges $v,w$ and fixes $g,u$. Thus for either
+bond type the combined interaction $E$ is a polynomial with nonnegative
+coefficients in the new coordinates. The field contribution is $sS+tR$,
+where $S=2\sum_x g_x$ and $R=2\sum_x u_x$.
+
+The sixteen transformed vectors are the eight signed coordinate vectors
+of length two and the eight sign vectors whose entries have product one.
+Every monomial has nonnegative sum over these vectors. On the axes
+this follows by pairing opposites. On the sign vectors write the last
+sign as the product of the first three. For powers $a_1,\ldots,a_4$
+the sum is $\prod_{i=1}^3(1+(-1)^{a_i+a_4})$.
+Sums of monomials over all sites factor into these single-site sums.
+Consequently for $s\ge0$ and $j=0,1,2$,
+\[
+ J^{(j)}(s)=\sum_{\text{four spin configurations}}
+       R S^j e^{E+sS}\ge0 .
+\]
+Indeed each Taylor polynomial of the exponential in $E+sS$ gives
+a nonnegative sum, and the configuration space is finite.
+
+Spin reversal gives $J(0)=0$. By convexity $J(h)\ge hJ'(0)\ge0$.
+Since $J'(0)=W(0)Z(0)^2(Q_W-2Q_Z)$, division by $W(0)Z(0)^2$
+gives~\eqref{eq:two}. The derivative of $W/Z^2$ has the sign of $J$,
+so comparison with its value at zero yields $F_W\ge F_Z^2$.
+Finally $F_Z\ge1$ by spin symmetry.
+\end{proof}
+
+\begin{proposition}[Dyadic enlargement]\label{prop:dyad}
+For $N\ge3$, $k=2^j$ with $j$ a positive integer, and $h>0$,
+\begin{equation}\label{eq:dyad}
+ 0\le h(\chi_{kN}-\chi_N)
+ \le F_{kN}(h)^2\,[m_{kN}(h)-m_N(h)] .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Doubling one coordinate period gives a two-sheeted cover by twisting
+the edges crossing the corresponding seam. Cycle through the three
+axes $j$ times. At a step from volume $v$ to $2v$ divide~\eqref{eq:two}
+by $2v$ to obtain the comparison for per-site quantities. The successive
+normalized partition functions increase, since $F_W\ge F_Z^2\ge1$.
+The factor $F_W F_Z^2$ at every step is at most $F_{kN}^2$.
+All increments of the per-site mean are nonnegative, so this replacement
+preserves the upper bound. Summing the resulting inequalities telescopes
+both differences.
+\end{proof}
+
+\subsection{Passage to the bulk}
+
+For completeness, the pressure limit can be obtained by tiling.
+Deleting bonds of total coupling $J_*$ changes a log partition function
+by at most $J_*$. To compare a free cube of side $L$ to free cubes
+of fixed side $N$, tile the largest subcube of side divisible by $N$
+and isolate the leftover sites. Cutting interfaces costs at most
+$3K_c L^3/N$ and the remaining sites and their incident bonds contribute
+$O_h(NL^2)$ in absolute value. The upper and lower limits per site
+therefore differ by at most $6K_c/N$ for every $N$. Cutting the
+three periodic seams costs at most $3K_cN^2$. This gives the common
+limit $p(h)$, in agreement with the usual thermodynamic
+limit~\cite{FV}.
+
+For a double cover one also has $W(h)\le Z(h)^2$. To see this, fix
+the set of base vertices where the two spins disagree. On its complement
+the field doubles and on the set itself it cancels. Bonds crossing
+the set boundary cancel. Inside the disagreement set a twist negates
+the doubled coupling. Replacing those signed couplings by their absolute
+values increases the partition sum weakly, since the zero-field
+expansion in powers of the couplings has nonnegative coefficients
+after summing over spins. This gives precisely the untwisted weight
+for that set. Sum over all sets.
+
+It follows along successive doublings that $p(h)\le p_N(h)$.
+The monotonicity of $W/Z^2$ also shows that a pressure increment
+between nonnegative fields increases weakly under doubling. Passing
+to the bulk and using spin reversal gives
+\begin{equation}\label{eq:order}
+ 0\le D_N(y)\le D_N(x)\quad(0\le x\le y),\qquad
+ 1\le F_N(h)\le e^{X_N(h)}\quad(h\in\mathbb R).
+\end{equation}
+Finally, for $h>0$ and dyadic $k$, Proposition~\ref{prop:dyad} and convergence of
+the means, proved in~\eqref{eq:mean-limit} independently of this
+comparison, give
+\begin{equation}\label{eq:mean-order}
+ m_N(h)\le m_{kN}(h)\le m(h).
+\end{equation}
+
+% ---- inputs ----
+\section{Two consequences of critical lattice estimates}\label{sec:inputs}
+
+We need a bounded periodic correction and a scale on which the bulk
+pressure increment has strictly subquadratic growth. Both follow from
+the critical lattice results of Chang, Liu, Ma and Xu
+(CLMX)~\cite{CLMX1,CLMX2,CLMXLean}. We give the deductions here, specifying
+the inputs by their declaration names in the pinned source~\cite{CLMXLean}.
+The scaling limit used in this section concerns the infinite lattice.
+We impose no convergence hypothesis on periodic cubes.
+
+\subsection{Local comparison and the periodic correction}
+
+Write $Q_r=[-r,r]^3\cap\mathbb Z^3$ and measure distances in the
+maximum norm. Let $\nu$ denote the critical zero-field free state and
+put
+\[
+ v_r=\bigl(\mathbb E_\nu[\sigma_0\sigma_{r e_1}]\bigr)^{1/2}.
+\]
+We use two estimates uniform in the applied fields.
+
+\begin{enumerate}
+\item If two finite lattice systems on the same domain have real fields
+agreeing at distance less than $r$ from $x$, with $x+Q_r$ in the domain,
+their means at $x$ differ by at most $c_0v_r$, $r\ge1$
+(\texttt{Overlap.truncation\_error}). The same estimate holds between
+a free cube $x+Q_r$ and a system containing it as an induced lattice
+window with no exterior edges incident to the strict interior
+(\texttt{WindowEmbedding.error} and \texttt{exists\_arm\_error}).
+\item There is an integer $b\ge2$ such that for every $r\ge1$, a patch
+in $x+Q_r$ and a set at distances at least $br$ from $x$ have the
+following property on any finite lattice domain. If $W(a,u)$ is the
+unnormalized joint weight of their respective spin assignments,
+summed over the remaining spins, then
+\begin{equation}\label{eq:patch-cross}
+ W(a,u)W(a',u')\le 2W(a,u')W(a',u)
+\end{equation}
+for all assignments and all real fields
+(\texttt{Mixing.exists\_exterior\_two}).
+\end{enumerate}
+
+For $h\ge0$, free-box central means increase under enlargement by
+the Griffiths inequalities~\cite{GKS}. Their limit is $m(h)$, and translated
+exhaustions give the same value by inclusion between centered cubes.
+The first estimate compares the periodic mean with the free central
+mean at radius $r$ whenever $2(r+1)<N$. Since $v_r\to0$ by the
+two-point estimates below, taking $N\to\infty$ and then $r\to\infty$
+gives
+\begin{equation}\label{eq:mean-limit}
+ m_N(h)\longrightarrow m(h),\qquad
+ p(k)\ge p(h)+(k-h)m(h)\quad(h,k\ge0).
+\end{equation}
+The second assertion follows by passing to the limit in the periodic
+supporting-line inequality. In particular this identification of the
+mean uses no differentiation of a limiting pressure.
+
+\begin{proposition}\label{prop:pressure-input}
+There is a constant $C<\infty$ such that for all sufficiently large
+integers $N$ and all real $h$,
+\[
+ 0\le D_N(h)\le D_N(0)\le C .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices by the cover comparison and spin reversal to prove the
+last inequality. Consider two systems with the same embedded lattice
+cube $x+Q_{br}$ and the same fields there. Exterior edges meet the cube
+only on its outer shell. Summing over the exterior gives a nonnegative
+weight $w_i(u)$ on the shell assignment $u$ in system $i$. For a
+positive observable $Y(a)$ on a patch inside $x+Q_r$, multiply
+\eqref{eq:patch-cross} for the common cube by
+$Y(a)w_1(u)w_2(u')$ and sum over $a,a',u,u'$. This gives
+$\mathbb E_1Y\le2\mathbb E_2Y$, and interchanging the systems gives
+the reverse comparison. With $Y=\exp(\sum_x f_x\sigma_x)$ for any
+field change supported on the patch, the log partition increments
+therefore differ by at most $\log 2$.
+
+Take $N\ge4b$ and $r=\lfloor N/(4b)\rfloor$. Divide each coordinate
+interval of length $N$ into successive pieces of length at most $r+1$.
+Their products partition the torus into at most $(4b)^3$ patches, each
+within radius $r$ of its initial corner. The cube of radius $br$ about
+that corner embeds with its nearest-neighbor structure intact since
+$2(br+1)<N$.
+
+For $L=kN$, $k$ a positive integer, turn on $h$ one patch at a time
+on the smaller torus. On the larger one change all $k^3$ copies of a
+patch successively before proceeding to the next patch. Each copy has
+the same preexisting field in its surrounding cube as the base patch.
+Indeed all completed patches lift periodically, and reduction modulo
+$N$ is injective on that cube. Every base site in the active patch
+already has a representative in its central copy, so no other copy can
+meet the cube. The preceding comparison, summed over patches and copies
+and divided by $L^3$, gives
+\[
+ \big|[p_L(h)-p_L(0)]-[p_N(h)-p_N(0)]\big|
+ \le (4b)^3 N^{-3}\log 2 .
+\]
+At each fixed size $p_N(h)-h\to3K_c$ as $h\to+\infty$ by dominance of
+the all-plus configuration. Take this limit first, then $k\to\infty$,
+to bound $D_N(0)$ by $(4b)^3\log 2$.
+\end{proof}
+
+For a related proof by doubling the shortest period using a transfer
+matrix, see H\"ubner~\cite[\S6.2]{HubnerFilm}. The comparison above
+uses field changes on a bounded number of patches.
+
+\subsection{Calibration from the infinite lattice}
+
+Fix a nonzero nonnegative Schwartz test $w$ on $\mathbb R^3$. Define
+\begin{equation}\label{eq:input-normalization}
+ u_N=\left\|N^{-3}\sum_{x\in\mathbb Z^3}w(x/N)\sigma_x
+      \right\|_{L^2(\nu)},\qquad H_N=(N^3u_N)^{-1},
+ \qquad \Phi_N(g)=H_N\sum_{x\in\mathbb Z^3}g(x/N)\sigma_x .
+\end{equation}
+These definitions of $H_N$ and $\Phi_N$ are needed only for large $N$,
+when $u_N>0$. Thus $\Phi_N(w)$ has variance one. For this choice
+of units CLMX give a full weak limit of the field on the infinite
+lattice (\texttt{exists\_unique\_cft\_limit} and
+\texttt{unique\_cft\_iff\_full}). We use the following consequences.
+For some $\Delta\in(1/2,3/4)$ and $c_w>0$,
+\begin{equation}\label{eq:input-ratios}
+ \frac{u_N}{v_N}\longrightarrow c_w,\qquad
+ \frac{v_{\lfloor sN\rfloor}}{v_N}\longrightarrow s^{-\Delta}
+ \quad(s>0)
+\end{equation}
+by \texttt{TwoPoint.full\_probe\_over\_axial} and
+\texttt{TwoPoint.full\_spin\_asymptotics}. In particular $v_N\to0$,
+as follows by iterating the contraction of $v_N/v_{\lfloor N/2\rfloor}$
+at large $N$. For each real smooth compactly supported $g$, the
+Laplace functional $\mathbb E_\nu e^{\Phi_N(g)}$ converges to its
+finite limiting counterpart (\texttt{tendsto\_fieldLaplace}).
+
+\begin{proposition}\label{prop:probe}
+Let $\delta=(3-\Delta)/\Delta\in(3,5)$ and $q=1+1/\delta$.
+Then $H_N\to0$ through positive values and, for a constant $B>0$,
+\begin{align}
+ \lim_{h\downarrow0}\frac{m(th)}{m(h)}
+   &=t^{1/\delta} &&(t>0),\label{eq:input-rv}\\
+ \lim_{N\to\infty}N^3H_Nm(tH_N)
+   &=Bq t^{q-1} &&(t\ge0),\label{eq:input-bulk-slope}\\
+ \lim_{N\to\infty}X_N(tH_N)
+   &=Bt^q &&(t\ge0).\label{eq:input-bulk}
+\end{align}
+\end{proposition}
+
+Goel~\cite[Theorem 1.3]{Goel} gives an equation of state including
+these field and pressure laws in a Gaussian normalization. We give
+the argument from the CLMX estimates to specify the inputs to the
+formal proof. The cutoff step follows the compact-source idea
+of~\cite[\S5]{Goel}.
+
+\begin{proof}
+\emph{Response at the calibration field.}
+Take a smooth nonnegative function $\varphi$ of compact support with
+$s_0=\int_{\mathbb R^3}\varphi>0$. Then
+$s_N=N^{-3}\sum_x\varphi(x/N)\to s_0$.
+For a positive integer $L$, take a smooth compactly supported $\eta_L$
+equal to one throughout the closed $L$-neighborhood of the support of
+$\varphi$. At fixed $L$ the quantities
+\[
+ T_{N,L}=
+ \frac{\mathbb E_\nu[\Phi_N(\varphi)e^{\Phi_N(\eta_L)}]}
+      {\mathbb E_\nu e^{\Phi_N(\eta_L)}}
+\]
+converge as $N\to\infty$. Indeed, weak convergence gives convergence
+in law of the two evaluations together. The inequality
+$(x e^y)^2\le e^{2(y+x)}+e^{2(y-x)}$ and the Laplace bounds for
+$2(\eta_L\pm\varphi)$ give uniform integrability of the numerator's
+integrand. The denominator is at least one by symmetry.
+
+At fixed $N,L$, exponential tilting changes only finitely many lattice
+fields. Thus $T_{N,L}$ is the free-volume limit of the expectation of
+$\Phi_N(\varphi)$ with field $H_N\eta_L(x/N)$, by the finite Gibbs
+identity and convergence of cylinder probabilities. For every site in
+the sum, this field agrees with $H_N$ out to distance $LN$. Apply the
+first local estimate inside sufficiently large free boxes, sum with
+weights $H_N\varphi(x/N)$ and take the free-volume limit. This yields
+\[
+ \left|T_{N,L}-s_N\frac{m(H_N)}{u_N}\right|
+ \le s_N c_0\frac{v_{LN}}{u_N}.
+\]
+By \eqref{eq:input-ratios} the right-hand side tends to
+$(s_0 c_0/c_w)L^{-\Delta}$ at fixed $L$.
+Given a tolerance, choose $L$ large first, then use convergence of
+$T_{N,L}$ at this fixed $L$ to compare two large indices $N$. This
+proves that $s_Nm(H_N)/u_N$ is Cauchy. Write $M$ for the finite
+limit of $m(H_N)/u_N$.
+
+\emph{Positivity.}
+Let $\mathcal S_N=\sum_{x\in Q_N}\mathbb E_\nu[\sigma_0\sigma_x]$.
+As in Li, Mei and Xia~\cite[proof of (3.10)]{LMX},
+\[
+ m(h)\ge h\bigl(\mathcal S_N-|Q_N|m(h)^2\bigr)\qquad(h>0).
+\]
+In a free box containing $Q_N$ the derivative of the mean at the origin
+is the sum of its covariances with all spins. On $[0,h]$ the Griffiths
+inequalities allow us to retain just $Q_N$, bound the pair expectations
+below by their zero-field values and bound both means above by $m(h)$.
+Integrate and exhaust the volume at fixed $N$. Since $\mathcal S_N\ge1$,
+this also implies $m(h)>0$ for $h>0$. The axial comparison
+$N^3v_N^2\le27\mathcal S_N$ (\texttt{SelectionMMS.axial\_cube\_le}
+in~\cite{CLMXLean}) and $|Q_N|\le27N^3$ now give, for
+$z_N=m(H_N)/u_N$,
+\[
+ \frac{v_N^2}{27u_N^2}\le z_N+27z_N^2 .
+\]
+By \eqref{eq:input-ratios} and nonnegativity, $M>0$.
+
+\emph{Passage to general fields.}
+Equation~\eqref{eq:input-ratios} yields
+$H_{\lfloor sN\rfloor}/H_N\to s^{\Delta-3}$, so $H_N\to0$
+by the same halving argument as for $v_N$.
+Also $H_Nm(H_N)\sim M/N^3$. Since $m$ is nondecreasing and positive
+on the positive axis, $H_{N+1}/H_N$ lies between $1$ and the ratio of
+the successive products $H_Nm(H_N)$, hence tends to one. Choose
+$N=N(h)$ as the first index beyond a fixed positivity threshold with
+$H_N\le h$. Then $N(h)\to\infty$ and $h/H_N\to1$ as $h\downarrow0$.
+
+For $a>0$ set $s=a^{1/(\Delta-3)}$ and $j=\lfloor sN\rfloor$.
+We have $H_j/H_N\to a$ and $m(H_j)/u_N\to Ma^{1/\delta}$.
+Taking $a$ just below and just above $t>0$ brackets $m(th)/u_N$
+by monotonicity and gives its limit $Mt^{1/\delta}$.
+Division by the limit at $t=1$ proves~\eqref{eq:input-rv}.
+Applying that ratio at $h=H_N$ proves~\eqref{eq:input-bulk-slope}
+with $B=M/q$, including $t=0$ by symmetry.
+
+Finally, by \eqref{eq:mean-limit} the function $t\mapsto X_N(tH_N)$
+has supporting slope $N^3H_Nm(tH_N)$. On a fixed partition of $[0,t]$
+its increment is bounded between the left and right sums of these
+slopes. Take $N\to\infty$ first and then let the mesh tend to zero.
+Both sums converge to $\int_0^t Bq s^{q-1}\,ds=Bt^q$, proving
+\eqref{eq:input-bulk}.
+\end{proof}
+
+% ---- deficit ----
+\section{One enlargement for all positive fields}\label{sec:proof}
+
+The field used to compare susceptibilities can be chosen independently
+of the field at which the final inequality is evaluated. This separation
+of the two choices makes the bound uniform.
+
+\begin{lemma}\label{lem:quadratic}
+For $N\ge3$ and $h>0$,
+\begin{equation}\label{eq:quadbounds}
+ m_N(h)\le h\chi_N,\qquad
+ \log F_N(h)\le Vh^2\chi_N\le 2(F_N(h)-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first inequality follows from concavity of $m_N$ on the positive
+half-line by the GHS inequality~\cite{GHS}, since $m_N(0)=0$.
+The formal proof uses just the corresponding bound of the mean at a
+site by the field times the zero-field row sum
+(\texttt{IsingI.Shell.mean\_le\_row} in~\cite{CLMXLean}).
+Convexity gives $\log F_N(h)\le Vh m_N(h)$ by the supporting line
+at $h$. Finally spin symmetry gives
+\[
+ F_N(h)=\mathbb E_{N,0}\cosh(hS_N)
+ \ge 1+\tfrac12h^2\,\mathbb E_{N,0}S_N^2 .
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:gain}
+There is a fixed dyadic integer $k\ge2$ such that
+$\chi_{kN}\ge2\chi_N$ for all sufficiently large integers $N$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:order}, \eqref{eq:calibration} and Lemma~\ref{lem:quadratic},
+for large $N$,
+\[
+ VH_N^2\chi_N\le 2(F_N(H_N)-1)\le 2(e^{B+1}-1)=:M_0 .
+\]
+Since $q<2$, choose $r>0$ so small that $2M_0 r^2<Br^q$.
+Next choose $k$ dyadic and large enough that, writing $L=k^3$,
+\begin{equation}\label{eq:choice}
+ 2M_0 r^2+C/L < Br^q .
+\end{equation}
+Use the field $rH_N$ on the larger cube. Its volume is $LV$.
+By~\eqref{eq:accounting} and Proposition~\ref{prop:pressure-input},
+\begin{align*}
+ Vr^2H_N^2\chi_{kN}
+ &\ge L^{-1}\log F_{kN}(rH_N)\\
+ &=X_N(rH_N)+L^{-1}\big[D_{kN}(rH_N)-D_{kN}(0)\big]\\
+ &\ge X_N(rH_N)-C/L > 2M_0r^2
+\end{align*}
+for large $N$, using~\eqref{eq:calibration} at $t=r$ in the last
+step. Divide by $Vr^2H_N^2$ and use the upper estimate at the original
+size. Only the bulk limits at $1$ and $r$ have been used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $k$ as in Lemma~\ref{lem:gain} and put $A=2k^3$.
+Positivity of the bulk mean was proved in Proposition~\ref{prop:probe}.
+For every large enough $N$ and \emph{any} $h>0$,
+\begin{align*}
+ m_N(h)
+ &\le h\chi_N\le h(\chi_{kN}-\chi_N)\\
+ &\le F_{kN}(h)^2[m_{kN}(h)-m_N(h)]\\
+ &\le e^{A X_N(h)}[m(h)-m_N(h)] .
+\end{align*}
+Here we used~\eqref{eq:dyad}, \eqref{eq:mean-order},
+and $F_{kN}(h)\le e^{k^3 X_N(h)}$ from~\eqref{eq:order}.
+Rearrangement proves~\eqref{eq:deficit}.
+
+We give the integration step using only supporting lines, so that no
+regularity of a thermodynamic derivative is needed. Set
+\[
+ U(h)=A X_N(h),\quad P(h)=A V m_N(h),\quad
+ R(h)=A D_N(h)-\log(1+e^{-U(h)}).
+\]
+For $0\le a\le b$, the bulk supporting line~\eqref{eq:mean-limit}
+and~\eqref{eq:deficit} give
+\[
+ (b-a)P(a)(1+e^{-U(a)})\le U(b)-U(a).
+\]
+At $a=0$ the left side vanishes. The convex function
+$\ell(s)=\log(1+e^s)$ has derivative $1/(1+e^{-s})$.
+Its tangent at $U(a)$ gives $\ell(U(b))-\ell(U(a))\ge(b-a)P(a)$.
+Since $R(h)=AV[p_N(h)-p(0)]-\ell(U(h))$, the periodic supporting
+line at $b$ yields
+\[
+ R(b)-R(a)\le(b-a)[P(b)-P(a)] .
+\]
+On summing over a uniform partition of $[x,y]$, the upper bound
+becomes the mesh times $P(y)-P(x)$. Hence $R(y)\le R(x)$, which
+is~\eqref{eq:drop}.
+
+Finally $X_N(y)\to\infty$ as $y\to\infty$ by a bulk supporting line
+at any fixed positive field. Use $D_N(y)\ge0$ in~\eqref{eq:drop}
+and let $y\to\infty$. Spin reversal and Proposition~\ref{prop:pressure-input}
+give~\eqref{eq:profile} on the full real line.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:window}]
+By monotonicity and~\eqref{eq:calibration}, throughout $[0,TH_N]$ we
+have $X_N(h)\le BT^q+1$ for all sufficiently large $N$. Take
+\[
+ \varepsilon_T=\frac{1}{1+\exp(A(BT^q+1))}.
+\]
+This gives~\eqref{eq:window} directly. The right side
+of~\eqref{eq:drop} is the integral of $(1+e^{As})^{-1}$ from
+$X_N(x)$ to $X_N(y)$. Bounding its integrand below by
+$\varepsilon_T$ gives~\eqref{eq:moving}.
+\end{proof}
+
+% ---- scaling ----
+\section{Separation of limiting responses}\label{sec:scaling}
+
+\begin{proof}[Proof of Corollary~\ref{cor:limit}]
+\emph{Compactness.}
+Each $f_N$ is entire. For $|z|\le R$, spin reversal and the two
+real endpoints give, for large $N$,
+\begin{equation}\label{eq:disk}
+ |f_N(z)|\le f_N(R)+f_N(-R)
+   =2 F_N(RH_N)\le 2\exp X_N(RH_N).
+\end{equation}
+This is bounded at each fixed $R$ by~\eqref{eq:calibration}.
+The finitely many earlier functions are bounded on that disk as well.
+The normal family theorem gives a locally uniformly converging
+subsequence from every sequence of sides tending to infinity.
+Equivalently, Cauchy estimates give equicontinuity on smaller disks
+and Arzel\`a--Ascoli gives compactness there. In Lean the subsequences
+of sides are indexed by strictly increasing maps $\mathbb N\to\mathbb N$.
+One may always extract such a sequence of sides first.
+
+\emph{Pressure.}
+Fix any locally uniform limit $f$ along such a subsequence and take
+all subsequent limits of $N$ along it. Then $f$ is entire, $f(0)=1$,
+and $f(t)\ge1$ for real $t$ since $f_N(t)$ is an expectation of
+a hyperbolic cosine. We only take logarithms on the real axis.
+By~\eqref{eq:accounting},
+\[
+ D_N(0)-D_N(tH_N)=X_N(tH_N)-\log f_N(t)
+ \longrightarrow Bt^q-\log f(t)=G(t).
+\]
+Use~\eqref{eq:drop} with $x=0$, $y=tH_N$, together
+with~\eqref{eq:profile}, to obtain both bounds in~\eqref{eq:G}.
+
+\emph{Response.}
+Suppose $P_N$ converges pointwise on $[0,\infty)$ to $P$, which
+is differentiable at $t>0$, and $a_N$ is a supporting slope for
+$P_N$ at $t$. For $0<s<t$,
+\[
+ \frac{P_N(t)-P_N(t-s)}{s}\le a_N\le
+ \frac{P_N(t+s)-P_N(t)}{s}.
+\]
+Take the limit inferior and superior at fixed $s$, then let $s$
+decrease to zero. This proves $a_N\to P'(t)$.
+Apply this argument to $X_N(tH_N)$ and $\log f_N(t)$ as functions
+of $t$. The respective supporting slopes are $VH_Nm(tH_N)$
+by~\eqref{eq:mean-limit} and $VH_Nm_N(tH_N)$ by the finite Gibbs
+identity. The limiting derivatives are $u(t)$ and $f'(t)/f(t)$.
+In particular the derivatives in~\eqref{eq:slopes} are limits of
+the physical responses. No exchange of a derivative with an
+uncontrolled limit is involved.
+
+Multiply~\eqref{eq:deficit} by $VH_Nm(tH_N)$ at $h=tH_N$ and pass
+to the limit. This proves~\eqref{eq:slope-gap}. Even if one already
+knew that $G$ increased strictly over every interval, that fact alone
+would allow its derivative to vanish at an isolated positive field.
+
+\emph{Total difference.}
+The function $G$ is continuous at zero with $G(0)=0$. On $(0,\infty)$
+its derivative is continuous and positive. Hence
+\[
+ \int_0^\infty G'(t)\,dt=\sup_{t\ge0}G(t)\le C .
+\]
+The lower bound on $G(t)$ in~\eqref{eq:G} tends to $(\log 2)/A$
+as $t\to\infty$, which proves~\eqref{eq:mass}.
+\end{proof}
+
+The order of limits matters. The last argument first fixes a limiting
+curve and then lets its argument grow. The integral need not be
+identified with the limit of $D_N(0)$ for the conclusion to hold.
+Neither convergence of that amplitude nor uniqueness of the torus
+scaling curve is asserted here.
+
+% ---- discussion ----
+\section{Comparison with other arguments and verification}\label{sec:discussion}
+
+\subsection{A shorter argument with a susceptibility ratio limit}\label{sec:other}
+
+We spell out a consequence of Watanabe's proof because it clarifies
+the role of the susceptibility estimate. For $N\ge3$, every integer
+$k\ge2$ and every $h>0$,
+that argument gives the stronger finite comparison
+\begin{equation}\label{eq:wa}
+ F_N(h)F_{kN}(h)[m_{kN}(h)-m_N(h)]\ge h(\chi_{kN}-\chi_N).
+\end{equation}
+Indeed, consider reduction from the $kN$ torus onto the $N$ torus
+and fix a site and one lift. Translation invariance identifies the
+two site means with the means per spin. In the proof of
+\cite[Theorem~6.9, p.~59]{Watanabe}, the difference of means after
+clearing the two partition functions is a sum of nonnegative current
+weights over the configurations left over by an injection. In the
+uniform field, the total number of copies of edges to the ghost
+vertex gives the power of $h$ in each weight. The counts are independent
+of $h$, and absolute convergence on bounded disks follows by domination
+by the unrestricted finite-graph exponential sums with field $|h|$.
+Division by the two zero-field partition functions changes only a
+positive constant. Thus the left side of~\eqref{eq:wa} has nonnegative
+Taylor coefficients. Its constant coefficient vanishes by spin
+symmetry, and its linear coefficient is $\chi_{kN}-\chi_N$.
+Retaining that coefficient proves~\eqref{eq:wa}. For a different
+quantitative estimate on zero-field susceptibility under covers in
+a high-temperature range see H\"ubner~\cite[\S2.2]{HubnerCover}.
+
+Using Watanabe's ordering on further multiples,
+$F_{kN}\le e^{k^3 X_N}$ and Lemma~\ref{lem:quadratic} gives
+\begin{equation}\label{eq:alternative}
+ m(h)-m_N(h)\ge
+ \left(\frac{\chi_{kN}}{\chi_N}-1\right)
+ e^{-(1+k^3)X_N(h)}m_N(h).
+\end{equation}
+An anonymous preprint~\cite[paragraph \emph{Ratios of scales}]{Torus}
+gives, under the critical inputs specified there,
+$\chi_{2N}/\chi_N\to 2^{3-2\Delta_\sigma}$ with
+$1/2<\Delta_\sigma<3/4$. Accepting that limit would yield
+$\chi_{2N}/\chi_N>2$ eventually and hence~\eqref{eq:deficit} with
+$A=9$. This is a conditional deduction from those sources. The proof
+in Sections~\ref{sec:cover}--\ref{sec:proof} obtains an existential
+constant using a fixed enlargement whose size need not be two.
+We do not claim an optimal constant.
+
+\subsection{Formal statements and scope}
+
+The accompanying Lean~4 sources use mathlib~\cite{Lean,mathlib} and
+the pinned CLMX libraries~\cite{CLMXLean}. The main declarations are
+\texttt{Ising3D.uniform\_magnetization\_deficit} and
+\texttt{Ising3D.scaling\_limit\_deficit}. The second theorem invokes
+the first and retains its $A$, $H_N$, $B$ and $\delta$ before
+quantifying over subsequences. In particular a single threshold
+works for every positive field in~\eqref{eq:deficit}, while the
+threshold for~\eqref{eq:window} may depend on $T$. Lean proves
+existence of a choice of critical state and normalization test for
+the calibration. For Lemma~\ref{lem:two} it treats the required
+case of three outgoing bonds per site at coupling $K_c$.
+The proof here gives the finite-graph version.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Selected Lean source files \\
+\midrule
+Four-spin transform and positivity & \texttt{DefEnergy}, \texttt{DefMoments}, \texttt{DefCone} \\
+Two sheets and dyadic enlargement & \texttt{DefCross}, \texttt{DefDyad} \\
+Pressure and field calibration & \texttt{PeriodicPressure}, \texttt{MagProbe} \\
+Fixed enlargement and deficit & \texttt{DefSus}, \texttt{DefPoint}, \texttt{UniformDeficit} \\
+Compactness and the real logarithm & \texttt{ScaleNormal}, \texttt{ScaleLog} \\
+Convergence of supporting slopes & \texttt{ScaleSlopes}, \texttt{ScaleEstimate} \\
+Integral and subsequential theorem & \texttt{ScaleTail}, \texttt{ScaleIntegral}, \texttt{ScaleLimit} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The supplement includes a separate statement in
+\texttt{ScaleStatement.lean}. It expands the finite Gibbs weights,
+partition functions, signed means and generating functions directly.
+The audit checks definitional equality against the theorem.
+The real logarithmic derivative in Lean is
+$\operatorname{Re} f'(t)/\operatorname{Re} f(t)$, equal to
+$f'(t)/f(t)$ because $f$ is real and positive on the real axis.
+The conditional argument of Section~\ref{sec:other} lies outside
+the formal claims.
+
+The recorded run rebuilt 90 local modules against the pinned libraries
+and traced 200,086 declarations from the scaling theorem. Only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+occur as axioms. Four deliberate changes to the statement were
+rejected, including replacement of the universal quantifier over limits
+by an existential one. The exported proof also passed replay by the
+independent Rust type checker
+\href{https://github.com/ammkrn/nanoda_lib}{\texttt{nanoda\_bin} 0.4.31}.
+
+\paragraph{Availability.}
+The supplement \texttt{ising-uniform-deficit-lean.zip}
+includes the Lean sources, dependency revisions, verification logs,
+checksums and instructions for rebuilding and replaying the proofs.
+
+\paragraph{Use of AI.}
+OpenAI's Codex assisted with the mathematical arguments, literature
+search, Lean formalization, verification and preparation of the
+manuscript.
+
+% ---- references ----
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.38em plus .06em minus .05em}
+\setlength{\parsep}{0pt}
+\raggedright
+
+\bibitem{Torus}
+Anonymous,
+Magnetization in the critical window of the three-dimensional Ising model on a torus,
+preprint, 21 December 2026.
+\href{https://github.com/Zevro760/3d-ising-critical-window/releases/tag/v1}{\nolinkurl{github.com/Zevro760/3d-ising-critical-window}, release v1}.
+
+\bibitem{CEP}
+F.~Camia, O.~El Dakkak and G.~Peccati,
+Power-law correction in the probability density function of the critical Ising magnetization,
+\emph{Math. Phys. Anal. Geom.} \textbf{28} (2025), article~22.
+\doi{10.1007/s11040-025-09517-z}.
+
+\bibitem{CLMX1}
+C.-M.~Chang, R.~Liu, W.-J.~Ma and F.~Xu,
+From the 3D lattice Ising model to the Ising CFT.
+I.~A non-Gaussian interacting quantum field theory,
+preprint, 15 December 2026.
+\href{https://hexagonmath.org/2612.02172v1}{Hexagon 2612.02172v1}.
+
+\bibitem{CLMX2}
+C.-M.~Chang, R.~Liu, W.-J.~Ma and F.~Xu,
+From the 3D lattice Ising model to the Ising CFT.
+II.~A unique conformal field theory,
+preprint, 17 December 2026.
+\href{https://hexagonmath.org/2612.03251v1}{Hexagon 2612.03251v1}.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich,
+The Lean~4 theorem prover and programming language,
+in \emph{Automated Deduction---CADE 28}, Lecture Notes in Computer Science
+\textbf{12699}, Springer, Cham, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{EMN}
+R.~S.~Ellis, J.~L.~Monroe and C.~M.~Newman,
+The GHS and other correlation inequalities for a class of even ferromagnets,
+\emph{Commun. Math. Phys.} \textbf{46} (1976), 167--182.
+\doi{10.1007/BF01608495}.
+
+\bibitem{ENO}
+R.~S.~Ellis, C.~M.~Newman and M.~R.~O'Connell,
+The GHS inequality for a large external field,
+\emph{J. Stat. Phys.} \textbf{26} (1981), 37--52.
+\doi{10.1007/BF01106784}.
+
+\bibitem{FV}
+S.~Friedli and Y.~Velenik,
+\emph{Statistical Mechanics of Lattice Systems: A Concrete Mathematical Introduction},
+Cambridge University Press, Cambridge, 2017.
+\doi{10.1017/9781316882603}.
+
+\bibitem{Goel}
+D.~Goel,
+Any magnetic field opens a 3D Ising mass gap and pins down critical exponents,
+preprint, 17 December 2026.
+\href{https://hexagonmath.org/2612.03270v3}{Hexagon 2612.03270v3}.
+
+\bibitem{GHS}
+R.~B.~Griffiths, C.~A.~Hurst and S.~Sherman,
+Concavity of magnetization of an Ising ferromagnet in a positive external field,
+\emph{J. Math. Phys.} \textbf{11} (1970), 790--795.
+\doi{10.1063/1.1665211}.
+
+\bibitem{Huang}
+T.~C.~Huang,
+Construction of the three-dimensional Ising conformal field theory,
+preprint, 16 December 2026.
+\href{https://hexagonmath.org/2612.02399v2}{Hexagon 2612.02399v2}.
+
+\bibitem{HubnerFilm}
+K.~H\"ubner,
+Critical Casimir forces in three-dimensional Ising films,
+preprint, 28 December 2026.
+\href{https://hexagonmath.org/2612.09675v3}{Hexagon 2612.09675v3}.
+\href{https://github.com/huebner21/ising-critical-casimir/blob/ae24acb4ae3f049e2b306c56dfde3bfc5453172f/Paper/main.tex#L658-L667}{Source of \S6.2, revision \texttt{ae24acb4ae3f}}.
+
+\bibitem{HubnerCover}
+K.~H\"ubner,
+Prescribing the Ising critical coupling on Cayley graphs,
+preprint, 29 December 2026.
+\href{https://hexagonmath.org/2612.11626v1}{Hexagon 2612.11626v1}.
+
+\bibitem{KNS}
+F.~Karsch, M.~Neumann and M.~Sarkar,
+Scaling functions of the three-dimensional $Z(2)$, $O(2)$, and $O(4)$ models
+and their finite-size dependence in an external field,
+\emph{Phys. Rev. D} \textbf{108} (2023), 014505.
+\doi{10.1103/PhysRevD.108.014505}.
+
+\bibitem{GKS}
+D.~G.~Kelly and S.~Sherman,
+General Griffiths' inequalities on correlations in Ising ferromagnets,
+\emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\doi{10.1063/1.1664600}.
+
+\bibitem{LMX}
+X.~Li, W.~Mei and A.~Xia,
+Scaling relations for the three-dimensional Ising model,
+preprint, 16 December 2026.
+\arxiv{2612.27027v1}.
+
+\bibitem{mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs}, ACM, New York, 2020, 367--381.
+\doi{10.1145/3372885.3373824}.
+
+\bibitem{CLMXLean}
+TheoryLandscape,
+\emph{The unique conformal scaling limit of the three-dimensional Ising model},
+Lean~4 sources (2026).
+\href{https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/tree/7d14b66c2bc91ebcd5ba5d7d6dc376e5452d0fc2}{\nolinkurl{github.com/TheoryLandscape/three-dimensional-ising-model-lean}}
+at \texttt{7d14b66c2bc9},
+with
+\href{https://github.com/TheoryLandscape/three-dimensional-ising-model/tree/617ae04d382f30973fb78be89505f12143cf7a9d}{\nolinkurl{github.com/TheoryLandscape/three-dimensional-ising-model}}
+at \texttt{617ae04d382f}.
+
+\bibitem{TunguzMagnetization}
+B.~Tunguz,
+Spontaneous magnetization in the cubic Ising model from a single ordinary coefficient,
+\href{https://www.alphaxiv.org/abs/2612.cubic-ising-spontaneous-magnetization}{alphaXiv AI Track},
+27 December 2026.
+\doi{10.83249/ffyt-eh05}.
+
+\bibitem{Watanabe}
+Y.~Watanabe,
+A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model,
+preprint, 1 December 2026, revised 29 December 2026.
+\arxiv{2612.02542v2}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

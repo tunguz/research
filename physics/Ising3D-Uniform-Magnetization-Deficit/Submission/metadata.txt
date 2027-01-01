@@ -1,0 +1,38 @@
+A uniform magnetization deficit on critical cubic Ising tori
+
+Bojan Tunguz
+TabulAI
+bojan@tabul.ai
+
+Manuscript dated 1 January 2027
+https://github.com/tunguz/research/tree/main/physics/Ising3D-Uniform-Magnetization-Deficit
+
+Abstract
+
+How much magnetization is lost when the critical cubic Ising model is
+placed in a periodic box? Let $m_N(h)$ and $m(h)$ denote the signed
+mean spin on the torus of side $N$ and in the bulk, and let $p$ be the
+bulk pressure. We prove that for one constant $A>0$, all sufficiently
+large integers $N$ and all positive reduced fields $h$,
+\[
+ 1-\frac{m_N(h)}{m(h)}
+ \ \ge\ \frac{1}{1+\exp\!\big(A N^3[p(h)-p(0)]\big)} .
+\]
+Thus the loss is at least a fixed positive fraction of the bulk response
+throughout each bounded critical magnetic window. Integration controls
+the pressure excess even between fields that approach one another
+as the box grows. Every subsequential scaling limit has a strictly
+positive, integrable response deficit, with total integral at least
+$(\log 2)/A$. The proof uses a four-spin comparison on two-sheeted
+covers and two evaluations of the bulk pressure at different field
+strengths. It requires no uniqueness assumption for the torus scaling
+limit. The finite-volume theorem and the scaling-limit corollary are
+formalized in Lean 4.
+
+Keywords
+
+Ising model, critical magnetization, periodic boundary conditions, finite-size scaling, graph covers.
+
+Use of AI
+
+OpenAI's Codex assisted with the mathematical arguments, literature search, Lean formalization, verification and preparation of the manuscript.

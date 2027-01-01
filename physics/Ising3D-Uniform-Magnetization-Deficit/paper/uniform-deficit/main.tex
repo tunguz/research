@@ -1,0 +1,87 @@
+\documentclass[10pt,twoside,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9.02in,top=1.02in,
+  hcentering,headheight=15pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{linkink}{HTML}{1B4668}
+\usepackage[unicode,colorlinks=true,allcolors=linkink,bookmarksnumbered=true,
+  pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={A uniform magnetization deficit on critical cubic Ising tori},
+  pdfauthor={Bojan Tunguz},
+  pdfsubject={Finite-size effects in the critical magnetic response of the three-dimensional Ising model},
+  pdfkeywords={Ising model, critical magnetization, periodic boundary conditions, finite-size scaling, Lean 4}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsc{doi}\,\nolinkurl{#1}}}
+\urlstyle{same}
+\numberwithin{equation}{section}
+\linespread{1.04}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\parindent}{1.25em}
+\setcounter{tocdepth}{2}
+\setlength{\belowcaptionskip}{5pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{\thesection.\enspace #1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Magnetization on critical cubic Ising tori}
+\fancyhead[CO]{\small\itshape\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A uniform magnetization deficit\\[3pt]
+on critical cubic Ising tori\par}
+\vspace{.85em}
+{\large Bojan Tunguz\par}
+\vspace{.2em}
+{\small TabulAI\quad$\cdot$\quad
+\href{mailto:bojan@tabul.ai}{\texttt{bojan@tabul.ai}}\quad$\cdot$\quad
+1 January 2027\par}
+\end{center}
+\begin{abstract}
+How much magnetization is lost when the critical cubic Ising model is
+placed in a periodic box? Let $m_N(h)$ and $m(h)$ denote the signed
+mean spin on the torus of side $N$ and in the bulk, and let $p$ be the
+bulk pressure. We prove that for one constant $A>0$, all sufficiently
+large integers $N$ and all positive reduced fields $h$,
+\[
+ 1-\frac{m_N(h)}{m(h)}
+ \ \ge\ \frac{1}{1+\exp\!\big(A N^3[p(h)-p(0)]\big)} .
+\]
+Thus the loss is at least a fixed positive fraction of the bulk response
+throughout each bounded critical magnetic window. Integration controls
+the pressure excess even between fields that approach one another
+as the box grows. Every subsequential scaling limit has a strictly
+positive, integrable response deficit, with total integral at least
+$(\log 2)/A$. The proof uses a four-spin comparison on two-sheeted
+covers and two evaluations of the bulk pressure at different field
+strengths. It requires no uniqueness assumption for the torus scaling
+limit. The finite-volume theorem and the scaling-limit corollary are
+formalized in Lean~4.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Ising model, critical magnetization,
+periodic boundary conditions, finite-size scaling, graph covers.\par}
+
+\input{intro}
+\input{comparison}
+\input{inputs}
+\input{deficit}
+\input{scaling}
+\input{discussion}
+\input{references}
+\end{document}

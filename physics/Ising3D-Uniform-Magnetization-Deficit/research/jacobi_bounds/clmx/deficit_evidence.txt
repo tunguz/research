@@ -1,0 +1,265 @@
+Uniform magnetization deficit on critical Ising tori | Jan 1, 2027
+CLMX proof  7d14b66c2bc91ebcd5ba5d7d6dc376e5452d0fc2
+CLMX model  617ae04d382f30973fb78be89505f12143cf7a9d
+Independent kernel  nanoda_bin 0.4.31
+
+The pinned upstream libraries were reused from the prior CLMX build.
+A fresh static inventory checked both source-tree digests. The upstream
+challenge template is outside the proof closure.
+All 83 local modules, including the separate reference proposition, were compiled
+in an empty directory. The trace and four negative controls used this build.
+In the first control run the default Lean work limit timed out on
+the reversed bulk increment. Only the negative-control budget was
+increased. A second run exposed an ambiguous replacement string in the
+pressure-drop test. We narrowed the pressure-drop substitution to the
+all-endpoints clause alone. Raising the work limit by itself still timed
+out on the pressure-drop variant. The final control stage keeps Real.exp and Real.log
+locally irreducible to avoid expanding them on mismatched inputs, and
+first checks the original proposition in the same mode. Timeouts do not
+count as rejection. No proof or reference source was edited during
+these retries. The theorem build and kernel replay are unmodified.
+
+The unmodified JSONL export of Ising3D.uniform_magnetization_deficit
+includes the mean comparison, both pressure bounds, the scaling-window
+conclusions and all transitive proof dependencies. In this specific
+export name 93510 denotes Ising3D, name 1194982 is its child
+uniform_magnetization_deficit and its theorem record has type 50694003
+and value 50696542.
+The export and compiled objects stay outside the source tree.
+
+Commands from the repository root
+python3 -I research/jacobi_bounds/clmx_scan.py .tools/clmx/proof
+DEFICIT_JOBS=6 sh research/jacobi_bounds/clmx/deficit_verify.sh build export rust
+sh research/jacobi_bounds/clmx/deficit_verify.sh trace control
+
+Build, export and replay log with the output directory abbreviated
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+proof 7d14b66c2bc91ebcd5ba5d7d6dc376e5452d0fc2
+three_dimensional_ising_model 617ae04d382f30973fb78be89505f12143cf7a9d
+Starting build 2027-01-01 19:26:29.724113+00:00
+Checking RVScalarDecay 10210a8c9a0a4b8701716c343bcc4954e6faa79996a1e38ee48348721c3b061b
+Checking RVScalarStep b26cb2e6693a3b0cb48e119c0ce21634e123c4d8ac71d4c52a1503263eddb730
+Checking AxialGrowth 5c2aab8641c8130379606d5c7d2718ba71ee0de7576717c8c115aa2f8f89d76f
+Checking FieldGKS 8aa9bafb2d7061a45f3a6a16b60b9f953aaf75fd5d28cf9a273a3327edfa8637
+Checking FieldPair f980c56f335c00a8f86f6d1c85bc329709f3250f8a7b3bd9c5c135543d9959f7
+Checking RVBase d84b41d37bb6c4f9d26fc3e59085bdbaf92121d905fdc211db6ece800688e6f0
+Checking RVFiniteGibbs 28d8572f36e79c62dd2a6b3ddef0e21e3daa15cf1be3a51095eca54a12e5cca9
+Checking RVFiniteSupport 5c3488f76da2abb280b862ff59995ce69c7605774f1534f59cfb4baebc73e94f
+Checking FieldUpper 226acf40e3fb559cd0eb3920ef887addf47456efe7db2bef0cdf8c4c447b3b51
+Checking FieldLimit c7c8e1f12231524ac410cf74535f759ac50f5ae2d2e0a2116e671739bb0192cb
+Checking PerBase b24c4d322e7f7f4a54a2518a01c469a0f0aaea524f3412d60548f25ea92d28ed
+Checking DefStatement 424027b7e345af42aebd493012540dbb368f6ecd54a6c27ed920b9a8177fd688
+'Ising3D.rv_sample_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.axial_log_exponent_of_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.axial_log_exponent_of_floor_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RVNorm 71c3fe83ed66a2b49823cd8018b02f9ef03f20e2ec607c2898133ce4f00ddfb4
+'Ising3D.rv_sample_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RVScalar 0263cfbd7460e532cd47a4e553273c3d47a49018f2bfab94830a26f91bc1abce
+'IsingI.Magnetic.homogeneous_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.field_pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.field_cov_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FieldLower f3a173ef69159f92e8faa1b17e9f20c69c4d50e216212fb63f1b3b6d50292f09
+'Ising3D.rv_local_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RVLap ae9f877c1148b505f9c505200edc6ad7fc885738d5944ef10bad95ac81af0992
+Checking RVMass e09830bbc0e3222544791dfa6752a59b92d56cbcd2f73aa9a0f451d09e19cc23
+Checking RVWindow 4bbce37ded0dbee87c73599ead430a09f4e18b3563f38ae3a3045c6690323546
+Checking RVWeight 4046ef7cd56654a3d77229a86dac5af93ccca10cabedb2e13ecc29f9798b3faf
+Checking RVPoint ba1cda506d6a5e0747992a8f28e2dd48b2b940daf6d6b486f871863656bffa7a
+'Ising3D.field_limit_of_log_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RVFinite 4295c7f2e15cc878f14962bd70764f716c90daa6b0d19c80ff1ace71445e0cd3
+'Ising3D.amplitude_comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.homogeneous_baseField_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.rv_of_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PerWindow c09c00b3910e56c772ec3d4db9f590014e5fb09a8a948c625fb737dce251332a
+Checking PerLiftDef eaf33014e8ebb4a24846d3aeb44cf59eb3963ef3173da0488fbceeff9e9b6e67
+Checking PerZmod c9186a7869237281a78cee56839d7499cd4e80f7d992ae91ac587b88e2c89f1b
+Checking PerCosh d51776d632f32b9d7ba2831c14866a23efdb611dba58bab969b1b70171ae0c7d
+Checking MagMGF c1071ed3565d4ba9531a737f4ae4f289045e1b83f1c854c905ab9d92c08276ca
+Checking PerSeam 62ff6503ddae6df7f1577a394d5dce17c954702f4c1be8635b67bc6a725936c7
+Checking PerLimit df9fecc0570042985940181594fffaa07053d4d8036dcfed684248752eb13f4d
+Checking PerHigh b1048529304664d03c3f7ff92f49a4a4778aed04016f0e0d4d8510d7e89cf444
+Checking PerRemoval 74678535006a41778eee380b45770a460365769082d7db979af94a7e93dcdd97
+Checking PerPatchDef f738752f0db36de8c249ca1a2518a295d4ed97f535b791f5a7f7d886f0ee59ff
+Checking PerGeom f565489ba830a01542e4691dbdbb2e0b1570ab4ee7f9a00654d1a80be619e212
+Checking PerCover 16b2b837c482c73fcfa0fceab4aed02052d3aaf0361b83851e092c11d49e2ee4
+'IsingI.Magnetic.field_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingI.Magnetic.homogeneous_baseField_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FieldTransfer 8092241de20912459c5034d6f68515d1bbf5bca5be669bb1a07dc32c2681b57e
+'Ising3D.rvUnit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.rvUnit_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.rvUnit_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RVPos 47b4dac0921379aef4ba6acd4804f3e6e2501f672103493135523200315dd2a3
+Checking RVApprox ac1c8252854b671b16a07752ec500cd04dd5155c22a64ccc5f36bc2000686263
+'Ising3D.tendsto_tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.rv_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.rv_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.tendsto_rvMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PerMean 4284720d7f9a25a2ab7b0ae874187b3460de36cd413b8751802f8e0f098d4973
+Checking RVBuffer 6b5be1688eae607d2070cba01a400cab644f6016ce305bd7956f2987025b5a82
+Checking PerNumerator ee9052cc5421cc4a0823b722c6a3436868a8c3966ba9289472de67bd6c433189
+Checking PerDoubleBond 6f704e2f50e04304bb889999504fcfea8b1ad224146d2276e7f470f48c563987
+'Ising3D.Per.lp_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.Per.limit_of_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PerFree e43e85c9aa5810d3f2f565c0a7f8110fe462dd73114bfcfd64afbc14c700c4bf
+Checking PerPatch 2035c4ff540249866c291dc133a824e9f25932bc488b4070641a57e9348ac986
+Checking PerCenter 266adfaa8e0b383ba8544b8a1a3d628971a062454afabd1dc14c63a6aca6865b
+'Ising3D.field_exponent_of_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PerSteps cb4b78cc294dbf24a4c73e3b995cea20183873a085fd0331c39b3bf0e268d8ef
+Checking Isotherm 0917b387460ee1340bd9a7ffb16baf738c3d18b1b62ac3145ed2616c59cedab4
+'Ising3D.rv_norm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.rv_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RVCalibration 2c3aa645e2e542a592b979cbf7e15aeb81d0f0b0b9508d98a241bd3307b069c3
+Checking PerDoubleGeom 4ec3ddd998fdd213f2833e8f58d952f09c8cad5dba22645d61f0f8870533db78
+Checking PerLift eadee743631125e44a03723735825c8c5c618903760d9ecbaae2f8eb1a516156
+Checking MagNum 5e762e36836ec3d5fe3c275def69d9ea9171ecb587bb12eb3380cc27191b8a8d
+Checking DefDefs 885d4364b3729a65f1d363e2d0e3cc0169fe21841b3c2694532a8232479e3df0
+Checking MagBulk 33f704d8b6629ca9fbbc9c90cba158aa1890e0934ab0d13a9144a5c0dbdaf366
+Checking PerTiling c39bceaa919a80337de3d124574ec7188b57bb6cea48135106be1c5b94d01bce
+'Ising3D.powers_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MagneticExponent 4eb48175ac95066dd01e716758ac2d5331500298489c57e9c413760b8cd42213
+'Ising3D.rv_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.rv_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PerDouble 29e4b3d1b05fd68ba67ef86553398f9a70ab263127637cde46b1b60cbd360e08
+Checking MagSector 55e6f9fc275dfb910c756a1e4df883ddf5e637761e32747347dcf1a34409f300
+Checking MagPair 577b4642a99035eaecca13e9c9ced202790c98af880e2138b7c4f7b3d2ab6612
+'Ising3D.Per.scaled_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DefChi 5830d3c7e7b56d6cd2c029c9e6d08d6d98f8c812ff8f9c272001dda0a0e1a3f3
+Checking DefBase 15efb15ac1536bef0d0bac4ced26fa318c7da6427fd2fef31355d7f32fd2f8dd
+Checking DefMoments 75e5f70cc98de4ec87d41a2e3e62f0fca9e0078f89301b495512f354c354de5f
+Checking DefCone 65ff75daa932a91d9b07b227acb6433b40792b42b5322961ae3ff19c465f3607
+Checking DefEnergy 1c7cc761e3fbd26449320fca8087a0f2df663f81ba73b012572a488a805d887a
+Checking MagDyad 1a3e87068ad5a31a96cf891fa682e918c55f7cb2ac663b45358e2a1df2888cd0
+Checking PerUniform f754322ecf7ce11a59d7ee451d266d577ef234fe85276efb7358eb1a58fc63b5
+Checking MagFactor 0d8298f7b82613725c2608d7ec07522698784175a5e715ffcca8e73c4aa0b488
+Checking MagFour 3337f12c64d7abf4a7781df830890bb2b9cb7b437c204d61edb44f3ef8ccdcb6
+Checking DefGHS 88f9b9f78a5aedcdd127245ec5348a58d74462f1ced8389cd2fa5e0e6b0b33fc
+'Ising3D.magnetic_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.critical_isotherm_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularVariation e363b85c78152c34d8ca2a11b44f15ff1cd154d07bb7935e21dd438ffbeb1d74
+Checking DefConvex 0e937b74c680a210c14ecd7b6b00405c3a1d9eaf4e7684b9ea98be8f16a5eb4f
+Checking DefEnergyGood c0ab65a47b93d5a09cf5a5fa7930f8fd654100e558c76be5caa21ca81baec053
+'Ising3D.Per.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MagLift 39f4e2b84ef4aad11a72428b227091de03a2d9d6ebc658434eced1fc3c36cf99
+Checking DefCross 87fe08533c0ff8e76593264540fdb79c7b1db213408b85f49e599b48fcc06287
+'Ising3D.magnetic_regular_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.critical_isotherm_regular_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MagProbe 7e49c4979bcd402816ffd56de6b5a9a25cf9cc7b7888a013906126a1588861fd
+Checking PerScale 0f0a2a60fc957049eb970238bb528ba6d8900b5d9db3172b959597a1dc820a2b
+Checking MagLimit 922da1086b87172a61a44909d93e9d46bafdb193dde6c1de395e5effd5fcc148
+Checking DefDyad 81fe80f866d3ee18836056df435a8cca9fe013fef063dbb0934d5d32b7caea33
+Checking DefIntegral 3f9df63aadff71a4e8df53786389974f47258f6bb6a8761d96629e4974eff0c1
+Checking DefSus 25c777294a54f1509dfdf4037204bdb1957ad3436075308d7cbaf95bb01769c3
+Checking DefPoint ac8fd42e89251ceace146167d4c935375ba1a99b93389fd406061d352e560965
+'Ising3D.Per.field_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.Per.bulk_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PerLower b568d39818795f52935e16b709abfaf14ab4e5089aca7ec7ad74d50f9064bda1
+'Ising3D.Per.integrated_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DefWindow b4f8385b4344fafa71e25c799018fe087858b76a543517193b543fb6bed0810a
+Checking DefProfile ea777942204f060d79dd6a250286dd129b985faa7af76db35033d165df80027b
+'Ising3D.Per.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PeriodicPressure b37a7da63e37f6d3f0a970f0eef2dd0167a3fc929f830cfa355128e72d2a1d6f
+'Ising3D.Per.deficit_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.Per.deficit_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.periodic_pressure_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising3D.sharp_periodic_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniformDeficit 954c7593e01783eff4d0e0bae1b7ef990d8a523e5cdc3a9edcfbc64c35f18be5
+'Ising3D.uniform_magnetization_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched the independently compiled deficit proposition
+Ising3D.uniform_magnetization_deficit checked with [propext, Classical.choice, Quot.sound]
+Checked 83 local modules including the reference in <build>
+Passed build 2027-01-01 19:29:21.961956+00:00
+Starting export 2027-01-01 19:29:21.961986+00:00
+SHA-256 2275ab80de2672dce378fb11766ba032b08cd47a53e4bddfc8afab9b86d918d1 <build>/deficit.jsonl 2860323883
+Passed export 2027-01-01 19:31:19.814357+00:00
+Starting rust 2027-01-01 19:31:19.814398+00:00
+Passed rust 2027-01-01 19:32:59.458717+00:00
+
+Dependency trace and negative controls
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+proof 7d14b66c2bc91ebcd5ba5d7d6dc376e5452d0fc2
+three_dimensional_ising_model 617ae04d382f30973fb78be89505f12143cf7a9d
+Starting trace 2027-01-01 19:29:23.042590+00:00
+Checked 200044 transitive declarations without the prior pressure lower bounds or strict drop
+Reached Ising3D.uniform_magnetization_deficit from UniformDeficit
+Reached Ising3D.Per.quad_moments from DefMoments
+Reached Ising3D.Per.Good.exp from DefCone
+Reached Ising3D.Per.good_linear from DefConvex
+Reached Ising3D.Per.q_partition from DefEnergy
+Reached Ising3D.Per.qEnergy_good from DefEnergyGood
+Reached Ising3D.Per.qSum_good from DefEnergyGood
+Reached Ising3D.Per.tot_Z from DefBase
+Reached Ising3D.Per.chi_eq from DefBase
+Reached Ising3D.Per.lift_linear from DefCross
+Reached Ising3D.Per.dyadic_deficit from DefDyad
+Reached Ising3D.Per.mean_le_chi from DefGHS
+Reached Ising3D.Per.chi_bound from DefChi
+Reached Ising3D.Per.sus_double from DefSus
+Reached Ising3D.Per.periodicMean_le_bulk from DefPoint
+Reached Ising3D.Per.pointwise_deficit from DefPoint
+Reached Ising3D.Per.integrated_deficit from DefIntegral
+Reached Ising3D.Per.deficit_profile from DefProfile
+Reached Ising3D.Per.deficit_window from DefWindow
+Reached Ising3D.Per.uniform from PerUniform
+Reached Ising3D.Per.bulk_tangent from PerMean
+Reached Ising3D.Per.tendsto_periodicMean from PerMean
+Reached Ising3D.Per.periodicMean from PerMean
+Reached IsingI.Shell.mean_le_row from IsingI.Shell.Budget
+Reached IsingI.Magnetic.hasDerivAt_mean from IsingI.Magnetic.Derivative
+Reached Ising3D.periodic_pressure_uniform from PeriodicPressure
+Reached Ising3D.Per.jointZ_sum from MagFactor
+Reached Ising3D.Per.jointZ_four from MagFour
+Reached Ising3D.Per.lift_ratio from MagLift
+Reached Ising3D.Per.dyadic_mono from MagDyad
+Reached Ising3D.Per.excess_mono from MagLimit
+Reached Ising3D.Per.scaled_bulk from MagBulk
+Reached Ising3D.Per.bulk_probe from MagProbe
+Reached Ising3D.Per.pressure from PerBase
+Reached Ising3D.Per.free_limit from PerFree
+Reached Ising3D.Per.pressure_double_le from PerDouble
+Reached Ising3D.Per.lift_le from PerLift
+Reached Ising3D.Per.high from PerHigh
+Reached Ising3D.magnetic_regular_variation from RegularVariation
+Reached Ising3D.rv_of_samples from RVScalar
+Reached Ising3D.rv_calibration from RVCalibration
+Reached Ising3D.rv_norm_pos from RVPos
+Reached Ising3D.rv_buffer from RVBuffer
+Reached Ising3D.tendsto_rvMean from RVFinite
+Reached Ising3D.rv_gibbs from RVFiniteGibbs
+Reached Ising3D.tendsto_tilted from RVLap
+Reached IsingI.Magnetic.homogeneous from IsingI.Magnetic.Thermodynamic
+Reached IsingI.Wall.J from IsingI.Wall.Basic
+Reached UniqueCFT.Overlap.truncation_error from UniqueCFT.Lattice.Overlap.Truncation
+Reached UniqueCFT.tendsto_fieldLaplace from UniqueCFT.Field.MomentDeterminationMesh
+Reached UniqueCFT.TwoPoint.full_probe_over_axial from UniqueCFT.Lattice.TwoPoint.Full
+Reached UniqueCFT.TwoPoint.full_spin_asymptotics from UniqueCFT.Lattice.TwoPoint.Full
+Reached UniqueCFT.critical_state_nonempty from UniqueCFT.Model.Reconstruction
+Reached QFTModel.Ising3D.QuantumFieldTheory.ScaleAndConformalCovariance.exists_unique_cft_limit from UniqueCFT.Comparator.Unique
+Passed uniform deficit dependency checks
+Passed trace 2027-01-01 19:29:45.999589+00:00
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+proof 7d14b66c2bc91ebcd5ba5d7d6dc376e5452d0fc2
+three_dimensional_ising_model 617ae04d382f30973fb78be89505f12143cf7a9d
+Starting control 2027-01-01 19:34:19.328387+00:00
+Matched the independently compiled deficit proposition
+Ising3D.uniform_magnetization_deficit checked with [propext, Classical.choice, Quot.sound]
+Proof-term typing and statement comparison rejected reversed bulk pressure increment
+Proof-term typing and statement comparison rejected reversed mean comparison
+Proof-term typing and statement comparison rejected reversed pressure drop
+Proof-term typing and statement comparison rejected one field in place of a full window
+Passed control 2027-01-01 19:34:58.129640+00:00
+
+Upstream source trees
+.tools/clmx/proof: 10056 Lean files, tree digest 99eaebdf0dac9b6c61c2341c99defe02675509fdcc538f698b7207ea396e176b
+.tools/clmx/proof/.lake/packages/three_dimensional_ising_model: 20 Lean files, tree digest bd043ff32ee788570b76a2eaac22b96729fddd8f0bee3236df89b5b4206cab53
+Solution closure: 10056 proof, 19 model
+
+SHA-256 of verification utilities at audit completion
+7304ab4adcbb3bcbda2150435e53114101dc8c508e917c35a6b31dd7a54ef881  ../clmx_scan.py
+cb5763d9e4bdf8c8d2f6cadffb603eb996d8dd1d7878ac2b5ccc9d424342d7f9  verify.sh
+7878b45bdba230b291c2096a3631cdcbe4ebb31e02106d4819674dccd532a3e5  DefTrace.lean
+f96d3edc5b82873f14d31a0aba4b185d68156f52d8de03301ff6c447d985f848  deficit_verify.sh
+4632bebbd74cc371158ee67a3201662a6696c183762502633142443e5a59e729  deficit_audit.py
+941601ffcd21ff477acf22fd2f80f9f1a8af3a04f625f998e95033899c4495c7  rv_audit.py
+ee2bae02efe89f301a0c83bd090f2ff621f38213b9e84ff91c40f05d7581cc86  nanoda.py
+ef10511b6d81cf44fa312ace1ad716e8f91d9ec8f2eb88af7a2349a105d0debe  exports.py
+54201eec5dad45564bfdc878acb45a86a9821e1c5733cd95b38f8911980964ce  fetch.py

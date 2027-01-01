@@ -1,0 +1,70 @@
+\section{Separation of limiting responses}\label{sec:scaling}
+
+\begin{proof}[Proof of Corollary~\ref{cor:limit}]
+\emph{Compactness.}
+Each $f_N$ is entire. For $|z|\le R$, spin reversal and the two
+real endpoints give, for large $N$,
+\begin{equation}\label{eq:disk}
+ |f_N(z)|\le f_N(R)+f_N(-R)
+   =2 F_N(RH_N)\le 2\exp X_N(RH_N).
+\end{equation}
+This is bounded at each fixed $R$ by~\eqref{eq:calibration}.
+The finitely many earlier functions are bounded on that disk as well.
+The normal family theorem gives a locally uniformly converging
+subsequence from every sequence of sides tending to infinity.
+Equivalently, Cauchy estimates give equicontinuity on smaller disks
+and Arzel\`a--Ascoli gives compactness there. In Lean the subsequences
+of sides are indexed by strictly increasing maps $\mathbb N\to\mathbb N$.
+One may always extract such a sequence of sides first.
+
+\emph{Pressure.}
+Fix any locally uniform limit $f$ along such a subsequence and take
+all subsequent limits of $N$ along it. Then $f$ is entire, $f(0)=1$,
+and $f(t)\ge1$ for real $t$ since $f_N(t)$ is an expectation of
+a hyperbolic cosine. We only take logarithms on the real axis.
+By~\eqref{eq:accounting},
+\[
+ D_N(0)-D_N(tH_N)=X_N(tH_N)-\log f_N(t)
+ \longrightarrow Bt^q-\log f(t)=G(t).
+\]
+Use~\eqref{eq:drop} with $x=0$, $y=tH_N$, together
+with~\eqref{eq:profile}, to obtain both bounds in~\eqref{eq:G}.
+
+\emph{Response.}
+Suppose $P_N$ converges pointwise on $[0,\infty)$ to $P$, which
+is differentiable at $t>0$, and $a_N$ is a supporting slope for
+$P_N$ at $t$. For $0<s<t$,
+\[
+ \frac{P_N(t)-P_N(t-s)}{s}\le a_N\le
+ \frac{P_N(t+s)-P_N(t)}{s}.
+\]
+Take the limit inferior and superior at fixed $s$, then let $s$
+decrease to zero. This proves $a_N\to P'(t)$.
+Apply this argument to $X_N(tH_N)$ and $\log f_N(t)$ as functions
+of $t$. The respective supporting slopes are $VH_Nm(tH_N)$
+by~\eqref{eq:mean-limit} and $VH_Nm_N(tH_N)$ by the finite Gibbs
+identity. The limiting derivatives are $u(t)$ and $f'(t)/f(t)$.
+In particular the derivatives in~\eqref{eq:slopes} are limits of
+the physical responses. No exchange of a derivative with an
+uncontrolled limit is involved.
+
+Multiply~\eqref{eq:deficit} by $VH_Nm(tH_N)$ at $h=tH_N$ and pass
+to the limit. This proves~\eqref{eq:slope-gap}. Even if one already
+knew that $G$ increased strictly over every interval, that fact alone
+would allow its derivative to vanish at an isolated positive field.
+
+\emph{Total difference.}
+The function $G$ is continuous at zero with $G(0)=0$. On $(0,\infty)$
+its derivative is continuous and positive. Hence
+\[
+ \int_0^\infty G'(t)\,dt=\sup_{t\ge0}G(t)\le C .
+\]
+The lower bound on $G(t)$ in~\eqref{eq:G} tends to $(\log 2)/A$
+as $t\to\infty$, which proves~\eqref{eq:mass}.
+\end{proof}
+
+The order of limits matters. The last argument first fixes a limiting
+curve and then lets its argument grow. The integral need not be
+identified with the limit of $D_N(0)$ for the conclusion to hold.
+Neither convergence of that amplitude nor uniqueness of the torus
+scaling curve is asserted here.

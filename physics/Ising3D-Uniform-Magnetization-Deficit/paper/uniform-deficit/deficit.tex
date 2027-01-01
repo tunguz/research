@@ -1,0 +1,111 @@
+\section{One enlargement for all positive fields}\label{sec:proof}
+
+The field used to compare susceptibilities can be chosen independently
+of the field at which the final inequality is evaluated. This separation
+of the two choices makes the bound uniform.
+
+\begin{lemma}\label{lem:quadratic}
+For $N\ge3$ and $h>0$,
+\begin{equation}\label{eq:quadbounds}
+ m_N(h)\le h\chi_N,\qquad
+ \log F_N(h)\le Vh^2\chi_N\le 2(F_N(h)-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first inequality follows from concavity of $m_N$ on the positive
+half-line by the GHS inequality~\cite{GHS}, since $m_N(0)=0$.
+The formal proof uses just the corresponding bound of the mean at a
+site by the field times the zero-field row sum
+(\texttt{IsingI.Shell.mean\_le\_row} in~\cite{CLMXLean}).
+Convexity gives $\log F_N(h)\le Vh m_N(h)$ by the supporting line
+at $h$. Finally spin symmetry gives
+\[
+ F_N(h)=\mathbb E_{N,0}\cosh(hS_N)
+ \ge 1+\tfrac12h^2\,\mathbb E_{N,0}S_N^2 .
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:gain}
+There is a fixed dyadic integer $k\ge2$ such that
+$\chi_{kN}\ge2\chi_N$ for all sufficiently large integers $N$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:order}, \eqref{eq:calibration} and Lemma~\ref{lem:quadratic},
+for large $N$,
+\[
+ VH_N^2\chi_N\le 2(F_N(H_N)-1)\le 2(e^{B+1}-1)=:M_0 .
+\]
+Since $q<2$, choose $r>0$ so small that $2M_0 r^2<Br^q$.
+Next choose $k$ dyadic and large enough that, writing $L=k^3$,
+\begin{equation}\label{eq:choice}
+ 2M_0 r^2+C/L < Br^q .
+\end{equation}
+Use the field $rH_N$ on the larger cube. Its volume is $LV$.
+By~\eqref{eq:accounting} and Proposition~\ref{prop:pressure-input},
+\begin{align*}
+ Vr^2H_N^2\chi_{kN}
+ &\ge L^{-1}\log F_{kN}(rH_N)\\
+ &=X_N(rH_N)+L^{-1}\big[D_{kN}(rH_N)-D_{kN}(0)\big]\\
+ &\ge X_N(rH_N)-C/L > 2M_0r^2
+\end{align*}
+for large $N$, using~\eqref{eq:calibration} at $t=r$ in the last
+step. Divide by $Vr^2H_N^2$ and use the upper estimate at the original
+size. Only the bulk limits at $1$ and $r$ have been used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $k$ as in Lemma~\ref{lem:gain} and put $A=2k^3$.
+Positivity of the bulk mean was proved in Proposition~\ref{prop:probe}.
+For every large enough $N$ and \emph{any} $h>0$,
+\begin{align*}
+ m_N(h)
+ &\le h\chi_N\le h(\chi_{kN}-\chi_N)\\
+ &\le F_{kN}(h)^2[m_{kN}(h)-m_N(h)]\\
+ &\le e^{A X_N(h)}[m(h)-m_N(h)] .
+\end{align*}
+Here we used~\eqref{eq:dyad}, \eqref{eq:mean-order},
+and $F_{kN}(h)\le e^{k^3 X_N(h)}$ from~\eqref{eq:order}.
+Rearrangement proves~\eqref{eq:deficit}.
+
+We give the integration step using only supporting lines, so that no
+regularity of a thermodynamic derivative is needed. Set
+\[
+ U(h)=A X_N(h),\quad P(h)=A V m_N(h),\quad
+ R(h)=A D_N(h)-\log(1+e^{-U(h)}).
+\]
+For $0\le a\le b$, the bulk supporting line~\eqref{eq:mean-limit}
+and~\eqref{eq:deficit} give
+\[
+ (b-a)P(a)(1+e^{-U(a)})\le U(b)-U(a).
+\]
+At $a=0$ the left side vanishes. The convex function
+$\ell(s)=\log(1+e^s)$ has derivative $1/(1+e^{-s})$.
+Its tangent at $U(a)$ gives $\ell(U(b))-\ell(U(a))\ge(b-a)P(a)$.
+Since $R(h)=AV[p_N(h)-p(0)]-\ell(U(h))$, the periodic supporting
+line at $b$ yields
+\[
+ R(b)-R(a)\le(b-a)[P(b)-P(a)] .
+\]
+On summing over a uniform partition of $[x,y]$, the upper bound
+becomes the mesh times $P(y)-P(x)$. Hence $R(y)\le R(x)$, which
+is~\eqref{eq:drop}.
+
+Finally $X_N(y)\to\infty$ as $y\to\infty$ by a bulk supporting line
+at any fixed positive field. Use $D_N(y)\ge0$ in~\eqref{eq:drop}
+and let $y\to\infty$. Spin reversal and Proposition~\ref{prop:pressure-input}
+give~\eqref{eq:profile} on the full real line.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:window}]
+By monotonicity and~\eqref{eq:calibration}, throughout $[0,TH_N]$ we
+have $X_N(h)\le BT^q+1$ for all sufficiently large $N$. Take
+\[
+ \varepsilon_T=\frac{1}{1+\exp(A(BT^q+1))}.
+\]
+This gives~\eqref{eq:window} directly. The right side
+of~\eqref{eq:drop} is the integral of $(1+e^{As})^{-1}$ from
+$X_N(x)$ to $X_N(y)$. Bounding its integrand below by
+$\varepsilon_T$ gives~\eqref{eq:moving}.
+\end{proof}

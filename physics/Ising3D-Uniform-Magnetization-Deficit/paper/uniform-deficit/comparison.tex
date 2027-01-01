@@ -1,0 +1,135 @@
+\section{From zero-field susceptibility to positive-field response}
+\label{sec:cover}
+
+We first work with finite graphs and nonnegative bond couplings.
+A two-sheeted cover replaces each vertex by two copies and each edge
+by two edges with the original coupling. The edges either preserve
+the sheet or exchange it. Call the latter choice a twist.
+For a base partition function $Z$ and a cover partition function $W$,
+both with uniform reduced field, write
+\[
+ F_P(h)=\frac{P(h)}{P(0)},\qquad
+ M_P(h)=\frac{P'(h)}{P(h)},\qquad Q_P=\frac{P''(0)}{P(0)}
+ \quad(P=Z,W).
+\]
+Here $M_P$ is the total mean spin, and $Q_P$ the second moment of the
+total spin at zero field.
+
+\begin{lemma}[Two sheets]\label{lem:two}
+For each $h>0$,
+\begin{equation}\label{eq:two}
+ 0\le h(Q_W-2Q_Z)\le F_W(h)F_Z(h)^2\,[M_W(h)-2M_Z(h)] .
+\end{equation}
+Moreover $W(h)/Z(h)^2$ is nondecreasing on $[0,\infty)$ and
+$1\le F_Z(h)^2\le F_W(h)$ there.
+\end{lemma}
+
+\begin{proof}
+Compare the given cover with the disjoint union of two copies of
+the base. The quantity to control is
+\begin{equation}\label{eq:J}
+ J(s)=W'(s)Z(s)^2-W(s)(Z^2)'(s)
+ =\left.\partial_t\left[W(s+t)Z(s-t)^2\right]\right|_{t=0}.
+\end{equation}
+At a vertex let $a,b$ be the two spins of the cover and $c,d$ those
+of the disjoint pair. Use the orthogonal transformation
+\begin{equation}\label{eq:quad}
+ \begin{pmatrix}g\\u\\v\\w\end{pmatrix}
+ =\frac12
+ \begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ -1&1&1&-1
+ \end{pmatrix}
+ \begin{pmatrix}a\\b\\c\\d\end{pmatrix}.
+\end{equation}
+This is a classical four-spin transformation from the theory of
+correlation inequalities~\cite{EMN,ENO}. The feature we need is its
+behavior under a twist. An untwisted bond contributes its coupling
+times the dot product of the transformed endpoint vectors. Exchanging
+$a,b$ at one endpoint exchanges $v,w$ and fixes $g,u$. Thus for either
+bond type the combined interaction $E$ is a polynomial with nonnegative
+coefficients in the new coordinates. The field contribution is $sS+tR$,
+where $S=2\sum_x g_x$ and $R=2\sum_x u_x$.
+
+The sixteen transformed vectors are the eight signed coordinate vectors
+of length two and the eight sign vectors whose entries have product one.
+Every monomial has nonnegative sum over these vectors. On the axes
+this follows by pairing opposites. On the sign vectors write the last
+sign as the product of the first three. For powers $a_1,\ldots,a_4$
+the sum is $\prod_{i=1}^3(1+(-1)^{a_i+a_4})$.
+Sums of monomials over all sites factor into these single-site sums.
+Consequently for $s\ge0$ and $j=0,1,2$,
+\[
+ J^{(j)}(s)=\sum_{\text{four spin configurations}}
+       R S^j e^{E+sS}\ge0 .
+\]
+Indeed each Taylor polynomial of the exponential in $E+sS$ gives
+a nonnegative sum, and the configuration space is finite.
+
+Spin reversal gives $J(0)=0$. By convexity $J(h)\ge hJ'(0)\ge0$.
+Since $J'(0)=W(0)Z(0)^2(Q_W-2Q_Z)$, division by $W(0)Z(0)^2$
+gives~\eqref{eq:two}. The derivative of $W/Z^2$ has the sign of $J$,
+so comparison with its value at zero yields $F_W\ge F_Z^2$.
+Finally $F_Z\ge1$ by spin symmetry.
+\end{proof}
+
+\begin{proposition}[Dyadic enlargement]\label{prop:dyad}
+For $N\ge3$, $k=2^j$ with $j$ a positive integer, and $h>0$,
+\begin{equation}\label{eq:dyad}
+ 0\le h(\chi_{kN}-\chi_N)
+ \le F_{kN}(h)^2\,[m_{kN}(h)-m_N(h)] .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Doubling one coordinate period gives a two-sheeted cover by twisting
+the edges crossing the corresponding seam. Cycle through the three
+axes $j$ times. At a step from volume $v$ to $2v$ divide~\eqref{eq:two}
+by $2v$ to obtain the comparison for per-site quantities. The successive
+normalized partition functions increase, since $F_W\ge F_Z^2\ge1$.
+The factor $F_W F_Z^2$ at every step is at most $F_{kN}^2$.
+All increments of the per-site mean are nonnegative, so this replacement
+preserves the upper bound. Summing the resulting inequalities telescopes
+both differences.
+\end{proof}
+
+\subsection{Passage to the bulk}
+
+For completeness, the pressure limit can be obtained by tiling.
+Deleting bonds of total coupling $J_*$ changes a log partition function
+by at most $J_*$. To compare a free cube of side $L$ to free cubes
+of fixed side $N$, tile the largest subcube of side divisible by $N$
+and isolate the leftover sites. Cutting interfaces costs at most
+$3K_c L^3/N$ and the remaining sites and their incident bonds contribute
+$O_h(NL^2)$ in absolute value. The upper and lower limits per site
+therefore differ by at most $6K_c/N$ for every $N$. Cutting the
+three periodic seams costs at most $3K_cN^2$. This gives the common
+limit $p(h)$, in agreement with the usual thermodynamic
+limit~\cite{FV}.
+
+For a double cover one also has $W(h)\le Z(h)^2$. To see this, fix
+the set of base vertices where the two spins disagree. On its complement
+the field doubles and on the set itself it cancels. Bonds crossing
+the set boundary cancel. Inside the disagreement set a twist negates
+the doubled coupling. Replacing those signed couplings by their absolute
+values increases the partition sum weakly, since the zero-field
+expansion in powers of the couplings has nonnegative coefficients
+after summing over spins. This gives precisely the untwisted weight
+for that set. Sum over all sets.
+
+It follows along successive doublings that $p(h)\le p_N(h)$.
+The monotonicity of $W/Z^2$ also shows that a pressure increment
+between nonnegative fields increases weakly under doubling. Passing
+to the bulk and using spin reversal gives
+\begin{equation}\label{eq:order}
+ 0\le D_N(y)\le D_N(x)\quad(0\le x\le y),\qquad
+ 1\le F_N(h)\le e^{X_N(h)}\quad(h\in\mathbb R).
+\end{equation}
+Finally, for $h>0$ and dyadic $k$, Proposition~\ref{prop:dyad} and convergence of
+the means, proved in~\eqref{eq:mean-limit} independently of this
+comparison, give
+\begin{equation}\label{eq:mean-order}
+ m_N(h)\le m_{kN}(h)\le m(h).
+\end{equation}
