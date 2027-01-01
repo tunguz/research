@@ -1,0 +1,106 @@
+\section{Comparison with other arguments and verification}\label{sec:discussion}
+
+\subsection{A shorter argument with a susceptibility ratio limit}\label{sec:other}
+
+We spell out a consequence of Watanabe's proof because it clarifies
+the role of the susceptibility estimate. For $N\ge3$, every integer
+$k\ge2$ and every $h>0$,
+that argument gives the stronger finite comparison
+\begin{equation}\label{eq:wa}
+ F_N(h)F_{kN}(h)[m_{kN}(h)-m_N(h)]\ge h(\chi_{kN}-\chi_N).
+\end{equation}
+Indeed, consider reduction from the $kN$ torus onto the $N$ torus
+and fix a site and one lift. Translation invariance identifies the
+two site means with the means per spin. In the proof of
+\cite[Theorem~6.9, p.~59]{Watanabe}, the difference of means after
+clearing the two partition functions is a sum of nonnegative current
+weights over the configurations left over by an injection. In the
+uniform field, the total number of copies of edges to the ghost
+vertex gives the power of $h$ in each weight. The counts are independent
+of $h$, and absolute convergence on bounded disks follows by domination
+by the unrestricted finite-graph exponential sums with field $|h|$.
+Division by the two zero-field partition functions changes only a
+positive constant. Thus the left side of~\eqref{eq:wa} has nonnegative
+Taylor coefficients. Its constant coefficient vanishes by spin
+symmetry, and its linear coefficient is $\chi_{kN}-\chi_N$.
+Retaining that coefficient proves~\eqref{eq:wa}. For a different
+quantitative estimate on zero-field susceptibility under covers in
+a high-temperature range see H\"ubner~\cite[\S2.2]{HubnerCover}.
+
+Using Watanabe's ordering on further multiples,
+$F_{kN}\le e^{k^3 X_N}$ and Lemma~\ref{lem:quadratic} gives
+\begin{equation}\label{eq:alternative}
+ m(h)-m_N(h)\ge
+ \left(\frac{\chi_{kN}}{\chi_N}-1\right)
+ e^{-(1+k^3)X_N(h)}m_N(h).
+\end{equation}
+An anonymous preprint~\cite[paragraph \emph{Ratios of scales}]{Torus}
+gives, under the critical inputs specified there,
+$\chi_{2N}/\chi_N\to 2^{3-2\Delta_\sigma}$ with
+$1/2<\Delta_\sigma<3/4$. Accepting that limit would yield
+$\chi_{2N}/\chi_N>2$ eventually and hence~\eqref{eq:deficit} with
+$A=9$. This is a conditional deduction from those sources. The proof
+in Sections~\ref{sec:cover}--\ref{sec:proof} obtains an existential
+constant using a fixed enlargement whose size need not be two.
+We do not claim an optimal constant.
+
+\subsection{Formal statements and scope}
+
+The accompanying Lean~4 sources use mathlib~\cite{Lean,mathlib} and
+the pinned CLMX libraries~\cite{CLMXLean}. The main declarations are
+\texttt{Ising3D.uniform\_magnetization\_deficit} and
+\texttt{Ising3D.scaling\_limit\_deficit}. The second theorem invokes
+the first and retains its $A$, $H_N$, $B$ and $\delta$ before
+quantifying over subsequences. In particular a single threshold
+works for every positive field in~\eqref{eq:deficit}, while the
+threshold for~\eqref{eq:window} may depend on $T$. Lean proves
+existence of a choice of critical state and normalization test for
+the calibration. For Lemma~\ref{lem:two} it treats the required
+case of three outgoing bonds per site at coupling $K_c$.
+The proof here gives the finite-graph version.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Selected Lean source files \\
+\midrule
+Four-spin transform and positivity & \texttt{DefEnergy}, \texttt{DefMoments}, \texttt{DefCone} \\
+Two sheets and dyadic enlargement & \texttt{DefCross}, \texttt{DefDyad} \\
+Pressure and field calibration & \texttt{PeriodicPressure}, \texttt{MagProbe} \\
+Fixed enlargement and deficit & \texttt{DefSus}, \texttt{DefPoint}, \texttt{UniformDeficit} \\
+Compactness and the real logarithm & \texttt{ScaleNormal}, \texttt{ScaleLog} \\
+Convergence of supporting slopes & \texttt{ScaleSlopes}, \texttt{ScaleEstimate} \\
+Integral and subsequential theorem & \texttt{ScaleTail}, \texttt{ScaleIntegral}, \texttt{ScaleLimit} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The supplement includes a separate statement in
+\texttt{ScaleStatement.lean}. It expands the finite Gibbs weights,
+partition functions, signed means and generating functions directly.
+The audit checks definitional equality against the theorem.
+The real logarithmic derivative in Lean is
+$\operatorname{Re} f'(t)/\operatorname{Re} f(t)$, equal to
+$f'(t)/f(t)$ because $f$ is real and positive on the real axis.
+The conditional argument of Section~\ref{sec:other} lies outside
+the formal claims.
+
+The recorded run rebuilt 90 local modules against the pinned libraries
+and traced 200,086 declarations from the scaling theorem. Only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+occur as axioms. Four deliberate changes to the statement were
+rejected, including replacement of the universal quantifier over limits
+by an existential one. The exported proof also passed replay by the
+independent Rust type checker
+\href{https://github.com/ammkrn/nanoda_lib}{\texttt{nanoda\_bin} 0.4.31}.
+
+\paragraph{Availability.}
+The supplement \texttt{ising-uniform-deficit-lean.zip}
+includes the Lean sources, dependency revisions, verification logs,
+checksums and instructions for rebuilding and replaying the proofs.
+
+\paragraph{Use of AI.}
+OpenAI's Codex assisted with the mathematical arguments, literature
+search, Lean formalization, verification and preparation of the
+manuscript.

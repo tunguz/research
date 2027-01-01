@@ -1,0 +1,161 @@
+\section{Introduction}\label{sec:intro}
+
+At any fixed positive field the magnetization of a large periodic cube
+approaches its bulk value. Near the critical point the approach depends
+on how quickly the field is turned off. We ask whether a cube can recover
+almost all the bulk magnetization while the field still changes the bulk
+log partition function by only a bounded amount on the scale of that cube.
+The answer is negative. A single inequality controls the loss throughout
+this range, down to arbitrarily small positive fields.
+
+\subsection{Model and results}
+
+Let $\Lambda_N=(\mathbb Z/N\mathbb Z)^3$, $V=N^3$ and
+$S_N=\sum_{x\in\Lambda_N}\sigma_x$, where $\sigma_x\in\{-1,1\}$.
+At the zero-field critical coupling $K_c$ of the nearest-neighbor
+ferromagnet on $\mathbb Z^3$, set
+\begin{equation}\label{eq:partition}
+ Z_N(h)=\sum_\sigma\exp\left(
+ K_c\sum_{x\in\Lambda_N}\sum_{i=1}^{3}\sigma_x\sigma_{x+e_i}
+ +hS_N\right),\qquad p_N(h)=V^{-1}\log Z_N(h).
+\end{equation}
+We use the threshold for positive spontaneous magnetization with plus
+boundary conditions. Each positive coordinate step counts one bond.
+Write $p$ for the limiting pressure on free cubes, which agrees with
+the periodic limit. For $h\ge0$ let $m(h)$ be the limit of the central
+mean spin on free cubes. The finite-volume observables are
+\[
+ m_N(h)=p_N'(h)=V^{-1}\mathbb E_{N,h} S_N,\qquad
+ \chi_N=m_N'(0)=V^{-1}\mathbb E_{N,0}S_N^2.
+\]
+The sign of $S_N$ matters. In particular $m_N(0)=0$ by spin reversal,
+whereas $V^{-1}\mathbb E_{N,0}|S_N|$ is positive.
+
+We use two quantities on the scale of the whole box,
+\begin{equation}\label{eq:cost}
+ X_N(h)=V[p(h)-p(0)],\qquad D_N(h)=V[p_N(h)-p(h)] .
+\end{equation}
+The first measures the bulk pressure increment and the second the
+periodic excess. The normalized partition function
+$F_N(h)=Z_N(h)/Z_N(0)$ satisfies
+\begin{equation}\label{eq:accounting}
+ X_N(h)-\log F_N(h)=D_N(0)-D_N(h).
+\end{equation}
+
+\begin{theorem}[Uniform deficit]\label{thm:main}
+There exist $A,C>0$ and $N_0$ such that for every integer $N\ge N_0$
+and every $h>0$, $m(h)>0$ and
+\begin{equation}\label{eq:deficit}
+ 1-\frac{m_N(h)}{m(h)}\ge\frac{1}{1+e^{A X_N(h)}} .
+\end{equation}
+For these same sizes and all $0\le x\le y$,
+\begin{equation}\label{eq:drop}
+ D_N(x)-D_N(y)\ge
+ \frac1A\log\frac{1+e^{-A X_N(x)}}{1+e^{-A X_N(y)}} .
+\end{equation}
+At every real field,
+\begin{equation}\label{eq:profile}
+ \frac1A\log(1+e^{-A X_N(h)})\le D_N(h)\le D_N(0)\le C.
+\end{equation}
+\end{theorem}
+
+In particular $p_N(0)-p(0)$ lies between $(\log 2)/(A N^3)$
+and $C/N^3$. The theorem allows the guaranteed relative deficit to
+be exponentially small in $V$ at a fixed positive field. Its main
+content is on the scale where $X_N$ stays bounded.
+
+We choose a field $H_N$ by normalizing a smoothed spin average on
+the infinite lattice, as in~\eqref{eq:input-normalization} below.
+There are constants $B>0$ and $3<\delta<5$ such that, with
+$q=1+1/\delta$,
+\begin{equation}\label{eq:calibration}
+ H_N\longrightarrow0^+,\qquad
+ X_N(tH_N)\longrightarrow Bt^q\quad(t\ge0).
+\end{equation}
+We retain this calibration throughout. It does not require a pure
+power law for $H_N$.
+
+\begin{corollary}[Moving fields]\label{cor:window}
+For each $T>0$ there is $\varepsilon_T>0$ such that, for all sufficiently
+large $N$,
+\begin{align}
+ m_N(h)&\le(1-\varepsilon_T)m(h) &&(0<h\le TH_N),\label{eq:window}\\
+ D_N(x)-D_N(y)&\ge\varepsilon_T[X_N(y)-X_N(x)]
+ &&(0\le x\le y\le TH_N).\label{eq:moving}
+\end{align}
+\end{corollary}
+
+Taking $x=aH_N$ and $y=bH_N$ with $0\le a<b$ gives a strictly positive
+limit inferior for the drop. Equation~\eqref{eq:moving} also controls
+the drop relative to the bulk increment when the two scaled fields
+coalesce. The next result identifies the two limiting slopes and
+separates them at each positive argument.
+
+\begin{corollary}[Every subsequential scaling curve]\label{cor:limit}
+Set $f_N(z)=\mathbb E_{N,0}\exp(zH_NS_N)$ for $z\in\mathbb C$.
+Every sequence of integer sides tending to infinity admits a subsequence
+along which $f_N$ converges locally uniformly on $\mathbb C$.
+For every such limit $f$, the function $f$ is entire, $f(0)=1$,
+and $f(t)$ is real and at least one for real $t$. Set
+\[
+ G(t)=Bt^q-\log f(t),\qquad u(t)=Bqt^{q-1}\qquad(t\ge0).
+\]
+Along the convergent subsequence, for $t\ge0$,
+\begin{equation}\label{eq:G}
+ D_N(0)-D_N(tH_N)\longrightarrow G(t),\qquad
+ \frac1A\log\frac{2}{1+e^{-ABt^q}}\le G(t)\le C .
+\end{equation}
+For $t>0$ the responses satisfy
+\begin{gather}
+ V H_N m(tH_N)\longrightarrow u(t),\qquad
+ V H_N m_N(tH_N)\longrightarrow \frac{f'(t)}{f(t)},\label{eq:slopes}\\
+ G'(t)=u(t)-\frac{f'(t)}{f(t)}
+ \ \ge\ \frac{u(t)}{1+e^{ABt^q}}>0 .\label{eq:slope-gap}
+\end{gather}
+The difference is integrable on $(0,\infty)$ and
+\begin{equation}\label{eq:mass}
+ \frac{\log 2}{A}\le\int_0^\infty G'(t)\,dt\le C .
+\end{equation}
+\end{corollary}
+
+\subsection{Relation to earlier work}
+
+In earlier work~\cite[Appendix~A]{TunguzMagnetization}, we bounded
+the rate at which the bulk magnetization approaches the spontaneous
+magnetization as $h\downarrow0$, uniformly in the coupling strength.
+Here we fix the coupling at $K_c$ and quantify the relative deficit
+of the periodic magnetization $m_N(h)$ compared with its bulk value
+$m(h)$ as $N$ grows and $h$ tends to zero.
+
+Finite-size scaling functions in a magnetic field have been studied
+numerically, for example by Karsch, Neumann and Sarkar~\cite{KNS}
+for models in the three-dimensional $Z(2)$ and $O(n)$ universality
+classes. Here both observables come from the nearest-neighbor Ising
+Hamiltonian~\eqref{eq:partition}. A related question in two dimensions
+is the absolute integrability of the difference of the periodic and
+bulk scaling responses. Camia, El Dakkak and Peccati
+\cite[Theorem~5.1]{CEP} prove this under their hypothesis~H.
+Corollary~\ref{cor:limit} bounds the difference pointwise in dimension
+three and treats each limiting curve separately.
+
+Watanabe~\cite[Corollary~6.8 and Theorem~6.9]{Watanabe} proves
+strict comparisons of susceptibility and positive-field magnetization
+for the connected nontrivial torus covers considered here.
+A quantitative estimate can be extracted from the positive current
+sum in that proof. An anonymous preprint~\cite{Torus} also uses
+the cover comparison and gives a critical susceptibility ratio under
+inputs from Huang and Goel~\cite{Huang,Goel}. Together these arguments
+give a short alternative derivation of~\eqref{eq:deficit}, discussed
+in Section~\ref{sec:discussion}. We separate that deduction from the
+proof used here.
+
+Our proof first turns a gain in zero-field susceptibility under
+enlargement into a bound at every positive field. A classical four-spin
+change of variables makes this step elementary for a tower of double
+covers. The three-dimensional input is the existence of \emph{one}
+fixed enlargement that at least doubles susceptibility, uniformly
+in the original side length. We obtain it from a bounded pressure excess
+and two evaluations of~\eqref{eq:calibration}. Section~\ref{sec:inputs}
+derives these ingredients from the critical lattice estimates of
+Chang, Liu, Ma and Xu~\cite{CLMX1,CLMX2,CLMXLean}. This avoids assuming
+a susceptibility ratio limit or a unique scaling law on the torus.

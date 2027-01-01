@@ -1,0 +1,233 @@
+\section{Two consequences of critical lattice estimates}\label{sec:inputs}
+
+We need a bounded periodic correction and a scale on which the bulk
+pressure increment has strictly subquadratic growth. Both follow from
+the critical lattice results of Chang, Liu, Ma and Xu
+(CLMX)~\cite{CLMX1,CLMX2,CLMXLean}. We give the deductions here, specifying
+the inputs by their declaration names in the pinned source~\cite{CLMXLean}.
+The scaling limit used in this section concerns the infinite lattice.
+We impose no convergence hypothesis on periodic cubes.
+
+\subsection{Local comparison and the periodic correction}
+
+Write $Q_r=[-r,r]^3\cap\mathbb Z^3$ and measure distances in the
+maximum norm. Let $\nu$ denote the critical zero-field free state and
+put
+\[
+ v_r=\bigl(\mathbb E_\nu[\sigma_0\sigma_{r e_1}]\bigr)^{1/2}.
+\]
+We use two estimates uniform in the applied fields.
+
+\begin{enumerate}
+\item If two finite lattice systems on the same domain have real fields
+agreeing at distance less than $r$ from $x$, with $x+Q_r$ in the domain,
+their means at $x$ differ by at most $c_0v_r$, $r\ge1$
+(\texttt{Overlap.truncation\_error}). The same estimate holds between
+a free cube $x+Q_r$ and a system containing it as an induced lattice
+window with no exterior edges incident to the strict interior
+(\texttt{WindowEmbedding.error} and \texttt{exists\_arm\_error}).
+\item There is an integer $b\ge2$ such that for every $r\ge1$, a patch
+in $x+Q_r$ and a set at distances at least $br$ from $x$ have the
+following property on any finite lattice domain. If $W(a,u)$ is the
+unnormalized joint weight of their respective spin assignments,
+summed over the remaining spins, then
+\begin{equation}\label{eq:patch-cross}
+ W(a,u)W(a',u')\le 2W(a,u')W(a',u)
+\end{equation}
+for all assignments and all real fields
+(\texttt{Mixing.exists\_exterior\_two}).
+\end{enumerate}
+
+For $h\ge0$, free-box central means increase under enlargement by
+the Griffiths inequalities~\cite{GKS}. Their limit is $m(h)$, and translated
+exhaustions give the same value by inclusion between centered cubes.
+The first estimate compares the periodic mean with the free central
+mean at radius $r$ whenever $2(r+1)<N$. Since $v_r\to0$ by the
+two-point estimates below, taking $N\to\infty$ and then $r\to\infty$
+gives
+\begin{equation}\label{eq:mean-limit}
+ m_N(h)\longrightarrow m(h),\qquad
+ p(k)\ge p(h)+(k-h)m(h)\quad(h,k\ge0).
+\end{equation}
+The second assertion follows by passing to the limit in the periodic
+supporting-line inequality. In particular this identification of the
+mean uses no differentiation of a limiting pressure.
+
+\begin{proposition}\label{prop:pressure-input}
+There is a constant $C<\infty$ such that for all sufficiently large
+integers $N$ and all real $h$,
+\[
+ 0\le D_N(h)\le D_N(0)\le C .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices by the cover comparison and spin reversal to prove the
+last inequality. Consider two systems with the same embedded lattice
+cube $x+Q_{br}$ and the same fields there. Exterior edges meet the cube
+only on its outer shell. Summing over the exterior gives a nonnegative
+weight $w_i(u)$ on the shell assignment $u$ in system $i$. For a
+positive observable $Y(a)$ on a patch inside $x+Q_r$, multiply
+\eqref{eq:patch-cross} for the common cube by
+$Y(a)w_1(u)w_2(u')$ and sum over $a,a',u,u'$. This gives
+$\mathbb E_1Y\le2\mathbb E_2Y$, and interchanging the systems gives
+the reverse comparison. With $Y=\exp(\sum_x f_x\sigma_x)$ for any
+field change supported on the patch, the log partition increments
+therefore differ by at most $\log 2$.
+
+Take $N\ge4b$ and $r=\lfloor N/(4b)\rfloor$. Divide each coordinate
+interval of length $N$ into successive pieces of length at most $r+1$.
+Their products partition the torus into at most $(4b)^3$ patches, each
+within radius $r$ of its initial corner. The cube of radius $br$ about
+that corner embeds with its nearest-neighbor structure intact since
+$2(br+1)<N$.
+
+For $L=kN$, $k$ a positive integer, turn on $h$ one patch at a time
+on the smaller torus. On the larger one change all $k^3$ copies of a
+patch successively before proceeding to the next patch. Each copy has
+the same preexisting field in its surrounding cube as the base patch.
+Indeed all completed patches lift periodically, and reduction modulo
+$N$ is injective on that cube. Every base site in the active patch
+already has a representative in its central copy, so no other copy can
+meet the cube. The preceding comparison, summed over patches and copies
+and divided by $L^3$, gives
+\[
+ \big|[p_L(h)-p_L(0)]-[p_N(h)-p_N(0)]\big|
+ \le (4b)^3 N^{-3}\log 2 .
+\]
+At each fixed size $p_N(h)-h\to3K_c$ as $h\to+\infty$ by dominance of
+the all-plus configuration. Take this limit first, then $k\to\infty$,
+to bound $D_N(0)$ by $(4b)^3\log 2$.
+\end{proof}
+
+For a related proof by doubling the shortest period using a transfer
+matrix, see H\"ubner~\cite[\S6.2]{HubnerFilm}. The comparison above
+uses field changes on a bounded number of patches.
+
+\subsection{Calibration from the infinite lattice}
+
+Fix a nonzero nonnegative Schwartz test $w$ on $\mathbb R^3$. Define
+\begin{equation}\label{eq:input-normalization}
+ u_N=\left\|N^{-3}\sum_{x\in\mathbb Z^3}w(x/N)\sigma_x
+      \right\|_{L^2(\nu)},\qquad H_N=(N^3u_N)^{-1},
+ \qquad \Phi_N(g)=H_N\sum_{x\in\mathbb Z^3}g(x/N)\sigma_x .
+\end{equation}
+These definitions of $H_N$ and $\Phi_N$ are needed only for large $N$,
+when $u_N>0$. Thus $\Phi_N(w)$ has variance one. For this choice
+of units CLMX give a full weak limit of the field on the infinite
+lattice (\texttt{exists\_unique\_cft\_limit} and
+\texttt{unique\_cft\_iff\_full}). We use the following consequences.
+For some $\Delta\in(1/2,3/4)$ and $c_w>0$,
+\begin{equation}\label{eq:input-ratios}
+ \frac{u_N}{v_N}\longrightarrow c_w,\qquad
+ \frac{v_{\lfloor sN\rfloor}}{v_N}\longrightarrow s^{-\Delta}
+ \quad(s>0)
+\end{equation}
+by \texttt{TwoPoint.full\_probe\_over\_axial} and
+\texttt{TwoPoint.full\_spin\_asymptotics}. In particular $v_N\to0$,
+as follows by iterating the contraction of $v_N/v_{\lfloor N/2\rfloor}$
+at large $N$. For each real smooth compactly supported $g$, the
+Laplace functional $\mathbb E_\nu e^{\Phi_N(g)}$ converges to its
+finite limiting counterpart (\texttt{tendsto\_fieldLaplace}).
+
+\begin{proposition}\label{prop:probe}
+Let $\delta=(3-\Delta)/\Delta\in(3,5)$ and $q=1+1/\delta$.
+Then $H_N\to0$ through positive values and, for a constant $B>0$,
+\begin{align}
+ \lim_{h\downarrow0}\frac{m(th)}{m(h)}
+   &=t^{1/\delta} &&(t>0),\label{eq:input-rv}\\
+ \lim_{N\to\infty}N^3H_Nm(tH_N)
+   &=Bq t^{q-1} &&(t\ge0),\label{eq:input-bulk-slope}\\
+ \lim_{N\to\infty}X_N(tH_N)
+   &=Bt^q &&(t\ge0).\label{eq:input-bulk}
+\end{align}
+\end{proposition}
+
+Goel~\cite[Theorem 1.3]{Goel} gives an equation of state including
+these field and pressure laws in a Gaussian normalization. We give
+the argument from the CLMX estimates to specify the inputs to the
+formal proof. The cutoff step follows the compact-source idea
+of~\cite[\S5]{Goel}.
+
+\begin{proof}
+\emph{Response at the calibration field.}
+Take a smooth nonnegative function $\varphi$ of compact support with
+$s_0=\int_{\mathbb R^3}\varphi>0$. Then
+$s_N=N^{-3}\sum_x\varphi(x/N)\to s_0$.
+For a positive integer $L$, take a smooth compactly supported $\eta_L$
+equal to one throughout the closed $L$-neighborhood of the support of
+$\varphi$. At fixed $L$ the quantities
+\[
+ T_{N,L}=
+ \frac{\mathbb E_\nu[\Phi_N(\varphi)e^{\Phi_N(\eta_L)}]}
+      {\mathbb E_\nu e^{\Phi_N(\eta_L)}}
+\]
+converge as $N\to\infty$. Indeed, weak convergence gives convergence
+in law of the two evaluations together. The inequality
+$(x e^y)^2\le e^{2(y+x)}+e^{2(y-x)}$ and the Laplace bounds for
+$2(\eta_L\pm\varphi)$ give uniform integrability of the numerator's
+integrand. The denominator is at least one by symmetry.
+
+At fixed $N,L$, exponential tilting changes only finitely many lattice
+fields. Thus $T_{N,L}$ is the free-volume limit of the expectation of
+$\Phi_N(\varphi)$ with field $H_N\eta_L(x/N)$, by the finite Gibbs
+identity and convergence of cylinder probabilities. For every site in
+the sum, this field agrees with $H_N$ out to distance $LN$. Apply the
+first local estimate inside sufficiently large free boxes, sum with
+weights $H_N\varphi(x/N)$ and take the free-volume limit. This yields
+\[
+ \left|T_{N,L}-s_N\frac{m(H_N)}{u_N}\right|
+ \le s_N c_0\frac{v_{LN}}{u_N}.
+\]
+By \eqref{eq:input-ratios} the right-hand side tends to
+$(s_0 c_0/c_w)L^{-\Delta}$ at fixed $L$.
+Given a tolerance, choose $L$ large first, then use convergence of
+$T_{N,L}$ at this fixed $L$ to compare two large indices $N$. This
+proves that $s_Nm(H_N)/u_N$ is Cauchy. Write $M$ for the finite
+limit of $m(H_N)/u_N$.
+
+\emph{Positivity.}
+Let $\mathcal S_N=\sum_{x\in Q_N}\mathbb E_\nu[\sigma_0\sigma_x]$.
+As in Li, Mei and Xia~\cite[proof of (3.10)]{LMX},
+\[
+ m(h)\ge h\bigl(\mathcal S_N-|Q_N|m(h)^2\bigr)\qquad(h>0).
+\]
+In a free box containing $Q_N$ the derivative of the mean at the origin
+is the sum of its covariances with all spins. On $[0,h]$ the Griffiths
+inequalities allow us to retain just $Q_N$, bound the pair expectations
+below by their zero-field values and bound both means above by $m(h)$.
+Integrate and exhaust the volume at fixed $N$. Since $\mathcal S_N\ge1$,
+this also implies $m(h)>0$ for $h>0$. The axial comparison
+$N^3v_N^2\le27\mathcal S_N$ (\texttt{SelectionMMS.axial\_cube\_le}
+in~\cite{CLMXLean}) and $|Q_N|\le27N^3$ now give, for
+$z_N=m(H_N)/u_N$,
+\[
+ \frac{v_N^2}{27u_N^2}\le z_N+27z_N^2 .
+\]
+By \eqref{eq:input-ratios} and nonnegativity, $M>0$.
+
+\emph{Passage to general fields.}
+Equation~\eqref{eq:input-ratios} yields
+$H_{\lfloor sN\rfloor}/H_N\to s^{\Delta-3}$, so $H_N\to0$
+by the same halving argument as for $v_N$.
+Also $H_Nm(H_N)\sim M/N^3$. Since $m$ is nondecreasing and positive
+on the positive axis, $H_{N+1}/H_N$ lies between $1$ and the ratio of
+the successive products $H_Nm(H_N)$, hence tends to one. Choose
+$N=N(h)$ as the first index beyond a fixed positivity threshold with
+$H_N\le h$. Then $N(h)\to\infty$ and $h/H_N\to1$ as $h\downarrow0$.
+
+For $a>0$ set $s=a^{1/(\Delta-3)}$ and $j=\lfloor sN\rfloor$.
+We have $H_j/H_N\to a$ and $m(H_j)/u_N\to Ma^{1/\delta}$.
+Taking $a$ just below and just above $t>0$ brackets $m(th)/u_N$
+by monotonicity and gives its limit $Mt^{1/\delta}$.
+Division by the limit at $t=1$ proves~\eqref{eq:input-rv}.
+Applying that ratio at $h=H_N$ proves~\eqref{eq:input-bulk-slope}
+with $B=M/q$, including $t=0$ by symmetry.
+
+Finally, by \eqref{eq:mean-limit} the function $t\mapsto X_N(tH_N)$
+has supporting slope $N^3H_Nm(tH_N)$. On a fixed partition of $[0,t]$
+its increment is bounded between the left and right sums of these
+slopes. Take $N\to\infty$ first and then let the mesh tend to zero.
+Both sums converge to $\int_0^t Bq s^{q-1}\,ds=Bt^q$, proving
+\eqref{eq:input-bulk}.
+\end{proof}
